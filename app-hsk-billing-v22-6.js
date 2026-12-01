@@ -336,7 +336,7 @@ function homePage(){
  +'<p>Từng từ mới, từng bài học và từng buổi ôn tập đều có một lộ trình rõ ràng. Bắt đầu từ nơi bạn đang đứng.</p>'
  +'<div class="welcome-actions">'+button(ic("play")+" Bắt đầu học","nav",'data-to="roadmap"',"welcome-primary")+button(ic("cards")+" Ôn Flashcard","nav",'data-to="flashcards"',"welcome-secondary")+'</div>'
  +'<div class="welcome-meta"><span><b>'+lev+'</b><small>Cấp độ đang học</small></span><span><b>'+state.learned.length+' từ</b><small>Đã ghi nhớ</small></span></div>'
- +'</div><div class="welcome-visual" aria-hidden="true"><img class="atelier-mascot-art" src="hsk-atelier-hero-v44.svg" alt="" loading="eager" decoding="async"></div></section>'
+ +'</div><div class="welcome-visual" aria-hidden="true"><img class="atelier-mascot-art" src="hsk-atelier-hero-v44.svg?v=atelier44b-20261201" alt="" loading="eager" decoding="async"></div></section>'
  +(experimentalOpenAll()?'<div class="trial-strip"><span class="trial-strip-dot"></span><b>Giai đoạn trải nghiệm</b><span>Các tính năng học đang được mở miễn phí. Gói Pro vẫn có thanh toán riêng.</span></div>':'')
  +'<div class="home-section-caption"><div><span class="home-eyebrow">TIẾN ĐỘ CỦA BẠN</span><h2>Mỗi ngày một bước tiến</h2></div><span class="home-caption-note">Tiến độ lưu trên thiết bị này</span></div>'
  +'<div class="overview"><section class="panel progress-card"><span class="book-emoji">'+ic("book")+'</span>'

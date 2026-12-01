@@ -36,7 +36,7 @@ async function run(){
      const result=await page.evaluate(()=>{
       const target=document.querySelector(".app-shell .container");
       const heading=target?.querySelector("h1,h2");
-      const preview=document.querySelector(".atelier-mascot-art");
+      const preview=document.querySelector(".learning-next-mascot, .atelier-mascot-art");
       const topbar=document.querySelector(".topbar");
       const menu=document.querySelectorAll(".sidebar .nav-item").length;
       const side=document.querySelector(".sidebar");

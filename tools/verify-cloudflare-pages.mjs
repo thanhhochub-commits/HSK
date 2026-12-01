@@ -1,0 +1,41 @@
+/**
+ * Verify the Cloudflare Pages artifact without deploying anything.
+ * No network access and no third-party packages required.
+ */
+import assert from "node:assert/strict";
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..","dist");
+const required=["index.html","billing-config.js","app-hsk-billing-v22-7.js",
+ "hsk-billing-v18-1.js","hsk-panda-tutor-v45.js",
+ "hsk-study-content-v20.js","hsk-atelier-hero-v44.svg",
+ "styles-hsk-atelier-v44.css","styles-hsk-panda-ai-v45.css","favicon.svg","_headers"];
+for(const file of required)assert.ok((await fs.stat(path.join(root,file))).isFile(),"Missing release asset: "+file);
+for(const blocked of [".github","supabase","tools",".env",".env.local","DESIGN-ATELIER.md","PAYMENT_GO_LIVE.md","README.md"]){
+  await assert.rejects(fs.stat(path.join(root,blocked)),{code:"ENOENT"},"Development/server content leaked: "+blocked);
+}
+const html=await fs.readFile(path.join(root,"index.html"),"utf8");
+assert.match(html,/hsk-panda-ai-v45b-20261201/,"The site must preserve V45b UI");
+assert.ok(!html.includes("styles-hsk-learning-os-v46"),"V46 UI must remain rolled back");
+assert.ok(!html.includes('<base href="/HSK/">'),"Cloudflare uses the root /, not /HSK/");
+const config=await fs.readFile(path.join(root,"billing-config.js"),"utf8");
+assert.match(config,/paymentsEnabled:\s*false/,"Do not enable real payments during migration");
+assert.match(config,/experimentalOpenAll:\s*true/,"Do not change existing free trial permissions");
+assert.ok(!/^\s*(?:serviceRoleKey|service_role|PAYOS_CHECKSUM_KEY)\s*[:=]/m.test(config),"Private key must not be in public config");
+const asset=/\b(?:src|href)\s*=\s*["']([^"']+)["']/g;
+let verified=0;
+for(const match of html.matchAll(asset)){
+ const ref=match[1];
+ if(/^(?:https?:|data:|#|\/\/)/.test(ref))continue;
+ const loc=ref.split(/[?#]/,1)[0];
+ await fs.access(path.join(root,loc));verified++;
+}
+assert.ok(verified>=20,"Not enough asset links verified: "+verified);
+const headers=await fs.readFile(path.join(root,"_headers"),"utf8");
+assert.match(headers,/X-Content-Type-Options:\s*nosniff/);
+console.log("PASS: HSK Panda V45b Cloudflare static release");
+console.log("PASS: "+verified+" local HTML asset references resolve");
+console.log("PASS: V46 redesign absent; billing remains disabled; server source excluded");
+console.log("NOTE: Supabase CORS and Auth redirect URLs must be updated once real *.pages.dev hostname is known");

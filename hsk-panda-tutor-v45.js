@@ -132,9 +132,12 @@ function quizStart(){
  const picked=[],used=new Set();
  for(const w of priority){if(used.has(w.h))continue;used.add(w.h);picked.push(w);if(picked.length>=5)break;}
  state.quiz=picked.map(word=>{
-   let poolOther=shuffle(pool.filter(w=>w.h!==word.h&&w.v!==word.v));
-   if(poolOther.length<3)poolOther=shuffle(state.words.filter(w=>w?.v&&w.v!==word.v&&w.v.length<58));
-   const choices=shuffle([word.v,...poolOther.slice(0,3).map(w=>w.v)]);
+   const seenMeanings=new Set([word.v]);
+   const distractors=[];
+   const candidates=shuffle(pool.filter(w=>w.h!==word.h&&w.v!==word.v))
+     .concat(shuffle(state.words.filter(w=>w?.v&&w.h!==word.h&&w.v!==word.v&&w.v.length<58)));
+   for(const candidate of candidates){if(!candidate?.v||seenMeanings.has(candidate.v))continue;seenMeanings.add(candidate.v);distractors.push(candidate.v);if(distractors.length===3)break;}
+   const choices=shuffle([word.v,...distractors]);
    return {word,choices,answer:choices.indexOf(word.v)};
  }).filter(q=>q.choices.length===4);
  state.quizIndex=0;state.quizChoice=null;state.correct=0;refresh();

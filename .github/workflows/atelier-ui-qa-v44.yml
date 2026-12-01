@@ -1,0 +1,32 @@
+name: Atelier V44 responsive UI audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - tools/atelier-qa-v44.cjs
+      - .github/workflows/atelier-ui-qa-v44.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Prepare the headless audit
+        run: npm install --no-save --no-package-lock playwright-core
+      - name: Check desktop, tablet and mobile layouts
+        run: node tools/atelier-qa-v44.cjs
+      - name: Save visual evidence and layout report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atelier-v44-audit
+          path: artifacts/atelier-v44/
+          if-no-files-found: warn
+          retention-days: 7

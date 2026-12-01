@@ -286,7 +286,7 @@ function hskSearchNormalize(value){
 }
 
 var seed={name:"Bạn",level:1,xp:0,streak:0,lastStudy:"",learned:[],reviews:{},activity:{},results:[],grammarDone:[],courseDone:[],settings:{hidePinyin:false}};
-var chosenPlan=30;var state=load();var vocabPageIndex=0;var courseIndex=0,courseChoice=-1;var flashIndex=0,flipped=false,vocabSearch="",vocabLevel=hskVocabLevel(state.level||1),grammarIndex=0,grammarChoice=-1,lessonIndex=0,listenIndex=0,listenFeedback="",pronResult="",canvas=null,canvasCtx=null,penDown=false,matching=null,exam=null,examTimer=null,mobileOpen=false;
+var chosenPlan=30;var state=load();var vocabPageIndex=0;var courseIndex=0,courseChoice=-1,tutorLessonContext=null;var flashIndex=0,flipped=false,vocabSearch="",vocabLevel=hskVocabLevel(state.level||1),grammarIndex=0,grammarChoice=-1,lessonIndex=0,listenIndex=0,listenFeedback="",pronResult="",canvas=null,canvasCtx=null,penDown=false,matching=null,exam=null,examTimer=null,mobileOpen=false;
 function load(){try{var s=JSON.parse(localStorage.getItem("hsk-panda-v1"));return Object.assign({},seed,s||{}, {reviews:Object.assign({},s&&s.reviews||{}),activity:Object.assign({},s&&s.activity||{}),settings:Object.assign({},seed.settings,s&&s.settings||{})});}catch(e){return Object.assign({},seed);}}
 function save(){try{localStorage.setItem("hsk-panda-v1",JSON.stringify(state));}catch(e){}}
 function day(){return new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Ho_Chi_Minh"});}
@@ -427,7 +427,7 @@ function homePage(){
  +button("Tìm hiểu gói học "+ic("arrow"),"nav",'data-to="pro"',"sm secondary")+'</div>'
  +'</div>';
 }
-function tutorPage(){return window.HSKPandaTutor?window.HSKPandaTutor.renderPage({words:W,learned:state.learned,reviews:state.reviews,level:state.level,lesson:STUDY_LESSONS[courseIndex]||null}):head("Panda AI Tutor","Tính năng gia sư chưa tải được. Hãy làm mới trang.");}
+function tutorPage(){return window.HSKPandaTutor?window.HSKPandaTutor.renderPage({words:W,learned:state.learned,reviews:state.reviews,level:state.level,lesson:tutorLessonContext}):head("Panda AI Tutor","Tính năng gia sư chưa tải được. Hãy làm mới trang.");}
 function roadmapPage(){
  var current=state.level||1,items=STUDY_LESSONS.filter(function(l){return l.level===current;});
  var doneIds=new Set(state.courseDone||[]),completed=items.filter(function(l){return doneIds.has(l.id);}).length;
@@ -881,7 +881,7 @@ document.addEventListener("keydown",function(e){
  else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();flashMove(e.key==="ArrowLeft"?"left":"right");}
 });
 document.addEventListener("click",function(e){if(Date.now()<flashSuppressClickUntil&&e.target.closest(".flash-central")){e.preventDefault();return;}var el=e.target.closest("[data-action]");if(!el)return;var action=el.dataset.action,id=Number(el.dataset.id),to=el.dataset.to;switch(action){
-case "nav":go(to);break;
+case "nav":if(to==="tutor")tutorLessonContext=urlPage()==="course-lesson"?(STUDY_LESSONS[courseIndex]||null):null;go(to);break;
 case "vocabPaginate":{var pageIndex=Number(el.dataset.page);if(pageIndex>=0){vocabPageIndex=pageIndex;renderVocabResults();}break;}
 case "studyPromptSpeak":{var questions=[
  "请介绍你的名字和家人。","请说说你每天的生活。","请介绍一次难忘的旅行。","请谈谈你的学习计划。",

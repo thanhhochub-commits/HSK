@@ -598,3 +598,553 @@ button{touch-action:manipulation}
 .app-shell .home-premium .home-premium-action:hover:not(:disabled){
  color:#1a4934;background:#fff7e9;border-color:#fff7e9;
 }
+
+
+/* ------------------------------------------------------------
+   ROUTE-LEVEL COMPONENTS
+   One visual grammar from vocabulary through checkout and settings.
+   ------------------------------------------------------------ */
+.app-shell .top-actions .topbar-pro{
+ min-height:39px;background:#e7f3e9;border:1px solid #cde3d3;
+ color:#145841;font-size:11px;
+}
+.app-shell .top-actions .topbar-pro:hover:not(:disabled){
+ color:#0d4b39;background:#d6eadc;border-color:#b9d7c2;
+}
+.app-shell .field,
+.app-shell select.field,
+.app-shell textarea.field{
+ width:100%;min-height:44px;max-width:100%;
+ border:1px solid #ccdfd1;border-radius:11px;
+ background:#fff;color:#233d32;
+ padding:11px 13px;font-size:12.5px;
+ outline:0;box-shadow:none;
+ transition:border-color 130ms ease,box-shadow 130ms ease;
+}
+.app-shell textarea.field{min-height:100px;resize:vertical}
+.app-shell .field::placeholder{color:#64796b}
+.app-shell .field:focus{
+ border-color:#39916d;box-shadow:0 0 0 3px rgba(33,112,77,.13);
+}
+.app-shell .field-label{
+ display:block;margin:13px 0 7px;
+ color:#2a513d;font-size:12px;font-weight:750;
+}
+.app-shell .toolbar{
+ display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 19px;
+}
+.app-shell .search-wrap{min-width:230px;flex:1}
+.app-shell .search-wrap .icon{
+ left:13px;top:13px;width:17px;height:17px;
+ color:#5b7965;
+}
+.app-shell .search-wrap input{padding-left:42px}
+.app-shell .tabs,.app-shell .study-level-tabs{
+ display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+}
+.app-shell .tabs .tab,.app-shell .study-level-tab{
+ min-height:39px;padding:8px 14px;border-radius:10px;
+ border:1px solid #d9e6dc;background:#fffefa;
+ color:#2d664a;font-size:11.5px;font-weight:750;
+ box-shadow:none;transform:none;
+ transition:background 130ms ease,border-color 130ms ease;
+}
+.app-shell .tabs .tab:hover,
+.app-shell .study-level-tab:hover{
+ background:#eef6ed;border-color:#bdddc8;
+}
+.app-shell .tabs .tab.active,.app-shell .study-level-tab.active{
+ background:#e1f1e5;border:1px solid #bddbc6;
+ color:#124f3d;box-shadow:none;
+}
+.app-shell .study-level-tab{min-width:63px}
+.app-shell .pill,.app-shell .badge,.app-shell .study-pill{
+ display:inline-flex;align-items:center;
+ border-radius:9px;padding:5px 9px;
+ background:#e9f4e9;color:#205d45;
+ font-size:10.5px;font-weight:750;
+}
+.app-shell .badge.warn{
+ background:#fff3e4;color:#88572a;
+}
+.app-shell .badge.success{
+ background:#e6f6ec;color:#166447;
+}
+.app-shell .notice,.app-shell .hsk-vocab-notice{
+ padding:14px 16px;background:#f3f8f1;
+ border:1px solid #d9e9dd;border-radius:13px;
+ color:#3a5f4a;font-size:12px;line-height:1.8;
+}
+.app-shell .notice.warning,.app-shell .pay-warning{
+ color:#795125;background:#fff6e9;border:1px solid #ecd9b6;
+}
+.app-shell .hint-text,.app-shell .small-note,
+.app-shell .hsk-vocab-count,.app-shell .hsk-vocab-credit{
+ color:#526c5d;font-size:11.5px;line-height:1.8;
+}
+.app-shell .exercise-control,.app-shell .bottom-actions{
+ display:flex;align-items:center;justify-content:flex-start;
+ gap:10px;flex-wrap:wrap;margin-top:14px;
+}
+
+/* Vocabulary collection */
+.app-shell .hsk-vocab-banner{
+ margin:0 0 21px;padding:25px 29px;
+ background:linear-gradient(115deg,#ecf6ea,#f9fbf6);
+ border:1px solid #d7e8d8;border-radius:20px;
+}
+.app-shell .hsk-vocab-banner>span{
+ color:#2d7556;font-size:10px;font-weight:800;letter-spacing:1.2px;
+}
+.app-shell .hsk-vocab-banner h2{
+ margin:9px 0;font-size:24px;font-weight:800;
+ color:#1b4934;letter-spacing:-.5px;
+}
+.app-shell .hsk-vocab-banner>p{
+ color:#4e6e58;font-size:12.5px;line-height:1.8;max-width:820px;
+}
+.app-shell .hsk-vocab-level-counts{gap:8px;flex-wrap:wrap}
+.app-shell .hsk-vocab-level-count{
+ padding:6px 11px;background:#fffefa;border:1px solid #d6e7da;
+ border-radius:9px;color:#395f47;font-size:11px;
+}
+.app-shell .hsk-vocab-level-count b{color:#1d7050}
+.app-shell .hsk-vocab-toolbar{gap:11px;margin:0 0 16px}
+.app-shell .hsk-vocab-select{max-width:190px!important}
+.app-shell .vocab-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
+}
+.app-shell .word-card,.app-shell .grammar-card{
+ min-width:0;padding:21px;
+ background:#fffefa;border:1px solid #e0e9df;
+ border-radius:17px;box-shadow:0 4px 13px rgba(23,60,41,.025);
+ transform:none;transition:border-color 130ms ease,box-shadow 130ms ease;
+}
+.app-shell .word-card:hover,.app-shell .grammar-card:hover{
+ border-color:#b8d5c2;transform:none;
+ box-shadow:0 7px 19px rgba(23,65,41,.055);
+}
+.app-shell .hsk-vocab-card{min-height:202px}
+.app-shell .word-char,.app-shell .hsk-vocab-card .word-char{
+ font-family:"Noto Sans SC",sans-serif;
+ color:#1d4533;font-size:34px;line-height:1.35;
+ font-weight:650;
+}
+.app-shell .word-pinyin{color:#1c8060;font-size:12.5px;font-weight:750}
+.app-shell .word-mean{color:#345c45;font-size:12px;line-height:1.7}
+.app-shell .word-example{
+ color:#526e59;font-size:11px;line-height:1.7;
+ border-top:1px solid #e7eee7;
+}
+.app-shell .word-bottom{gap:10px}
+.app-shell .word-bottom small{color:#587261;font-size:10px}
+.app-shell .hsk-vocab-kind{color:#526c59;font-size:11px}
+.app-shell .hsk-vocab-pages{
+ display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.app-shell .hsk-vocab-pages span{color:#3e7458;font-size:12px}
+
+/* Course roadmap and lessons */
+.app-shell .study-level-summary{
+ padding:23px 25px;margin:0 0 22px;
+ border:1px solid #dce9dc;border-radius:18px;
+ background:linear-gradient(110deg,#eaf5e9,#fafcf7);
+}
+.app-shell .study-level-summary h2{
+ color:#1f5139;font-size:21px;
+}
+.app-shell .study-level-summary p{color:#4d6e58;font-size:12px;line-height:1.75}
+.app-shell .study-roadmap-grid{gap:16px}
+.app-shell .study-step{
+ display:flex;flex-direction:column;gap:10px;
+ min-height:217px;padding:22px;
+ border-radius:18px;
+}
+.app-shell .study-step h3{color:#244635;font-size:17px;line-height:1.45}
+.app-shell .study-step p{color:#4e6b56;font-size:12px;line-height:1.75}
+.app-shell .study-step-meta{color:#54705d;font-size:11px}
+.app-shell .study-step .btn{margin-top:auto}
+.app-shell .study-word-card,
+.app-shell .study-selector-btn,
+.app-shell .study-pattern{
+ background:#f7faf4;border:1px solid #dfeadf;
+ border-radius:12px;color:#295c43;
+}
+.app-shell .study-lesson-section{
+ padding:23px 25px;border-radius:18px;
+}
+.app-shell .study-lesson-head{gap:10px}
+.app-shell .study-lesson-head .btn{margin-left:auto}
+.app-shell .study-lesson-layout{gap:17px}
+.app-shell .study-word-grid{gap:11px}
+.app-shell .study-word-card strong{color:#24543a}
+
+/* Calm flashcards, with existing two-card swipe engine unchanged. */
+.app-shell .flash-layout{max-width:780px;margin:0 auto}
+.app-shell .flash-central{
+ padding:44px 27px;min-height:348px;
+ background:#fffefa;border:1px solid #d7e6d9;border-radius:21px;
+ box-shadow:0 12px 24px rgba(31,67,46,.06);
+}
+.app-shell .flash-layout .hsk-v39-viewport{
+ border-radius:21px;background:#fffefa;
+}
+.app-shell .flash-layout .flash-central.hsk-v39-card{
+ background:#fffefa;border:1px solid #d7e6d9;
+ border-radius:21px;box-shadow:none;
+}
+.app-shell .flash-central .hanzi{
+ font-family:"Noto Sans SC",sans-serif;color:#153f2e;
+ font-weight:650;font-size:clamp(58px,6.4vw,76px);
+ line-height:1.35;
+}
+.app-shell .flash-central .pinyin{color:#267e5e;font-size:22px}
+.app-shell .flash-central .meaning{color:#2e4f3c;font-size:19px}
+.app-shell .flash-central .hint{
+ color:#516d5c;font-size:11px;line-height:1.7;
+}
+.app-shell .flash-count{color:#4b6956;font-size:12px;font-weight:700}
+.app-shell .flash-swipe-actions{display:flex;gap:12px}
+.app-shell .flash-layout .flash-swipe-actions .btn{
+ min-height:51px;border-radius:12px;font-size:12px;font-weight:800;
+}
+.app-shell .flash-layout .flash-swipe-actions .flash-again{
+ background:#fff4e7;color:#7c542b;border-color:#ead0aa;
+}
+.app-shell .flash-layout .flash-swipe-actions .flash-next{
+ background:#146c58;border-color:#146c58;color:#fff;
+}
+
+/* Quizzes, writing practice, listening and speaking */
+.app-shell .quiz-shell{max-width:900px;margin:0 auto}
+.app-shell .quiz-head{gap:12px;flex-wrap:wrap}
+.app-shell .quiz-question{padding:27px 29px;margin-bottom:15px}
+.app-shell .quiz-question h2{color:#243f30;font-size:21px;line-height:1.6}
+.app-shell .quiz-answers{gap:11px}
+.app-shell .answer{
+ min-height:58px;padding:15px 17px;
+ background:#fffefa;color:#2b4f3b;
+ border:1px solid #d9e7dc;border-radius:13px;
+ font-size:12.5px;font-weight:700;
+ transition:background 140ms ease,border-color 140ms ease;
+}
+.app-shell .answer:hover:not(:disabled){background:#eff7ef;border-color:#add4b9}
+.app-shell .answer.selected{background:#e3f3e8;border-color:#7fb89a}
+.app-shell .answer.correct{background:#e0f3e5;border-color:#5da47e;color:#1e6043}
+.app-shell .answer.wrong{background:#fff0eb;border-color:#d99381;color:#974e3d}
+.app-shell .feedback{
+ color:#295b43;border-color:#c8e3d2;
+ background:#f1faf2;border-radius:13px;
+ font-size:12px;line-height:1.8;
+}
+.app-shell .feedback.error{color:#974737;background:#fff3ee;border-color:#e8bdae}
+.app-shell .quiz-result{border-radius:20px}
+.app-shell .big-number{color:#176d50;font-size:clamp(39px,4vw,56px)}
+.app-shell .game-grid{gap:13px}
+.app-shell .match-card{
+ border:1px solid #d8e7dc;border-radius:13px;
+ background:#fffefa;color:#2a4b38;
+ min-height:77px;transform:none;
+}
+.app-shell .match-card:hover{transform:none;background:#f1f8ef}
+.app-shell .match-card.selected{background:#e1f2e5}
+.app-shell .match-card.matched{background:#e6f4e9}
+.app-shell .grammar-grid{gap:15px}
+.app-shell .grammar-card h3{color:#204a34}
+.app-shell .grammar-card .example{
+ border-radius:11px;background:#f3f8f2;
+ color:#2f654a;
+}
+.app-shell .writing-board,.app-shell .speaking-box,
+.app-shell .exercise-card{
+ border-radius:19px;
+}
+.app-shell .speaking-box{padding:24px}
+.app-shell .speaking-box .mic-circle.active{
+ animation:none;box-shadow:0 0 0 5px rgba(172,106,59,.13);
+}
+
+/* Settings, account, checkout, Pro: never less polished than the home. */
+.app-shell .settings-section{
+ display:flex;flex-direction:column;gap:17px;
+ width:100%;max-width:900px;margin:0 auto;
+}
+.app-shell .settings-section .panel{
+ padding:25px 28px;margin:0;border-radius:18px;
+}
+.app-shell .settings-section h2{
+ color:#1e4332;font-size:16px;margin:0 0 9px;
+}
+.app-shell .settings-section p{
+ color:#4f6b59;font-size:12px;line-height:1.8;margin:8px 0 14px;
+}
+.app-shell .settings-section .field{
+ max-width:610px;margin:0;
+}
+.app-shell .settings-section .field-label{margin:12px 0 7px}
+.app-shell .settings-section .upload-label{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;position:relative;cursor:pointer;min-height:42px;
+}
+.app-shell .settings-section .upload-label input[type="file"]{
+ display:block!important;position:absolute!important;
+ width:1px!important;height:1px!important;padding:0!important;
+ margin:-1px!important;border:0!important;opacity:0!important;
+ overflow:hidden!important;clip:rect(0 0 0 0)!important;
+ clip-path:inset(50%)!important;
+}
+.app-shell .settings-section .upload-label:focus-within{
+ outline:2px solid #176c56;outline-offset:3px;
+}
+.app-shell .settings-section .bottom-actions,
+.app-shell .settings-section .exercise-control{
+ display:flex;align-items:center;flex-wrap:wrap;gap:11px;
+}
+.app-shell .pro-hero{
+ padding:29px 31px;border-radius:21px;
+ background:linear-gradient(120deg,#eaf5e8,#fafbf4);
+ border:1px solid #d9e7d9;box-shadow:none;
+}
+.app-shell .pro-hero h1,.app-shell .pro-hero h2{color:#21563d}
+.app-shell .pro-panda{display:none}
+.app-shell .pro-grid{gap:17px}
+.app-shell .pro-plan{
+ padding:24px;border:1px solid #dee8de;
+ border-radius:19px;background:#fffefa;box-shadow:var(--shadow);
+}
+.app-shell .pro-plan.best{
+ border:2px solid #398564;
+ box-shadow:0 9px 24px rgba(30,97,58,.08);
+}
+.app-shell .pro-plan h3{color:#1e4532;font-size:17px}
+.app-shell .pro-plan .pro-price{color:#165d44}
+.app-shell .pro-checks{color:#46664f;line-height:1.9}
+.app-shell .pay-layout{gap:17px}
+.app-shell .pay-order,.app-shell .pay-qr-card{
+ padding:25px;border:1px solid #dce7dc;
+ background:#fffefa;border-radius:19px;
+}
+.app-shell .pay-order-title h2,.app-shell .pay-order h2{color:#1e4332}
+.app-shell .pay-line{
+ border-color:#e5ede3;color:#355a42;
+}
+.app-shell .pay-total b{color:#185e43}
+.app-shell .pay-feature,.app-shell .pay-note{color:#4f6b59;font-size:11.5px;line-height:1.85}
+.app-shell .pay-warning{padding:15px 17px;border-radius:13px}
+.app-shell .pay-warning p{font-size:11.5px;line-height:1.8}
+.app-shell .pay-qr-frame{border-color:#d7e4d7;border-radius:13px}
+.app-shell .ranking-item{border-color:#e7eee5}
+.app-shell .ranking-item.mine{background:#ecf5ed;border-radius:11px}
+.app-shell .progress-bars{gap:13px}
+.app-shell .progress-bars .bar{height:8px}
+
+/* Responsive layouts: review 1440, 1024, 768, 390 and narrow phones. */
+@media(max-width:1320px){
+ .app-shell .overview{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .app-shell .progress-card{grid-column:1/-1;min-height:132px}
+ .app-shell .stat-card{min-height:143px}
+ .app-shell .welcome h1{font-size:clamp(31px,3vw,42px)}
+ .app-shell .home-main-grid{grid-template-columns:minmax(0,1fr) minmax(285px,.82fr)}
+ .app-shell .home-bottom-grid{grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr)}
+}
+@media(max-width:1110px){
+ .app-shell{grid-template-columns:76px minmax(0,1fr)}
+ .app-shell .sidebar .brand{padding:15px 12px;justify-content:center;min-height:73px}
+ .app-shell .sidebar .brand-logo{width:45px;height:45px;flex-basis:45px;padding:6px}
+ .app-shell .sidebar .brand b,
+ .app-shell .sidebar .brand small,
+ .app-shell .sidebar .nav-label,
+ .app-shell .sidebar .nav-item span,
+ .app-shell .sidebar .side-foot{display:none}
+ .app-shell .sidebar .nav{padding:12px 7px;gap:3px}
+ .app-shell .sidebar .nav-item{
+  min-height:48px;padding:11px 10px;
+  justify-content:center;border-radius:11px;
+ }
+ .app-shell .sidebar .nav-item .icon{width:21px;height:21px;flex:0 0 21px}
+ .app-shell .container{padding:27px 27px 60px}
+ .app-shell .topbar{padding:0 27px}
+ .app-shell .welcome.atelier-welcome{padding:25px 22px 25px 29px}
+ .app-shell .atelier-mascot-art{max-height:300px}
+ .app-shell .home-main-grid,.app-shell .home-bottom-grid{grid-template-columns:1fr}
+ .app-shell .focus-tile{min-height:221px}
+ .app-shell .home-premium{min-height:255px}
+ .app-shell .pro-grid{gap:12px}
+}
+@media(max-width:790px){
+ .app-shell .topbar-search{min-width:0;width:42px;justify-content:center;padding:8px}
+ .app-shell .topbar-search>span,
+ .app-shell .topbar-search>.icon:last-child{display:none}
+ .app-shell .topbar-location-label{font-size:9px}
+ .app-shell .topbar-location strong{font-size:14px}
+ .app-shell .welcome.atelier-welcome{grid-template-columns:minmax(0,1fr) minmax(190px,.67fr);gap:0}
+ .app-shell .welcome h1{font-size:clamp(28px,4vw,35px)}
+ .app-shell .welcome p{font-size:12px}
+ .app-shell .atelier-mascot-art{max-height:245px}
+ .app-shell .vocab-grid,.app-shell .grammar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .pro-grid,.app-shell .pay-layout{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ .app-shell{
+  display:block;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));
+ }
+ .app-shell .sidebar{
+  position:fixed;top:0;bottom:0;left:0;height:100dvh;z-index:60;
+  width:min(284px,88vw);
+  transform:translateX(-104%);
+  background:#fffefa;
+  box-shadow:10px 0 32px rgba(17,60,40,.16);
+  transition:transform 200ms var(--atelier-ease);
+ }
+ .app-shell .sidebar.open{transform:translateX(0)}
+ .app-shell .sidebar .brand{padding:20px 18px;justify-content:flex-start;min-height:83px}
+ .app-shell .sidebar .brand-logo{width:46px;height:46px;flex:0 0 46px}
+ .app-shell .sidebar .brand b,
+ .app-shell .sidebar .brand small,
+ .app-shell .sidebar .nav-label,
+ .app-shell .sidebar .nav-item span,
+ .app-shell .sidebar .side-foot{display:block}
+ .app-shell .sidebar .nav{padding:12px 12px}
+ .app-shell .sidebar .nav-item{
+  min-height:44px;justify-content:flex-start;
+  padding:10px 12px;font-size:12px;
+ }
+ .app-shell .sidebar .nav-item .icon{width:19px;height:19px;flex:0 0 19px}
+ .app-shell .sidebar .side-foot{margin:10px 13px 17px}
+ .app-shell .topbar{height:64px;padding:0 15px;gap:9px}
+ .app-shell .topbar-location-label{font-size:8px;letter-spacing:.65px}
+ .app-shell .topbar-location strong{font-size:13px;max-width:165px}
+ .app-shell .topbar .mobile-menu{display:grid}
+ .app-shell .top-actions{gap:7px}
+ .app-shell .topbar-activity,
+ .app-shell .top-actions .topbar-pro{display:none}
+ .app-shell .topbar-search{
+  height:38px;width:38px;min-height:38px;border-radius:11px;
+ }
+ .app-shell .top-profile{
+  border:0;padding:0;gap:0;
+ }
+ .app-shell .profile-avatar{width:36px;height:36px;flex:0 0 36px}
+ .app-shell .top-profile>.icon,.app-shell .profile-meta{display:none}
+ .app-shell .container{padding:18px max(14px,env(safe-area-inset-right,0px)) 53px max(14px,env(safe-area-inset-left,0px))}
+ .app-shell .welcome.atelier-welcome{
+  grid-template-columns:1fr;gap:5px;
+  padding:24px 21px 16px;min-height:0;border-radius:19px;
+ }
+ .app-shell .welcome h1{
+  font-size:clamp(29px,8.3vw,39px);letter-spacing:-1.1px;
+ }
+ .app-shell .welcome-kicker{font-size:9px;letter-spacing:.9px}
+ .app-shell .welcome p{font-size:12px;max-width:460px}
+ .app-shell .welcome-actions{margin:19px 0 14px;gap:9px}
+ .app-shell .welcome-actions .btn{min-height:42px;padding:9px 13px;font-size:11px}
+ .app-shell .welcome-meta{gap:18px}
+ .app-shell .welcome-meta b{font-size:12px}
+ .app-shell .welcome-meta small{font-size:10px}
+ .app-shell .welcome-visual{height:186px;min-height:0;overflow:hidden}
+ .app-shell .atelier-mascot-art{
+  width:auto;height:230px;max-width:100%;max-height:230px;object-fit:contain;
+  transform:translateY(10px);
+ }
+ .app-shell .trial-strip{font-size:10.5px;margin:0 0 20px}
+ .app-shell .home-section-caption{
+  align-items:flex-start;gap:7px;margin-bottom:13px;
+ }
+ .app-shell .home-section-caption h2{font-size:18px}
+ .app-shell .home-caption-note{font-size:9.5px;max-width:110px;text-align:right}
+ .app-shell .overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .app-shell .progress-card{grid-column:1/-1;min-height:142px;padding:17px}
+ .app-shell .book-emoji{min-width:52px;width:52px;min-height:57px;height:57px;border-radius:13px}
+ .app-shell .book-emoji .icon{width:24px;height:24px}
+ .app-shell .progress-body h2{font-size:15px}
+ .app-shell .progress-bottom small{font-size:9.5px}
+ .app-shell .stat-card{min-height:139px;padding:16px}
+ .app-shell .stat-icon{width:34px;height:34px;margin-bottom:9px}
+ .app-shell .stat-card small{font-size:10px}
+ .app-shell .stat-card strong{font-size:21px}
+ .app-shell .stat-card em{font-size:9.5px}
+ .app-shell .overview>.stat-card:last-child{grid-column:1/-1;min-height:118px}
+ .app-shell .home-main-grid,.app-shell .home-bottom-grid{gap:13px;margin-bottom:14px}
+ .app-shell .home-learning,.app-shell .home-tasks,.app-shell .home-methods{padding:18px}
+ .app-shell .focus-grid{grid-template-columns:1fr;gap:11px}
+ .app-shell .focus-tile{min-height:200px;padding:17px}
+ .app-shell .focus-tile-icon{margin:11px 0 10px}
+ .app-shell .focus-description{margin-bottom:13px}
+ .app-shell .home-methods .method-pills{gap:8px}
+ .app-shell .home-methods .method-chip{font-size:10.5px;padding:9px;min-height:46px}
+ .app-shell .home-premium{padding:23px;min-height:235px}
+ .app-shell .page-head{padding:2px 0 20px}
+ .app-shell .page-head h1{font-size:25px}
+ .app-shell .page-head p{font-size:11.5px}
+ .app-shell .section-head h2{font-size:14px}
+ .app-shell .hsk-vocab-banner{padding:21px 18px;border-radius:17px}
+ .app-shell .hsk-vocab-banner h2{font-size:21px}
+ .app-shell .hsk-vocab-toolbar .search-wrap{width:100%;flex-basis:100%}
+ .app-shell .hsk-vocab-select{flex:1;max-width:none!important}
+ .app-shell .vocab-grid,.app-shell .grammar-grid{grid-template-columns:1fr;gap:12px}
+ .app-shell .word-card,.app-shell .grammar-card{padding:18px}
+ .app-shell .study-level-summary{padding:20px}
+ .app-shell .study-step{min-height:180px;padding:19px}
+ .app-shell .study-lesson-section{padding:19px}
+ .app-shell .flash-central{min-height:320px}
+ .app-shell .flash-central .hanzi{font-size:56px}
+ .app-shell .quiz-question{padding:20px}
+ .app-shell .quiz-answers{grid-template-columns:1fr}
+ .app-shell .answer{min-height:51px;padding:13px 15px}
+ .app-shell .settings-section{gap:12px}
+ .app-shell .settings-section .panel{padding:20px 18px}
+ .app-shell .settings-section .exercise-control,.app-shell .settings-section .bottom-actions{
+  flex-direction:column;align-items:stretch;
+ }
+ .app-shell .settings-section .exercise-control>.btn,
+ .app-shell .settings-section .bottom-actions>.btn,
+ .app-shell .settings-section .upload-label{
+  width:100%;
+ }
+ .app-shell .mobilenav{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  position:fixed;z-index:35;bottom:0;left:0;right:0;
+  background:rgba(255,254,250,.98);
+  padding:7px 6px calc(6px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid #d8e7d9;
+  box-shadow:0 -3px 16px rgba(19,67,42,.055);
+ }
+ .app-shell .mobilenav button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;min-height:49px;padding:6px 2px;margin:0 2px;
+  border:0;border-radius:10px;background:transparent;
+  color:#526a59;font-size:10px;font-weight:650;
+ }
+ .app-shell .mobilenav button .icon{height:19px;width:19px;flex:0 0 19px}
+ .app-shell .mobilenav button span{display:block;white-space:nowrap;line-height:1.3}
+ .app-shell .mobilenav button.active,
+ .app-shell .mobilenav button[aria-current="page"]{
+  background:#e1f1e6;color:#13573f;font-weight:800;
+ }
+}
+@media(max-width:390px){
+ .app-shell .topbar-location-label{display:none}
+ .app-shell .topbar-location strong{max-width:125px}
+ .app-shell .welcome.atelier-welcome{padding:22px 16px 12px}
+ .app-shell .welcome h1{font-size:29px}
+ .app-shell .welcome-actions{gap:7px}
+ .app-shell .welcome-actions .btn{font-size:10.5px;padding:8px 10px}
+ .app-shell .home-caption-note{display:none}
+ .app-shell .progress-bottom{flex-wrap:wrap}
+ .app-shell .progress-bottom .btn{margin-left:auto}
+ .app-shell .stat-card{padding:14px 12px}
+ .app-shell .stat-card strong{font-size:19px}
+ .app-shell .home-methods .method-pills{grid-template-columns:1fr}
+ .app-shell .topbar-search{width:35px;min-height:35px}
+ .app-shell .topbar .mobile-menu{width:35px;min-height:35px}
+}
+@media(hover:none){
+ .app-shell .focus-tile:hover{transform:none;box-shadow:none}
+ .app-shell .word-card:hover,.app-shell .grammar-card:hover{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-shell :is(.btn,.nav-item,.icon-btn,.focus-tile,.method-chip,.word-card,.grammar-card,.answer,.sidebar,.field){
+  transition:none!important;animation:none!important;
+ }
+ .app-shell .hsk-page-enter > :first-child{animation:none!important}
+}

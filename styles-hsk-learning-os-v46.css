@@ -1764,3 +1764,205 @@ body,.app-shell,.app-shell .main{background:var(--atelier-bg)}
 }
 .learning-route-note>.icon{flex:0 0 19px;width:19px;height:19px;color:#3e8160;margin-top:1px}
 .learning-route-note p{font-size:11px;line-height:1.8;margin:0}
+
+
+/* --- Responsive acceptance: every route retains its purpose --- */
+@media(max-width:1320px){
+ .learning-primary-grid{grid-template-columns:minmax(0,1.48fr) minmax(255px,.82fr)}
+ .learning-next-copy{width:65%;padding-left:25px}
+ .learning-next-mascot{width:43%;right:-30px}
+ .learning-stats{gap:10px}
+ .learning-stat{gap:10px;padding:16px 12px}
+ .learning-stat-symbol{width:33px;height:33px;flex-basis:33px}
+ .learning-stat strong{font-size:23px}
+ .learning-lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1110px){
+ .app-shell .sidebar .brand.learning-brand{
+  min-height:73px;padding:13px 10px;justify-content:center;
+ }
+ .app-shell .sidebar .brand.learning-brand>span{display:none}
+ .app-shell .sidebar .nav-label{display:none}
+ .app-shell .sidebar .nav{padding:10px 7px;gap:5px}
+ .app-shell .sidebar .nav-item{justify-content:center;min-height:46px}
+ .app-shell .sidebar .nav-item .icon{width:21px;height:21px;flex-basis:21px}
+ .learning-primary-grid{grid-template-columns:minmax(0,1.35fr) minmax(240px,.85fr)}
+ .learning-next-copy{width:69%;min-height:270px}
+ .learning-next-mascot{width:41%;right:-25px;bottom:-8px}
+ .learning-lesson-head{gap:8px}
+ .learning-next-copy h2{font-size:22px}
+ .learning-srs{padding:23px}
+ .learning-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .learning-stat{min-height:94px}
+ .learning-secondary-grid{grid-template-columns:1fr}
+ .learning-path-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .learning-path-step{min-height:83px;gap:9px;padding:10px}
+ .learning-path-node{width:33px;height:33px;flex-basis:33px}
+ .learning-path-text strong{font-size:11.2px}
+ .learning-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .learning-tool{min-height:146px}
+ .learning-level-picker{display:block}
+ .learning-level-picker .study-level-tabs{justify-content:flex-start;margin-top:15px}
+}
+@media(max-width:840px){
+ .learning-greeting{align-items:flex-start}
+ .learning-greeting h1{font-size:31px}
+ .learning-current-level{padding:9px 10px;gap:9px}
+ .learning-current-level>.icon{display:none}
+ .learning-current-level>span{min-width:65px}
+ .learning-primary-grid{grid-template-columns:1fr}
+ .learning-next-lesson{min-height:260px}
+ .learning-next-copy{width:68%;min-height:250px}
+ .learning-next-mascot{width:40%;right:0;max-height:250px}
+ .learning-srs{
+  min-height:0;padding:20px 23px;
+  display:grid;grid-template-columns:1fr auto;grid-template-areas:
+    "top top" "num btn" "title btn" "copy btn";
+  align-items:start;gap:1px 18px;
+ }
+ .learning-srs-top{grid-area:top}
+ .learning-srs-number{grid-area:num;font-size:42px;margin-top:8px}
+ .learning-srs h2{grid-area:title}
+ .learning-srs p{grid-area:copy;margin:2px 0 0}
+ .app-shell .learning-srs-button{
+  grid-area:btn;align-self:end;width:auto;min-width:190px;
+  margin-top:0;white-space:normal;
+ }
+ .learning-roadmap .learning-lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .app-shell .sidebar .brand.learning-brand{
+  min-height:83px;justify-content:flex-start;padding:19px 18px;
+ }
+ .app-shell .sidebar .brand.learning-brand>span{display:flex}
+ .app-shell .sidebar .nav-label{
+  display:block;font-size:9.5px;letter-spacing:.9px;padding:16px 11px 7px;
+ }
+ .app-shell .sidebar .nav{gap:3px;padding:12px}
+ .app-shell .sidebar .nav-item{justify-content:flex-start;min-height:43px}
+ .app-shell .sidebar .nav-item .icon{width:19px;height:19px;flex-basis:19px}
+ .app-shell .container{padding-top:17px;padding-bottom:49px}
+ .app-shell .topbar-location-label{display:block}
+ .learning-home{gap:13px}
+ .learning-greeting{align-items:flex-start;flex-direction:column;gap:13px;padding:0}
+ .learning-greeting h1{font-size:clamp(27px,7.8vw,35px);margin:6px 0}
+ .learning-greeting p{font-size:11.5px;max-width:480px}
+ .learning-eyebrow{font-size:9.2px;letter-spacing:.8px}
+ .learning-current-level{
+  width:100%;min-height:50px;padding:9px 12px;
+  display:flex;gap:10px;
+ }
+ .learning-current-level>.icon{display:block}
+ .learning-current-level>span{flex:1}
+ .learning-current-level .btn{margin-left:auto}
+ .learning-trial{margin-top:0;padding:9px 11px;font-size:10px;align-items:flex-start}
+ .learning-trial .icon{margin-top:2px}
+ .learning-primary-grid{grid-template-columns:1fr;gap:11px}
+ .learning-next-lesson{min-height:285px;border-radius:17px}
+ .learning-next-copy{width:76%;min-height:282px;padding:20px 0 18px 17px}
+ .learning-lesson-head{margin-bottom:12px}
+ .learning-lesson-index{font-size:9.2px}
+ .learning-lesson-head .learning-label{font-size:9px}
+ .learning-next-copy h2{font-size:21px;line-height:1.32}
+ .learning-next-copy>p{font-size:10.5px;line-height:1.7;margin-bottom:17px}
+ .learning-lesson-progress{margin-bottom:13px}
+ .learning-lesson-progress>div:first-child{font-size:9px}
+ .learning-lesson-actions{gap:7px}
+ .app-shell .learning-cta-primary,.app-shell .learning-cta-secondary{
+  min-height:38px;padding:7px 10px;font-size:10px;
+ }
+ .learning-next-mascot{
+  width:43%;right:-28px;bottom:7px;max-height:190px;
+  opacity:.91;
+ }
+ .learning-srs{
+  display:flex;align-items:flex-start;flex-direction:column;
+  min-height:228px;padding:19px 21px;border-radius:17px;
+ }
+ .learning-srs-number{font-size:41px;margin-top:9px}
+ .learning-srs h2{font-size:15px}
+ .learning-srs p{font-size:10.8px;margin:2px 0 14px}
+ .app-shell .learning-srs-button{
+  align-self:stretch;min-width:0;width:100%;
+  min-height:40px;margin-top:auto;font-size:10.5px;
+ }
+ .learning-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .learning-stat{min-height:98px;padding:13px 11px;gap:10px}
+ .learning-stat-symbol{flex:0 0 30px;width:30px;height:30px;border-radius:9px}
+ .learning-stat-symbol .icon{width:17px;height:17px}
+ .learning-stat small{font-size:8.6px}
+ .learning-stat strong{font-size:23px}
+ .learning-stat sub{font-size:11px}
+ .learning-stat em{font-size:9px}
+ .learning-secondary-grid{grid-template-columns:1fr;gap:11px}
+ .learning-today,.learning-path-preview{padding:18px 17px}
+ .learning-section-top h2{font-size:16px}
+ .learning-task-badge{padding:5px 7px;font-size:9.5px}
+ .learning-task{min-height:50px;gap:9px;padding:8px 3px}
+ .learning-task-body strong{font-size:10.8px}
+ .learning-path-steps{display:flex;flex-direction:column;gap:7px}
+ .learning-path-step{min-height:65px;padding:9px 11px}
+ .learning-path-text strong{font-size:11px}
+ .learning-tool-section .learning-section-top{margin-bottom:12px}
+ .learning-tool-note{display:none}
+ .learning-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .learning-tool{min-height:163px;padding:14px 12px}
+ .learning-tool-icon{width:36px;height:36px;flex-basis:36px;border-radius:11px}
+ .learning-tool-icon .icon{width:19px;height:19px}
+ .learning-tool strong{font-size:11px}
+ .learning-tool small{font-size:9.3px;line-height:1.55}
+ .learning-tool-go{top:20px;right:11px}
+ .learning-footer-promo{padding:13px;gap:9px;flex-wrap:wrap}
+ .learning-footer-promo>div:first-child{flex:1 1 170px}
+ .learning-footer-promo .btn{margin-left:auto}
+ .learning-roadmap{gap:13px}
+ .learning-route-head h1{font-size:27px}
+ .learning-route-head p{font-size:11.6px}
+ .learning-level-picker{padding:18px 16px}
+ .learning-level-picker .study-level-tabs{gap:7px;margin-top:12px}
+ .learning-level-picker .study-level-tab{min-width:52px;min-height:38px;font-size:10.5px;padding:7px 9px}
+ .learning-route-summary{padding:19px 18px;gap:10px}
+ .learning-route-summary h2{font-size:27px}
+ .learning-route-summary h2 small{font-size:11px}
+ .learning-route-summary p{font-size:10.7px;line-height:1.7}
+ .learning-route-summary-aside{min-width:87px;padding-left:12px}
+ .learning-route-summary-aside>.icon{width:22px;height:22px}
+ .learning-route-summary-aside strong{font-size:24px}
+ .learning-route-summary-aside small{font-size:9px}
+ .learning-roadmap-legend{gap:12px;font-size:10px}
+ .learning-roadmap .learning-lesson-grid{grid-template-columns:1fr;gap:11px}
+ .learning-lesson-tile{min-height:218px;padding:18px}
+ .learning-lesson-tile h3{font-size:15px}
+ .learning-lesson-tile p{font-size:11px}
+ .learning-route-note{padding:12px;font-size:10.5px}
+ .learning-route-note p{font-size:10.5px}
+ .app-shell .mobilenav button{font-size:9.3px}
+}
+@media(max-width:390px){
+ .learning-greeting h1{font-size:27px}
+ .learning-next-copy{width:83%;padding-left:14px}
+ .learning-next-mascot{
+  width:42%;right:-35px;max-height:165px;opacity:.77;
+ }
+ .learning-next-copy h2{font-size:20px}
+ .learning-next-copy>p{font-size:10px}
+ .learning-lesson-head .learning-label{font-size:8.4px}
+ .learning-next-lesson{min-height:290px}
+ .learning-next-copy{min-height:287px}
+ .learning-stat{gap:7px;padding:11px 9px}
+ .learning-stat-symbol{flex:0 0 27px;width:27px;height:27px}
+ .learning-stat-symbol .icon{width:15px;height:15px}
+ .learning-stat strong{font-size:21px}
+ .learning-tool{padding:13px 11px}
+ .learning-lesson-actions{display:flex;flex-direction:column;align-items:flex-start}
+ .learning-lesson-actions .btn{min-height:36px;font-size:9.7px}
+ .learning-route-summary{display:block}
+ .learning-route-summary-aside{
+  display:none;
+ }
+ .learning-lesson-index{letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .learning-tool,.learning-task,.learning-path-step{transition:none!important}
+ .learning-tool:hover{transform:none!important}
+}

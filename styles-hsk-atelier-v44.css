@@ -1148,3 +1148,10 @@ button{touch-action:manipulation}
  }
  .app-shell .hsk-page-enter > :first-child{animation:none!important}
 }
+
+
+/* QA correction: menu toggle is a mobile control, not a desktop header icon. */
+.app-shell .topbar .mobile-menu{display:none}
+@media(max-width:680px){
+ .app-shell .topbar .mobile-menu{display:grid}
+}

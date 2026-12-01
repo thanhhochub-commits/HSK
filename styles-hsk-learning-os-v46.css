@@ -1966,3 +1966,24 @@ body,.app-shell,.app-shell .main{background:var(--atelier-bg)}
  .learning-tool,.learning-task,.learning-path-step{transition:none!important}
  .learning-tool:hover{transform:none!important}
 }
+
+
+/* V46b real-screenshot polish: the panda is kept fully inside the card,
+   and 320px browsers get a readable page title without a clipped breadcrumb. */
+@media(max-width:680px){
+ .learning-next-mascot{
+  right:6px;bottom:10px;width:40%;
+  max-width:158px;max-height:155px;opacity:.92;
+ }
+}
+@media(max-width:390px){
+ .learning-next-mascot{
+  right:7px;bottom:10px;width:39%;
+  max-width:149px;max-height:155px;opacity:.92;
+ }
+}
+@media(max-width:360px){
+ .app-shell .topbar-location-label{display:none}
+ .app-shell .topbar-location strong{max-width:125px}
+ .learning-next-mascot{width:37%;right:6px;max-height:128px}
+}

@@ -1,0 +1,37 @@
+name: Cloudflare Pages | Validate HSK Panda V45b
+on:
+  push:
+    branches:
+      - cloudflare-prep-20261201
+  pull_request:
+    paths:
+      - tools/build-cloudflare-pages.mjs
+      - tools/verify-cloudflare-pages.mjs
+      - .github/workflows/cloudflare-pages-check.yml
+      - CLOUDFLARE_DEPLOY.md
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-static-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out HSK Panda
+        uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Create isolated Cloudflare site
+        run: node tools/build-cloudflare-pages.mjs
+      - name: Check layout assets and payment safety
+        run: node tools/verify-cloudflare-pages.mjs
+      - name: Publish deployable site artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsk-panda-v45b-cloudflare-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 10

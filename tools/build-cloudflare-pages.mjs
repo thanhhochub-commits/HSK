@@ -1,0 +1,74 @@
+/**
+ * HSK Panda V45b -> Cloudflare Pages. No runtime dependencies.
+ * Pages build command: node tools/build-cloudflare-pages.mjs
+ * Pages output directory: dist
+ * Excludes server functions, SQL, Github workflows, tools and design documents.
+ */
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const output=path.join(root,"dist");
+const allowed=new Set([".html",".js",".css",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".woff",".woff2",".json"]);
+const queue=["index.html"],seen=new Set(),missing=new Set(),published=[];
+const htmlRefs=/(?:src|href)\s*=\s*["']([^"']+)["']/g;
+const cssRefs=/url\(\s*["']?([^)'"]+)["']?\s*\)/g;
+const fileRefs=/(?:^|[^A-Za-z0-9_./:-])((?:\.\/)?[A-Za-z0-9_./-]+\.(?:svg|png|jpe?g|webp|gif|ico|woff2?|css|js)(?:\?[A-Za-z0-9_.=-]+)?)/g;
+
+function localName(value){
+  if(!value||/^(?:https?:|data:|blob:|mailto:|tel:|#|\/\/)/i.test(value))return null;
+  const pathname=value.split(/[?#]/,1)[0].replace(/^\/+/,"");
+  const name=path.posix.normalize(pathname);
+  if(name==="."||name.startsWith("../")||name.includes("/../")||name.startsWith(".")||name.includes("\\")||name.includes(":"))return null;
+  if(!allowed.has(path.posix.extname(name).toLowerCase()))return null;
+  if(/^(?:supabase|tools|\.github)\//.test(name))return null;
+  return name;
+}
+function enqueue(value,required=false){
+  const file=localName(value);
+  if(!file){
+    if(required&&!/^(?:https?:|data:|mailto:|tel:|#|\/\/)/i.test(value||""))throw Error("Unsafe local reference: "+value);
+    return;
+  }
+  if(!seen.has(file)&&!queue.includes(file))queue.push(file);
+}
+function scan(file,text){
+  if(file.endsWith(".html"))for(const m of text.matchAll(htmlRefs))enqueue(m[1],true);
+  if(file.endsWith(".css"))for(const m of text.matchAll(cssRefs))enqueue(m[1]);
+  if(/\.(?:js|css)$/.test(file))for(const m of text.matchAll(fileRefs))enqueue(m[1]);
+}
+await fs.rm(output,{recursive:true,force:true});
+await fs.mkdir(output,{recursive:true});
+while(queue.length){
+  const file=queue.shift();
+  if(seen.has(file))continue;
+  seen.add(file);
+  if(seen.size>250)throw Error("Refusing to publish more than 250 assets");
+  let bytes;
+  try{bytes=await fs.readFile(path.join(root,file));}
+  catch(e){if(e.code==="ENOENT"){missing.add(file);continue;}throw e;}
+  const target=path.resolve(output,file);
+  if(!target.startsWith(output+path.sep))throw Error("Out-of-root path: "+file);
+  await fs.mkdir(path.dirname(target),{recursive:true});
+  await fs.writeFile(target,bytes);
+  published.push(file);
+  if(/\.(?:html|css|js)$/.test(file))scan(file,bytes.toString("utf8"));
+}
+if(missing.size)throw Error("Missing site assets: "+[...missing].join(", "));
+for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","hsk-panda-tutor-v45.js","hsk-billing-v18-1.js","hsk-atelier-hero-v44.svg"]){
+  if(!seen.has(file))throw Error("Essential V45b asset missing: "+file);
+}
+const html=await fs.readFile(path.join(output,"index.html"),"utf8");
+if(!html.includes("hsk-panda-ai-v45b-20261201"))throw Error("This builder only deploys the restored V45b product");
+if(html.includes("app-hsk-billing-v22-8.js"))throw Error("Refusing to publish V46 redesign");
+await fs.writeFile(path.join(output,"_headers"),[
+ "/*",
+ "  X-Content-Type-Options: nosniff",
+ "  Referrer-Policy: strict-origin-when-cross-origin",
+ "  X-Frame-Options: DENY",
+ "  Permissions-Policy: camera=(), geolocation=(), microphone=(self)",
+ "",
+].join("\n"));
+console.log("Cloudflare package:",published.length,"website assets in dist/");
+console.log("Release: HSK Panda V45b. Original billing configuration unchanged.");

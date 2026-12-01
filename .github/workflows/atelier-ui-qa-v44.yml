@@ -1,10 +1,13 @@
-name: Atelier V44 responsive UI audit
+name: HSK Panda Atelier and AI Tutor quality gate
 on:
   push:
     branches: [main]
     paths:
       - index.html
       - tools/atelier-qa-v44.cjs
+      - app-hsk-billing-v22-7.js
+      - hsk-panda-tutor-v45.js
+      - styles-hsk-panda-ai-v45.css
       - .github/workflows/atelier-ui-qa-v44.yml
   workflow_dispatch:
 permissions:
@@ -26,7 +29,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: atelier-v44-audit
+          name: hsk-panda-ai-ui-audit
           path: artifacts/atelier-v44/
           if-no-files-found: warn
           retention-days: 7

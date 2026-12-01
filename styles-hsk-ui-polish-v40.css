@@ -1,0 +1,158 @@
+/* HSK Panda V40: calm, consistent UI refinements.
+ * Design references: Astryx accessible UI patterns, Lucian's short transform
+ * transitions, and Craft Anything's responsive comparison workflow.
+ * No third-party runtime or animation library. Existing page logic unchanged.
+ */
+:root{
+ --hsk-ui-fast:150ms;
+ --hsk-ui-normal:190ms;
+ --hsk-ui-ease:cubic-bezier(.2,.72,.25,1);
+ --hsk-ui-ring:0 0 0 3px rgba(23,147,101,.17);
+}
+html{scroll-behavior:auto}
+body{
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+.app-shell,.app-shell .main,.app-shell .container,
+.app-shell .panel,.app-shell .toolbar,.app-shell .search-wrap{
+ min-width:0;
+}
+.app-shell .container{overflow-wrap:break-word;}
+.app-shell .sidebar{overscroll-behavior:contain;scrollbar-width:thin;}
+.app-shell .topbar{
+ background:rgba(255,255,255,.96);
+ border-bottom-color:#e7eee9;
+}
+.app-shell .panel{
+ box-shadow:0 5px 22px rgba(13,61,46,.045),0 1px 4px rgba(13,61,46,.035);
+ border-color:#e4ede7;
+}
+.app-shell .nav-item{
+ transition:background-color var(--hsk-ui-fast) ease,
+            color var(--hsk-ui-fast) ease,
+            box-shadow var(--hsk-ui-fast) ease;
+}
+.app-shell .nav-item.active,
+.app-shell .sidebar .nav-item[data-to="pro"].active{
+ background:#0b8362;
+ box-shadow:none;
+ color:#fff;
+}
+.app-shell .btn{
+ filter:none;
+ transform:none;
+ transition:background-color var(--hsk-ui-fast) ease,
+            border-color var(--hsk-ui-fast) ease,
+            box-shadow var(--hsk-ui-fast) ease,
+            color var(--hsk-ui-fast) ease;
+}
+.app-shell .btn:hover{filter:none;transform:none}
+.app-shell .btn:active:not(:disabled){filter:none;transform:none}
+.app-shell .icon-btn,
+.app-shell .small-link,
+.app-shell .tabs .tab,
+.app-shell .answer,
+.app-shell .match-card,
+.app-shell .lesson-card,
+.app-shell .word-card,
+.app-shell .grammar-card{
+ transition:border-color var(--hsk-ui-fast) ease,
+            background-color var(--hsk-ui-fast) ease,
+            color var(--hsk-ui-fast) ease,
+            box-shadow var(--hsk-ui-fast) ease;
+}
+.app-shell .word-card:hover{transform:none;}
+.app-shell .match-card.selected{transform:none;}
+.app-shell :is(.nav-item,.btn,.icon-btn,.small-link,.tabs .tab,.answer,.field,.road-stop,.match-card,.lesson-card,.word-card,.mobilenav button):focus-visible{
+ outline:2px solid #168e69;
+ outline-offset:3px;
+ box-shadow:var(--hsk-ui-ring);
+}
+.app-shell .field:focus-visible{outline:0;box-shadow:var(--hsk-ui-ring)}
+.app-shell .field:focus{box-shadow:var(--hsk-ui-ring)}
+.app-shell .answer{box-shadow:none}
+.app-shell .answer:hover:not(:disabled){
+ border-color:#92cfb0;
+ background:#f7fcf9;
+}
+.app-shell .answer.selected{background:#e9f7ee}
+.app-shell .answer.correct,.app-shell .answer.wrong{
+ transition:none!important;
+}
+.app-shell .flash-central:not(.hsk-v39-card){box-shadow:0 5px 23px rgba(13,61,46,.06);}
+.app-shell .flash-central:focus-visible{
+ outline:2px solid #188e69;
+ outline-offset:3px;
+}
+.app-shell .speaking-box .mic-circle.active{
+ animation:none;
+ box-shadow:0 0 0 4px rgba(218,120,51,.13);
+}
+/* Animate only the page heading and opening section when the actual route
+   changes. Never replay a full-page animation on quiz answers or flash flips. */
+.hsk-page-enter > :first-child:not(.flash-layout){
+ animation:hsk-v40-enter var(--hsk-ui-normal) var(--hsk-ui-ease) both;
+}
+.hsk-page-enter > .page-head{
+ animation:hsk-v40-enter var(--hsk-ui-normal) var(--hsk-ui-ease) both;
+}
+@keyframes hsk-v40-enter{
+ from{opacity:.60;transform:translate3d(0,5px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(hover:hover) and (pointer:fine){
+ .app-shell .nav-item:hover:not(.active){background:#f1f8f4}
+ .app-shell .word-card:hover,
+ .app-shell .lesson-card:hover,
+ .app-shell .grammar-card:hover{
+  border-color:#b9dfc9;
+  box-shadow:0 6px 20px rgba(13,61,46,.055);
+ }
+}
+@media(max-width:970px){
+ .app-shell .sidebar .nav-item.active{box-shadow:none}
+}
+@media(max-width:680px){
+ .app-shell{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px))}
+ .app-shell .container{
+  padding-left:max(14px,env(safe-area-inset-left,0px));
+  padding-right:max(14px,env(safe-area-inset-right,0px));
+ }
+ .app-shell .sidebar{
+  transition:transform 210ms var(--hsk-ui-ease);
+  box-shadow:0 12px 38px rgba(18,65,45,.13);
+ }
+ .app-shell .mobilenav{
+  background:rgba(255,255,255,.97);
+  border-top-color:#e3ebe5;
+  box-shadow:0 -3px 18px rgba(14,64,42,.045);
+ }
+ .app-shell .mobilenav button{
+  min-height:45px;
+  transition:color var(--hsk-ui-fast) ease,background-color var(--hsk-ui-fast) ease;
+ }
+ .app-shell .mobilenav button.active{color:#0b805f}
+ .app-shell .topbar{background:rgba(255,255,255,.96)}
+ .app-shell .vocab-grid,.app-shell .grammar-grid{gap:11px}
+ .app-shell .quiz-question{scroll-margin-top:75px}
+ .app-shell .btn{touch-action:manipulation}
+}
+@media(hover:none){
+ .app-shell .btn:hover,
+ .app-shell .word-card:hover,
+ .app-shell .match-card:hover{
+  transform:none;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .hsk-page-enter > :first-child,.hsk-page-enter > .page-head{
+  animation:none!important;
+ }
+ .app-shell .nav-item,.app-shell .btn,.app-shell .icon-btn,
+ .app-shell .small-link,.app-shell .tabs .tab,.app-shell .answer,
+ .app-shell .field,.app-shell .match-card,.app-shell .lesson-card,
+ .app-shell .word-card,.app-shell .grammar-card,.app-shell .sidebar,
+ .app-shell .mobilenav button{transition:none!important}
+}

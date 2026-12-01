@@ -87,6 +87,8 @@ async function run(){
     await page.locator('[data-ai-action="quiz-start"]').click();
     const quizOpts=await page.locator(".ai-option").count();
     if(quizOpts!==4)fails.push({label:"tutor-quiz",error:"Quiz does not offer exactly four choices"});
+    const meanings=await page.locator(".ai-option").allInnerTexts();
+    if(new Set(meanings.map(x=>x.trim())).size!==meanings.length)fails.push({label:"tutor-quiz-unique",error:"Multiple-choice answers contain duplicate meanings"});
     else{
      await page.locator(".ai-option").first().click();
      if(await page.locator(".ai-result-inline").count()!==1)fails.push({label:"tutor-quiz-feedback",error:"Quiz feedback is missing"});

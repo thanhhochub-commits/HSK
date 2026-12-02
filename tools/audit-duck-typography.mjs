@@ -15,7 +15,7 @@ let browser;
 try{
  browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox"]});
  await mkdir("audit-screenshots",{recursive:true});
- for(const width of [390,1366]){
+ for(const width of [390,768,1366]){
   const p=await browser.newPage({viewport:{width,height:844}});
   const errors=[];p.on("pageerror",e=>errors.push(String(e)));
   // Offline fallback pass; the separate CDP pass below allows only font hosts.
@@ -25,7 +25,7 @@ try{
    await p.evaluate(r=>location.hash=r,route);await p.waitForTimeout(100);
    const data=await p.evaluate(()=>{
     const container=document.querySelector(".container"),out=[];
-    const rules=[[".page-head h1",innerWidth<=680?26:32,800],[".section-head h2",innerWidth<=680?18:20,700],[".study-step h3",16,700],[".task-copy strong",13,700],[".task-copy small",12,null],[".word-pinyin",14,500],[".flash-central .hanzi",null,600]];
+    const rules=[[".page-head h1",innerWidth<=680?26:32,800],[".section-head h2",innerWidth<=680?18:20,700],[".study-step h3",16,700],[".task-copy strong",13,700],[".task-copy small",12,null],[".word-pinyin",14,500],[".flash-central .hanzi",null,600],[".stat-card em",12,null],[".trial-strip b",12,null],[".study-pill",12,600],[".home-methods .method-chip",13,600],[".focus-tile .focus-description",13,null]];
     for(const [selector,size,weight] of rules)for(const el of container.querySelectorAll(selector)){if(!el.getClientRects().length)continue;const s=getComputedStyle(el);out.push({selector,size:parseFloat(s.fontSize),weight:Number(s.fontWeight),family:s.fontFamily,expectedSize:size,expectedWeight:weight,text:el.textContent.slice(0,100)});}
     const tiny=Array.from(container.querySelectorAll("p,small,label,button,span,strong")).filter(e=>e.getClientRects().length&&e.childElementCount===0&&e.textContent.trim().length>1&&parseFloat(getComputedStyle(e).fontSize)<11).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.trim().slice(0,80),size:getComputedStyle(e).fontSize})).slice(0,30);
     return {out,tiny,overflow:document.documentElement.scrollWidth>innerWidth+2,title:container.querySelector("h1")?.textContent};
@@ -33,6 +33,7 @@ try{
    for(const x of data.out)if(x.expectedSize!==null&&x.size!==x.expectedSize||x.expectedWeight!==null&&x.weight!==x.expectedWeight)failures.push({width,route,...x});
    if(data.overflow)failures.push({width,route,type:"overflow"});
    if(!data.title||data.title.includes("\uFFFD"))failures.push({width,route,type:"title"});
+   if(["home","roadmap","vocab","flashcards","grammar","exam","tutor","checkout"].includes(route))await p.screenshot({path:"audit-screenshots/design711-"+width+"-"+route+".png",fullPage:true});
    results.push({width,route,...data});console.log("TYPE",width,route,JSON.stringify({roles:data.out.length,tiny:data.tiny.length,overflow:data.overflow}));
   }
   assert.deepEqual(errors,[]);await p.close();
@@ -42,7 +43,7 @@ try{
  await page.goto(base,{waitUntil:"domcontentloaded"});await page.locator(".app-shell .container").waitFor();
  await page.evaluate(async()=>{
   const root=document.createElement("div");root.id="type-probe";root.style.cssText="padding:24px;background:#fffdf9;color:#49252d";
-  const samples=[["vi","Tiếng Việt: Nguyễn, học tiếng Trung, ẵ ễ ộ ự","--hsk-ui-font"],["han","汉语学习：你好，考试，读写","--hsk-han-font"],["pinyin","nǐ hǎo, lǜ, xuéxí, zhōngwén","--hsk-pinyin-font"]];
+  const samples=[["vi","Tiếng Việt: Nguyễn, học tiếng Trung, ẵ ễ ộ ự","--hsk-ui-font"],["han","汉语学习：你好，考试，读写","--hsk-han-font"],["pinyin","ā á ǎ à ē é ě è ī í ǐ ì ō ó ǒ ò ū ú ǔ ù ǖ ǘ ǚ ǜ nǐ hǎo, lǜ, xuéxí, zhōngwén","--hsk-pinyin-font"]];
   for(const [id,txt,variable] of samples){const e=document.createElement("p");e.id="probe-"+id;e.lang=id==="han"?"zh-CN":"vi";e.style.cssText="font-size:24px;line-height:1.7;font-weight:600;font-family:var("+variable+")";e.textContent=txt;root.append(e);}
   document.body.prepend(root);
   await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,12000))]);
@@ -50,7 +51,7 @@ try{
  const cdp=await page.context().newCDPSession(page);await cdp.send("DOM.enable");await cdp.send("CSS.enable");const {root:doc}=await cdp.send("DOM.getDocument");
  for(const id of ["vi","han","pinyin"]){const {nodeId}=await cdp.send("DOM.querySelector",{nodeId:doc.nodeId,selector:"#probe-"+id});const res=await cdp.send("CSS.getPlatformFontsForNode",{nodeId});fonts.push({id,fonts:res.fonts});}
  await page.locator("#type-probe").screenshot({path:"audit-screenshots/typography-font-probe.png"});
- const actual=fonts.map(x=>({id:x.id,primary:x.fonts.some(f=>f.isCustomFont&&new RegExp(x.id==="han"?"Noto Sans SC|NotoSansSC":"Be Vietnam Pro|BeVietnamPro","i").test(f.familyName+" "+f.postScriptName)),fonts:x.fonts}));
+ const actual=fonts.map(x=>({id:x.id,primary:x.fonts.some(f=>f.isCustomFont&&new RegExp(x.id==="han"?"Noto Sans SC|NotoSansSC":x.id==="pinyin"?"Noto Sans|NotoSans":"Be Vietnam Pro|BeVietnamPro","i").test(f.familyName+" "+f.postScriptName)),fonts:x.fonts}));
  console.log("TYPE_ACTUAL_FONTS",JSON.stringify(actual));
  console.log("TYPE_RESULT",JSON.stringify({routes:results.length,failures:failures.length,tiny:results.reduce((n,r)=>n+r.tiny.length,0),primary:actual.filter(x=>x.primary).length}));
  await writeFile("audit-screenshots/typography-report.json",JSON.stringify({results,failures,actual},null,2));

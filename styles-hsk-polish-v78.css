@@ -107,3 +107,59 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .app-shell .container .focus-description{font-size:13px}
 }
 @media(max-width:360px){.app-shell .container .exam-levels .btn,.app-shell .container .study-level-tab{padding-inline:4px}}
+
+/* V7.11: shared design foundations and component states.
+   See docs/HSK-DUCK-DESIGN.md. Keep subject-specific and exam geometry intact. */
+:root {
+ --hsk-space-1:4px;--hsk-space-2:8px;--hsk-space-3:12px;--hsk-space-4:16px;--hsk-space-5:20px;--hsk-space-6:24px;--hsk-space-8:32px;
+ --hsk-radius-control:10px;--hsk-radius-card:18px;
+ --hsk-line:#e4d4bd;--hsk-wash:#f8e8e8;--hsk-hover:#fff2df;
+ --hsk-motion-fast:140ms;--hsk-motion-standard:200ms;--hsk-ease:cubic-bezier(.2,.65,.3,1);
+ --hsk-pinyin-font:"Noto Sans","Be Vietnam Pro","Segoe UI",Arial,"Noto Sans SC",sans-serif;
+}
+.app-shell .container :is(.panel,.study-step,.word-card,.grammar-card,.exam-card){border-radius:var(--hsk-radius-card)}
+.app-shell .container :is(.btn,.small-link,.answer,.study-level-tab,.exam-number,.method-chip){border-radius:var(--hsk-radius-control)}
+/* Legible semantic labels, without scaling Hanzi, icons, timers or the PDF canvases. */
+.app-shell .container :is(.pill,.badge,.study-pill,.study-selector-btn small,.study-level-summary>div:first-child>span,.tabs .tab,.progress-label,.progress-row b,.progress-bottom small,.stat-card em,.focus-bottom,.home-task-count,.home-eyebrow,.home-caption-note,.trial-strip,.trial-strip b,.road-stop b,.road-stop span,.task,.task b,.method-strip .method-intro small,.method-item b,.method-item small,.skill-item b,.skill-item span,.ranking-item b,.ranking-item .xp,.notice,.tab-note,.pay-bank-head small,.pay-info b,.pay-line b,.pay-feature,.pro-checks,.ai-summary span,.ai-dict-row small,.ai-result-kicker,.ai-alert,.ai-quiz-header p,.ai-input-footer,.ai-result-inline){font-size:12px;line-height:1.6;letter-spacing:normal}
+.app-shell .container :is(.pill,.badge,.study-pill,.progress-label,.focus-bottom,.home-task-count,.home-eyebrow){font-weight:600}
+.app-shell .container :is(.lesson-card p,.roadmap-step p,.level-card p,.pro-plan p,.pro-hero p,.ai-result p,.ai-model-card p,.home-premium p){font-size:14px;line-height:1.65}
+.app-shell .footer{font-size:12px;line-height:1.6}
+.app-shell .container .home-methods .method-chip{font-size:13px;line-height:1.5;font-weight:600}
+.app-shell .container .welcome-meta small{font-weight:400}
+.app-shell .container .welcome-meta b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.app-shell .container .welcome.atelier-welcome{gap:var(--hsk-space-6);padding:clamp(24px,3vw,40px);border-color:#d9b779;box-shadow:0 3px 12px rgba(73,37,45,.035)}
+.app-shell .container .welcome h1{font-size:clamp(32px,3.7vw,49px);line-height:1.22;margin-block:14px}
+.app-shell .container .welcome-copy>p{font-size:14px;line-height:1.75;max-width:52ch}
+.app-shell .container .welcome-actions{gap:var(--hsk-space-3)}
+.app-shell .container .welcome-visual{min-width:0}
+.app-shell .container .welcome-visual img{max-width:100%;object-fit:contain}
+.app-shell .container .home-main-grid,.app-shell .container .home-bottom-grid{gap:var(--hsk-space-5);align-items:start}
+.app-shell .container .home-learning,.app-shell .container .home-tasks,.app-shell .container .home-methods{padding:var(--hsk-space-6)}
+.app-shell .container .focus-tile{min-height:226px;padding:var(--hsk-space-5);border-radius:14px}
+.app-shell .container .focus-tile .focus-description{font-size:13px;line-height:1.65}
+.app-shell .container .focus-tile::after{opacity:.6}
+.app-shell .container .home-task{min-height:52px;gap:var(--hsk-space-3);padding:9px 8px;border-bottom-color:#eee4d6}
+.app-shell .container .home-task:hover:not(.done){background:var(--hsk-hover)}
+.app-shell .container .home-task.done{background:#fbefed}
+.app-shell .container .home-task.done .task-copy strong{color:var(--hsk-wine);text-decoration-color:var(--hsk-wine)}
+.app-shell .container .home-task.done .task-check{background:var(--hsk-wine);border-color:var(--hsk-wine);color:#fff}
+.app-shell .container .progress-row b,.app-shell .container .home-task-count,.app-shell .container .exam-number,.app-shell .container .flash-count{font-variant-numeric:tabular-nums}
+.app-shell .container :is(.btn,.answer,.method-chip,.small-link,.study-level-tab,.exam-number):not(:disabled){transition:background-color var(--hsk-motion-fast) var(--hsk-ease),border-color var(--hsk-motion-fast) var(--hsk-ease),box-shadow var(--hsk-motion-fast) var(--hsk-ease)}
+.app-shell .container :is(.btn,.answer,.method-chip,.small-link,.study-level-tab,.exam-number):not(:disabled):active{box-shadow:inset 0 0 0 2px #7b173225}
+.app-shell .container :is(.btn,.answer):disabled{cursor:not-allowed}
+.app-shell .container :is(.flash-central .pinyin,.word-pinyin,.study-word-card>span,.pinyin){font-family:var(--hsk-pinyin-font)}
+@media(max-width:680px){
+ .app-shell .container .welcome.atelier-welcome{gap:12px;padding:24px 18px 14px}
+ .app-shell .container .welcome h1{font-size:clamp(28px,7.4vw,36px)}
+ .app-shell .container .home-main-grid,.app-shell .container .home-bottom-grid{gap:var(--hsk-space-3)}
+ .app-shell .container .home-learning,.app-shell .container .home-tasks,.app-shell .container .home-methods{padding:var(--hsk-space-4)}
+ .app-shell .container .focus-tile{min-height:200px;padding:var(--hsk-space-4)}
+ .app-shell .container .focus-tile .focus-description{font-size:13px}
+}
+@media(max-width:360px){
+ .app-shell .container .focus-grid{grid-template-columns:1fr}
+ .app-shell .container .focus-tile{min-height:180px}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-shell .container :is(.btn,.answer,.method-chip,.small-link,.study-level-tab,.exam-number,.focus-tile){transition:none!important;animation:none!important}
+}

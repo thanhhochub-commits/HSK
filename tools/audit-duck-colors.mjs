@@ -38,7 +38,7 @@ try{
   for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
   await page.evaluate(()=>location.hash="flashcards");await page.locator(".flash-central").click();await inspect("flash-flipped");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
-  await page.evaluate(()=>location.hash="exam");await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await inspect("exam-running");
+  await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card h2").nth(1).textContent(),"Đề 02");await page.locator('.exam-levels [data-id="2"]').click();assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");await page.locator('.exam-levels [data-id="1"]').click();await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await inspect("exam-running");assert.match(await page.locator(".container h1").textContent(),/HSK 1 · Đề 01/);
   const before=await page.locator(".exam-paper h2").textContent();
   const frame=await page.locator(".exam-pdf-frame").elementHandle();assert.match(await frame.getAttribute("src"),/drive\.google\.com\/file\/d\/.*\/preview$/);assert.equal(await page.locator(".exam-audio-frame").count(),1);
   await page.locator('[data-action="examJump"][data-id="5"]').click();assert.deepEqual(await page.locator('[data-action="examPick"]').allTextContents(),["A","B","C"]);assert.ok(await frame.evaluate(el=>el.isConnected),"PDF preview must persist during question changes");await page.locator('[data-action="examJump"][data-id="0"]').click();
@@ -46,7 +46,7 @@ try{
   await page.locator('[data-action="examJump"][data-id="2"]').click();
   assert.match(await page.locator(".exam-paper h2").textContent(),/3/);
   await page.locator('[data-action="prevExam"]').click();
-  await page.evaluate(()=>{window.__examConfirmCalls=[];window.confirm=msg=>{window.__examConfirmCalls.push(msg);return true;};});await page.locator('[data-action="finishExam"]').click();await page.locator(".quiz-result").waitFor();await inspect("exam-result-real");
+  await page.evaluate(()=>{window.__examConfirmCalls=[];window.confirm=msg=>{window.__examConfirmCalls.push(msg);return true;};});await page.locator('[data-action="finishExam"]').click();await page.locator(".quiz-result").waitFor();await inspect("exam-result-real");assert.match(await page.locator(".container h1").textContent(),/HSK 1 · Đề 01/);
   await page.locator('[data-action="startExam"]').first().click();assert.equal(await page.locator(".exam-paper h2").textContent(),before);
   await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();assert.equal(await page.evaluate(()=>window.__examConfirmCalls.length),2);
   await page.evaluate(()=>location.hash="tutor");await page.locator('[data-ai-action="tab"][data-tab="word"]').click();await inspect("tutor-word");

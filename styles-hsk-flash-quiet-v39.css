@@ -60,3 +60,9 @@ html.hsk-v39-no-overflow{overflow-x:clip!important}
 @media(prefers-reduced-motion:reduce){
  .flash-layout .flash-central.hsk-v39-card{transition:none!important}
 }
+
+/* V76: independent previous control and stable overlay. */
+.flash-layout .flash-back-row{display:flex;justify-content:center;margin:6px 0 10px}
+.flash-layout .flash-back-row .flash-prev{min-height:38px;padding:8px 18px;border-radius:10px;font-size:12px}
+.flash-layout.hsk-v39-host .flash-swipe-actions,.flash-layout.hsk-v39-host .flash-back-row{pointer-events:none}
+.flash-layout .hsk-v39-viewport>.hsk-v39-card{position:absolute!important;inset:0 auto auto 0!important;max-width:none!important;margin:0!important;transform-origin:center;}

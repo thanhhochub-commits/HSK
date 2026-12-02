@@ -39,7 +39,8 @@
   var card=document.querySelector(".flash-layout > .flash-central");
   var layout=card&&card.closest(".flash-layout");
   if(!card||!layout)return false;
-  var width=card.offsetWidth,height=card.offsetHeight;
+  var rect=card.getBoundingClientRect(),host=layout.getBoundingClientRect();
+  var width=rect.width,height=rect.height;
   if(width<20||height<20)return false;
   var current=card.innerHTML;
   var next=typeof preview==="function"?preview(direction):String(preview||"");
@@ -57,8 +58,8 @@
   var viewport=document.createElement("div");
   viewport.className="hsk-v39-viewport";
   viewport.setAttribute("aria-hidden","true");
-  viewport.style.left=card.offsetLeft+"px";
-  viewport.style.top=card.offsetTop+"px";
+  viewport.style.left=(rect.left-host.left+layout.scrollLeft-layout.clientLeft)+"px";
+  viewport.style.top=(rect.top-host.top+layout.scrollTop-layout.clientTop)+"px";
   viewport.style.width=width+"px";
   viewport.style.height=height+"px";
   var back=makeCard(next,"hsk-v39-next",width,height);
@@ -88,10 +89,11 @@
   // The old card follows the finger, while the next card stays beneath it.
   // At completion the old card exits cleanly; neither card is ever resized.
   var travel=clamp(dx*.94,-s.width*1.12,s.width*1.12);
-  s.front.style.transform="translate3d("+travel.toFixed(2)+"px,0,0)";
-  s.front.style.opacity=(1-.18*smooth((p-.50)/.50)).toFixed(3);
-  s.back.style.transform="translate3d("+(-sign*12*(1-p)).toFixed(2)+"px,0,0)";
-  s.back.style.opacity=(.84+.16*smooth((p-.04)/.86)).toFixed(3);
+  var reduce=reducedMotion();
+  s.front.style.transform=reduce?"none":"translate3d("+travel.toFixed(2)+"px,0,0)";
+  s.front.style.opacity=(reduce?1-p:1-.18*smooth((p-.50)/.50)).toFixed(3);
+  s.back.style.transform=reduce?"none":"translate3d("+(-sign*s.width*.18*(1-p)).toFixed(2)+"px,0,0)";
+  s.back.style.opacity=(reduce?1:(.84+.16*smooth((p-.04)/.86))).toFixed(3);
 
   // The indicator stays in the upper corner, regardless of viewport width.
   var badge=s.badge,rect=s.card.getBoundingClientRect();
@@ -122,18 +124,19 @@
   var destination=commit?(s.direction==="left"?-s.width*1.10:s.width*1.10):0;
   var distance=Math.abs(destination-fromX)/s.width;
   var speed=Math.abs(Number(velocity)||0);
-  var duration=clamp(245*distance/(1+speed*.20),100,290);
+  var duration=clamp(340*distance/(1+speed*.20),160,390);
   if(!commit)duration=clamp(190*distance,110,210);
-  if(reducedMotion())duration=0;
+  if(reducedMotion())duration=180;
   var done=false,start=null;
   function finish(){
    if(done||scene!==s)return;
-   done=true;removeScene();
-   if(commit&&typeof callback==="function")callback();
+   done=true;var attached=s.card.isConnected;removeScene();
+   if(commit&&attached&&typeof callback==="function")callback();
   }
   if(duration===0){finish();return true;}
   function step(t){
    if(scene!==s)return;
+   if(!s.viewport.isConnected){removeScene();return;}
    if(start===null)start=t;
    var q=ease((t-start)/duration);
    paint(s,from+(to-from)*q,fromX+(destination-fromX)*q);
@@ -148,8 +151,8 @@
    if(!scene&&typeof callback==="function")callback();
    return false;
   }
-  paint(scene,.02,direction==="left"?-16:16);
-  return release(true,.55,callback);
+  paint(scene,0,0);
+  return release(true,0,callback);
  }
  function cancel(){if(scene&&scene.status==="drag")return release(false,0,null);return false;}
  window.HSKFragmentRoll={

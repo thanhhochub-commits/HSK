@@ -459,7 +459,7 @@ function flashPage(){
  var arr=flashWords(),w=arr[((flashIndex%arr.length)+arr.length)%arr.length];
  if(!w)return head("Flashcard","Chưa có từ nào.");
  return head("Flashcard & SRS","Ôn thẻ theo cấp HSK đang học. Toàn bộ Flashcard được mở miễn phí trong giai đoạn thử nghiệm.")+studyLevelsBar()
-  +'<div class="flash-layout"><div class="flash-count">Thẻ cần ôn: '+arr.length+' · '+(Math.abs(flashIndex)%arr.length+1)+' / '+arr.length+'</div>'
+  +'<div class="flash-layout"><div class="flash-count">Thẻ cần ôn: '+arr.length+' · '+(((flashIndex%arr.length)+arr.length)%arr.length+1)+' / '+arr.length+'</div>'
   +'<div class="flash-central" role="button" tabindex="0" data-action="flip" aria-label="Chạm để xem đáp án, vuốt trái để ghi nhận chưa nhớ, vuốt phải để chuyển thẻ">'
   +'<span class="flash-level badge">'+hskVocabLabel(w.level)+'</span>'
   +'<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">← Chưa nhớ</span>'
@@ -469,6 +469,7 @@ function flashPage(){
   +'<div class="hint">'+(flipped?"Chạm để ẩn đáp án":"Chạm để xem đáp án")+'</div></div>'
   +'<div class="flash-controls flash-audio">'+button(ic("audio")+" Nghe từ","speak",'data-id="'+w.id+'"',"secondary")+'</div>'
   +'<div class="flash-swipe-actions">'+button("← Chưa nhớ","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Tiếp theo →","nextflash","","flash-next")+'</div>'
+  +'<div class="flash-back-row">'+button("← Thẻ trước","prevflash","","secondary flash-prev")+'</div>'
   +'<p class="flash-swipe-help">Vuốt trái: Chưa nhớ · Vuốt phải: Tiếp theo · Chạm thẻ để xem hoặc ẩn đáp án</p>'
   +'<div class="notice">Lịch ôn được lưu trong trình duyệt. Phiên bản thử nghiệm dùng lịch đơn giản theo mức độ nhớ, chưa phải thuật toán FSRS được hiệu chuẩn từ dữ liệu cá nhân.</div></div>';
 }
@@ -673,7 +674,7 @@ var hskPreviousPage="";
 function render(){var priorSidebar=document.querySelector(".sidebar .nav"),priorSidebarScroll=priorSidebar?priorSidebar.scrollTop:0;var focused=document.activeElement,editing=focused&&/^(INPUT|TEXTAREA)$/.test(focused.tagName||"")&&focused.type!=="file"&&!!focused.id;var editingId=editing?focused.id:null,editingValue=editing?focused.value:null;var page=urlPage(),changed=page!==hskPreviousPage;hskPreviousPage=page;var html=navHtml(page)+ '<div class="main">'+topbar()+'<main class="container'+(changed?' hsk-page-enter':'')+'">'+({"home":homePage,"tutor":tutorPage,"roadmap":roadmapPage,"course-lesson":studyLessonPage,"vocab":vocabPage,"flashcards":flashPage,"listening":listenPage,"pronunciation":pronPage,"writing":writingPage,"grammar":grammarPage,"exam":examPage,"games":gamePage,"leaderboard":leaderboardPage,"progress":progressPage,"settings":settingsPage,"pro":proPage,"checkout":checkoutPage,"account":accountPage,"payment-status":paymentStatusPage,"grammar-quiz":grammarQuizPage,"exam-result":examResultPage}[page]||homePage)()+'<div class="footer"><strong>HSK Duck</strong> · Giao diện HSK Duck · Nội dung tự biên soạn và tham khảo · Không phải trang tổ chức thi HSK chính thức.</div></main></div>'+mobileNav(page);root.innerHTML='<div class="app-shell">'+html+'</div>';var restoredSidebar=root.querySelector(".sidebar .nav");if(restoredSidebar){restoredSidebar.scrollTop=changed&&page==="home"?0:priorSidebarScroll;if(changed&&page!=="home"){var currentNav=restoredSidebar.querySelector(".nav-item.active");if(currentNav){var navRect=restoredSidebar.getBoundingClientRect(),itemRect=currentNav.getBoundingClientRect();if(itemRect.top<navRect.top)restoredSidebar.scrollTop+=itemRect.top-navRect.top-6;else if(itemRect.bottom>navRect.bottom)restoredSidebar.scrollTop+=itemRect.bottom-navRect.bottom+6;}}}if(!changed&&editingId){var restoredInput=document.getElementById(editingId);if(restoredInput){restoredInput.value=editingValue;try{restoredInput.focus({preventScroll:true});}catch(ignore){restoredInput.focus();}}}if(changed)window.scrollTo(0,0);if(page==="vocab")renderVocabResults();if(page==="tutor"&&window.HSKPandaTutor)window.HSKPandaTutor.mount();if(page==="writing")setupCanvas();if(page==="exam"&&window.HSKAdvancedRoom?.active())window.HSKAdvancedRoom.mount();if(page==="exam"&&exam){updateClock();if(examNativeHas(examBook(exam.code)))window.HSKExamNative.mount(exam.code,examNativeReady);}}
 function say(text,speed){if(!("speechSynthesis" in window)){alert("Trình duyệt này chưa hỗ trợ phát âm tự động.");return;}try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=speed||.88;var list=speechSynthesis.getVoices();var voice=list.find(function(v){return /zh[-_]CN/i.test(v.lang);})||list.find(function(v){return /^zh/i.test(v.lang);});if(voice)u.voice=voice;speechSynthesis.speak(u);}catch(e){alert("Không thể phát âm trên thiết bị này.");}}
 function markLearn(id){if(state.learned.indexOf(id)>=0)return;state.learned.push(id);earn(10,"learned");render();}
-function rate(id,grade){var r=state.reviews[id]||{interval:0,repetitions:0};if(grade==="again"){r.interval=1/1440;r.repetitions=0;}else if(grade==="good"){r.repetitions++;r.interval=r.repetitions===1?1:Math.round(Math.max(2,r.interval*2.1));}else{r.repetitions++;r.interval=r.repetitions===1?3:Math.round(Math.max(4,r.interval*2.7));}r.next=Date.now()+r.interval*86400000;state.reviews[id]=r;if(state.learned.indexOf(id)<0)state.learned.push(id);earn(grade==="again"?1:7,"reviewed");flipped=false;flashIndex++;render();}
+function rate(id,grade){var before=flashWords(),pos=before.length?((flashIndex%before.length)+before.length)%before.length:0;var r=state.reviews[id]||{interval:0,repetitions:0};if(grade==="again"){r.interval=1/1440;r.repetitions=0;}else if(grade==="good"){r.repetitions++;r.interval=r.repetitions===1?1:Math.round(Math.max(2,r.interval*2.1));}else{r.repetitions++;r.interval=r.repetitions===1?3:Math.round(Math.max(4,r.interval*2.7));}r.next=Date.now()+r.interval*86400000;state.reviews[id]=r;if(state.learned.indexOf(id)<0)state.learned.push(id);earn(grade==="again"?1:7,"reviewed");flipped=false;var after=flashWords();flashIndex=after.length?(pos+(after.some(function(w){return w.id===id;})?1:0))%after.length:0;render();}
 
 
 
@@ -690,7 +691,7 @@ function flashCurrentWord(){
  var words=flashWords();
  return words.length?words[((flashIndex%words.length)+words.length)%words.length]:null;
 }
-function flashAdvance(){flashIndex++;flipped=false;render();}
+function flashAdvance(step){var words=flashWords();if(!words.length)return;flashIndex=((flashIndex+(step||1))%words.length+words.length)%words.length;flipped=false;render();}
 function flashIsBusy(){return !!(window.HSKFragmentRoll&&window.HSKFragmentRoll.isActive());}
 function flashPreviewWord(direction){
  var level=hskVocabLevel(state.level||1);
@@ -708,7 +709,8 @@ function flashPreviewWord(direction){
   list=due.length?due:source;
  }else list=flashWords();
  if(!list.length)return null;
- var nextIndex=flashIndex+1;
+ var current=flashCurrentWord(),old=flashWords(),pos=old.length?((flashIndex%old.length)+old.length)%old.length:0;
+ var nextIndex=direction==="previous"?pos-1:direction==="left"&&current&&!list.some(function(w){return w.id===current.id;})?pos:pos+1;
  return list[((nextIndex%list.length)+list.length)%list.length];
 }
 function flashPreviewHTML(direction){
@@ -723,7 +725,7 @@ function flashPreviewHTML(direction){
 }
 function flashCommit(direction,wordId){
  if(direction==="left")rate(wordId,"again");
- else flashAdvance();
+ else flashAdvance(direction==="previous"?-1:1);
 }
 function flipFlashcard(){
  if(flashIsBusy())return;
@@ -735,10 +737,11 @@ function flashMove(direction){
  var w=flashCurrentWord();
  if(!w)return;
  flashDrag=null;
- var callback=function(){flashCommit(direction,w.id);};
+ var originalLevel=state.level;
+ var callback=function(){if(urlPage()==="flashcards"&&state.level===originalLevel&&flashCurrentWord()?.id===w.id)flashCommit(direction,w.id);};
  var engine=window.HSKFragmentRoll;
  if(engine&&typeof engine.trigger==="function")
-  engine.trigger(direction,flashPreviewHTML,callback);
+  engine.trigger(direction==="previous"?"left":direction,function(){return flashPreviewHTML(direction);},callback);
  else callback();
 }
 function flashDragReset(drag){
@@ -886,8 +889,9 @@ case "speak":say(W[id].h);break;
 case "flip":flipFlashcard();break;
 case "flashAgain":flashMove("left");break;
 case "nextflash":flashMove("right");break;
+case "prevflash":flashMove("previous");break;
 case "rate":rate(id,el.dataset.grade);break;
-case "level":if(id>=1&&id<=9){state.level=id;vocabLevel=hskVocabLevel(id);vocabPageIndex=0;flashIndex=0;lessonIndex=0;save();render();}break;
+case "level":if(id>=1&&id<=9){state.level=id;vocabLevel=hskVocabLevel(id);vocabPageIndex=0;flashIndex=0;flipped=false;lessonIndex=0;save();render();}break;
 case "listen":say(LISTEN[listenIndex].h,Number(el.dataset.speed)||.88);break;
 case "nextlisten":if(billingGate()){go("pro");break;}listenIndex=(listenIndex+1)%LISTEN.length;listenFeedback="";render();break;
 case "checklisten":checkListen(false);break;
@@ -918,7 +922,7 @@ case "resetData":if(confirm("Xóa toàn bộ dữ liệu học trên thiết b�
 }});
 document.addEventListener("input",function(e){if(exam&&e.target.id==="examText"){exam.answers[exam.index]=e.target.value;examDraftSave();}});
 window.addEventListener("hashchange",render);
-window.addEventListener("hsk-billing-update",render);
+window.addEventListener("hsk-billing-update",function(){if(urlPage()==="flashcards"&&flashIsBusy())return;render();});
 setInterval(updateClock,1000);
 render();
 })();

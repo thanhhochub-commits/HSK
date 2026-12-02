@@ -71,3 +71,5 @@ assert.match(duckApp,/duck4-20261202/);assert.match(duckTutor,/duck4-20261202/);
 assert.match(duckHero,/data:image\/webp;base64,/);
 assert.ok((await fs.stat(path.join(root,"hsk-duck-landscape-v4.svg"))).isFile());
 console.log("PASS: HSK Duck V4 assets and independent navigation scroll");
+
+assert.match(html,/duck-color-v5-20261202/);assert.match(duckCss,/V5 shared color roles/);console.log("PASS: V5 shared theme and semantic state colors");

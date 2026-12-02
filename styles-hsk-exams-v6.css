@@ -40,3 +40,16 @@
 .app-shell .quiz-result .exam-actions{justify-content:center}
 @media(max-width:790px){.app-shell .exam-room{grid-template-columns:1fr}.app-shell .exam-intro{align-items:flex-start}.app-shell .exam-paper,.app-shell .exam-nav,.app-shell .exam-history{padding:16px}}
 @media(max-width:480px){.app-shell .exam-intro{display:block;padding:16px}.app-shell .exam-count{margin-top:12px;text-align:left}.app-shell .exam-answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .exam-levels .btn{min-height:38px;padding:7px 12px}.app-shell .exam-actions .btn{white-space:normal}}
+
+/* V6.1 source reader + answer panel. Keep original paper visible. */
+.app-shell .exam-media{padding:18px;margin-bottom:16px;background:#fffdf9}
+.app-shell .exam-media-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.app-shell .exam-media-title h2,.app-shell .exam-media-title h3{font-size:17px;margin:0 0 4px}
+.app-shell .exam-media-title p{color:#634b43;font-size:12px;margin:0;line-height:1.6}
+.app-shell .exam-pdf-frame,.app-shell .exam-audio-frame{display:block;width:100%;border:1px solid #e4cfad;border-radius:10px;background:#fffdf9}
+.app-shell .exam-pdf-frame{height:clamp(360px,65vh,680px);margin-bottom:16px}
+.app-shell .exam-audio-frame{height:112px}
+.app-shell .exam-media>.small-note{margin:12px 0 0;color:#634b43}
+.app-shell .exam-room{scroll-margin-top:85px}
+@media(min-width:1100px){.app-shell .container:has(.exam-media){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}.app-shell .container:has(.exam-media)>.page-head,.app-shell .container:has(.exam-media)>.footer{grid-column:1/-1}.app-shell .container:has(.exam-media)>.exam-room{grid-template-columns:1fr;gap:0}.app-shell .container:has(.exam-media)>.exam-media{position:sticky;top:80px}.app-shell .exam-pdf-frame{height:clamp(350px,53vh,610px)}}
+@media(max-width:680px){.app-shell .exam-media{padding:14px}.app-shell .exam-pdf-frame{height:52vh;min-height:300px}.app-shell .exam-audio-frame{height:105px}.app-shell .exam-media-title .exam-source{min-height:36px}}

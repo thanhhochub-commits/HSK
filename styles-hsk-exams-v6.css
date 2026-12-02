@@ -147,3 +147,20 @@
 
 /* HSK2 image banks and wide source snippets */
 .app-shell .exam-native-shell[data-code^="H2"] .exam-native-prompt .exam-crop{max-height:none;width:auto;max-width:100%;height:auto;object-fit:contain}.app-shell .exam-native-shell[data-code^="H2"] .exam-native-options.has-media .exam-native-option{min-width:0;overflow:hidden}.app-shell .exam-native-shell[data-code^="H2"] .exam-native-options.has-media .exam-crop{max-width:100%;height:auto;max-height:170px;object-fit:contain}
+
+/* HSK Duck V7.5 mapped questions and scanned-book practice */
+.app-shell .exam-mapped-content:empty{display:none}
+.app-shell .exam-mapped-content{align-items:stretch;gap:12px;padding:10px;overflow:hidden}
+.app-shell .exam-mapped-content .exam-crop{max-height:none;max-width:100%;width:100%;height:auto;object-fit:contain}
+.app-shell .exam-native-paper .field,.app-shell .exam-advanced-shell .field{width:100%;min-height:120px;resize:vertical}
+.app-shell .exam-advanced-source{padding:20px;margin-bottom:16px}
+.app-shell .exam-advanced-source h2{margin-top:0;color:#7b1732}
+.app-shell .exam-advanced-audios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.app-shell .exam-advanced-audios>div{border:1px solid #e4d0b4;border-radius:10px;padding:12px}
+.app-shell .exam-advanced-audios audio{width:100%;height:42px;margin:8px 0}
+.app-shell .exam-advanced-audios strong,.app-shell .exam-advanced-audios small{color:#634b43}
+.app-shell .exam-advanced-paper canvas{max-width:100%;height:auto}
+.app-shell .exam-advanced-paper canvas[hidden]{display:none}
+.app-shell .exam-advanced-shell #advancedNotes{margin-top:8px}
+.app-shell .exam-advanced-shell #advancedNumbers{margin-bottom:14px}
+@media(max-width:760px){.app-shell .exam-advanced-audios{grid-template-columns:1fr}}

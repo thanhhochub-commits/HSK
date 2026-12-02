@@ -13,6 +13,8 @@ on:
       - tools/audit-duck-colors.mjs
       - hsk-fixed-exam-data-v6.js
       - hsk-exam-native-v7.js
+      - hsk-advanced-room-v75.js
+      - 'hsk-native-map-*-v75.txt'
       - 'functions/api/exam-source/**'
       - 'styles-hsk-*.css'
       - index.html

@@ -282,3 +282,6 @@
 .app-shell .container .tabs .tab.active,.app-shell .container .study-level-tab.active{color:#7b1732;background:#f8e8e7;border-color:#d6a6ab}
 .app-shell .container .btn.secondary,.app-shell .container .btn.outline,.app-shell .container .btn.ghost{color:#7b1732;background:#fffdf8}
 .app-shell .container .btn.secondary:hover:not(:disabled),.app-shell .container .btn.outline:hover:not(:disabled),.app-shell .container .btn.ghost:hover:not(:disabled){color:#581027;background:#f9eddb}
+
+/* Audit correction: small flashcard label must meet 4.5:1 contrast. */
+.app-shell .container .focus-flash > .focus-tag{color:#70491f}

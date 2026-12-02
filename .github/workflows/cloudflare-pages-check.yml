@@ -10,6 +10,8 @@ on:
       - .github/workflows/cloudflare-pages-check.yml
       - CLOUDFLARE_DEPLOY.md
       - tools/audit-duck-layout.mjs
+      - tools/audit-duck-colors.mjs
+      - 'styles-hsk-*.css'
       - index.html
       - app-hsk-billing-v22-7.js
       - styles-hsk-duck-v1.css
@@ -33,9 +35,11 @@ jobs:
       - name: Check layout assets and payment safety
         run: node tools/verify-cloudflare-pages.mjs
       - name: Install browser test driver
-        run: npm install --no-save --no-package-lock playwright-core@1.52.0
+        run: npm install --no-save --no-package-lock playwright-core@1.52.0 axe-core@4.10.3
       - name: Chromium layout and navigation audit
         run: node tools/audit-duck-layout.mjs
+      - name: Full route color and contrast audit
+        run: node tools/audit-duck-colors.mjs
       - name: Publish browser screenshots
         if: always()
         uses: actions/upload-artifact@v4

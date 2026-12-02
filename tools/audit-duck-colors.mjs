@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFile,mkdir} from "node:fs/promises";
+import {existsSync} from "node:fs";
+import path from "node:path";
+import {chromium} from "playwright-core";
+const root=path.resolve("dist");
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png"};
+const server=createServer(async(req,res)=>{try{const url=new URL(req.url,"http://127.0.0.1");const file=path.resolve(root,"."+ (url.pathname==="/"?"/index.html":url.pathname));if(!file.startsWith(root+path.sep))throw Error("invalid path");const data=await readFile(file);res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"application/octet-stream"});res.end(data);}catch{res.writeHead(404);res.end();}});
+await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+const base="http://127.0.0.1:"+server.address().port;
+const executablePath=[process.env.CHROME_PATH,"/usr/bin/google-chrome","/usr/bin/google-chrome-stable","/usr/bin/chromium"].find(p=>p&&existsSync(p));
+assert.ok(executablePath,"Chrome must be available on the runner");
+import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);
+const axePath=require.resolve("axe-core/axe.min.js");
+const routes=["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","writing","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+let browser;
+let failures=[];let unresolved=[];
+try{
+ browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox"]});
+ await mkdir("audit-screenshots",{recursive:true});
+ for(const [width,height] of [[1366,768],[390,844]]){
+  const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
+  const errors=[];page.on("pageerror",e=>errors.push(String(e)));
+  await page.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+  await page.goto(base,{waitUntil:"domcontentloaded"});await page.locator(".app-shell .container").waitFor();
+  await page.addScriptTag({path:axePath});
+  async function inspect(name){
+   await page.locator(".app-shell .container").waitFor();
+   const info=await page.evaluate(()=>({title:document.querySelector(".container h1")?.textContent,scroll:document.documentElement.scrollWidth,width:innerWidth}));
+   assert.ok(info.title,name+" missing title");if(info.scroll>width+2)failures.push({name,width,type:"overflow",scroll:info.scroll});
+   const result=await page.evaluate(async()=>{const r=await axe.run(document.querySelector(".app-shell"),{runOnly:{type:"rule",values:["color-contrast"]}});return {violations:r.violations.flatMap(v=>v.nodes.map(n=>({target:n.target.join(" "),summary:n.failureSummary,html:n.html.slice(0,180)}))),incomplete:r.incomplete.flatMap(v=>v.nodes.map(n=>({target:n.target.join(" "),summary:n.failureSummary,html:n.html.slice(0,180)})))};});
+   for(const v of result.violations)failures.push({name,width,...v}); for(const v of result.incomplete)unresolved.push({name,width,...v});
+   if(width===1366||["home","vocab","flashcards","grammar-quiz","pro","checkout"].includes(name))await page.screenshot({path:"audit-screenshots/color-"+width+"-"+name+".png",fullPage:false});
+   console.log("ROUTE",width,name,JSON.stringify({title:info.title,violations:result.violations.length,incomplete:result.incomplete.length,scroll:info.scroll}));
+  }
+  for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
+  await page.evaluate(()=>location.hash="flashcards");await page.locator(".flash-central").click();await inspect("flash-flipped");
+  await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
+  await page.evaluate(()=>location.hash="exam");await page.locator('[data-action="startExam"]').first().click();await inspect("exam-running");
+  await page.locator('[data-action="examAnswer"]').first().click();await inspect("exam-answered");
+  for(let i=1;i<10;i++){await page.locator('[data-action="nextExam"]').click();await page.locator('[data-action="examAnswer"]').first().click();}
+  await page.locator('[data-action="finishExam"]').click();await page.locator(".quiz-result").waitFor();await inspect("exam-result-real");
+  await page.evaluate(()=>location.hash="tutor");await page.locator('[data-ai-action="tab"][data-tab="word"]').click();await inspect("tutor-word");
+  await page.locator('[data-ai-action="tab"][data-tab="quiz"]').click();await inspect("tutor-quiz");
+  await page.locator('[data-ai-action="quiz-start"]').click();await inspect("tutor-quiz-running");
+  await page.locator('[data-ai-action="quiz-answer"]').first().click();await inspect("tutor-quiz-answered");
+  if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
+  else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
+  assert.deepEqual(errors,[]);
+  await page.close();
+ }
+ console.log("COLOR_AUDIT_RESULT",JSON.stringify(failures));console.log("UNRESOLVED",unresolved.length,JSON.stringify([...new Set(unresolved.map(v=>v.target))]).slice(0,8000));
+ await import("node:fs/promises").then(fs=>fs.writeFile("audit-screenshots/color-report.json",JSON.stringify({failures,unresolved},null,2)));
+ assert.equal(failures.length,0,"Color/overflow audit failures: "+failures.length);
+}finally{await browser?.close();server.close();}

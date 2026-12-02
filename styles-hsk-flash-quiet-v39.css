@@ -8,7 +8,7 @@ html.hsk-v39-no-overflow{overflow-x:clip!important}
 .flash-layout .hsk-v39-viewport{
  position:absolute;z-index:150;pointer-events:none;
  overflow:hidden;border-radius:24px;isolation:isolate;
- background:linear-gradient(145deg,#fff,#eaf9ef);
+ background:linear-gradient(145deg,#fff,#fff9ef);
  contain:layout paint;
 }
 .flash-layout .flash-central.hsk-v39-card{
@@ -19,8 +19,8 @@ html.hsk-v39-no-overflow{overflow-x:clip!important}
  display:flex;flex-direction:column;
  align-items:center;justify-content:center;
  gap:0;text-align:center;
- border-radius:24px;border:1px solid #deede2;
- background:linear-gradient(145deg,#fff,#eaf9ef);
+ border-radius:24px;border:1px solid #e7d2b5;
+ background:linear-gradient(145deg,#fff,#fff9ef);
  box-shadow:none;overflow:hidden;
  pointer-events:none;
  transition:none!important;
@@ -39,7 +39,7 @@ html.hsk-v39-no-overflow{overflow-x:clip!important}
  background:rgba(255,255,255,.94);
  font:700 12.5px/1.35 "Be Vietnam Pro",system-ui,sans-serif;
  white-space:nowrap;
- box-shadow:0 2px 7px rgba(18,68,43,.07);
+ box-shadow:0 2px 7px rgba(113,45,53,.07);
  opacity:0;visibility:hidden;
  -webkit-font-smoothing:antialiased;
 }

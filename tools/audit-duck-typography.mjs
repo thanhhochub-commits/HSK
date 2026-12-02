@@ -32,6 +32,16 @@ try{
    });
    for(const x of data.out)if(x.expectedSize!==null&&x.size!==x.expectedSize||x.expectedWeight!==null&&x.weight!==x.expectedWeight)failures.push({width,route,...x});
    if(data.overflow)failures.push({width,route,type:"overflow"});
+   if(route==="home"){
+    const layout=await p.evaluate(()=>{
+     const rect=s=>document.querySelector(s)?.getBoundingClientRect(),l=rect(".home-learning"),m=rect(".home-methods"),t=rect(".home-tasks"),p=rect(".home-premium");
+     if(!l||!m||!t||!p)return null;
+     const mobile=innerWidth<=1110;return {mobile,leftGap:m.top-l.bottom,rightGap:p.top-t.bottom,between:t.top-m.bottom,aligned:mobile?Math.abs(l.left-t.left)<2:Math.abs(l.top-t.top)<2,columns:document.querySelectorAll(".home-columns>.home-column").length};
+    });
+    if(!layout||layout.columns!==2||!layout.aligned||layout.leftGap<0||layout.leftGap>21||layout.rightGap<0||layout.rightGap>21||layout.mobile&&(layout.between<0||layout.between>21))failures.push({width,route,type:"home panel gap",layout});
+    console.log("HOME_GAP",width,JSON.stringify(layout));
+   }
+
    if(!data.title||data.title.includes("\uFFFD"))failures.push({width,route,type:"title"});
    if(["home","roadmap","vocab","flashcards","grammar","exam","tutor","checkout"].includes(route))await p.screenshot({path:"audit-screenshots/design711-"+width+"-"+route+".png",fullPage:true});
    results.push({width,route,...data});console.log("TYPE",width,route,JSON.stringify({roles:data.out.length,tiny:data.tiny.length,overflow:data.overflow}));

@@ -163,3 +163,14 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 @media(prefers-reduced-motion:reduce){
  .app-shell .container :is(.btn,.answer,.method-chip,.small-link,.study-level-tab,.exam-number,.focus-tile){transition:none!important;animation:none!important}
 }
+
+/* V7.12: independent dashboard columns. Avoid empty space below the shorter first card. */
+.app-shell .container .home-main-grid.home-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:20px;align-items:start;margin:0 0 20px}
+.app-shell .container .home-columns .home-column{display:flex;flex-direction:column;gap:20px;min-width:0;align-items:stretch}
+.app-shell .container .home-columns .home-column>.panel{margin:0;min-width:0}
+.app-shell .container .home-columns .focus-grid{align-items:stretch}
+.app-shell .container .home-columns .focus-tile{height:100%;transform:none}
+.app-shell .container .home-columns .focus-tile:hover{transform:none}
+@media(max-width:1320px){.app-shell .container .home-main-grid.home-columns{grid-template-columns:minmax(0,1fr) minmax(285px,.82fr)}}
+@media(max-width:1110px){.app-shell .container .home-main-grid.home-columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.app-shell .container .home-main-grid.home-columns,.app-shell .container .home-columns .home-column{gap:12px}}

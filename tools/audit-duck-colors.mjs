@@ -38,10 +38,15 @@ try{
   for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
   await page.evaluate(()=>location.hash="flashcards");await page.locator(".flash-central").click();await inspect("flash-flipped");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
-  await page.evaluate(()=>location.hash="exam");await page.locator('[data-action="startExam"]').first().click();await inspect("exam-running");
-  await page.locator('[data-action="examAnswer"]').first().click();await inspect("exam-answered");
-  for(let i=1;i<10;i++){await page.locator('[data-action="nextExam"]').click();await page.locator('[data-action="examAnswer"]').first().click();}
-  await page.locator('[data-action="finishExam"]').click();await page.locator(".quiz-result").waitFor();await inspect("exam-result-real");
+  await page.evaluate(()=>location.hash="exam");await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await inspect("exam-running");
+  const before=await page.locator(".exam-paper h2").textContent();
+  await page.locator('[data-action="examPick"]').first().click();await inspect("exam-answered");
+  await page.locator('[data-action="examJump"][data-id="2"]').click();
+  assert.match(await page.locator(".exam-paper h2").textContent(),/3/);
+  await page.locator('[data-action="prevExam"]').click();
+  page.once("dialog",d=>d.accept());await page.locator('[data-action="finishExam"]').click();await page.locator(".quiz-result").waitFor();await inspect("exam-result-real");
+  await page.locator('[data-action="startExam"]').first().click();assert.equal(await page.locator(".exam-paper h2").textContent(),before);
+  page.once("dialog",d=>d.accept());await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   await page.evaluate(()=>location.hash="tutor");await page.locator('[data-ai-action="tab"][data-tab="word"]').click();await inspect("tutor-word");
   await page.locator('[data-ai-action="tab"][data-tab="quiz"]').click();await inspect("tutor-quiz");
   await page.locator('[data-ai-action="quiz-start"]').click();await inspect("tutor-quiz-running");

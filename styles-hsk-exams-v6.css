@@ -1,0 +1,42 @@
+
+.app-shell .exam-levels,.app-shell .exam-actions,.app-shell .exam-sources{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.app-shell .exam-levels{margin:18px 0}
+.app-shell .exam-levels .chosen{background:#7b1732;color:#fff;border-color:#7b1732}
+.app-shell .exam-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px;margin-bottom:18px;background:#fff7e9}
+.app-shell .exam-intro h2{margin:10px 0 8px;font-size:24px}
+.app-shell .exam-intro p,.app-shell .exam-card p,.app-shell .exam-nav p{color:#634b43;line-height:1.7;margin:8px 0}
+.app-shell .exam-count{text-align:center;padding:16px;border:1px solid #ead8be;border-radius:12px;background:#fffdf9;min-width:130px}
+.app-shell .exam-count strong,.app-shell .exam-score-parts strong{display:block;font-size:28px;color:#7b1732}
+.app-shell .exam-count small,.app-shell .exam-score-parts small{color:#634b43}
+.app-shell .exam-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin:0 0 20px}
+.app-shell .exam-card{padding:18px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.app-shell .exam-card h2,.app-shell .exam-card h3{margin:5px 0;color:#7b1732;overflow-wrap:anywhere}
+.app-shell .exam-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.app-shell .exam-status{font-size:11px;color:#634b43}
+.app-shell .exam-status.verified{color:#17613f;font-weight:700}
+.app-shell .exam-source{display:inline-flex;align-items:center;min-height:38px;border:1px solid #d9ba8d;border-radius:8px;padding:7px 11px;color:#75471d;background:#fff7e9;text-decoration:none;font-weight:700;font-size:12px}
+.app-shell .exam-source:hover{background:#f7e5ca;color:#603815}
+.app-shell .exam-actions{margin-top:10px}
+.app-shell .exam-card .exam-actions{margin-top:auto}
+.app-shell .exam-card .exam-actions .btn{flex:1}
+.app-shell .exam-history,.app-shell .exam-paper,.app-shell .exam-nav{padding:22px;margin-bottom:16px;min-width:0}
+.app-shell .exam-history h2,.app-shell .exam-paper h2,.app-shell .exam-nav h2{font-size:20px;margin:0 0 12px}
+.app-shell .exam-history-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #eddfcd;color:#49252d}
+.app-shell .exam-history-row span{flex:1;min-width:100px;overflow-wrap:anywhere;white-space:pre-wrap;color:#634b43}
+.app-shell .exam-history-row strong{color:#7b1732}
+.app-shell .exam-room{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.app-shell .exam-paper .exam-sources{margin:16px 0}
+.app-shell .exam-clock{font-size:17px;font-weight:800;color:#7b1732;background:#f8e8e7;border-radius:8px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.app-shell .exam-answer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.app-shell .exam-answer-grid .answer{min-height:45px;text-align:center}
+.app-shell .exam-nav h3{font-size:13px;margin:16px 0 8px}
+.app-shell .exam-number-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(33px,1fr));gap:6px}
+.app-shell .exam-number{background:#fffdf9;color:#49252d;border:1px solid #d9ba8d;border-radius:7px;min-height:34px;font-weight:700}
+.app-shell .exam-number.filled{background:#f8e8e7;color:#7b1732}
+.app-shell .exam-number.current{background:#7b1732;color:#fff;border-color:#7b1732}
+.app-shell .exam-input-label{display:block;color:#634b43;margin:10px 0}
+.app-shell #examText{width:100%;resize:vertical}
+.app-shell .exam-score-parts{display:flex;justify-content:center;gap:22px;margin:18px 0}
+.app-shell .quiz-result .exam-actions{justify-content:center}
+@media(max-width:790px){.app-shell .exam-room{grid-template-columns:1fr}.app-shell .exam-intro{align-items:flex-start}.app-shell .exam-paper,.app-shell .exam-nav,.app-shell .exam-history{padding:16px}}
+@media(max-width:480px){.app-shell .exam-intro{display:block;padding:16px}.app-shell .exam-count{margin-top:12px;text-align:left}.app-shell .exam-answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell .exam-levels .btn{min-height:38px;padding:7px 12px}.app-shell .exam-actions .btn{white-space:normal}}

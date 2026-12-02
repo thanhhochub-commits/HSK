@@ -57,7 +57,7 @@ function indexPages(book,pages){
    const two=onPage.some(h=>h.col===1),boundary=two?Math.min(...onPage.filter(h=>h.col===1).map(h=>h.x))-6:R;
    let top=a.y-6,bottom=Math.min(next?next.y-6:B,nextRange?nextRange.y-5:B);
    if(book.level===2&&n<=10){top=prev?(prev.y+a.y)/2:a.y-43;bottom=next?(next.y+a.y)/2:a.y+44;}
-   if(book.level===4&&n>=96){top=a.y-18;bottom=next?next.y-12:Math.min(B,a.y+155);}
+   if(book.level===4&&n>=96){top=a.y-105;bottom=Math.min(B,a.y+22);}
    if(bank(book.level,n)){
     const first=onPage.filter(h=>h.col===0).sort((x,y)=>x.y-y.y)[0];
     if(first&&first.y>140)prompt.push(rect(p,L,Math.max(90,p.height*.11),R,first.y-8));
@@ -89,7 +89,7 @@ async function pageLines(page){
 function checkKey(book,pages){
  if(!book.key)return;
  const text=clean(pages.map(p=>p.text).join("\n"));
- const marks=[...text.matchAll(/卷\s*答\s*案|参考答案|答\s*案/g)].filter(m=>m.index>text.length*.55);
+ const marks=[...text.matchAll(/卷\s*答\s*案|参考答案|答\s*案/g)];
  let ok=false;
  for(const m of marks){
   const found=new Map();

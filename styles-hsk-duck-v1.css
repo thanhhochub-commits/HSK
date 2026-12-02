@@ -67,3 +67,7 @@
 .app-shell .mobilenav button.active{color:#622647}
 .app-shell button:focus-visible,.app-shell a:focus-visible,.app-shell input:focus-visible,.app-shell select:focus-visible,.app-shell textarea:focus-visible{outline:2px solid #b87522;outline-offset:3px}
 @media(max-width:680px){.app-shell .welcome-visual{height:200px}.app-shell .atelier-mascot-art{height:200px;max-height:200px;transform:none}.app-shell .pro-panda{width:78px;height:78px}}
+
+/* Approved full emblem: no extra circle or border, keep its transparent edges. */
+.app-shell .sidebar .brand-logo{background:transparent;border:0;padding:0;border-radius:0;width:54px;height:54px;flex:0 0 54px}
+@media(max-width:970px) and (min-width:681px){.app-shell .sidebar .brand-logo{width:49px;height:49px;flex-basis:49px}}

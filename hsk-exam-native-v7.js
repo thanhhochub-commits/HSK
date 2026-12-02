@@ -639,9 +639,29 @@ const specs={
     ]
   }
 };
+Object.assign(specs,{"H20901":{"pages":18,"pdf":"9a74742f0a052c755ddf9819e010b1e2ca1bf3be8bb168207330ac2e736080f2","audio":"e6d84aa99f1b3f1b834004cb55bd4803ca6ccadfc59415277f70d6307557d1e1","layout2":[0,622,374,499,624,101,226,462]},"H20902":{"pages":18,"pdf":"38305b5a786f0b174e38ce076f19ae4ad885d6e0aa288ba5d10f3436f6aea815","audio":"2d09abbe8efa245e5b29e51583191a432a473d6046707f81121db5357fbdc436","layout2":[0,591,358,483,639,101,226,462]},"H21003":{"pages":18,"pdf":"c0055c84ddd697646755fb77f4dcc14eb8709d6c67dc416625302f7ba61dfa84","audio":"14dc54ff7f6337db53057ffa8cf1d471337d0e397549c838191fa0db1d59d36a","layout2":[0,591,358,483,608,101,226,462]},"H21004":{"pages":18,"pdf":"5fa0611872af9aa2fb21d597288e18a533273292ba74c9d3ce3e3e4d1c1bd014","audio":"115b0cc0d9ee1b543885f696d8fb3962a55018982aacd25f6026ba2376fe5a87","layout2":[0,591,358,483,608,101,226,462]},"H21005":{"pages":18,"pdf":"71d1ed5dad582dd2559b8f70a5f2707c076533aca50612b2d78cc8897a3216fc","audio":"bc9676464e39d7274856ec8d5e729ab69a83272250a6e02b2f8274f35ba0bd3e","layout2":[0,591,358,483,608,101,226,462]},"H21006":{"pages":14,"pdf":"cf8d55736a26a12b07c212f296770f041586ccf8fc67c314193dff830552a010","audio":"d9ac4f4ac7ca96de79d0bb72298dcc8f849911383510eec38ca620e2f9879527","layout2":[0,591,358,483,608,101,226,444]},"H21329":{"pages":15,"pdf":"a6ec9a5ab7329e71648810f314ec34aaa9da4b79e9dee43390e6bfe8b333859c","audio":"cba272369a6f37f48bb73d12ecb9bbc834e4fc4a3076b31f3ae72f8f590c6ca0","layout2":[1,588,358,455,583,101,229,444]},"H21330":{"pages":15,"pdf":"e990edad226ee2069ecfb53bd3a61bed573a2d6128f925ba43d9a4fd36775507","audio":"8111556a2dd4f71b8595ea0d6ab117b12447b0acb5405c4d32e4fbeec18c4ce7","layout2":[1,588,358,486,583,101,229,444]},"H21331":{"pages":15,"pdf":"2bca86913da6d634a4b223f567f224357376970a047c76f72d770d575f37ea89","audio":"97d71e8f20e88cb4e04c99a1128a55ef9a44c1d64b1ace88d778f4d5d432d356","layout2":[1,588,358,486,614,101,229,444]},"H21332":{"pages":15,"pdf":"c142f92ffafc3dab0b46d9c3e38ad3fb50d889cd3da9ce884c239eb12f7a4a78","audio":"9ae0a01365f7ab5093fb980fa89f6ddfee5a75420d2fbd2faa21e1bf83cf144e","layout2":[1,619,358,486,614,101,229,444]},"H21334":{"pages":15,"pdf":"6e1f31dca8e9b7e44e308ef1d9995f3b8e37ac3f1745dcc40e8e6cc643ce2a55","audio":"08070a507f940769a3955dcc09cebfd042af64b4f21d7cfde27c8c584dde63ce","layout2":[1,619,358,486,614,101,229,444]},"H21335":{"pages":19,"pdf":"ecb6a926d939f0ec975df48ea103fc13d2071ed692404af7071b411718e30d5a","audio":"60c2766128f7b94c3621d044c8f0ff53adbbef19b3d50ff80282874766df99eb","layout2":[1,588,358,455,583,101,232,425]}});
 const rect=(p,x,y,r,b)=>[p,x,y,r,b];
 const six=(page,ys,xs)=>ys.flatMap(y=>xs.map(x=>[rect(page,x[0],y[0],x[1],y[1])]));
+function question2(code,n){
+ if(!Number.isInteger(n)||n<1||n>60)return null;
+ const [shift,last45,y46,y47,y48,y49,y50,y56]=specs[code].layout2;
+ let prompt=[],choices=[],instruction="";
+ const box=(page,x,y,r,b)=>rect(page,x,y,r,b);
+ const bankImages=(page,ys,num)=>six(page,ys,[[143,292],[345,501]]).slice(0,num);
+ if(n<=10){const ys=n<=5?[[348,423],[427,507],[510,589],[592,674],[676,755]][n-1]:[[103,188],[190,274],[276,358],[360,442],[444,528]][n-6];prompt=[box(n<=5?2:3,173,ys[0],364,ys[1])];instruction="Nghe và xác định hình ảnh đúng hay sai.";}
+ else if(n<=15){choices=bankImages(4,[[151,265],[269,393],[395,505]],6);instruction="Nghe hội thoại và chọn một trong sáu hình ảnh.";}
+ else if(n<=20){choices=bankImages(5,[[117,236],[239,357],[362,470]],5);instruction="Nghe hội thoại và chọn một trong năm hình ảnh.";}
+ else if(n<=35){const y=n<=30?[353,395,438,480,523,566,608,651,693,736][n-21]:[435,479,523,567,611][n-31];const columns=n<=30?[[148,268],[269,389],[390,540]]:[[147,276],[277,405],[406,540]];choices=columns.map(([l,r])=>[box(n<=30?6:7,l,y-14,r,y+20)]);instruction="Nghe và chọn đáp án đúng.";}
+ else if(n<=40){const y=[588,622,657,691,725][n-36];prompt=[box(8+shift,85,y-14,535,y+19)];choices=bankImages(8+shift,[[174,279],[281,392],[395,493]],6);instruction="Đọc câu và chọn hình ảnh phù hợp.";}
+ else if(n<=45){const ys=[338,401,shift?463:466,shift?525:528,last45],i=n-41,y=ys[i];prompt=[box(9+shift,100,160,535,207),box(9+shift,85,y-15,535,i<4?ys[i+1]-15:750)];instruction="Đọc câu và chọn từ trong ngân hàng A–F.";}
+ else if(n<=50){const i=n-46,ys=[y46,y47,y48,y49,y50],p=(n<=48?10:11)+shift;prompt=[box(p,85,ys[i]-15,535,(n===48||n===50)?756:ys[i+1]-15)];instruction="Đọc đoạn văn và xác định nhận định đúng hay sai.";}
+ else if(n<=55){const y=[553,596,639,683,726][n-51];prompt=[box(12+shift,85,155,535,440),box(12+shift,85,y-14,535,y+20)];instruction="Chọn câu đáp lại phù hợp trong ngân hàng A–F.";}
+ else{const y=Math.round(y56+(n-56)*43.25);prompt=[box(13+shift,85,140,535,y56-25),box(13+shift,85,y-14,535,y+21)];instruction="Chọn câu đáp lại phù hợp trong ngân hàng A–E.";}
+ return {prompt,choices,instruction,note:"",part:n<=35?"Nghe":"Đọc"};
+}
+
 function question(code,n){
+ if(specs[code]?.layout2)return question2(code,n);
  if(!specs[code]||!Number.isInteger(n)||n<1||n>40)return null;
  const v=code==="H10902", [imageRows,rows,bank]=specs[code].layout;
  let prompt=[],choices=[],instruction="",note="";

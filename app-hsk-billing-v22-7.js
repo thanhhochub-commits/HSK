@@ -541,7 +541,7 @@ function examRunning(){
  var q=exam.questions[exam.index],choice=exam.answers[exam.index],answered=choice>=0,correct=answered&&choice===q.a;
  var count=exam.answers.filter(function(a){return a>=0;}).length;
  var right=exam.answers.reduce(function(sum,a,i){return sum+(a>=0&&a===exam.questions[i].a?1:0);},0);
- return head("Luyện đề · Chấm đúng/sai ngay ✓","Bài tập HSK '+state.level+' tự biên soạn · Chọn đáp án, xem giải thích và chuyển câu.")
+ return head("Luyện đề · Chấm đúng/sai ngay ✓","Bài tập HSK "+state.level+" tự biên soạn · Chọn đáp án, xem giải thích và chuyển câu.")
  +'<div class="quiz-shell"><div class="quiz-head"><span class="pill">Câu '+(exam.index+1)+' / '+exam.questions.length+' · Đã trả lời '+count+'/'+exam.questions.length+'</span><span class="pill">'+ic("clock")+' <span id="examClock">00:00</span></span></div>'
  +'<div class="bar"><span style="width:'+pct(count,exam.questions.length)+'%"></span></div>'
  +'<section class="panel quiz-question" style="margin-top:16px"><span class="badge">'+esc(q.tag)+'</span><h2>'+esc(q.q)+'</h2>'

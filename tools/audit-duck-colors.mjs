@@ -103,6 +103,24 @@ try{
   assert.deepEqual(errors,[]);
   await page.close();
  }
+ // Additional responsive/font smoke checks independent of the two full-state passes.
+ for(const [width,height] of [[320,740],[768,900],[1024,768],[1440,900]]){
+  const p=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
+  const errors=[];p.on("pageerror",e=>errors.push(String(e)));
+  await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await p.goto(base,{waitUntil:"domcontentloaded"});await p.locator(".app-shell .container").waitFor();
+  for(const route of ["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","writing","grammar","exam","games","tutor","progress","pro","checkout","account","settings"]){
+   await p.evaluate(r=>location.hash=r,route);await p.waitForTimeout(120);
+   const q=await p.evaluate(()=>{const app=document.querySelector(".app-shell"),h=app.querySelector(".container h1"),cs=getComputedStyle(app),hs=getComputedStyle(h);return {width:innerWidth,scroll:document.documentElement.scrollWidth,font:cs.fontFamily,title:h.textContent,letter:hs.letterSpacing};});
+   if(q.scroll>width+2)failures.push({name:route,width,type:"responsive overflow",scroll:q.scroll});
+   assert.ok(q.font.includes("Be Vietnam Pro")&&q.font.includes("Microsoft YaHei"),"missing mixed-language fallback "+route);
+   assert.ok(q.title&&!q.title.includes("\uFFFD"),"invalid title "+route);
+   console.log("UI78",width,route,JSON.stringify(q));
+  }
+  await p.evaluate(()=>location.hash="flashcards");await p.locator(".flash-central .hanzi").waitFor();
+  assert.match(await p.locator(".flash-central .hanzi").evaluate(e=>getComputedStyle(e).fontFamily),/Noto Sans SC/);
+  assert.deepEqual(errors,[]);await p.close();
+ }
  console.log("COLOR_AUDIT_RESULT",JSON.stringify(failures));console.log("UNRESOLVED",unresolved.length,JSON.stringify([...new Set(unresolved.map(v=>v.target))]).slice(0,8000));
  await import("node:fs/promises").then(fs=>fs.writeFile("audit-screenshots/color-report.json",JSON.stringify({failures,unresolved},null,2)));
  assert.equal(failures.length,0,"Color/overflow audit failures: "+failures.length);

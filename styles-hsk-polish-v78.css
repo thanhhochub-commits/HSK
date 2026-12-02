@@ -1,0 +1,65 @@
+/* HSK Duck V7.8 | final typography and contrast layer, after all feature styles. */
+:root{
+ --hsk-ui-font:"Be Vietnam Pro","Segoe UI",Arial,"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+ --hsk-han-font:"Noto Sans SC","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Be Vietnam Pro",sans-serif;
+ --hsk-pinyin-font:"Be Vietnam Pro","Segoe UI",Arial,"Noto Sans SC",sans-serif;
+ --hsk-paper:#fffdf9;--hsk-ink:#49252d;--hsk-muted:#634b43;
+ --hsk-wine:#7b1732;--hsk-gold:#805018;--hsk-focus:#97621c;
+}
+body,.app-shell{font-family:var(--hsk-ui-font);font-kerning:normal;letter-spacing:normal;text-rendering:optimizeLegibility;}
+.app-shell button,.app-shell input,.app-shell select,.app-shell textarea{font-family:inherit}
+.app-shell .container :is(h1,h2,h3,h4),.app-shell .welcome h1,.app-shell .panda-ai-root .ai-hero h1{letter-spacing:normal;word-spacing:normal;line-height:1.4;overflow-wrap:break-word}
+.app-shell .container .welcome h1{line-height:1.27}
+.app-shell .container :is(.hanzi,.word-char,.exercise-large,.example-line,.study-dialogue-line strong,.study-word-card>b,.study-pattern,.grammar-card .title,.grammar-card .example,.ai-dict-row strong,.ai-question h3,#dictationInput,#examText,#advancedNotes,.ai-textarea,.ai-input,[lang="zh-CN"]){font-family:var(--hsk-han-font);letter-spacing:normal;word-break:normal}
+.app-shell .container :is(.pinyin,.word-pinyin,.study-word-card>span,.grammar-translation){font-family:var(--hsk-pinyin-font);letter-spacing:normal;line-height:1.65}
+.app-shell .container .grammar-translation{display:inline-block;font-size:12px;color:var(--hsk-muted);line-height:1.7}
+.app-shell .container :is(.study-word-card p,.study-dialogue>p,.study-step-meta,.word-bottom small,.word-example,.flash-swipe-help,.flash-central .hint,.small-note,.hsk-vocab-credit,.ai-smallprint){font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.app-shell .container :is(.study-word-card,.study-step,.grammar-card,.word-card,.exam-card,.ai-result,.ai-dict-row){min-width:0;overflow-wrap:anywhere}
+.app-shell .container .study-word-card>b{line-height:1.5}
+.app-shell .sidebar .brand b{color:#fff8ea;letter-spacing:normal}
+.app-shell .sidebar .brand small,.app-shell .sidebar .nav-label{color:#f6d9a7}
+.app-shell .sidebar .side-foot b,.app-shell .sidebar .side-foot p{color:#ffe9c7}
+.app-shell .sidebar .side-foot{background:#742139}
+.app-shell .container .welcome.atelier-welcome{background:#fff5e4}
+.app-shell .container .welcome-copy{background:#fff5e4;color:var(--hsk-ink)}
+.app-shell .container .welcome h1{color:var(--hsk-wine)}
+.app-shell .container .welcome h1 span{color:var(--hsk-gold)}
+.app-shell .container .welcome-copy>p,.app-shell .container .welcome-meta small{color:var(--hsk-muted)}
+.app-shell .container .welcome-meta b{color:var(--hsk-wine)}
+.app-shell .container .hsk-vocab-banner{background:#fff6e7;color:var(--hsk-ink)}
+.app-shell .container .study-level-summary{background:#fff6e7;color:var(--hsk-ink)}
+.app-shell .container .pro-hero{background:#fff6e7;color:var(--hsk-ink)}
+.app-shell .container .pro-hero p{color:var(--hsk-muted)}
+.app-shell .container .panda-ai-root .ai-hero{background:#fff6e7}
+.app-shell .container .panda-ai-root .ai-hero-copy{background:#fff6e7;color:var(--hsk-ink)}
+.app-shell .container .panda-ai-root .ai-hero-copy p{color:var(--hsk-muted)}
+.app-shell .container .panda-ai-root .ai-hero-facts>span,.app-shell .container .panda-ai-root .ai-summary>div{background:var(--hsk-paper);color:var(--hsk-ink)}
+.app-shell .container .panda-ai-root .ai-summary>div>span{color:var(--hsk-muted)}
+.app-shell .container :is(#dictationInput,#ai-sentence-input,#advancedNotes,#examText):not(:disabled){background:#fffdf9;color:var(--hsk-ink)}
+.app-shell .container :is(input,textarea)::placeholder{color:#775c52;opacity:1}
+.app-shell .mobilenav{background:#fffefa}
+.app-shell .mobilenav button:not(.active):not([aria-current="page"]){color:var(--hsk-wine)}
+.app-shell .mobilenav button.active,.app-shell .mobilenav button[aria-current="page"]{background:#f8e6e7;color:var(--hsk-wine)}
+.app-shell :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--hsk-focus);outline-offset:2px}
+.app-shell .sidebar :is(button,a):focus-visible{outline-color:#ffe3a4;outline-offset:-3px}
+.app-shell .container :is(.btn,.answer,.study-level-tab,.study-selector-btn,.exam-number,.ai-option){white-space:normal;overflow-wrap:anywhere}
+.app-shell .container .btn:not(.sm){line-height:1.45}
+.app-shell .container :is(.study-word-grid,.study-roadmap-grid,.exam-cards,.grammar-grid,.vocab-grid)>*{min-width:0}
+@media(max-width:680px){
+ .app-shell .container :is(.study-lesson-section,.exam-card,.word-card,.grammar-card){min-width:0}
+ .app-shell .container .page-head h1{font-size:clamp(25px,7vw,32px)}
+ .app-shell .container .welcome h1{font-size:clamp(26px,7.4vw,38px)}
+ .app-shell .container .study-level-tab{min-width:0}
+ .app-shell .container .study-dialogue-line{flex-wrap:wrap}
+ .app-shell .container .study-dialogue-line strong{min-width:0;overflow-wrap:anywhere}
+ .app-shell .container .topic-word-actions .btn{font-size:12px}
+ .app-shell .container .flash-central .meaning{overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ .app-shell .container{padding-left:11px;padding-right:11px}
+ .app-shell .container :is(.study-roadmap-grid,.study-word-grid,.grammar-grid,.vocab-grid,.exam-cards){grid-template-columns:minmax(0,1fr)}
+ .app-shell .container .study-level-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .app-shell .container .study-level-tab{padding:8px 4px}
+ .app-shell .container .flash-swipe-actions{gap:6px}
+ .app-shell .container .flash-swipe-actions .btn{padding:9px 5px}
+}

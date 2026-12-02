@@ -71,3 +71,91 @@
 /* Approved full emblem: no extra circle or border, keep its transparent edges. */
 .app-shell .sidebar .brand-logo{background:transparent;border:0;padding:0;border-radius:0;width:54px;height:54px;flex:0 0 54px}
 @media(max-width:970px) and (min-width:681px){.app-shell .sidebar .brand-logo{width:49px;height:49px;flex-basis:49px}}
+
+/* Imperial dashboard V3. Decorative details never replace real data or controls. */
+:root{--duck-wine:#7a1230;--duck-wine-dark:#570e23;--duck-gold:#ba791b;--duck-border:#e6ba77;--duck-paper:#fff4e2;--atelier-bg:#faf3e9;--atelier-ink:#4d2530;--atelier-jade:#7a1230;--atelier-jade-dark:#570e23;--atelier-jade-pale:#f9e6e5;--atelier-line:#ebd6bc;--atelier-gold:#a45d0a;--ink:#4d2530;--muted:#73534d;--green:#7a1230;--dark:#570e23;--line:#ebd6bc;--bg:#faf3e9}
+.app-shell .sidebar{background:linear-gradient(155deg,#811932 0%,#631029 55%,#4f0e22 100%);color:#fff6e4;border-right:1px solid #c38b43;scrollbar-color:#b47c58 transparent}
+.app-shell .sidebar .brand{border-bottom:1px solid #e5b76d44;text-align:center}
+.app-shell .sidebar .brand-logo{box-shadow:none}
+.app-shell .sidebar .brand-logo img{display:block}
+.app-shell .sidebar .brand b{color:#fff7e9;font-size:22px;letter-spacing:-.4px}
+.app-shell .sidebar .brand small{color:#f9dca2;line-height:1.6;font-size:10px;letter-spacing:.6px}
+.app-shell .sidebar .nav{padding:10px 12px;gap:3px}
+.app-shell .sidebar .nav-label{color:#f4d49a;padding:11px 12px 6px}
+.app-shell .sidebar .nav-item{color:#fff8ef;min-height:40px;padding:8px 12px;font-size:12px;border-radius:8px}
+.app-shell .sidebar .nav-item .icon{color:#f6d79b}
+.app-shell .sidebar .nav-item:hover:not(.active){background:#ffffff15;border-color:#e4b66d50;color:#fff}
+.app-shell .sidebar .nav-item.active,.app-shell .sidebar .nav-item[data-to="pro"].active{background:linear-gradient(115deg,#fff1ca,#f5d793);border-color:#e9b966;color:#67132c;box-shadow:0 2px 8px #380b232e}
+.app-shell .sidebar .nav-item.active .icon{color:#8a4a14}
+.app-shell .sidebar .nav-item[data-to="pro"]:not(.active){background:#ffffff0b;border-color:#e4b66d44;color:#ffe3ad}
+.app-shell .sidebar .side-foot{background:#ffffff0a;border-color:#e2b77144}
+.app-shell .sidebar .side-foot b,.app-shell .sidebar .side-foot p{color:#ffe9c7}
+.app-shell .sidebar .side-foot-symbol{background:#f8dfaa;color:#7a1230}
+.app-shell .container{max-width:1700px;padding-top:20px;padding-left:clamp(16px,2.1vw,34px);padding-right:clamp(16px,2.1vw,34px)}
+.app-shell .topbar{height:68px;border-color:#e8d5b8;background:#fff9f0}
+.app-shell .topbar-location strong,.app-shell .page-head h1,.app-shell .home-section-caption h2{color:var(--duck-wine)}
+.app-shell .topbar-search{border:1px solid #deb779;background:#fff7e9}
+.app-shell .btn,.app-shell .top-actions .topbar-pro{background:var(--duck-wine);border-color:var(--duck-wine);color:#fff9ee}
+.app-shell .btn:hover:not(:disabled),.app-shell .top-actions .topbar-pro:hover:not(:disabled){background:var(--duck-wine-dark);border-color:var(--duck-wine-dark)}
+.app-shell .btn.secondary,.app-shell .btn.outline,.app-shell .btn.ghost{background:#fffaf1;border-color:#d5a65d;color:var(--duck-wine)}
+.app-shell .panel{background:#fffaf2;border-color:#ecd2a9;box-shadow:0 3px 10px #73471908}
+.app-shell .welcome.atelier-welcome{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:12px;min-height:390px;padding:34px clamp(25px,3.7vw,60px);border:2px solid #c98b33;outline:1px solid #e6bc76;outline-offset:3px;border-radius:21px;overflow:hidden;background:#fff4e2;box-shadow:0 9px 22px #76461412;margin:4px 4px 20px}
+.app-shell .welcome.atelier-welcome::before{content:"";position:absolute;inset:7px;border:1px solid #d49a43;border-radius:13px;pointer-events:none;z-index:4}
+.app-shell .welcome.atelier-welcome::after{display:block;content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.45;background:radial-gradient(ellipse at 5% 100%,#d4a46c55,transparent 45%),radial-gradient(ellipse at 97% 0%,#e6bd7f55,transparent 38%)}
+.app-shell .welcome-copy{max-width:680px}
+.app-shell .welcome-kicker{display:inline-flex;gap:8px;padding:7px 12px;background:#fae6b8;border-radius:7px;color:#71152c;letter-spacing:.65px;font-size:10px}
+.app-shell .welcome-kicker-dot{background:#b77517;box-shadow:none}
+.app-shell .welcome h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(35px,4.05vw,65px);line-height:1.12;letter-spacing:-1.3px;color:#7a1230;margin:14px 0 14px}
+.app-shell .welcome h1 span{color:#a45d0a}
+.app-shell .welcome p{color:#543a33;font-size:13px;line-height:1.75;max-width:540px}
+.app-shell .welcome-actions{gap:12px;margin:22px 0 18px}
+.app-shell .welcome-actions .btn{min-height:48px;font-size:12.5px;border-radius:9px;padding:10px 18px}
+.app-shell .welcome-actions .welcome-primary{background:linear-gradient(135deg,#951936,#74102c);border:1px solid #d5a04c;color:#fff4d8;box-shadow:0 0 0 2px #f9dfad,0 4px 9px #6b1e291c}
+.app-shell .welcome-actions .welcome-primary:hover:not(:disabled){background:#570e23;border-color:#dbac61}
+.app-shell .welcome-actions .welcome-secondary{border-color:#b67c36;background:#fff9ee;color:#7a1230}
+.app-shell .welcome-actions .welcome-secondary:hover:not(:disabled){background:#f9e7cb;color:#7a1230}
+.app-shell .welcome-meta b{color:#7a1230}
+.app-shell .welcome-meta small{color:#6b5343}
+.app-shell .welcome-visual{align-self:stretch;position:relative;min-width:0;display:flex;justify-content:center;align-items:center;overflow:hidden;isolation:isolate}
+.app-shell .atelier-mascot-art{width:100%;height:auto;max-width:640px;max-height:unset;object-fit:contain;filter:none;mix-blend-mode:multiply}
+.app-shell .overview{gap:12px}
+.app-shell .stat-card,.app-shell .progress-card{border-color:#e8bb7d;background:linear-gradient(145deg,#fffaf3,#fff1dc)}
+.app-shell .stat-icon,.app-shell .book-emoji{background:#fae4b4;border-color:#e6b96e;color:#8e4c12}
+.app-shell .stat-card strong,.app-shell .progress-body h2{color:#7a1230}
+.app-shell .focus-tile{background:#fff4de;border-color:#e7c28f}
+.app-shell .focus-flash{background:#f8e7e3}
+.app-shell .focus-tile strong{color:#7a1230}
+.app-shell .home-section-caption h2,.app-shell .home-learning .section-head h2,.app-shell .home-methods .section-head h2{font-family:Georgia,"Times New Roman",serif;font-size:22px;color:#7a1230}
+.app-shell .home-premium{background:linear-gradient(135deg,#7a1230,#581025)}
+.app-shell .panda-ai-root .ai-hero{background:#fff4e2;border-color:#d49a43}
+.app-shell .panda-ai-root .ai-hero-mark img{mix-blend-mode:multiply}
+.app-shell .panda-ai-root .ai-hero h1 span{color:#7a1230}
+.app-shell .sidebar button:focus-visible{outline-color:#ffe8a3}
+@media(min-width:971px){
+ .app-shell{grid-template-columns:222px minmax(0,1fr)}
+ .app-shell .sidebar .brand{flex-direction:column;gap:5px;min-height:184px;padding:14px 10px 13px}
+ .app-shell .sidebar .brand-logo{width:108px;height:108px;flex:0 0 108px}
+ .app-shell .sidebar .brand small{max-width:170px}
+}
+@media(min-width:681px) and (max-width:970px){
+ .app-shell .sidebar .brand{padding:12px 6px;min-height:74px}
+ .app-shell .sidebar .brand-logo{width:54px;height:54px;flex:0 0 54px}
+ .app-shell .sidebar .nav{padding:9px 6px}
+ .app-shell .sidebar .nav-item{justify-content:center;padding:10px 5px}
+ .app-shell .welcome.atelier-welcome{min-height:320px;padding:25px}
+ .app-shell .welcome h1{font-size:clamp(29px,4.5vw,43px)}
+}
+@media(max-width:680px){
+ .app-shell .sidebar .brand{min-height:90px;padding:16px 14px}
+ .app-shell .sidebar .brand-logo{width:58px;height:58px;flex:0 0 58px}
+ .app-shell .sidebar .brand b{font-size:19px}
+ .app-shell .container{padding-top:16px;padding-left:14px;padding-right:14px}
+ .app-shell .topbar{height:60px}
+ .app-shell .welcome.atelier-welcome{grid-template-columns:1fr;gap:7px;padding:23px 19px 12px;min-height:0;margin:4px 3px 17px}
+ .app-shell .welcome h1{font-size:clamp(29px,8vw,43px);letter-spacing:-.65px}
+ .app-shell .welcome p{font-size:12px}
+ .app-shell .welcome-actions .btn{font-size:11px;min-height:42px;padding:9px 12px}
+ .app-shell .welcome-visual{height:auto;max-height:270px}
+ .app-shell .atelier-mascot-art{width:min(100%,350px);height:auto;max-height:270px;transform:none}
+ .app-shell .home-section-caption h2{font-size:19px}
+}

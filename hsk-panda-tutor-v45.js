@@ -22,7 +22,7 @@ function renderPage(ctx){
  +'<h1>Hiểu sâu hơn.<br><span>Tiến bộ từng ngày.</span></h1>'
  +'<p>Giải thích từ vựng, đối chiếu câu tiếng Trung và ôn tập đúng những gì bạn đang học. Kích hoạt AI trên thiết bị khi cần chữa câu tự do.</p>'
  +'<div class="ai-hero-facts"><span>✓ Miễn phí</span><span>✓ Không nhập API key</span><span>✓ Có chế độ máy yếu</span></div></div>'
- +'<div class="ai-hero-mark" aria-hidden="true"><img src="hsk-atelier-hero-v44.svg?v=duck1-20261202" loading="lazy" alt=""></div></div>'
+ +'<div class="ai-hero-mark" aria-hidden="true"><img src="hsk-atelier-hero-v44.svg?v=duck3-20261202" loading="lazy" alt=""></div></div>'
  +'<div class="ai-summary"><div><span>CẤP ĐỘ HIỆN TẠI</span><strong>'+level(state.level)+'</strong></div>'
  +'<div><span>TỪ ĐÃ HỌC</span><strong>'+state.learned.length+'</strong></div>'
  +'<div><span>ĐANG SỬ DỤNG</span><strong id="ai-current-mode">'+esc(modeName())+'</strong></div></div>'

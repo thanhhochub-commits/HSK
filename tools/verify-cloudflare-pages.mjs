@@ -80,9 +80,23 @@ assert.match(html,/fixed6-20261202-v62/);assert.match(duckApp,/function examOpti
 
 for(const level of [1,2,3,4,5,6]){const group=fixedBooks.filter(b=>b.level===level);assert.deepEqual(Array.from(group,b=>b.number),Array.from({length:group.length},(_,i)=>i+1));}assert.match(duckApp,/function examLabel/);console.log("PASS: stable paper numbering per HSK level");
 
-const nativeCode=await fs.readFile(path.join(root,"hsk-exam-native-v7.js"),"utf8");const nativeContext={window:{},Map};new (await import("node:vm")).Script(nativeCode).runInNewContext(nativeContext);const native=nativeContext.window.HSKExamNative;
-for(const b of fixedBooks.filter(b=>native.has(b.code))){assert.equal(b.level,1);for(let n=1;n<=40;n++){const q=native.question(b.code,n),opts=optContext.examOptions(b.level,n);assert.ok(q.instruction&&((q.prompt.length>0)||q.choices.length>0));assert.ok(q.choices.length===0||q.choices.length===opts.length);for(const [p,x,y,r,t] of [...q.prompt,...q.choices.flat()])assert.ok(p>=2&&p<=10&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842);}}assert.equal(fixedBooks.filter(b=>native.has(b.code)).length,12);assert.match(duckApp,/examNativeRunning/);console.log("PASS: 480 source-linked native question layouts with exact option counts");
+const nativeCode=await fs.readFile(path.join(root,"hsk-exam-native-v7.js"),"utf8");const nativeContext={window:{HSKFixedExamData:fixedContext.window.HSKFixedExamData},Map};new (await import("node:vm")).Script(nativeCode).runInNewContext(nativeContext);const native=nativeContext.window.HSKExamNative;
+for(const b of fixedBooks.filter(b=>b.level===1&&native.has(b.code))){assert.equal(b.level,1);for(let n=1;n<=40;n++){const q=native.question(b.code,n),opts=optContext.examOptions(b.level,n);assert.ok(q.instruction&&((q.prompt.length>0)||q.choices.length>0));assert.ok(q.choices.length===0||q.choices.length===opts.length);for(const [p,x,y,r,t] of [...q.prompt,...q.choices.flat()])assert.ok(p>=2&&p<=10&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842);}}assert.equal(fixedBooks.filter(b=>native.has(b.code)).length,77);assert.match(duckApp,/examNativeRunning/);console.log("PASS: 480 source-linked native question layouts with exact option counts");
 
 assert.match(html,/fixed6-20261202-v62-v71/);assert.deepEqual(Array.from(fixedBooks.filter(b=>!b.key),b=>b.code),["H31007","H41008","H51113"]);const adv=fixedContext.window.HSKFixedExamData.advancedPapers;assert.equal(adv.length,5);for(let i=0;i<5;i++){assert.equal(adv[i].number,i+1);assert.equal(adv[i].pdfPage,8+i*28);assert.ok(adv[i].pdf&&adv[i].listening&&adv[i].speaking);}assert.match(duckApp,/\[1,2,3,4,5,6,7,8,9\]\.map/);console.log("PASS: nine distinct HSK targets; five advanced source papers; missing keys explicitly tracked");
 
 assert.match(html,/fixed6-20261202-v62-v71-v72/);const hsk1=fixedBooks.filter(b=>b.level===1);assert.equal(hsk1.length,12);assert.equal(new Set(hsk1.map(b=>b.key.join(""))).size,12);assert.ok(hsk1.every(b=>native.has(b.code)));console.log("PASS: all twelve HSK1 papers have distinct answer keys and question mappings");
+
+const adaptiveSource=await fs.readFile(path.join(root,"hsk-exam-adaptive-v73.js"),"utf8"),adCtx={window:{}};new (await import("node:vm")).Script(adaptiveSource).runInNewContext(adCtx);
+const adaptive=adCtx.window.HSKExamAdaptive;
+const testBook={code:"H29999",level:2,parts:[2,2,0],key:["√","×","A","B"]};
+const page=(number,text,lines)=>({number,text,lines,width:595,height:842});
+const line=(text,y,x=95)=>({text,y,x,h:12});
+const fixture=[page(1,"H29999",[]),page(2,"questions",[line("1．",350),line("2．",450),line("3． A",560),line("4． B",650)]),page(3,"H29999 卷答案\n1．√ 2．× 3．A 4．B",[])];
+assert.equal(Object.keys(adaptive.indexPages(testBook,fixture)).length,4);adaptive.checkKey(testBook,fixture);
+assert.throws(()=>adaptive.indexPages(testBook,[page(1,"H29998",[]),...fixture.slice(1)]),/mã đề/);
+assert.throws(()=>adaptive.indexPages(testBook,[fixture[0],page(2,"questions",[line("1．",350),line("4．",450)]),fixture[2]]),/vị trí/);
+assert.throws(()=>adaptive.checkKey({...testBook,key:["×","×","A","B"]},fixture),/không khớp/);
+assert.match(html,/v73/);assert.equal(fixedBooks.filter(b=>native.has(b.code)).length,77);console.log("PASS: adaptive registration; synthetic numbering and fail-closed checks (not real-paper visual validation)");
+
+assert.ok(fixedBooks.filter(b=>!b.key).every(b=>b.unscored&&b.parts.length===3));assert.match(duckApp,/unscored:!b.key/);console.log('PASS: missing keys remain unscored');

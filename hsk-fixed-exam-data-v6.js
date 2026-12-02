@@ -1,4 +1,4 @@
-/* Fixed paper catalog; source-checked keys. */
+/* Fixed paper catalog; missing keys remain missing. */
 window.HSKFixedExamData={
   "books": [
     {
@@ -2101,7 +2101,14 @@ window.HSKFixedExamData={
       "pdf": "https://drive.google.com/file/d/1AXYPX7cl_qceiwnBW_pThr0DwJlu7HSj/view?usp=drivesdk",
       "mp3": "https://drive.google.com/file/d/17VqQPS7uYCSteAVND1c2MS67XjwMsDKv/view?usp=drivesdk",
       "number": 7,
-      "keyAudit": "review"
+      "keyAudit": "review",
+      "parts": [
+        40,
+        30,
+        10
+      ],
+      "minutes": 85,
+      "unscored": true
     },
     {
       "code": "H31008",
@@ -3315,7 +3322,14 @@ window.HSKFixedExamData={
       "pdf": "https://drive.google.com/file/d/1XlCtrXScg1KYW9v52AB4YNaapjxRL_w6/view?usp=drivesdk",
       "mp3": "https://drive.google.com/file/d/1UtHB2bxmZnzO56GRdpS2vBzZFoUGd1Zq/view?usp=drivesdk",
       "number": 7,
-      "keyAudit": "review"
+      "keyAudit": "review",
+      "parts": [
+        45,
+        40,
+        15
+      ],
+      "minutes": 100,
+      "unscored": true
     },
     {
       "code": "H41327",
@@ -4669,7 +4683,14 @@ window.HSKFixedExamData={
       "pdf": "https://drive.google.com/file/d/1mXmUZ17w3C_0u86uTwRfjR8BIxxqJcot/view?usp=drivesdk",
       "mp3": "https://drive.google.com/file/d/1Lz3xBKJ6i1mVOiumCD0Trdi7X56jMwVo/view?usp=drivesdk",
       "number": 8,
-      "keyAudit": "review"
+      "keyAudit": "review",
+      "parts": [
+        45,
+        45,
+        10
+      ],
+      "minutes": 120,
+      "unscored": true
     },
     {
       "code": "H51327",

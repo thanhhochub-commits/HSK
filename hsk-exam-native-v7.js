@@ -2,22 +2,657 @@
 (function(){
 "use strict";
 const specs={
- H10901:{pdf:"ee34c090b7566b78b131445a8c8fe05c41b3a5729e63745dccf3a599217e494d",audio:"a4950a678971c91ad74f1b4077343ba05796d5b2e47d67db37bc78343876e166"},
- H10902:{pdf:"d02de7e1cbcf19ed5bffa7d8e8ffc1c97a2526d2add6f10fbb874384ca69e976",audio:"e4d1d7ae63c97f68e386e73cb4839056713f6db3b52a931e58bf7165cea6f671"}
+  "H10901": {
+    "pdf": "ee34c090b7566b78b131445a8c8fe05c41b3a5729e63745dccf3a599217e494d",
+    "audio": "a4950a678971c91ad74f1b4077343ba05796d5b2e47d67db37bc78343876e166",
+    "pages": 14,
+    "layout": [
+      [
+        [
+          168,
+          253
+        ],
+        [
+          270,
+          370
+        ],
+        [
+          387,
+          502
+        ]
+      ],
+      [
+        [
+          600,
+          635,
+          669,
+          703,
+          737
+        ],
+        [
+          257,
+          319,
+          382,
+          444,
+          507
+        ],
+        [
+          335,
+          397,
+          463,
+          528,
+          622
+        ]
+      ],
+      [
+        106,
+        159,
+        236,
+        321,
+        388,
+        453,
+        525
+      ]
+    ]
+  },
+  "H10902": {
+    "pdf": "d02de7e1cbcf19ed5bffa7d8e8ffc1c97a2526d2add6f10fbb874384ca69e976",
+    "audio": "e4d1d7ae63c97f68e386e73cb4839056713f6db3b52a931e58bf7165cea6f671",
+    "pages": 14,
+    "layout": [
+      [
+        [
+          147,
+          242
+        ],
+        [
+          254,
+          355
+        ],
+        [
+          364,
+          478
+        ]
+      ],
+      [
+        [
+          578,
+          612,
+          647,
+          681,
+          715
+        ],
+        [
+          258,
+          320,
+          383,
+          445,
+          539
+        ],
+        [
+          336,
+          398,
+          495,
+          561,
+          654
+        ]
+      ],
+      [
+        109,
+        174,
+        233,
+        303,
+        376,
+        435,
+        525
+      ]
+    ]
+  },
+  "H11003": {
+    "pdf": "0b73959e883d1ce165c0bb72adb7418e873712bc17833ba4cd22a86b4ef945c3",
+    "audio": "5c6d6cd60dcb4a46387b2db8cac2f401070d9eeadd9089d3b41c6a10530aa6bd",
+    "pages": 14,
+    "layout": [
+      [
+        [
+          152,
+          253
+        ],
+        [
+          267,
+          357
+        ],
+        [
+          364,
+          478
+        ]
+      ],
+      [
+        [
+          577,
+          611,
+          645,
+          680,
+          714
+        ],
+        [
+          257,
+          319,
+          382,
+          444,
+          507
+        ],
+        [
+          335,
+          397,
+          463,
+          528,
+          622
+        ]
+      ],
+      [
+        123,
+        179,
+        254,
+        303,
+        370,
+        423,
+        525
+      ]
+    ]
+  },
+  "H11004": {
+    "pdf": "6cfc45c511fb847ebc9b729d9e4e2f6d356aaa47902e782042cb548ee670f097",
+    "audio": "b532381094b08c06d72fa2a68d00c9049659fbde918e9957057a7ec6b3bef04c",
+    "pages": 14,
+    "layout": [
+      [
+        [
+          153,
+          253
+        ],
+        [
+          267,
+          357
+        ],
+        [
+          364,
+          478
+        ]
+      ],
+      [
+        [
+          577,
+          611,
+          645,
+          680,
+          714
+        ],
+        [
+          257,
+          319,
+          382,
+          444,
+          507
+        ],
+        [
+          335,
+          397,
+          463,
+          528,
+          622
+        ]
+      ],
+      [
+        124,
+        170,
+        229,
+        279,
+        346,
+        421,
+        525
+      ]
+    ]
+  },
+  "H11005": {
+    "pdf": "655c0bc377f604d967bbfa8c0b50c00d1fa8f7a20dce0b88a5fa073a05a07af9",
+    "audio": "d69b20c1755db758c341f79d3e5794a812771092a6701c7319014bebe67ce1e6",
+    "pages": 14,
+    "layout": [
+      [
+        [
+          149,
+          241
+        ],
+        [
+          255,
+          353
+        ],
+        [
+          364,
+          478
+        ]
+      ],
+      [
+        [
+          577,
+          611,
+          645,
+          680,
+          714
+        ],
+        [
+          257,
+          319,
+          382,
+          444,
+          507
+        ],
+        [
+          335,
+          397,
+          463,
+          528,
+          622
+        ]
+      ],
+      [
+        111,
+        200,
+        264,
+        313,
+        380,
+        425,
+        525
+      ]
+    ]
+  },
+  "H11006": {
+    "pdf": "e30c1e6466e8810c7d9c65821ceab07a64aa1b3e30069167f39fc080c65f9ac6",
+    "audio": "4c326ec4cdae424f3621d3dbda90906a397ccc4cd44a35a92b08bae270f3260a",
+    "pages": 11,
+    "layout": [
+      [
+        [
+          153,
+          252
+        ],
+        [
+          271,
+          369
+        ],
+        [
+          380,
+          494
+        ]
+      ],
+      [
+        [
+          592,
+          627,
+          661,
+          695,
+          730
+        ],
+        [
+          257,
+          319,
+          382,
+          444,
+          507
+        ],
+        [
+          335,
+          397,
+          463,
+          528,
+          622
+        ]
+      ],
+      [
+        113,
+        164,
+        239,
+        314,
+        381,
+        443,
+        525
+      ]
+    ]
+  },
+  "H11329": {
+    "pdf": "9d18387aedc2e89fa4bb2be7d5a0b0c6a6528b87fdde19eb3bd323b7923d0eba",
+    "audio": "f8323a033848f660ba0897709be6ea320a2c4ef3db353c506ab08bae3d90db6e",
+    "pages": 11,
+    "layout": [
+      [
+        [
+          161,
+          245
+        ],
+        [
+          271,
+          353
+        ],
+        [
+          364,
+          478
+        ]
+      ],
+      [
+        [
+          577,
+          611,
+          646,
+          680,
+          714
+        ],
+        [
+          257,
+          319,
+          382,
+          444,
+          507
+        ],
+        [
+          335,
+          397,
+          463,
+          529,
+          625
+        ]
+      ],
+      [
+        108,
+        176,
+        225,
+        277,
+        347,
+        425,
+        525
+      ]
+    ]
+  },
+  "H11330": {
+    "pdf": "4249e4234b05c7a26a167fd7da54a48d7fa98775c54295cf8f3f8e9010ca0fb9",
+    "audio": "4d0901a26e28994a49bea8e4aa994249a0c5c66042f079c437ac937a7b59f35f",
+    "pages": 11,
+    "layout": [
+      [
+        [
+          160,
+          261
+        ],
+        [
+          288,
+          383
+        ],
+        [
+          387,
+          501
+        ]
+      ],
+      [
+        [
+          600,
+          635,
+          669,
+          703,
+          737
+        ],
+        [
+          276,
+          338,
+          401,
+          463,
+          525
+        ],
+        [
+          335,
+          397,
+          463,
+          529,
+          628
+        ]
+      ],
+      [
+        108,
+        193,
+        255,
+        308,
+        379,
+        429,
+        525
+      ]
+    ]
+  },
+  "H11331": {
+    "pdf": "f595933654745f2e28f7a043e89942aa10ca6674ed5f9f1cbbb6ec1ce154e70d",
+    "audio": "854861f656275bf0c94e57cbe1834fe077af1409b57e1ce7352af76ffbceb52f",
+    "pages": 11,
+    "layout": [
+      [
+        [
+          149,
+          241
+        ],
+        [
+          262,
+          361
+        ],
+        [
+          372,
+          486
+        ]
+      ],
+      [
+        [
+          585,
+          619,
+          653,
+          688,
+          722
+        ],
+        [
+          257,
+          319,
+          382,
+          444,
+          507
+        ],
+        [
+          335,
+          401,
+          466,
+          532,
+          628
+        ]
+      ],
+      [
+        115,
+        194,
+        245,
+        301,
+        372,
+        428,
+        525
+      ]
+    ]
+  },
+  "H11332": {
+    "pdf": "8a48c434b5dea5e5f1944c71a5f4505698adecda462154c7b19590f3e90d6a2a",
+    "audio": "046f8ff6e69060919c2242707c41919c2b06c48e16a6a881480b7525fcccda60",
+    "pages": 11,
+    "layout": [
+      [
+        [
+          162,
+          259
+        ],
+        [
+          278,
+          361
+        ],
+        [
+          372,
+          486
+        ]
+      ],
+      [
+        [
+          585,
+          619,
+          653,
+          688,
+          722
+        ],
+        [
+          260,
+          323,
+          385,
+          447,
+          510
+        ],
+        [
+          335,
+          401,
+          466,
+          532,
+          631
+        ]
+      ],
+      [
+        102,
+        159,
+        237,
+        296,
+        367,
+        436,
+        525
+      ]
+    ]
+  },
+  "H11334": {
+    "pdf": "af4d1eff251578697d0d312d092a336301f57c1a9bf4003d7c554bd6a7b301b8",
+    "audio": "c401bdf11dfb3d6b78ac5bea77964b0e2586819ee85292ac7d3b6f89cf49d74b",
+    "pages": 11,
+    "layout": [
+      [
+        [
+          160,
+          230
+        ],
+        [
+          245,
+          347
+        ],
+        [
+          354,
+          472
+        ]
+      ],
+      [
+        [
+          569,
+          603,
+          638,
+          672,
+          706
+        ],
+        [
+          257,
+          319,
+          382,
+          444,
+          507
+        ],
+        [
+          335,
+          397,
+          460,
+          522,
+          619
+        ]
+      ],
+      [
+        106,
+        181,
+        238,
+        295,
+        366,
+        427,
+        525
+      ]
+    ]
+  },
+  "H11335": {
+    "pdf": "bbb58697727c5a64d6c43f4d95e158c59a9212486458995630548b3848b9f544",
+    "audio": "12a86e4657ed33a298bb539493f7732c93438112094aa2b47403b30b2fdb1e67",
+    "pages": 14,
+    "layout": [
+      [
+        [
+          150,
+          255
+        ],
+        [
+          270,
+          369
+        ],
+        [
+          380,
+          494
+        ]
+      ],
+      [
+        [
+          592,
+          627,
+          661,
+          695,
+          730
+        ],
+        [
+          260,
+          323,
+          385,
+          447,
+          510
+        ],
+        [
+          335,
+          401,
+          466,
+          532,
+          631
+        ]
+      ],
+      [
+        99,
+        161,
+        241,
+        292,
+        363,
+        432,
+        525
+      ]
+    ]
+  }
 };
 const rect=(p,x,y,r,b)=>[p,x,y,r,b];
 const six=(page,ys,xs)=>ys.flatMap(y=>xs.map(x=>[rect(page,x[0],y[0],x[1],y[1])]));
 function question(code,n){
  if(!specs[code]||!Number.isInteger(n)||n<1||n>40)return null;
- const v=code==="H10902";let prompt=[],choices=[],instruction="",note="";
- if(n<=5){const y=[[349,425],[431,507],[513,589],[596,670],[679,753]][n-1];prompt=[rect(2,180,y[0],329,y[1])];instruction="Nghe và xác định hình ảnh có phù hợp với nội dung được nghe hay không.";}
- else if(n<=10){let page=n<=8?3:4,y=(n<=8?[[304,405],[451,550],[596,695]][n-6]:[[104,207],[252,349]][n-9]);choices=[[155,278],[281,395],[398,518]].map(x=>[rect(page,x[0],y[0],x[1],y[1])]);instruction="Nghe và chọn hình ảnh phù hợp nhất.";}
- else if(n<=15){choices=six(5,[[154,269],[272,398],[402,508]],[[145,282],[363,505]]);instruction="Nghe đoạn hội thoại và chọn một trong sáu hình ảnh.";}
+ const v=code==="H10902", [imageRows,rows,bank]=specs[code].layout;
+ let prompt=[],choices=[],instruction="",note="";
+ if(n<=5){const y=[[348,427],[429,509],[512,591],[595,671],[678,754]][n-1];prompt=[rect(2,180,y[0],329,y[1])];instruction="Nghe và xác định hình ảnh có phù hợp với nội dung được nghe hay không.";}
+ else if(n<=10){const page=n<=8?3:4,y=n<=8?[[300,408],[450,550],[593,697]][n-6]:[[104,208],[250,352]][n-9];choices=[[154,278],[279,396],[397,520]].map(x=>[rect(page,x[0],y[0],x[1],y[1])]);instruction="Nghe và chọn hình ảnh phù hợp nhất.";}
+ else if(n<=15){choices=six(5,[[154,269],[272,398],[401,510]],[[140,290],[355,510]]);instruction="Nghe đoạn hội thoại và chọn một trong sáu hình ảnh.";}
  else if(n<=20){const y=[[336,369],[397,431],[459,493],[520,554],[582,616]][n-16];choices=[[148,266],[269,387],[389,520]].map(x=>[rect(6,x[0],y[0],x[1],y[1])]);instruction="Nghe và chọn đáp án đúng.";}
  else if(n<=25){const y=[[347,427],[429,509],[511,591],[594,672],[676,754]][n-21];prompt=[rect(7,167,y[0],430,y[1])];instruction="Quan sát hình ảnh và từ cho sẵn. Chọn đúng hoặc sai.";}
- else if(n<=30){const ys=v?[[564,596],[598,630],[632,664],[667,699],[701,734]]:[[587,619],[622,653],[656,687],[690,722],[725,755]];const y=ys[n-26];prompt=[rect(8,116,y[0],433,y[1])];choices=six(8,v?[[147,244],[253,357],[364,480]]:[[166,255],[270,373],[387,505]],[[130,282],[345,510]]);instruction="Đọc câu và chọn hình ảnh phù hợp.";if(v&&n===29)note="Tài liệu gốc in lặp số 28 ở dòng này; hệ thống giữ vị trí câu 29 theo thứ tự đề.";}
- else if(n<=35){const y=v?[[243,277],[305,339],[368,400],[430,463],[524,557]][n-31]:[[243,277],[305,339],[368,401],[430,465],[493,526]][n-31];prompt=[rect(9,116,y[0],361,y[1])];let ys=v?[[164,198],[243,277],[305,339],[368,401],[430,463],[524,557]]:[[164,198],[243,277],[305,339],[368,401],[430,465],[493,526]];choices=ys.map(t=>[rect(9,375,t[0],530,t[1])]);if(v){choices[4].push(rect(9,85,463,158,496));choices[5].push(rect(9,85,556,161,590));}instruction="Đọc câu và chọn câu đáp lại phù hợp.";}
- else{const y=v?[[320,355],[382,449],[480,515],[546,609],[639,707]][n-36]:[[320,354],[383,416],[449,482],[514,578],[607,675]][n-36];prompt=[rect(10,86,y[0],523,y[1])];const xs=v?[[111,184],[185,244],[245,315],[316,387],[388,444],[445,502]]:[[106,167],[168,245],[246,332],[333,397],[398,461],[462,503]];choices=xs.map(x=>[rect(10,x[0],164,x[1],200)]);instruction="Chọn từ thích hợp để điền vào chỗ trống.";}
+ else if(n<=30){const y=rows[0][n-26];prompt=[rect(8,85,y-13,433,y+18)];choices=six(8,imageRows,[[120,285],[325,515]]);instruction="Đọc câu và chọn hình ảnh phù hợp.";if(v&&n===29)note="Tài liệu gốc in lặp số 28; đây là câu 29 theo thứ tự đề.";}
+ else if(n<=35){const y=rows[1][n-31];prompt=[rect(9,85,y-15,365,y+18)];const yy=[rows[1][0]-78,...rows[1]];choices=yy.map(t=>[rect(9,366,t-15,535,t+18)]);if(v){choices[4].push(rect(9,85,463,158,496));choices[5].push(rect(9,85,556,161,590));}instruction="Đọc câu và chọn câu đáp lại phù hợp.";}
+ else{const idx=n-36,y=rows[2][idx],bottom=idx<4?rows[2][idx+1]-16:746;prompt=[rect(10,85,y-15,525,bottom)];choices=bank.slice(0,6).map((x,j)=>[rect(10,x,164,bank[j+1]-1,200)]);instruction="Chọn từ thích hợp để điền vào chỗ trống.";}
  return {prompt,choices,instruction,note,part:n<=20?"Nghe":"Đọc"};
 }
 const states=new Map();let enginePromise;
@@ -29,7 +664,7 @@ function visible(code){return document.querySelector('.exam-native-shell[data-co
 async function digest(bytes){const h=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,"0")).join("");}
 async function accept(s,kind,bytes){
  if(await digest(bytes)!==specs[s.code][kind])throw Error("Tệp không khớp bản gốc của mã đề này.");
- if(kind==="pdf"){const lib=await engine();s.pdf=await lib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/"}).promise;if(s.pdf.numPages!==14){s.pdf=null;throw Error("Sai số trang của tài liệu.");}s.pages.clear();}
+ if(kind==="pdf"){const lib=await engine();s.pdf=await lib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/"}).promise;if(s.pdf.numPages!==specs[s.code].pages){s.pdf=null;throw Error("Sai số trang của tài liệu.");}s.pages.clear();}
  else{s.audio=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));}
 }
 function setStatus(s){

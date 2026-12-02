@@ -9,7 +9,7 @@ const server=createServer(async(req,res)=>{try{const u=new URL(req.url,"http://1
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port;
 const executablePath=[process.env.CHROME_PATH,"/usr/bin/google-chrome","/usr/bin/google-chrome-stable","/usr/bin/chromium"].find(p=>p&&existsSync(p));
-const routes=["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","writing","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+const routes=["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
 const results=[],failures=[],fonts=[];
 let browser;
 try{

@@ -855,7 +855,7 @@ button{touch-action:manipulation}
  border-radius:11px;background:#fff9ef;
  color:#7b1732;
 }
-.app-shell .writing-board,.app-shell .speaking-box,
+.app-shell .speaking-box,
 .app-shell .exercise-card{
  border-radius:19px;
 }

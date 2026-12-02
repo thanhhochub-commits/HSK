@@ -40,6 +40,8 @@ try{
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam");await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await inspect("exam-running");
   const before=await page.locator(".exam-paper h2").textContent();
+  const frame=await page.locator(".exam-pdf-frame").elementHandle();assert.match(await frame.getAttribute("src"),/drive\.google\.com\/file\/d\/.*\/preview$/);assert.equal(await page.locator(".exam-audio-frame").count(),1);
+  await page.locator('[data-action="examJump"][data-id="5"]').click();assert.deepEqual(await page.locator('[data-action="examPick"]').allTextContents(),["A","B","C"]);assert.ok(await frame.evaluate(el=>el.isConnected),"PDF preview must persist during question changes");await page.locator('[data-action="examJump"][data-id="0"]').click();
   await page.locator('[data-action="examPick"]').first().click();await inspect("exam-answered");
   await page.locator('[data-action="examJump"][data-id="2"]').click();
   assert.match(await page.locator(".exam-paper h2").textContent(),/3/);

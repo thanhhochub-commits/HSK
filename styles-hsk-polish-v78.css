@@ -63,3 +63,11 @@ body,.app-shell{font-family:var(--hsk-ui-font);font-kerning:normal;letter-spacin
  .app-shell .container .flash-swipe-actions{gap:6px}
  .app-shell .container .flash-swipe-actions .btn{padding:9px 5px}
 }
+
+/* V7.9: completed daily tasks use the HSK Duck wine palette, not green. */
+.app-shell .container .home-task.done{background:#fbefed}
+.app-shell .container .home-task.done:hover{background:#f5e4e6}
+.app-shell .container .home-task.done .task-copy strong,.app-shell .container .task.done .task-name{color:#7b1732;text-decoration-line:line-through;text-decoration-color:#7b1732;text-decoration-thickness:1px}
+.app-shell .container .home-task.done .task-copy small{color:#634b43}
+.app-shell .container .home-task.done .task-check,.app-shell .container .task.done .check{background:#7b1732;border-color:#7b1732;color:#fff}
+.app-shell .container .home-task.done .task-cta{color:#7b1732}

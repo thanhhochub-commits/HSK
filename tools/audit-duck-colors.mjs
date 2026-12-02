@@ -45,6 +45,10 @@ try{
   await page.locator('.topic-quiz [data-action=studyAnswer][data-id="1"]').click();await page.locator("[data-action=topicQuizNext]").click();assert.match(await page.locator(".topic-quiz .study-section-heading").textContent(),/Câu 2/);
   assert.ok(!(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone)).includes("HSK-1-TOPIC-01"));
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
+  // Exercise the completed-task CSS even on a fresh account with no completed tasks.
+  const task=page.locator(".home-task").first();await task.waitFor();
+  const taskColors=await task.evaluate(el=>{const had=el.classList.contains("done");el.classList.add("done");const title=getComputedStyle(el.querySelector(".task-copy strong")),check=getComputedStyle(el.querySelector(".task-check"));const result={color:title.color,line:title.textDecorationLine,strike:title.textDecorationColor,check:check.backgroundColor};if(!had)el.classList.remove("done");return result;});
+  assert.deepEqual(taskColors,{color:"rgb(123, 23, 50)",line:"line-through",strike:"rgb(123, 23, 50)",check:"rgb(123, 23, 50)"});
   await page.evaluate(()=>location.hash="flashcards");await page.locator(".flash-central").click();await inspect("flash-flipped");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);

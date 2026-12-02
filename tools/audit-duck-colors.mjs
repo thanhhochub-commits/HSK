@@ -70,6 +70,21 @@ try{
     await page.locator('[data-action="examExit"]').click();
     await page.locator(".exam-cards").waitFor();
   }
+  for(const level of [3,4,5,6]){
+    await page.locator('.exam-levels [data-id="'+level+'"]').click();
+    const total=[0,0,0,80,100,100,101][level],cards=await page.locator('.exam-card').count();
+    assert.equal(await page.locator('[data-action="startExam"][data-mode="mock"]').count(),cards);
+    await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();
+    await page.locator(".exam-native-shell").waitFor();
+    assert.equal(await page.locator(".exam-pdf-frame").count(),0);
+    assert.equal(await page.locator(".exam-native-nav .exam-number").count(),total);
+    assert.equal(await page.locator(".exam-mapped-content").count(),1);
+    await page.locator(".exam-number").last().click();
+    assert.equal(await page.locator("#examText").count(),1);assert.equal(await page.locator("#examText").isDisabled(),true);
+    await inspect("exam-mapped-"+level);
+    await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
+  }
+  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),28);await page.locator('[data-advanced-nav="1"]').click();assert.match(await page.locator("#advancedPageLabel").textContent(),/Trang 2/);await page.locator("#advancedNotes").fill("1. A");await page.locator('[data-advanced-nav="-1"]').click();await page.locator('[data-advanced-nav="1"]').click();assert.equal(await page.locator("#advancedNotes").inputValue(),"1. A");await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
   await page.evaluate(()=>location.hash="tutor");await page.locator('[data-ai-action="tab"][data-tab="word"]').click();await inspect("tutor-word");
   await page.locator('[data-ai-action="tab"][data-tab="quiz"]').click();await inspect("tutor-quiz");
   await page.locator('[data-ai-action="quiz-start"]').click();await inspect("tutor-quiz-running");

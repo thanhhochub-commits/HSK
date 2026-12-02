@@ -80,8 +80,8 @@ assert.match(html,/fixed6-20261202-v62/);assert.match(duckApp,/function examOpti
 
 for(const level of [1,2,3,4,5,6]){const group=fixedBooks.filter(b=>b.level===level);assert.deepEqual(Array.from(group,b=>b.number),Array.from({length:group.length},(_,i)=>i+1));}assert.match(duckApp,/function examLabel/);console.log("PASS: stable paper numbering per HSK level");
 
-const nativeCode=await fs.readFile(path.join(root,"hsk-exam-native-v7.js"),"utf8");const nativeContext={window:{},Map};new (await import("node:vm")).Script(nativeCode).runInNewContext(nativeContext);const native=nativeContext.window.HSKExamNative;
-for(const b of fixedBooks.filter(b=>b.level===1&&native.has(b.code))){assert.equal(b.level,1);for(let n=1;n<=40;n++){const q=native.question(b.code,n),opts=optContext.examOptions(b.level,n);assert.ok(q.instruction&&((q.prompt.length>0)||q.choices.length>0));assert.ok(q.choices.length===0||q.choices.length===opts.length);for(const [p,x,y,r,t] of [...q.prompt,...q.choices.flat()])assert.ok(p>=2&&p<=10&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842);}}assert.equal(fixedBooks.filter(b=>native.has(b.code)).length,24);assert.match(duckApp,/examNativeRunning/);console.log("PASS: 480 source-linked native question layouts with exact option counts");
+const nativeCode=await fs.readFile(path.join(root,"hsk-exam-native-v7.js"),"utf8");const nativeContext={window:{HSKFixedExamData:fixedContext.window.HSKFixedExamData},Map};new (await import("node:vm")).Script(nativeCode).runInNewContext(nativeContext);const native=nativeContext.window.HSKExamNative;
+for(const b of fixedBooks.filter(b=>b.level===1&&native.has(b.code))){assert.equal(b.level,1);for(let n=1;n<=40;n++){const q=native.question(b.code,n),opts=optContext.examOptions(b.level,n);assert.ok(q.instruction&&((q.prompt.length>0)||q.choices.length>0));assert.ok(q.choices.length===0||q.choices.length===opts.length);for(const [p,x,y,r,t] of [...q.prompt,...q.choices.flat()])assert.ok(p>=2&&p<=10&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842);}}assert.equal(fixedBooks.filter(b=>native.has(b.code)).length,77;assert.match(duckApp,/examNativeRunning/);console.log("PASS: 480 source-linked native question layouts with exact option counts");
 
 assert.match(html,/fixed6-20261202-v62-v71/);assert.deepEqual(Array.from(fixedBooks.filter(b=>!b.key),b=>b.code),["H31007","H41008","H51113"]);const adv=fixedContext.window.HSKFixedExamData.advancedPapers;assert.equal(adv.length,5);for(let i=0;i<5;i++){assert.equal(adv[i].number,i+1);assert.equal(adv[i].pdfPage,8+i*28);assert.ok(adv[i].pdf&&adv[i].listening&&adv[i].speaking);}assert.match(duckApp,/\[1,2,3,4,5,6,7,8,9\]\.map/);console.log("PASS: nine distinct HSK targets; five advanced source papers; missing keys explicitly tracked");
 
@@ -90,3 +90,15 @@ assert.match(html,/fixed6-20261202-v62-v71-v72/);const hsk1=fixedBooks.filter(b=
 const hsk2=fixedBooks.filter(b=>b.level===2);
 assert.equal(hsk2.length,12);assert.equal(new Set(hsk2.map(b=>b.key.join(""))).size,12);
 for(const b of hsk2){assert.ok(native.has(b.code));for(let n=1;n<=60;n++){const q=native.question(b.code,n),opts=optContext.examOptions(2,n);assert.ok(q&&q.instruction&&(q.prompt.length||q.choices.length));assert.equal(q.part,n<=35?"Nghe":"Đọc");assert.ok(!q.choices.length||q.choices.length===opts.length);for(const [p,x,y,r,t] of [...q.prompt,...q.choices.flat()])assert.ok(p>=2&&p<=14&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842,b.code+" Q"+n);}}assert.match(html,/v74/);console.log("PASS: 12 HSK2 papers / 720 distinct source question positions, correct sections and options");
+
+const inflate=(await import("node:zlib")).inflateSync;
+let mappedTotal=0;
+for(const level of [3,4,5,6]){
+ const m=JSON.parse(inflate(Buffer.from((await fs.readFile(path.join(root,"hsk-native-map-"+level+"-v75.txt"),"utf8")).trim(),"base64")).toString("utf8"));
+ const group=fixedBooks.filter(b=>b.level===level);
+ assert.deepEqual(Object.keys(m).sort(),group.map(b=>b.code).sort());
+ assert.equal(new Set(Object.values(m).map(v=>v[1])).size,group.length);
+ for(const b of group){const [pages,hash,qs]=m[b.code];assert.match(hash,/^[a-f0-9]{64}$/);assert.equal(qs.length,b.parts.reduce((a,v)=>a+v,0));for(const rs of qs){mappedTotal++;assert.ok(rs.length>0);for(const [p,x,y,r,t] of rs)assert.ok(p>=1&&p<=pages&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842,b.code);}}
+}
+assert.equal(mappedTotal,5032);assert.ok(fixedBooks.filter(b=>!b.key).every(b=>b.unscored));assert.match(html,/v75/);assert.match(duckApp,/unscored:!b.key/);assert.match(html,/hsk-advanced-room-v75.js/);
+console.log("PASS: 53 source-hashed coordinate maps / 5032 question slots, HSK1–6 registration, advanced workspace present");

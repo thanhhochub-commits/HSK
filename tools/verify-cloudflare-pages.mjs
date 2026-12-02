@@ -60,3 +60,5 @@ assert.ok(duckApp.includes('localStorage.getItem("hsk-panda-v1")'),"Preserve sto
 assert.ok(duckApp.includes('localStorage.setItem("hsk-panda-v1"'),"Preserve progress persistence");
 assert.ok(duckApp.includes("window.HSKPandaTutor")&&duckTutor.includes("window.HSKPandaTutor"),"Preserve tutor integration");
 console.log("PASS: HSK Duck branding, JavaScript syntax and existing progress keys");
+
+const approvedLogo=await fs.readFile(path.join(root,"hsk-duck-logo.webp"));assert.equal(approvedLogo.toString("ascii",0,4),"RIFF");assert.equal(approvedLogo.toString("ascii",8,12),"WEBP");assert.match(html,/hsk-duck-logo\.webp/);assert.match(duckApp,/hsk-duck-logo\.webp/);console.log("PASS: approved HSK Duck logo asset");

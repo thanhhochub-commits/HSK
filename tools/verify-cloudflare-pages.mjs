@@ -63,4 +63,11 @@ console.log("PASS: HSK Duck branding, JavaScript syntax and existing progress ke
 
 const approvedLogo=await fs.readFile(path.join(root,"hsk-duck-logo.webp"));assert.equal(approvedLogo.toString("ascii",0,4),"RIFF");assert.equal(approvedLogo.toString("ascii",8,12),"WEBP");assert.match(html,/hsk-duck-logo\.webp/);assert.match(duckApp,/hsk-duck-logo\.webp/);console.log("PASS: approved HSK Duck logo asset");
 
-assert.match(html,/duck-imperial-v3-20261202/);assert.match(duckHero,/data:image\/webp;base64,/);assert.match(duckCss,/Imperial dashboard V3/);assert.match(duckApp,/duck3-20261202/);assert.match(duckTutor,/duck3-20261202/);console.log("PASS: approved mascot artwork and imperial dashboard");
+
+assert.match(html,/duck-refined-v4-20261202/);
+assert.match(duckCss,/HSK Duck Refined V4/);
+assert.match(duckApp,/document\.querySelector\("\.sidebar \.nav"\)/);
+assert.match(duckApp,/duck4-20261202/);assert.match(duckTutor,/duck4-20261202/);
+assert.match(duckHero,/data:image\/webp;base64,/);
+assert.ok((await fs.stat(path.join(root,"hsk-duck-landscape-v4.svg"))).isFile());
+console.log("PASS: HSK Duck V4 assets and independent navigation scroll");

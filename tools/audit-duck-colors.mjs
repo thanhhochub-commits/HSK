@@ -52,8 +52,24 @@ try{
   await inspect("exam-native-reading");await page.evaluate(()=>{window.confirm=()=>true;});await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   for(let n=2;n<=12;n++){await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();await page.locator(".exam-native-shell").waitFor();assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.match(await page.locator(".container h1").textContent(),new RegExp("Đề "+String(n).padStart(2,"0")));await page.locator('[data-action="examJump"][data-id="25"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),7);await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();}
   assert.equal(await page.locator(".exam-levels .btn").count(),9);for(const n of [7,8,9]){await page.locator('.exam-levels [data-id="'+n+'"]').click();assert.equal(await page.locator(".exam-card[data-advanced-paper]").count(),5);assert.equal(await page.locator('.exam-levels [aria-pressed="true"]').textContent(),"HSK "+n);await inspect("exam-level-"+n);}
-  await page.locator('.exam-levels [data-id="2"]').click();assert.equal(await page.locator('[data-action="startExam"][data-mode="mock"]').count(),12);await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await page.locator(".exam-pdf-frame").waitFor();await inspect("exam-legacy-pdf");await page.locator('[data-action="examPick"]').first().click();await page.locator('[data-action="finishExam"]').click();await page.locator(".quiz-result").waitFor();await inspect("exam-result-real");
-  assert.match(await page.locator(".container h1").textContent(),/HSK 2 · Đề 01/);
+  await page.locator('.exam-levels [data-id="2"]').click();
+  assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
+  for(let n=1;n<=12;n++){
+    await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();
+    await page.locator(".exam-native-shell").waitFor();
+    assert.equal(await page.locator(".exam-pdf-frame").count(),0);
+    assert.equal(await page.locator(".exam-native-nav .exam-number").count(),60);
+    assert.equal(await page.locator("canvas[data-crop]").count(),1);
+    await page.locator('[data-action="examJump"][data-id="10"]').click();
+    assert.equal(await page.locator("canvas[data-crop]").count(),6);
+    await page.locator('[data-action="examJump"][data-id="35"]').click();
+    assert.equal(await page.locator("canvas[data-crop]").count(),7);
+    await page.locator('[data-action="examJump"][data-id="59"]').click();
+    assert.equal(await page.locator('[data-action="examPick"]').count(),5);
+    if(n===1)await inspect("exam-hsk2-reading");
+    await page.locator('[data-action="examExit"]').click();
+    await page.locator(".exam-cards").waitFor();
+  }
   await page.evaluate(()=>location.hash="tutor");await page.locator('[data-ai-action="tab"][data-tab="word"]').click();await inspect("tutor-word");
   await page.locator('[data-ai-action="tab"][data-tab="quiz"]').click();await inspect("tutor-quiz");
   await page.locator('[data-ai-action="quiz-start"]').click();await inspect("tutor-quiz-running");

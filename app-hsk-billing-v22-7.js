@@ -370,7 +370,7 @@ function homePage(){
  +stat("fire","Chuỗi học",state.streak+" ngày","Duy trì nhịp học")
  +stat("star","Điểm tích lũy",state.xp.toLocaleString("vi-VN")+" XP","Từ hoạt động học")
  +stat("book","Tổng từ đã học",state.learned.length+" từ","Trong thư viện HSK")+'</div>'
- +'<div class="home-main-grid"><section class="panel home-learning">'
+ +'<div class="home-main-grid home-columns"><div class="home-column home-column-learning"><section class="panel home-learning">'
  +sectionHead("book","Tiếp tục hành trình","Chọn hoạt động phù hợp với mục tiêu hôm nay",'<button class="small-link" data-action="nav" data-to="roadmap">Xem lộ trình '+ic("chevron")+'</button>')
  +'<div class="focus-grid">'
  +'<button type="button" class="focus-tile focus-vocab" data-action="nav" data-to="vocab"><span class="focus-tag">01 · HỌC TỪ MỚI</span>'
@@ -381,18 +381,20 @@ function homePage(){
  +'<span class="focus-tile-icon">'+ic("cards")+'</span><strong>Ôn với Flashcard</strong>'
  +'<span class="focus-description">Tự nhớ câu trả lời rồi lật thẻ để kiểm tra kiến thức.</span>'
  +'<span class="focus-bottom"><span>'+state.learned.length+' từ đã học</span><span class="focus-arrow">'+ic("arrow")+'</span></span></button>'
- +'</div></section><section class="panel home-tasks">'
- +sectionHead("clipboard","Nhiệm vụ hôm nay",completed+" / "+ts.length+" hoàn thành",'<span class="home-task-count">'+Math.round(completed/Math.max(1,ts.length)*100)+'%</span>')
- +'<div class="home-task-progress"><span style="width:'+(completed/Math.max(1,ts.length)*100)+'%"></span></div>'
- +'<div class="home-task-list">'+ts.map(function(t){var done=t.value>=t.target;return '<button type="button" class="home-task '+(done?"done":"")+'" data-action="nav" data-to="'+t.to+'"><span class="task-check">'+(done?ic("check"):"")+'</span><span class="task-copy"><strong>'+esc(t.label)+'</strong><small>'+Math.min(t.value,t.target)+' / '+t.target+'</small></span><span class="task-cta">'+ic("chevron")+'</span></button>';}).join("")+'</div></section></div>'
- +'<div class="home-bottom-grid"><section class="panel home-methods">'
+ +'</div></section>'
+ +'<section class="panel home-methods">'
  +sectionHead("layers","Học theo cách của bạn","Các công cụ luyện tập trong cùng một không gian")
  +'<div class="method-pills">'+methods.map(function(m){return '<button type="button" class="method-chip" data-action="nav" data-to="'+m[2]+'">'+ic(m[0])+'<span>'+m[1]+'</span>'+ic("arrow")+'</button>';}).join("")+'</div></section>'
+ +'</div>'
+ +'<div class="home-column home-column-tasks"><section class="panel home-tasks">'
+ +sectionHead("clipboard","Nhiệm vụ hôm nay",completed+" / "+ts.length+" hoàn thành",'<span class="home-task-count">'+Math.round(completed/Math.max(1,ts.length)*100)+'%</span>')
+ +'<div class="home-task-progress"><span style="width:'+(completed/Math.max(1,ts.length)*100)+'%"></span></div>'
+ +'<div class="home-task-list">'+ts.map(function(t){var done=t.value>=t.target;return '<button type="button" class="home-task '+(done?"done":"")+'" data-action="nav" data-to="'+t.to+'"><span class="task-check">'+(done?ic("check"):"")+'</span><span class="task-copy"><strong>'+esc(t.label)+'</strong><small>'+Math.min(t.value,t.target)+' / '+t.target+'</small></span><span class="task-cta">'+ic("chevron")+'</span></button>';}).join("")+'</div></section>'
  +'<section class="panel home-premium"><div class="home-premium-mark">'+ic("star")+'</div><span class="premium-eyebrow">HSK DUCK PREMIUM</span>'
  +'<h2>Thêm lựa chọn<br>cho hành trình học.</h2>'
  +'<p>'+(experimentalOpenAll()?'Trong giai đoạn thử nghiệm, các bài học đang được mở miễn phí. Bạn vẫn có thể xem chính sách và gói Pro.':'Khám phá các gói học, thời hạn và nội dung phù hợp với bạn.')+'</p>'
  +button("Xem các gói học "+ic("arrow"),"nav",'data-to="pro"',"home-premium-action")
- +'</section></div>';
+ +'</section></div></div>';
 }
 function tutorPage(){return window.HSKPandaTutor?window.HSKPandaTutor.renderPage({words:W,learned:state.learned,reviews:state.reviews,level:state.level}):head("Duck AI Tutor","Tính năng gia sư chưa tải được. Hãy làm mới trang.");}
 function roadmapPage(){

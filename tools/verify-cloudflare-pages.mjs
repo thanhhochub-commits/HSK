@@ -39,3 +39,24 @@ console.log("PASS: HSK Panda V45b Cloudflare static release");
 console.log("PASS: "+verified+" local HTML asset references resolve");
 console.log("PASS: V46 redesign absent; billing remains disabled; server source excluded");
 console.log("NOTE: Supabase CORS and Auth redirect URLs must be updated once real *.pages.dev hostname is known");
+
+
+/* HSK Duck branding checks: keep the V45b release contract and legacy learning keys. */
+assert.match(html,/hsk-duck-v1-20261202/);
+assert.match(html,/<title>HSK Duck/);
+assert.ok(!/HSK Panda|🐼/.test(html),"Old public branding in HTML");
+const duckCss=await fs.readFile(path.join(root,"styles-hsk-duck-v1.css"),"utf8");
+assert.match(duckCss,/--atelier-bg:#faf7f0/);
+const duckHero=await fs.readFile(path.join(root,"hsk-atelier-hero-v44.svg"),"utf8");
+assert.match(duckHero,/<title[^>]*>Vịt học giả HSK Duck/);
+assert.match(await fs.readFile(path.join(root,"favicon.svg"),"utf8"),/aria-label="HSK Duck"/);
+const duckApp=await fs.readFile(path.join(root,"app-hsk-billing-v22-7.js"),"utf8");
+const duckTutor=await fs.readFile(path.join(root,"hsk-panda-tutor-v45.js"),"utf8");
+for(const source of [duckApp,duckTutor]){
+  assert.ok(!/HSK Panda|HSK PANDA|Panda AI Tutor|🐼|gấu trúc/.test(source),"Old visible brand remains");
+  new (await import("node:vm")).Script(source);
+}
+assert.ok(duckApp.includes('localStorage.getItem("hsk-panda-v1")'),"Preserve stored progress");
+assert.ok(duckApp.includes('localStorage.setItem("hsk-panda-v1"'),"Preserve progress persistence");
+assert.ok(duckApp.includes("window.HSKPandaTutor")&&duckTutor.includes("window.HSKPandaTutor"),"Preserve tutor integration");
+console.log("PASS: HSK Duck branding, JavaScript syntax and existing progress keys");

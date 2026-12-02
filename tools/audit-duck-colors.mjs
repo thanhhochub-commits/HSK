@@ -36,6 +36,35 @@ try{
    console.log("ROUTE",width,name,JSON.stringify({title:info.title,violations:result.violations.length,incomplete:result.incomplete.length,scroll:info.scroll}));
   }
   for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
+  // Mock speech recognition, not microphone access. Assert rendered state colors.
+  await page.evaluate(()=>location.hash="pronunciation");await page.locator("#pronFeedback").waitFor();
+  const assertPron=async(tone,color,bg)=>{
+   const actual=await page.locator("#pronFeedback").evaluate(e=>({tone:e.dataset.tone,color:getComputedStyle(e).color,bg:getComputedStyle(e).backgroundColor}));
+   assert.deepEqual(actual,{tone,color,bg});
+  };
+  await assertPron("idle","rgb(99, 75, 67)","rgb(255, 246, 231)");
+  await page.evaluate(()=>{
+   window.SpeechRecognition=class{start(){window.__speechMock=this;}abort(){this.onend?.();}};
+  });
+  await page.locator('[data-action="recognize"]').click();
+  await assertPron("listening","rgb(123, 23, 50)","rgb(251, 239, 237)");
+  assert.ok(await page.locator('[data-action="recognize"]').isDisabled());
+  await page.evaluate(()=>window.__speechMock.onresult({results:[[{transcript:document.querySelector(".speaking-box .exercise-large").textContent}]]}));
+  await assertPron("success","rgb(123, 23, 50)","rgb(251, 239, 237)");await inspect("pron-success");
+  await page.locator('[data-action="recognize"]').click();await page.evaluate(()=>window.__speechMock.onresult({results:[[{transcript:"zzzz"}]]}));
+  await assertPron("retry","rgb(128, 80, 24)","rgb(255, 244, 223)");
+  await page.locator('[data-action="recognize"]').click();await page.evaluate(()=>window.__speechMock.onerror({error:"not-allowed"}));
+  await assertPron("error","rgb(150, 46, 49)","rgb(255, 240, 237)");await inspect("pron-error");
+  await page.locator('[data-action="nextPron"]').click();await assertPron("idle","rgb(99, 75, 67)","rgb(255, 246, 231)");
+  await page.locator('[data-action="recognize"]').click();
+  await page.locator('.study-level-tab[data-id="2"]').click();
+  await assertPron("idle","rgb(99, 75, 67)","rgb(255, 246, 231)");
+  await page.evaluate(()=>window.__speechMock.onresult({results:[[{transcript:"late"}]]}));
+  await assertPron("idle","rgb(99, 75, 67)","rgb(255, 246, 231)");
+  await page.locator('.study-level-tab[data-id="1"]').click();
+  await page.evaluate(()=>location.hash="listening");await page.locator('[data-action="revealListen"]').click();
+  assert.equal(await page.locator(".feedback-reference").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(255, 246, 231)");
+  await inspect("listen-reference");
   // Legacy route must redirect, with no obsolete controls anywhere on the home dashboard.
   await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".study-roadmap-grid").waitFor();
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);

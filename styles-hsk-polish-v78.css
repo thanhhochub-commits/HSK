@@ -174,3 +174,27 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 @media(max-width:1320px){.app-shell .container .home-main-grid.home-columns{grid-template-columns:minmax(0,1fr) minmax(285px,.82fr)}}
 @media(max-width:1110px){.app-shell .container .home-main-grid.home-columns{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.app-shell .container .home-main-grid.home-columns,.app-shell .container .home-columns .home-column{gap:12px}}
+
+/* V7.14: speech feedback is not a quiz result. Theme each actual state explicitly. */
+.app-shell .container .feedback.pron-feedback,
+.app-shell .container .feedback.feedback-reference{
+ color:#634b43;background:#fff6e7;border-color:#e4d4bd;
+ font-size:13px;line-height:1.65;border-radius:12px;
+}
+.app-shell .container .feedback.pron-feedback[data-tone="listening"],
+.app-shell .container .feedback.pron-feedback[data-tone="success"]{
+ color:#7b1732;background:#fbefed;border-color:#dcb3ba;
+}
+.app-shell .container .feedback.pron-feedback[data-tone="warning"],
+.app-shell .container .feedback.pron-feedback[data-tone="retry"]{
+ color:#805018;background:#fff4df;border-color:#e7cb99;
+}
+.app-shell .container .feedback.pron-feedback[data-tone="error"]{
+ color:#962e31;background:#fff0ed;border-color:#ecc0b9;
+}
+.app-shell .container .feedback.pron-feedback b{color:inherit}
+.app-shell .container .speech-selector h2{display:flex;align-items:center;gap:10px}
+.app-shell .container .speech-selector h2 .icon{width:20px;height:20px;flex:none;color:#805018;fill:none;stroke:currentColor}
+.app-shell .container .speech-selector .study-selector-btn b .icon{width:16px;height:16px;vertical-align:-3px;margin-right:6px;color:#805018;fill:none;stroke:currentColor}
+.app-shell .container .speaking-box .exercise-large{font-family:var(--hsk-han-font);font-size:clamp(42px,5vw,64px);font-weight:600;line-height:1.4;color:var(--hsk-wine)}
+.app-shell .container .speaking-box h2{font-family:var(--hsk-pinyin-font);color:var(--hsk-wine);font-weight:600}

@@ -73,3 +73,5 @@ assert.ok((await fs.stat(path.join(root,"hsk-duck-landscape-v4.svg"))).isFile())
 console.log("PASS: HSK Duck V4 assets and independent navigation scroll");
 
 assert.match(html,/duck-color-v5-20261202/);assert.match(duckCss,/V5 shared color roles/);console.log("PASS: V5 shared theme and semantic state colors");
+
+assert.match(html,/fixed6-20261202/);const fixedSource=await fs.readFile(path.join(root,"hsk-fixed-exam-data-v6.js"),"utf8");const fixedContext={window:{}};new (await import("node:vm")).Script(fixedSource).runInNewContext(fixedContext);const fixedBooks=fixedContext.window.HSKFixedExamData.books;assert.equal(fixedBooks.length,77);assert.equal(new Set(fixedBooks.map(x=>x.code)).size,fixedBooks.length);for(const b of fixedBooks){assert.equal(Number(b.code[1]),b.level);assert.ok(b.mp3&&b.pdf);if(b.key)assert.equal(b.key.length,b.parts[0]+b.parts[1]);}assert.equal(fixedBooks.filter(b=>b.key).length,12);assert.ok(!/function startExam\(\)[\s\S]{0,400}Math.random/.test(duckApp));console.log("PASS: 77 fixed exam records and 12 verified answer-key counts");

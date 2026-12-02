@@ -11,6 +11,7 @@ on:
       - CLOUDFLARE_DEPLOY.md
       - tools/audit-duck-layout.mjs
       - tools/audit-duck-colors.mjs
+      - hsk-fixed-exam-data-v6.js
       - 'styles-hsk-*.css'
       - index.html
       - app-hsk-billing-v22-7.js

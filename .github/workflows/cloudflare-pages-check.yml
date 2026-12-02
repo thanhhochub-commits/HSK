@@ -9,6 +9,11 @@ on:
       - tools/verify-cloudflare-pages.mjs
       - .github/workflows/cloudflare-pages-check.yml
       - CLOUDFLARE_DEPLOY.md
+      - tools/audit-duck-layout.mjs
+      - index.html
+      - app-hsk-billing-v22-7.js
+      - styles-hsk-duck-v1.css
+      - hsk-duck-landscape-v4.svg
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +32,18 @@ jobs:
         run: node tools/build-cloudflare-pages.mjs
       - name: Check layout assets and payment safety
         run: node tools/verify-cloudflare-pages.mjs
+      - name: Install browser test driver
+        run: npm install --no-save --no-package-lock playwright-core@1.52.0
+      - name: Chromium layout and navigation audit
+        run: node tools/audit-duck-layout.mjs
+      - name: Publish browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsk-duck-v4-browser-screenshots
+          path: audit-screenshots/
+          if-no-files-found: warn
+          retention-days: 10
       - name: Publish deployable site artifact
         if: success()
         uses: actions/upload-artifact@v4

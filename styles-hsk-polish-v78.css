@@ -71,3 +71,39 @@ body,.app-shell{font-family:var(--hsk-ui-font);font-kerning:normal;letter-spacin
 .app-shell .container .home-task.done .task-copy small{color:#634b43}
 .app-shell .container .home-task.done .task-check,.app-shell .container .task.done .check{background:#7b1732;border-color:#7b1732;color:#fff}
 .app-shell .container .home-task.done .task-cta{color:#7b1732}
+
+/* V7.10: semantic typography scale. Preserve large Hanzi, numerical KPIs and brand hierarchy. */
+:root{--hsk-type-caption:12px;--hsk-type-body:14px;--hsk-type-control:13px;--hsk-type-card:16px;--hsk-type-section:20px;--hsk-type-page:32px}
+body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
+.app-shell .container .page-head h1{font-family:var(--hsk-ui-font);font-size:var(--hsk-type-page);font-weight:800;line-height:1.35;letter-spacing:normal}
+.app-shell .container :is(.section-head h2,.study-lesson-section h2,.study-selector h2,.settings-section h2,.exam-library-heading h2,.exam-native-nav-head h2,.ai-section-head h2){font-size:var(--hsk-type-section);font-weight:700;line-height:1.4;letter-spacing:normal}
+.app-shell .container :is(.study-step h3,.lesson-card h3,.pro-plan h3,.ai-info-card h3,.focus-tile strong){font-size:var(--hsk-type-card);font-weight:700;line-height:1.5;letter-spacing:normal}
+.app-shell .container :is(.page-head p,.section-head p,.focus-description,.study-dialogue>p,.study-word-card p,.grammar-card p,.settings-section p,.pay-warning p,.pay-note,.ai-help,.ai-runtime,.ai-info-card p){font-size:var(--hsk-type-body);line-height:1.65;letter-spacing:normal}
+.app-shell .container :is(.study-step-meta,.small-note,.word-bottom small,.word-example,.hsk-vocab-credit,.hsk-vocab-kind,.hsk-vocab-level-count,.exam-code,.exam-card .exam-status,.exam-native-label,.exam-native-legend,.exam-native-audio-title small,.exam-library-stats small,.exam-card-links .exam-source,.flash-count,.flash-swipe-help,.flash-central .hint,.score-grid small,.report-grid small,.hint-text,.grammar-translation,.pay-info span,.pay-line span,.pay-qr-desc,.pay-order-title p,.pay-status,.ai-input-footer,.ai-smallprint,.ai-dict-row span,.ai-hero-facts span,.welcome-meta small,.stat-card small,.task-copy small,.home-caption-note){font-size:var(--hsk-type-caption);line-height:1.65;letter-spacing:normal}
+.app-shell .container :is(.page-eyebrow,.welcome-kicker,.focus-tag,.premium-eyebrow,.exam-kicker,.ai-eyebrow,.ai-badge,.hsk-vocab-banner>span){font-size:var(--hsk-type-caption);font-weight:700;line-height:1.5;letter-spacing:.25px}
+.app-shell .container :is(.btn:not(.sm),.answer,.study-level-tab,.study-selector-btn,.ai-tabs button,.exam-levels .btn,.exam-number){font-size:var(--hsk-type-control);font-weight:700;line-height:1.5;letter-spacing:normal}
+.app-shell .container :is(.btn.sm,.small-link,.topic-word-actions .btn.sm){font-size:var(--hsk-type-caption);font-weight:700;line-height:1.5;letter-spacing:normal}
+.app-shell .container :is(input,select,textarea){font-size:var(--hsk-type-body);font-weight:400;line-height:1.6}
+.app-shell .container :is(.word-char,.flash-central .hanzi,.exercise-large,.ai-question h3,.study-word-card>b){font-family:var(--hsk-han-font);font-weight:600;line-height:1.4;letter-spacing:normal}
+.app-shell .container :is(.word-pinyin,.study-word-card>span){font-family:var(--hsk-pinyin-font);font-size:var(--hsk-type-body);font-weight:500;line-height:1.6}
+.app-shell .container .flash-central .pinyin{font-family:var(--hsk-pinyin-font);font-size:22px;font-weight:500;line-height:1.6}
+.app-shell .container .welcome h1,.app-shell .container .panda-ai-root .ai-hero h1{font-family:var(--hsk-ui-font);font-weight:800;letter-spacing:normal;line-height:1.3}
+.app-shell .container .home-task .task-copy strong{font-size:13px;font-weight:700;line-height:1.5;letter-spacing:normal}
+.app-shell .container .home-task .task-copy small{font-size:12px}
+.app-shell .sidebar .brand b{font-size:17px;font-weight:800;line-height:1.4}
+.app-shell .sidebar .brand small,.app-shell .sidebar .nav-label{font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.2px}
+.app-shell .sidebar .nav-item{font-size:13px;font-weight:600;line-height:1.5;letter-spacing:normal}
+.app-shell .sidebar .nav-item.active{font-weight:700}
+.app-shell .sidebar .side-foot b{font-size:12px;font-weight:700}
+.app-shell .sidebar .side-foot p{font-size:12px;line-height:1.6}
+.app-shell .topbar .topbar-location-label,.app-shell .topbar .profile-meta small{font-size:11px;font-weight:600;line-height:1.5;letter-spacing:.2px}
+.app-shell .topbar .topbar-location strong{font-size:16px;font-weight:700;line-height:1.4}
+.app-shell .topbar :is(.topbar-search,.topbar-pro,.profile-meta){font-size:12px;font-weight:600;line-height:1.5}
+.app-shell .mobilenav button{font-size:11px;font-weight:600;line-height:1.4}
+.app-shell .container .home-main-grid{align-items:start}
+@media(max-width:680px){
+ :root{--hsk-type-page:26px;--hsk-type-section:18px;--hsk-type-body:14px}
+ .app-shell .container .page-head h1{font-size:var(--hsk-type-page)}
+ .app-shell .container .focus-description{font-size:13px}
+}
+@media(max-width:360px){.app-shell .container .exam-levels .btn,.app-shell .container .study-level-tab{padding-inline:4px}}

@@ -96,7 +96,7 @@ let mappedTotal=0;
 for(const level of [3,4,5,6]){
  const m=JSON.parse(inflate(Buffer.from((await fs.readFile(path.join(root,"hsk-native-map-"+level+"-v75.txt"),"utf8")).trim(),"base64")).toString("utf8"));
  const group=fixedBooks.filter(b=>b.level===level);
- assert.deepEqual(Object.keys(m).sort(),group.map(b=>b.code).sort());
+ assert.deepEqual(Object.keys(m).sort(),Array.from(group,b=>b.code).sort());
  assert.equal(new Set(Object.values(m).map(v=>v[1])).size,group.length);
  for(const b of group){const [pages,hash,qs]=m[b.code];assert.match(hash,/^[a-f0-9]{64}$/);assert.equal(qs.length,b.parts.reduce((a,v)=>a+v,0));for(const rs of qs){mappedTotal++;assert.ok(rs.length>0);for(const [p,x,y,r,t] of rs)assert.ok(p>=1&&p<=pages&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842,b.code);}}
 }

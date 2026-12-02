@@ -46,9 +46,9 @@ try{
   await page.locator('[data-action="examJump"][data-id="2"]').click();
   assert.match(await page.locator(".exam-paper h2").textContent(),/3/);
   await page.locator('[data-action="prevExam"]').click();
-  page.once("dialog",d=>d.accept());await page.locator('[data-action="finishExam"]').click();await page.locator(".quiz-result").waitFor();await inspect("exam-result-real");
+  await page.evaluate(()=>{window.__examConfirmCalls=[];window.confirm=msg=>{window.__examConfirmCalls.push(msg);return true;};});await page.locator('[data-action="finishExam"]').click();await page.locator(".quiz-result").waitFor();await inspect("exam-result-real");
   await page.locator('[data-action="startExam"]').first().click();assert.equal(await page.locator(".exam-paper h2").textContent(),before);
-  page.once("dialog",d=>d.accept());await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
+  await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();assert.equal(await page.evaluate(()=>window.__examConfirmCalls.length),2);
   await page.evaluate(()=>location.hash="tutor");await page.locator('[data-ai-action="tab"][data-tab="word"]').click();await inspect("tutor-word");
   await page.locator('[data-ai-action="tab"][data-tab="quiz"]').click();await inspect("tutor-quiz");
   await page.locator('[data-ai-action="quiz-start"]').click();await inspect("tutor-quiz-running");

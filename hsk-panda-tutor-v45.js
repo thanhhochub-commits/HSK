@@ -1,4 +1,4 @@
-/* HSK Panda V45: free-first tutor. Reference lookup never pretends to be generative AI.
+/* HSK Duck V45: free-first tutor. Reference lookup never pretends to be generative AI.
    Optional inference runs locally using Chrome LanguageModel or WebLLM, only after a click. */
 (function(){
 "use strict";
@@ -16,18 +16,18 @@ function renderPage(ctx){
  state.words=Array.isArray(ctx.words)?ctx.words:[];
  state.learned=Array.isArray(ctx.learned)?ctx.learned:[];
  state.reviews=ctx.reviews||{};state.level=Number(ctx.level)||1;
- return '<section class="panda-ai-root" aria-label="Panda AI Tutor">'
+ return '<section class="panda-ai-root" aria-label="Duck AI Tutor">'
  +'<div class="ai-hero"><div class="ai-hero-copy">'
- +'<span class="ai-eyebrow">'+marker()+' GIA SƯ HỌC TẬP · HSK PANDA</span>'
+ +'<span class="ai-eyebrow">'+marker()+' GIA SƯ HỌC TẬP · HSK DUCK</span>'
  +'<h1>Hiểu sâu hơn.<br><span>Tiến bộ từng ngày.</span></h1>'
  +'<p>Giải thích từ vựng, đối chiếu câu tiếng Trung và ôn tập đúng những gì bạn đang học. Kích hoạt AI trên thiết bị khi cần chữa câu tự do.</p>'
  +'<div class="ai-hero-facts"><span>✓ Miễn phí</span><span>✓ Không nhập API key</span><span>✓ Có chế độ máy yếu</span></div></div>'
- +'<div class="ai-hero-mark" aria-hidden="true"><img src="hsk-atelier-hero-v44.svg?v=atelier44b-20261201" loading="lazy" alt=""></div></div>'
+ +'<div class="ai-hero-mark" aria-hidden="true"><img src="hsk-atelier-hero-v44.svg?v=duck1-20261202" loading="lazy" alt=""></div></div>'
  +'<div class="ai-summary"><div><span>CẤP ĐỘ HIỆN TẠI</span><strong>'+level(state.level)+'</strong></div>'
  +'<div><span>TỪ ĐÃ HỌC</span><strong>'+state.learned.length+'</strong></div>'
  +'<div><span>ĐANG SỬ DỤNG</span><strong id="ai-current-mode">'+esc(modeName())+'</strong></div></div>'
  +'<div class="ai-layout"><section class="panel ai-workspace"><div class="ai-section-head"><div>'
- +'<span class="ai-eyebrow">GÓC LUYỆN TẬP</span><h2>Panda AI Tutor</h2></div><span class="ai-badge">BẢN THỬ NGHIỆM</span></div>'
+ +'<span class="ai-eyebrow">GÓC LUYỆN TẬP</span><h2>Duck AI Tutor</h2></div><span class="ai-badge">BẢN THỬ NGHIỆM</span></div>'
  +'<div class="ai-tabs" role="tablist" aria-label="Loại bài luyện">'
  +'<button type="button" role="tab" data-ai-action="tab" data-tab="sentence">Chữa câu</button>'
  +'<button type="button" role="tab" data-ai-action="tab" data-tab="word">Tra từ HSK</button>'
@@ -35,7 +35,7 @@ function renderPage(ctx){
  +'<div id="ai-panel-body"></div></section>'
  +'<aside class="ai-aside"><section class="panel ai-model-card"><div class="ai-model-symbol">'+marker()+'</div>'
  +'<span class="ai-eyebrow">CHỮA CÂU BẰNG AI THỰC</span><h2>AI chạy trên thiết bị</h2>'
- +'<p>Mô hình được tải khi bạn chủ động bật. Không gửi bài nhập đến API AI của HSK Panda.</p>'
+ +'<p>Mô hình được tải khi bạn chủ động bật. Không gửi bài nhập đến API AI của HSK Duck.</p>'
  +'<div class="ai-runtime" id="ai-runtime" role="status" aria-live="polite"></div>'
  +'<div class="ai-model-buttons"><button type="button" class="btn" data-ai-action="native">Bật AI có sẵn trong Chrome '+arrow()+'</button>'
  +'<button type="button" class="btn secondary" data-ai-action="webgpu">Tải AI WebGPU về máy '+arrow()+'</button></div>'
@@ -50,7 +50,7 @@ function pane(){
  if(state.tab==="word")return '<div class="ai-pane"><label class="ai-label" for="ai-word-input">Nhập từ tiếng Trung muốn tra cứu</label>'
  +'<div class="ai-word-row"><input class="ai-input" maxlength="70" id="ai-word-input" placeholder="例如: 你好、学习、朋友">'
  +'<button type="button" class="btn" data-ai-action="lookup">Tra trong HSK '+arrow()+'</button></div>'
- +'<p class="ai-help">Nghĩa và Pinyin được lấy từ thư viện HSK Panda, không phải do AI tự tạo.</p>'
+ +'<p class="ai-help">Nghĩa và Pinyin được lấy từ thư viện HSK Duck, không phải do AI tự tạo.</p>'
  +'<div class="ai-output" id="ai-word-result" aria-live="polite">'+state.wordResult+'</div></div>';
  if(state.tab==="quiz"){
    let body='<div class="ai-pane"><div class="ai-quiz-header"><h3>Tự ôn theo tiến độ</h3>'
@@ -119,7 +119,7 @@ function lookup(){
  const a=state.words.filter(w=>w&&w.h&&w.v&&(w.h===q||w.h.includes(q)||(q.includes(w.h)&&w.h.length>1)));
  a.sort((x,y)=>Number(y.h===q)-Number(x.h===q)||Math.abs(x.h.length-q.length)-Math.abs(y.h.length-q.length)||x.level-y.level);
  const out=[],used=new Set();for(const w of a){const key=w.h+"|"+w.p+"|"+w.v;if(used.has(key))continue;used.add(key);out.push(w);if(out.length>=12)break;}
- state.wordResult='<div class="ai-result"><span class="ai-result-kicker">TỪ ĐIỂN HSK PANDA</span><h3>'+(out.length?out.length+" kết quả phù hợp":"Chưa có trong thư viện")+'</h3>'
+ state.wordResult='<div class="ai-result"><span class="ai-result-kicker">TỪ ĐIỂN HSK DUCK</span><h3>'+(out.length?out.length+" kết quả phù hợp":"Chưa có trong thư viện")+'</h3>'
  +(out.length?rows(out):'<p>Không tự tạo nghĩa cho từ chưa được kiểm chứng.</p>')+'</div>';refresh();
 }
 function shuffle(v){const a=v.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}

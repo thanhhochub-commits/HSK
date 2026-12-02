@@ -728,10 +728,12 @@ async function paint(code,onReady){
  const el=visible(code);if(!el)return;const s=current(code);setStatus(s);
  const room=el.querySelector(".exam-native-room");if(!room)return;
  const mapped=room.querySelector(".exam-mapped-content");
+ const submit=room.querySelector('[data-action="finishExam"]');if(submit)submit.disabled=true;
  if(!s.pdf||!s.audio){room.querySelectorAll("[data-native-enable]").forEach(b=>b.disabled=true);return;}
  try{
   if(mapped){const regions=s.map?.[Number(mapped.dataset.question)-1];if(!regions?.length)throw Error("Thiếu vùng câu hỏi.");mapped.replaceChildren(...regions.map(r=>{const node=document.createElement("canvas");node.className="exam-crop";node.dataset.crop=JSON.stringify(r);node.setAttribute("role","img");node.setAttribute("aria-label","Nội dung câu từ đề gốc");return node;}));}
   const nodes=Array.from(room.querySelectorAll("canvas[data-crop]"));
+  if(!nodes.length)throw Error('Không có nội dung câu hỏi.');
   await Promise.all(nodes.map(async node=>{const [p,x,y,r,b]=JSON.parse(node.dataset.crop),src=await getPageCanvas(s,p);if(!node.isConnected)return;node.width=Math.round((r-x)*2);node.height=Math.round((b-y)*2);node.getContext("2d").drawImage(src,x*2,y*2,node.width,node.height,0,0,node.width,node.height);node.dataset.rendered="true";}));
   if(!room.isConnected)return;
   room.querySelectorAll("[data-native-enable]").forEach(b=>b.disabled=false);

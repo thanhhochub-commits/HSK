@@ -1,0 +1,69 @@
+/* HSK Duck: visual-only brand layer, retaining V45b learning and billing architecture. */
+:root{--ink:#43263a;--muted:#715766;--green:#622647;--dark:#462039;--mint:#f6e9ef;--lime:#d6a048;--line:#eadcce;--bg:#faf7f0;--orange:#b95b13;--atelier-bg:#faf7f0;--atelier-paper:#fffefa;--atelier-ink:#43263a;--atelier-muted:#715766;--atelier-jade:#622647;--atelier-jade-dark:#462039;--atelier-jade-pale:#f6e9ef;--atelier-line:#eadcce;--atelier-warm:#f9e6bd;--atelier-gold:#a35d18;--shadow:0 8px 26px #54213a0a,0 2px 4px #54213a06}
+.app-shell .sidebar{background:#fffdf8;border-color:#eadcce}
+.app-shell .sidebar .brand-logo{background:#f8e8bd;border:1px solid #e1b961;padding:2px;border-radius:50%}
+.app-shell .sidebar .brand b{color:#52213d;letter-spacing:-.65px}
+.app-shell .sidebar .brand small,.app-shell .sidebar .nav-label{color:#856570}
+.app-shell .sidebar .nav-item{color:#523c4a}
+.app-shell .sidebar .nav-item .icon{color:#946f85}
+.app-shell .sidebar .nav-item:hover:not(.active){background:#f9edf3;color:#622647}
+.app-shell .sidebar .nav-item.active,.app-shell .sidebar .nav-item[data-to="pro"].active{background:#622647;color:#fff;border-color:#622647;box-shadow:none}
+.app-shell .sidebar .nav-item.active .icon{color:#fff}
+.app-shell .sidebar .nav-item[data-to="pro"]:not(.active){color:#995616}
+.app-shell .sidebar .side-foot{background:#fbf1dc;border-color:#ead8b1}
+.app-shell .sidebar .side-foot-symbol{background:#f6e2b5;color:#89551b}
+.app-shell .sidebar .side-foot b{color:#622647}
+.app-shell .sidebar .side-foot p{color:#755a50}
+.app-shell .topbar{background:#fffdf8;border-color:#eadcce}
+.app-shell .topbar-location-label,.app-shell .page-head .page-eyebrow,.app-shell .home-eyebrow{color:#985b20}
+.app-shell .topbar-location strong,.app-shell .page-head h1,.app-shell .section-head h2,.app-shell .home-section-caption h2{color:#52213d}
+.app-shell .topbar-search{background:#faf4e9;border-color:#eadcce;color:#715766}
+.app-shell .topbar-search:hover{background:#f6e9ef;border-color:#dec4d4}
+.app-shell .profile-avatar{background:#f5e4ec;color:#622647}
+.app-shell .panel{border-color:#ebdfd1;background:#fffefa}
+.app-shell .btn,.app-shell .top-actions .topbar-pro{background:#622647;border-color:#622647;color:#fff;box-shadow:none}
+.app-shell .btn:hover:not(:disabled),.app-shell .top-actions .topbar-pro:hover:not(:disabled){background:#462039;border-color:#462039;color:#fff}
+.app-shell .btn.secondary,.app-shell .btn.outline,.app-shell .btn.ghost{background:#fffefa;border-color:#dfcad5;color:#622647}
+.app-shell .btn.secondary:hover:not(:disabled),.app-shell .btn.outline:hover:not(:disabled),.app-shell .btn.ghost:hover:not(:disabled){background:#f6e9ef;color:#52213d}
+.app-shell .btn.orange{background:#b95b13;color:white;border-color:#b95b13}
+.app-shell .btn.orange:hover:not(:disabled){background:#91450b;border-color:#91450b}
+.app-shell .welcome.atelier-welcome{background:radial-gradient(ellipse at 85% 25%,#f9e5b6 0%,transparent 49%),linear-gradient(115deg,#fffefa 0%,#fff7e5 55%,#e0ecdd 100%);border-color:#e9d7b8;box-shadow:0 12px 30px #6b41200c}
+.app-shell .welcome-kicker{color:#995616}
+.app-shell .welcome-kicker-dot{background:#c58429;box-shadow:0 0 0 4px #f8e6ba}
+.app-shell .welcome h1{color:#52213d}
+.app-shell .welcome h1 span{color:#a64c13}
+.app-shell .welcome p,.app-shell .welcome-meta small{color:#6d5360}
+.app-shell .welcome-meta b{color:#622647}
+.app-shell .welcome-actions .welcome-primary{background:#b95b13;border-color:#b95b13;color:white;box-shadow:0 4px 12px #a44c1720}
+.app-shell .welcome-actions .welcome-primary:hover:not(:disabled){background:#91450b;border-color:#91450b}
+.app-shell .welcome-actions .welcome-secondary{background:#fffefa;border-color:#dfcad5;color:#622647}
+.app-shell .welcome-actions .welcome-secondary:hover:not(:disabled){background:#f6e9ef;color:#52213d}
+.app-shell .atelier-mascot-art{filter:none}
+.app-shell .section-head .lead>.icon,.app-shell .small-link{color:#995616}
+.app-shell .focus-tile{border-color:#eadcce;background:#fcf4e3;color:#52213d}
+.app-shell .focus-flash{background:#f6e9ef;border-color:#ead5df}
+.app-shell .focus-tile:hover{border-color:#c89548}
+.app-shell .focus-tile strong{color:#52213d}
+.app-shell .focus-tile-icon,.app-shell .stat-icon,.app-shell .book-emoji{background:#f8e8bd;border-color:#ead4a5;color:#905719}
+.app-shell .focus-flash .focus-tile-icon{background:#f1dce8;color:#622647;border-color:#dfc4d4}
+.app-shell .home-methods .method-chip{background:#fffaf0;border-color:#eadcce;color:#52213d}
+.app-shell .home-methods .method-chip:hover{background:#f6e9ef;border-color:#dfc4d4}
+.app-shell .home-premium{background:linear-gradient(130deg,#52213d,#773658);border-color:#52213d;color:white}
+.app-shell .home-premium h2,.app-shell .home-premium p,.app-shell .home-premium .premium-eyebrow{color:#fff3d7}
+.app-shell .home-premium .home-premium-action{background:#f4d18a;color:#52213d;border-color:#f4d18a}
+.app-shell .home-premium .home-premium-action:hover:not(:disabled){background:#ffe6ab;color:#52213d}
+.app-shell .pro-hero{background:linear-gradient(115deg,#fff9e9,#f3e1e9);border-color:#eadcce}
+.app-shell .pro-hero h1,.app-shell .pro-hero h2{color:#52213d}
+.app-shell .pro-panda{display:block;flex-shrink:0}
+.app-shell .pro-panda img{width:100%;height:100%;object-fit:contain}
+.app-shell .panda-ai-root .ai-hero{background:linear-gradient(115deg,#fffefa,#fff5dc 62%,#e0ecdd);border-color:#eadcce}
+.app-shell .panda-ai-root .ai-hero h1,.app-shell .panda-ai-root .ai-section-head h2{color:#52213d}
+.app-shell .panda-ai-root .ai-hero h1 span,.app-shell .panda-ai-root .ai-eyebrow{color:#995616}
+.app-shell .panda-ai-root .ai-hero-mark{background:none}
+.app-shell .panda-ai-root .ai-tabs button.active,.app-shell .panda-ai-root .ai-tabs button[aria-selected="true"]{background:#622647;color:#fff;border-color:#622647}
+.app-shell .panda-ai-root .ai-summary>div{border-color:#eadcce}
+.app-shell .footer{border-color:#eadcce;color:#715766}
+.app-shell .footer strong{color:#622647}
+.app-shell .mobilenav button.active{color:#622647}
+.app-shell button:focus-visible,.app-shell a:focus-visible,.app-shell input:focus-visible,.app-shell select:focus-visible,.app-shell textarea:focus-visible{outline:2px solid #b87522;outline-offset:3px}
+@media(max-width:680px){.app-shell .welcome-visual{height:200px}.app-shell .atelier-mascot-art{height:200px;max-height:200px;transform:none}.app-shell .pro-panda{width:78px;height:78px}}

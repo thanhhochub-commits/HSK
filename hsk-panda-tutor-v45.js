@@ -19,7 +19,7 @@ function renderPage(ctx){
  return '<section class="panda-ai-root" aria-label="Duck AI Tutor">'
  +'<div class="ai-hero"><div class="ai-hero-copy">'
  +'<span class="ai-eyebrow">'+marker()+' GIA SƯ HỌC TẬP · HSK DUCK</span>'
- +'<h1>Hiểu sâu hơn.<br><span>Tiến bộ từng ngày.</span></h1>'
+ +'<h1>Hiểu sâu hơn. <br><span>Tiến bộ từng ngày.</span></h1>'
  +'<p>Giải thích từ vựng, đối chiếu câu tiếng Trung và ôn tập đúng những gì bạn đang học. Kích hoạt AI trên thiết bị khi cần chữa câu tự do.</p>'
  +'<div class="ai-hero-facts"><span>✓ Miễn phí</span><span>✓ Không nhập API key</span><span>✓ Có chế độ máy yếu</span></div></div>'
  +'<div class="ai-hero-mark" aria-hidden="true"><img src="hsk-atelier-hero-v44.svg?v=duck4-20261202" loading="lazy" alt=""></div></div>'

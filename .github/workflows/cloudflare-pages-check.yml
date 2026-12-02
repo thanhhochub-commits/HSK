@@ -12,6 +12,8 @@ on:
       - tools/audit-duck-layout.mjs
       - tools/audit-duck-colors.mjs
       - hsk-fixed-exam-data-v6.js
+      - hsk-exam-native-v7.js
+      - 'functions/api/exam-source/**'
       - 'styles-hsk-*.css'
       - index.html
       - app-hsk-billing-v22-7.js

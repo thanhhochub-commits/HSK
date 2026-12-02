@@ -11,7 +11,7 @@ function indexPages(book,pages){
  const listening=book.parts[0],reading=listening+book.parts[1];
  if(!pages.length||!compact(pages[0].text).includes(book.code))throw Error("Trang bìa không khớp mã đề "+book.code);
  let end=1;
- for(const p of pages.slice(1)){
+ for(const p of pages.slice(book.code==='H51113'?0:1)){
   if(stop.test(clean(p.text).slice(0,400)))break;
   end=p.number;
   const hits=[];
@@ -29,7 +29,7 @@ function indexPages(book,pages){
   }
   for(const h of hits){if(h.a!==h.b)groups.push(h);else anchors.push(h);}
  }
- if(end===1)throw Error("Không tìm được trang câu hỏi.");
+ if(!anchors.length&&!groups.length)throw Error("Không tìm được trang câu hỏi.");
  const missing=[],ambiguous=[];
  for(let n=1;n<=total;n++){
   const g=groups.filter(h=>h.a<=n&&n<=h.b);

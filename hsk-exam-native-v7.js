@@ -656,7 +656,7 @@ function question(code,n){
  return {prompt,choices,instruction,note,part:n<=20?"Nghe":"Đọc"};
 }
 const states=new Map();let enginePromise;
-const adaptiveBook=code=>(window.HSKFixedExamData?.books||[]).find(b=>b.code===code&&b.key&&b.level>=2&&b.level<=6);
+const adaptiveBook=code=>(window.HSKFixedExamData?.books||[]).find(b=>b.code===code&&b.parts&&b.level>=2&&b.level<=6);
 const has=code=>!!specs[code]||!!adaptiveBook(code);
 const baseQuestion=question;
 function activeQuestion(code,n){const b=adaptiveBook(code);if(!b)return baseQuestion(code,n);const part=n<=b.parts[0]?"Nghe":n<=b.parts[0]+b.parts[1]?"Đọc":"Viết";return {prompt:[],choices:[],part,instruction:part==="Viết"?"Đọc yêu cầu gốc và nhập bài viết.":part==="Nghe"?"Nghe audio và chọn đáp án.":"Đọc nội dung và chọn đáp án.",adaptive:true};}
@@ -674,7 +674,7 @@ async function accept(s,kind,bytes){
 function setStatus(s){
  const el=visible(s.code);if(!el)return;
  const status=el.querySelector(".exam-source-status");
- if(status)status.textContent=s.pdf&&s.audio?(adaptiveBook(s.code)?"Đã đối chiếu mã đề và vị trí câu; audio theo nguồn đã chọn.":"Đề và audio đã được xác thực."):Object.values(s.pending).some(Boolean)?"Đang nạp tài liệu gốc…":Object.values(s.errors).filter(Boolean).join(" · ")||"Cần nạp đúng đề PDF và MP3.";
+ if(status)status.textContent=s.pdf&&s.audio?(adaptiveBook(s.code)?(adaptiveBook(s.code).key?"Đã đối chiếu mã đề, khóa đáp án và vị trí câu.":"Đã đối chiếu mã đề và vị trí câu; tự đối chiếu đáp án.")+" Audio theo nguồn đã chọn.":"Đề và audio đã được xác thực."):Object.values(s.pending).some(Boolean)?"Đang nạp tài liệu gốc…":Object.values(s.errors).filter(Boolean).join(" · ")||"Cần nạp đúng đề PDF và MP3.";
  const details=el.querySelector(".exam-source-details");if(details)details.open=!(s.pdf&&s.audio);
  const audio=el.querySelector("#examNativeAudio");if(audio&&s.audio&&audio.getAttribute("src")!==s.audio)audio.src=s.audio;
  const p=el.querySelector(".exam-file-pdf");if(p)p.textContent=s.pdf?"PDF: đã xác thực":"PDF: chưa nạp";

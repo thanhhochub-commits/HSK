@@ -54,3 +54,6 @@
 .study-step{min-height:180px}
 .study-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* V7.7 topic curriculum */
+.app-shell .container .study-step{display:flex;flex-direction:column}.app-shell .container .study-step .btn.full{margin-top:auto}.app-shell .container .topic-word-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.app-shell .container .topic-word-actions .btn{min-height:34px;padding:6px 9px;font-size:11px}.app-shell .container .topic-quiz .bar{margin:14px 0}.app-shell .container .topic-quiz .study-quiz-options{overflow-wrap:anywhere}.app-shell .container .topic-quiz .study-quiz-options .answer{text-align:left;white-space:normal}.app-shell .container .topic-quiz .study-section-heading{gap:8px;flex-wrap:wrap}.app-shell .container .study-step-meta{line-height:1.6;margin-bottom:13px}

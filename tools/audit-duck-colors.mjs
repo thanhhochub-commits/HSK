@@ -36,6 +36,15 @@ try{
    console.log("ROUTE",width,name,JSON.stringify({title:info.title,violations:result.violations.length,incomplete:result.incomplete.length,scroll:info.scroll}));
   }
   for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
+  await page.evaluate(()=>location.hash="roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  for(const level of [1,2,3,4,5,6,7,8,9]){await page.locator('.study-level-tab[data-id="'+level+'"]').click();assert.equal(await page.locator(".study-step").count(),level<=6?10:6);}
+  await page.locator('.study-level-tab[data-id="1"]').click();await page.locator(".study-step [data-action=studyOpen]").nth(4).click();await page.locator(".topic-quiz").waitFor();
+  await inspect("roadmap-topic-lesson");assert.equal(await page.locator(".study-word-card").count(),11);
+  await page.locator("[data-action=topicFlash]").click();await page.locator(".flash-layout").waitFor();assert.match(await page.locator(".flash-count").textContent(),/11/);
+  await page.locator("[data-action=topicFlashExit]").click();await page.locator(".topic-quiz").waitFor();
+  await page.locator('.topic-quiz [data-action=studyAnswer][data-id="1"]').click();await page.locator("[data-action=topicQuizNext]").click();assert.match(await page.locator(".topic-quiz .study-section-heading").textContent(),/Câu 2/);
+  assert.ok(!(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone)).includes("HSK-1-TOPIC-01"));
+  await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
   await page.evaluate(()=>location.hash="flashcards");await page.locator(".flash-central").click();await inspect("flash-flipped");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);

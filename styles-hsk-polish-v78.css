@@ -310,7 +310,7 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 /* V7.21: compact, task-first workspace. Retain existing Duck brand tokens. */
 .app-shell .container{padding-top:22px;max-width:1480px}
 .app-shell .container .duck-page-heading{gap:4px;padding:0 0 18px}
-.app-shell .container .duck-page-heading h1{font-size:clamp(24px,2.8vw,30px);line-height:1.25;margin:0;font-weight:750;letter-spacing:-.55px}
+.app-shell .container .duck-page-heading h1{font-size:var(--hsk-type-page);line-height:1.25;margin:0;font-weight:800;letter-spacing:-.55px}
 .app-shell .container .duck-page-heading p{font-size:13px;line-height:1.65;color:var(--duck-muted);margin:0}
 .app-shell .sidebar .brand{min-height:76px;padding:10px 14px;gap:9px}
 .app-shell .sidebar .brand-logo{width:53px;height:53px;flex-basis:53px}
@@ -379,7 +379,7 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell .container .duck-vocab-list .duck-vocab-row:last-child{border-bottom:0}
 .app-shell .container .duck-vocab-hanzi,.app-shell .container .duck-vocab-meaning{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
 .app-shell .container .duck-vocab-hanzi .word-char{font-size:25px;line-height:1.35}
-.app-shell .container .duck-vocab-hanzi .word-pinyin{font-size:13px;margin:0}
+.app-shell .container .duck-vocab-hanzi .word-pinyin{font-size:14px;margin:0}
 .app-shell .container .duck-vocab-meaning .word-mean{font-size:14px;line-height:1.5;margin:0;font-weight:650}
 .app-shell .container .duck-vocab-meaning small{color:var(--duck-muted);font-size:12px}
 .app-shell .container .duck-source-note{font-size:12px;line-height:1.6;color:var(--duck-muted);margin:18px 0}
@@ -427,3 +427,5 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .app-shell .container .study-roadmap-grid .duck-roadmap-row{grid-template-columns:minmax(0,1fr);gap:10px}
  .app-shell .container .duck-roadmap-row .study-step-top{flex-direction:row;justify-content:space-between}
 }
+
+@media(max-width:700px){.app-shell .topbar .topbar-search{min-width:36px;width:36px;padding:8px;justify-content:center}.app-shell .topbar .topbar-search>span{display:none}.app-shell .topbar .topbar-location{gap:0}}

@@ -508,24 +508,61 @@ var flashExamplesV714={
  "水":["我想喝水。","Wǒ xiǎng hē shuǐ.","Tôi muốn uống nước."],
  "工作":["我在银行工作。","Wǒ zài yínháng gōngzuò.","Tôi làm việc tại ngân hàng."]
 };
-var flashExampleCacheV714=new Map();
+/* V7.17: independently licensed, per-band example assets; never fabricate an example. */
+var flashExampleCacheV714=new Map(),flashExampleFilesV717=new Map(),flashExampleLoadsV717=new Map(),flashExampleFailuresV717=new Set();
+var flashExampleTranslationsV717=new Map(),flashExampleTranslatorV717=null;
+function flashExampleGroupV717(w){return w.fromPDF&&w.n?(w.level===79?"79-"+Math.ceil(w.n/1400):String(w.level)):null;}
 function flashExampleV714(w){
- if(Object.prototype.hasOwnProperty.call(flashExamplesV714,w.h))return flashExamplesV714[w.h];
+ if(Object.prototype.hasOwnProperty.call(flashExamplesV714,w.h)){var v=flashExamplesV714[w.h];return {cn:v[0],py:v[1],vi:v[2],src:"own"};}
+ var group=flashExampleGroupV717(w),entry=group&&flashExampleFilesV717.get(group)?.entries?.[w.n];
+ if(entry&&entry.w===w.h)return entry;
  if(flashExampleCacheV714.has(w.h))return flashExampleCacheV714.get(w.h);
- // Only reuse actual authored examples containing this vocabulary item; never invent translations.
  var base=W.find(function(x){return x.h===w.h&&typeof x.ex==="string"&&x.ex.trim()&&!x.fromPDF;});
- var answer=base?[base.ex,"",""]:null;
+ var answer=base?{cn:base.ex,src:"own"}:null;
  flashExampleCacheV714.set(w.h,answer);return answer;
 }
+function flashExampleMarkupV717(w){
+ var ex=flashExampleV714(w),group=flashExampleGroupV717(w);
+ if(!ex){var msg=group&&flashExampleFailuresV717.has(group)?"Không tải được câu mẫu. Chuyển thẻ hoặc tải lại trang để thử lại.":group&&!flashExampleFilesV717.has(group)?"Đang tải câu mẫu…":"Từ này đang chờ bổ sung ví dụ đúng nghĩa.";
+ return '<small>CÂU VÍ DỤ</small><p class="hint-text">'+esc(msg)+'</p>';}
+ var cached=flashExampleTranslationsV717.get(ex.cn),vi=ex.vi||cached;
+ return '<small>CÂU VÍ DỤ</small><p class="example-line" lang="zh-CN">'+esc(ex.cn)+'</p>'
+ +(ex.py?'<div class="flash-v714-example-pinyin">'+esc(ex.py)+'</div>':'')
+ +(vi?'<div class="flash-v714-example-vi">'+esc(vi)+'</div>':ex.en?'<div class="flash-v714-example-vi" lang="en">'+esc(ex.en)+'</div>':'')
+ +(ex.viStatus==="machine"||cached?'<small>Dịch máy tham khảo · chưa hiệu đính</small>':!vi&&ex.en?'<small>Bản dịch tiếng Anh · tiếng Việt đang bổ sung</small>':'')
+ +(ex.src==="n"||ex.src==="z"?'<small>Nguồn: '+(ex.src==="n"?"no7z / CC-CEDICT":"Zhongdex / SayMei")+' · CC BY-SA 4.0</small>':'');
+}
+function flashExampleRefreshV717(){
+ if(urlPage()!=="flashcards")return;
+ var w=flashCurrentWord(),slot=document.querySelector(".flash-layout > .flash-central .flash-v714-example");
+ if(!w||!slot||slot.dataset.wordId!==String(w.id))return;
+ if(flashIsBusy()){setTimeout(flashExampleRefreshV717,180);return;}
+ slot.innerHTML=flashExampleMarkupV717(w);
+ var translate=document.querySelector('[data-action="flashTranslateExample"]');if(translate){var ex=flashExampleV714(w);translate.hidden=!(ex&&ex.en&&!ex.vi&&!flashExampleTranslationsV717.has(ex.cn));}
+}
+function flashExampleEnsureV717(w){
+ var group=flashExampleGroupV717(w);if(!group||flashExampleFilesV717.has(group)||flashExampleLoadsV717.has(group)||flashExampleFailuresV717.has(group))return;
+ var task=fetch("flash-examples-v717-"+group+".json",{cache:"force-cache"}).then(function(r){if(!r.ok)throw Error("example asset unavailable");return r.json();}).then(function(d){if(!d||!d.entries||!d.meta)throw Error("invalid example data");flashExampleFilesV717.set(group,d);}).catch(function(){flashExampleFailuresV717.add(group);}).finally(function(){flashExampleLoadsV717.delete(group);flashExampleRefreshV717();});
+ flashExampleLoadsV717.set(group,task);
+}
+async function flashTranslateExampleV717(){
+ var w=flashCurrentWord(),ex=w&&flashExampleV714(w);if(!ex||!ex.en||ex.vi)return;
+ var el=document.querySelector('[data-action="flashTranslateExample"]');if(!el)return;
+ if(!window.Translator?.create){alert("Trình duyệt này chưa hỗ trợ dịch trên thiết bị. Bản dịch tiếng Anh được giữ để đối chiếu.");return;}
+ el.disabled=true;
+ try{if(!flashExampleTranslatorV717){flashExampleTranslatorV717=await window.Translator.create({sourceLanguage:"en",targetLanguage:"vi"});}
+ var vi=await flashExampleTranslatorV717.translate(ex.en);if(vi&&vi.trim())flashExampleTranslationsV717.set(ex.cn,vi.trim());flashExampleRefreshV717();
+ }catch(e){alert("Chưa thể tải mô hình dịch trên thiết bị. Vui lòng dùng bản dịch tiếng Anh tham khảo.");}finally{if(el.isConnected)el.disabled=false;}
+}
 function flashFacesV714(w,revealed){
- var ex=flashExampleV714(w),badge='<span class="flash-level badge">'+esc(hskVocabLabel(w.level))+'</span>';
+ flashExampleEnsureV717(w);var badge='<span class="flash-level badge">'+esc(hskVocabLabel(w.level))+'</span>';
  return '<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">← Chưa nhớ</span>'
  +'<span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">Tiếp theo →</span>'
  +'<div class="flash-v714-stage'+(revealed?' is-flipped':'')+'">'
  +'<div class="flash-v714-face flash-v714-front" aria-hidden="'+revealed+'">'+badge+'<small class="flash-v714-label">MẶT TRƯỚC</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="hint-text">Bạn có nhớ nghĩa của từ này?</div><div class="hint">Chạm để lật thẻ</div></div>'
  +'<div class="flash-v714-face flash-v714-back" aria-hidden="'+(!revealed)+'">'+badge+'<small class="flash-v714-label">MẶT SAU</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="pinyin">'+esc(w.p)+'</div><div class="meaning">'+esc(w.v)+'</div>'
  +(w.kind?'<div class="hsk-vocab-kind">'+esc(w.kind)+'</div>':'')
- +(ex?'<div class="flash-v714-example"><small>CÂU VÍ DỤ</small><p class="example-line" lang="zh-CN">'+esc(ex[0])+'</p>'+(ex[1]?'<div class="flash-v714-example-pinyin">'+esc(ex[1])+'</div>':'')+(ex[2]?'<div class="flash-v714-example-vi">'+esc(ex[2])+'</div>':'')+'</div>':'<div class="flash-v714-example"><small>CÂU VÍ DỤ</small><p class="hint-text">Chưa có ví dụ đã biên soạn cho từ này.</p></div>')
+ +'<div class="flash-v714-example" data-word-id="'+w.id+'">'+flashExampleMarkupV717(w)+'</div>'
  +'<div class="hint">Chạm để lật lại</div></div></div>';
 }
 function flashPage(){
@@ -535,12 +572,12 @@ function flashPage(){
   +'<div class="flash-layout"><div class="flash-count">Thẻ cần ôn: '+arr.length+' · '+(((flashIndex%arr.length)+arr.length)%arr.length+1)+' / '+arr.length+'</div>'
   +'<div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="Lật Flashcard, vuốt trái để ghi nhận chưa nhớ, vuốt phải để chuyển thẻ">'
   +flashFacesV714(w,flipped)+'</div>'
-  +'<div class="flash-controls flash-audio">'+button(ic("audio")+" Nghe từ","speak",'data-id="'+w.id+'"',"secondary")+'</div>'
+  +'<div class="flash-controls flash-audio">'+button(ic("audio")+" Nghe từ","speak",'data-id="'+w.id+'"',"secondary")+button("Nghe câu ví dụ","flashSpeakExample","","secondary")+'<button class="btn secondary" data-action="flashTranslateExample" '+((flashExampleV714(w)?.en&&!flashExampleV714(w)?.vi&&!flashExampleTranslationsV717.has(flashExampleV714(w)?.cn))?'':'hidden')+'>Dịch tiếng Việt</button></div>'
   +'<div class="flash-swipe-actions">'+button("← Chưa nhớ","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Tiếp theo →","nextflash","","flash-next")+'</div>'
   +'<div class="flash-back-row">'+button("← Thẻ trước","prevflash","","secondary flash-prev")+'</div>'
   +'<p class="flash-swipe-help">Vuốt trái: Chưa nhớ · Vuốt phải: Tiếp theo · Chạm thẻ để lật</p>'
   +'<div class="flash-motion-option"><label><input id="flashMotionV716" type="checkbox" '+(state.settings.flashMotion!==false?'checked':'')+'> Hiệu ứng lật 3D</label></div>'
-  +'<div class="notice">Lịch ôn được lưu trong trình duyệt. Phiên bản thử nghiệm dùng lịch đơn giản theo mức độ nhớ, chưa phải thuật toán FSRS được hiệu chuẩn từ dữ liệu cá nhân.</div></div>';
+  +'<div class="notice">Lịch ôn lưu trên thiết bị. Câu mẫu mở: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">no7z</a>, <a href="https://zhongdex.org" target="_blank" rel="noopener">Zhongdex / SayMei</a> và <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noopener">CC-CEDICT</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Dữ liệu được chọn theo từ và cách đọc; bản dịch máy cần hiệu đính.</div></div>';
 }
 function studyPracticeWord(){
  var words=studyWordPool(state.level).filter(function(w){return !billingGate()||w.free||w.id<8;});
@@ -977,6 +1014,8 @@ case "checkPayment":window.HSKPayment?.checkPayment().catch(function(e){alert(e.
 case "menu":mobileOpen=!mobileOpen;render();break;
 case "learn":markLearn(id);break;
 case "speak":say(W[id].h);break;
+case "flashSpeakExample":{var ex=flashExampleV714(flashCurrentWord());if(ex?.cn)say(ex.cn);break;}
+case "flashTranslateExample":flashTranslateExampleV717();break;
 case "flip":flipFlashcard();break;
 case "flashAgain":flashMove("left");break;
 case "nextflash":flashMove("right");break;

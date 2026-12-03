@@ -306,3 +306,124 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell .container .duck-practice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .app-shell .container .duck-practice-options .btn{min-height:54px;text-align:center;justify-content:center;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:650px){.app-shell .container .duck-mode-grid,.app-shell .container .duck-practice-options{grid-template-columns:minmax(0,1fr)}}
+
+/* V7.21: compact, task-first workspace. Retain existing Duck brand tokens. */
+.app-shell .container{padding-top:22px;max-width:1480px}
+.app-shell .container .duck-page-heading{gap:4px;padding:0 0 18px}
+.app-shell .container .duck-page-heading h1{font-size:clamp(24px,2.8vw,30px);line-height:1.25;margin:0;font-weight:750;letter-spacing:-.55px}
+.app-shell .container .duck-page-heading p{font-size:13px;line-height:1.65;color:var(--duck-muted);margin:0}
+.app-shell .sidebar .brand{min-height:76px;padding:10px 14px;gap:9px}
+.app-shell .sidebar .brand-logo{width:53px;height:53px;flex-basis:53px}
+.app-shell .sidebar .brand b{font-size:17px;letter-spacing:-.35px}
+.app-shell .sidebar .brand small{font-size:10px;line-height:1.4}
+.app-shell .sidebar .duck-nav-collapse{margin:6px 12px;min-height:30px;height:30px;width:30px;flex:0 0 30px}
+.app-shell .sidebar .nav{padding-top:4px;gap:2px}
+.app-shell .sidebar .nav-item{min-height:39px;padding:8px 11px;border-radius:8px;gap:10px;font-size:13px}
+.app-shell .sidebar .nav-label{margin-top:12px;margin-bottom:4px;font-size:11px}
+.app-shell .topbar{min-height:61px;padding-top:8px;padding-bottom:8px}
+.app-shell .topbar-location{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+.app-shell .topbar-location-label{font-size:12px;letter-spacing:0;text-transform:none;color:var(--duck-muted);white-space:nowrap}
+.app-shell .topbar-location-label:after{content:" / ";margin-left:7px;opacity:.55}
+.app-shell .topbar-location strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .topbar-search{width:min(25vw,280px);min-width:145px;border-radius:8px}
+.app-shell .topbar-search kbd{border:1px solid #e7d2b5;color:var(--duck-muted);padding:2px 5px;border-radius:4px;font-size:11px;line-height:1.4;font-family:inherit;margin-left:auto;white-space:nowrap}
+.app-shell .container .duck-dash-welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:0;padding:6px 0 16px;margin:0;background:none;border:0;box-shadow:none;overflow:visible;text-align:left}
+.app-shell .container .duck-dash-welcome:before,.app-shell .container .duck-dash-welcome:after{display:none;content:none}
+.app-shell .container .duck-dash-welcome h1{font-size:clamp(25px,3vw,32px);font-weight:750;line-height:1.25;margin:5px 0}
+.app-shell .container .duck-dash-welcome p{margin:5px 0;color:var(--duck-muted);font-size:14px;line-height:1.6}
+.app-shell .container .duck-dash-welcome .welcome-actions{margin:0;gap:8px;flex-shrink:0}
+.app-shell .container .duck-caption{font-size:12px;font-weight:650;color:var(--duck-muted)}
+.app-shell .container .duck-access-line{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.5;color:var(--duck-muted);padding:10px 14px;border:1px solid #e7d2b5;background:#fff9ef;border-radius:8px;margin-bottom:18px}
+.app-shell .container .duck-dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.48fr);gap:18px;align-items:start}
+.app-shell .container .duck-dashboard-main,.app-shell .container .duck-dashboard-side{display:grid;gap:16px;min-width:0}
+.app-shell .container .duck-current-course,.app-shell .container .duck-daily{padding:18px;border-radius:12px;box-shadow:none;min-width:0}
+.app-shell .container .duck-section-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex-wrap:wrap}
+.app-shell .container .duck-section-line h2,.app-shell .container .duck-daily h2{font-size:17px;line-height:1.45;letter-spacing:-.2px;margin:0;color:var(--duck-text);font-weight:750}
+.app-shell .container .duck-current-course .duck-meter,.app-shell .container .duck-daily .duck-meter{margin:14px 0 8px}
+.app-shell .container .duck-course-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--duck-muted);font-size:12px}
+.app-shell .container .duck-next-lesson{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;border-top:1px solid #e7d2b5;padding-top:16px;margin-top:16px}
+.app-shell .container .duck-next-lesson>div:nth-child(2){display:grid;gap:3px;min-width:0}
+.app-shell .container .duck-next-lesson small{font-size:12px;color:var(--duck-muted)}
+.app-shell .container .duck-next-lesson strong{font-size:14px;color:var(--duck-text);overflow-wrap:anywhere}
+.app-shell .container .duck-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app-shell .container .duck-skill-card.method-chip{min-width:0;min-height:90px;height:auto;padding:14px;display:grid;grid-template-columns:38px minmax(0,1fr) 15px;gap:10px;text-align:left;align-items:center;border-radius:12px;box-shadow:none;white-space:normal;background:#fffefa;border:1px solid #e7d2b5}
+.app-shell .container .duck-skill-card>span:nth-child(2){display:grid;gap:4px;min-width:0}
+.app-shell .container .duck-skill-card strong{font-size:14px;color:var(--duck-text);line-height:1.4}
+.app-shell .container .duck-skill-card small{font-size:12px;color:var(--duck-muted);line-height:1.5;font-weight:400;overflow-wrap:anywhere}
+.app-shell .container .duck-skill-icon{display:grid;place-items:center;width:38px;height:38px;background:#f7e9d9;color:#7b1732;border-radius:9px}
+.app-shell .container .duck-skill-card:hover{border-color:#b57668;background:#fff9ef}
+.app-shell .container .duck-daily .home-task-list{margin-top:12px}
+.app-shell .container .duck-daily .home-task{min-height:50px}
+.app-shell .container .duck-mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0;text-align:center}
+.app-shell .container .duck-mini-stats>div{display:grid;gap:4px;justify-items:center;min-width:0}
+.app-shell .container .duck-mini-stats strong{font-size:20px;color:var(--duck-text)}
+.app-shell .container .duck-mini-stats small{font-size:11px;line-height:1.5;color:var(--duck-muted)}
+.app-shell .container .duck-discover-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0 20px}
+.app-shell .container .duck-discover-summary .duck-library-stats{flex:1;max-width:440px}
+.app-shell .container .duck-discover-summary .duck-library-stats>div{border-right:1px solid #e7d2b5}
+.app-shell .container .duck-discover-summary .duck-library-stats>div:last-child{border:0}
+.app-shell .container .duck-pack-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.app-shell .container .duck-pack-card{padding:15px;border-radius:11px;gap:8px}
+.app-shell .container .duck-pack-card h3{font-size:16px;line-height:1.45}
+.app-shell .container .duck-pack-card p{font-size:12px;line-height:1.6}
+.app-shell .container .duck-pack-card .duck-folder-symbol{width:35px;height:35px;border-radius:8px}
+.app-shell .container .duck-pack-card .duck-folder-symbol .icon{width:20px;height:20px}
+.app-shell .container .duck-pack-card .duck-pack-actions .btn{min-height:36px;border-radius:7px;font-size:12px}
+.app-shell .container .duck-segments,.app-shell .container .duck-library-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}
+.app-shell .container .duck-library-tabs .btn,.app-shell .container .duck-segments .btn{min-height:36px;border-radius:7px;font-size:12px}
+.app-shell .container .duck-vocab-tools{padding:12px 14px;margin:0 0 12px;border-radius:10px;box-shadow:none}
+.app-shell .container .duck-vocab-tools .toolbar{margin:0;gap:8px}
+.app-shell .container .duck-vocab-tools .hsk-vocab-count{margin:9px 0 0;font-size:12px}
+.app-shell .container .duck-vocab-list{display:grid;gap:0;border:1px solid #e7d2b5;border-radius:11px;background:#fffefa;overflow:hidden}
+.app-shell .container .duck-vocab-list .duck-vocab-row{display:grid;grid-template-columns:minmax(105px,1fr) minmax(0,2.3fr) 39px auto;align-items:center;gap:14px;border:0;border-bottom:1px solid #e7d2b5;border-radius:0;min-height:0;padding:12px 16px;box-shadow:none}
+.app-shell .container .duck-vocab-list .duck-vocab-row:last-child{border-bottom:0}
+.app-shell .container .duck-vocab-hanzi,.app-shell .container .duck-vocab-meaning{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.app-shell .container .duck-vocab-hanzi .word-char{font-size:25px;line-height:1.35}
+.app-shell .container .duck-vocab-hanzi .word-pinyin{font-size:13px;margin:0}
+.app-shell .container .duck-vocab-meaning .word-mean{font-size:14px;line-height:1.5;margin:0;font-weight:650}
+.app-shell .container .duck-vocab-meaning small{color:var(--duck-muted);font-size:12px}
+.app-shell .container .duck-source-note{font-size:12px;line-height:1.6;color:var(--duck-muted);margin:18px 0}
+.app-shell .container .duck-source-note summary{cursor:pointer;font-weight:650}
+.app-shell .container .duck-roadmap-level{border-radius:11px;box-shadow:none;padding:15px}
+.app-shell .container .duck-roadmap-level h2{font-size:16px;margin-bottom:12px}
+.app-shell .container .study-roadmap-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+.app-shell .container .study-roadmap-grid .duck-roadmap-row{display:grid;grid-template-columns:minmax(105px,.42fr) minmax(0,1.6fr) minmax(125px,.52fr);align-items:center;gap:15px;min-height:0;padding:15px;border-radius:10px;box-shadow:none}
+.app-shell .container .duck-roadmap-row .study-step-top{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin:0}
+.app-shell .container .duck-roadmap-row .duck-roadmap-content{min-width:0;display:grid;gap:5px}
+.app-shell .container .duck-roadmap-row h3{font-size:16px;line-height:1.4;margin:0}
+.app-shell .container .duck-roadmap-row p{font-size:12px;line-height:1.5;margin:0}
+.app-shell .container .duck-roadmap-row .study-step-meta{margin:0;font-size:12px;line-height:1.5}
+.app-shell .container .duck-roadmap-row .btn{margin:0;min-height:37px}
+.duck-global-search{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:0;border:1px solid #e7d2b5;background:#fffefa;color:#49252d;border-radius:14px;box-shadow:0 24px 90px #49252d40;overflow:auto}
+.duck-global-search::backdrop{background:#49252d70}
+.duck-global-search .duck-search-top{display:grid;grid-template-columns:20px minmax(0,1fr) 36px;gap:10px;align-items:center;padding:16px;border-bottom:1px solid #e7d2b5}
+.duck-global-search .duck-search-top .field{width:100%;border:0;box-shadow:none;background:transparent;font-size:16px;padding:7px;min-width:0}
+.duck-global-search .duck-search-top .icon-btn{min-width:36px;min-height:36px;font-size:20px}
+.duck-global-search .duck-search-filters{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #e7d2b5}
+.duck-global-search .duck-search-filters [aria-pressed=true]{background:#7b1732;color:#fffefa;border-color:#7b1732}
+.duck-global-search #duckGlobalResults{padding:8px 12px;min-height:150px;max-height:52vh;overflow-y:auto}
+.duck-global-search .duck-search-group h3{font-size:12px;color:#6f4e44;margin:8px 5px}
+.duck-global-search .duck-search-result{display:grid;grid-template-columns:34px minmax(0,1fr) 16px;width:100%;gap:10px;align-items:center;text-align:left;color:#49252d;background:transparent;border:0;padding:10px 8px;border-radius:8px;cursor:pointer}
+.duck-global-search .duck-search-result:hover,.duck-global-search .duck-search-result:focus-visible{background:#f7e9d9}
+.duck-global-search .duck-search-result>span:nth-child(2){display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.duck-global-search .duck-search-result strong{font-size:14px;line-height:1.4}
+.duck-global-search .duck-search-result small{font-size:12px;line-height:1.45;color:#6f4e44}
+.duck-global-search .duck-search-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#f7e9d9;color:#7b1732}
+.duck-global-search .icon{width:18px;height:18px}
+.duck-global-search .duck-search-foot{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid #e7d2b5;color:#6f4e44;font-size:12px}
+@media(max-width:1000px){.app-shell .container .duck-dashboard-grid{grid-template-columns:minmax(0,1fr)}.app-shell .container .duck-dashboard-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .app-shell .topbar-location-label{display:none}
+ .app-shell .topbar-search{min-width:0;width:auto}
+ .app-shell .topbar-search kbd{display:none}
+ .app-shell .container .duck-dash-welcome{flex-direction:column;align-items:flex-start;gap:10px}
+ .app-shell .container .duck-dash-welcome .welcome-actions{flex-wrap:wrap}
+ .app-shell .container .duck-dashboard-side{grid-template-columns:minmax(0,1fr)}
+ .app-shell .container .duck-skill-grid{grid-template-columns:minmax(0,1fr)}
+ .app-shell .container .duck-skill-card.method-chip{min-height:70px}
+ .app-shell .container .duck-discover-summary{padding-top:4px}
+ .app-shell .container .duck-vocab-list .duck-vocab-row{grid-template-columns:minmax(65px,1fr) minmax(0,1.7fr) 36px;gap:8px;padding:11px}
+ .app-shell .container .duck-vocab-row>.btn{grid-column:2/4;justify-self:start}
+ .app-shell .container .study-roadmap-grid .duck-roadmap-row{grid-template-columns:minmax(0,1fr);gap:10px}
+ .app-shell .container .duck-roadmap-row .study-step-top{flex-direction:row;justify-content:space-between}
+}

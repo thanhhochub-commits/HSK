@@ -227,3 +227,9 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell .container .flash-layout .flash-motion-option label{display:flex;align-items:center;gap:7px;cursor:pointer}
 .app-shell .container .flash-layout .flash-motion-option input{accent-color:#7b1732;width:15px;height:15px}
 
+
+/* V7.17 local example corpus controls */
+.app-shell .container .flash-layout .flash-audio{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.app-shell .container .flash-layout .flash-audio [hidden]{display:none!important}
+.app-shell .container .flash-layout .flash-v714-example small{line-height:1.5}
+.app-shell .container .flash-layout .notice a{text-decoration:underline;text-underline-offset:2px}

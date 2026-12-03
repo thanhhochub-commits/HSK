@@ -34,11 +34,12 @@ try{
    if(data.overflow)failures.push({width,route,type:"overflow"});
    if(route==="home"){
     const layout=await p.evaluate(()=>{
-     const rect=s=>document.querySelector(s)?.getBoundingClientRect(),l=rect(".home-learning"),m=rect(".home-methods"),t=rect(".home-tasks"),p=rect(".home-premium");
-     if(!l||!m||!t||!p)return null;
-     const mobile=innerWidth<=1110;return {mobile,leftGap:m.top-l.bottom,rightGap:p.top-t.bottom,between:t.top-m.bottom,aligned:mobile?Math.abs(l.left-t.left)<2:Math.abs(l.top-t.top)<2,columns:document.querySelectorAll(".home-columns>.home-column").length};
+     const rect=s=>document.querySelector(s)?.getBoundingClientRect(),main=rect(".duck-dashboard-main"),side=rect(".duck-dashboard-side"),course=rect(".duck-current-course"),skills=rect(".duck-skill-grid"),daily=rect(".duck-daily");
+     if(!main||!side||!course||!skills||!daily)return null;
+     const mobile=innerWidth<=1000;
+     return {mobile,columns:document.querySelectorAll(".duck-dashboard-grid>div,.duck-dashboard-grid>aside").length,aligned:mobile?Math.abs(main.left-side.left)<2:Math.abs(main.top-side.top)<2,between:mobile?side.top-main.bottom:side.left-main.right,skillsGap:skills.top-course.bottom};
     });
-    if(!layout||layout.columns!==2||!layout.aligned||layout.leftGap<0||layout.leftGap>21||layout.rightGap<0||layout.rightGap>21||layout.mobile&&(layout.between<0||layout.between>21))failures.push({width,route,type:"home panel gap",layout});
+    if(!layout||layout.columns!==2||!layout.aligned||layout.between<0||layout.between>22||layout.skillsGap<0||layout.skillsGap>100)failures.push({width,route,type:"dashboard layout",layout});
     console.log("HOME_GAP",width,JSON.stringify(layout));
    }
 

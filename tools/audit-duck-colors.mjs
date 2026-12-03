@@ -95,9 +95,10 @@ try{
   await page.locator('[data-action="duckSearchWord"]').first().waitFor();
   await page.locator("#duckGlobalQuery").press("Escape");
   await page.locator("#duckSearchDialog").waitFor({state:"detached"});
+  await page.locator(".top-profile").click();await page.locator("#duckProfileMenu").waitFor({state:"visible"});await page.keyboard.press("Escape");await page.locator("#duckProfileMenu").waitFor({state:"hidden"});
   assert.equal(await page.locator(".duck-dashboard-grid").count(),1);
   await page.evaluate(()=>location.hash="vocab");
-  await page.locator(".duck-vocab-row").first().waitFor();
+  await page.locator(".duck-vocab-row").first().waitFor();assert.equal(await page.locator(".duck-review-chart>div").count(),7);assert.equal(await page.locator(".duck-library-shortcut").count(),3);
   await page.locator('[data-action="duckWordStatus"][data-value="new"]').click();
   assert.ok(await page.locator(".duck-vocab-row").count()>0);
   await page.locator('[data-action="duckWordStatus"][data-value="all"]').click();

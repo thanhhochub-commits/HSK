@@ -113,7 +113,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v725"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v726"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -122,6 +122,7 @@ assert.match(polish,/--hsk-type-caption:12px/);assert.match(polish,/--hsk-type-p
 
 assert.match(polish,/--hsk-space-4:16px/);assert.match(polish,/--hsk-pinyin-font:"Noto Sans"/);console.log("PASS: V7.11 design foundations");
 
+const bookCatalog=JSON.parse(duckApp.match(/var DUCK_TEXTBOOKS=(\[[\s\S]*?\]);/)?.[1]||"[]");assert.equal(bookCatalog.length,170);assert.equal(new Set(bookCatalog.map(b=>b.id)).size,170);for(const [level,count] of [[1,15],[2,15],[3,20],[4,20],[5,36],[6,40],[79,24]]){const rows=bookCatalog.filter(b=>b.level===level);assert.equal(rows.length,count);assert.deepEqual(rows.map(b=>b.n),Array.from({length:count},(_,i)=>i+1));}console.log("PASS: verified textbook index 146 HSK chapters + 24 advanced readings");
 const routeHandlers=duckApp.match(/\{"home":homePage,[\s\S]*?\}\[page\]/)?.[0];assert.ok(routeHandlers,"Route table missing");for(const m of routeHandlers.matchAll(/"[^"]+":(\w+)/g))assert.ok(new RegExp("\\bfunction\\s+"+m[1]+"\\s*\\(").test(duckApp),"Missing handler: "+m[1]);
 assert.match(duckApp,/duck-goal-grid/);assert.match(polish,/duck-hero-achievement/);
 assert.match(duckApp,/duck-dashboard-main/);assert.match(duckApp,/duck-dashboard-side/);assert.match(polish,/duck-dashboard-grid/);

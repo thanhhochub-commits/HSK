@@ -68,14 +68,18 @@ try{
   assert.equal(await front.getAttribute("aria-hidden"),"false");
   assert.equal(await back.getAttribute("aria-hidden"),"true");
   const original=await flash.boundingBox();
-  await flash.click();await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11+1)<.001;});
+  await flash.click();
+  // Check the real interpolated transform, not just the final answer class.
+  await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");const m=el&&new DOMMatrix(getComputedStyle(el).transform);return m&&Math.abs(m.m11)<.85&&el.getAnimations().some(a=>a.playState==="running");});
+  console.log("FLASH_PHYSICAL_MIDPOINT",width,await stage.evaluate(el=>getComputedStyle(el).transform));
+  await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11+1)<.001&&!el.getAnimations().length;});
   assert.equal(await back.getAttribute("aria-hidden"),"false");
   assert.equal(await front.getAttribute("aria-hidden"),"true");
   assert.equal(await stage.evaluate(el=>getComputedStyle(el).transformStyle),"preserve-3d");
   assert.equal(await back.evaluate(el=>getComputedStyle(el).backfaceVisibility),"hidden");
   assert.ok(Math.abs((await flash.boundingBox()).height-original.height)<1,"Flip must not resize card");
   await inspect("flash-flipped");
-  await flash.press("Space");await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return !el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11-1)<.001;});
+  await flash.press("Space");await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return !el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11-1)<.001&&!el.getAnimations().length;});
   assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);

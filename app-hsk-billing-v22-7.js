@@ -485,18 +485,57 @@ function flashWords(){
  return due.length?due:source;
 }
 
+/* V7.14: two-sided recall. Preserve word IDs, SRS and existing swipe engine. */
+var flashExamplesV714={
+ "爱":["我爱我的家人。","Wǒ ài wǒ de jiārén.","Tôi yêu gia đình mình."],
+ "八":["我八点去学校。","Wǒ bā diǎn qù xuéxiào.","Tôi đến trường lúc tám giờ."],
+ "吧":["我们走吧。","Wǒmen zǒu ba.","Chúng ta đi thôi."],
+ "爸爸":["我爸爸在家。","Wǒ bàba zài jiā.","Bố tôi ở nhà."],
+ "妈妈":["我妈妈在做饭。","Wǒ māma zài zuò fàn.","Mẹ tôi đang nấu cơm."],
+ "杯子":["杯子里有水。","Bēizi li yǒu shuǐ.","Trong cốc có nước."],
+ "北京":["我想去北京。","Wǒ xiǎng qù Běijīng.","Tôi muốn đến Bắc Kinh."],
+ "不":["我不喝咖啡。","Wǒ bù hē kāfēi.","Tôi không uống cà phê."],
+ "吃":["我想吃米饭。","Wǒ xiǎng chī mǐfàn.","Tôi muốn ăn cơm."],
+ "喝":["我喝水。","Wǒ hē shuǐ.","Tôi uống nước."],
+ "学习":["我每天学习汉语。","Wǒ měitiān xuéxí Hànyǔ.","Tôi học tiếng Trung mỗi ngày."],
+ "你好":["你好！很高兴认识你。","Nǐ hǎo! Hěn gāoxìng rènshi nǐ.","Xin chào! Rất vui được gặp bạn."],
+ "谢谢":["谢谢你的帮助。","Xièxie nǐ de bāngzhù.","Cảm ơn sự giúp đỡ của bạn."],
+ "再见":["老师，再见！","Lǎoshī, zàijiàn!","Tạm biệt thầy/cô!"],
+ "对不起":["对不起，我来晚了。","Duìbuqǐ, wǒ lái wǎn le.","Xin lỗi, tôi đến muộn."],
+ "朋友":["他是我的朋友。","Tā shì wǒ de péngyou.","Anh ấy là bạn của tôi."],
+ "学校":["我去学校。","Wǒ qù xuéxiào.","Tôi đến trường."],
+ "今天":["今天很冷。","Jīntiān hěn lěng.","Hôm nay rất lạnh."],
+ "水":["我想喝水。","Wǒ xiǎng hē shuǐ.","Tôi muốn uống nước."],
+ "工作":["我在银行工作。","Wǒ zài yínháng gōngzuò.","Tôi làm việc tại ngân hàng."]
+};
+var flashExampleCacheV714=new Map();
+function flashExampleV714(w){
+ if(Object.prototype.hasOwnProperty.call(flashExamplesV714,w.h))return flashExamplesV714[w.h];
+ if(flashExampleCacheV714.has(w.h))return flashExampleCacheV714.get(w.h);
+ // Only reuse actual authored examples containing this vocabulary item; never invent translations.
+ var base=W.find(function(x){return x.h===w.h&&typeof x.ex==="string"&&x.ex.trim()&&!x.fromPDF;});
+ var answer=base?[base.ex,"",""]:null;
+ flashExampleCacheV714.set(w.h,answer);return answer;
+}
+function flashFacesV714(w,revealed){
+ var ex=flashExampleV714(w);
+ return '<span class="flash-level badge">'+esc(hskVocabLabel(w.level))+'</span>'
+ +'<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">← Chưa nhớ</span>'
+ +'<span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">Tiếp theo →</span>'
+ +'<div class="flash-v714-stage'+(revealed?' is-flipped':'')+'">'
+ +'<div class="flash-v714-face flash-v714-front" aria-hidden="'+revealed+'"><small class="flash-v714-label">MẶT TRƯỚC · TỰ NHỚ</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="hint-text">Tự nhớ cách đọc và nghĩa trước khi lật thẻ.</div><div class="hint">Chạm hoặc Space để lật</div></div>'
+ +'<div class="flash-v714-face flash-v714-back" aria-hidden="'+(!revealed)+'"><small class="flash-v714-label">MẶT SAU · ĐÁP ÁN</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="pinyin">'+esc(w.p)+'</div><div class="meaning">'+esc(w.v)+'</div>'
+ +(w.kind?'<div class="hsk-vocab-kind">'+esc(w.kind)+'</div>':'')
+ +(ex?'<div class="flash-v714-example"><small>CÂU VÍ DỤ</small><p class="example-line" lang="zh-CN">'+esc(ex[0])+'</p>'+(ex[1]?'<div class="flash-v714-example-pinyin">'+esc(ex[1])+'</div>':'')+(ex[2]?'<div class="flash-v714-example-vi">'+esc(ex[2])+'</div>':'')+'</div>':'<div class="flash-v714-example"><small>CÂU VÍ DỤ</small><p class="hint-text">Chưa có ví dụ đã biên soạn cho từ này.</p></div>')
+ +'<div class="hint">Chạm hoặc Space để lật lại</div></div></div>';
+}
 function flashPage(){
  var arr=flashWords(),w=arr[((flashIndex%arr.length)+arr.length)%arr.length];
  if(!w)return head("Flashcard","Chưa có từ nào.");
  return head("Flashcard & SRS","Ôn thẻ theo cấp HSK đang học. Toàn bộ Flashcard được mở miễn phí trong giai đoạn thử nghiệm.")+studyLevelsBar()+(courseFlashIds?'<div class="study-lesson-head"><span class="study-pill">Ôn theo bài: '+esc(STUDY_LESSONS[courseIndex]?.title||"")+"</span>"+button("Về bài học","topicFlashExit","","secondary")+'</div>':"")
   +'<div class="flash-layout"><div class="flash-count">Thẻ cần ôn: '+arr.length+' · '+(((flashIndex%arr.length)+arr.length)%arr.length+1)+' / '+arr.length+'</div>'
-  +'<div class="flash-central" role="button" tabindex="0" data-action="flip" aria-label="Chạm để xem đáp án, vuốt trái để ghi nhận chưa nhớ, vuốt phải để chuyển thẻ">'
-  +'<span class="flash-level badge">'+hskVocabLabel(w.level)+'</span>'
-  +'<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">← Chưa nhớ</span>'
-  +'<span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">Tiếp theo →</span>'
-  +'<div class="hanzi">'+esc(w.h)+'</div>'
-  +(flipped?'<div class="pinyin">'+esc(w.p)+'</div><div class="meaning">'+esc(w.v)+'</div><p class="example-line">'+w.ex+'</p>':'<div class="hint-text">Bạn có nhớ nghĩa và cách đọc của từ này?</div>')
-  +'<div class="hint">'+(flipped?"Chạm để ẩn đáp án":"Chạm để xem đáp án")+'</div></div>'
+  +'<div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="Lật Flashcard, vuốt trái để ghi nhận chưa nhớ, vuốt phải để chuyển thẻ">'
+  +flashFacesV714(w,flipped)+'</div>'
   +'<div class="flash-controls flash-audio">'+button(ic("audio")+" Nghe từ","speak",'data-id="'+w.id+'"',"secondary")+'</div>'
   +'<div class="flash-swipe-actions">'+button("← Chưa nhớ","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Tiếp theo →","nextflash","","flash-next")+'</div>'
   +'<div class="flash-back-row">'+button("← Thẻ trước","prevflash","","secondary flash-prev")+'</div>'
@@ -741,13 +780,7 @@ function flashPreviewWord(direction){
 }
 function flashPreviewHTML(direction){
  var w=flashPreviewWord(direction);
- if(!w)return "";
- return '<span class="flash-level badge">'+hskVocabLabel(w.level)+'</span>'
-  +'<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">← Chưa nhớ</span>'
-  +'<span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">Tiếp theo →</span>'
-  +'<div class="hanzi">'+esc(w.h)+'</div>'
-  +'<div class="hint-text">Bạn có nhớ nghĩa và cách đọc của từ này?</div>'
-  +'<div class="hint">Chạm để xem đáp án</div>';
+ return w?flashFacesV714(w,false):"";
 }
 function flashCommit(direction,wordId){
  if(direction==="left")rate(wordId,"again");
@@ -756,7 +789,12 @@ function flashCommit(direction,wordId){
 function flipFlashcard(){
  if(flashIsBusy())return;
  flipped=!flipped;
- render();
+ var card=document.querySelector(".flash-layout > .flash-central"),stage=card&&card.querySelector(".flash-v714-stage");
+ if(!stage){render();return;}
+ stage.classList.toggle("is-flipped",flipped);
+ card.setAttribute("aria-pressed",String(flipped));
+ stage.querySelector(".flash-v714-front").setAttribute("aria-hidden",String(flipped));
+ stage.querySelector(".flash-v714-back").setAttribute("aria-hidden",String(!flipped));
 }
 function flashMove(direction){
  if(flashIsBusy())return;

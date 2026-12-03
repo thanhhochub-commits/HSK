@@ -543,7 +543,7 @@ function flashExampleRefreshV717(){
 }
 function flashExampleEnsureV717(w){
  var group=flashExampleGroupV717(w);if(!group||flashExampleFilesV717.has(group)||flashExampleLoadsV717.has(group)||flashExampleFailuresV717.has(group))return;
- var task=fetch("flash-examples-v717-"+group+".json",{cache:"default"}).then(function(r){if(!r.ok)throw Error("example asset unavailable");return r.json();}).then(function(d){if(!d||!d.entries||!d.meta)throw Error("invalid example data");flashExampleFilesV717.set(group,d);}).catch(function(){flashExampleFailuresV717.add(group);}).finally(function(){flashExampleLoadsV717.delete(group);flashExampleRefreshV717();});
+ var task=fetch("flash-examples-v717-"+group+".json",{cache:"default"}).then(function(r){if(!r.ok)throw Error("example asset unavailable");return r["json"]();}).then(function(d){if(!d||!d.entries||!d.meta)throw Error("invalid example data");flashExampleFilesV717.set(group,d);}).catch(function(){flashExampleFailuresV717.add(group);}).finally(function(){flashExampleLoadsV717.delete(group);flashExampleRefreshV717();});
  flashExampleLoadsV717.set(group,task);
 }
 async function flashTranslateExampleV717(){

@@ -738,3 +738,19 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .app-shell.duck-workspace .container .panda-ai-root .ai-hero,.app-shell.duck-workspace .container .panda-ai-root :is(.ai-workspace,.ai-model-card,.ai-info-card){padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.app-shell.duck-workspace .container :is(.btn,.answer,.match-card,.study-selector-btn,.duck-track,.duck-pack-card){transition:none}}
+
+/* V7.26 source-based textbook roadmap. */
+.app-shell.duck-workspace .container .duck-book-band{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px;flex-wrap:wrap}
+.app-shell.duck-workspace .container .duck-book-band .duck-section-title{margin:0;font-size:18px}
+.app-shell.duck-workspace .container .duck-book-band .hint-text{margin:4px 0 0}
+.app-shell.duck-workspace .container .duck-book-grid{margin-bottom:20px}
+.app-shell.duck-workspace .container .study-roadmap-grid .duck-book-row{grid-template-columns:100px minmax(0,1fr) auto;padding:14px 18px;gap:16px;min-height:0}
+.app-shell.duck-workspace .container .duck-book-row .study-step-top{gap:6px;align-items:flex-start}
+.app-shell.duck-workspace .container .duck-book-row .btn{min-width:116px}
+.app-shell.duck-workspace .container .duck-book-detail{max-width:900px;padding:22px;margin:16px 0}
+.app-shell.duck-workspace .container .duck-book-detail h2{font-size:18px;margin:0 0 8px}
+.app-shell.duck-workspace .container .duck-book-detail p{font-size:13px;line-height:1.65;color:var(--duck-muted)}
+.app-shell.duck-workspace .container .duck-book-checks{display:grid;gap:8px;margin-top:16px}
+.app-shell.duck-workspace .container .duck-book-checks .home-task{min-height:48px;text-align:left}
+.app-shell.duck-workspace .container .duck-book-band a.btn,.app-shell.duck-workspace .container .duck-book-detail a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+@media(max-width:700px){.app-shell.duck-workspace .container .study-roadmap-grid .duck-book-row{grid-template-columns:48px minmax(0,1fr);padding:13px;gap:10px}.app-shell.duck-workspace .container .duck-book-row .study-step-top{flex-direction:column}.app-shell.duck-workspace .container .duck-book-row>.btn{grid-column:2;justify-self:start}.app-shell.duck-workspace .container .duck-book-detail{padding:16px}}

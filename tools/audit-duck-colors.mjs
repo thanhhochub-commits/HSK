@@ -14,7 +14,7 @@ assert.ok(executablePath,"Chrome must be available on the runner");
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url);
 const axePath=require.resolve("axe-core/axe.min.js");
-const routes=["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","pronunciation","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+const routes=["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
 let browser;
 let failures=[];let unresolved=[];
 try{
@@ -74,12 +74,14 @@ try{
   await page.reload();await page.locator(".welcome").waitFor();await page.addScriptTag({path:axePath});
   console.log("DUCK_DISCOVERY_SMOKE_PASS",width);
   // Legacy route must redirect, with no obsolete controls anywhere on the home dashboard.
+  await page.evaluate(()=>location.hash="pronunciation");await page.waitForFunction(()=>location.hash==="#listening");
+  await page.locator("#dictationInput").waitFor();assert.equal(await page.locator('[data-to="pronunciation"],[data-action="recognize"]').count(),0);
   await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".study-roadmap-grid").waitFor();
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
-  assert.equal(await page.locator(".home-task").count(),5);
-  assert.equal(await page.locator(".method-chip").count(),8);
-  assert.equal(await page.locator('[data-to="writing"]').count(),0);
+  assert.equal(await page.locator(".home-task").count(),4);
+  assert.equal(await page.locator(".method-chip").count(),7);
+  assert.equal(await page.locator('[data-to="writing"],[data-to="pronunciation"]').count(),0);
   assert.equal(await page.locator('.sidebar .nav-item[data-to="progress"]').count(),1);
   await page.evaluate(()=>location.hash="roadmap");await page.locator(".study-roadmap-grid").waitFor();
   await page.locator('.study-level-tab[data-id="1"]').click();await page.locator(".study-step [data-action=studyOpen]").first().click();
@@ -181,7 +183,7 @@ try{
   const errors=[];p.on("pageerror",e=>errors.push(String(e)));
   await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await p.goto(base,{waitUntil:"domcontentloaded"});await p.locator(".app-shell .container").waitFor();
-  for(const route of ["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","pronunciation","grammar","exam","games","tutor","progress","pro","checkout","account","settings"]){
+  for(const route of ["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","exam","games","tutor","progress","pro","checkout","account","settings"]){
    await p.evaluate(r=>location.hash=r,route);await p.waitForTimeout(120);
    const q=await p.evaluate(()=>{const app=document.querySelector(".app-shell"),h=app.querySelector(".container h1"),cs=getComputedStyle(app),hs=getComputedStyle(h);return {width:innerWidth,scroll:document.documentElement.scrollWidth,font:cs.fontFamily,title:h.textContent,letter:hs.letterSpacing};});
    if(q.scroll>width+2)failures.push({name:route,width,type:"responsive overflow",scroll:q.scroll});

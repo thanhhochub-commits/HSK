@@ -518,16 +518,15 @@ function flashExampleV714(w){
  flashExampleCacheV714.set(w.h,answer);return answer;
 }
 function flashFacesV714(w,revealed){
- var ex=flashExampleV714(w);
- return '<span class="flash-level badge">'+esc(hskVocabLabel(w.level))+'</span>'
- +'<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">← Chưa nhớ</span>'
+ var ex=flashExampleV714(w),badge='<span class="flash-level badge">'+esc(hskVocabLabel(w.level))+'</span>';
+ return '<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">← Chưa nhớ</span>'
  +'<span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">Tiếp theo →</span>'
  +'<div class="flash-v714-stage'+(revealed?' is-flipped':'')+'">'
- +'<div class="flash-v714-face flash-v714-front" aria-hidden="'+revealed+'"><small class="flash-v714-label">MẶT TRƯỚC · TỰ NHỚ</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="hint-text">Tự nhớ cách đọc và nghĩa trước khi lật thẻ.</div><div class="hint">Chạm hoặc Space để lật</div></div>'
- +'<div class="flash-v714-face flash-v714-back" aria-hidden="'+(!revealed)+'"><small class="flash-v714-label">MẶT SAU · ĐÁP ÁN</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="pinyin">'+esc(w.p)+'</div><div class="meaning">'+esc(w.v)+'</div>'
+ +'<div class="flash-v714-face flash-v714-front" aria-hidden="'+revealed+'">'+badge+'<small class="flash-v714-label">MẶT TRƯỚC</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="hint-text">Bạn có nhớ nghĩa của từ này?</div><div class="hint">Chạm để lật thẻ</div></div>'
+ +'<div class="flash-v714-face flash-v714-back" aria-hidden="'+(!revealed)+'">'+badge+'<small class="flash-v714-label">MẶT SAU</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="pinyin">'+esc(w.p)+'</div><div class="meaning">'+esc(w.v)+'</div>'
  +(w.kind?'<div class="hsk-vocab-kind">'+esc(w.kind)+'</div>':'')
  +(ex?'<div class="flash-v714-example"><small>CÂU VÍ DỤ</small><p class="example-line" lang="zh-CN">'+esc(ex[0])+'</p>'+(ex[1]?'<div class="flash-v714-example-pinyin">'+esc(ex[1])+'</div>':'')+(ex[2]?'<div class="flash-v714-example-vi">'+esc(ex[2])+'</div>':'')+'</div>':'<div class="flash-v714-example"><small>CÂU VÍ DỤ</small><p class="hint-text">Chưa có ví dụ đã biên soạn cho từ này.</p></div>')
- +'<div class="hint">Chạm hoặc Space để lật lại</div></div></div>';
+ +'<div class="hint">Chạm để lật lại</div></div></div>';
 }
 function flashPage(){
  var arr=flashWords(),w=arr[((flashIndex%arr.length)+arr.length)%arr.length];

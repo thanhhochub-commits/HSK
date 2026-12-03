@@ -429,3 +429,106 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 }
 
 @media(max-width:700px){.app-shell .topbar .topbar-search{min-width:36px;width:36px;padding:8px;justify-content:center}.app-shell .topbar .topbar-search>span{display:none}.app-shell .topbar .topbar-location{gap:0}}
+
+/* V7.23: screenshot-guided learning workspace, original Duck wine/cream/gold. */
+.app-shell.duck-workspace{--duck-shell-paper:#fffefa;--duck-shell-ink:#49252d;--duck-shell-wine:#7b1732;--duck-shell-soft:#f8e8e7;--duck-shell-line:#e7d2b5}
+.app-shell.duck-workspace .sidebar{background:var(--duck-shell-paper);color:var(--duck-shell-ink);border-color:#e7d2b5}
+.app-shell.duck-workspace .sidebar .brand{background:transparent;border:0;min-height:74px;padding:12px 15px;gap:9px}
+.app-shell.duck-workspace .sidebar .brand b{color:#7b1732;font-size:16px;font-weight:800}
+.app-shell.duck-workspace .sidebar .brand small{color:#8b561b;font-size:10px;letter-spacing:0}
+.app-shell.duck-workspace .sidebar .duck-nav-collapse{position:absolute;top:19px;right:9px;margin:0;width:26px;min-height:28px;height:28px;background:transparent;border:0;color:#7b1732}
+.app-shell.duck-workspace .sidebar .brand>div:nth-child(2){padding-right:21px}
+.app-shell.duck-workspace .sidebar .nav{padding:6px 12px 10px;gap:2px;scrollbar-color:#dbc8b4 transparent}
+.app-shell.duck-workspace .sidebar .nav-label{color:#69514b;text-transform:none;font-size:12px;font-weight:650;letter-spacing:0;padding:7px 10px 4px;margin:8px 0 0}
+.app-shell.duck-workspace .sidebar .nav-item{color:#49252d;background:transparent;border:1px solid transparent;font-size:13px;font-weight:500;min-height:36px;gap:12px;padding:7px 11px;border-radius:9px}
+.app-shell.duck-workspace .sidebar .nav-item .icon{color:#69514b;opacity:1;width:17px;height:17px;flex-basis:17px}
+.app-shell.duck-workspace .sidebar .nav-item:hover:not(.active){background:#faf4eb;color:#7b1732;border-color:transparent}
+.app-shell.duck-workspace .sidebar .nav-item.active,.app-shell.duck-workspace .sidebar .nav-item[data-to="pro"].active{background:#f8e8e7;color:#7b1732;border-color:transparent;font-weight:750}
+.app-shell.duck-workspace .sidebar .nav-item.active .icon{color:#7b1732}
+.app-shell.duck-workspace .sidebar .nav-item[data-to="pro"]:not(.active){background:transparent;color:#49252d;border:1px solid transparent}
+.app-shell.duck-workspace .sidebar button:focus-visible{outline-color:#a96716}
+.app-shell.duck-workspace .duck-sidebar-bottom{padding:9px 12px 12px;border-top:1px solid #eddfcd;display:grid;gap:8px;flex-shrink:0}
+.app-shell.duck-workspace .duck-sidebar-bottom .nav-item{display:flex;min-height:48px;text-align:left}
+.app-shell.duck-workspace .duck-sidebar-bottom .duck-side-achieve{background:#faf4eb;border-color:#eddfcd}
+.app-shell.duck-workspace .duck-sidebar-bottom .nav-item>span{display:grid;gap:3px;min-width:0;flex:1}
+.app-shell.duck-workspace .duck-sidebar-bottom .nav-item b{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app-shell.duck-workspace .duck-sidebar-bottom .nav-item small{font-size:12px;color:#69514b;font-weight:400}
+.app-shell.duck-workspace .topbar .topbar-activity{display:flex;gap:7px;width:auto;min-width:39px;flex-basis:auto;padding:0 11px}
+.app-shell.duck-workspace .duck-top-xp{font-size:12px;font-weight:750;white-space:nowrap}
+.app-shell.duck-home .main{background:linear-gradient(to bottom,#581027 0,#7b1732 385px,#faf4eb 385px);min-width:0}
+.app-shell.duck-home .topbar{background:#581027;border:0;box-shadow:none;backdrop-filter:none}
+.app-shell.duck-home .topbar-location-label,.app-shell.duck-home .topbar-location strong{color:#fff9ed}
+.app-shell.duck-home .topbar .topbar-search,.app-shell.duck-home .topbar .topbar-activity,.app-shell.duck-home .topbar .mobile-menu,.app-shell.duck-home .top-actions .topbar-pro{background:#ffffff16;color:#fff9ed;border:1px solid #ffffff30;border-radius:10px;box-shadow:none}
+.app-shell.duck-home .topbar .topbar-search:hover,.app-shell.duck-home .topbar .topbar-activity:hover,.app-shell.duck-home .top-actions .topbar-pro:hover:not(:disabled){background:#ffffff27;border-color:#ffffff40;color:#fff9ed}
+.app-shell.duck-home .topbar .topbar-search kbd{color:#fff9ed;border-color:#ffffff40;background:#ffffff12}
+.app-shell.duck-home .topbar .top-profile{border-color:#ffffff30;color:#fff9ed}
+.app-shell.duck-home .topbar .profile-meta,.app-shell.duck-home .topbar .profile-meta small,.app-shell.duck-home .top-profile>.icon{color:#fff9ed}
+.app-shell.duck-home .topbar .profile-avatar{background:#f9e3b5;color:#581027;border:1px solid #f9e3b5;border-radius:50%}
+.app-shell.duck-home .container{padding-top:12px}
+.app-shell.duck-home .container .duck-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,300px);align-items:center;gap:36px;padding:9px 0 50px;min-height:238px;isolation:isolate}
+.app-shell.duck-home .container .duck-hero:before{display:block;content:"";position:absolute;z-index:-1;inset:-12px 0 0;background-image:radial-gradient(#f9e3b52a .7px,transparent .8px);background-size:18px 18px;mask-image:linear-gradient(to bottom,#000,transparent);pointer-events:none}
+.app-shell.duck-home .container .duck-hero-copy{min-width:0}
+.app-shell.duck-home .container .duck-hero h1{font-size:clamp(30px,3.3vw,44px);font-weight:800;color:#fffefa;line-height:1.22;letter-spacing:-1.6px;max-width:none;margin:0 0 12px}
+.app-shell.duck-home .container .duck-hero h1 span{color:#f9e3b5}
+.app-shell.duck-home .container .duck-hero p{color:#fff4e3;font-size:15px;line-height:1.8;max-width:57ch;margin:0 0 21px}
+.app-shell.duck-home .container .duck-hero .welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+.app-shell.duck-home .container .duck-hero .welcome-primary{background:#fffefa;color:#581027;border-color:#fffefa;border-radius:11px;min-height:45px;padding:12px 20px;box-shadow:none}
+.app-shell.duck-home .container .duck-hero .welcome-secondary{background:#ffffff18;color:#fffefa;border:1px solid #ffffff36;border-radius:11px;min-height:45px;padding:12px 20px}
+.app-shell.duck-home .container .duck-hero .welcome-primary:hover:not(:disabled){background:#f9e3b5;color:#581027;border-color:#f9e3b5}
+.app-shell.duck-home .container .duck-hero .welcome-secondary:hover:not(:disabled){background:#ffffff28;color:#fffefa}
+.app-shell.duck-home .container .duck-hero-achievement{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;background:#ffffff18;border:1px solid #ffffff35;border-radius:17px;padding:17px;color:#fffefa;min-width:0}
+.app-shell.duck-home .container .duck-hero-ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f9e3b5 var(--progress),#ffffff26 0);position:relative}
+.app-shell.duck-home .container .duck-hero-ring:before{content:"";position:absolute;inset:7px;background:#76203b;border-radius:50%}
+.app-shell.duck-home .container .duck-hero-ring span{position:relative;display:grid;gap:3px;place-items:center;color:#fffefa;font-size:14px;font-weight:750;text-align:center}
+.app-shell.duck-home .container .duck-hero-ring small{font-size:12px;color:#fff4e3;font-weight:500}
+.app-shell.duck-home .container .duck-hero-score{min-width:0;display:grid;gap:5px;justify-items:start}
+.app-shell.duck-home .container .duck-hero-score>strong{font-size:18px;color:#fffefa;line-height:1.35;overflow-wrap:anywhere}
+.app-shell.duck-home .container .duck-hero-score>small{font-size:12px;color:#fff4e3;line-height:1.5}
+.app-shell.duck-home .container .duck-streak{display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff28;font-size:12px;color:#fffefa}
+.app-shell.duck-home .container .duck-streak .icon{width:14px;height:14px;flex-basis:14px}
+.app-shell.duck-home .container .duck-goals{position:relative;z-index:1;padding:22px;border-radius:17px;box-shadow:0 5px 16px #49252d0e;margin:0 0 16px}
+.app-shell.duck-home .container .duck-goals-heading h2{font-size:20px;font-weight:800;letter-spacing:-.45px;margin:0 0 4px;color:#49252d}
+.app-shell.duck-home .container .duck-goals-heading p{font-size:13px;line-height:1.6;margin:0 0 18px;color:#69514b}
+.app-shell.duck-home .container .duck-goal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.app-shell.duck-home .container .duck-goal-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:177px;gap:8px;padding:15px;border:1px solid #e7d2b5;border-radius:13px;background:#fffefa}
+.app-shell.duck-home .container .duck-goal-card.is-current{border-color:#a96716;box-shadow:0 0 0 2px #e7c99a55,0 4px 12px #49252d0e}
+.app-shell.duck-home .container .duck-goal-top,.app-shell.duck-home .container .duck-goal-bottom{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
+.app-shell.duck-home .container .duck-goal-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#f8e8e7;color:#7b1732}
+.app-shell.duck-home .container .duck-goal-card.is-current .duck-goal-icon{background:#7b1732;color:#fffefa}
+.app-shell.duck-home .container .duck-goal-card h3{font-size:15px;line-height:1.45;color:#49252d;margin:2px 0 0}
+.app-shell.duck-home .container .duck-goal-card p{font-size:12px;line-height:1.6;color:#69514b;margin:0 0 4px;flex:1}
+.app-shell.duck-home .container .duck-goal-bottom{font-size:12px;color:#69514b;margin-top:auto}
+.app-shell.duck-home .container .duck-goal-bottom .btn{min-height:34px;border-radius:8px}
+.app-shell.duck-home .container .duck-access-line{background:transparent;border:0;padding:4px 0;margin-bottom:16px}
+@media(min-width:1101px){
+ .app-shell.duck-workspace:not(:has(>.sidebar.duck-compact)){grid-template-columns:247px minmax(0,1fr)}
+ .app-shell.duck-workspace .sidebar.duck-compact .brand>div:nth-child(2){display:none}
+ .app-shell.duck-workspace .sidebar.duck-compact .duck-nav-collapse{position:static;align-self:center;margin:4px 0}
+ .app-shell.duck-workspace .sidebar.duck-compact .nav-item{justify-content:center}
+ .app-shell.duck-workspace .sidebar.duck-compact .nav-item>span,.app-shell.duck-workspace .sidebar.duck-compact .duck-side-profile>.icon:last-child{display:none}
+ .app-shell.duck-workspace .sidebar.duck-compact .duck-sidebar-bottom{padding:8px}
+}
+@media(max-width:1100px) and (min-width:681px){
+ .app-shell.duck-workspace .sidebar .duck-sidebar-bottom{padding:6px}
+ .app-shell.duck-workspace .sidebar .duck-sidebar-bottom .nav-item{justify-content:center}
+ .app-shell.duck-workspace .sidebar .duck-sidebar-bottom .nav-item>span,.app-shell.duck-workspace .sidebar .duck-side-profile>.icon:last-child{display:none}
+}
+@media(max-width:950px){
+ .app-shell.duck-home .container .duck-hero{grid-template-columns:minmax(0,1fr) minmax(220px,245px);gap:18px}
+ .app-shell.duck-home .container .duck-hero-achievement{grid-template-columns:65px minmax(0,1fr);padding:12px;gap:10px}
+ .app-shell.duck-home .container .duck-hero-ring{width:65px;height:65px}
+}
+@media(max-width:700px){
+ .app-shell.duck-workspace .duck-top-xp{display:none}
+ .app-shell.duck-workspace .topbar .topbar-activity{width:36px;min-width:36px;padding:8px;justify-content:center}
+ .app-shell.duck-home .main{background:linear-gradient(to bottom,#581027 0,#7b1732 475px,#faf4eb 475px)}
+ .app-shell.duck-home .container .duck-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px 0 22px;min-height:0}
+ .app-shell.duck-home .container .duck-hero h1{font-size:31px;letter-spacing:-.8px}
+ .app-shell.duck-home .container .duck-hero p{font-size:13px;margin-bottom:15px}
+ .app-shell.duck-home .container .duck-hero .welcome-primary,.app-shell.duck-home .container .duck-hero .welcome-secondary{padding:10px 12px;min-height:41px}
+ .app-shell.duck-home .container .duck-hero-achievement{max-width:100%;grid-template-columns:60px minmax(0,1fr);padding:12px}
+ .app-shell.duck-home .container .duck-hero-ring{width:60px;height:60px}
+ .app-shell.duck-home .container .duck-goals{padding:15px}
+ .app-shell.duck-home .container .duck-goal-grid{grid-template-columns:minmax(0,1fr)}
+ .app-shell.duck-home .container .duck-goal-card{min-height:140px}
+}

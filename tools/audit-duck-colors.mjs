@@ -71,7 +71,7 @@ try{
   await inspect("pack-practice");
   // Restore the earlier state so legacy tests remain independent.
   await page.evaluate(data=>{if(data===null)localStorage.removeItem("hsk-panda-v1");else localStorage.setItem("hsk-panda-v1",data);location.hash="home";},priorData);
-  await page.reload();await page.locator(".welcome").waitFor();
+  await page.reload();await page.locator(".welcome").waitFor();await page.addScriptTag({path:axePath});
   console.log("DUCK_DISCOVERY_SMOKE_PASS",width);
   // Legacy route must redirect, with no obsolete controls anywhere on the home dashboard.
   await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".study-roadmap-grid").waitFor();

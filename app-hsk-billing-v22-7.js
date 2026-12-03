@@ -280,7 +280,7 @@ var HSK_IMPORTED_WORDS=[];
  var labels={1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4",5:"HSK 5",6:"HSK 6",79:"HSK 7–9"};
  for(var item of ordered){
    var record={
-     id:W.length,h:item.h,p:item.p,v:item.v,level:item.level,
+     id:W.length,h:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:item.v,level:item.level,
      group:labels[item.level]||"HSK",kind:item.kind||"",n:item.n,
      topic:"Từ vựng theo cấp",ex:"",fromPDF:true,free:item.n<=15,
      source:item.corrected?"Đối chiếu PDF":"PREP",

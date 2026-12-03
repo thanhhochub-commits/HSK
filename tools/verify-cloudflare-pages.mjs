@@ -67,7 +67,7 @@ const approvedLogo=await fs.readFile(path.join(root,"hsk-duck-logo.webp"));asser
 assert.match(html,/duck-refined-v4-20261202/);
 assert.match(duckCss,/HSK Duck Refined V4/);
 assert.match(duckApp,/document\.querySelector\("\.sidebar \.nav"\)/);
-assert.match(duckApp,/duck4-20261202/);assert.match(duckTutor,/duck4-20261202/);
+assert.match(duckApp,/duck-dash-welcome/);assert.match(duckTutor,/duck4-20261202/);
 assert.match(duckHero,/data:image\/webp;base64,/);
 assert.ok((await fs.stat(path.join(root,"hsk-duck-landscape-v4.svg"))).isFile());
 console.log("PASS: HSK Duck V4 assets and independent navigation scroll");
@@ -122,7 +122,7 @@ assert.match(polish,/--hsk-type-caption:12px/);assert.match(polish,/--hsk-type-p
 
 assert.match(polish,/--hsk-space-4:16px/);assert.match(polish,/--hsk-pinyin-font:"Noto Sans"/);console.log("PASS: V7.11 design foundations");
 
-assert.match(duckApp,/home-column-learning/);assert.match(duckApp,/home-column-tasks/);assert.match(polish,/home-main-grid\.home-columns/);
+assert.match(duckApp,/duck-dashboard-main/);assert.match(duckApp,/duck-dashboard-side/);assert.match(polish,/duck-dashboard-grid/);
 
 assert.doesNotMatch(duckApp,/writingPage|setupCanvas|writeCanvas|finishWrite|nextWrite|clearCanvas|data-to="writing"|to:"writing"/);
 assert.match(duckApp,/writing:exam\.answers\.slice/);

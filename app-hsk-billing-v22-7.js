@@ -513,6 +513,7 @@ var flashExampleCacheV714=new Map(),flashExampleFilesV717=new Map(),flashExample
 var flashExampleTranslationsV717=new Map(),flashExampleTranslatorV717=null;
 function flashExampleGroupV717(w){return w.fromPDF&&w.n?(w.level===79?"79-"+Math.ceil(w.n/1400):String(w.level)):null;}
 function flashExampleV714(w){
+ if(!w)return null;
  if(Object.prototype.hasOwnProperty.call(flashExamplesV714,w.h)){var v=flashExamplesV714[w.h];return {cn:v[0],py:v[1],vi:v[2],src:"own"};}
  var group=flashExampleGroupV717(w),entry=group&&flashExampleFilesV717.get(group)?.entries?.[w.n];
  if(entry&&entry.w===w.h)return entry;
@@ -529,7 +530,7 @@ function flashExampleMarkupV717(w){
  return '<small>CÂU VÍ DỤ</small><p class="example-line" lang="zh-CN">'+esc(ex.cn)+'</p>'
  +(ex.py?'<div class="flash-v714-example-pinyin">'+esc(ex.py)+'</div>':'')
  +(vi?'<div class="flash-v714-example-vi">'+esc(vi)+'</div>':ex.en?'<div class="flash-v714-example-vi" lang="en">'+esc(ex.en)+'</div>':'')
- +(ex.viStatus==="machine"||cached?'<small>Dịch máy tham khảo · chưa hiệu đính</small>':!vi&&ex.en?'<small>Bản dịch tiếng Anh · tiếng Việt đang bổ sung</small>':'')
+ +(ex.viStatus==="machine"||cached?'<small>Dịch máy tham khảo · chưa hiệu đính</small>':ex.viStatus==="draft"?'<small>Bản dịch tham khảo</small>':!vi&&ex.en?'<small>Bản dịch tiếng Anh · tiếng Việt đang bổ sung</small>':'')
  +(ex.src==="n"||ex.src==="z"?'<small>Nguồn: '+(ex.src==="n"?"no7z / CC-CEDICT":"Zhongdex / SayMei")+' · CC BY-SA 4.0</small>':'');
 }
 function flashExampleRefreshV717(){
@@ -542,7 +543,7 @@ function flashExampleRefreshV717(){
 }
 function flashExampleEnsureV717(w){
  var group=flashExampleGroupV717(w);if(!group||flashExampleFilesV717.has(group)||flashExampleLoadsV717.has(group)||flashExampleFailuresV717.has(group))return;
- var task=fetch("flash-examples-v717-"+group+".json",{cache:"force-cache"}).then(function(r){if(!r.ok)throw Error("example asset unavailable");return r.json();}).then(function(d){if(!d||!d.entries||!d.meta)throw Error("invalid example data");flashExampleFilesV717.set(group,d);}).catch(function(){flashExampleFailuresV717.add(group);}).finally(function(){flashExampleLoadsV717.delete(group);flashExampleRefreshV717();});
+ var task=fetch("flash-examples-v717-"+group+".json",{cache:"default"}).then(function(r){if(!r.ok)throw Error("example asset unavailable");return r.json();}).then(function(d){if(!d||!d.entries||!d.meta)throw Error("invalid example data");flashExampleFilesV717.set(group,d);}).catch(function(){flashExampleFailuresV717.add(group);}).finally(function(){flashExampleLoadsV717.delete(group);flashExampleRefreshV717();});
  flashExampleLoadsV717.set(group,task);
 }
 async function flashTranslateExampleV717(){

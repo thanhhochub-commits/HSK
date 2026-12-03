@@ -233,3 +233,64 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell .container .flash-layout .flash-audio [hidden]{display:none!important}
 .app-shell .container .flash-layout .flash-v714-example small{line-height:1.5}
 .app-shell .container .flash-layout .notice a{text-decoration:underline;text-underline-offset:2px}
+
+/* V7.19: discovery / library, using the existing Duck palette. */
+.app-shell .container .duck-library-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;margin:0 0 20px;flex-wrap:wrap}
+.app-shell .container .duck-library-head>div:first-child{flex:1;min-width:0}
+.app-shell .container .duck-library-head h2{font-size:20px;margin:0 0 8px}
+.app-shell .container .duck-library-head p{font-size:13px;line-height:1.6;color:var(--duck-muted);margin:0 0 10px}
+.app-shell .container .duck-library-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:600px}
+.app-shell .container .duck-library-stats>div{display:grid;gap:3px;min-width:0}
+.app-shell .container .duck-library-stats strong{font-size:clamp(20px,3vw,30px);font-weight:800;color:var(--duck-text);line-height:1.3}
+.app-shell .container .duck-library-stats small{font-size:12px;color:var(--duck-muted)}
+.app-shell .container .duck-discover-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,200px);gap:12px;margin-bottom:12px;align-items:center}
+.app-shell .container .duck-discover-tools .field{width:100%;min-width:0}
+.app-shell .container .duck-segments{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.app-shell .container .duck-section-title{font-size:20px;font-weight:750;margin:20px 0 14px;color:var(--duck-text)}
+.app-shell .container .duck-pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.app-shell .container .duck-pack-card{padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0;border-radius:16px;box-shadow:none;overflow-wrap:anywhere}
+.app-shell .container .duck-pack-card h3{font-size:17px;font-weight:750;line-height:1.5;margin:0;color:var(--duck-text)}
+.app-shell .container .duck-pack-card p{margin:0;color:var(--duck-muted);font-size:13px;line-height:1.65;flex:1}
+.app-shell .container .duck-pack-top,.app-shell .container .duck-pack-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.app-shell .container .duck-pack-meta{font-size:12px;color:var(--duck-muted);margin-top:4px}
+.app-shell .container .duck-folder-symbol{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#f7e9d9;color:#7b1732}
+.app-shell .container .duck-folder-symbol .icon{width:26px;height:26px}
+.app-shell .container .duck-pack-preview{display:flex;gap:7px;flex-wrap:wrap}
+.app-shell .container .duck-pack-preview span{font-family:var(--hsk-han-font);font-size:18px;line-height:1.5;padding:5px 9px;border-radius:7px;border:1px solid #e7d2b5;color:var(--duck-text);background:#fff9ef}
+.app-shell .container .duck-meter{height:7px;border-radius:99px;background:#e7d2b5;overflow:hidden;min-width:0}
+.app-shell .container .duck-meter i{display:block;height:100%;background:#7b1732;border-radius:99px;transition:width .22s ease}
+.app-shell .container .duck-pack-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
+.app-shell .container .duck-pack-card .duck-pack-actions .btn{flex:1;justify-content:center;white-space:normal;text-align:center}
+.app-shell .container .duck-word-list{padding:0 18px;margin-bottom:20px}
+.app-shell .container .duck-word-row{display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,2fr) 40px auto;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #e7d2b5;min-width:0}
+.app-shell .container .duck-word-row:last-child{border-bottom:0}
+.app-shell .container .duck-word-row>div{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.app-shell .container .duck-word-row strong{font-size:14px;line-height:1.55;color:var(--duck-text)}
+.app-shell .container .duck-word-row .word-char{font-family:var(--hsk-han-font);font-size:24px;font-weight:600;line-height:1.4}
+.app-shell .container .duck-word-row small{font-size:12px;color:var(--duck-muted)}
+.app-shell .container .duck-session-bar{max-width:740px;margin:0 auto 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;color:var(--duck-muted);font-size:12px}
+.app-shell .container .duck-session-finish{max-width:640px;margin:auto;padding:28px;text-align:center}
+.app-shell .container .duck-session-finish .btn{margin:8px 4px}
+.app-shell .sidebar .duck-nav-collapse{margin:8px 12px;align-self:flex-end;background:transparent;color:inherit;border-color:#b57668;min-height:32px;height:32px;width:32px;flex:0 0 32px}
+@media(min-width:1101px){
+ .app-shell:has(>.sidebar.duck-compact){grid-template-columns:76px minmax(0,1fr)}
+ .app-shell .sidebar.duck-compact .brand{padding:12px 8px;justify-content:center}
+ .app-shell .sidebar.duck-compact .brand-logo{width:52px;height:52px;flex-basis:52px}
+ .app-shell .sidebar.duck-compact .brand>div:last-child,.app-shell .sidebar.duck-compact .nav-label,.app-shell .sidebar.duck-compact .nav-item span,.app-shell .sidebar.duck-compact .side-foot{display:none}
+ .app-shell .sidebar.duck-compact .nav-item{justify-content:center;padding:10px}
+ .app-shell .sidebar.duck-compact .duck-nav-collapse{align-self:center;margin:8px 0}
+}
+@media(max-width:1100px){.app-shell .sidebar .duck-nav-collapse{display:none}}
+@media(max-width:1000px){.app-shell .container .duck-pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .app-shell .container .duck-pack-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .app-shell .container .duck-library-head{padding:16px;gap:14px}
+ .app-shell .container .duck-library-head>div:first-child{flex-basis:100%}
+ .app-shell .container .duck-discover-tools{grid-template-columns:minmax(0,1fr)}
+ .app-shell .container .duck-word-list{padding:0 12px}
+ .app-shell .container .duck-word-row{grid-template-columns:minmax(70px,1fr) minmax(0,1.7fr) 39px;gap:8px}
+ .app-shell .container .duck-word-row>.study-pill{grid-column:2/4;justify-self:start}
+ .app-shell .container .duck-session-bar{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .app-shell .container .duck-session-bar>.btn{grid-column:1/-1;justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){.app-shell .container .duck-meter i{transition:none}}

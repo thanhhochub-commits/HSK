@@ -14,7 +14,7 @@ assert.ok(executablePath,"Chrome must be available on the runner");
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url);
 const axePath=require.resolve("axe-core/axe.min.js");
-const routes=["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+const routes=["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","pronunciation","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
 let browser;
 let failures=[];let unresolved=[];
 try{
@@ -32,10 +32,47 @@ try{
    assert.ok(info.title,name+" missing title");if(info.scroll>width+2)failures.push({name,width,type:"overflow",scroll:info.scroll});
    const result=await page.evaluate(async()=>{const r=await axe.run(document.querySelector(".app-shell"),{runOnly:{type:"rule",values:["color-contrast"]}});return {violations:r.violations.flatMap(v=>v.nodes.map(n=>({target:n.target.join(" "),summary:n.failureSummary,html:n.html.slice(0,180)}))),incomplete:r.incomplete.flatMap(v=>v.nodes.map(n=>({target:n.target.join(" "),summary:n.failureSummary,html:n.html.slice(0,180)})))};});
    for(const v of result.violations)failures.push({name,width,...v}); for(const v of result.incomplete)unresolved.push({name,width,...v});
-   if(width===1366||["home","vocab","flashcards","grammar-quiz","pro","checkout"].includes(name))await page.screenshot({path:"audit-screenshots/color-"+width+"-"+name+".png",fullPage:false});
+   if(width===1366||["home","vocab","flashcards","grammar-quiz","pro","checkout"].includes(name))await page.screenshot({path:"audit-screenshots/color-"+width+"-"+name.replace(/[^a-z0-9-]/gi,"-")+".png",fullPage:false});
    console.log("ROUTE",width,name,JSON.stringify({title:info.title,violations:result.violations.length,incomplete:result.incomplete.length,scroll:info.scroll}));
   }
   for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
+  // Discovery interaction: folder, saved library, deep-linked pack, retry queue, undo and practice.
+  const priorData=await page.evaluate(()=>localStorage.getItem("hsk-panda-v1"));
+  await page.evaluate(()=>location.hash="discover");
+  await page.locator('[data-action="duckFolder"][data-id="1"]').waitFor();
+  assert.equal(await page.locator('[data-action="duckFolder"]').count(),7);
+  await page.locator('[data-action="duckFolder"][data-id="1"]').click();
+  await page.locator('[data-action="duckSave"][data-pack="1-1"]').click();
+  assert.equal(await page.locator('[data-action="duckSave"][data-pack="1-1"]').getAttribute("aria-pressed"),"true");
+  await page.locator('[data-action="duckLibrary"]').first().click();
+  assert.equal(await page.locator(".duck-pack-card").count(),1);
+  await page.locator('[data-action="duckOpen"][data-pack="1-1"]').click();
+  await page.waitForURL("**/#word-set?pack=1-1");
+  assert.equal(await page.locator(".duck-word-row").count(),20);
+  assert.equal(await page.locator(".duck-mode-card").count(),3);
+  await inspect("word-set-detail");
+  await page.locator('[data-action="duckStart"][data-pack="1-1"]').click();
+  await page.locator(".duck-session-bar").waitFor();
+  const originalWord=await page.locator(".flash-layout > .flash-central .flash-v714-front .hanzi").textContent();
+  await page.locator('[data-action="flashAgain"]').click();
+  await page.waitForFunction(w=>document.querySelector(".flash-layout > .flash-central .flash-v714-front .hanzi")?.textContent!==w,originalWord);
+  await page.locator('[data-action="prevflash"]').click();
+  await page.waitForFunction(w=>document.querySelector(".flash-layout > .flash-central .flash-v714-front .hanzi")?.textContent===w,originalWord);
+  await page.locator('[data-action="nextflash"]').click();
+  await page.waitForFunction(()=>document.querySelector(".duck-session-bar [role=progressbar]")?.getAttribute("aria-valuenow")==="5");
+  await page.locator('[data-action="prevflash"]').click();
+  await page.waitForFunction(()=>document.querySelector(".duck-session-bar [role=progressbar]")?.getAttribute("aria-valuenow")==="0");
+  await page.locator('[data-action="duckOpen"]').click();
+  await page.locator('[data-action="duckPractice"][data-mode="quiz"]').click();
+  await page.locator(".duck-practice-options").waitFor();
+  assert.ok((await page.locator(".duck-practice-options .btn").count())>=2);
+  await page.locator(".duck-practice-options .btn").first().click();
+  await page.locator('[data-action="duckPracticeNext"]').waitFor();
+  await inspect("pack-practice");
+  // Restore the earlier state so legacy tests remain independent.
+  await page.evaluate(data=>{if(data===null)localStorage.removeItem("hsk-panda-v1");else localStorage.setItem("hsk-panda-v1",data);location.hash="home";},priorData);
+  await page.reload();await page.locator(".welcome").waitFor();
+  console.log("DUCK_DISCOVERY_SMOKE_PASS",width);
   // Legacy route must redirect, with no obsolete controls anywhere on the home dashboard.
   await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".study-roadmap-grid").waitFor();
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);
@@ -144,7 +181,7 @@ try{
   const errors=[];p.on("pageerror",e=>errors.push(String(e)));
   await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await p.goto(base,{waitUntil:"domcontentloaded"});await p.locator(".app-shell .container").waitFor();
-  for(const route of ["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","grammar","exam","games","tutor","progress","pro","checkout","account","settings"]){
+  for(const route of ["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","pronunciation","grammar","exam","games","tutor","progress","pro","checkout","account","settings"]){
    await p.evaluate(r=>location.hash=r,route);await p.waitForTimeout(120);
    const q=await p.evaluate(()=>{const app=document.querySelector(".app-shell"),h=app.querySelector(".container h1"),cs=getComputedStyle(app),hs=getComputedStyle(h);return {width:innerWidth,scroll:document.documentElement.scrollWidth,font:cs.fontFamily,title:h.textContent,letter:hs.letterSpacing};});
    if(q.scroll>width+2)failures.push({name:route,width,type:"responsive overflow",scroll:q.scroll});

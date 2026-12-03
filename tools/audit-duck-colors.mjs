@@ -81,6 +81,22 @@ try{
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
   assert.equal(await page.locator(".home-task").count(),4);
   assert.equal(await page.locator(".method-chip").count(),7);
+  // Search opens a real dialog instead of changing page unexpectedly.
+  await page.locator(".topbar-search").click();
+  await page.locator("#duckSearchDialog[open]").waitFor();
+  await page.locator("#duckGlobalQuery").fill("你好");
+  await page.locator('[data-action="duckSearchKind"][data-value="words"]').click();
+  await page.locator('[data-action="duckSearchWord"]').first().waitFor();
+  await page.locator("#duckGlobalQuery").press("Escape");
+  await page.locator("#duckSearchDialog").waitFor({state:"detached"});
+  assert.equal(await page.locator(".duck-dashboard-grid").count(),1);
+  await page.evaluate(()=>location.hash="vocab");
+  await page.locator(".duck-vocab-row").first().waitFor();
+  await page.locator('[data-action="duckWordStatus"][data-value="new"]').click();
+  assert.ok(await page.locator(".duck-vocab-row").count()>0);
+  await page.locator('[data-action="duckWordStatus"][data-value="all"]').click();
+  await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
+
   assert.equal(await page.locator('[data-to="writing"],[data-to="pronunciation"]').count(),0);
   assert.equal(await page.locator('.sidebar .nav-item[data-to="progress"]').count(),1);
   await page.evaluate(()=>location.hash="roadmap");await page.locator(".study-roadmap-grid").waitFor();

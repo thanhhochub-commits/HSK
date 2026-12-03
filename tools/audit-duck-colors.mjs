@@ -75,7 +75,7 @@ try{
   console.log("DUCK_DISCOVERY_SMOKE_PASS",width);
   // Legacy route must redirect, with no obsolete controls anywhere on the home dashboard.
   await page.evaluate(()=>location.hash="pronunciation");await page.waitForFunction(()=>location.hash==="#listening");
-  await page.locator("#dictationInput").waitFor();assert.equal(await page.locator('[data-to="pronunciation"],[data-action="recognize"]').count(),0);
+  await page.locator("#dictationInput").waitFor();assert.equal(await page.locator(".duck-listen-player").count(),1);assert.equal(await page.locator('[data-to="pronunciation"],[data-action="recognize"]').count(),0);
   await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".study-roadmap-grid").waitFor();
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
@@ -144,7 +144,7 @@ try{
   await flash.press("Space");await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return !el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11-1)<.001&&!el.getAnimations().length;});
   assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
-  await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
+  await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();const allExamCount=await page.locator(".exam-card").count();await page.locator('[data-action="duckExamFilter"][data-value="done"]').click();assert.equal(await page.locator(".exam-card").count(),0);await page.locator('[data-action="duckExamFilter"][data-value="all"]').click();assert.equal(await page.locator(".exam-card").count(),allExamCount);assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
   await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await page.locator(".exam-native-shell").waitFor();await inspect("exam-native-unloaded");
   assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.equal(await page.locator("canvas[data-crop]").count(),1);
   assert.equal(await page.locator('[data-action="examPick"]').first().isDisabled(),true);

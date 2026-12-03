@@ -9,7 +9,7 @@ const server=createServer(async(req,res)=>{try{const u=new URL(req.url,"http://1
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port;
 const executablePath=[process.env.CHROME_PATH,"/usr/bin/google-chrome","/usr/bin/google-chrome-stable","/usr/bin/chromium"].find(p=>p&&existsSync(p));
-const routes=["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+const routes=["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","pronunciation","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
 const results=[],failures=[],fonts=[];
 let browser;
 try{
@@ -43,7 +43,7 @@ try{
    }
 
    if(!data.title||data.title.includes("\uFFFD"))failures.push({width,route,type:"title"});
-   if(["home","roadmap","vocab","flashcards","grammar","exam","tutor","checkout"].includes(route))await p.screenshot({path:"audit-screenshots/design711-"+width+"-"+route+".png",fullPage:true});
+   if(["home","roadmap","vocab","discover","word-set?pack=1-1","flashcards","grammar","exam","tutor","checkout"].includes(route))await p.screenshot({path:"audit-screenshots/design711-"+width+"-"+route.replace(/[^a-z0-9-]/gi,"-")+".png",fullPage:true});
    results.push({width,route,...data});console.log("TYPE",width,route,JSON.stringify({roles:data.out.length,tiny:data.tiny.length,overflow:data.overflow}));
   }
   assert.deepEqual(errors,[]);await p.close();

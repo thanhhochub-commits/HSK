@@ -538,7 +538,8 @@ function flashPage(){
   +'<div class="flash-controls flash-audio">'+button(ic("audio")+" Nghe từ","speak",'data-id="'+w.id+'"',"secondary")+'</div>'
   +'<div class="flash-swipe-actions">'+button("← Chưa nhớ","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Tiếp theo →","nextflash","","flash-next")+'</div>'
   +'<div class="flash-back-row">'+button("← Thẻ trước","prevflash","","secondary flash-prev")+'</div>'
-  +'<p class="flash-swipe-help">Vuốt trái: Chưa nhớ · Vuốt phải: Tiếp theo · Chạm thẻ để xem hoặc ẩn đáp án</p>'
+  +'<p class="flash-swipe-help">Vuốt trái: Chưa nhớ · Vuốt phải: Tiếp theo · Chạm thẻ để lật</p>'
+  +'<div class="flash-motion-option"><label><input id="flashMotionV716" type="checkbox" '+(state.settings.flashMotion!==false?'checked':'')+'> Hiệu ứng lật 3D</label></div>'
   +'<div class="notice">Lịch ôn được lưu trong trình duyệt. Phiên bản thử nghiệm dùng lịch đơn giản theo mức độ nhớ, chưa phải thuật toán FSRS được hiệu chuẩn từ dữ liệu cá nhân.</div></div>';
 }
 function studyPracticeWord(){
@@ -759,7 +760,8 @@ function flashCurrentWord(){
  return words.length?words[((flashIndex%words.length)+words.length)%words.length]:null;
 }
 function flashAdvance(step){var words=flashWords();if(!words.length)return;flashIndex=((flashIndex+(step||1))%words.length+words.length)%words.length;flipped=false;render();}
-function flashIsBusy(){return !!(window.HSKFragmentRoll&&window.HSKFragmentRoll.isActive());}
+var flashTurnV716=null;
+function flashIsBusy(){return !!((flashTurnV716&&flashTurnV716.element.isConnected)||(window.HSKFragmentRoll&&window.HSKFragmentRoll.isActive()));}
 function flashPreviewWord(direction){
  var source=flashSource();
  if(!source.length)return null;
@@ -787,13 +789,35 @@ function flashCommit(direction,wordId){
 }
 function flipFlashcard(){
  if(flashIsBusy())return;
- flipped=!flipped;
  var card=document.querySelector(".flash-layout > .flash-central"),stage=card&&card.querySelector(".flash-v714-stage");
+ var previous=flipped;flipped=!flipped;
  if(!stage){render();return;}
+ var from=previous?180:0,to=flipped?180:0;
  stage.classList.toggle("is-flipped",flipped);
  card.setAttribute("aria-pressed",String(flipped));
  stage.querySelector(".flash-v714-front").setAttribute("aria-hidden",String(flipped));
  stage.querySelector(".flash-v714-back").setAttribute("aria-hidden",String(!flipped));
+ if(state.settings.flashMotion===false)return;
+ // Explicit physical rotation, independent of CSS transition preferences.
+ // The user may turn this optional effect off at any time.
+ if(typeof stage.animate==="function"){
+  var turn={element:stage,animation:null};flashTurnV716=turn;
+  var animation=stage.animate([
+   {transform:"rotateY("+from+"deg)",offset:0},
+   {transform:"rotateY("+((from+to)/2)+"deg)",offset:.5},
+   {transform:"rotateY("+to+"deg)",offset:1}
+  ],{duration:760,easing:"cubic-bezier(.4,.05,.2,1)",fill:"none"});
+  turn.animation=animation;
+  var clear=function(){if(flashTurnV716===turn)flashTurnV716=null;};
+  animation.onfinish=clear;animation.oncancel=clear;
+  setTimeout(clear,1100);
+ }else{
+  stage.style.transition="none";stage.style.transform="rotateY("+from+"deg)";
+  stage.getBoundingClientRect();
+  var turn={element:stage};flashTurnV716=turn;
+  requestAnimationFrame(function(){if(!stage.isConnected)return;stage.style.transition="transform 760ms cubic-bezier(.4,.05,.2,1)";stage.style.transform="rotateY("+to+"deg)";});
+  setTimeout(function(){stage.style.transition="";stage.style.transform="";if(flashTurnV716===turn)flashTurnV716=null;},800);
+ }
 }
 function flashMove(direction){
  if(flashIsBusy())return;
@@ -900,7 +924,7 @@ function match(n){if(!matching||matching.locked||matching.selected.indexOf(n)>=0
 function downloadData(){var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});var link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="hsk-duck-tien-do-"+day()+".json";link.click();setTimeout(function(){URL.revokeObjectURL(link.href);},1000);}
 function importData(file){if(!file)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(reader.result);if(!data||typeof data!=="object"||!Array.isArray(data.learned)||!Array.isArray(data.results))throw Error("Định dạng không hợp lệ");if(!confirm("Nhập bản sao lưu sẽ thay thế tiến độ hiện tại. Tiếp tục?"))return;state=Object.assign({},seed,data);save();go("home");alert("Đã nhập tiến độ thành công.");}catch(e){alert("Không đọc được dữ liệu hợp lệ: "+e.message);}};reader.readAsText(file);}
 document.addEventListener("input",function(e){if(e.target.id==="vocabSearch"){vocabSearch=e.target.value;vocabPageIndex=0;renderVocabResults();}});
-document.addEventListener("change",function(e){if(e.target.id==="vocabLevel"){vocabLevel=Number(e.target.value);vocabPageIndex=0;renderVocabResults();}if(e.target.id==="importFile")importData(e.target.files[0]);});
+document.addEventListener("change",function(e){if(e.target.id==="flashMotionV716"){state.settings.flashMotion=e.target.checked;save();return;}if(e.target.id==="vocabLevel"){vocabLevel=Number(e.target.value);vocabPageIndex=0;renderVocabResults();}if(e.target.id==="importFile")importData(e.target.files[0]);});
 document.addEventListener("keydown",function(e){
  if(!e.target.classList.contains("flash-central"))return;
  if(e.key==="Enter"||e.key===" "){e.preventDefault();flipFlashcard();}

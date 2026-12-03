@@ -14,7 +14,7 @@ assert.ok(executablePath,"Chrome must be available on the runner");
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url);
 const axePath=require.resolve("axe-core/axe.min.js");
-const routes=["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+const routes=["home","roadmap","textbook-lesson?id=book-1-1","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
 let browser;
 let failures=[];let unresolved=[];
 try{
@@ -107,10 +107,23 @@ try{
   assert.equal(await page.locator('[data-to="writing"],[data-to="pronunciation"]').count(),0);
   assert.equal(await page.locator('.sidebar .nav-item[data-to="progress"]').count(),1);
   await page.evaluate(()=>location.hash="roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  // Verify textbook sequence and independent progress before exercising old supplementary lessons.
+  const textbookCounts=[15,15,20,20,36,40,24];
+  for(let level=1;level<=7;level++){await page.locator('.study-level-tab[data-id="'+level+'"]').click();assert.equal(await page.locator(".duck-book-row").count(),textbookCounts[level-1]);}
+  await page.locator('.study-level-tab[data-id="1"]').click();
+  await page.locator('[data-action="duckBookOpen"][data-book="book-1-1"]').click();
+  await page.locator(".duck-book-checks").waitFor();assert.equal(await page.locator("[data-action=duckBookCheck]").count(),4);
+  const originalDone=await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone);
+  for(let i=0;i<4;i++)await page.locator('[data-action="duckBookCheck"][data-id="'+i+'"]').click();
+  await page.reload();await page.locator(".duck-book-checks").waitFor();
+  assert.equal(await page.locator('[data-action=duckBookCheck][aria-pressed=true]').count(),4);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone),originalDone);
+  for(let i=0;i<4;i++)await page.locator('[data-action="duckBookCheck"][data-id="'+i+'"]').click();
+  await page.evaluate(()=>location.hash="roadmap?mode=practice");await page.locator(".study-step [data-action=studyOpen]").first().waitFor();
   await page.locator('.study-level-tab[data-id="1"]').click();await page.locator(".study-step [data-action=studyOpen]").first().click();
   await page.locator(".study-lesson-section").first().waitFor();
   assert.equal(await page.locator('[data-to="writing"]').count(),0);
-  await page.evaluate(()=>location.hash="roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  await page.evaluate(()=>location.hash="roadmap?mode=practice");await page.locator(".study-step [data-action=studyOpen]").first().waitFor();
   for(const level of [1,2,3,4,5,6,7,8,9]){await page.locator('.study-level-tab[data-id="'+level+'"]').click();assert.equal(await page.locator(".study-step").count(),level<=6?10:6);}
   await page.locator('.study-level-tab[data-id="1"]').click();await page.locator(".study-step [data-action=studyOpen]").nth(4).click();await page.locator(".topic-quiz").waitFor();
   await inspect("roadmap-topic-lesson");assert.equal(await page.locator(".study-word-card").count(),11);

@@ -498,11 +498,11 @@ function duckFinish(){return head("Hoàn thành lượt Flashcard",duckTitle(duc
 
 var duckWordStatus="all";
 function duckReviewSummary(){
- var current=day(),now=Date.now(),rows=HSK_IMPORTED_WORDS.filter(function(w){return state.learned.includes(w.id)&&state.reviews[w.id]&&Number.isFinite(Number(state.reviews[w.id].next));});
+ var current=day(),now=Date.now(),level=hskVocabLevel(state.level||1),rows=HSK_IMPORTED_WORDS.filter(function(w){return w.level===level&&state.learned.includes(w.id)&&state.reviews[w.id]&&Number.isFinite(Number(state.reviews[w.id].next));});
  var due=rows.filter(function(w){return Number(state.reviews[w.id].next)<=now;}).length;
  var counts=Array.from({length:7},function(_,i){var d=new Date(now+i*86400000),key=d.toLocaleDateString("sv-SE",{timeZone:"Asia/Ho_Chi_Minh"});return {label:i===0?"Hôm nay":d.toLocaleDateString("vi-VN",{weekday:"short",timeZone:"Asia/Ho_Chi_Minh"}),n:i===0?due:rows.filter(function(w){return new Date(Number(state.reviews[w.id].next)).toLocaleDateString("sv-SE",{timeZone:"Asia/Ho_Chi_Minh"})===key;}).length};});
  var max=Math.max(1,...counts.map(function(x){return x.n;}));
- return '<section class="panel duck-review-panel"><div class="duck-review-copy"><div class="duck-caption">Ôn tập ngắt quãng</div><h2>'+due+' từ cần ôn hôm nay</h2><p>'+(due?"Ôn lại những từ đã đến hạn trong lịch học của bạn.":"Chưa có từ đến hạn. Hãy học một bộ từ mới để bắt đầu lịch ôn.")+'</p>'+button(due?"Mở Flashcard":"Khám phá bộ từ","nav",'data-to="'+(due?"flashcards":"discover")+'"',"sm")+'</div><div class="duck-review-chart" aria-label="Lịch ôn 7 ngày">'+counts.map(function(x){return '<div><strong>'+x.n+'</strong><span class="duck-review-track"><i style="height:'+Math.max(3,Math.round(x.n/max*100))+'%"></i></span><small>'+x.label+'</small></div>';}).join("")+'</div></section>';
+ return '<section class="panel duck-review-panel"><div class="duck-review-copy"><div class="duck-caption">Ôn tập ngắt quãng · '+hskVocabLabel(level)+'</div><h2>'+due+' từ cần ôn hôm nay</h2><p>'+(due?"Ôn lại những từ đã đến hạn trong lịch học của bạn.":"Chưa có từ đến hạn. Hãy học một bộ từ mới để bắt đầu lịch ôn.")+'</p>'+button(due?"Mở Flashcard":"Khám phá bộ từ","nav",'data-to="'+(due?"flashcards":"discover")+'"',"sm")+'</div><div class="duck-review-chart" aria-label="Lịch ôn 7 ngày">'+counts.map(function(x){return '<div><strong>'+x.n+'</strong><span class="duck-review-track"><i style="height:'+Math.max(3,Math.round(x.n/max*100))+'%"></i></span><small>'+x.label+'</small></div>';}).join("")+'</div></section>';
 }
 
 function vocabPage(){
@@ -1039,7 +1039,7 @@ case "duckSearch":duckSearchOpen();break;
 case "duckSearchClose":duckSearchClose();break;
 case "duckSearchKind":duckSearchKind=el.dataset.value;document.querySelectorAll('[data-action="duckSearchKind"]').forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.value===duckSearchKind));});duckSearchResults();break;
 case "duckSearchNav":duckSearchClose();duckSession=null;duckPractice=null;courseFlashIds=null;go(to);break;
-case "duckSearchWord":{var w=W[id];if(!w)break;duckSearchClose();duckSession=null;duckPractice=null;courseFlashIds=null;vocabLevel=w.level;vocabSearch=w.h;duckWordStatus="all";vocabPageIndex=0;go("vocab");break;}
+case "duckSearchWord":{var w=W[id];if(!w)break;duckSearchClose();duckSession=null;duckPractice=null;courseFlashIds=null;vocabLevel=w.level;vocabSearch=w.h;duckWordStatus="all";vocabPageIndex=0;go("vocab");requestAnimationFrame(function(){document.getElementById("duckVocabListStart")?.scrollIntoView({block:"start"});});break;}
 case "duckSearchPack":duckSearchClose();duckOpen(duckPack(el.dataset.pack));break;
 case "duckSearchLesson":duckSearchClose();duckSession=null;duckPractice=null;studyOpenLesson(id);break;
 case "duckWordStatus":duckWordStatus=el.dataset.value;vocabPageIndex=0;render();break;

@@ -174,3 +174,27 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 @media(max-width:1320px){.app-shell .container .home-main-grid.home-columns{grid-template-columns:minmax(0,1fr) minmax(285px,.82fr)}}
 @media(max-width:1110px){.app-shell .container .home-main-grid.home-columns{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.app-shell .container .home-main-grid.home-columns,.app-shell .container .home-columns .home-column{gap:12px}}
+
+/* V7.14: scoped two-face flashcard, existing Duck palette and swipe engine. */
+.app-shell .container .flash-layout .flash-central{min-height:360px;height:auto;padding:44px 22px 22px;box-sizing:border-box}
+.app-shell .container .flash-layout .flash-v714-stage{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;perspective:1100px;isolation:isolate;align-items:stretch}
+.app-shell .container .flash-layout .flash-v714-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;max-width:100%;padding:8px 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .38s cubic-bezier(.25,.7,.2,1),visibility 0s .19s;overflow-wrap:anywhere;transform-style:preserve-3d}
+.app-shell .container .flash-layout .flash-v714-front{transform:rotateY(0deg);visibility:visible}
+.app-shell .container .flash-layout .flash-v714-back{transform:rotateY(180deg);visibility:hidden;pointer-events:none}
+.app-shell .container .flash-layout .flash-v714-stage.is-flipped .flash-v714-front{transform:rotateY(-180deg);visibility:hidden;pointer-events:none}
+.app-shell .container .flash-layout .flash-v714-stage.is-flipped .flash-v714-back{transform:rotateY(0deg);visibility:visible;pointer-events:auto}
+.app-shell .container .flash-layout .flash-v714-label{font-size:11px;font-weight:700;color:var(--duck-muted);letter-spacing:.06em;line-height:1.5}
+.app-shell .container .flash-layout .flash-v714-front .hanzi{font-size:clamp(36px,7vw,72px);line-height:1.3;margin:8px 0}
+.app-shell .container .flash-layout .flash-v714-back .hanzi{font-size:clamp(26px,4vw,40px);line-height:1.3;margin:0}
+.app-shell .container .flash-layout .flash-v714-back .pinyin{font-size:18px;line-height:1.4;margin:0}
+.app-shell .container .flash-layout .flash-v714-back .meaning{font-size:clamp(15px,2.4vw,21px);line-height:1.55;margin:0;max-width:100%}
+.app-shell .container .flash-layout .flash-v714-example{width:min(100%,460px);box-sizing:border-box;border-top:1px solid currentColor;padding-top:10px;margin-top:5px;display:grid;gap:3px;text-align:center;color:var(--duck-text)}
+.app-shell .container .flash-layout .flash-v714-example small{font-size:10px;font-weight:700;color:var(--duck-muted)}
+.app-shell .container .flash-layout .flash-v714-example .example-line{font-size:18px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.app-shell .container .flash-layout .flash-v714-example-pinyin{font:400 13px/1.5 var(--hsk-pinyin-font);color:var(--duck-muted)}
+.app-shell .container .flash-layout .flash-v714-example-vi{font-size:13px;line-height:1.55;color:var(--duck-text)}
+.app-shell .container .flash-layout .flash-v714-face .hint{position:static;margin:8px 0 0;font-size:12px}
+.app-shell .container .flash-layout .hsk-v39-card .flash-v714-face{transition:none!important}
+.app-shell .container .flash-layout .hsk-v39-card{min-height:0!important;padding:44px 22px 22px}
+@media(max-width:560px){.app-shell .container .flash-layout .flash-central{padding:42px 16px 16px;min-height:345px}.app-shell .container .flash-layout .hsk-v39-card{padding:42px 16px 16px;min-height:0!important}.app-shell .container .flash-layout .flash-v714-example .example-line{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.app-shell .container .flash-layout .flash-v714-face{transition:none!important;transform:none!important}}

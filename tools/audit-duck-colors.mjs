@@ -81,6 +81,12 @@ try{
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
   assert.equal(await page.locator(".home-task").count(),4);
   assert.equal(await page.locator(".method-chip").count(),7);
+  assert.equal(await page.locator(".duck-goal-card").count(),3);
+  assert.equal(await page.locator(".duck-goal-card.is-current").count(),1);
+  await page.locator('[data-action="duckChooseGoal"]').click();
+  await page.locator('.duck-goal-card.is-current [data-action="duckGoal"]').click();
+  await page.waitForURL("**/#roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  await page.evaluate(()=>location.hash="home");await page.locator(".duck-goals").waitFor();
   // Search opens a real dialog instead of changing page unexpectedly.
   await page.locator(".topbar-search").click();
   await page.locator("#duckSearchDialog[open]").waitFor();

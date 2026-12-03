@@ -61,7 +61,22 @@ try{
   const task=page.locator(".home-task").first();await task.waitFor();
   const taskColors=await task.evaluate(el=>{const had=el.classList.contains("done");el.classList.add("done");const title=getComputedStyle(el.querySelector(".task-copy strong")),check=getComputedStyle(el.querySelector(".task-check"));const result={color:title.color,line:title.textDecorationLine,strike:title.textDecorationColor,check:check.backgroundColor};if(!had)el.classList.remove("done");return result;});
   assert.deepEqual(taskColors,{color:"rgb(123, 23, 50)",line:"line-through",strike:"rgb(123, 23, 50)",check:"rgb(123, 23, 50)"});
-  await page.evaluate(()=>location.hash="flashcards");await page.locator(".flash-central").click();await inspect("flash-flipped");
+  await page.evaluate(()=>location.hash="flashcards");
+  const flash=page.locator(".flash-layout > .flash-central");
+  await flash.waitFor();const stage=flash.locator(".flash-v714-stage");
+  const front=stage.locator(".flash-v714-front"),back=stage.locator(".flash-v714-back");
+  assert.equal(await front.getAttribute("aria-hidden"),"false");
+  assert.equal(await back.getAttribute("aria-hidden"),"true");
+  const original=await flash.boundingBox();
+  await flash.click();await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11+1)<.001;});
+  assert.equal(await back.getAttribute("aria-hidden"),"false");
+  assert.equal(await front.getAttribute("aria-hidden"),"true");
+  assert.equal(await stage.evaluate(el=>getComputedStyle(el).transformStyle),"preserve-3d");
+  assert.equal(await back.evaluate(el=>getComputedStyle(el).backfaceVisibility),"hidden");
+  assert.ok(Math.abs((await flash.boundingBox()).height-original.height)<1,"Flip must not resize card");
+  await inspect("flash-flipped");
+  await flash.press("Space");await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return !el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11-1)<.001;});
+  assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
   await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await page.locator(".exam-native-shell").waitFor();await inspect("exam-native-unloaded");
@@ -133,8 +148,8 @@ try{
    assert.ok(q.title&&!q.title.includes("\uFFFD"),"invalid title "+route);
    console.log("UI78",width,route,JSON.stringify(q));
   }
-  await p.evaluate(()=>location.hash="flashcards");await p.locator(".flash-central .hanzi").waitFor();
-  assert.match(await p.locator(".flash-central .hanzi").evaluate(e=>getComputedStyle(e).fontFamily),/Noto Sans SC/);
+  await p.evaluate(()=>location.hash="flashcards");await p.locator(".flash-central .flash-v714-face[aria-hidden=false] .hanzi").waitFor();
+  assert.match(await p.locator(".flash-central .flash-v714-face[aria-hidden=false] .hanzi").evaluate(e=>getComputedStyle(e).fontFamily),/Noto Sans SC/);
   assert.deepEqual(errors,[]);await p.close();
  }
  console.log("COLOR_AUDIT_RESULT",JSON.stringify(failures));console.log("UNRESOLVED",unresolved.length,JSON.stringify([...new Set(unresolved.map(v=>v.target))]).slice(0,8000));

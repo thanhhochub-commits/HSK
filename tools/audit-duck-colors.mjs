@@ -115,7 +115,7 @@ try{
   await page.locator(".duck-book-checks").waitFor();assert.equal(await page.locator("[data-action=duckBookCheck]").count(),4);
   const originalDone=await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone);
   for(let i=0;i<4;i++)await page.locator('[data-action="duckBookCheck"][data-id="'+i+'"]').click();
-  await page.reload();await page.locator(".duck-book-checks").waitFor();
+  await page.reload();await page.locator(".duck-book-checks").waitFor();await page.addScriptTag({path:axePath});
   assert.equal(await page.locator('[data-action=duckBookCheck][aria-pressed=true]').count(),4);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone),originalDone);
   for(let i=0;i<4;i++)await page.locator('[data-action="duckBookCheck"][data-id="'+i+'"]').click();

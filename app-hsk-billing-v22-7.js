@@ -507,7 +507,7 @@ function duckDetail(){
 function duckStart(p){
  if(!p)return;if(!duckSaved().includes(p.key)){state.settings.savedPacks=duckSaved().concat(p.key);save();}
  var ids=p.words.map(function(w){return w.id;}),pending=ids.filter(function(id){return !state.learned.includes(id);});
- duckSession={key:p.key,queue:pending.length?pending:ids,total:pending.length||ids.length,done:0,again:0};duckActivePack=p.key;courseFlashIds=null;state.level=p.level===79?7:p.level;flashIndex=0;flipped=false;save();go("flashcards");
+ duckSession={key:p.key,queue:pending.length?pending:ids,total:pending.length||ids.length,done:0,again:0,history:[]};duckActivePack=p.key;courseFlashIds=null;state.level=p.level===79?7:p.level;flashIndex=0;flipped=false;save();go("flashcards");
 }
 function duckFinish(){return head("Hoàn thành lượt Flashcard",duckTitle(duckPack(duckSession.key)))+'<section class="panel duck-session-finish"><h2>'+duckSession.done+' thẻ đã nhớ</h2><p>'+duckSession.again+' lượt cần học lại trong buổi.</p>'+button("Luyện trắc nghiệm","duckPractice",'data-pack="'+duckSession.key+'" data-mode="quiz"',"")+button("Về bộ từ","duckOpen",'data-pack="'+duckSession.key+'"',"secondary")+button("Chọn bộ khác","nav",'data-to="discover"',"secondary")+'</section>';}
 
@@ -665,7 +665,7 @@ function flashPage(){
   +flashFacesV714(w,flipped)+'</div>'
   +'<div class="flash-controls flash-audio">'+button(ic("audio")+" Nghe từ","speak",'data-id="'+w.id+'"',"secondary")+button("Nghe câu ví dụ","flashSpeakExample","","secondary")+'<button class="btn secondary" data-action="flashTranslateExample" '+((flashExampleV714(w)?.en&&!flashExampleV714(w)?.vi&&!flashExampleTranslationsV717.has(flashExampleV714(w)?.cn))?'':'hidden')+'>Dịch tiếng Việt</button></div>'
   +'<div class="flash-swipe-actions">'+button("← Chưa nhớ","flashAgain",'data-id="'+w.id+'"',"flash-again")+button(duckSession?"Đã nhớ →":"Tiếp theo →","nextflash","","flash-next")+'</div>'
-  +(duckSession?'':'<div class="flash-back-row">'+button("← Thẻ trước","prevflash","","secondary flash-prev")+'</div>')
+  +'<div class="flash-back-row">'+button("← Thẻ trước","prevflash",duckSession&&!duckSession.history.length?"disabled":"","secondary flash-prev")+'</div>'
   +'<p class="flash-swipe-help">Vuốt trái: Chưa nhớ · Vuốt phải: Tiếp theo · Chạm thẻ để lật</p>'
   +'<div class="flash-motion-option"><label><input id="flashMotionV716" type="checkbox" '+(state.settings.flashMotion!==false?'checked':'')+'> Hiệu ứng lật 3D</label></div>'
   +'<div class="notice">Lịch ôn lưu trên thiết bị. Câu mẫu mở: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">no7z</a>, <a href="https://zhongdex.org" target="_blank" rel="noopener">Zhongdex / SayMei</a> và <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noopener">CC-CEDICT</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Dữ liệu được chọn theo từ và cách đọc; bản dịch máy cần hiệu đính.</div></div>';
@@ -891,7 +891,7 @@ function flashAdvance(step){var words=flashWords();if(!words.length)return;flash
 var flashTurnV716=null;
 function flashIsBusy(){return !!((flashTurnV716&&flashTurnV716.element.isConnected)||(window.HSKFragmentRoll&&window.HSKFragmentRoll.isActive()));}
 function flashPreviewWord(direction){
- if(duckSession){var q=duckSession.queue;return direction==="previous"?W[q[0]]:W[q[1]||q[0]];}
+ if(duckSession){var q=duckSession.queue,h=duckSession.history[duckSession.history.length-1];return direction==="previous"?W[h?.queue[0]||q[0]]:W[q[1]||q[0]];}
  var source=flashSource();
  if(!source.length)return null;
  var list;
@@ -914,10 +914,18 @@ function flashPreviewHTML(direction){
 }
 function flashCommit(direction,wordId){
  if(duckSession){
-  if(direction==="previous")return;
-  var id=duckSession.queue.shift();
-  if(direction==="left"){duckSession.queue.push(id);duckSession.again++;}
-  else{duckSession.done++;if(!state.learned.includes(id)){state.learned.push(id);earn(10,"learned");}if(!state.reviews[id])state.reviews[id]={interval:1,repetitions:1,next:Date.now()+86400000};save();}
+  var d=duckSession;
+  if(direction==="previous"){
+   var h=d.history.pop();if(!h)return;
+   d.queue=h.queue;d.done=h.done;d.again=h.again;
+   if(h.added){state.learned=state.learned.filter(function(id){return id!==h.id;});state.xp=h.xp;state.streak=h.streak;state.lastStudy=h.lastStudy;if(h.activity)state.activity[h.day]=h.activity;else delete state.activity[h.day];}
+   if(h.createdReview)delete state.reviews[h.id];save();
+  }else{
+   var id=d.queue[0],today=day(),added=direction==="right"&&!state.learned.includes(id),createdReview=direction==="right"&&!state.reviews[id];
+   d.history.push({queue:d.queue.slice(),done:d.done,again:d.again,id:id,added:added,createdReview:createdReview,xp:state.xp,streak:state.streak,lastStudy:state.lastStudy,day:today,activity:state.activity[today]?Object.assign({},state.activity[today]):null});if(d.history.length>30)d.history.shift();
+   d.queue.shift();if(direction==="left"){d.queue.push(id);d.again++;}
+   else{d.done++;if(added){state.learned.push(id);earn(10,"learned");}if(createdReview)state.reviews[id]={interval:1,repetitions:1,next:Date.now()+86400000};save();}
+  }
   flashIndex=0;flipped=false;render();var card=document.querySelector(".flash-layout > .flash-central");if(card)card.focus({preventScroll:true});return;
  }
  if(direction==="left")rate(wordId,"again");
@@ -956,7 +964,7 @@ function flipFlashcard(){
  }
 }
 function flashMove(direction){
- if(flashIsBusy())return;
+ if(flashIsBusy()||(duckSession&&direction==="previous"&&!duckSession.history.length))return;
  var w=flashCurrentWord();
  if(!w)return;
  flashDrag=null;
@@ -1066,6 +1074,7 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Enter"&&e.target.id==="duckPracticeInput"){e.preventDefault();duckPracticeAnswer(0);return;}
  if(!e.target.classList.contains("flash-central"))return;
  if(e.key==="Enter"||e.key===" "){e.preventDefault();flipFlashcard();}
+ else if(e.key==="Backspace"&&duckSession){e.preventDefault();if(duckSession.history.length)flashMove("previous");}
  else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();flashMove(e.key==="ArrowLeft"?"left":"right");}
 });
 document.addEventListener("click",function(e){if(Date.now()<flashSuppressClickUntil&&e.target.closest(".flash-central")){e.preventDefault();return;}var el=e.target.closest("[data-action]");if(!el)return;var action=el.dataset.action,id=Number(el.dataset.id),to=el.dataset.to;switch(action){

@@ -20,6 +20,29 @@ let failures=[];let unresolved=[];
 try{
  browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox"]});
  await mkdir("audit-screenshots",{recursive:true});
+ // Exercise the real advanced renderer with a deterministic synthetic page and the production CSS.
+ // This isolates the shared canvas visibility contract from network and copyrighted source files.
+ for(const width of [1366,390]){
+  const p=await browser.newPage({viewport:{width,height:768}});
+  await p.route(base+"/__advanced_render_test",r=>r.fulfill({contentType:"text/html",body:'<!doctype html><html><head><link rel="stylesheet" href="/styles-hsk-exams-v6.css"></head><body><div class="app-shell"><div class="container" id="testRoot"></div></div></body></html>'}));
+  await p.goto(base+"/__advanced_render_test");
+  await p.addScriptTag({path:path.join(root,"hsk-fixed-exam-data-v6.js")});
+  const source=await readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");
+  await p.addScriptTag({content:source.replace("window.HSKAdvancedRoom={","window.HSKAdvancedRoom={testPDF:v=>{pdf=v;},paint,")});
+  await p.evaluate(()=>{const r=window.HSKAdvancedRoom;const paper=window.HSKFixedExamData.advancedPapers[0];r.start(paper,7,"mock");document.querySelector("#testRoot").innerHTML=r.render();r.testPDF({getPage:async()=>({getViewport:()=>({width:400,height:250}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,250);c.fillStyle="#111";c.fillRect(20,20,220,30);c.fillRect(20,80,180,20);return {promise:Promise.resolve(),cancel(){}};}})});return r.paint();});
+  const canvas=p.locator("#advancedCanvas");
+  assert.equal(await canvas.getAttribute("data-rendered"),"1");
+  assert.equal(await canvas.evaluate(e=>getComputedStyle(e).visibility),"visible");
+  assert.ok(await canvas.isVisible(),"painted advanced question must actually be visible");
+  assert.equal(await p.locator('[data-advanced-choice="T"]').isEnabled(),true);
+  await p.evaluate(()=>{window.HSKAdvancedRoom.testPDF({getPage:async()=>({getViewport:()=>({width:400,height:250}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,250);return {promise:Promise.resolve(),cancel(){}};}})});return window.HSKAdvancedRoom.paint();});
+  assert.equal(await canvas.isVisible(),false);assert.equal(await canvas.getAttribute("data-rendered"),null);
+  assert.equal(await p.locator("#advancedRecovery").isVisible(),true);
+  assert.equal(await p.locator('[data-advanced-choice="T"]').isDisabled(),true);
+  console.log("PASS V8.06 real CSS and canvas rendering",width);
+  await p.close();
+ }
+
  for(const [width,height] of [[1366,768],[390,844]]){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
   const errors=[];page.on("pageerror",e=>errors.push(String(e)));

@@ -113,7 +113,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v805"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v806"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -193,3 +193,5 @@ assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoom
 for(const cls of ["exam-native-audio","exam-source-details","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");console.log("PASS V8.04 shared exam UI classes");
 
 assert.match(advancedRoomSource,/function setReady/);assert.match(advancedRoomSource,/advancedRecovery/);assert.match(advancedRoomSource,/Trang nguồn hiển thị trắng/);console.log("PASS V8.05 source readiness and blank-page recovery");
+
+assert.match(advancedRoomSource,/cv\.setAttribute\("data-rendered","1"\)/);assert.match(advancedRoomSource,/cv\.removeAttribute\("data-rendered"\)/);console.log("PASS V8.06 shared canvas visibility contract");

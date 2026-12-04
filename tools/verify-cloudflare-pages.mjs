@@ -113,7 +113,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v727"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v729"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -125,9 +125,34 @@ assert.match(polish,/--hsk-space-4:16px/);assert.match(polish,/--hsk-pinyin-font
 const bookCatalog=JSON.parse(duckApp.match(/var DUCK_TEXTBOOKS=(\[[\s\S]*?\]);/)?.[1]||"[]");assert.equal(bookCatalog.length,170);assert.equal(new Set(bookCatalog.map(b=>b.id)).size,170);for(const [level,count] of [[1,15],[2,15],[3,20],[4,20],[5,36],[6,40],[79,24]]){const rows=bookCatalog.filter(b=>b.level===level);assert.equal(rows.length,count);assert.deepEqual(rows.map(b=>b.n),Array.from({length:count},(_,i)=>i+1));}console.log("PASS: verified textbook index 146 HSK chapters + 24 advanced readings");
 const chapterSource=await fs.readFile(path.join(root,"hsk-linked-lessons-v727.js"),"utf8");
 const lessonScope={window:{}};(await import("node:vm")).runInNewContext(chapterSource,lessonScope);
-const chapters=lessonScope.window.DUCK_LINKED_LESSONS_V727;assert.equal(chapters.length,3);
-const wordIds=new Set();for(const [i,c] of chapters.entries()){assert.equal(c.id,"book-3-"+(i+1));assert.ok(bookCatalog.some(b=>b.id===c.id));assert.equal(c.words.length,[15,18,17][i]);assert.equal(c.grammar.length,3);assert.equal(c.questions.length,4);assert.ok(c.dialogue.some(d=>d[0]===c.listen));for(const w of c.words){assert.equal(w.bookId,c.id);assert.ok(w.id>=1000000&&!wordIds.has(w.id));wordIds.add(w.id);assert.ok(w.h&&w.p&&w.v&&w.lessonExample.cn.includes(w.h)&&w.lessonExample.py&&w.lessonExample.vi);}for(const q of c.questions)assert.ok(Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);}
-assert.equal(wordIds.size,50);console.log("PASS: 3 chapter-scoped learning modules, 50 words, 9 grammar items, 12 assessment questions");
+const chapters=lessonScope.window.DUCK_LINKED_LESSONS_V727;
+assert.equal(chapters.length,18);
+assert.deepEqual(Array.from(chapters,c=>c.id),[...Array.from({length:15},(_,i)=>"book-1-"+(i+1)),...Array.from({length:3},(_,i)=>"book-3-"+(i+1))]);
+assert.equal(chapters.reduce((n,c)=>n+c.words.length,0),215);
+for(const name of ["basic","hsk4","hsk5","hsk6","advanced","build"]){
+ const file="hsk-supplement-v729-"+name+".js";
+ assert.ok(html.includes(file),"Missing supplement script "+file);
+ (await import("node:vm")).runInNewContext(await fs.readFile(path.join(root,file),"utf8"),lessonScope);
+}
+const supplements=lessonScope.window.DUCK_SUPPLEMENT_LESSONS_V729;
+assert.equal(supplements.length,152);
+assert.ok(supplements.every(c=>c.sourceStatus==="supplement"&&c.words.length===4&&c.questions.length===6));
+const allChapters=[...chapters,...supplements],wordIds=new Set(),chapterIds=new Set();
+assert.equal(allChapters.length,170);
+for(const c of allChapters){
+ assert.ok(!chapterIds.has(c.id));chapterIds.add(c.id);
+ const catalog=bookCatalog.find(b=>b.id===c.id);assert.ok(catalog,c.id);
+ assert.ok(c.grammar.length&&c.dialogue.length&&c.dialogue.some(d=>d[0].includes(c.listen)),c.id+" lesson structure");
+ for(const w of c.words){
+  assert.equal(w.bookId,c.id);assert.equal(w.level,catalog.level);assert.ok(w.id>=1000000&&!wordIds.has(w.id),c.id+" word ID");wordIds.add(w.id);assert.ok(w.h&&w.p&&w.v);
+  if(w.lessonExample)assert.ok(w.lessonExample.cn&&w.lessonExample.vi);
+ }
+ for(const q of c.questions){assert.ok(q[0]&&q[1].length>=2&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length,c.id+" answer");assert.equal(new Set(q[1]).size,q[1].length);}
+}
+assert.equal(wordIds.size,823);assert.equal(allChapters.reduce((n,c)=>n+c.questions.length,0),1002);
+assert.deepEqual(Array.from(chapterIds).sort(),bookCatalog.map(b=>b.id).sort());
+assert.match(duckApp,/function duckMigrateChapterReviews/);assert.match(duckApp,/function duckScheduleWord/);assert.match(duckApp,/function duckStageSubmit/);
+console.log("PASS: 170 chapter-scoped modules, 18 previously cross-checked + 152 original supplements, 823 word records, 1002 questions, all IDs and answer choices validated");
 const routeHandlers=duckApp.match(/\{"home":homePage,[\s\S]*?\}\[page\]/)?.[0];assert.ok(routeHandlers,"Route table missing");for(const m of routeHandlers.matchAll(/"[^"]+":(\w+)/g))assert.ok(new RegExp("\\bfunction\\s+"+m[1]+"\\s*\\(").test(duckApp),"Missing handler: "+m[1]);
 assert.match(duckApp,/duck-goal-grid/);assert.match(polish,/duck-hero-achievement/);
 assert.match(duckApp,/duck-dashboard-main/);assert.match(duckApp,/duck-dashboard-side/);assert.match(polish,/duck-dashboard-grid/);

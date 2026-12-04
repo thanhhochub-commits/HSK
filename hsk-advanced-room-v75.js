@@ -34,7 +34,7 @@ function start(paper,level,mode){
  if(draft.finished&&!draft.finishedAt)draft.finishedAt=Date.now();persist();
 }
 function grade(p,a){const items=[];for(let q=1;q<=73;q++){const k=p.objectiveKey[q-1];if(k==="-")continue;items.push({q,key:k,answer:String(a[q-1]||""),ok:a[q-1]===k});}return {total:items.length,correct:items.filter(x=>x.ok).length,items};}
-function setQuestion(q){if(!draft)return;draft.q=Math.min(98,Math.max(1,q));draft.sourcePage=groupFor(draft.paper,draft.q)[2];persist();paint();}
+function setQuestion(q){if(!draft)return;draft.reviewMode=false;draft.q=Math.min(98,Math.max(1,q));draft.sourcePage=groupFor(draft.paper,draft.q)[2];persist();paint();}
 function exit(){persist();draft=null;serial++;loadSerial++;loading=false;document.querySelectorAll(".exam-advanced-shell audio").forEach(a=>a.pause());}
 const link=(url,label)=>'<a class="exam-source" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
 function render(){
@@ -69,12 +69,12 @@ async function load(file,remember=false){if(loading||!file)return;const token=++
 async function paint(){
  if(!draft)return;const r=++serial,p=draft.sourcePage,cv=document.getElementById("advancedCanvas"),ph=document.getElementById("advancedPlaceholder");if(!cv||!ph)return;
  const lab=document.getElementById("advancedPageLabel"),q=draft.q,g=groupFor(draft.paper,q),b=bands.find(x=>q>=x[1]&&q<=x[2]);
- lab.textContent="PDF "+p+" · "+b[0];
+ lab.textContent="PDF "+p+" · "+(draft.reviewMode?"Đáp án gốc":b[0]);
  document.getElementById("advancedQuestionTitle").textContent="Câu "+q+" / 98";
  document.getElementById("advancedGroup").textContent="Nhóm câu "+g[0]+"–"+g[1]+" · Trang nguồn PDF "+g[2]+(g[3]!==g[2]?"–"+g[3]:"")+". Đọc câu mang đúng số thứ tự trong trang gốc.";
  refreshGrid();renderAnswer();showResult();updateElapsed();
  document.querySelectorAll("[data-advanced-qnav]").forEach(el=>el.disabled=q+Number(el.dataset.advancedQnav)<1||q+Number(el.dataset.advancedQnav)>98);
- document.querySelectorAll("[data-advanced-nav]").forEach(el=>el.disabled=p+Number(el.dataset.advancedNav)<draft.paper.pdfPage||p+Number(el.dataset.advancedNav)>draft.paper.pdfEnd);
+ document.querySelectorAll("[data-advanced-nav]").forEach(el=>el.disabled=p+Number(el.dataset.advancedNav)<(draft.reviewMode?draft.paper.answerPage:draft.paper.pdfPage)||p+Number(el.dataset.advancedNav)>(draft.reviewMode?draft.paper.answerPage+4:draft.paper.pdfEnd));
  const view=document.getElementById("advancedDriveView");if(view&&!view.hidden){const f=view.querySelector("iframe"),url=previewURL(draft.paper,p);if(f.getAttribute("src")!==url)f.src=url;}
  cv.hidden=true;ph.hidden=false;ph.textContent=pdf?"Đang hiển thị trang…":"Nạp PDF để hiển thị câu hỏi từ sách gốc, hoặc chọn xem Drive.";
  if(!pdf)return;try{const pg=await pdf.getPage(p),vp=pg.getViewport({scale:1.5}),temp=document.createElement("canvas");temp.width=Math.ceil(vp.width);temp.height=Math.ceil(vp.height);await pg.render({canvasContext:temp.getContext("2d"),viewport:vp}).promise;if(r!==serial||!cv.isConnected)return;cv.width=temp.width;cv.height=temp.height;cv.getContext("2d").drawImage(temp,0,0);cv.hidden=false;ph.hidden=true;}catch(e){if(r===serial)ph.textContent="Không hiển thị được trang. Mở sách gốc để tiếp tục.";}
@@ -90,10 +90,10 @@ function mount(){const root=document.querySelector(".exam-advanced-shell");if(!r
   if(b.dataset.advancedChoice!==undefined&&!draft.finished){const v=b.dataset.advancedChoice;if(options(draft.paper,draft.q).includes(v)){draft.answers[draft.q-1]=v;persist();refreshGrid();renderAnswer();}return;}
   if(b.dataset.advancedQuestion!==undefined){setQuestion(Number(b.dataset.advancedQuestion));return;}
   if(b.dataset.advancedQnav!==undefined){setQuestion(draft.q+Number(b.dataset.advancedQnav));return;}
-  if(b.dataset.advancedNav!==undefined){draft.sourcePage=Math.min(draft.paper.pdfEnd,Math.max(draft.paper.pdfPage,draft.sourcePage+Number(b.dataset.advancedNav)));persist();paint();return;}
+  if(b.dataset.advancedNav!==undefined){draft.sourcePage=Math.min(draft.reviewMode?draft.paper.answerPage+4:draft.paper.pdfEnd,Math.max(draft.reviewMode?draft.paper.answerPage:draft.paper.pdfPage,draft.sourcePage+Number(b.dataset.advancedNav)));persist();paint();return;}
   if(b.dataset.advancedFinish){if(draft.finished){showResult();return;}if(!confirm("Nộp bài? Câu chưa trả lời được ghi nhận bỏ trống. Các câu tự luận cần tự đối chiếu."))return;draft.finished=true;draft.finishedAt=Date.now();persist();paint();return;}
   if(b.dataset.advancedRestart){if(!confirm("Làm lại đề và xóa câu trả lời hiện tại?"))return;draft.answers=Array(98).fill("");draft.finished=false;draft.finishedAt=0;draft.started=Date.now();setQuestion(1);return;}
-  if(b.dataset.advancedReview){if(!draft.finished)return;draft.sourcePage=draft.paper.answerPage+(draft.q>=48?1:0);paint();return;}
+  if(b.dataset.advancedReview){if(!draft.finished)return;draft.reviewMode=true;draft.sourcePage=draft.paper.answerPage+(draft.q>=48?1:0);paint();return;}
  };
  paint();
 }

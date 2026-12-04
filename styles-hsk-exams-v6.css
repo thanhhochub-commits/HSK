@@ -180,3 +180,5 @@
 .app-shell .exam-advanced-shell .advanced-wrong{background:#f8ece5;color:#843b31;border-color:#c69685}
 .app-shell .exam-advanced-shell .advanced-result{margin-top:14px}
 @media(max-width:480px){.app-shell .exam-advanced-shell .exam-native-actions [data-advanced-finish]{margin-left:0}}
+
+.app-shell .exam-advanced-shell .exam-native-room[hidden],.app-shell .exam-advanced-shell #advancedSourceGroup[hidden],.app-shell .exam-advanced-shell #advancedResult[hidden]{display:none!important}

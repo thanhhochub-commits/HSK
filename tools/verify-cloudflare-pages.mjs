@@ -113,7 +113,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v729"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v730"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -162,3 +162,5 @@ assert.match(duckApp,/writing:exam\.answers\.slice/);
 assert.match(duckApp,/e\.target\.id==="examText"/);
 assert.match(duckApp,/location\.pathname\+location\.search\+"#roadmap"/);
 console.log("PASS: standalone writing practice removed; exam writing retained");
+
+assert.match(duckApp,/duck-v730-workspace/);assert.match(duckApp,/Web Speech API \(speechSynthesis\)/);assert.match(duckApp,/Chưa tích hợp, chưa xác minh file MP3/);assert.match(polish,/duck-v730-lesson-row/);console.log("PASS: responsive roadmap and explicit listening source");

@@ -83,7 +83,7 @@ for(const level of [1,2,3,4,5,6]){const group=fixedBooks.filter(b=>b.level===lev
 const nativeCode=await fs.readFile(path.join(root,"hsk-exam-native-v7.js"),"utf8");const nativeContext={window:{HSKFixedExamData:fixedContext.window.HSKFixedExamData},Map};new (await import("node:vm")).Script(nativeCode).runInNewContext(nativeContext);const native=nativeContext.window.HSKExamNative;
 for(const b of fixedBooks.filter(b=>b.level===1&&native.has(b.code))){assert.equal(b.level,1);for(let n=1;n<=40;n++){const q=native.question(b.code,n),opts=optContext.examOptions(b.level,n);assert.ok(q.instruction&&((q.prompt.length>0)||q.choices.length>0));assert.ok(q.choices.length===0||q.choices.length===opts.length);for(const [p,x,y,r,t] of [...q.prompt,...q.choices.flat()])assert.ok(p>=2&&p<=10&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842);}}assert.equal(fixedBooks.filter(b=>native.has(b.code)).length,77);assert.match(duckApp,/examNativeRunning/);console.log("PASS: 480 source-linked native question layouts with exact option counts");
 
-assert.match(html,/fixed6-20261202-v62-v71/);assert.deepEqual(Array.from(fixedBooks.filter(b=>!b.key),b=>b.code),["H31007","H41008","H51113"]);const adv=fixedContext.window.HSKFixedExamData.advancedPapers;assert.equal(adv.length,5);for(let i=0;i<5;i++){assert.equal(adv[i].number,i+1);assert.equal(adv[i].pdfPage,8+i*28);assert.ok(adv[i].pdf&&adv[i].listening&&adv[i].speaking);}assert.match(duckApp,/\[1,2,3,4,5,6,7,8,9\]\.map/);console.log("PASS: nine distinct HSK targets; five advanced source papers; missing keys explicitly tracked");
+assert.match(html,/fixed6-20261202-v62-v71/);assert.deepEqual(Array.from(fixedBooks.filter(b=>!b.key),b=>b.code),["H31007","H41008","H51113"]);const adv=fixedContext.window.HSKFixedExamData.advancedPapers;assert.equal(adv.length,5);for(let i=0;i<5;i++){assert.equal(adv[i].number,i+1);assert.equal(adv[i].pdfPage,[8,36,64,91,119][i]);assert.equal(adv[i].pdfEnd,[35,63,90,118,146][i]);assert.equal(adv[i].objectiveKey.length,73);for(let q=1;q<=98;q++)assert.equal(adv[i].questionGroups.filter(g=>q>=g[0]&&q<=g[1]&&g[2]>=adv[i].pdfPage&&g[3]<=adv[i].pdfEnd).length,1);assert.ok(adv[i].pdf&&adv[i].listening&&adv[i].speaking);}assert.match(duckApp,/\[1,2,3,4,5,6,7,8,9\]\.map/);console.log("PASS: nine distinct HSK targets; five advanced source papers; missing keys explicitly tracked");
 
 assert.match(html,/fixed6-20261202-v62-v71-v72/);const hsk1=fixedBooks.filter(b=>b.level===1);assert.equal(hsk1.length,12);assert.equal(new Set(hsk1.map(b=>b.key.join(""))).size,12);assert.ok(hsk1.every(b=>native.has(b.code)));console.log("PASS: all twelve HSK1 papers have distinct answer keys and question mappings");
 
@@ -113,7 +113,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v801"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v802"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -185,3 +185,5 @@ assert.ok(capstoneV8>80);
 console.log("PASS V8: "+wordsV8+" chapter word records, "+questionsV8+" assessment items, "+listeningV8+" listening sentences, "+capstoneV8+" additional Capstone terms");
 
 const advancedRoomSource=await fs.readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");assert.match(advancedRoomSource,/function previewURL/);assert.match(advancedRoomSource,/indexedDB.open/);assert.match(advancedRoomSource,/data-advanced-finish/);console.log("PASS: advanced exam Drive preview, optional local cache and saved completion controls");
+
+assert.match(advancedRoomSource,/function grade/);assert.match(advancedRoomSource,/data-advanced-question/);console.log("PASS V8.02: five distinct source page maps, 490 question slots, objective reference marking");

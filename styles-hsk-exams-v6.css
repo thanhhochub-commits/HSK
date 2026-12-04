@@ -182,3 +182,6 @@
 @media(max-width:480px){.app-shell .exam-advanced-shell .exam-native-actions [data-advanced-finish]{margin-left:0}}
 
 .app-shell .exam-advanced-shell .exam-native-room[hidden],.app-shell .exam-advanced-shell #advancedSourceGroup[hidden],.app-shell .exam-advanced-shell #advancedResult[hidden]{display:none!important}
+
+/* V8.05 compact source recovery, never display a blank iframe */
+.app-shell .exam-advanced-shell #advancedDriveView{display:none!important}.app-shell .exam-advanced-shell .advanced-recovery[hidden]{display:none!important}.app-shell .exam-advanced-shell .advanced-recovery{border:1px solid #e4d0b4;border-radius:12px;padding:16px;margin:12px 0;background:#fffdf9;line-height:1.6}.app-shell .exam-advanced-shell .advanced-recovery p{font-size:13px;margin:6px 0 10px}.app-shell .exam-advanced-shell .advanced-recovery .exam-actions{flex-wrap:wrap;gap:8px;margin:8px 0}.app-shell .exam-advanced-shell .exam-native-prompt{max-height:none;overflow:hidden}.app-shell .exam-advanced-shell .exam-native-prompt .exam-crop{width:100%;height:auto;max-height:none}.app-shell .exam-advanced-shell #advancedPlaceholder{overflow-wrap:anywhere}

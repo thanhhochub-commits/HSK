@@ -3,7 +3,7 @@
 "use strict";
 const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const key="hsk-duck-advanced-v75",hash="d0fa82e4baa365716d6d47ee4ef7fe7f33f4cb80c784edaff45945419e17f1cd",size=228974172;
-let draft=null,pdf=null,lib=null,loading=false,serial=0,loadSerial=0,cachePromise=null,remoteTask=null,remoteFailed=false;
+let draft=null,pdf=null,lib=null,loading=false,serial=0,loadSerial=0,cachePromise=null,remoteTask=null,remoteFailed=false,remotePDF=false;
 const audios=new Map();
 function cacheDB(){
  if(!("indexedDB" in window))return Promise.reject(Error("Thiết bị không hỗ trợ lưu tệp."));
@@ -35,7 +35,7 @@ function start(paper,level,mode){
 }
 function grade(p,a){const items=[];for(let q=1;q<=73;q++){const k=p.objectiveKey[q-1];if(k==="-")continue;items.push({q,key:k,answer:String(a[q-1]||""),ok:a[q-1]===k});}return {total:items.length,correct:items.filter(x=>x.ok).length,items};}
 function setQuestion(q){if(!draft)return;draft.reviewMode=false;draft.q=Math.min(98,Math.max(1,q));draft.sourcePage=groupFor(draft.paper,draft.q)[2];persist();paint();}
-function exit(){persist();draft=null;serial++;loadSerial++;loading=false;if(remoteTask){remoteTask.destroy().catch(()=>{});remoteTask=null;}document.querySelectorAll(".exam-advanced-shell audio").forEach(a=>a.pause());}
+function exit(){persist();draft=null;serial++;loadSerial++;loading=false;if(remoteTask){remoteTask.destroy().catch(()=>{});remoteTask=null;}if(remotePDF&&pdf){pdf.destroy().catch(()=>{});pdf=null;remotePDF=false;}document.querySelectorAll(".exam-advanced-shell audio").forEach(a=>a.pause());}
 const link=(url,label)=>'<a class="exam-source" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
 function render(){
  if(!draft)return "";const p=draft.paper;
@@ -64,7 +64,7 @@ async function load(file,remember=false){if(!file)return;if(remoteTask){loadSeri
  if(file.size!==size)throw Error("Tệp không phải bản sách đỏ 228.974.172 byte đã đối chiếu. Mở liên kết sách đỏ gốc để tải đúng bản.");
  const bytes=await file.arrayBuffer();const h=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");if(h!==hash)throw Error("Tệp khác bản sách đỏ đã đối chiếu. Dùng trình xem Drive nếu chỉ cần đọc sách.");
  const e=await engine();const next=await e.getDocument({data:new Uint8Array(bytes),isEvalSupported:false}).promise;if(next.numPages!==212){await next.destroy();throw Error("Sai số trang sách.");}
- if(token!==loadSerial){await next.destroy();return;}if(pdf)await pdf.destroy();pdf=next;status("Sách gốc đã xác thực.");const drive=document.getElementById("advancedDriveView");if(drive)drive.hidden=true;await paint();if(remember)try{await cachePut(pdfKey,file);status("Đã xác thực và lưu PDF trên trình duyệt.");}catch(e){status("Đã mở PDF; không lưu được vào bộ nhớ thiết bị (có thể thiếu dung lượng).");}
+ if(token!==loadSerial){await next.destroy();return;}if(pdf)await pdf.destroy();pdf=next;remotePDF=false;remoteFailed=false;status("Sách gốc đã xác thực.");const drive=document.getElementById("advancedDriveView");if(drive)drive.hidden=true;await paint();if(remember)try{await cachePut(pdfKey,file);status("Đã xác thực và lưu PDF trên trình duyệt.");}catch(e){status("Đã mở PDF; không lưu được vào bộ nhớ thiết bị (có thể thiếu dung lượng).");}
  }catch(e){if(token===loadSerial)status("Không nạp được sách: "+e.message+" Bạn vẫn có thể mở sách gốc trên Drive.");}finally{if(token===loadSerial)loading=false;}}
 function sourceURL(p,k){return "/api/advanced-source?paper="+p.number+"&kind="+k;}
 function showDriveFallback(){
@@ -80,7 +80,7 @@ async function autoSource(){
  try{
   const cached=await cacheGet(pdfKey).catch(()=>null);
   if(token!==loadSerial||!draft)return;
-  if(cached){loading=false;await load(cached,false);if(pdf)return;if(!draft||token!==loadSerial)return;}
+  if(cached){loading=false;await load(cached,false);if(!pdf&&draft&&draft.paper.number===p.number){remoteFailed=true;showDriveFallback();}return;}
   const url=sourceURL(p,"pdf"),probe=await fetch(url,{headers:{Range:"bytes=0-1023"},credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(35000)});
   if(!probe.ok||probe.status!==206||probe.headers.get("content-range")!=="bytes 0-1023/"+size)throw Error("Nguồn Drive chưa cho đọc theo phần.");
   const initial=new Uint8Array(await probe.arrayBuffer());
@@ -93,7 +93,7 @@ async function autoSource(){
     fetch(url,{headers:{Range:"bytes="+begin+"-"+(end-1)},credentials:"omit",cache:"no-store",signal:AbortSignal.any([signal,AbortSignal.timeout(35000)])}).then(async r=>{
      if(r.status!==206||r.headers.get("content-range")!=="bytes "+begin+"-"+(end-1)+"/"+size)throw Error("Sai dải PDF");
      const bytes=new Uint8Array(await r.arrayBuffer());if(bytes.length!==end-begin)throw Error("Thiếu dữ liệu PDF");if(!signal.aborted)this.onDataRange(begin,bytes);
-    }).catch(err=>{if(!signal.aborted&&token===loadSerial){remoteFailed=true;status("Không tải được trang nguồn. Có thể dùng trình xem Drive hoặc nạp PDF.");if(remoteTask)remoteTask.destroy().catch(()=>{});pdf=null;loading=false;showDriveFallback();}});
+    }).catch(err=>{if(!signal.aborted&&token===loadSerial){remoteFailed=true;status("Không tải được trang nguồn. Có thể dùng trình xem Drive hoặc nạp PDF.");if(remoteTask)remoteTask.destroy().catch(()=>{});else if(remotePDF&&pdf)pdf.destroy().catch(()=>{});pdf=null;remotePDF=false;loading=false;showDriveFallback();}});
    }
    abort(){this.ctrl.abort();}
   }
@@ -101,7 +101,7 @@ async function autoSource(){
   const next=await remoteTask.promise;
   if(token!==loadSerial){await next.destroy();return;}
   if(next.numPages!==212){await next.destroy();throw Error("Số trang không khớp sách gốc.");}
-  pdf=next;remoteTask=null;status("Đã kết nối sách nguồn theo từng phần.");
+  pdf=next;remotePDF=true;status("Đã kết nối sách nguồn theo từng phần.");
   const v=document.getElementById("advancedDriveView");if(v)v.hidden=true;await paint();
  }catch(e){if(token===loadSerial){remoteFailed=true;status("Không tự mở được sách: "+e.message+" Có thể đọc trong trình xem Drive hoặc dùng PDF đã tải.");showDriveFallback();}}
  finally{if(token===loadSerial){loading=false;remoteTask=null;}}

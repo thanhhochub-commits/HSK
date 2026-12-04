@@ -21,15 +21,14 @@ try{
   page.on("pageerror",e=>errors.push(String(e)));
   await page.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
   await page.goto(base,{waitUntil:"domcontentloaded"});
-  await page.locator(".welcome.atelier-welcome").waitFor();
-  await page.locator(".atelier-mascot-art").evaluate(img=>img.decode());
+  await page.locator(".welcome.duck-hero").waitFor();
+  await page.locator(".duck-goals").waitFor();
   await page.screenshot({path:"audit-screenshots/home-"+width+".png",fullPage:false});
-  const layout=await page.evaluate(()=>{const hero=document.querySelector(".welcome.atelier-welcome"),h=hero.querySelector("h1"),img=hero.querySelector("img"),nav=document.querySelector(".sidebar .nav"),brand=document.querySelector(".sidebar .brand");const r=hero.getBoundingClientRect(),t=h.getBoundingClientRect();return {scroll:document.documentElement.scrollWidth,viewport:innerWidth,heroLeft:r.left,heroRight:r.right,titleLeft:t.left,titleRight:t.right,font:getComputedStyle(h).fontFamily,letter:getComputedStyle(h).letterSpacing,loaded:img.complete&&img.naturalWidth>0,artWidth:img.getBoundingClientRect().width,sourceWidth:img.naturalWidth,navOverflow:getComputedStyle(nav).overflowY,brandHeight:brand.getBoundingClientRect().height,sidebarOverflow:getComputedStyle(document.querySelector(".sidebar")).overflowY};});
+  const layout=await page.evaluate(()=>{const hero=document.querySelector(".duck-hero"),h=hero.querySelector("h1"),nav=document.querySelector(".sidebar .nav"),brand=document.querySelector(".sidebar .brand"),goals=document.querySelector(".duck-goals");const r=hero.getBoundingClientRect(),t=h.getBoundingClientRect(),g=goals.getBoundingClientRect();return {scroll:document.documentElement.scrollWidth,viewport:innerWidth,heroLeft:r.left,heroRight:r.right,titleLeft:t.left,titleRight:t.right,font:getComputedStyle(h).fontFamily,goalsTop:g.top,heroBottom:r.bottom,goalsWidth:g.width,cards:goals.querySelectorAll(".duck-goal-card").length,navOverflow:getComputedStyle(nav).overflowY,brandHeight:brand.getBoundingClientRect().height,sidebarOverflow:getComputedStyle(document.querySelector(".sidebar")).overflowY};});
   assert.ok(layout.scroll<=width+2,JSON.stringify(layout));
   assert.ok(layout.titleLeft>=layout.heroLeft&&layout.titleRight<=layout.heroRight+1,JSON.stringify(layout));
   assert.match(layout.font,/Be Vietnam Pro/);
-  assert.equal(layout.letter,"normal"===layout.letter?"normal":"0px");
-  assert.ok(layout.loaded&&layout.artWidth<=layout.sourceWidth+1,JSON.stringify(layout));
+  assert.equal(layout.cards,3);assert.ok(Math.abs(layout.goalsTop-layout.heroBottom)<30,JSON.stringify(layout));
   assert.equal(layout.navOverflow,"auto");assert.equal(layout.sidebarOverflow,"hidden");
   assert.ok(layout.brandHeight>50);
   if(width<=680){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();}

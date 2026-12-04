@@ -12,6 +12,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
 const allowed=new Set([".html",".js",".css",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".woff",".woff2",".json"]);
 const queue=["index.html","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
+for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"])queue.push("flash-examples-v717-"+band+".json");
 const htmlRefs=/(?:src|href)\s*=\s*["']([^"']+)["']/g;
 const cssRefs=/url\(\s*["']?([^)'"]+)["']?\s*\)/g;
 const fileRefs=/(?:^|[^A-Za-z0-9_./:-])((?:\.\/)?[A-Za-z0-9_./-]+\.(?:svg|png|jpe?g|webp|gif|ico|woff2?|css|js)(?:\?[A-Za-z0-9_.=-]+)?)/g;
@@ -59,6 +60,20 @@ if(missing.size)throw Error("Missing site assets: "+[...missing].join(", "));
 for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","hsk-panda-tutor-v45.js","hsk-billing-v18-1.js","hsk-atelier-hero-v44.svg"]){
   if(!seen.has(file))throw Error("Essential V45b asset missing: "+file);
 }
+const exampleCounts={};
+for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"]){
+ const data=JSON.parse(await fs.readFile(path.join(output,"flash-examples-v717-"+band+".json"),"utf8"));
+ if(data.meta?.license!=="CC BY-SA 4.0"||!data.entries)throw Error("Invalid example source "+band);
+ let count=0,vi=0;
+ for(const [n,entry] of Object.entries(data.entries)){
+  if(!/^\d+$/.test(n)||!entry.w||!entry.cn||!entry.py||!(entry.vi||entry.en))throw Error("Invalid example "+band+":"+n);
+  if(entry.src!=="own"&&(!entry.id||!entry.head||!entry.reading))throw Error("Missing source provenance "+band+":"+n);
+  count++;if(entry.vi)vi++;
+ }
+ exampleCounts[band]={count,vi};
+ if(Number(band)<=4&&count!==({"1":300,"2":273,"3":507,"4":1000}[band]))throw Error("Incomplete foundation examples "+band);
+}
+console.log("FLASH_EXAMPLES_V717",JSON.stringify(exampleCounts));
 const html=await fs.readFile(path.join(output,"index.html"),"utf8");
 if(!html.includes("hsk-panda-ai-v45b-20261201"))throw Error("This builder only deploys the restored V45b product");
 if(html.includes("app-hsk-billing-v22-8.js"))throw Error("Refusing to publish V46 redesign");

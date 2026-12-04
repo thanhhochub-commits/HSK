@@ -14,12 +14,35 @@ assert.ok(executablePath,"Chrome must be available on the runner");
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url);
 const axePath=require.resolve("axe-core/axe.min.js");
-const routes=["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+const routes=["home","roadmap","textbook-lesson?id=book-1-1","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
 let browser;
 let failures=[];let unresolved=[];
 try{
  browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox"]});
  await mkdir("audit-screenshots",{recursive:true});
+ // Exercise the real advanced renderer with a deterministic synthetic page and the production CSS.
+ // This isolates the shared canvas visibility contract from network and copyrighted source files.
+ for(const width of [1366,390]){
+  const p=await browser.newPage({viewport:{width,height:768}});
+  await p.route(base+"/__advanced_render_test",r=>r.fulfill({contentType:"text/html",body:'<!doctype html><html><head><link rel="stylesheet" href="/styles-hsk-exams-v6.css"></head><body><div class="app-shell"><div class="container" id="testRoot"></div></div></body></html>'}));
+  await p.goto(base+"/__advanced_render_test");
+  await p.addScriptTag({path:path.join(root,"hsk-fixed-exam-data-v6.js")});
+  const source=await readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");
+  await p.addScriptTag({content:source.replace("window.HSKAdvancedRoom={","window.HSKAdvancedRoom={testPDF:v=>{pdf=v;},paint,")});
+  await p.evaluate(()=>{const r=window.HSKAdvancedRoom;const paper=window.HSKFixedExamData.advancedPapers[0];r.start(paper,7,"mock");document.querySelector("#testRoot").innerHTML=r.render();r.testPDF({getPage:async()=>({getViewport:()=>({width:400,height:250}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,250);c.fillStyle="#111";c.fillRect(20,20,220,30);c.fillRect(20,80,180,20);return {promise:Promise.resolve(),cancel(){}};}})});return r.paint();});
+  const canvas=p.locator("#advancedCanvas");
+  assert.equal(await canvas.getAttribute("data-rendered"),"1");
+  assert.equal(await canvas.evaluate(e=>getComputedStyle(e).visibility),"visible");
+  assert.ok(await canvas.isVisible(),"painted advanced question must actually be visible");
+  assert.equal(await p.locator('[data-advanced-choice="T"]').isEnabled(),true);
+  await p.evaluate(()=>{window.HSKAdvancedRoom.testPDF({getPage:async()=>({getViewport:()=>({width:400,height:250}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,250);return {promise:Promise.resolve(),cancel(){}};}})});return window.HSKAdvancedRoom.paint();});
+  assert.equal(await canvas.isVisible(),false);assert.equal(await canvas.getAttribute("data-rendered"),null);
+  assert.equal(await p.locator("#advancedRecovery").isVisible(),true);
+  assert.equal(await p.locator('[data-advanced-choice="T"]').isDisabled(),true);
+  console.log("PASS V8.06 real CSS and canvas rendering",width);
+  await p.close();
+ }
+
  for(const [width,height] of [[1366,768],[390,844]]){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
   const errors=[];page.on("pageerror",e=>errors.push(String(e)));
@@ -30,25 +53,129 @@ try{
    await page.locator(".app-shell .container").waitFor();
    const info=await page.evaluate(()=>({title:document.querySelector(".container h1")?.textContent,scroll:document.documentElement.scrollWidth,width:innerWidth}));
    assert.ok(info.title,name+" missing title");if(info.scroll>width+2)failures.push({name,width,type:"overflow",scroll:info.scroll});
+   if(!await page.evaluate(()=>typeof window.axe!=="undefined"))await page.addScriptTag({path:axePath});
    const result=await page.evaluate(async()=>{const r=await axe.run(document.querySelector(".app-shell"),{runOnly:{type:"rule",values:["color-contrast"]}});return {violations:r.violations.flatMap(v=>v.nodes.map(n=>({target:n.target.join(" "),summary:n.failureSummary,html:n.html.slice(0,180)}))),incomplete:r.incomplete.flatMap(v=>v.nodes.map(n=>({target:n.target.join(" "),summary:n.failureSummary,html:n.html.slice(0,180)})))};});
    for(const v of result.violations)failures.push({name,width,...v}); for(const v of result.incomplete)unresolved.push({name,width,...v});
-   if(width===1366||["home","vocab","flashcards","grammar-quiz","pro","checkout"].includes(name))await page.screenshot({path:"audit-screenshots/color-"+width+"-"+name+".png",fullPage:false});
+   if(width===1366||["home","vocab","flashcards","grammar-quiz","pro","checkout"].includes(name))await page.screenshot({path:"audit-screenshots/color-"+width+"-"+name.replace(/[^a-z0-9-]/gi,"-")+".png",fullPage:false});
    console.log("ROUTE",width,name,JSON.stringify({title:info.title,violations:result.violations.length,incomplete:result.incomplete.length,scroll:info.scroll}));
   }
   for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
+  // Discovery interaction: folder, saved library, deep-linked pack, retry queue, undo and practice.
+  const priorData=await page.evaluate(()=>localStorage.getItem("hsk-panda-v1"));
+  await page.evaluate(()=>location.hash="discover");
+  await page.locator('[data-action="duckFolder"][data-id="1"]').waitFor();
+  assert.equal(await page.locator('[data-action="duckFolder"]').count(),7);
+  await page.locator('[data-action="duckFolder"][data-id="1"]').click();
+  await page.locator('[data-action="duckSave"][data-pack="1-1"]').click();
+  assert.equal(await page.locator('[data-action="duckSave"][data-pack="1-1"]').getAttribute("aria-pressed"),"true");
+  await page.locator('[data-action="duckLibrary"]').first().click();
+  assert.equal(await page.locator(".duck-pack-card").count(),1);
+  await page.locator('[data-action="duckOpen"][data-pack="1-1"]').click();
+  await page.waitForURL("**/#word-set?pack=1-1");
+  assert.equal(await page.locator(".duck-word-row").count(),20);
+  assert.equal(await page.locator(".duck-mode-card").count(),3);
+  await inspect("word-set-detail");
+  await page.locator('[data-action="duckStart"][data-pack="1-1"]').click();
+  await page.locator(".duck-session-bar").waitFor();
+  const originalWord=await page.locator(".flash-layout > .flash-central .flash-v714-front .hanzi").textContent();
+  await page.locator('[data-action="flashAgain"]').click();
+  await page.waitForFunction(w=>document.querySelector(".flash-layout > .flash-central .flash-v714-front .hanzi")?.textContent!==w,originalWord);
+  await page.locator('[data-action="prevflash"]').click();
+  await page.waitForFunction(w=>document.querySelector(".flash-layout > .flash-central .flash-v714-front .hanzi")?.textContent===w,originalWord);
+  await page.locator('[data-action="nextflash"]').click();
+  await page.waitForFunction(()=>document.querySelector(".duck-session-bar [role=progressbar]")?.getAttribute("aria-valuenow")==="5");
+  await page.locator('[data-action="prevflash"]').click();
+  await page.waitForFunction(()=>document.querySelector(".duck-session-bar [role=progressbar]")?.getAttribute("aria-valuenow")==="0");
+  await page.locator('[data-action="duckOpen"]').click();
+  await page.locator('[data-action="duckPractice"][data-mode="quiz"]').click();
+  await page.locator(".duck-practice-options").waitFor();
+  assert.ok((await page.locator(".duck-practice-options .btn").count())>=2);
+  await page.locator(".duck-practice-options .btn").first().click();
+  await page.locator('[data-action="duckPracticeNext"]').waitFor();
+  await inspect("pack-practice");
+  // Restore the earlier state so legacy tests remain independent.
+  await page.evaluate(data=>{if(data===null)localStorage.removeItem("hsk-panda-v1");else localStorage.setItem("hsk-panda-v1",data);location.hash="home";},priorData);
+  await page.reload();await page.locator(".welcome").waitFor();await page.addScriptTag({path:axePath});
+  console.log("DUCK_DISCOVERY_SMOKE_PASS",width);
   // Legacy route must redirect, with no obsolete controls anywhere on the home dashboard.
+  await page.evaluate(()=>location.hash="pronunciation");await page.waitForFunction(()=>location.hash==="#listening");
+  await page.locator("#dictationInput").waitFor();assert.equal(await page.locator(".duck-listen-player").count(),1);assert.equal(await page.locator('[data-to="pronunciation"],[data-action="recognize"]').count(),0);
   await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".study-roadmap-grid").waitFor();
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
-  assert.equal(await page.locator(".home-task").count(),5);
-  assert.equal(await page.locator(".method-chip").count(),8);
-  assert.equal(await page.locator('[data-to="writing"]').count(),0);
+  assert.equal(await page.locator(".home-task").count(),4);
+  assert.equal(await page.locator(".method-chip").count(),7);
+  assert.equal(await page.locator(".duck-goal-card").count(),3);
+  assert.equal(await page.locator(".duck-goal-card.is-current").count(),1);
+  await page.locator('[data-action="duckChooseGoal"]').click();
+  await page.locator('.duck-goal-card.is-current [data-action="duckGoal"]').click();
+  await page.waitForURL("**/#roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  await page.evaluate(()=>location.hash="home");await page.locator(".duck-goals").waitFor();
+  // Search opens a real dialog instead of changing page unexpectedly.
+  await page.locator(".topbar-search").click();
+  await page.locator("#duckSearchDialog[open]").waitFor();
+  await page.locator("#duckGlobalQuery").fill("你好");
+  await page.locator('[data-action="duckSearchKind"][data-value="words"]').click();
+  await page.locator('[data-action="duckSearchWord"]').first().waitFor();
+  await page.locator("#duckGlobalQuery").press("Escape");
+  await page.locator("#duckSearchDialog").waitFor({state:"detached"});
+  await page.locator(".top-profile").click();await page.locator("#duckProfileMenu").waitFor({state:"visible"});await page.keyboard.press("Escape");await page.locator("#duckProfileMenu").waitFor({state:"hidden"});
+  assert.equal(await page.locator(".duck-dashboard-grid").count(),1);
+  await page.evaluate(()=>location.hash="vocab");
+  await page.locator(".duck-vocab-row").first().waitFor();assert.equal(await page.locator(".duck-review-chart>div").count(),7);assert.equal(await page.locator(".duck-library-shortcut").count(),3);
+  await page.locator('[data-action="duckWordStatus"][data-value="new"]').click();
+  assert.ok(await page.locator(".duck-vocab-row").count()>0);
+  await page.locator('[data-action="duckWordStatus"][data-value="all"]').click();
+  await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
+
+  assert.equal(await page.locator('[data-to="writing"],[data-to="pronunciation"]').count(),0);
   assert.equal(await page.locator('.sidebar .nav-item[data-to="progress"]').count(),1);
   await page.evaluate(()=>location.hash="roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  // Verify textbook sequence and independent progress before exercising old supplementary lessons.
+  const textbookCounts=[15,15,20,20,36,40,24];
+  for(let level=1;level<=7;level++){await page.locator('.study-level-tab[data-id="'+level+'"]').click();assert.equal(await page.locator(".duck-book-row").count(),textbookCounts[level-1]);}
+  await page.locator('.study-level-tab[data-id="1"]').click();
+  await page.locator('[data-action="duckBookOpen"][data-book="book-1-1"]').click();
+  await page.locator(".duck-book-checks").waitFor();assert.equal(await page.locator("[data-action=duckBookCheck]").count(),4);
+  const originalDone=await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone);
+  for(let i=0;i<4;i++)await page.locator('[data-action="duckBookCheck"][data-id="'+i+'"]').click();
+  await page.reload();await page.locator(".duck-book-checks").waitFor();await page.addScriptTag({path:axePath});
+  assert.equal(await page.locator('[data-action=duckBookCheck][aria-pressed=true]').count(),4);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone),originalDone);
+  for(let i=0;i<4;i++)await page.locator('[data-action="duckBookCheck"][data-id="'+i+'"]').click();
+  // Chapter-specific flow: do not let old learned IDs or checklist complete a chapter.
+  await page.locator('[data-action="nav"][data-to="roadmap"]').first().click();
+  await page.locator('.study-level-tab[data-id="3"]').click();
+  await page.locator('[data-action="duckBookOpen"][data-book="book-3-1"]').click();
+  await page.locator(".duck-linked").waitFor();
+  assert.equal(await page.locator(".duck-linked .duck-word-row").count(),15);
+  assert.equal(await page.locator(".duck-linked-tabs .btn").count(),6);
+  await inspect("linked-lesson");
+  await page.locator('.duck-linked [data-action="duckStart"]').click();
+  await page.locator(".duck-session-bar").waitFor();
+  assert.equal(await page.locator(".flash-v714-front .hanzi").textContent(),"周末");
+  await page.locator('[data-action="nextflash"]').click();
+  await page.waitForFunction(()=>document.querySelector(".flash-v714-front .hanzi")?.textContent==="打算");
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-1"].flash.length),1);
+  await page.locator('[data-action="prevflash"]').click();
+  await page.waitForFunction(()=>document.querySelector(".flash-v714-front .hanzi")?.textContent==="周末");
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-1"].flash.length),0);
+  await page.locator('.duck-session-bar [data-action="duckOpen"]').click();
+  await page.locator('[data-action="duckLinkedStep"][data-value="listen"]').click();
+  await page.locator("#duckLinkedInput").fill("我打算跟朋友去旅行。");
+  await page.locator('[data-action="duckLinkedDictation"]').click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-1"].listen),true);
+  await page.locator('[data-action="duckLinkedStep"][data-value="test"]').click();
+  for(const [i,j] of [[0,0],[1,1],[2,2],[3,1]])await page.locator('input[name="q'+i+'"][value="'+j+'"]').check();
+  await page.locator('[data-action="duckLinkedSubmit"]').click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-1"].score),4);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-2"]),undefined);
+  console.log("DUCK_LINKED_LESSON_SMOKE_PASS",width);
+  await page.evaluate(()=>location.hash="roadmap?mode=practice");await page.locator(".study-step [data-action=studyOpen]").first().waitFor();
   await page.locator('.study-level-tab[data-id="1"]').click();await page.locator(".study-step [data-action=studyOpen]").first().click();
   await page.locator(".study-lesson-section").first().waitFor();
   assert.equal(await page.locator('[data-to="writing"]').count(),0);
-  await page.evaluate(()=>location.hash="roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  await page.evaluate(()=>location.hash="roadmap?mode=practice");await page.locator(".study-step [data-action=studyOpen]").first().waitFor();
   for(const level of [1,2,3,4,5,6,7,8,9]){await page.locator('.study-level-tab[data-id="'+level+'"]').click();assert.equal(await page.locator(".study-step").count(),level<=6?10:6);}
   await page.locator('.study-level-tab[data-id="1"]').click();await page.locator(".study-step [data-action=studyOpen]").nth(4).click();await page.locator(".topic-quiz").waitFor();
   await inspect("roadmap-topic-lesson");assert.equal(await page.locator(".study-word-card").count(),11);
@@ -61,9 +188,28 @@ try{
   const task=page.locator(".home-task").first();await task.waitFor();
   const taskColors=await task.evaluate(el=>{const had=el.classList.contains("done");el.classList.add("done");const title=getComputedStyle(el.querySelector(".task-copy strong")),check=getComputedStyle(el.querySelector(".task-check"));const result={color:title.color,line:title.textDecorationLine,strike:title.textDecorationColor,check:check.backgroundColor};if(!had)el.classList.remove("done");return result;});
   assert.deepEqual(taskColors,{color:"rgb(123, 23, 50)",line:"line-through",strike:"rgb(123, 23, 50)",check:"rgb(123, 23, 50)"});
-  await page.evaluate(()=>location.hash="flashcards");await page.locator(".flash-central").click();await inspect("flash-flipped");
+  await page.evaluate(()=>location.hash="flashcards");
+  const flash=page.locator(".flash-layout > .flash-central");
+  await flash.waitFor();const stage=flash.locator(".flash-v714-stage");
+  const front=stage.locator(".flash-v714-front"),back=stage.locator(".flash-v714-back");
+  assert.equal(await front.getAttribute("aria-hidden"),"false");
+  assert.equal(await back.getAttribute("aria-hidden"),"true");
+  const original=await flash.boundingBox();
+  await flash.click();
+  // Check the real interpolated transform, not just the final answer class.
+  await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");const m=el&&new DOMMatrix(getComputedStyle(el).transform);return m&&Math.abs(m.m11)<.85&&el.getAnimations().some(a=>a.playState==="running");});
+  console.log("FLASH_PHYSICAL_MIDPOINT",width,await stage.evaluate(el=>getComputedStyle(el).transform));
+  await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11+1)<.001&&!el.getAnimations().length;});
+  assert.equal(await back.getAttribute("aria-hidden"),"false");
+  assert.equal(await front.getAttribute("aria-hidden"),"true");
+  assert.equal(await stage.evaluate(el=>getComputedStyle(el).transformStyle),"preserve-3d");
+  assert.equal(await back.evaluate(el=>getComputedStyle(el).backfaceVisibility),"hidden");
+  assert.ok(Math.abs((await flash.boundingBox()).height-original.height)<1,"Flip must not resize card");
+  await inspect("flash-flipped");
+  await flash.press("Space");await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return !el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11-1)<.001&&!el.getAnimations().length;});
+  assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
-  await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
+  await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();const allExamCount=await page.locator(".exam-card").count();await page.locator('[data-action="duckExamFilter"][data-value="done"]').click();assert.equal(await page.locator(".exam-card").count(),0);await page.locator('[data-action="duckExamFilter"][data-value="all"]').click();assert.equal(await page.locator(".exam-card").count(),allExamCount);assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
   await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await page.locator(".exam-native-shell").waitFor();await inspect("exam-native-unloaded");
   assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.equal(await page.locator("canvas[data-crop]").count(),1);
   assert.equal(await page.locator('[data-action="examPick"]').first().isDisabled(),true);
@@ -76,7 +222,7 @@ try{
   await page.locator('[data-action="examJump"][data-id="30"]').click();assert.equal(await page.locator('[data-action="examPick"]').count(),6);
   await inspect("exam-native-reading");await page.evaluate(()=>{window.confirm=()=>true;});await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   for(let n=2;n<=12;n++){await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();await page.locator(".exam-native-shell").waitFor();assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.match(await page.locator(".container h1").textContent(),new RegExp("Đề "+String(n).padStart(2,"0")));await page.locator('[data-action="examJump"][data-id="25"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),7);await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();}
-  assert.equal(await page.locator(".exam-levels .btn").count(),9);for(const n of [7,8,9]){await page.locator('.exam-levels [data-id="'+n+'"]').click();assert.equal(await page.locator(".exam-card[data-advanced-paper]").count(),5);assert.equal(await page.locator('.exam-levels [aria-pressed="true"]').textContent(),"HSK "+n);await inspect("exam-level-"+n);}
+  assert.equal(await page.locator(".exam-levels .btn").count(),7);await page.locator('.exam-levels [data-id="7"]').click();assert.equal(await page.locator(".exam-card[data-advanced-paper]").count(),5);assert.equal(await page.locator('.exam-levels [aria-pressed="true"]').textContent(),"HSK 7–9");assert.equal(await page.locator('.exam-levels [data-id="8"],.exam-levels [data-id="9"]').count(),0);await inspect("exam-level-7-9");
   await page.locator('.exam-levels [data-id="2"]').click();
   assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
   for(let n=1;n<=12;n++){
@@ -109,7 +255,7 @@ try{
     await inspect("exam-mapped-"+level);
     await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   }
-  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),28);await page.locator('[data-advanced-nav="1"]').click();assert.match(await page.locator("#advancedPageLabel").textContent(),/Trang 2/);await page.locator("#advancedNotes").fill("1. A");await page.locator('[data-advanced-nav="-1"]').click();await page.locator('[data-advanced-nav="1"]').click();assert.equal(await page.locator("#advancedNotes").inputValue(),"1. A");await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
+  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),98);await page.locator("#advancedRecovery").waitFor({timeout:75000});assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);await page.locator('[data-advanced-external="1"]').click();await page.locator('[data-advanced-choice="T"]').click();await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);await page.locator('[data-advanced-qnav="-1"]').click();assert.equal(await page.locator('[data-advanced-choice="T"]').getAttribute("aria-pressed"),"true");await page.locator('[data-advanced-question="11"]').click();await page.locator('[data-advanced-external="1"]').click();await page.locator("#advancedResponse").fill("测试");await page.locator('[data-advanced-question="12"]').click();await page.locator('[data-advanced-question="11"]').click();assert.equal(await page.locator("#advancedResponse").inputValue(),"测试");await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
   await page.evaluate(()=>location.hash="tutor");await page.locator('[data-ai-action="tab"][data-tab="word"]').click();await inspect("tutor-word");
   await page.locator('[data-ai-action="tab"][data-tab="quiz"]').click();await inspect("tutor-quiz");
   await page.locator('[data-ai-action="quiz-start"]').click();await inspect("tutor-quiz-running");
@@ -125,7 +271,7 @@ try{
   const errors=[];p.on("pageerror",e=>errors.push(String(e)));
   await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await p.goto(base,{waitUntil:"domcontentloaded"});await p.locator(".app-shell .container").waitFor();
-  for(const route of ["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","grammar","exam","games","tutor","progress","pro","checkout","account","settings"]){
+  for(const route of ["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","exam","games","tutor","progress","pro","checkout","account","settings"]){
    await p.evaluate(r=>location.hash=r,route);await p.waitForTimeout(120);
    const q=await p.evaluate(()=>{const app=document.querySelector(".app-shell"),h=app.querySelector(".container h1"),cs=getComputedStyle(app),hs=getComputedStyle(h);return {width:innerWidth,scroll:document.documentElement.scrollWidth,font:cs.fontFamily,title:h.textContent,letter:hs.letterSpacing};});
    if(q.scroll>width+2)failures.push({name:route,width,type:"responsive overflow",scroll:q.scroll});
@@ -133,8 +279,8 @@ try{
    assert.ok(q.title&&!q.title.includes("\uFFFD"),"invalid title "+route);
    console.log("UI78",width,route,JSON.stringify(q));
   }
-  await p.evaluate(()=>location.hash="flashcards");await p.locator(".flash-central .hanzi").waitFor();
-  assert.match(await p.locator(".flash-central .hanzi").evaluate(e=>getComputedStyle(e).fontFamily),/Noto Sans SC/);
+  await p.evaluate(()=>location.hash="flashcards");await p.locator(".flash-central .flash-v714-face[aria-hidden=false] .hanzi").waitFor();
+  assert.match(await p.locator(".flash-central .flash-v714-face[aria-hidden=false] .hanzi").evaluate(e=>getComputedStyle(e).fontFamily),/Noto Sans SC/);
   assert.deepEqual(errors,[]);await p.close();
  }
  console.log("COLOR_AUDIT_RESULT",JSON.stringify(failures));console.log("UNRESOLVED",unresolved.length,JSON.stringify([...new Set(unresolved.map(v=>v.target))]).slice(0,8000));

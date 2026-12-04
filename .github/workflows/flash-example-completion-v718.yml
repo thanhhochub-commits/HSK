@@ -1,0 +1,87 @@
+name: HSK Duck - one-time flash example completion
+on:
+  push:
+    branches: [flashcard-two-sided-v714]
+    paths: ['.github/workflows/flash-example-completion-v718.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flash-example-completion-v718
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/flashcard-two-sided-v714'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU translation dependencies
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.53.3 sentencepiece==0.2.0 sacremoses==0.1.1
+      - name: Match corpus and translate missing reference sentences
+        run: python tools/build-flash-examples-v717.py --translate
+      - name: Validate generated data
+        run: python tools/build-flash-examples-v717.py --audit-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flash-example-data-v718
+          path: |
+            flash-examples-v717-*.json
+            tools/flash-example-coverage-v717.json
+          if-no-files-found: error
+  preview-data:
+    needs: build
+    if: github.ref == 'refs/heads/flashcard-two-sided-v714'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: flash-example-data-v718
+          path: generated
+      - name: Validate and publish draft data to preview branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,pathlib,shutil
+          p=pathlib.Path("generated")
+          report=json.loads((p/"tools/flash-example-coverage-v717.json").read_text())
+          print("Coverage:",report["examples"],"/",report["total"],"; Vietnamese:",report["vietnamese"])
+          bands=["1","2","3","4","5","6","79-1","79-2","79-3","79-4"]
+          for b in bands:
+              name=f"flash-examples-v717-{b}.json"
+              old=json.loads(pathlib.Path(name).read_text())
+              new=json.loads((p/name).read_text())
+              assert new["meta"]["license"]=="CC BY-SA 4.0"
+              assert len(new["entries"])>=len(old["entries"])
+              for n,x in old["entries"].items():
+                  if x.get("src")=="own" and x.get("vi"):
+                      assert new["entries"][n]==x, f"Authored row changed: {b}:{n}"
+              for n,x in new["entries"].items():
+                  assert n.isdigit() and x.get("w") and x.get("cn") and x.get("py") and (x.get("vi") or x.get("en"))
+              shutil.copyfile(p/name,name)
+          shutil.copyfile(p/"tools/flash-example-coverage-v717.json","tools/flash-example-coverage-v717.json")
+          PY
+          # Do not overwrite intervening human edits or merge into main.
+          git fetch origin flashcard-two-sided-v714
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add flash-examples-v717-*.json tools/flash-example-coverage-v717.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add machine-translated draft flash examples with coverage report"
+            git push origin HEAD:flashcard-two-sided-v714
+          fi

@@ -164,3 +164,24 @@
 .app-shell .exam-advanced-shell #advancedNotes{margin-top:8px}
 .app-shell .exam-advanced-shell #advancedNumbers{margin-bottom:14px}
 @media(max-width:760px){.app-shell .exam-advanced-audios{grid-template-columns:1fr}}
+
+/* V8.01 advanced source workspace */
+.app-shell .exam-advanced-cache{display:flex;align-items:flex-start;gap:8px;margin:12px 0;line-height:1.6}.app-shell .exam-advanced-cache input{margin-top:4px}.app-shell #advancedDriveView{width:100%;min-width:0}.app-shell #advancedDriveView[hidden]{display:none}.app-shell #advancedDriveView iframe{background:#fff;display:block}.app-shell .exam-advanced-audios [data-advanced-status]{display:block;overflow-wrap:anywhere;line-height:1.6;margin-top:6px}.app-shell .exam-advanced-source #advancedStatus{line-height:1.7;overflow-wrap:anywhere}.app-shell .exam-advanced-shell .exam-card-top{flex-wrap:wrap;gap:8px}
+
+
+/* V8.04: shared native exam visual system. Only source-reader exceptions for advanced scanned pages. */
+.app-shell .exam-native-audio[hidden],.app-shell .exam-native-prompt[hidden]{display:none!important}
+.app-shell .exam-advanced-shell .exam-native-prompt .exam-crop{max-height:none;max-width:100%;height:auto;width:auto;object-fit:contain}
+.app-shell .exam-advanced-shell .exam-native-prompt{max-height:72vh;overflow:auto}
+.app-shell .exam-advanced-shell .advanced-source-nav{margin:8px 0 14px}
+.app-shell .exam-advanced-shell .exam-source-load [data-advanced-status]{display:block;line-height:1.55;overflow-wrap:anywhere}
+.app-shell .exam-advanced-shell .exam-native-actions [data-advanced-finish]{margin-left:auto}
+.app-shell .exam-advanced-shell .advanced-correct{background:#e6f0e4;color:#285b35;border-color:#8ca78e}
+.app-shell .exam-advanced-shell .advanced-wrong{background:#f8ece5;color:#843b31;border-color:#c69685}
+.app-shell .exam-advanced-shell .advanced-result{margin-top:14px}
+@media(max-width:480px){.app-shell .exam-advanced-shell .exam-native-actions [data-advanced-finish]{margin-left:0}}
+
+.app-shell .exam-advanced-shell .exam-native-room[hidden],.app-shell .exam-advanced-shell #advancedSourceGroup[hidden],.app-shell .exam-advanced-shell #advancedResult[hidden]{display:none!important}
+
+/* V8.05 compact source recovery, never display a blank iframe */
+.app-shell .exam-advanced-shell #advancedDriveView{display:none!important}.app-shell .exam-advanced-shell .advanced-recovery[hidden]{display:none!important}.app-shell .exam-advanced-shell .advanced-recovery{border:1px solid #e4d0b4;border-radius:12px;padding:16px;margin:12px 0;background:#fffdf9;line-height:1.6}.app-shell .exam-advanced-shell .advanced-recovery p{font-size:13px;margin:6px 0 10px}.app-shell .exam-advanced-shell .advanced-recovery .exam-actions{flex-wrap:wrap;gap:8px;margin:8px 0}.app-shell .exam-advanced-shell .exam-native-prompt{max-height:none;overflow:hidden}.app-shell .exam-advanced-shell .exam-native-prompt .exam-crop{width:100%;height:auto;max-height:none}.app-shell .exam-advanced-shell #advancedPlaceholder{overflow-wrap:anywhere}

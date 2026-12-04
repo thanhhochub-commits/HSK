@@ -164,3 +164,6 @@
 .app-shell .exam-advanced-shell #advancedNotes{margin-top:8px}
 .app-shell .exam-advanced-shell #advancedNumbers{margin-bottom:14px}
 @media(max-width:760px){.app-shell .exam-advanced-audios{grid-template-columns:1fr}}
+
+/* V8.01 advanced source workspace */
+.app-shell .exam-advanced-cache{display:flex;align-items:flex-start;gap:8px;margin:12px 0;line-height:1.6}.app-shell .exam-advanced-cache input{margin-top:4px}.app-shell #advancedDriveView{width:100%;min-width:0}.app-shell #advancedDriveView[hidden]{display:none}.app-shell #advancedDriveView iframe{background:#fff;display:block}.app-shell .exam-advanced-audios [data-advanced-status]{display:block;overflow-wrap:anywhere;line-height:1.6;margin-top:6px}.app-shell .exam-advanced-source #advancedStatus{line-height:1.7;overflow-wrap:anywhere}.app-shell .exam-advanced-shell .exam-card-top{flex-wrap:wrap;gap:8px}

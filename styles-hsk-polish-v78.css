@@ -772,3 +772,80 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell.duck-workspace .container .duck-linked-question input{margin-top:5px;accent-color:#7b1732}
 .app-shell.duck-workspace .container .duck-linked-content textarea{width:100%;resize:vertical}
 @media(max-width:700px){.app-shell.duck-workspace .container .duck-linked-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell.duck-workspace .container .duck-linked-content .duck-word-row{grid-template-columns:minmax(70px,1fr) minmax(0,1.7fr) 36px}.app-shell.duck-workspace .container .duck-linked-question{padding:10px}}
+
+
+/* V7.30 curriculum and chapter workspace: existing Duck palette, compact responsive learning UI. */
+.duck-workspace .container .duck-v730-roadmap,.duck-workspace .container .duck-v730-chapter{display:grid;gap:18px;min-width:0;max-width:1240px;margin-inline:auto}
+.duck-workspace .container .duck-v730-levels{display:flex;gap:6px;flex-wrap:wrap;background:var(--workspace-surface);border:1px solid var(--workspace-line);border-radius:12px;padding:7px}
+.duck-workspace .container .duck-v730-level{flex:1 0 80px;min-height:42px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--workspace-ink);font:inherit;font-weight:650;cursor:pointer}
+.duck-workspace .container .duck-v730-level.is-active{background:var(--workspace-wine);color:#fff}
+.duck-workspace .container .duck-v730-level:not(.is-active):hover{background:var(--workspace-soft)}
+.duck-workspace .container .duck-v730-overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:24px;padding:24px;align-items:center}
+.duck-workspace .container .duck-v730-intro h2{font-size:clamp(24px,2.6vw,32px);line-height:1.35;margin:8px 0;color:var(--workspace-wine)}
+.duck-workspace .container .duck-v730-intro h2 span{font-size:16px;font-weight:600;color:var(--workspace-ink)}
+.duck-workspace .container .duck-v730-intro p{margin:12px 0 7px;font-weight:650}
+.duck-workspace .container .duck-v730-intro small{display:block;color:var(--workspace-muted);margin-top:10px;line-height:1.6}
+.duck-workspace .container .duck-v730-resume{border-left:1px solid var(--workspace-line);padding-left:24px;display:grid;gap:8px;justify-items:start}
+.duck-workspace .container .duck-v730-resume h3{font-size:21px;line-height:1.4;margin:0}
+.duck-workspace .container .duck-v730-resume p{margin:0;color:var(--workspace-muted)}
+.duck-workspace .container .duck-v730-band .duck-book-band{margin:8px 0 12px}
+.duck-workspace .container .duck-v730-band .duck-section-title{margin:5px 0;font-size:20px}
+.duck-workspace .container .duck-v730-lesson-list{display:grid;gap:8px}
+.duck-workspace .container .duck-v730-lesson-row{display:grid;grid-template-columns:46px minmax(0,1fr) 120px 100px;gap:16px;align-items:center;padding:15px 18px;min-width:0;border-radius:12px}
+.duck-workspace .container .duck-v730-lesson-row.is-current{border-color:#9d5c68;box-shadow:inset 3px 0 0 var(--workspace-wine)}
+.duck-workspace .container .duck-v730-number{width:44px;height:44px;border-radius:11px;background:var(--workspace-soft);color:var(--workspace-wine);display:grid;place-items:center;font-size:17px;font-weight:750}
+.duck-workspace .container .duck-v730-lesson-row.is-current .duck-v730-number{background:var(--workspace-wine);color:#fff}
+.duck-workspace .container .duck-v730-lesson-info{min-width:0}
+.duck-workspace .container .duck-v730-lesson-info h3{font-size:16px;line-height:1.5;margin:4px 0;overflow-wrap:anywhere}
+.duck-workspace .container .duck-v730-lesson-info p{font-size:12px;margin:0;color:var(--workspace-muted)}
+.duck-workspace .container .duck-v730-lesson-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--workspace-muted);line-height:1.4}
+.duck-workspace .container .duck-v730-lesson-meta span:first-child{font-weight:750;color:var(--workspace-wine)}
+.duck-workspace .container .duck-v730-row-progress{display:grid;gap:6px;min-width:0}
+.duck-workspace .container .duck-v730-row-progress small{font-size:12px;color:var(--workspace-muted)}
+.duck-workspace .container .duck-v730-segments{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.duck-workspace .container .duck-v730-segments i{display:block;height:6px;background:var(--workspace-line);border-radius:3px}
+.duck-workspace .container .duck-v730-segments i.done{background:var(--workspace-wine)}
+.duck-workspace .container .duck-v730-source-note{font-size:13px;color:var(--workspace-muted);line-height:1.6;margin:0}
+.duck-workspace .container .duck-v730-resource{padding:16px 20px}
+.duck-workspace .container .duck-v730-resource summary{cursor:pointer;font-weight:650;color:var(--workspace-ink);line-height:1.6}
+.duck-workspace .container .duck-v730-resource summary span{margin-left:10px;color:var(--workspace-muted);font-size:12px}
+.duck-workspace .container .duck-v730-resource p{color:var(--workspace-muted);font-size:13px;line-height:1.65}
+.duck-workspace .container .duck-v730-breadcrumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--workspace-muted)}
+.duck-workspace .container .duck-v730-chapter-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;flex-wrap:wrap}
+.duck-workspace .container .duck-v730-chapter-head h1{margin:5px 0;font-size:clamp(24px,2.7vw,31px);line-height:1.4}
+.duck-workspace .container .duck-v730-chapter-head p{font-size:13px;color:var(--workspace-muted);margin:0}
+.duck-workspace .container .duck-v730-chapter-head a.btn,.duck-workspace .container .duck-v730-resource a.btn{display:inline-flex;text-decoration:none;align-items:center;gap:6px}
+.duck-workspace .container .duck-v730-workspace{display:grid;grid-template-columns:minmax(205px,238px) minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.duck-workspace .container .duck-v730-steps{padding:14px;display:grid;gap:12px;min-width:0}
+.duck-workspace .container .duck-v730-step-head{padding:4px 4px 10px}
+.duck-workspace .container .duck-v730-step-head h2{font-size:24px;margin:6px 0 10px;color:var(--workspace-wine)}
+.duck-workspace .container .duck-v730-steps nav{display:grid;gap:5px;min-width:0}
+.duck-workspace .container .duck-v730-step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;min-width:0;padding:10px 8px;text-align:left;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--workspace-ink);cursor:pointer;font:inherit}
+.duck-workspace .container .duck-v730-step.is-active{background:var(--workspace-soft);border-color:var(--workspace-line)}
+.duck-workspace .container .duck-v730-step:hover{background:var(--workspace-soft)}
+.duck-workspace .container .duck-v730-step-num{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#f4e9df;color:var(--workspace-wine);font-size:13px;font-weight:750}
+.duck-workspace .container .duck-v730-step.is-active .duck-v730-step-num{background:var(--workspace-wine);color:#fff}
+.duck-workspace .container .duck-v730-step strong{display:block;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.duck-workspace .container .duck-v730-step small{display:block;font-size:11px;color:var(--workspace-muted);line-height:1.5;margin-top:3px}
+.app-shell.duck-workspace .container .duck-v730-stage{margin:0;max-width:none;padding:22px;display:grid;gap:18px;min-width:0}
+.duck-workspace .container .duck-v730-stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--workspace-line);padding-bottom:14px;flex-wrap:wrap}
+.duck-workspace .container .duck-v730-stage-top h2{font-size:23px;margin:5px 0 0;line-height:1.35}
+.duck-workspace .container .duck-v730-stage-footer{display:flex;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--workspace-line)}
+.duck-workspace .container .duck-v730-chapter-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.duck-workspace .container .duck-v730-listen-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.duck-workspace .container .duck-v730-listen-main{display:grid;gap:12px;min-width:0}
+.duck-workspace .container .duck-v730-audio-player{display:grid;justify-items:center;text-align:center;gap:12px;background:#faf4eb;border:1px solid var(--workspace-line);border-radius:13px;padding:24px 15px}
+.duck-workspace .container .duck-v730-audio-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--workspace-wine);color:#fff}
+.duck-workspace .container .duck-v730-audio-icon .icon{width:26px;height:26px}
+.duck-workspace .container .duck-v730-audio-player h2{margin:7px 0 3px;font-size:19px}
+.duck-workspace .container .duck-v730-audio-player p{margin:0}
+.duck-workspace .container .duck-v730-audio-player .duck-pack-actions{justify-content:center}
+.duck-workspace .container .duck-v730-audio-source{padding:15px 17px;background:#faf4eb;border:1px solid var(--workspace-line);border-radius:11px;min-width:0}
+.duck-workspace .container .duck-v730-audio-source h3{font-size:15px;margin:0 0 9px}
+.duck-workspace .container .duck-v730-audio-source dl{display:grid;grid-template-columns:minmax(90px,.35fr) minmax(0,1fr);gap:7px 12px;margin:0 0 12px;font-size:12px;line-height:1.6}
+.duck-workspace .container .duck-v730-audio-source dt{font-weight:650;color:var(--workspace-ink)}
+.duck-workspace .container .duck-v730-audio-source dd{margin:0;color:var(--workspace-muted);overflow-wrap:anywhere}
+.duck-workspace .container .duck-v730-audio-source p{font-size:12px;margin:10px 0 0}
+@media(min-width:1450px){.duck-workspace .container .duck-v730-listen-layout{grid-template-columns:minmax(0,1fr) minmax(210px,.52fr);align-items:start}.duck-workspace .container .duck-v730-audio-source dl{grid-template-columns:1fr;gap:5px}}
+@media(max-width:950px){.duck-workspace .container .duck-v730-workspace{grid-template-columns:minmax(0,1fr)}.duck-workspace .container .duck-v730-steps nav{grid-template-columns:repeat(3,minmax(0,1fr))}.duck-workspace .container .duck-v730-step-head{padding:0}.duck-workspace .container .duck-v730-step-head h2{font-size:19px}.duck-workspace .container .duck-v730-lesson-row{grid-template-columns:40px minmax(0,1fr) 90px;gap:10px}.duck-workspace .container .duck-v730-row-progress{grid-column:2;grid-row:2}.duck-workspace .container .duck-v730-lesson-row>.btn{grid-column:3;grid-row:1/span 2}}
+@media(max-width:600px){.duck-workspace .container .duck-v730-roadmap,.duck-workspace .container .duck-v730-chapter{gap:12px}.duck-workspace .container .duck-v730-overview{grid-template-columns:minmax(0,1fr);padding:16px;gap:14px}.duck-workspace .container .duck-v730-resume{border-left:0;border-top:1px solid var(--workspace-line);padding:14px 0 0}.duck-workspace .container .duck-v730-level{flex-basis:66px;min-height:40px;font-size:12px}.duck-workspace .container .duck-v730-steps nav{grid-template-columns:repeat(2,minmax(0,1fr))}.duck-workspace .container .duck-v730-steps{padding:10px}.duck-workspace .container .duck-v730-step{padding:8px 5px;gap:6px;grid-template-columns:25px minmax(0,1fr)}.duck-workspace .container .duck-v730-step-num{width:25px;height:25px}.duck-workspace .container .duck-v730-step strong{font-size:12px}.duck-workspace .container .duck-v730-lesson-row{padding:12px;grid-template-columns:34px minmax(0,1fr);gap:9px}.duck-workspace .container .duck-v730-number{width:34px;height:34px;font-size:14px}.duck-workspace .container .duck-v730-lesson-row>.btn{grid-column:2;grid-row:auto;justify-self:start}.duck-workspace .container .duck-v730-chapter-head,.app-shell.duck-workspace .container .duck-v730-stage{padding:15px}.duck-workspace .container .duck-v730-audio-source dl{grid-template-columns:1fr;gap:4px}.duck-workspace .container .duck-v730-audio-source dt{margin-top:5px}}

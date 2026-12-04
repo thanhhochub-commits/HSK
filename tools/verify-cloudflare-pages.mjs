@@ -113,7 +113,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v730"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v800"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -164,3 +164,22 @@ assert.match(duckApp,/location\.pathname\+location\.search\+"#roadmap"/);
 console.log("PASS: standalone writing practice removed; exam writing retained");
 
 assert.match(duckApp,/duck-v730-workspace/);assert.match(duckApp,/Web Speech API \(speechSynthesis\)/);assert.match(duckApp,/Chưa tích hợp, chưa xác minh file MP3/);assert.match(polish,/duck-v730-lesson-row/);console.log("PASS: responsive roadmap and explicit listening source");
+
+for(const name of ["hsk-capstone-enrichment-v8.js","hsk-learning-v8.js"]){
+ assert.ok(html.includes(name));(await import("node:vm")).runInNewContext(await fs.readFile(path.join(root,name),"utf8"),lessonScope);
+}
+for(const l of allChapters)if(!Number.isFinite(l.level))l.level=Number(l.id.split("-")[1]);
+lessonScope.window.DUCK_V8.enrich(allChapters,tp);
+let questionsV8=0,listeningV8=0,wordsV8=0,capstoneV8=0;const idsV8=new Set();
+for(const l of allChapters){
+ const plan=lessonScope.window.DUCK_V8.plan(l,allChapters);
+ assert.ok(plan.read.length&&plan.grammar.length&&plan.assessment.length&&plan.listening.length>=2,l.id+" missing practice");
+ for(const q of [...plan.read,...plan.grammar,...plan.cloze,...plan.assessment]){
+  assert.ok(Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length&&q[3]&&q[4],l.id+" invalid V8 exercise");assert.equal(new Set(q[1]).size,q[1].length);
+ }
+ for(const w of l.words){assert.ok(w.h&&w.p&&w.v&&!idsV8.has(w.id),l.id+" invalid word");idsV8.add(w.id);if(w.sourceV8==="capstone")capstoneV8++;}
+ questionsV8+=plan.assessment.length;listeningV8+=plan.listening.length;wordsV8+=l.words.length;
+}
+assert.equal(allChapters.filter(l=>l.capstoneSourceV8).length,24);
+assert.ok(capstoneV8>80);
+console.log("PASS V8: "+wordsV8+" chapter word records, "+questionsV8+" assessment items, "+listeningV8+" listening sentences, "+capstoneV8+" additional Capstone terms");

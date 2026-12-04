@@ -188,7 +188,7 @@ const advancedRoomSource=await fs.readFile(path.join(root,"hsk-advanced-room-v75
 
 assert.match(advancedRoomSource,/function grade/);assert.match(advancedRoomSource,/data-advanced-question/);console.log("PASS V8.02: five distinct source page maps, 490 question slots, objective reference marking");
 
-assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoomSource,/PDFDataRangeTransport/);assert.match(advancedRoomSource,/if\(!pdf&&!loading\)autoSource\(\)/);const advancedAdapter=await fs.readFile(path.join(root,"functions/api/advanced-source.js"),"utf8");assert.match(advancedAdapter,/Content-Range/);console.log("PASS V8.03 automatic source connection and verified-range adapter");
+assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoomSource,/PDFDataRangeTransport/);assert.match(advancedRoomSource,/if\(!pdf&&!loading\)autoSource\(\)/);const advancedAdapter=await fs.readFile(path.resolve("functions/api/advanced-source.js"),"utf8");assert.match(advancedAdapter,/Content-Range/);console.log("PASS V8.03 automatic source connection and verified-range adapter");
 
 for(const cls of ["exam-native-audio","exam-source-details","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");console.log("PASS V8.04 shared exam UI classes");
 

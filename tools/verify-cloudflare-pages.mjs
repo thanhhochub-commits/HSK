@@ -128,7 +128,7 @@ const lessonScope={window:{}};(await import("node:vm")).runInNewContext(chapterS
 const chapters=lessonScope.window.DUCK_LINKED_LESSONS_V727;
 assert.equal(chapters.length,18);
 assert.deepEqual(Array.from(chapters,c=>c.id),[...Array.from({length:15},(_,i)=>"book-1-"+(i+1)),...Array.from({length:3},(_,i)=>"book-3-"+(i+1))]);
-assert.equal(chapters.reduce((n,c)=>n+c.words.length,0),215);
+assert.equal(chapters.reduce((n,c)=>n+c.words.length,0),216);
 for(const name of ["basic","hsk4","hsk5","hsk6","advanced","build"]){
  const file="hsk-supplement-v729-"+name+".js";
  assert.ok(html.includes(file),"Missing supplement script "+file);
@@ -149,10 +149,10 @@ for(const c of allChapters){
  }
  for(const q of c.questions){assert.ok(q[0]&&q[1].length>=2&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length,c.id+" answer");assert.equal(new Set(q[1]).size,q[1].length);}
 }
-assert.equal(wordIds.size,823);assert.equal(allChapters.reduce((n,c)=>n+c.questions.length,0),1002);
+assert.equal(wordIds.size,824);assert.equal(allChapters.reduce((n,c)=>n+c.questions.length,0),1002);
 assert.deepEqual(Array.from(chapterIds).sort(),bookCatalog.map(b=>b.id).sort());
 assert.match(duckApp,/function duckMigrateChapterReviews/);assert.match(duckApp,/function duckScheduleWord/);assert.match(duckApp,/function duckStageSubmit/);
-console.log("PASS: 170 chapter-scoped modules, 18 previously cross-checked + 152 original supplements, 823 word records, 1002 questions, all IDs and answer choices validated");
+console.log("PASS: 170 chapter-scoped modules, 18 previously cross-checked + 152 original supplements, 824 word records, 1002 questions, all IDs and answer choices validated");
 const routeHandlers=duckApp.match(/\{"home":homePage,[\s\S]*?\}\[page\]/)?.[0];assert.ok(routeHandlers,"Route table missing");for(const m of routeHandlers.matchAll(/"[^"]+":(\w+)/g))assert.ok(new RegExp("\\bfunction\\s+"+m[1]+"\\s*\\(").test(duckApp),"Missing handler: "+m[1]);
 assert.match(duckApp,/duck-goal-grid/);assert.match(polish,/duck-hero-achievement/);
 assert.match(duckApp,/duck-dashboard-main/);assert.match(duckApp,/duck-dashboard-side/);assert.match(polish,/duck-dashboard-grid/);

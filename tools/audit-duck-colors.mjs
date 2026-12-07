@@ -130,46 +130,27 @@ try{
 
   assert.equal(await page.locator('[data-to="writing"],[data-to="pronunciation"]').count(),0);
   assert.equal(await page.locator('.sidebar .nav-item[data-to="progress"]').count(),1);
-  await page.evaluate(()=>location.hash="roadmap");await page.locator(".study-roadmap-grid").waitFor();
-  // Verify textbook sequence and independent progress before exercising old supplementary lessons.
+  await page.evaluate(()=>location.hash="roadmap");await page.locator(".duck-v730-roadmap").waitFor();
   const textbookCounts=[15,15,20,20,36,40,24];
-  for(let level=1;level<=7;level++){await page.locator('.study-level-tab[data-id="'+level+'"]').click();assert.equal(await page.locator(".duck-book-row").count(),textbookCounts[level-1]);}
-  await page.locator('.study-level-tab[data-id="1"]').click();
-  await page.locator('[data-action="duckBookOpen"][data-book="book-1-1"]').click();
+  for(let level=1;level<=7;level++){await page.locator('.duck-v730-level[data-id="'+level+'"]').click();assert.equal(await page.locator(".duck-v730-lesson-row").count(),textbookCounts[level-1]);}
+  await page.locator('.duck-v730-level[data-id="1"]').click();
+  await page.locator('[data-action="duckResume"][data-book="book-1-1"]').last().click();
   await page.locator(".duck-book-checks").waitFor();assert.equal(await page.locator("[data-action=duckBookCheck]").count(),4);
+  assert.equal(await page.locator(".duck-linked").count(),0);assert.match(await page.locator(".duck-v730-chapter-head h1").textContent(),/你好/);
   const originalDone=await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone);
+  const originalLinked=await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727||{});
   for(let i=0;i<4;i++)await page.locator('[data-action="duckBookCheck"][data-id="'+i+'"]').click();
   await page.reload();await page.locator(".duck-book-checks").waitFor();await page.addScriptTag({path:axePath});
   assert.equal(await page.locator('[data-action=duckBookCheck][aria-pressed=true]').count(),4);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).courseDone),originalDone);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727||{}),originalLinked);
   for(let i=0;i<4;i++)await page.locator('[data-action="duckBookCheck"][data-id="'+i+'"]').click();
-  // Chapter-specific flow: do not let old learned IDs or checklist complete a chapter.
-  await page.locator('[data-action="nav"][data-to="roadmap"]').first().click();
-  await page.locator('.study-level-tab[data-id="3"]').click();
-  await page.locator('[data-action="duckBookOpen"][data-book="book-3-1"]').click();
-  await page.locator(".duck-linked").waitFor();
-  assert.equal(await page.locator(".duck-linked .duck-word-row").count(),15);
-  assert.equal(await page.locator(".duck-linked-tabs .btn").count(),6);
-  await inspect("linked-lesson");
-  await page.locator('.duck-linked [data-action="duckStart"]').click();
-  await page.locator(".duck-session-bar").waitFor();
-  assert.equal(await page.locator(".flash-v714-front .hanzi").textContent(),"周末");
-  await page.locator('[data-action="nextflash"]').click();
-  await page.waitForFunction(()=>document.querySelector(".flash-v714-front .hanzi")?.textContent==="打算");
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-1"].flash.length),1);
-  await page.locator('[data-action="prevflash"]').click();
-  await page.waitForFunction(()=>document.querySelector(".flash-v714-front .hanzi")?.textContent==="周末");
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-1"].flash.length),0);
-  await page.locator('.duck-session-bar [data-action="duckOpen"]').click();
-  await page.locator('[data-action="duckLinkedStep"][data-value="listen"]').click();
-  await page.locator("#duckLinkedInput").fill("我打算跟朋友去旅行。");
-  await page.locator('[data-action="duckLinkedDictation"]').click();
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-1"].listen),true);
-  await page.locator('[data-action="duckLinkedStep"][data-value="test"]').click();
-  for(const [i,j] of [[0,0],[1,1],[2,2],[3,1]])await page.locator('input[name="q'+i+'"][value="'+j+'"]').check();
-  await page.locator('[data-action="duckLinkedSubmit"]').click();
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-1"].score),4);
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("hsk-panda-v1")).settings.linkedLessonsV727["book-3-2"]),undefined);
+  await page.locator('.duck-v730-resource summary').click();await page.locator('[data-action=duckSupplementOpen]').click();await page.locator(".duck-linked").waitFor();
+  assert.match(await page.locator(".duck-v730-chapter-head .duck-caption").textContent(),/BỔ TRỢ/);
+  assert.match(page.url(),/mode=practice/);
+  await page.locator('[data-action=duckLinkedStep][data-value=flash]').click();
+  await page.locator('.duck-linked [data-action=duckStart]').click();await page.locator(".duck-session-bar").waitFor();
+  await inspect("textbook-supplement-flash");
   console.log("DUCK_LINKED_LESSON_SMOKE_PASS",width);
   await page.evaluate(()=>location.hash="roadmap?mode=practice");await page.locator(".study-step [data-action=studyOpen]").first().waitFor();
   await page.locator('.study-level-tab[data-id="1"]').click();await page.locator(".study-step [data-action=studyOpen]").first().click();

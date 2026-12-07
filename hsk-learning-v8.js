@@ -73,13 +73,25 @@
   for(const [h,v] of lines){const key=norm(h);if(!key||seen.has(key)||!v)continue;seen.add(key);result.push({id:"s"+result.length,h,v});}
   return result;
  }
+ // Original exercises with the same three workbook reading formats; no copied textbook pages.
+ function lesson3Practice(){
+  const yes=["Đúng","Sai"],a=[];
+  const tf=[["王安是学生。","王安是老师。",1],["陈明是美国人。","陈明是美国人。",0],["王安是中国人。","王安是美国人。",1],["陈明不是老师。","陈明是学生。",0],["王安和陈明都是学生。","王安是学生。陈明是老师。",1]];
+  tf.forEach(([fact,q,k])=>a.push(["Thông tin: "+fact+" · Nhận định: "+q,yes,k,"Đối chiếu hai thông tin; "+(k===0?"phù hợp.":"không phù hợp."),"read","Nhận định đúng/sai"]));
+  const pairs=[["您叫什么名字？","我叫林安。",["我是学生。","不是老师。","我是中国人。"]],["你是老师吗？","不是，我是学生。",["我叫林安。","你好！","谢谢你。"]],["你是美国人吗？","是，我是美国人。",["我叫陈明。","你好吗？","再见。"]],["你好，我叫王宁。","你好，我叫陈安。",["不是老师。","是美国人。","什么书？"]],["她是学生吗？","是，她是学生。",["我叫李安。","你好！","她叫什么名字？"]]];
+  pairs.forEach(([q,ans,wrong],i)=>a.push([...make(q,ans,wrong,i,"Câu trả lời phù hợp: "+ans,"read"),"Ghép câu hỏi và câu trả lời"]));
+  const blanks=[["我___陈明。","叫",["什么","吗","人"],"叫 dùng để giới thiệu tên."],["你叫___名字？","什么",["是","我","老师"],"什么 hỏi thông tin chưa biết."],["我是学___。","生",["人","吗","名"],"学生 nghĩa là học sinh."],["你是老师___？","吗",["叫","名字","我"],"吗 đặt cuối câu hỏi có/không."],["我不___老师。","是",["叫","什么","人"],"不是 phủ định danh tính."],["他是中国___。","人",["名","叫","吗"],"中国人 nghĩa là người Trung Quốc."],["___是学生。","我",["什么","吗","叫"],"我 là đại từ chỉ người nói."],["王安的___是王安。","名字",["学生","老师","美国"],"名字 là tên."]];
+  blanks.forEach(([q,ans,wrong,why],i)=>a.push([...make(q,ans,wrong,i+1,why,"vocab"),"Điền từ / chữ vào chỗ trống"]));
+  return a;
+ }
  function plan(l,all){
   const peers=all.filter(x=>x.level===l.level&&x.id!==l.id);
   const rotate=l.n%Math.max(1,peers.length),p=peers.slice(rotate).concat(peers.slice(0,rotate));
   const g=grammar(l,p),r=reading(l,p),v=cloze(l);
   const meaning=l.words.map((w,i)=>make("Chọn nghĩa của "+w.h,w.v,l.words.map(x=>x.v),i+l.n,"Từ "+w.h+" có nghĩa "+w.v+(w.lessonExample?.cn?". Ví dụ: "+w.lessonExample.cn+" · "+(w.lessonExample.vi||""):"")+".","vocab")).filter(Boolean);
-  const assessment=[...meaning.slice(0,8),...v.slice(0,6),...g.slice(0,4),...r.slice(0,4)];
-  return {grammar:g,read:r,cloze:v,assessment,listening:listening(l)};
+  const practice=l.id==="book-1-3"?lesson3Practice():v;
+  const assessment=[...meaning,...v,...g,...r].filter((q,i,arr)=>arr.findIndex(x=>x[0]===q[0])===i);
+  return {grammar:g,read:r,cloze:practice,assessment,listening:listening(l)};
  }
  window.DUCK_V8={enrich,plan,norm};
 })();

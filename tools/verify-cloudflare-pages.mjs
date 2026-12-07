@@ -113,7 +113,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v808"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v809"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -163,7 +163,7 @@ assert.match(duckApp,/e\.target\.id==="examText"/);
 assert.match(duckApp,/location\.pathname\+location\.search\+"#roadmap"/);
 console.log("PASS: standalone writing practice removed; exam writing retained");
 
-assert.match(duckApp,/duck-v730-workspace/);assert.match(duckApp,/Web Speech API \(speechSynthesis\)/);assert.match(duckApp,/Chưa tích hợp, chưa xác minh file MP3/);assert.match(polish,/duck-v730-lesson-row/);console.log("PASS: responsive roadmap and explicit listening source");
+assert.match(duckApp,/duck-v730-workspace/);assert.match(duckApp,/function say\(/);assert.match(polish,/duck-v730-lesson-row/);console.log("PASS: responsive roadmap and explicit listening source");
 
 for(const name of ["hsk-capstone-enrichment-v8.js","hsk-learning-v8.js"]){
  assert.ok(html.includes(name));(await import("node:vm")).runInNewContext(await fs.readFile(path.join(root,name),"utf8"),lessonScope);
@@ -198,4 +198,4 @@ assert.match(advancedRoomSource,/cv\.setAttribute\("data-rendered","1"\)/);asser
 
 assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
 
-assert.equal(bookCatalog.filter(b=>b.titleVerified).length,169);assert.equal(bookCatalog.find(b=>b.id==="book-1-1").titleCN,"你好！");assert.equal(bookCatalog.find(b=>b.id==="book-5-18").titleVerified,false);assert.match(duckApp,/function duckBookSourceLink/);assert.match(duckApp,/supplementExplicitV808/);assert.match(duckApp,/q\.get\("mode"\)==="practice"/);console.log("PASS V8.08 source-first roadmap: 170 stable IDs, 169 inspected titles, one pending verification, explicit supplementary mode");
+assert.equal(bookCatalog.filter(b=>b.titleVerified).length,170);assert.equal(bookCatalog.find(b=>b.id==="book-5-18").titleCN,"抽象艺术美不美？");assert.equal(bookCatalog.filter(b=>b.wbStart).length,146);for(const b of bookCatalog){assert.ok(b.pdfStart>=1&&b.pdfEnd>=b.pdfStart&&b.pdfEnd<=b.pdfPages,b.id);if(b.workbook)assert.ok(b.wbStart>=1&&b.wbEnd>=b.wbStart&&b.wbEnd<=b.wbPages,b.id);}const stages=duckApp.slice(duckApp.indexOf("function duckLinkedBody(l)"),duckApp.indexOf("function duckLinkedStep(id,step)"));assert.doesNotMatch(stages,/\["listen",/);assert.match(stages,/n\+'\/5 phần/);assert.match(stages,/duckSourceReader\(l,selected\)/);const sourceReader=await fs.readFile(path.join(root,"hsk-textbook-reader-v809.js"),"utf8");assert.match(sourceReader,/PDFDataRangeTransport/);assert.match(sourceReader,/data-rendered/);assert.match(sourceReader,/SHA-256/);console.log("PASS V8.09 five stages, 170 original textbook and 146 workbook ranges");

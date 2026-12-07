@@ -76,7 +76,7 @@
  // Original exercises with the same three workbook reading formats; no copied textbook pages.
  function lesson3Practice(){
   const yes=["Đúng","Sai"],a=[];
-  const tf=[["王安是学生。","王安是老师。",1],["陈明是美国人。","陈明是美国人。",0],["王安是中国人。","王安是美国人。",1],["陈明不是老师。","陈明是学生。",0],["王安和陈明都是学生。","王安是学生。陈明是老师。",1]];
+  const tf=[["王安是学生。","王安是老师。",1],["陈明是美国人。","陈明是美国人。",0],["王安是中国人。","王安是美国人。",1],["陈明是美国人。","陈明是中国人。",1],["王安是学生。陈明是学生。","王安是学生。陈明是老师。",1]];
   tf.forEach(([fact,q,k])=>a.push(["Thông tin: "+fact+" · Nhận định: "+q,yes,k,"Đối chiếu hai thông tin; "+(k===0?"phù hợp.":"không phù hợp."),"read","Nhận định đúng/sai"]));
   const pairs=[["您叫什么名字？","我叫林安。",["我是学生。","不是老师。","我是中国人。"]],["你是老师吗？","不是，我是学生。",["我叫林安。","你好！","谢谢你。"]],["你是美国人吗？","是，我是美国人。",["我叫陈明。","你好吗？","再见。"]],["你好，我叫王宁。","你好，我叫陈安。",["不是老师。","是美国人。","什么书？"]],["她是学生吗？","是，她是学生。",["我叫李安。","你好！","她叫什么名字？"]]];
   pairs.forEach(([q,ans,wrong],i)=>a.push([...make(q,ans,wrong,i,"Câu trả lời phù hợp: "+ans,"read"),"Ghép câu hỏi và câu trả lời"]));

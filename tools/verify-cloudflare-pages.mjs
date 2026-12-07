@@ -113,7 +113,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v807"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v808"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -197,3 +197,5 @@ assert.match(advancedRoomSource,/function setReady/);assert.match(advancedRoomSo
 assert.match(advancedRoomSource,/cv\.setAttribute\("data-rendered","1"\)/);assert.match(advancedRoomSource,/cv\.removeAttribute\("data-rendered"\)/);console.log("PASS V8.06 shared canvas visibility contract");
 
 assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
+
+assert.equal(bookCatalog.filter(b=>b.titleVerified).length,169);assert.equal(bookCatalog.find(b=>b.id==="book-1-1").titleCN,"你好！");assert.equal(bookCatalog.find(b=>b.id==="book-5-18").titleVerified,false);assert.match(duckApp,/function duckBookSourceLink/);assert.match(duckApp,/supplementExplicitV808/);assert.match(duckApp,/q\.get\("mode"\)==="practice"/);console.log("PASS V8.08 source-first roadmap: 170 stable IDs, 169 inspected titles, one pending verification, explicit supplementary mode");

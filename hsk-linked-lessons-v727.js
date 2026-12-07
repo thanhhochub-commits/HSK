@@ -1,4 +1,4 @@
-/* Source scope: HSK 1 supplied scan, chapters 1–15, opening pages and contents; HSK 3 chapters 1–3. Original glosses, examples, dialogues, explanations and assessments. Browser TTS only. */
+/* HSK Duck: vocabulary facts and independently authored learning material. */
 window.DUCK_LINKED_LESSONS_V727=[
   {
     "id": "book-1-1",
@@ -343,7 +343,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Wǒ jiào Xiǎo Ān.",
           "vi": "Tôi tên Tiểu An.",
           "src": "own"
-        }
+        },
+        "pos": "động từ",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100301,
@@ -357,7 +360,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Zhè shì shénme shū?",
           "vi": "Đây là sách gì?",
           "src": "own"
-        }
+        },
+        "pos": "đại từ nghi vấn",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100302,
@@ -371,7 +377,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Wǒ de míngzi shì Xiǎo Lín.",
           "vi": "Tên tôi là Tiểu Lâm.",
           "src": "own"
-        }
+        },
+        "pos": "danh từ",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100303,
@@ -385,7 +394,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Wǒ shì xuésheng.",
           "vi": "Tôi là học sinh.",
           "src": "own"
-        }
+        },
+        "pos": "đại từ",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100304,
@@ -399,7 +411,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Tā shì yīshēng.",
           "vi": "Anh ấy là bác sĩ.",
           "src": "own"
-        }
+        },
+        "pos": "động từ",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100305,
@@ -413,7 +428,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Wáng lǎoshī hěn hǎo.",
           "vi": "Thầy/cô Vương rất tốt.",
           "src": "own"
-        }
+        },
+        "pos": "danh từ",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100306,
@@ -427,7 +445,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Nǐ shì yīshēng ma?",
           "vi": "Bạn là bác sĩ phải không?",
           "src": "own"
-        }
+        },
+        "pos": "trợ từ nghi vấn",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100307,
@@ -441,7 +462,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Tā shì xuésheng.",
           "vi": "Cô ấy là học sinh.",
           "src": "own"
-        }
+        },
+        "pos": "danh từ",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100308,
@@ -455,7 +479,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Zhèlǐ yǒu sān ge rén.",
           "vi": "Ở đây có ba người.",
           "src": "own"
-        }
+        },
+        "pos": "danh từ",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100309,
@@ -469,7 +496,10 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Wǒ xiǎng qù Zhōngguó.",
           "vi": "Tôi muốn đi Trung Quốc.",
           "src": "own"
-        }
+        },
+        "pos": "danh từ riêng",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
       },
       {
         "id": 1100310,
@@ -483,44 +513,87 @@ window.DUCK_LINKED_LESSONS_V727=[
           "py": "Tā zài Měiguó xuéxí.",
           "vi": "Anh ấy học ở Mỹ.",
           "src": "own"
+        },
+        "pos": "danh từ riêng",
+        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "sourceV8": "textbook-topic"
+      },
+      {
+        "id": 1100311,
+        "h": "李月",
+        "p": "Lǐ Yuè",
+        "v": "Lý Nguyệt (tên người)",
+        "pos": "danh từ riêng",
+        "level": 1,
+        "bookId": "book-1-3",
+        "source": "Tên riêng trong bài 3",
+        "sourceV8": "textbook-topic",
+        "lessonExample": {
+          "cn": "李月是学生吗？",
+          "vi": "Lý Nguyệt là học sinh phải không?",
+          "src": "own"
         }
       }
     ],
     "grammar": [
       [
         "什么",
-        "Hỏi sự vật hoặc thông tin chưa biết; giữ đại từ ở vị trí câu trả lời.",
-        "你喝什么？",
-        "Bạn uống gì?"
+        "Đại từ nghi vấn hỏi tên hoặc sự vật; đặt vào vị trí thông tin cần hỏi, không thêm 吗 vào câu hỏi này.",
+        "这是什么？",
+        "Đây là gì?"
       ],
       [
         "Chủ ngữ + 是 + danh từ",
-        "Giới thiệu danh tính; phủ định dùng 不是.",
-        "她不是老师，是学生。",
-        "Cô ấy không phải giáo viên, là học sinh."
+        "Giới thiệu danh tính, nghề nghiệp, quốc tịch; phủ định bằng 不 + 是.",
+        "王安不是老师。",
+        "Vương An không phải giáo viên."
       ],
       [
         "Câu hỏi với 吗",
-        "Thêm 吗 vào cuối câu trần thuật để hỏi có/không.",
-        "你是中国人吗？",
-        "Bạn là người Trung Quốc phải không?"
+        "Thêm 吗 sau một câu trần thuật để hỏi đúng/sai; có thể đáp 是 hoặc 不是.",
+        "陈明是学生吗？",
+        "Trần Minh là học sinh phải không?"
       ]
     ],
     "dialogue": [
       [
-        "你好，我叫小安。",
-        "Xin chào, tôi tên Tiểu An."
+        "你好！你叫什么？",
+        "Xin chào! Bạn tên gì?"
       ],
       [
-        "你是老师吗？",
-        "Bạn là giáo viên phải không?"
+        "我叫王安。你呢？",
+        "Tôi tên Vương An. Còn bạn?"
       ],
       [
-        "我不是老师，我是学生。",
-        "Tôi không phải giáo viên, tôi là học sinh."
+        "我叫陈明。",
+        "Tôi tên Trần Minh."
+      ],
+      [
+        "王安是老师吗？",
+        "Vương An là giáo viên phải không?"
+      ],
+      [
+        "不是，他是学生。",
+        "Không, anh ấy là học sinh."
+      ],
+      [
+        "陈明也是学生。",
+        "Trần Minh cũng là học sinh."
+      ],
+      [
+        "王安是美国人吗？",
+        "Vương An là người Mỹ phải không?"
+      ],
+      [
+        "不是，他是中国人。",
+        "Không, anh ấy là người Trung Quốc."
+      ],
+      [
+        "陈明是美国人。",
+        "Trần Minh là người Mỹ."
       ]
     ],
-    "listen": "我不是老师，我是学生。",
+    "listen": "你好！你叫什么？",
     "questions": [
       [
         "什么 có nghĩa gì?",
@@ -572,7 +645,30 @@ window.DUCK_LINKED_LESSONS_V727=[
         ],
         2
       ]
-    ]
+    ],
+    "coverageV810": {
+      "source": "Giáo trình PDF 26–33; sách bài tập PDF 15–22",
+      "vocab": true,
+      "grammar": true,
+      "originalExercises": false,
+      "readTopics": [
+        "Hỏi tên",
+        "Hỏi nghề nghiệp",
+        "Hỏi quốc tịch"
+      ],
+      "workbookReading": [
+        5,
+        5,
+        8
+      ],
+      "writing": [
+        "月",
+        "心",
+        "中",
+        "人"
+      ],
+      "notes": "Ba hội thoại mới cùng tình huống; bài luyện mới cùng dạng, không phải câu gốc."
+    }
   },
   {
     "id": "book-1-4",

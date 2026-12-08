@@ -407,10 +407,12 @@ try{
   await page.locator('[data-action="examJump"][data-id="30"]').click();assert.equal(await page.locator('[data-action="examPick"]').count(),6);
   
   const webFixture=await page.evaluate(()=>{const code=document.querySelector(".exam-native-shell").dataset.code,spec=window.HSKA4Papers.papers[code],state=window.HSKExamNative.testState(code);state.audio="data:audio/mpeg;base64,";return {format:"hsk-html-v1",code,source:"Original synthetic test",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"测试 "+(i+1)}]}))};});
-  await page.locator("[data-html-file]").waitFor({state:"visible"});
-  await page.locator("[data-html-file]").setInputFiles({name:"wrong.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...webFixture,code:"H00000"}))});
-  await page.waitForFunction(()=>document.querySelector("[data-html-status]").textContent.includes("không đúng"));
-  await page.locator("[data-html-file]").setInputFiles({name:webFixture.code+".json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(webFixture))});
+  assert.equal(await page.locator("[data-html-file], [data-native-file]").count(),0);
+  await page.locator("[data-reader-retry]").waitFor({state:"visible"});
+  assert.equal(await page.locator(".exam-reader-scroll").isVisible(),false);
+  // Synthetic content is served by the same automatic HTTP path used in production.
+  await page.route("**/exam-content/"+webFixture.code+".json",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(webFixture)}));
+  await page.locator("[data-reader-retry]").click();
   await page.locator("[data-html-sheet] article").waitFor({state:"visible"});
   await page.locator('[data-reader-step="1"]').click();
   await page.waitForFunction(()=>document.querySelector(".exam-html-question")?.textContent==="测试 2");

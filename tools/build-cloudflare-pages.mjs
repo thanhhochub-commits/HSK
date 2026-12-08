@@ -11,11 +11,35 @@ import { fileURLToPath } from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
 const allowed=new Set([".html",".js",".css",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".woff",".woff2",".json"]);
-const queue=["index.html","hsk-atelier-hero-v44.svg","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
+const queue=["index.html","duck-original-practice.html","exam-library-import.html","hsk-atelier-hero-v44.svg","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
 for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"])queue.push("flash-examples-v717-"+band+".json");
+// Only publish explicitly reviewed, rights-cleared exam packs. Missing manifest means no approved packs.
+const approvedPath=path.join(root,"exam-content","approved.json");
+let approved=[];
+try { approved=JSON.parse(await fs.readFile(approvedPath,"utf8")); }
+catch(e){if(e.code!=="ENOENT")throw e;}
+if(!Array.isArray(approved)||approved.length>82)throw Error("Invalid approved exam manifest");
+const approvedCodes=new Set();
+if(approved.length){
+ const vm=await import("node:vm");
+ const ctx={window:{},Map};
+ for(const file of ["hsk-a4-papers-v827.js","hsk-exam-html-v829.js"]){
+  new vm.Script(await fs.readFile(path.join(root,file),"utf8")).runInNewContext(ctx);
+ }
+ for(const entry of approved){
+  const code=entry?.code;
+  if(typeof code!=="string"||!/^H(?:[1-6]\d{4}|79-0[1-5])$/.test(code)||approvedCodes.has(code)||typeof entry.rightsBasis!=="string"||!entry.rightsBasis.trim())throw Error("Missing exam approval record or duplicate code");
+  const name="exam-content/"+code+".json";
+  const bytes=await fs.readFile(path.join(root,name));
+  if(bytes.length>32*1024*1024)throw Error("Exam pack exceeds size limit: "+code);
+  ctx.window.HSKExamHTML.validate(JSON.parse(bytes.toString("utf8")),code);
+  approvedCodes.add(code);queue.push(name);
+ }
+}
+console.log("Approved HTML exam packs:",approvedCodes.size);
 const htmlRefs=/(?:src|href)\s*=\s*["']([^"']+)["']/g;
 const cssRefs=/url\(\s*["']?([^)'"]+)["']?\s*\)/g;
-const fileRefs=/(?:^|[^A-Za-z0-9_./:-])((?:\.\/)?[A-Za-z0-9_./-]+\.(?:svg|png|jpe?g|webp|gif|ico|woff2?|css|js)(?:\?[A-Za-z0-9_.=-]+)?)/g;
+const fileRefs=/(?:^|[^A-Za-z0-9_./:-])((?:\.\/)?[A-Za-z0-9_./-]+\.(?:svg|png|jpe?g|webp|gif|ico|woff2?|css|js)(?![A-Za-z0-9_.-])(?:\?[A-Za-z0-9_.=-]+)?)/g;
 
 function localName(value){
   if(!value||/^(?:https?:|data:|blob:|mailto:|tel:|#|\/\/)/i.test(value))return null;
@@ -45,7 +69,7 @@ while(queue.length){
   const file=queue.shift();
   if(seen.has(file))continue;
   seen.add(file);
-  if(seen.size>250)throw Error("Refusing to publish more than 250 assets");
+  if(seen.size>350)throw Error("Refusing to publish more than 350 assets");
   let bytes;
   try{bytes=await fs.readFile(path.join(root,file));}
   catch(e){if(e.code==="ENOENT"){missing.add(file);continue;}throw e;}
@@ -77,6 +101,8 @@ console.log("FLASH_EXAMPLES_V717",JSON.stringify(exampleCounts));
 const html=await fs.readFile(path.join(output,"index.html"),"utf8");
 if(!html.includes("hsk-panda-ai-v45b-20261201"))throw Error("This builder only deploys the restored V45b product");
 if(html.includes("app-hsk-billing-v22-8.js"))throw Error("Refusing to publish V46 redesign");
+await fs.mkdir(path.join(output,"exam-content"),{recursive:true});
+await fs.writeFile(path.join(output,"exam-content","approved.json"),JSON.stringify([...approvedCodes].map(code=>({code}))));
 await fs.writeFile(path.join(output,"_headers"),[
  "/*",
  "  X-Content-Type-Options: nosniff",

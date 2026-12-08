@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v816"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v832"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -183,17 +183,26 @@ assert.equal(allChapters.filter(l=>l.capstoneSourceV8).length,24);
 assert.ok(capstoneV8>80);
 console.log("PASS V8: "+wordsV8+" chapter word records, "+questionsV8+" assessment items, "+listeningV8+" listening sentences, "+capstoneV8+" additional Capstone terms");
 
-const advancedRoomSource=await fs.readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");assert.match(advancedRoomSource,/function previewURL/);assert.match(advancedRoomSource,/indexedDB.open/);assert.match(advancedRoomSource,/data-advanced-finish/);console.log("PASS: advanced exam Drive preview, optional local cache and saved completion controls");
+const advancedRoomSource=await fs.readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");assert.doesNotMatch(advancedRoomSource,/function previewURL/);assert.match(advancedRoomSource,/indexedDB.open/);assert.match(advancedRoomSource,/data-advanced-finish/);console.log("PASS: advanced exam Drive preview, optional local cache and saved completion controls");
 
 assert.match(advancedRoomSource,/function grade/);assert.match(advancedRoomSource,/data-advanced-question/);console.log("PASS V8.02: five distinct source page maps, 490 question slots, objective reference marking");
 
-assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoomSource,/PDFDataRangeTransport/);assert.match(advancedRoomSource,/if\(!pdf&&!loading\)autoSource\(\)/);const advancedAdapter=await fs.readFile(path.resolve("functions/api/advanced-source.js"),"utf8");assert.match(advancedAdapter,/Content-Range/);console.log("PASS V8.03 automatic source connection and verified-range adapter");
+assert.doesNotMatch(advancedRoomSource,/function autoSource|PDFDataRangeTransport/);assert.doesNotMatch(advancedRoomSource,/if\(!pdf&&!loading\)autoSource\(\)/);const advancedAdapter=await fs.readFile(path.resolve("functions/api/advanced-source.js"),"utf8");assert.match(advancedAdapter,/Content-Range/);console.log("PASS V8.03 automatic source connection and verified-range adapter");
 
 for(const cls of ["exam-native-audio","exam-source-details","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");console.log("PASS V8.04 shared exam UI classes");
 
-assert.match(advancedRoomSource,/function setReady/);assert.match(advancedRoomSource,/advancedRecovery/);assert.match(advancedRoomSource,/Trang nguồn hiển thị trắng/);console.log("PASS V8.05 source readiness and blank-page recovery");
-
-assert.match(advancedRoomSource,/cv\.setAttribute\("data-rendered","1"\)/);assert.match(advancedRoomSource,/cv\.removeAttribute\("data-rendered"\)/);console.log("PASS V8.06 shared canvas visibility contract");
+const pageReaderSource=await fs.readFile(path.join(root,"hsk-exam-reader-html-v829.js"),"utf8");
+assert.match(html,/hsk-exam-reader-html-v829\.js/);
+assert.match(advancedRoomSource,/function refreshAnswers\(/);
+assert.match(advancedRoomSource,/function paintPage\(/);
+assert.match(nativeCode,/function refreshAnswers\(/);
+assert.match(pageReaderSource,/HSKExamHTML/);
+assert.doesNotMatch(pageReaderSource,/<canvas|createElement\("canvas"\)|getDocument\(/);
+assert.match(duckApp,/paper\.replaceWith\(nextPaper\)/);assert.match(duckApp,/oldButtons\.forEach/);assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/paintPage\(|sourcePage\s*=/);
+assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/groupFor\(draft\.paper,draft\.q\)/);
+assert.match(advancedRoomSource,/HSKExamPages\.bind/);
+assert.match(nativeCode,/HSKExamPages\.bind/);
+console.log("PASS V8.26: isolated answer updates and independent reader");
 
 assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
 
@@ -210,3 +219,72 @@ assert.doesNotMatch(duckApp,/Giọng tổng hợp · TTS/);assert.match(duckApp,
 assert.doesNotMatch(duckApp,/class="duck-listen-player-top"/);console.log("PASS V8.15 compact player without redundant question counter");
 
 assert.match(duckApp,/aria-controls="duckListenAnswer"/);assert.match(duckApp,/out.hidden=!open/);assert.match(duckApp,/open\?"Ẩn đáp án":"Xem đáp án"/);console.log("PASS V8.16 reversible answer disclosure");
+
+
+const a4Source=await fs.readFile(path.join(root,"hsk-a4-papers-v827.js"),"utf8");
+const a4Context={window:{}};new (await import("node:vm")).Script(a4Source).runInNewContext(a4Context);
+const a4=a4Context.window.HSKA4Papers,papers=a4.papers;
+assert.equal(Object.keys(papers).length,82);
+assert.equal(Object.values(papers).reduce((n,p)=>n+p.count,0),1242);
+for(const book of fixedBooks){const p=papers[book.code];assert.ok(p&&p.first>=1&&p.last>=p.first&&/^[a-f0-9]{64}$/.test(p.sha));}
+for(const paper of fixedContext.window.HSKFixedExamData.advancedPapers){const p=papers["H79-"+String(paper.number).padStart(2,"0")];assert.equal(p.first,paper.pdfPage+1);assert.equal(p.last,paper.pdfEnd);assert.ok(paper.questionGroups.every(g=>g[2]>=p.first&&g[3]<=p.last));}
+for(const spec of Object.values(papers)){const calls=[],doc=a4.wrap({numPages:spec.count,getPage:async n=>{calls.push(n);return n;},destroy:async()=>{}},spec);assert.equal(await doc.getPage(spec.first),1);assert.equal(await doc.getPage(spec.last),spec.count);await assert.rejects(doc.getPage(spec.first-1));await assert.rejects(doc.getPage(spec.last+1));}
+assert.match(html,/hsk-a4-papers-v827\.js/);assert.match(nativeCode,/HSKA4Papers\.wrap/);assert.match(advancedRoomSource,/HSKA4Papers\?\.papers/);assert.match(pageReaderSource,/api\.render/);
+console.log("PASS: all 82 A4 manifests, 1242 pages, logical-to-local PDF mappings and out-of-range guards");
+
+
+const webPaperSource=await fs.readFile(path.join(root,"hsk-exam-html-v829.js"),"utf8");
+const htmlContext={window:{HSKA4Papers:a4},Map};new (await import("node:vm")).Script(webPaperSource).runInNewContext(htmlContext);
+const htmlAPI=htmlContext.window.HSKExamHTML;
+for(const [code,spec] of Object.entries(papers)){
+ const fixture={format:"hsk-html-v1",code,source:"Synthetic fixture",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"Test "+i}]}))};
+ assert.equal(htmlAPI.validate(fixture,code),fixture);
+ assert.throws(()=>htmlAPI.validate({...fixture,pages:fixture.pages.slice(1)},code));
+}
+assert.match(html,/hsk-exam-html-v829\.js/);
+assert.doesNotMatch(html,/hsk-exam-pages-v825\.js|hsk-exam-web-v828\.js/);
+assert.match(nativeCode,/for\(const kind of \["audio"\]\)/);
+assert.doesNotMatch(duckApp,/data-native-file="pdf"/);
+assert.doesNotMatch(advancedRoomSource,/data-advanced-file="pdf"/);
+console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-page rejection");
+
+{
+ const code="H10901",spec=a4.papers[code];
+ const image={type:"image",src:"data:image/png;base64,iVBORw0KGgo=",alt:"Synthetic test image"};
+ const block={type:"options",items:[{label:"A",blocks:[image]},{label:"B",blocks:[{type:"ruby",text:"Test",pinyin:"test"},{type:"paragraph",text:"Test line"}]}]};
+ const fixture={format:"hsk-html-v1",code,source:"Synthetic test fixture",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[block]}))};
+ assert.equal(htmlAPI.validate(fixture,code),fixture);
+ const bad={...fixture,pages:fixture.pages.map(p=>({...p,blocks:[{type:"options",items:[{label:"A",blocks:[{...image,src:"https://invalid.example/image.png"}]}]}]}))};
+ assert.throws(()=>htmlAPI.validate(bad,code));
+ console.log("PASS: explicit source option labels, image choices, pinyin, and remote image rejection");
+}
+
+
+// Native HTML fixture: real text, individually placed illustrations, and vector table borders.
+{
+ const [code,spec]=Object.entries(papers)[0];
+ const block={type:"layout",width:595,height:842,items:[
+  {kind:"text",text:"测试",origin:[90,120],size:14,angle:0,color:"#000000",opacity:1,family:"serif",bold:false,italic:false},
+  {kind:"rect",box:[90,130,200,170],fill:null,stroke:"#000000",strokeWidth:.5},
+  {kind:"line",xy:[90,150,200,150],stroke:"#000000",strokeWidth:.5}
+ ]};
+ const pack={format:"hsk-html-v1",code,source:"Original synthetic test data",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[block]}))};
+ assert.equal(htmlAPI.validate(pack,code),pack);
+ const invalid={...pack,pages:pack.pages.map(p=>({...p,blocks:[{...block,items:[...block.items,{kind:"image",box:[0,0,595,842],src:"data:image/png;base64,AAAA",alt:"Full scan"}]}]}))};
+ assert.throws(()=>htmlAPI.validate(invalid,code));
+ console.log("PASS: native layout data validation and full-page raster rejection");
+}
+const bulkPage=await fs.readFile(path.join(root,"exam-library-import.html"),"utf8");
+const bulkScript=await fs.readFile(path.join(root,"exam-library-import.js"),"utf8");
+assert.match(bulkPage,/multiple disabled/);assert.match(bulkPage,/id="consent"/);assert.match(duckApp,/exam-library-import\.html/);
+assert.match(bulkScript,/api\.load\(file,code\)/);assert.match(bulkScript,/api\.localCodes/);assert.match(bulkScript,/api\.publicCodes/);
+new (await import("node:vm")).Script(bulkScript);
+const originalPage=await fs.readFile(path.join(root,"duck-original-practice.html"),"utf8");
+const originalSource=await fs.readFile(path.join(root,"duck-original-hsk1-v830.js"),"utf8");
+const originalContext={window:{}};new (await import("node:vm")).Script(originalSource).runInNewContext(originalContext);
+const original=originalContext.window.HSKDuckOriginal,originalRows=original.sections.flatMap(s=>s.rows);
+assert.equal(original.code,"DUCK-HSK1-01");assert.equal(original.sections.length,8);assert.equal(originalRows.length,40);
+for(let i=0;i<40;i++){const q=originalRows[i];assert.equal(q.n,i+1);assert.ok(q.options.includes(q.key));assert.ok(i<20?q.audio:q.text&&q.py);if(q.pic)assert.ok(original.pics[q.pic]);if(q.images)assert.ok(q.images.every(k=>original.pics[k]));}
+assert.doesNotMatch(originalPage,/<canvas|<iframe|type="file"/);assert.match(duckApp,/duck-original-practice\.html/);
+new (await import("node:vm")).Script(await fs.readFile(path.join(root,"duck-original-practice-v830.js"),"utf8"));
+console.log("PASS: original HSK1 native web paper, 40 answers, 8 groups, no PDF or file input");

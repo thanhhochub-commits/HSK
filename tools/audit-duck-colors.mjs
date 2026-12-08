@@ -179,6 +179,12 @@ try{
   await page.locator('[data-action="duckSave"][data-pack="'+extraKey+'"]').click();
   await page.locator('[data-catalog-pack="book-1-1"]').waitFor();
   console.log("PASS: thematic lesson has six working stages and persistent chapter Flashcard");
+  if(width===1366){
+    const isolated=await page.context().newPage();await isolated.goto(base+"/#home");await isolated.waitForFunction(()=>typeof window.HSKDuckAuditFullLessons==="function");
+    const full=await isolated.evaluate(()=>window.HSKDuckAuditFullLessons());
+    assert.equal(full.count,audit.extraPacks);assert.deepEqual(full.empty,[]);
+    console.log("FULL_THEMATIC_LESSON_AUDIT",JSON.stringify(full));await isolated.close();
+  }
   assert.deepEqual(await firstChapter.locator(".duck-pack-preview span").allTextContents(),["你","好","您","你们"]);
   await firstChapter.locator('[data-action="duckOpen"]').click();
   await page.waitForURL("**/#textbook-lesson?id=book-1-1&step=flash");

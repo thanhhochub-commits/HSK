@@ -57,7 +57,7 @@ while(queue.length){
   if(/\.(?:html|css|js)$/.test(file))scan(file,bytes.toString("utf8"));
 }
 if(missing.size)throw Error("Missing site assets: "+[...missing].join(", "));
-for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","hsk-panda-tutor-v45.js","hsk-billing-v18-1.js","hsk-atelier-hero-v44.svg"]){
+for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","hsk-billing-v18-1.js","hsk-atelier-hero-v44.svg"]){
   if(!seen.has(file))throw Error("Essential V45b asset missing: "+file);
 }
 const exampleCounts={};

@@ -148,6 +148,18 @@ try{
   for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
   await page.evaluate(()=>location.hash="credits");await page.locator("main h1").waitFor();assert.match(await page.locator("main").textContent(),/CC BY-SA 4\.0/);assert.match(await page.locator("main").textContent(),/CC-CEDICT/);await inspect("credits");
   console.log("PASS: internal learning navigation and central attribution");
+  await page.evaluate(()=>location.hash="roadmap");await page.locator("#duckRoadmapQuery").waitFor();
+  await page.locator('.duck-v730-level[data-id="1"]').click();
+  const roadmapQuery=page.locator("#duckRoadmapQuery"),allRows=page.locator(".duck-v730-lesson-row");
+  assert.equal(await allRows.count(),36);
+  await roadmapQuery.fill("你好");assert.ok(await page.locator('.duck-v730-lesson-row:not([hidden])').count()>0);
+  assert.ok(await page.locator('[data-roadmap-pack="book-1-1"]').isVisible());
+  await roadmapQuery.fill("zz-no-such-lesson-827");assert.equal(await page.locator('.duck-v730-lesson-row:not([hidden])').count(),0);assert.ok(await page.locator("#duckRoadmapEmpty").isVisible());
+  await roadmapQuery.fill("");assert.equal(await page.locator('.duck-v730-lesson-row:not([hidden])').count(),36);
+  assert.equal(await page.locator('.duck-v730-lesson-row').first().evaluate(e=>getComputedStyle(e).transitionDuration),"0s");
+  assert.equal(await page.locator('link[href*="styles-hsk-design-v823"]').count(),1);
+  console.log("PASS V8.23 roadmap search, responsive design and reduced motion",width);
+
   // Discovery interaction: folder, saved library, deep-linked pack, retry queue, undo and practice.
   const priorData=await page.evaluate(()=>localStorage.getItem("hsk-panda-v1"));
   await page.evaluate(()=>location.hash="discover");

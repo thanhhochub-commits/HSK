@@ -18,7 +18,7 @@ const expectedAudioSizes={1:[49651042,39336645],2:[51139395,39835688],3:[5005917
 function audioKey(p,k){return "audio:"+p.number+":"+k;}
 function audioStatus(k,msg){const n=document.querySelector('[data-advanced-status="'+k+'"]');if(n)n.textContent=msg;}
 function attachAudio(root,p,k,file){if(!draft||draft.paper.number!==p.number||!root.isConnected)return;const id=p.number+":"+k,old=audios.get(id);if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(file);audios.set(id,url);const au=root.querySelector('[data-advanced-audio="'+k+'"]');if(au){au.src=url;audioStatus(k,"Đã nạp âm thanh. Bấm phát để nghe.");}}
-function previewURL(p,page){const m=String(p.pdf).match(/\/file\/d\/([A-Za-z0-9_-]+)/);return m?"https://drive.google.com/file/d/"+m[1]+"/preview#page="+page:p.pdf;}
+
 const bands=[["Nghe",1,40,30],["Đọc",41,87,60],["Viết",88,89,55],["Dịch",90,93,41],["Nói",94,98,24]];
 const groupFor=(p,q)=>p.questionGroups.find(g=>q>=g[0]&&q<=g[1]);
 const kind=(p,q)=>q<=10?"tf":q<=73&&p.objectiveKey[q-1]!=="-"?q>=69?"order":"choice":q<=87?"short":q<=93?"long":"speaking";
@@ -68,55 +68,7 @@ function showResult(){
  out.innerHTML='<section class="panel quiz-result"><span class="pill">'+(draft.mode==="mock"?"Thi thử":"Luyện tập")+'</span><div class="big-number">'+g.correct+' / '+g.total+'</div><h2>'+Math.round(g.correct/Math.max(1,g.total)*100)+'% câu khách quan đúng</h2><p>'+Math.floor(elapsed()/60)+' phút · '+wrong.length+' câu sai hoặc bỏ trống</p><div class="exam-score-parts">'+bands.map(([name,a,b])=>{const part=g.items.filter(x=>x.q>=a&&x.q<=b);return '<div><small>'+name+'</small><strong>'+(part.length?part.filter(x=>x.ok).length+"/"+part.length:"Tự đối chiếu")+'</strong></div>';}).join("")+'</div><p class="small-note">'+manual+' câu mở tự đánh giá; không quy đổi thành điểm HSK chính thức.</p><div class="exam-actions"><button class="btn secondary" data-action="advancedExit">Về kho đề</button><button class="btn" data-advanced-restart="1">Làm lại đề</button></div></section><section class="panel exam-history"><h2>Đối chiếu câu sai</h2>'+link(p.pdf,"Xem đáp án trong PDF ↗")+''+(wrong.length?wrong.map(x=>'<div class="exam-history-row"><b>Câu '+x.q+'</b><span>'+esc(x.answer||"Chưa trả lời")+'</span><strong>Đáp án '+esc(x.key==="T"?"Đúng":x.key==="F"?"Sai":x.key)+'</strong><button class="btn secondary sm" data-advanced-question="'+x.q+'">Xem câu</button></div>').join(""):'<p>Đúng toàn bộ phần khách quan.</p>')+'<h3>Phần tự đánh giá · chưa chấm tự động</h3>'+Array.from({length:98},(_,i)=>i+1).filter(q=>q>73||p.objectiveKey[q-1]==="-").map(q=>'<div class="exam-history-row"><b>Câu '+q+'</b><span>'+esc(draft.answers[q-1]||"Chưa trả lời")+'</span><button class="btn secondary sm" data-advanced-question="'+q+'">Xem câu</button></div>').join("")+'</section>';
 }
 function status(t){const n=document.getElementById("advancedStatus");if(n)n.textContent=t;}
-async function engine(){if(!lib){lib=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");lib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";}return lib;}
-async function load(file,remember=false){return; if(!file)return;if(remoteController){remoteController.abort();remoteController=null;loadSerial++;loading=false;}if(remoteTask){loadSerial++;remoteTask.destroy().catch(()=>{});remoteTask=null;loading=false;}if(loading)return;const token=++loadSerial;loading=true;setReady(false);updateAvailability();status("Đang xác thực PDF…");const p=draft?.paper,spec=window.HSKA4Papers?.papers["H79-"+String(p?.number).padStart(2,"0")];try{
- if(!p)throw Error("Chưa chọn đề.");
- const bytes=await file.arrayBuffer();const h=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");const prepared=!!(spec&&h===spec.sha);if(!prepared&&(file.size!==size||h!==hash))throw Error("PDF không khớp mã đề hoặc sách gốc đã xác thực.");
- const e=await engine();const next=await e.getDocument({data:new Uint8Array(bytes),isEvalSupported:false}).promise;if(next.numPages!==(prepared?spec.count:212)){await next.destroy();throw Error("Sai số trang PDF.");}
- if(token!==loadSerial||draft?.paper.number!==p.number){await next.destroy();return;}if(pdf)await pdf.destroy().catch(()=>{});pdf=prepared?window.HSKA4Papers.wrap(next,spec):next;preparedPaper=prepared?p.number:null;remotePDF=false;remoteFailed=false;if(prepared&&draft.reviewMode){draft.reviewMode=false;draft.sourcePage=draft.questionPage||spec.first;}status(prepared?"PDF A4 riêng đã xác thực.":"Nội dung đề A4 đã sẵn sàng.");const drive=document.getElementById("advancedDriveView");if(drive)drive.hidden=true;await paint();if(remember)try{await cachePut(prepared?"a4:"+p.number+":"+spec.sha:pdfKey,file);status("Đã xác thực và lưu PDF trên trình duyệt.");}catch(e){status("Đã mở PDF; không lưu được vào bộ nhớ thiết bị (có thể thiếu dung lượng).");}
- }catch(e){if(token===loadSerial){status("Không nạp được PDF: "+e.message);if(pdf)await paint();else showDriveFallback("Không mở được tệp: "+e.message);}}finally{if(token===loadSerial)loading=false;}}
 function sourceURL(p,k){return "/api/advanced-source?paper="+p.number+"&kind="+k;}
-function showDriveFallback(message){
- if(!draft)return;setReady(false);
- const reader=document.querySelector('[data-page-reader="advanced"]'),status=reader?.querySelector("[data-reader-status]"),retry=reader?.querySelector("[data-reader-retry]");
- if(status){status.hidden=false;status.textContent=message||"Chưa tải được nội dung đề. Hãy thử lại hoặc nạp tệp hợp lệ.";}
- if(retry){retry.hidden=false;retry.onclick=()=>{if(!pdf&&!loading)autoSource();else paintPage();};}
- updateAvailability();
-}
-async function autoSource(){
- return;
- if(!draft||pdf||loading)return;
- const p=draft.paper,token=++loadSerial;loading=true;remoteFailed=false;setReady(false);if(remoteController)remoteController.abort();remoteController=new AbortController();const controller=remoteController;const rec=document.getElementById("advancedRecovery");if(rec)rec.hidden=true;
- status("Đang kết nối sách gốc; ưu tiên tải theo từng phần…");
- try{
-  const spec=window.HSKA4Papers?.papers["H79-"+String(p.number).padStart(2,"0")];const cached=(spec?await cacheGet("a4:"+p.number+":"+spec.sha).catch(()=>null):null)||await cacheGet(pdfKey).catch(()=>null);
-  if(token!==loadSerial||!draft)return;
-  if(cached){loading=false;await load(cached,false);if(!pdf&&draft&&draft.paper.number===p.number){remoteFailed=true;showDriveFallback();}return;}
-  const url=sourceURL(p,"pdf"),probe=await fetch(url,{headers:{Range:"bytes=0-1023"},credentials:"omit",cache:"no-store",signal:AbortSignal.any([controller.signal,AbortSignal.timeout(18000)])});
-  if(!probe.ok||probe.status!==206||probe.headers.get("content-range")!=="bytes 0-1023/"+size)throw Error("Nguồn Drive chưa cho đọc theo phần.");
-  const initial=new Uint8Array(await probe.arrayBuffer());
-  if(initial.length!==1024||String.fromCharCode(...initial.slice(0,5))!=="%PDF-")throw Error("Phản hồi không phải PDF nguồn.");
-  if(token!==loadSerial||!draft)return;
-  const e=await engine();if(token!==loadSerial||!draft)return;
-  class SourceRange extends e.PDFDataRangeTransport{
-   constructor(){super(size,initial);this.ctrl=new AbortController();}
-   requestDataRange(begin,end){const signal=this.ctrl.signal;
-    fetch(url,{headers:{Range:"bytes="+begin+"-"+(end-1)},credentials:"omit",cache:"no-store",signal:AbortSignal.any([signal,AbortSignal.timeout(35000)])}).then(async r=>{
-     if(r.status!==206||r.headers.get("content-range")!=="bytes "+begin+"-"+(end-1)+"/"+size)throw Error("Sai dải PDF");
-     const bytes=new Uint8Array(await r.arrayBuffer());if(bytes.length!==end-begin)throw Error("Thiếu dữ liệu PDF");if(!signal.aborted)this.onDataRange(begin,bytes);
-    }).catch(err=>{if(!signal.aborted&&token===loadSerial){remoteFailed=true;status("Chưa tải được câu hỏi. Hãy thử lại.");if(remoteTask)remoteTask.destroy().catch(()=>{});else if(remotePDF&&pdf)pdf.destroy().catch(()=>{});pdf=null;remotePDF=false;loading=false;showDriveFallback();}});
-   }
-   abort(){this.ctrl.abort();}
-  }
-  remoteTask=e.getDocument({range:new SourceRange(),length:size,disableAutoFetch:true,disableStream:true,rangeChunkSize:262144,isEvalSupported:false});
-  let openTimer;const next=await Promise.race([remoteTask.promise,new Promise((_,reject)=>{openTimer=setTimeout(()=>reject(Error("Quá thời gian mở PDF.")),25000);})]).finally(()=>clearTimeout(openTimer));
-  if(token!==loadSerial){await next.destroy();return;}
-  if(next.numPages!==212){await next.destroy();throw Error("Số trang không khớp sách gốc.");}
-  pdf=next;preparedPaper=null;remotePDF=true;status("Nội dung đề A4 đã sẵn sàng.");
-  const v=document.getElementById("advancedDriveView");if(v)v.hidden=true;await paint();
- }catch(e){if(token===loadSerial){remoteFailed=true;if(remoteTask)remoteTask.destroy().catch(()=>{});status("Không tự mở được sách: "+e.message);showDriveFallback("Không tải được PDF gốc: "+e.message);}}
- finally{if(token===loadSerial){loading=false;remoteTask=null;}}
-}
 function refreshAnswers(){
  if(!draft||!document.getElementById("advancedQuestionTitle"))return;
  const q=draft.q,g=groupFor(draft.paper,q),b=bands.find(x=>q>=x[1]&&q<=x[2]);
@@ -149,8 +101,8 @@ function mount(){const root=document.querySelector(".exam-advanced-shell");if(!r
   if(b.dataset.advancedFinish){if(draft.finished){showResult();return;}if(!(sourceReady||draft.externalConfirmed))return;if(!confirm("Nộp bài? Câu chưa trả lời được ghi nhận bỏ trống. Các câu tự luận cần tự đối chiếu."))return;setReady(false);draft.finished=true;draft.resultReview=false;draft.finishedAt=Date.now();persist();paint();return;}
   if(b.dataset.advancedRestart){if(!confirm("Làm lại đề và xóa câu trả lời hiện tại?"))return;draft.answers=Array(98).fill("");draft.finished=false;draft.resultReview=false;draft.finishedAt=0;draft.started=Date.now();draft.elapsedMs=0;draft.runningSince=0;draft.reviewMode=false;draft.sourcePage=draft.paper.pdfPage;draft.questionPage=draft.sourcePage;setQuestion(1);paintPage();return;}
   if(b.dataset.advancedResult){draft.resultReview=false;refreshAnswers();return;}
-  if(b.dataset.advancedBackToQuestions){if(!draft.reviewMode)return;draft.reviewMode=false;draft.sourcePage=draft.questionPage||draft.paper.pdfPage;paintPage();return;}
-  if(b.dataset.advancedReview){if(!draft.finished)return;if(preparedPaper!==null){const details=root.querySelector(".exam-source-details");if(details)details.open=true;status("PDF A4 riêng chỉ có câu hỏi. Để xem phần đáp án gốc, nạp sách PDF gốc đã xác thực; kết quả khách quan vẫn có trong bảng bên dưới.");return;}draft.resultReview=true;draft.questionPage=draft.sourcePage;draft.reviewMode=true;draft.sourcePage=draft.paper.answerPage;paint();return;}
+
+
  };
  paint();
 }

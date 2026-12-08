@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v816"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v824"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -191,9 +191,9 @@ assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoom
 
 for(const cls of ["exam-native-audio","exam-source-details","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");console.log("PASS V8.04 shared exam UI classes");
 
-assert.match(advancedRoomSource,/function setReady/);assert.match(advancedRoomSource,/advancedRecovery/);assert.match(advancedRoomSource,/Trang nguồn hiển thị trắng/);console.log("PASS V8.05 source readiness and blank-page recovery");
+assert.match(advancedRoomSource,/function setReady/);assert.match(advancedRoomSource,/advancedRecovery/);assert.match(advancedRoomSource,/Nội dung câu hỏi chưa hiển thị/);console.log("PASS V8.05 source readiness and blank-page recovery");
 
-assert.match(advancedRoomSource,/cv\.setAttribute\("data-rendered","1"\)/);assert.match(advancedRoomSource,/cv\.removeAttribute\("data-rendered"\)/);console.log("PASS V8.06 shared canvas visibility contract");
+assert.match(advancedRoomSource,/c\.dataset\.rendered="1"/);assert.match(advancedRoomSource,/cv\.removeAttribute\("data-rendered"\)/);console.log("PASS V8.06 shared canvas visibility contract");
 
 assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
 
@@ -210,3 +210,19 @@ assert.doesNotMatch(duckApp,/Giọng tổng hợp · TTS/);assert.match(duckApp,
 assert.doesNotMatch(duckApp,/class="duck-listen-player-top"/);console.log("PASS V8.15 compact player without redundant question counter");
 
 assert.match(duckApp,/aria-controls="duckListenAnswer"/);assert.match(duckApp,/out.hidden=!open/);assert.match(duckApp,/open\?"Ẩn đáp án":"Xem đáp án"/);console.log("PASS V8.16 reversible answer disclosure");
+
+const listening824=JSON.parse(advancedRoomSource.match(/const listeningRegionsV824=(\{[^\n]+\});/)[1]);
+const reading824={1:JSON.parse(advancedRoomSource.match(/const readingRegionsV824=\{1:(\{[^\n]+\})\};/)[1])};
+for(let n=2;n<=5;n++)reading824[n]=JSON.parse(advancedRoomSource.match(new RegExp("readingRegionsV824\\["+n+"\\]=(\\{[^\\n]+\\});"))[1]);
+let covered824=0,shared824=0,multi824=0;
+for(const paper of adv)for(let q=1;q<=98;q++){
+ const item=q<=40?null:reading824[paper.number][q];
+ const regions=item?[...item.context,...item.question]:listening824[paper.number][q];
+ assert.ok(regions.length, `Empty paper ${paper.number} question ${q}`);
+ covered824++;if(regions.length>1)multi824++;
+ if(q>=41&&q<=87){assert.ok(item.context.length);shared824++;}
+ for(const [page,y,z] of regions){assert.ok(Number.isInteger(page)&&page>=paper.pdfPage&&page<=paper.pdfEnd);assert.ok(Number.isFinite(y)&&Number.isFinite(z)&&y>=0&&z<=1&&z>y);}
+ for(let k=1;k<regions.length;k++)assert.ok(regions[k][0]>regions[k-1][0]||regions[k][0]===regions[k-1][0]&&regions[k][1]>=regions[k-1][1]);
+}
+assert.equal(covered824,490);assert.equal(shared824,235);
+console.log("PASS V8.24: 490 mapped questions, 235 with shared context, "+multi824+" multi-region questions");

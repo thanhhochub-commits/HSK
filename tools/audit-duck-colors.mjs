@@ -113,7 +113,7 @@ try{
   await p.goto(base+"/__advanced_render_test");
   await p.addScriptTag({path:path.join(root,"hsk-fixed-exam-data-v6.js")});
   const source=await readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");
-  await p.addScriptTag({content:source.replace("window.HSKAdvancedRoom={","window.HSKAdvancedRoom={testPDF:v=>{pdf=v;},paint,")});
+  await p.addScriptTag({content:source.replace("window.HSKAdvancedRoom={","window.HSKAdvancedRoom={testPDF:v=>{pdf=v;},paint,testQuestion:setQuestion,")});
   await p.evaluate(()=>{const r=window.HSKAdvancedRoom;const paper=window.HSKFixedExamData.advancedPapers[0];r.start(paper,7,"mock");document.querySelector("#testRoot").innerHTML=r.render();r.testPDF({getPage:async()=>({getViewport:()=>({width:400,height:250}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,250);c.fillStyle="#111";c.fillRect(20,20,220,30);c.fillRect(20,80,180,20);return {promise:Promise.resolve(),cancel(){}};}})});return r.paint();});
   const canvas=p.locator("#advancedCanvas");
   assert.equal(await canvas.getAttribute("data-rendered"),"1");
@@ -124,7 +124,21 @@ try{
   assert.equal(await canvas.isVisible(),false);assert.equal(await canvas.getAttribute("data-rendered"),null);
   assert.equal(await p.locator("#advancedRecovery").isVisible(),true);
   assert.equal(await p.locator('[data-advanced-choice="T"]').isDisabled(),true);
-  console.log("PASS V8.06 real CSS and canvas rendering",width);
+  await p.evaluate(()=>{const r=window.HSKAdvancedRoom;r.testPDF({getPage:async()=>({getViewport:()=>({width:400,height:1000}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,1000);c.fillStyle="#111";for(let y=0;y<1000;y+=10)c.fillRect(20,y,300,3);return {promise:Promise.resolve(),cancel(){}};}})});return r.testQuestion(35);});
+  assert.equal(await p.locator("#advancedQuestionPages canvas[data-rendered]").count(),2);
+  assert.deepEqual(await p.locator("#advancedQuestionPages canvas").evaluateAll(nodes=>nodes.map(n=>n.dataset.questionRegion)),["12","13"]);
+  await p.evaluate(()=>window.HSKAdvancedRoom.testQuestion(41));
+  assert.ok(await p.locator("#advancedContext").isVisible());
+  await p.evaluate(()=>{document.getElementById("advancedContextPages").firstElementChild.dataset.retained="yes";});
+  await p.evaluate(()=>window.HSKAdvancedRoom.testQuestion(42));
+  assert.equal(await p.locator("#advancedContextPages canvas").first().getAttribute("data-retained"),"yes");
+  await p.evaluate(()=>window.HSKAdvancedRoom.testQuestion(69));
+  assert.ok(await p.locator("#advancedContext").isVisible());
+  assert.equal(await p.locator("#advancedQuestionPages").isVisible(),false);
+  await p.evaluate(()=>window.HSKAdvancedRoom.testQuestion(88));
+  assert.equal(await p.locator("#advancedContext").isVisible(),false);
+  assert.ok(await p.locator("#advancedCanvas").isVisible());
+  console.log("PASS V8.24: cross-page choices, retained reading context, ordering, writing",width);
   await p.close();
  }
 

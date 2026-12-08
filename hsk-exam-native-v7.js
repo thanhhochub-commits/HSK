@@ -729,8 +729,10 @@ function refreshAnswers(code,onReady){
 async function paint(code,onReady){
  const el=visible(code);if(!el)return;const s=current(code);setStatus(s);
  const reader=el.querySelector('[data-page-reader="native"]');if(!reader)return;
- if(!s.pdf){refreshAnswers(code,onReady);return;}
- const max=s.pdf.numPages;
+ if(!s.pdf){refreshAnswers(code,onReady);return window.HSKExamPages.bind(reader,{pdf:null,min:1,max:1,page:1,error:s.errors.pdf||undefined,onRetry:s.errors.pdf?()=>{s.errors.pdf="";load(s,"pdf",null,onReady);}:undefined});}
+ // Source PDFs may include scripts or answer keys after the final question. Do not expose them in the live room.
+ const b=(window.HSKFixedExamData?.books||[]).find(x=>x.code===code),total=b.parts.reduce((a,n)=>a+n,0),regions=s.map||Array.from({length:total},(_,i)=>{const q=question(code,i+1);return [...q.prompt,...q.choices.flat()];});
+ const max=Math.min(s.pdf.numPages,Math.max(1,...regions.flat().map(r=>r[0])));
  if(!s.readerPage){try{s.readerPage=Number(sessionStorage.getItem("hsk-reader:"+code))||1;}catch(e){s.readerPage=1;}}
  s.readerPage=Math.max(1,Math.min(max,s.readerPage));
  return window.HSKExamPages.bind(reader,{pdf:s.pdf,min:1,max,page:s.readerPage,zoom:s.readerZoom,onPage:n=>{s.readerPage=n;try{sessionStorage.setItem("hsk-reader:"+code,String(n));}catch(e){}},onZoom:z=>{s.readerZoom=z;},onReady:()=>{s.pageReady=true;refreshAnswers(code,onReady);},onError:()=>refreshAnswers(code,onReady)});

@@ -26,6 +26,18 @@ try{
   await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await p.goto(base+"/#textbook-lesson?id=book-1-1&step=listen&audio=s0");
   await p.locator(".duck-listen-shared").waitFor();
+  assert.equal(await p.locator("#duckListenRate option").count(),11);
+  assert.equal(await p.locator("#duckListenRate").inputValue(),"1");
+  await p.locator("#duckListenRate").selectOption("1.2");
+  // Simulated speech service verifies real utterance rates without relying on installed voices.
+  await p.evaluate(()=>{window.__rates=[];Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[{name:"Test Mandarin",lang:"zh-CN"}],cancel(){},speak(u){window.__rates.push(u.rate);u.onstart?.();}}});});
+  await p.locator('[data-action="duckV8Listen"]').click();
+  assert.equal(await p.evaluate(()=>window.__rates.at(-1)),1.2);
+  await p.locator("#duckListenRate").selectOption("0.7");
+  assert.equal(await p.evaluate(()=>window.__rates.at(-1)),0.7);
+  await p.locator('[data-action="duckV8Listen"]').click();
+  assert.equal(await p.locator('[data-action="duckV8Listen"]').getAttribute("aria-pressed"),"false");
+
   await p.locator('[data-action="duckV812Reveal"]').click();
   const answer=await p.locator("#duckLinkedFeedback b").textContent();
   await p.locator("#duckLinkedInput").fill(answer);
@@ -34,6 +46,7 @@ try{
   const score=await p.locator(".duck-listen-shared .study-pill").textContent();
   await p.evaluate(()=>location.hash="listening?id=book-1-1&audio=s0");
   await p.locator('main[data-view="listening"]').waitFor();
+  assert.equal(await p.locator("#duckListenRate").inputValue(),"0.7");
   assert.equal(await p.locator("#duckLinkedInput").inputValue(),answer);
   assert.equal(await p.locator(".duck-listen-shared .study-pill").textContent(),score);
   await p.locator('[data-action="duckV812Reveal"]').click();

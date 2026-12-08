@@ -20,6 +20,31 @@ let failures=[];let unresolved=[];
 try{
  browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox"]});
  await mkdir("audit-screenshots",{recursive:true});
+ // Both entry points must show the same question, answer and persisted draft.
+ {
+  const p=await browser.newPage({viewport:{width:1366,height:768}});
+  await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await p.goto(base+"/#textbook-lesson?id=book-1-1&step=listen&audio=s0");
+  await p.locator(".duck-listen-shared").waitFor();
+  await p.locator('[data-action="duckV812Reveal"]').click();
+  const answer=await p.locator("#duckLinkedFeedback b").textContent();
+  await p.locator("#duckLinkedInput").fill(answer);
+  await p.locator('[data-action="duckV8Dictation"]').click();
+  assert.match(await p.locator("#duckLinkedFeedback").textContent(),/Chính xác/);
+  const score=await p.locator(".duck-listen-shared .study-pill").textContent();
+  await p.evaluate(()=>location.hash="listening?id=book-1-1&audio=s0");
+  await p.locator('main[data-view="listening"]').waitFor();
+  assert.equal(await p.locator("#duckLinkedInput").inputValue(),answer);
+  assert.equal(await p.locator(".duck-listen-shared .study-pill").textContent(),score);
+  await p.locator('[data-action="duckV812Reveal"]').click();
+  assert.equal(await p.locator("#duckLinkedFeedback b").textContent(),answer);
+  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),15);
+  await p.locator('[data-action=duckListenLevel][data-id="79"]').click();
+  await p.locator('.duck-listen-chapter-list [data-book="book-79-1"]').waitFor();
+  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),24);
+  await p.close();console.log("PASS V8.12 shared listening UI and cross-route saved state");
+ }
+
  // Dedicated sidebar regression: route changes, mobile drawer and desktop/tablet toggle.
  for(const width of [1366,1024,768,390]){
   const p=await browser.newPage({viewport:{width,height:844},reducedMotion:"reduce"});
@@ -133,7 +158,7 @@ try{
   console.log("DUCK_DISCOVERY_SMOKE_PASS",width);
   // Legacy route must redirect, with no obsolete controls anywhere on the home dashboard.
   await page.evaluate(()=>location.hash="pronunciation");await page.waitForFunction(()=>location.hash==="#listening");
-  await page.locator("#dictationInput").waitFor();assert.equal(await page.locator(".duck-listen-player").count(),1);assert.equal(await page.locator('[data-to="pronunciation"],[data-action="recognize"]').count(),0);
+  await page.locator("#duckLinkedInput").waitFor();assert.equal(await page.locator(".duck-listen-player").count(),1);assert.equal(await page.locator('[data-to="pronunciation"],[data-action="recognize"]').count(),0);
   await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".study-roadmap-grid").waitFor();
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
@@ -169,8 +194,8 @@ try{
   for(let level=1;level<=7;level++){await page.locator('.duck-v730-level[data-id="'+level+'"]').click();assert.equal(await page.locator(".duck-v730-lesson-row").count(),textbookCounts[level-1]);}
   await page.locator('.duck-v730-level[data-id="1"]').click();
   await page.locator('[data-action="duckResume"][data-book="book-1-1"]').last().click();
-  await page.locator(".duck-v730-workspace").waitFor();assert.equal(await page.locator(".duck-v730-step").count(),5);
-  assert.equal(await page.locator('.duck-v730-step[data-value="listen"]').count(),0);
+  await page.locator(".duck-v730-workspace").waitFor();assert.equal(await page.locator(".duck-v730-step").count(),6);
+  assert.equal(await page.locator('.duck-v730-step[data-value="listen"]').count(),1);
   assert.match(await page.locator(".duck-v730-chapter-head h1").textContent(),/你好/);
   await page.locator('.duck-v730-step[data-value="test"]').click();
   assert.equal(await page.locator(".duck-source-reader").count(),0);

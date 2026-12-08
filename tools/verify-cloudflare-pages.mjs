@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v829"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v830"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -247,3 +247,13 @@ assert.match(nativeCode,/for\(const kind of \["audio"\]\)/);
 assert.doesNotMatch(duckApp,/data-native-file="pdf"/);
 assert.doesNotMatch(advancedRoomSource,/data-advanced-file="pdf"/);
 console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-page rejection");
+
+const originalPage=await fs.readFile(path.join(root,"duck-original-practice.html"),"utf8");
+const originalSource=await fs.readFile(path.join(root,"duck-original-hsk1-v830.js"),"utf8");
+const originalContext={window:{}};new (await import("node:vm")).Script(originalSource).runInNewContext(originalContext);
+const original=originalContext.window.HSKDuckOriginal,originalRows=original.sections.flatMap(s=>s.rows);
+assert.equal(original.code,"DUCK-HSK1-01");assert.equal(original.sections.length,8);assert.equal(originalRows.length,40);
+for(let i=0;i<40;i++){const q=originalRows[i];assert.equal(q.n,i+1);assert.ok(q.options.includes(q.key));assert.ok(i<20?q.audio:q.text&&q.py);if(q.pic)assert.ok(original.pics[q.pic]);if(q.images)assert.ok(q.images.every(k=>original.pics[k]));}
+assert.doesNotMatch(originalPage,/<canvas|<iframe|type="file"/);assert.match(duckApp,/duck-original-practice\.html/);
+new (await import("node:vm")).Script(await fs.readFile(path.join(root,"duck-original-practice-v830.js"),"utf8"));
+console.log("PASS: original HSK1 native web paper, 40 answers, 8 groups, no PDF or file input");

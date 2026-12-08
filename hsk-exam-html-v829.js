@@ -17,7 +17,7 @@ function layoutOK(b){
  const box=a=>xy(a,4)&&a[2]>a[0]&&a[3]>a[1];
  return b.items.some(i=>i?.kind==="text")&&b.items.every(i=>{
   if(!i||typeof i!=="object")return false;
-  if(i.kind==="text")return textOK(i.text)&&xy(i.origin,2)&&finite(i.size,1,180)&&finite(i.angle,-360,360)&&hex(i.color)&&["serif","sans"].includes(i.family)&&typeof i.bold==="boolean"&&typeof i.italic==="boolean";
+  if(i.kind==="text")return textOK(i.text)&&xy(i.origin,2)&&finite(i.size,1,180)&&finite(i.angle,-360,360)&&hex(i.color)&&["serif","sans"].includes(i.family)&&(i.opacity===undefined||finite(i.opacity,0,1))&&typeof i.bold==="boolean"&&typeof i.italic==="boolean";
   if(i.kind==="image")return box(i.box)&&imageOK(i.src)&&textOK(i.alt)&&((i.box[2]-i.box[0])*(i.box[3]-i.box[1])<b.width*b.height*.70);
   if(i.kind==="rect")return box(i.box)&&(i.fill===null||hex(i.fill))&&(i.stroke===null||hex(i.stroke))&&finite(i.strokeWidth,0,20);
   if(i.kind==="line")return xy(i.xy,4)&&hex(i.stroke)&&finite(i.strokeWidth,0,20);
@@ -31,7 +31,7 @@ function nativeLayout(b){
  const box=(e,a)=>{position(e,a[0],a[1]);e.style.width=pct(a[2]-a[0],b.width);e.style.height=pct(a[3]-a[1],b.height);};
  for(const i of b.items){
   let e;
-  if(i.kind==="text"){e=node("span",i.text);position(e,...i.origin);Object.assign(e.style,{display:"block",fontSize:cw(i.size),lineHeight:"1",whiteSpace:"pre",overflowWrap:"normal",color:i.color,fontFamily:i.family==="serif"?' "Noto Serif CJK SC","SimSun","Songti SC","Times New Roman",serif':' "Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif',fontWeight:i.bold?"700":"400",fontStyle:i.italic?"italic":"normal",transformOrigin:"0 0",transform:"rotate("+i.angle+"deg) translateY(-0.8em)"});}
+  if(i.kind==="text"){e=node("span",i.text);position(e,...i.origin);Object.assign(e.style,{display:"block",fontSize:cw(i.size),lineHeight:"1",whiteSpace:"pre",overflowWrap:"normal",color:i.color,opacity:i.opacity??1,fontFamily:i.family==="serif"?' "Noto Serif CJK SC","SimSun","Songti SC","Times New Roman",serif':' "Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif',fontWeight:i.bold?"700":"400",fontStyle:i.italic?"italic":"normal",transformOrigin:"0 0",transform:"rotate("+i.angle+"deg) translateY(-0.8em)"});}
   else if(i.kind==="image"){e=node("img");e.src=i.src;e.alt=i.alt;e.decoding="async";box(e,i.box);Object.assign(e.style,{objectFit:"fill",maxWidth:"none",display:"block"});}
   else if(i.kind==="rect"){e=node("div");e.setAttribute("aria-hidden","true");box(e,i.box);e.style.boxSizing="border-box";e.style.background=i.fill||"transparent";if(i.stroke)e.style.border=cw(i.strokeWidth)+" solid "+i.stroke;}
   else{e=node("div");e.setAttribute("aria-hidden","true");const [x,y,X,Y]=i.xy;position(e,x,y);Object.assign(e.style,{width:cw(Math.hypot(X-x,Y-y)),height:cw(i.strokeWidth),background:i.stroke,transformOrigin:"0 0",transform:"rotate("+Math.atan2(Y-y,X-x)+"rad)"});}

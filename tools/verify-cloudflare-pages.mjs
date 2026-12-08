@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v828"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v829"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -187,17 +187,17 @@ const advancedRoomSource=await fs.readFile(path.join(root,"hsk-advanced-room-v75
 
 assert.match(advancedRoomSource,/function grade/);assert.match(advancedRoomSource,/data-advanced-question/);console.log("PASS V8.02: five distinct source page maps, 490 question slots, objective reference marking");
 
-assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoomSource,/PDFDataRangeTransport/);assert.match(advancedRoomSource,/if\(!pdf&&!loading\)autoSource\(\)/);const advancedAdapter=await fs.readFile(path.resolve("functions/api/advanced-source.js"),"utf8");assert.match(advancedAdapter,/Content-Range/);console.log("PASS V8.03 automatic source connection and verified-range adapter");
+assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoomSource,/PDFDataRangeTransport/);assert.doesNotMatch(advancedRoomSource,/if\(!pdf&&!loading\)autoSource\(\)/);const advancedAdapter=await fs.readFile(path.resolve("functions/api/advanced-source.js"),"utf8");assert.match(advancedAdapter,/Content-Range/);console.log("PASS V8.03 automatic source connection and verified-range adapter");
 
 for(const cls of ["exam-native-audio","exam-source-details","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");console.log("PASS V8.04 shared exam UI classes");
 
-const pageReaderSource=await fs.readFile(path.join(root,"hsk-exam-pages-v825.js"),"utf8");
-assert.match(html,/hsk-exam-pages-v825\.js/);
+const pageReaderSource=await fs.readFile(path.join(root,"hsk-exam-reader-html-v829.js"),"utf8");
+assert.match(html,/hsk-exam-reader-html-v829\.js/);
 assert.match(advancedRoomSource,/function refreshAnswers\(/);
 assert.match(advancedRoomSource,/function paintPage\(/);
 assert.match(nativeCode,/function refreshAnswers\(/);
-assert.match(pageReaderSource,/while\(m.size>4\)/);
-assert.match(pageReaderSource,/cv\.getContext\("2d"\)\.drawImage\(src,0,0\)/);
+assert.match(pageReaderSource,/HSKExamHTML/);
+assert.doesNotMatch(pageReaderSource,/<canvas|createElement\("canvas"\)|getDocument\(/);
 assert.match(duckApp,/paper\.replaceWith\(nextPaper\)/);assert.match(duckApp,/oldButtons\.forEach/);assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/paintPage\(|sourcePage\s*=/);
 assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/groupFor\(draft\.paper,draft\.q\)/);
 assert.match(advancedRoomSource,/HSKExamPages\.bind/);
@@ -229,14 +229,21 @@ assert.equal(Object.values(papers).reduce((n,p)=>n+p.count,0),1242);
 for(const book of fixedBooks){const p=papers[book.code];assert.ok(p&&p.first>=1&&p.last>=p.first&&/^[a-f0-9]{64}$/.test(p.sha));}
 for(const paper of fixedContext.window.HSKFixedExamData.advancedPapers){const p=papers["H79-"+String(paper.number).padStart(2,"0")];assert.equal(p.first,paper.pdfPage+1);assert.equal(p.last,paper.pdfEnd);assert.ok(paper.questionGroups.every(g=>g[2]>=p.first&&g[3]<=p.last));}
 for(const spec of Object.values(papers)){const calls=[],doc=a4.wrap({numPages:spec.count,getPage:async n=>{calls.push(n);return n;},destroy:async()=>{}},spec);assert.equal(await doc.getPage(spec.first),1);assert.equal(await doc.getPage(spec.last),spec.count);await assert.rejects(doc.getPage(spec.first-1));await assert.rejects(doc.getPage(spec.last+1));}
-assert.match(html,/hsk-a4-papers-v827\.js/);assert.match(nativeCode,/HSKA4Papers\.wrap/);assert.match(advancedRoomSource,/HSKA4Papers\.wrap/);assert.match(pageReaderSource,/1488,h=2105/);
+assert.match(html,/hsk-a4-papers-v827\.js/);assert.match(nativeCode,/HSKA4Papers\.wrap/);assert.match(advancedRoomSource,/HSKA4Papers\.wrap/);assert.match(pageReaderSource,/api\.render/);
 console.log("PASS: all 82 A4 manifests, 1242 pages, logical-to-local PDF mappings and out-of-range guards");
 
-const webPaperSource=await fs.readFile(path.join(root,"hsk-exam-web-v828.js"),"utf8");
-new (await import("node:vm")).Script(webPaperSource);
-assert.match(html,/hsk-exam-web-v828\.js/);
-assert.match(webPaperSource,/hsk-web-svg-v1/);
-assert.match(webPaperSource,/DOMParser/);
-assert.match(pageReaderSource,/webSheet\.replaceChildren\(page\)/);
-assert.match(nativeCode,/hasWeb\(code\)/);
-console.log("PASS: native web import and independent reader integration registered");
+
+const webPaperSource=await fs.readFile(path.join(root,"hsk-exam-html-v829.js"),"utf8");
+const htmlContext={window:{HSKA4Papers:a4},Map};new (await import("node:vm")).Script(webPaperSource).runInNewContext(htmlContext);
+const htmlAPI=htmlContext.window.HSKExamHTML;
+for(const [code,spec] of Object.entries(papers)){
+ const fixture={format:"hsk-html-v1",code,source:"Synthetic fixture",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"Test "+i}]}))};
+ assert.equal(htmlAPI.validate(fixture,code),fixture);
+ assert.throws(()=>htmlAPI.validate({...fixture,pages:fixture.pages.slice(1)},code));
+}
+assert.match(html,/hsk-exam-html-v829\.js/);
+assert.doesNotMatch(html,/hsk-exam-pages-v825\.js|hsk-exam-web-v828\.js/);
+assert.match(nativeCode,/for\(const kind of \["audio"\]\)/);
+assert.doesNotMatch(duckApp,/data-native-file="pdf"/);
+assert.doesNotMatch(advancedRoomSource,/data-advanced-file="pdf"/);
+console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-page rejection");

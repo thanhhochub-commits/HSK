@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
 const allowed=new Set([".html",".js",".css",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".woff",".woff2",".json"]);
-const queue=["index.html","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
+const queue=["index.html","hsk-atelier-hero-v44.svg","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
 for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"])queue.push("flash-examples-v717-"+band+".json");
 const htmlRefs=/(?:src|href)\s*=\s*["']([^"']+)["']/g;
 const cssRefs=/url\(\s*["']?([^)'"]+)["']?\s*\)/g;

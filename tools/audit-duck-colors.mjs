@@ -105,47 +105,26 @@ try{
   await p.close();console.log("PASS V8.11 sidebar and removed tutor",width);
  }
 
- // Exercise the actual page reader and advanced room on deterministic synthetic PDF pages.
+ // Exercise the actual HTML reader and advanced room with original synthetic fixtures.
  for(const width of [1366,390]){
   const p=await browser.newPage({viewport:{width,height:768}});
   await p.route(base+"/__advanced_render_test",r=>r.fulfill({contentType:"text/html",body:'<!doctype html><html><head><link rel="stylesheet" href="/styles-hsk-exams-v6.css"></head><body><div class="app-shell"><div class="container" id="testRoot"></div></div></body></html>'}));
   await p.goto(base+"/__advanced_render_test");
-  await p.addScriptTag({path:path.join(root,"hsk-fixed-exam-data-v6.js")});
-  await p.addScriptTag({path:path.join(root,"hsk-exam-pages-v825.js")});
-  const source=await readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");
-  await p.addScriptTag({content:source.replace("window.HSKAdvancedRoom={","window.HSKAdvancedRoom={testPDF:v=>{pdf=v;},paint,setQuestion,")});
-  await p.evaluate(()=>{const r=window.HSKAdvancedRoom;const paper=window.HSKFixedExamData.advancedPapers[0];r.start(paper,7,"mock");document.querySelector("#testRoot").innerHTML=r.render();window.__pageCalls=[];window.__fakePDF={numPages:212,getPage:async n=>{window.__pageCalls.push(n);if(n===10)throw Error("Synthetic page error");return {getViewport:()=>({width:400,height:1000}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,1000);c.fillStyle="#111";c.fillRect(20,20,220,30);c.fillRect(20,80,180,20);return {promise:Promise.resolve(),cancel(){}};}};}};r.testPDF(window.__fakePDF);return r.paint();});
-  const canvas=p.locator("#advancedCanvas");
-  await p.waitForFunction(()=>document.querySelector("#advancedCanvas")?.dataset.sourcePage==="8");
-  assert.ok(await canvas.isVisible());
-  assert.equal(await canvas.getAttribute("data-rendered"),"1");
-  assert.equal(await p.locator('[data-advanced-choice="T"]').isEnabled(),true);
-  await p.locator('[data-reader-zoom="25"]').click();
-  await p.evaluate(()=>{const c=document.querySelector("#advancedCanvas");window.__canvas=c;document.querySelector(".exam-reader-scroll").scrollTop=80;});
-  const pos=await p.locator(".exam-reader-scroll").evaluate(e=>e.scrollTop);
-  await p.evaluate(()=>window.HSKAdvancedRoom.mount());
+  for(const name of ["hsk-fixed-exam-data-v6.js","hsk-a4-papers-v827.js","hsk-exam-html-v829.js","hsk-exam-reader-html-v829.js","hsk-advanced-room-v75.js"])await p.addScriptTag({path:path.join(root,name)});
+  await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:404,body:""}));
+  const fixture=await p.evaluate(()=>{const code="H79-01",spec=window.HSKA4Papers.papers[code],r=window.HSKAdvancedRoom;r.start(window.HSKFixedExamData.advancedPapers[0],7,"mock");document.querySelector("#testRoot").innerHTML=r.render();r.mount();return {format:"hsk-html-v1",code,source:"Original synthetic test",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"测试 "+(i+1)}]}))};});
+  await p.locator("[data-html-file]").waitFor({state:"visible"});
+  assert.equal(await p.locator("[data-page-reader] canvas,[data-page-reader] svg").count(),0);
+  await p.locator("[data-html-file]").setInputFiles({name:"H79-01.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fixture))});
+  await p.locator("[data-html-sheet] article").waitFor({state:"visible"});
+  await p.locator('[data-reader-step="1"]').click();
+  await p.waitForFunction(()=>document.querySelector(".exam-html-question")?.textContent==="测试 2");
+  await p.evaluate(()=>window.__sheet=document.querySelector("[data-html-sheet] article"));
   await p.locator('[data-advanced-question="54"]').click();
+  assert.ok(await p.evaluate(()=>window.__sheet===document.querySelector("[data-html-sheet] article")));
   assert.match(await p.locator("#advancedQuestionTitle").textContent(),/Câu 54/);
-  assert.equal(await canvas.getAttribute("data-source-page"),"8");
-  assert.ok(await p.evaluate(()=>window.__canvas===document.querySelector("#advancedCanvas")));
-  assert.equal(await p.locator(".exam-reader-scroll").evaluate(e=>e.scrollTop),pos);
-  assert.equal(await p.locator("[data-reader-percent]").textContent(),"125%");
-  await p.locator('[data-reader-step="1"]').click();
-  await p.waitForFunction(()=>document.querySelector("#advancedCanvas")?.dataset.sourcePage==="9");
-  assert.match(await p.locator("#advancedQuestionTitle").textContent(),/Câu 54/);
-  await p.locator('[data-reader-step="1"]').click();
-  await p.locator("[data-reader-retry]").waitFor({state:"visible"});
-  assert.equal(await canvas.getAttribute("data-source-page"),"9");
-  assert.match(await p.locator("[data-reader-status]").textContent(),/Chưa tải được/);
-  assert.equal(await p.locator("[data-reader-shown]").textContent(),"Đang xem 2");
-  await p.locator('[data-reader-step="-1"]').click();
-  await p.waitForFunction(()=>document.querySelector("[data-reader-status]")?.hidden);
-  assert.equal(await canvas.getAttribute("data-source-page"),"9");
-  assert.equal(await p.locator("[data-reader-percent]").textContent(),"125%");
-  console.log("PASS V8.25 independent page/question navigation, zoom, scroll and failed-page recovery",width);
   await p.close();
  }
-
  for(const [width,height] of [[1366,768],[390,844]]){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
   const errors=[];page.on("pageerror",e=>errors.push(String(e)));
@@ -392,48 +371,31 @@ try{
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();const allExamCount=await page.locator(".exam-card").count();await page.locator('[data-action="duckExamFilter"][data-value="done"]').click();assert.equal(await page.locator(".exam-card").count(),0);await page.locator('[data-action="duckExamFilter"][data-value="all"]').click();assert.equal(await page.locator(".exam-card").count(),allExamCount);assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
   await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await page.locator(".exam-native-shell").waitFor();await inspect("exam-native-unloaded");
-  assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
+  assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
   assert.equal(await page.locator('[data-action="examPick"]').first().isDisabled(),true);
   assert.equal(await page.locator('[data-action="finishExam"]').isDisabled(),true);
   const audio=await page.locator("#examNativeAudio").elementHandle(),reader=await page.locator("[data-page-reader]").elementHandle();
-  await page.locator('[data-action="examJump"][data-id="5"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
+  await page.locator('[data-action="examJump"][data-id="5"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
   assert.equal(await page.locator('[data-action="examPick"]').count(),3);assert.ok(await audio.evaluate(el=>el.isConnected));assert.ok(await reader.evaluate(el=>el.isConnected));
-  await page.locator('[data-action="examJump"][data-id="10"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
-  await page.locator('[data-action="examJump"][data-id="20"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
+  await page.locator('[data-action="examJump"][data-id="10"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
+  await page.locator('[data-action="examJump"][data-id="20"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
   await page.locator('[data-action="examJump"][data-id="30"]').click();assert.equal(await page.locator('[data-action="examPick"]').count(),6);
   
-  await page.evaluate(async()=>{const shell=document.querySelector(".exam-native-shell"),api=window.HSKExamNative,state=api.testState(shell.dataset.code);state.pdf={numPages:30,getPage:async n=>({getViewport:()=>({width:400,height:1400}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,1400);c.fillStyle="#123456";c.fillRect(0,0,400,120);return {promise:Promise.resolve(),cancel(){}};}})};state.audio="data:audio/mpeg;base64,";state.readerPage=1;await api.paint(shell.dataset.code);});
-  await page.locator("#nativeCanvas[data-rendered='1']").waitFor({state:"visible"});
+  const webFixture=await page.evaluate(()=>{const code=document.querySelector(".exam-native-shell").dataset.code,spec=window.HSKA4Papers.papers[code],state=window.HSKExamNative.testState(code);state.audio="data:audio/mpeg;base64,";return {format:"hsk-html-v1",code,source:"Original synthetic test",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"测试 "+(i+1)}]}))};});
+  await page.locator("[data-html-file]").waitFor({state:"visible"});
+  await page.locator("[data-html-file]").setInputFiles({name:"wrong.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...webFixture,code:"H00000"}))});
+  await page.waitForFunction(()=>document.querySelector("[data-html-status]").textContent.includes("không đúng"));
+  await page.locator("[data-html-file]").setInputFiles({name:webFixture.code+".json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(webFixture))});
+  await page.locator("[data-html-sheet] article").waitFor({state:"visible"});
   await page.locator('[data-reader-step="1"]').click();
-  await page.waitForFunction(()=>document.querySelector("#nativeCanvas")?.dataset.sourcePage==="2");
-  await page.locator('[data-reader-zoom="25"]').click();
-  await page.evaluate(()=>{const reader=document.querySelector('[data-page-reader="native"]'),canvas=reader.querySelector("canvas"),scroll=reader.querySelector(".exam-reader-scroll"),nav=document.querySelector(".exam-native-nav");scroll.scrollTop=100;scroll.scrollLeft=30;window.__nativeReader={reader,canvas,scroll,nav,audio:document.getElementById("examNativeAudio"),top:scroll.scrollTop,left:scroll.scrollLeft,pixels:Array.from(canvas.getContext("2d").getImageData(10,10,1,1).data),writes:0};new MutationObserver(m=>window.__nativeReader.writes+=m.length).observe(canvas,{attributes:true,attributeFilter:["width","height","data-source-page","data-rendered"]});});
-  for(const action of ['[data-action="examJump"][data-id="5"]','[data-action="nextExam"]','[data-action="prevExam"]','[data-action="examPick"]']){
-    await page.locator(action).first().click();
-    assert.ok(await page.evaluate(()=>{const a=window.__nativeReader,c=document.getElementById("nativeCanvas"),r=document.querySelector('[data-page-reader="native"]');return a.reader===r&&a.canvas===c&&a.nav===document.querySelector(".exam-native-nav")&&a.audio===document.getElementById("examNativeAudio")&&a.scroll.scrollTop===a.top&&a.scroll.scrollLeft===a.left&&c.dataset.sourcePage==="2"&&r.querySelector("[data-reader-percent]").textContent==="125%"&&a.writes===0&&JSON.stringify(a.pixels)===JSON.stringify(Array.from(c.getContext("2d").getImageData(10,10,1,1).data));}),"Native answer actions must not replace, redraw or scroll the reader");
-  }
-  console.log("PASS V8.26 loaded native reader survives actual question and answer clicks",width);
-  // Import a synthetic web document through the actual local file input; no PDF is needed.
-  const webFixture=await page.evaluate(()=>{const code=document.querySelector(".exam-native-shell").dataset.code,spec=window.HSKA4Papers.papers[code];return {format:"hsk-web-svg-v1",code,first:spec.first,last:spec.last,pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842"><text x="60" y="70" font-family="SimSun">测试 '+(i+1)+'</text></svg>'}))};});
-  const wrong={...webFixture,code:"H00000"};
-  await page.locator("[data-web-paper]").setInputFiles({name:"wrong.hsk.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(wrong))});
-  await page.waitForFunction(()=>document.querySelector("[data-web-status]").textContent.includes("Không nạp được"));
-  await page.locator("[data-web-paper]").setInputFiles({name:webFixture.code+".hsk.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(webFixture))});
-  await page.locator("[data-web-sheet] svg text").waitFor({state:"visible"});
-  assert.equal(await page.locator("#nativeCanvas").isVisible(),false);
-  assert.match(await page.locator("[data-web-sheet] svg text").textContent(),/测试/);
-  await page.locator('[data-reader-step="1"]').click();
-  await page.waitForFunction(()=>document.querySelector("[data-web-sheet] svg text")?.textContent==="测试 2");
-  await page.evaluate(()=>{window.__webSheet=document.querySelector("[data-web-sheet] svg");});
+  await page.waitForFunction(()=>document.querySelector(".exam-html-question")?.textContent==="测试 2");
+  await page.evaluate(()=>window.__webSheet=document.querySelector("[data-html-sheet] article"));
   await page.locator('[data-action="examJump"][data-id="20"]').click();
-  assert.ok(await page.evaluate(()=>window.__webSheet===document.querySelector("[data-web-sheet] svg")));
-  assert.equal(await page.locator("[data-web-sheet] svg text").textContent(),"测试 2");
-  await page.locator("[data-web-clear]").click();
-  await page.locator("#nativeCanvas[data-rendered='1']").waitFor({state:"visible"});
-  console.log("PASS V8.28 native web document import, wrong-code rejection and independent navigation",width);
-
+  assert.ok(await page.evaluate(()=>window.__webSheet===document.querySelector("[data-html-sheet] article")));
+  assert.equal(await page.locator("[data-page-reader] canvas,[data-page-reader] svg").count(),0);
+  console.log("PASS V8.29 native HTML import, independent question selection, no PDF canvas",width);
   await inspect("exam-native-reading");await page.evaluate(()=>{window.confirm=()=>true;});await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
-  for(let n=2;n<=12;n++){await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();await page.locator(".exam-native-shell").waitFor();assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.match(await page.locator(".container h1").textContent(),new RegExp("Đề "+String(n).padStart(2,"0")));await page.locator('[data-action="examJump"][data-id="25"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();}
+  for(let n=2;n<=12;n++){await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();await page.locator(".exam-native-shell").waitFor();assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.match(await page.locator(".container h1").textContent(),new RegExp("Đề "+String(n).padStart(2,"0")));await page.locator('[data-action="examJump"][data-id="25"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();}
   assert.equal(await page.locator(".exam-levels .btn").count(),7);await page.locator('.exam-levels [data-id="7"]').click();assert.equal(await page.locator(".exam-card[data-advanced-paper]").count(),5);assert.equal(await page.locator('.exam-levels [aria-pressed="true"]').textContent(),"HSK 7–9");assert.equal(await page.locator('.exam-levels [data-id="8"],.exam-levels [data-id="9"]').count(),0);await inspect("exam-level-7-9");
   await page.locator('.exam-levels [data-id="2"]').click();
   assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Thi tương tác"}).count(),12);
@@ -442,11 +404,11 @@ try{
     await page.locator(".exam-native-shell").waitFor();
     assert.equal(await page.locator(".exam-pdf-frame").count(),0);
     assert.equal(await page.locator(".exam-native-nav .exam-number").count(),60);
-    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
+    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
     await page.locator('[data-action="examJump"][data-id="10"]').click();
-    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
+    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
     await page.locator('[data-action="examJump"][data-id="35"]').click();
-    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
+    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
     await page.locator('[data-action="examJump"][data-id="59"]').click();
     assert.equal(await page.locator('[data-action="examPick"]').count(),5);
     if(n===1)await inspect("exam-hsk2-reading");

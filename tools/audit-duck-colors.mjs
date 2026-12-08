@@ -123,7 +123,8 @@ try{
   await p.locator('[data-reader-zoom="25"]').click();
   await p.evaluate(()=>{const c=document.querySelector("#advancedCanvas");window.__canvas=c;document.querySelector(".exam-reader-scroll").scrollTop=80;});
   const pos=await p.locator(".exam-reader-scroll").evaluate(e=>e.scrollTop);
-  await p.evaluate(()=>window.HSKAdvancedRoom.setQuestion(54));
+  await p.evaluate(()=>window.HSKAdvancedRoom.mount());
+  await p.locator('[data-advanced-question="54"]').click();
   assert.match(await p.locator("#advancedQuestionTitle").textContent(),/Câu 54/);
   assert.equal(await canvas.getAttribute("data-source-page"),"8");
   assert.ok(await p.evaluate(()=>window.__canvas===document.querySelector("#advancedCanvas")));
@@ -149,6 +150,10 @@ try{
   const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
   const errors=[];page.on("pageerror",e=>errors.push(String(e)));
   await page.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+  // Inject synthetic PDF state into the actual native exam app, not a stand-alone question handler.
+  const nativeTestSource=await readFile(path.join(root,"hsk-exam-native-v7.js"),"utf8");
+  await page.route("**/hsk-exam-native-v7.js?*",route=>route.fulfill({contentType:"application/javascript",body:nativeTestSource.replace("window.HSKExamNative={","window.HSKExamNative={testState:current,")}));
+
   await page.goto(base,{waitUntil:"domcontentloaded"});await page.locator(".app-shell .container").waitFor();
   await page.addScriptTag({path:axePath});
   async function inspect(name){
@@ -396,6 +401,18 @@ try{
   await page.locator('[data-action="examJump"][data-id="10"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
   await page.locator('[data-action="examJump"][data-id="20"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);
   await page.locator('[data-action="examJump"][data-id="30"]').click();assert.equal(await page.locator('[data-action="examPick"]').count(),6);
+  
+  await page.evaluate(async()=>{const shell=document.querySelector(".exam-native-shell"),api=window.HSKExamNative,state=api.testState(shell.dataset.code);state.pdf={numPages:30,getPage:async n=>({getViewport:()=>({width:400,height:1400}),render:({canvasContext:c})=>{c.fillStyle="#fff";c.fillRect(0,0,400,1400);c.fillStyle="#123456";c.fillRect(0,0,400,120);return {promise:Promise.resolve(),cancel(){}};}})};state.audio="data:audio/mpeg;base64,";state.readerPage=1;await api.paint(shell.dataset.code);});
+  await page.locator("#nativeCanvas[data-rendered='1']").waitFor({state:"visible"});
+  await page.locator('[data-reader-step="1"]').click();
+  await page.waitForFunction(()=>document.querySelector("#nativeCanvas")?.dataset.sourcePage==="2");
+  await page.locator('[data-reader-zoom="25"]').click();
+  await page.evaluate(()=>{const reader=document.querySelector('[data-page-reader="native"]'),canvas=reader.querySelector("canvas"),scroll=reader.querySelector(".exam-reader-scroll"),nav=document.querySelector(".exam-native-nav");scroll.scrollTop=100;scroll.scrollLeft=30;window.__nativeReader={reader,canvas,scroll,nav,audio:document.getElementById("examNativeAudio"),top:scroll.scrollTop,left:scroll.scrollLeft,pixels:Array.from(canvas.getContext("2d").getImageData(10,10,1,1).data),writes:0};new MutationObserver(m=>window.__nativeReader.writes+=m.length).observe(canvas,{attributes:true,attributeFilter:["width","height","data-source-page","data-rendered"]});});
+  for(const action of ['[data-action="examJump"][data-id="5"]','[data-action="nextExam"]','[data-action="prevExam"]','[data-action="examPick"]']){
+    await page.locator(action).first().click();
+    assert.ok(await page.evaluate(()=>{const a=window.__nativeReader,c=document.getElementById("nativeCanvas"),r=document.querySelector('[data-page-reader="native"]');return a.reader===r&&a.canvas===c&&a.nav===document.querySelector(".exam-native-nav")&&a.audio===document.getElementById("examNativeAudio")&&a.scroll.scrollTop===a.top&&a.scroll.scrollLeft===a.left&&c.dataset.sourcePage==="2"&&r.querySelector("[data-reader-percent]").textContent==="125%"&&a.writes===0&&JSON.stringify(a.pixels)===JSON.stringify(Array.from(c.getContext("2d").getImageData(10,10,1,1).data));}),"Native answer actions must not replace, redraw or scroll the reader");
+  }
+  console.log("PASS V8.26 loaded native reader survives actual question and answer clicks",width);
   await inspect("exam-native-reading");await page.evaluate(()=>{window.confirm=()=>true;});await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   for(let n=2;n<=12;n++){await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();await page.locator(".exam-native-shell").waitFor();assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.match(await page.locator(".container h1").textContent(),new RegExp("Đề "+String(n).padStart(2,"0")));await page.locator('[data-action="examJump"][data-id="25"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();}
   assert.equal(await page.locator(".exam-levels .btn").count(),7);await page.locator('.exam-levels [data-id="7"]').click();assert.equal(await page.locator(".exam-card[data-advanced-paper]").count(),5);assert.equal(await page.locator('.exam-levels [aria-pressed="true"]').textContent(),"HSK 7–9");assert.equal(await page.locator('.exam-levels [data-id="8"],.exam-levels [data-id="9"]').count(),0);await inspect("exam-level-7-9");

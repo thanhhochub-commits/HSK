@@ -918,3 +918,23 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 
 /* V8.12 shared listening exercise, no duplicate course library. */
 .app-shell .duck-v730-segments{grid-template-columns:repeat(6,minmax(0,1fr))}.app-shell .duck-listen-shared{min-width:0}.app-shell .duck-listen-shared .duck-room-top{flex-wrap:wrap}.app-shell .duck-listen-shared .duck-listen-player{margin:14px 0}.app-shell .duck-listen-shared textarea{width:100%;box-sizing:border-box}.app-shell .duck-listen-question-grid{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.app-shell .duck-listen-question-grid .btn{min-width:36px;justify-content:center}.app-shell .duck-listen-question-grid .duck-listen-done:not([aria-current="true"]){background:#edf2e8;color:#345c3b;border-color:#a5b49c}.app-shell .duck-listen-chapter-list{display:grid;gap:6px;max-height:65vh;overflow:auto}.app-shell .duck-listen-chapter-list .duck-v730-step{width:100%;text-align:left}.app-shell .duck-listen-shared .exercise-control{flex-wrap:wrap;gap:8px}
+
+/* V8.13 compact listening player: brand palette, one play control, persistent rate selector. */
+.app-shell .duck-listen-shared .duck-listen-player-v813{display:block;text-align:left;padding:18px 20px;background:#f7f1e6;border:1px solid #e1d4bd;border-radius:14px;margin:16px 0 8px;min-height:0}
+.app-shell .duck-listen-player-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.app-shell .duck-listen-source{font-size:11px;color:#65574a;border:1px solid #e1d4bd;border-radius:6px;padding:4px 8px;background:#fffdf8}
+.app-shell .duck-listen-player-main{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px}
+.app-shell .duck-listen-player-v813 .duck-listen-play{display:grid;place-items:center;padding:0;width:58px;height:58px;min-width:58px;border-radius:50%;background:#761932;color:#fff;border:1px solid #761932;box-shadow:0 0 0 5px #ecdedb;transition:box-shadow .2s,transform .2s}
+.app-shell .duck-listen-player-v813 .duck-listen-play:hover{transform:scale(1.035);box-shadow:0 0 0 7px #ecdedb}
+.app-shell .duck-listen-player-v813 .duck-listen-play .icon{width:23px;height:23px}
+.app-shell .duck-listen-player-v813.is-playing .duck-listen-play{box-shadow:0 0 0 6px #e6cbd0}
+.app-shell .duck-listen-player-copy{min-width:0}.app-shell .duck-listen-player-copy strong{display:block;font-size:16px;line-height:1.4}
+.app-shell .duck-listen-player-copy p{font-size:12px;line-height:1.5;margin:5px 0 0;overflow-wrap:anywhere;min-height:18px}
+.app-shell .duck-listen-speed{display:grid;gap:5px;align-self:center;min-width:112px}
+.app-shell .duck-listen-speed label{font-size:12px;font-weight:650;color:#65574a}
+.app-shell .duck-listen-speed select{width:100%;min-height:40px;padding:8px 10px;border:1px solid #d7c5a7;border-radius:9px;background:#fffdf8;color:#761932;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.app-shell .duck-listen-speed select:focus-visible,.app-shell .duck-listen-player-v813 button:focus-visible{outline:2px solid #761932;outline-offset:3px}
+.app-shell .duck-listen-provenance{margin:0 0 20px;font-size:12px;color:#65574a;line-height:1.6}.app-shell .duck-listen-provenance summary{cursor:pointer;width:fit-content}.app-shell .duck-listen-provenance p{margin:6px 0}
+.app-shell .duck-listen-shared textarea{min-height:100px;border-radius:10px}.app-shell .duck-listen-chapter-list .duck-v730-step{padding:12px 10px;gap:10px}.app-shell .duck-listen-chapter-list .duck-v730-step small{line-height:1.5}
+@media(max-width:550px){.app-shell .duck-listen-shared .duck-listen-player-v813{padding:15px}.app-shell .duck-listen-player-main{grid-template-columns:48px minmax(0,1fr);gap:12px}.app-shell .duck-listen-player-v813 .duck-listen-play{width:48px;height:48px;min-width:48px}.app-shell .duck-listen-speed{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.app-shell .duck-listen-speed select{width:132px}.app-shell .duck-listen-player-copy strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.app-shell .duck-listen-player-v813 .duck-listen-play{transition:none}}

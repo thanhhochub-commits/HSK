@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v816"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v825"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -191,9 +191,18 @@ assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoom
 
 for(const cls of ["exam-native-audio","exam-source-details","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");console.log("PASS V8.04 shared exam UI classes");
 
-assert.match(advancedRoomSource,/function setReady/);assert.match(advancedRoomSource,/advancedRecovery/);assert.match(advancedRoomSource,/Trang nguồn hiển thị trắng/);console.log("PASS V8.05 source readiness and blank-page recovery");
-
-assert.match(advancedRoomSource,/cv\.setAttribute\("data-rendered","1"\)/);assert.match(advancedRoomSource,/cv\.removeAttribute\("data-rendered"\)/);console.log("PASS V8.06 shared canvas visibility contract");
+const pageReaderSource=await fs.readFile(path.join(root,"hsk-exam-pages-v825.js"),"utf8");
+assert.match(html,/hsk-exam-pages-v825\.js/);
+assert.match(advancedRoomSource,/function refreshAnswers\(/);
+assert.match(advancedRoomSource,/function paintPage\(/);
+assert.match(nativeCode,/function refreshAnswers\(/);
+assert.match(pageReaderSource,/while\(m.size>4\)/);
+assert.match(pageReaderSource,/cv\.getContext\("2d"\)\.drawImage\(src,0,0\)/);
+assert.match(duckApp,/oldAnswers\.replaceWith\(newAnswers\)/);
+assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/groupFor\(draft\.paper,draft\.q\)/);
+assert.match(advancedRoomSource,/HSKExamPages\.bind/);
+assert.match(nativeCode,/HSKExamPages\.bind/);
+console.log("PASS V8.25: common full-page reader, bounded cache and independent answer updates");
 
 assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
 

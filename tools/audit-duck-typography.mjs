@@ -9,7 +9,7 @@ const server=createServer(async(req,res)=>{try{const u=new URL(req.url,"http://1
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port;
 const executablePath=[process.env.CHROME_PATH,"/usr/bin/google-chrome","/usr/bin/google-chrome-stable","/usr/bin/chromium"].find(p=>p&&existsSync(p));
-const routes=["home","roadmap","course-lesson","vocab","flashcards","listening","pronunciation","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+const routes=["home","roadmap","textbook-lesson?id=book-1-1","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
 const results=[],failures=[],fonts=[];
 let browser;
 try{
@@ -34,16 +34,17 @@ try{
    if(data.overflow)failures.push({width,route,type:"overflow"});
    if(route==="home"){
     const layout=await p.evaluate(()=>{
-     const rect=s=>document.querySelector(s)?.getBoundingClientRect(),l=rect(".home-learning"),m=rect(".home-methods"),t=rect(".home-tasks"),p=rect(".home-premium");
-     if(!l||!m||!t||!p)return null;
-     const mobile=innerWidth<=1110;return {mobile,leftGap:m.top-l.bottom,rightGap:p.top-t.bottom,between:t.top-m.bottom,aligned:mobile?Math.abs(l.left-t.left)<2:Math.abs(l.top-t.top)<2,columns:document.querySelectorAll(".home-columns>.home-column").length};
+     const rect=s=>document.querySelector(s)?.getBoundingClientRect(),main=rect(".duck-dashboard-main"),side=rect(".duck-dashboard-side"),course=rect(".duck-current-course"),skills=rect(".duck-skill-grid"),daily=rect(".duck-daily");
+     if(!main||!side||!course||!skills||!daily)return null;
+     const mobile=innerWidth<=1000;
+     return {mobile,columns:document.querySelectorAll(".duck-dashboard-grid>div,.duck-dashboard-grid>aside").length,aligned:mobile?Math.abs(main.left-side.left)<2:Math.abs(main.top-side.top)<2,between:mobile?side.top-main.bottom:side.left-main.right,skillsGap:skills.top-course.bottom};
     });
-    if(!layout||layout.columns!==2||!layout.aligned||layout.leftGap<0||layout.leftGap>21||layout.rightGap<0||layout.rightGap>21||layout.mobile&&(layout.between<0||layout.between>21))failures.push({width,route,type:"home panel gap",layout});
+    if(!layout||layout.columns!==2||!layout.aligned||layout.between<0||layout.between>22||layout.skillsGap<0||layout.skillsGap>100)failures.push({width,route,type:"dashboard layout",layout});
     console.log("HOME_GAP",width,JSON.stringify(layout));
    }
 
    if(!data.title||data.title.includes("\uFFFD"))failures.push({width,route,type:"title"});
-   if(["home","roadmap","vocab","flashcards","grammar","exam","tutor","checkout"].includes(route))await p.screenshot({path:"audit-screenshots/design711-"+width+"-"+route+".png",fullPage:true});
+   if(["home","roadmap","vocab","discover","word-set?pack=1-1","flashcards","grammar","exam","tutor","checkout"].includes(route))await p.screenshot({path:"audit-screenshots/design711-"+width+"-"+route.replace(/[^a-z0-9-]/gi,"-")+".png",fullPage:true});
    results.push({width,route,...data});console.log("TYPE",width,route,JSON.stringify({roles:data.out.length,tiny:data.tiny.length,overflow:data.overflow}));
   }
   assert.deepEqual(errors,[]);await p.close();

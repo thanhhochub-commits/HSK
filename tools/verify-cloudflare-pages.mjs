@@ -9,9 +9,9 @@ import { fileURLToPath } from "node:url";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..","dist");
 const required=["index.html","billing-config.js","app-hsk-billing-v22-7.js",
- "hsk-billing-v18-1.js","hsk-panda-tutor-v45.js",
+ "hsk-billing-v18-1.js",
  "hsk-study-content-v20.js","hsk-atelier-hero-v44.svg",
- "styles-hsk-atelier-v44.css","styles-hsk-panda-ai-v45.css","favicon.svg","_headers"];
+ "styles-hsk-atelier-v44.css","favicon.svg","_headers"];
 for(const file of required)assert.ok((await fs.stat(path.join(root,file))).isFile(),"Missing release asset: "+file);
 for(const blocked of [".github","supabase","tools",".env",".env.local","DESIGN-ATELIER.md","PAYMENT_GO_LIVE.md","README.md"]){
   await assert.rejects(fs.stat(path.join(root,blocked)),{code:"ENOENT"},"Development/server content leaked: "+blocked);
@@ -51,14 +51,13 @@ const duckHero=await fs.readFile(path.join(root,"hsk-atelier-hero-v44.svg"),"utf
 assert.match(duckHero,/<title[^>]*>Vịt học giả HSK Duck/);
 assert.match(await fs.readFile(path.join(root,"favicon.svg"),"utf8"),/aria-label="HSK Duck"/);
 const duckApp=await fs.readFile(path.join(root,"app-hsk-billing-v22-7.js"),"utf8");
-const duckTutor=await fs.readFile(path.join(root,"hsk-panda-tutor-v45.js"),"utf8");
-for(const source of [duckApp,duckTutor]){
+for(const source of [duckApp]){
   assert.ok(!/HSK Panda|HSK PANDA|Panda AI Tutor|🐼|gấu trúc/.test(source),"Old visible brand remains");
   new (await import("node:vm")).Script(source);
 }
 assert.ok(duckApp.includes('localStorage.getItem("hsk-panda-v1")'),"Preserve stored progress");
 assert.ok(duckApp.includes('localStorage.setItem("hsk-panda-v1"'),"Preserve progress persistence");
-assert.ok(duckApp.includes("window.HSKPandaTutor")&&duckTutor.includes("window.HSKPandaTutor"),"Preserve tutor integration");
+assert.doesNotMatch(duckApp,/HSKPandaTutor|Duck AI Tutor|tutorPage/);assert.doesNotMatch(html,/hsk-panda-tutor-v45\.js|styles-hsk-panda-ai-v45\.css/);
 console.log("PASS: HSK Duck branding, JavaScript syntax and existing progress keys");
 
 const approvedLogo=await fs.readFile(path.join(root,"hsk-duck-logo.webp"));assert.equal(approvedLogo.toString("ascii",0,4),"RIFF");assert.equal(approvedLogo.toString("ascii",8,12),"WEBP");assert.match(html,/hsk-duck-logo\.webp/);assert.match(duckApp,/hsk-duck-logo\.webp/);console.log("PASS: approved HSK Duck logo asset");
@@ -67,7 +66,7 @@ const approvedLogo=await fs.readFile(path.join(root,"hsk-duck-logo.webp"));asser
 assert.match(html,/duck-refined-v4-20261202/);
 assert.match(duckCss,/HSK Duck Refined V4/);
 assert.match(duckApp,/document\.querySelector\("\.sidebar \.nav"\)/);
-assert.match(duckApp,/duck4-20261202/);assert.match(duckTutor,/duck4-20261202/);
+assert.match(duckApp,/duck-dash-welcome/);
 assert.match(duckHero,/data:image\/webp;base64,/);
 assert.ok((await fs.stat(path.join(root,"hsk-duck-landscape-v4.svg"))).isFile());
 console.log("PASS: HSK Duck V4 assets and independent navigation scroll");
@@ -83,7 +82,7 @@ for(const level of [1,2,3,4,5,6]){const group=fixedBooks.filter(b=>b.level===lev
 const nativeCode=await fs.readFile(path.join(root,"hsk-exam-native-v7.js"),"utf8");const nativeContext={window:{HSKFixedExamData:fixedContext.window.HSKFixedExamData},Map};new (await import("node:vm")).Script(nativeCode).runInNewContext(nativeContext);const native=nativeContext.window.HSKExamNative;
 for(const b of fixedBooks.filter(b=>b.level===1&&native.has(b.code))){assert.equal(b.level,1);for(let n=1;n<=40;n++){const q=native.question(b.code,n),opts=optContext.examOptions(b.level,n);assert.ok(q.instruction&&((q.prompt.length>0)||q.choices.length>0));assert.ok(q.choices.length===0||q.choices.length===opts.length);for(const [p,x,y,r,t] of [...q.prompt,...q.choices.flat()])assert.ok(p>=2&&p<=10&&x>=0&&y>=0&&r>x&&t>y&&r<=595&&t<=842);}}assert.equal(fixedBooks.filter(b=>native.has(b.code)).length,77);assert.match(duckApp,/examNativeRunning/);console.log("PASS: 480 source-linked native question layouts with exact option counts");
 
-assert.match(html,/fixed6-20261202-v62-v71/);assert.deepEqual(Array.from(fixedBooks.filter(b=>!b.key),b=>b.code),["H31007","H41008","H51113"]);const adv=fixedContext.window.HSKFixedExamData.advancedPapers;assert.equal(adv.length,5);for(let i=0;i<5;i++){assert.equal(adv[i].number,i+1);assert.equal(adv[i].pdfPage,8+i*28);assert.ok(adv[i].pdf&&adv[i].listening&&adv[i].speaking);}assert.match(duckApp,/\[1,2,3,4,5,6,7,8,9\]\.map/);console.log("PASS: nine distinct HSK targets; five advanced source papers; missing keys explicitly tracked");
+assert.match(html,/fixed6-20261202-v62-v71/);assert.deepEqual(Array.from(fixedBooks.filter(b=>!b.key),b=>b.code),["H31007","H41008","H51113"]);const adv=fixedContext.window.HSKFixedExamData.advancedPapers;assert.equal(adv.length,5);for(let i=0;i<5;i++){assert.equal(adv[i].number,i+1);assert.equal(adv[i].pdfPage,[8,36,64,91,119][i]);assert.equal(adv[i].pdfEnd,[35,63,90,118,146][i]);assert.equal(adv[i].objectiveKey.length,73);for(let q=1;q<=98;q++)assert.equal(adv[i].questionGroups.filter(g=>q>=g[0]&&q<=g[1]&&g[2]>=adv[i].pdfPage&&g[3]<=adv[i].pdfEnd).length,1);assert.ok(adv[i].pdf&&adv[i].listening&&adv[i].speaking);}assert.match(duckApp,/\[1,2,3,4,5,6,7,8,9\]\.map/);console.log("PASS: nine distinct HSK targets; five advanced source papers; missing keys explicitly tracked");
 
 assert.match(html,/fixed6-20261202-v62-v71-v72/);const hsk1=fixedBooks.filter(b=>b.level===1);assert.equal(hsk1.length,12);assert.equal(new Set(hsk1.map(b=>b.key.join(""))).size,12);assert.ok(hsk1.every(b=>native.has(b.code)));console.log("PASS: all twelve HSK1 papers have distinct answer keys and question mappings");
 
@@ -113,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v713"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v816"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -122,10 +121,92 @@ assert.match(polish,/--hsk-type-caption:12px/);assert.match(polish,/--hsk-type-p
 
 assert.match(polish,/--hsk-space-4:16px/);assert.match(polish,/--hsk-pinyin-font:"Noto Sans"/);console.log("PASS: V7.11 design foundations");
 
-assert.match(duckApp,/home-column-learning/);assert.match(duckApp,/home-column-tasks/);assert.match(polish,/home-main-grid\.home-columns/);
+const bookCatalog=JSON.parse(duckApp.match(/var DUCK_TEXTBOOKS=(\[[\s\S]*?\]);/)?.[1]||"[]");assert.equal(bookCatalog.length,170);assert.equal(new Set(bookCatalog.map(b=>b.id)).size,170);for(const [level,count] of [[1,15],[2,15],[3,20],[4,20],[5,36],[6,40],[79,24]]){const rows=bookCatalog.filter(b=>b.level===level);assert.equal(rows.length,count);assert.deepEqual(rows.map(b=>b.n),Array.from({length:count},(_,i)=>i+1));}console.log("PASS: verified textbook index 146 HSK chapters + 24 advanced readings");
+const chapterSource=await fs.readFile(path.join(root,"hsk-linked-lessons-v727.js"),"utf8");
+const lessonScope={window:{}};(await import("node:vm")).runInNewContext(chapterSource,lessonScope);
+const chapters=lessonScope.window.DUCK_LINKED_LESSONS_V727;
+assert.equal(chapters.length,18);
+assert.deepEqual(Array.from(chapters,c=>c.id),[...Array.from({length:15},(_,i)=>"book-1-"+(i+1)),...Array.from({length:3},(_,i)=>"book-3-"+(i+1))]);
+assert.equal(chapters.reduce((n,c)=>n+c.words.length,0),216);
+for(const name of ["basic","hsk4","hsk5","hsk6","advanced","build"]){
+ const file="hsk-supplement-v729-"+name+".js";
+ assert.ok(html.includes(file),"Missing supplement script "+file);
+ (await import("node:vm")).runInNewContext(await fs.readFile(path.join(root,file),"utf8"),lessonScope);
+}
+const supplements=lessonScope.window.DUCK_SUPPLEMENT_LESSONS_V729;
+assert.equal(supplements.length,152);
+assert.ok(supplements.every(c=>c.sourceStatus==="supplement"&&c.words.length===4&&c.questions.length===6));
+const allChapters=[...chapters,...supplements],wordIds=new Set(),chapterIds=new Set();
+assert.equal(allChapters.length,170);
+for(const c of allChapters){
+ assert.ok(!chapterIds.has(c.id));chapterIds.add(c.id);
+ const catalog=bookCatalog.find(b=>b.id===c.id);assert.ok(catalog,c.id);
+ assert.ok(c.grammar.length&&c.dialogue.length&&c.dialogue.some(d=>d[0].includes(c.listen)),c.id+" lesson structure");
+ for(const w of c.words){
+  assert.equal(w.bookId,c.id);assert.equal(w.level,catalog.level);assert.ok(w.id>=1000000&&!wordIds.has(w.id),c.id+" word ID");wordIds.add(w.id);assert.ok(w.h&&w.p&&w.v);
+  if(w.lessonExample)assert.ok(w.lessonExample.cn&&w.lessonExample.vi);
+ }
+ for(const q of c.questions){assert.ok(q[0]&&q[1].length>=2&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length,c.id+" answer");assert.equal(new Set(q[1]).size,q[1].length);}
+}
+assert.equal(wordIds.size,824);assert.equal(allChapters.reduce((n,c)=>n+c.questions.length,0),1002);
+assert.deepEqual(Array.from(chapterIds).sort(),bookCatalog.map(b=>b.id).sort());
+assert.match(duckApp,/function duckMigrateChapterReviews/);assert.match(duckApp,/function duckScheduleWord/);assert.match(duckApp,/function duckStageSubmit/);
+console.log("PASS: 170 chapter-scoped modules, 18 previously cross-checked + 152 original supplements, 824 word records, 1002 questions, all IDs and answer choices validated");
+const routeHandlers=duckApp.match(/\{"home":homePage,[\s\S]*?\}\[page\]/)?.[0];assert.ok(routeHandlers,"Route table missing");for(const m of routeHandlers.matchAll(/"[^"]+":(\w+)/g))assert.ok(new RegExp("\\bfunction\\s+"+m[1]+"\\s*\\(").test(duckApp),"Missing handler: "+m[1]);
+assert.match(duckApp,/duck-goal-grid/);assert.match(polish,/duck-hero-achievement/);
+assert.match(duckApp,/duck-dashboard-main/);assert.match(duckApp,/duck-dashboard-side/);assert.match(polish,/duck-dashboard-grid/);
 
 assert.doesNotMatch(duckApp,/writingPage|setupCanvas|writeCanvas|finishWrite|nextWrite|clearCanvas|data-to="writing"|to:"writing"/);
 assert.match(duckApp,/writing:exam\.answers\.slice/);
 assert.match(duckApp,/e\.target\.id==="examText"/);
 assert.match(duckApp,/location\.pathname\+location\.search\+"#roadmap"/);
 console.log("PASS: standalone writing practice removed; exam writing retained");
+
+assert.match(duckApp,/duck-v730-workspace/);assert.match(duckApp,/function say\(/);assert.match(polish,/duck-v730-lesson-row/);console.log("PASS: responsive roadmap and explicit listening source");
+
+for(const name of ["hsk-capstone-enrichment-v8.js","hsk-learning-v8.js"]){
+ assert.ok(html.includes(name));(await import("node:vm")).runInNewContext(await fs.readFile(path.join(root,name),"utf8"),lessonScope);
+}
+for(const l of allChapters)if(!Number.isFinite(l.level))l.level=Number(l.id.split("-")[1]);
+lessonScope.window.DUCK_V8.enrich(allChapters,tp);
+let questionsV8=0,listeningV8=0,wordsV8=0,capstoneV8=0;const idsV8=new Set();
+for(const l of allChapters){
+ const plan=lessonScope.window.DUCK_V8.plan(l,allChapters);
+ assert.ok(plan.read.length&&plan.grammar.length&&plan.assessment.length&&plan.listening.length>=2,l.id+" missing practice");
+ for(const q of [...plan.read,...plan.grammar,...plan.cloze,...plan.assessment]){
+  assert.ok(Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length&&q[3]&&q[4],l.id+" invalid V8 exercise");assert.equal(new Set(q[1]).size,q[1].length);
+ }
+ for(const w of l.words){assert.ok(w.h&&w.p&&w.v&&!idsV8.has(w.id),l.id+" invalid word");idsV8.add(w.id);if(w.sourceV8==="capstone")capstoneV8++;}
+ questionsV8+=plan.assessment.length;listeningV8+=plan.listening.length;wordsV8+=l.words.length;
+}
+assert.equal(allChapters.filter(l=>l.capstoneSourceV8).length,24);
+assert.ok(capstoneV8>80);
+console.log("PASS V8: "+wordsV8+" chapter word records, "+questionsV8+" assessment items, "+listeningV8+" listening sentences, "+capstoneV8+" additional Capstone terms");
+
+const advancedRoomSource=await fs.readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");assert.match(advancedRoomSource,/function previewURL/);assert.match(advancedRoomSource,/indexedDB.open/);assert.match(advancedRoomSource,/data-advanced-finish/);console.log("PASS: advanced exam Drive preview, optional local cache and saved completion controls");
+
+assert.match(advancedRoomSource,/function grade/);assert.match(advancedRoomSource,/data-advanced-question/);console.log("PASS V8.02: five distinct source page maps, 490 question slots, objective reference marking");
+
+assert.match(advancedRoomSource,/function autoSource/);assert.match(advancedRoomSource,/PDFDataRangeTransport/);assert.match(advancedRoomSource,/if\(!pdf&&!loading\)autoSource\(\)/);const advancedAdapter=await fs.readFile(path.resolve("functions/api/advanced-source.js"),"utf8");assert.match(advancedAdapter,/Content-Range/);console.log("PASS V8.03 automatic source connection and verified-range adapter");
+
+for(const cls of ["exam-native-audio","exam-source-details","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");console.log("PASS V8.04 shared exam UI classes");
+
+assert.match(advancedRoomSource,/function setReady/);assert.match(advancedRoomSource,/advancedRecovery/);assert.match(advancedRoomSource,/Trang nguồn hiển thị trắng/);console.log("PASS V8.05 source readiness and blank-page recovery");
+
+assert.match(advancedRoomSource,/cv\.setAttribute\("data-rendered","1"\)/);assert.match(advancedRoomSource,/cv\.removeAttribute\("data-rendered"\)/);console.log("PASS V8.06 shared canvas visibility contract");
+
+assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
+
+assert.equal(bookCatalog.filter(b=>b.titleVerified).length,170);assert.equal(bookCatalog.find(b=>b.id==="book-5-18").titleCN,"抽象艺术美不美？");assert.equal(bookCatalog.filter(b=>b.wbStart).length,146);for(const b of bookCatalog){assert.ok(b.pdfStart>=1&&b.pdfEnd>=b.pdfStart&&b.pdfEnd<=b.pdfPages,b.id);if(b.workbook)assert.ok(b.wbStart>=1&&b.wbEnd>=b.wbStart&&b.wbEnd<=b.wbPages,b.id);}const stages=duckApp.slice(duckApp.indexOf("function duckLinkedBody(l)"),duckApp.indexOf("function duckLinkedStep(id,step)"));assert.match(stages,/\["listen",/);assert.match(stages,/n\+'\/6 phần/);assert.doesNotMatch(stages,/duckSourceReader|data-reader-canvas|<iframe/);assert.doesNotMatch(duckApp,/HSKTextbookReader\.mount/);const l3=allChapters.find(l=>l.id==="book-1-3"),p3=lessonScope.window.DUCK_V8.plan(l3,allChapters);assert.equal(l3.words.length,12);assert.equal(l3.grammar.length,3);assert.equal(l3.dialogue.length,9);assert.equal(p3.cloze.length,18);assert.equal(new Set(p3.cloze.map(q=>q[5])).size,3);assert.match(duckApp,/function duckWritingPractice/);console.log("PASS V8.10 native lesson UI, expanded tests, and lesson 3 format coverage");
+
+assert.match(duckApp,/var compact=duckNavCompact\(\)/);assert.match(duckApp,/case "navCompact":duckToggleNav\(\)/);assert.doesNotMatch(duckApp,/active==="textbook-lesson"\|\|state.settings.navCompact/);console.log("PASS V8.11 sidebar user preference and removed AI tutor");
+
+assert.match(stages,/body=duckSharedListening\(l\)/);assert.match(duckApp.slice(duckApp.indexOf("function listenPage()"),duckApp.indexOf("function grammarPage()")),/duckSharedListening\(l\)/);assert.match(duckApp,/heardV812/);assert.match(duckApp,/listenDraftV812/);assert.doesNotMatch(duckApp.slice(duckApp.indexOf("function listenPage()"),duckApp.indexOf("function grammarPage()")),/LISTEN\[|studyListenSelector/);console.log("PASS V8.12 shared curriculum listening, six stages and progress");
+
+assert.match(duckApp,/function duckListenRateControl/);assert.match(duckApp,/ut\.rate=duckListenRate\(\)/);assert.match(duckApp,/listenRateV813/);assert.doesNotMatch(duckApp,/0,8× · Chậm/);console.log("PASS V8.13 shared adjustable speech rate");
+
+assert.doesNotMatch(duckApp,/Giọng tổng hợp · TTS/);assert.match(duckApp,/duck-listen-player-v814/);assert.match(duckApp,/function duckListenPlayIcon/);console.log("PASS V8.14 reference listening layout");
+
+assert.doesNotMatch(duckApp,/class="duck-listen-player-top"/);console.log("PASS V8.15 compact player without redundant question counter");
+
+assert.match(duckApp,/aria-controls="duckListenAnswer"/);assert.match(duckApp,/out.hidden=!open/);assert.match(duckApp,/open\?"Ẩn đáp án":"Xem đáp án"/);console.log("PASS V8.16 reversible answer disclosure");

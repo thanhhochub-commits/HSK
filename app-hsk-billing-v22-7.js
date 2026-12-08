@@ -573,7 +573,7 @@ function duckExtraLoadAsset(group){
  if(!duckExtraAssets.has(group))duckExtraAssets.set(group,fetch("flash-examples-v717-"+group+".json").then(r=>{if(!r.ok)throw Error("example asset");return r["json"]();}).then(d=>{if(!d.entries)throw Error("example data");return d.entries;}).catch(e=>{duckExtraAssets.delete(group);throw e;}));
  return duckExtraAssets.get(group);
 }
-function duckExtraLoad(l){
+function duckExtraLoad(l,auditOnly){
  if(!l?.extra)return;var u=duckExtraUnits.get(l.id);if(u.ready||duckExtraLoads.has(l.id)||duckExtraErrors.has(l.id))return;
  var groups=[...new Set(u.words.map(w=>flashExampleGroupV717(w)).filter(Boolean))];
  var task=Promise.all(groups.map(async g=>[g,await duckExtraLoadAsset(g)])).then(rows=>{
@@ -584,20 +584,44 @@ function duckExtraLoad(l){
    w.lessonExample={cn:e.cn,py:e.py||"",vi:e.vi,src:e.src,viStatus:e.viStatus};var k=normalizeHan(e.cn);
    if(!seen.has(k)){seen.add(k);examples.push([e.cn,e.vi]);}
   }
-  u.dialogue=u.contextLines.concat(examples);u.ready=true;duckV8Plans.delete(l.id);
-  var plan=duckV8Plan(l);duckLinkedSave(l.id,{extraPlanV821:{listenKeys:plan.listening.map(duckListenKey),assessment:plan.assessment.length}});
- }).catch(()=>duckExtraErrors.add(l.id)).finally(()=>{duckExtraLoads.delete(l.id);var q=new URLSearchParams(location.hash.split("?")[1]||"");if((q.get("id")===l.id||urlPage()==="listening"&&duckListenChapter()?.id===l.id)&&["textbook-lesson","listening"].includes(urlPage()))render();});
+  u.dialogue=u.contextLines.concat(examples);u.exampleCount=examples.length;duckExtraAddGrammar(u,examples);u.ready=true;duckV8Plans.delete(l.id);
+  var plan=duckV8Plan(l);if(!auditOnly)duckLinkedSave(l.id,{extraPlanV821:{listenKeys:plan.listening.map(duckListenKey),assessment:plan.assessment.length}});
+ }).catch(()=>duckExtraErrors.add(l.id)).finally(()=>{duckExtraLoads.delete(l.id);var q=new URLSearchParams(location.hash.split("?")[1]||"");if(!auditOnly&&(q.get("id")===l.id||urlPage()==="listening"&&duckListenChapter()?.id===l.id)&&["textbook-lesson","listening"].includes(urlPage()))render();});
  duckExtraLoads.set(l.id,task);
+}
+function duckExtraAddGrammar(u,examples){
+ var patterns=[
+  ["正在",/正在[\u3400-\u9fff]/,"正在 + động từ chỉ hành động đang diễn ra.",1],
+  ["已经",/已经[\u3400-\u9fff]/,"已经 đứng trước vị ngữ, chỉ việc hoặc tình trạng đã xảy ra.",1],
+  ["想",/(?:我|你|他|她|我们|他们)想[\u3400-\u9fff]/,"想 + động từ diễn tả mong muốn hoặc dự định.",1],
+  ["可以",/可以[\u3400-\u9fff]/,"可以 + động từ diễn tả khả năng hoặc sự cho phép tùy ngữ cảnh.",1],
+  ["从…到…",/从.{1,20}到/,"从…到… chỉ phạm vi, điểm bắt đầu và kết thúc.",2],
+  ["一边…一边…",/一边.{1,25}一边/,"Hai hành động diễn ra đồng thời.",3],
+  ["虽然…但是…",/虽然.{1,45}但是/,"Vế đầu nhượng bộ; vế sau nêu ý tương phản.",3],
+  ["因为…所以…",/因为.{1,45}所以/,"Vế đầu nêu nguyên nhân, vế sau nêu kết quả.",2],
+  ["如果…就…",/如果.{1,45}就/,"Nếu điều kiện xảy ra thì có kết quả tương ứng.",2],
+  ["只要…就…",/只要.{1,45}就/,"Nêu điều kiện đủ để dẫn đến kết quả.",4],
+  ["只有…才…",/只有.{1,45}才/,"Nêu điều kiện cần thiết.",4],
+  ["不仅…而且…",/不仅.{1,45}而且/,"Hai vế tăng tiến.",4],
+  ["即使…也…",/即使.{1,45}也/,"Nhượng bộ trong điều kiện giả định.",5],
+  ["无论…都…",/无论.{1,45}都/,"Kết quả không đổi dù điều kiện thay đổi.",5],
+  ["随着",/随着.{2,45}[，,]/,"随着 giới thiệu quá trình hoặc tình huống biến đổi cùng sự việc khác.",4],
+  ["之所以…是因为…",/之所以.{1,45}是因为/,"Nêu kết quả trước, giải thích nguyên nhân sau.",6],
+  ["与其…不如…",/与其.{1,45}不如/,"Đối chiếu hai phương án, ưu tiên vế sau.",5]
+ ];
+ var available=patterns.filter(p=>p[3]<=Math.min(u.level,6)&&!u.grammar.some(g=>g[0]===p[0])).map(p=>({p,example:examples.find(d=>p[1].test(d[0]))})).filter(x=>x.example).sort((a,b)=>b.p[3]-a.p[3]);
+ for(var x of available.slice(0,2))u.grammar.push([x.p[0],x.p[2],x.example[0],x.example[1]]);
 }
 function duckExtraPlan(l,u){
  var base=window.DUCK_V8.plan(u,DUCK_LINKED_LESSONS),pool=duckAllWords().filter(w=>w.level===l.level&&!w.flagged&&w.v&&w.h);
  function q(prompt,answer,wrong,why,kind,seed){var opts=[...new Set(wrong.filter(x=>x&&x!==answer))].slice(0,3);var i=seed%(opts.length+1);opts.splice(i,0,answer);return [prompt,opts,i,why,kind];}
  var meanings=u.words.map((w,i)=>q("Chọn nghĩa của "+w.h,w.v,u.words.filter(x=>x.id!==w.id).map(x=>x.v).concat(pool.slice(w.id%Math.max(1,pool.length),w.id%Math.max(1,pool.length)+20).map(x=>x.v),pool.slice(0,8).map(x=>x.v)),w.h+" · "+w.p+" · "+w.v,"vocab",i+l.n));
  var context=base.cloze.slice();
- if(!context.length)context=u.words.map((w,i)=>q("Chọn chữ Hán ứng với nghĩa: "+w.v,w.h,pool.filter(x=>x.v!==w.v).slice(i,i+8).map(x=>x.h),w.h+" · "+w.p,"vocab",i));
+ for(var [i,w] of u.words.entries())if(!context.some(item=>item[1][item[2]]===w.h))context.push(q("Chọn chữ Hán ứng với nghĩa: "+w.v,w.h,u.words.filter(x=>x.id!==w.id).map(x=>x.h).concat(pool.filter(x=>x.v!==w.v).slice(i,i+8).map(x=>x.h)),w.h+" · "+w.p,"vocab",i));
  var assessment=[...meanings,...context,...base.grammar,...base.read].filter((q,i,a)=>a.findIndex(x=>x[0]===q[0])===i);
  return {...base,cloze:context,assessment};
 }
+window.HSKDuckAuditFullLessons=async function(){var result={count:0,empty:[],noExamples:[],examples:0,questions:0,listening:0};for(var l of duckExtraBooks.values()){duckExtraLoad(l,true);await duckExtraLoads.get(l.id);var u=duckLinked(l.id),p=duckV8Plan(l);result.count++;if(!u.ready||!p.read.length||!p.grammar.length||!p.cloze.length||!p.assessment.length||!p.listening.length||!u.words.length||p.assessment.some(q=>q[1].length<2||!q[1][q[2]]))result.empty.push(l.id);if(!u.exampleCount)result.noExamples.push(l.id);result.examples+=u.exampleCount||0;result.questions+=p.assessment.length;result.listening+=p.listening.length;}return result;};
 function duckStudyBooks(level){var n=hskVocabLevel(level);return duckBooks(level).concat([...duckExtraBooks.values()].filter(l=>l.level===n));}
 function duckExtraLoading(l){if(!l.extra)return "";var u=duckExtraUnits.get(l.id);if(u.ready)return "";duckExtraLoad(l);return '<section class="panel duck-book-detail"><h2>'+ (duckExtraErrors.has(l.id)?"Chưa tải được nội dung":"Đang mở bài học")+'</h2><p>Đang lấy câu mẫu theo đúng bộ từ của bài. '+(duckExtraErrors.has(l.id)?"Tải lại trang để thử lại.":"")+'</p></section>';}
 

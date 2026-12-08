@@ -707,8 +707,14 @@ function current(code){if(!states.has(code))states.set(code,{code,pdf:null,audio
 function visible(code){return document.querySelector('.exam-native-shell[data-code="'+code+'"]');}
 async function digest(bytes){const h=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,"0")).join("");}
 async function accept(s,kind,bytes){
- const mapped=mappedBook(s.code),m=mapped&&kind==="pdf"?await mapping(s.code):null;if((!mapped||kind==="pdf")&&await digest(bytes)!==(m?m[1]:specs[s.code][kind]))throw Error("Tệp không khớp bản gốc của mã đề này.");if(mapped&&kind==="audio"){const a=new Uint8Array(bytes);if(!(String.fromCharCode(...a.slice(0,3))==="ID3"||a[0]===255&&(a[1]&224)===224))throw Error("Tệp âm thanh không hợp lệ.");}
- if(kind==="pdf"){const lib=await engine();s.pdf=await lib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/"}).promise;if(s.pdf.numPages!==(m?m[0]:specs[s.code].pages)){s.pdf=null;throw Error("Nội dung không khớp với mã đề.");}if(m)s.map=m[2];s.pages.clear();s.pageReady=false;}
+ const mapped=mappedBook(s.code),m=mapped&&kind==="pdf"?await mapping(s.code):null;
+ const a4=kind==="pdf"?window.HSKA4Papers?.papers[s.code]:null;
+ const actualHash=(!mapped||kind==="pdf")?await digest(bytes):null;
+ const prepared=!!(a4&&actualHash===a4.sha);
+ if((!mapped||kind==="pdf")&&!prepared&&actualHash!==(m?m[1]:specs[s.code][kind]))throw Error("Tệp không khớp mã đề hoặc bản A4 đã xác thực.");if(mapped&&kind==="audio"){const a=new Uint8Array(bytes);if(!(String.fromCharCode(...a.slice(0,3))==="ID3"||a[0]===255&&(a[1]&224)===224))throw Error("Tệp âm thanh không hợp lệ.");}
+ if(kind==="pdf"){const lib=await engine();const next=await lib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/"}).promise;
+ if(next.numPages!==(prepared?a4.count:(m?m[0]:specs[s.code].pages))){await next.destroy();throw Error("Nội dung không khớp với mã đề.");}
+ s.pdf=prepared?window.HSKA4Papers.wrap(next,a4):next;s.a4Spec=a4;s.prepared=prepared;if(m)s.map=m[2];s.pages.clear();s.pageReady=false;}
  else{s.audio=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));}
 }
 function setStatus(s){
@@ -717,7 +723,7 @@ function setStatus(s){
  if(status)status.textContent=s.pdf&&s.audio?(mappedBook(s.code)?"Nội dung đề và bài nghe đã sẵn sàng.":"Bài thi đã sẵn sàng."):Object.values(s.pending).some(Boolean)?"Đang tải bài thi…":Object.values(s.errors).filter(Boolean).join(" · ")||"Bài thi chưa tải được. Hãy thử lại hoặc nạp nội dung hợp lệ.";
  const details=el.querySelector(".exam-source-details");if(details)details.open=!(s.pdf&&s.audio);
  const audio=el.querySelector("#examNativeAudio");if(audio&&s.audio&&audio.getAttribute("src")!==s.audio)audio.src=s.audio;
- const p=el.querySelector(".exam-file-pdf");if(p)p.textContent=s.pdf?"Nội dung đề: sẵn sàng":"Nội dung đề: chưa tải";
+ const p=el.querySelector(".exam-file-pdf");if(p)p.textContent=s.pdf?(s.prepared?"PDF A4 riêng: đã xác thực":"Nội dung đề A4: sẵn sàng"):"Nội dung đề: chưa tải";
  const a=el.querySelector(".exam-file-audio");if(a)a.textContent=s.audio?(mappedBook(s.code)?"MP3: đã nạp":"MP3: đã xác thực"):"MP3: chưa nạp";
 }
 function refreshAnswers(code,onReady){
@@ -732,13 +738,14 @@ async function paint(code,onReady){
  if(!s.pdf){refreshAnswers(code,onReady);return window.HSKExamPages.bind(reader,{pdf:null,min:1,max:1,page:1,error:s.errors.pdf||undefined,onRetry:s.errors.pdf?()=>{s.errors.pdf="";load(s,"pdf",null,onReady);}:undefined});}
  // Source PDFs may include scripts or answer keys after the final question. Do not expose them in the live room.
  const b=(window.HSKFixedExamData?.books||[]).find(x=>x.code===code),total=b.parts.reduce((a,n)=>a+n,0),regions=s.map||Array.from({length:total},(_,i)=>{const q=question(code,i+1);return [...q.prompt,...q.choices.flat()];});
- const max=Math.min(s.pdf.numPages,Math.max(1,...regions.flat().map(r=>r[0])));
+ const min=s.a4Spec?.first||1,max=s.a4Spec?.last||Math.min(s.pdf.numPages,Math.max(1,...regions.flat().map(r=>r[0])));
  if(!s.readerPage){try{s.readerPage=Number(sessionStorage.getItem("hsk-reader:"+code))||1;}catch(e){s.readerPage=1;}}
- s.readerPage=Math.max(1,Math.min(max,s.readerPage));
- return window.HSKExamPages.bind(reader,{pdf:s.pdf,min:1,max,page:s.readerPage,zoom:s.readerZoom,onPage:n=>{s.readerPage=n;try{sessionStorage.setItem("hsk-reader:"+code,String(n));}catch(e){}},onZoom:z=>{s.readerZoom=z;},onReady:()=>{s.pageReady=true;refreshAnswers(code,onReady);},onError:()=>refreshAnswers(code,onReady)});
+ s.readerPage=Math.max(min,Math.min(max,s.readerPage));
+ return window.HSKExamPages.bind(reader,{pdf:s.pdf,min,max,page:s.readerPage,a4:!!s.a4Spec,zoom:s.readerZoom,onPage:n=>{s.readerPage=n;try{sessionStorage.setItem("hsk-reader:"+code,String(n));}catch(e){}},onZoom:z=>{s.readerZoom=z;},onReady:()=>{s.pageReady=true;refreshAnswers(code,onReady);},onError:()=>refreshAnswers(code,onReady)});
 }
 async function load(s,kind,file,onReady){
- if(s.pending[kind]||s[kind])return;
+ if(!file&&(s.pending[kind]||s[kind]))return;if(file&&kind!=="pdf"&&(s.pending[kind]||s[kind]))return;
+ const token=(s.requests?.[kind]||0)+1;(s.requests||={})[kind]=token;
  s.pending[kind]=true;s.errors[kind]="";setStatus(s);
  try{
   let bytes;
@@ -748,15 +755,17 @@ async function load(s,kind,file,onReady){
    if(!response.ok)throw Error("Chưa tải được nội dung bài thi.");
    bytes=await response.arrayBuffer();
   }
-  await accept(s,kind,bytes);
- }catch(e){s.errors[kind]=(kind==="pdf"?"PDF: ":"MP3: ")+(file?e.message:e.message+" Hãy thử lại hoặc nạp nội dung hợp lệ.");}
- finally{s.pending[kind]=false;setStatus(s);await paint(s.code,onReady);}
+  if(s.requests[kind]!==token)return;
+  if(kind==="pdf"){const next={...s,pages:new Map()};await accept(next,kind,bytes);if(s.requests[kind]!==token){await next.pdf.destroy();return;}const old=s.pdf;Object.assign(s,{pdf:next.pdf,a4Spec:next.a4Spec,prepared:next.prepared,map:next.map,pages:next.pages,pageReady:false});if(old)await old.destroy().catch(()=>{});}
+  else await accept(s,kind,bytes);
+ }catch(e){if(s.requests[kind]===token)s.errors[kind]=(kind==="pdf"?"PDF: ":"MP3: ")+(file?e.message:e.message+" Hãy thử lại hoặc nạp nội dung hợp lệ.");}
+ finally{if(s.requests[kind]===token){s.pending[kind]=false;setStatus(s);await paint(s.code,onReady);}}
 }
 function mount(code,onReady){
  const el=visible(code);if(!el||!has(code))return;
  const s=current(code);setStatus(s);
  for(const kind of ["pdf","audio"]){
-  const input=el.querySelector('input[data-native-file="'+kind+'"]');if(input)input.onchange=()=>{if(input.files[0])load(s,kind,input.files[0],onReady);};
+  const input=el.querySelector('input[data-native-file="'+kind+'"]');if(input)input.onchange=()=>{if(input.files[0])load(s,kind,input.files[0],onReady);input.value="";};
   if(!s[kind]&&!s.pending[kind]&&!s.errors[kind])load(s,kind,null,onReady);
  }
  paint(code,onReady);

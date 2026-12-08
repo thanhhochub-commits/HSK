@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v826"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v827"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -219,3 +219,15 @@ assert.doesNotMatch(duckApp,/Giọng tổng hợp · TTS/);assert.match(duckApp,
 assert.doesNotMatch(duckApp,/class="duck-listen-player-top"/);console.log("PASS V8.15 compact player without redundant question counter");
 
 assert.match(duckApp,/aria-controls="duckListenAnswer"/);assert.match(duckApp,/out.hidden=!open/);assert.match(duckApp,/open\?"Ẩn đáp án":"Xem đáp án"/);console.log("PASS V8.16 reversible answer disclosure");
+
+
+const a4Source=await fs.readFile(path.join(root,"hsk-a4-papers-v827.js"),"utf8");
+const a4Context={window:{}};new (await import("node:vm")).Script(a4Source).runInNewContext(a4Context);
+const a4=a4Context.window.HSKA4Papers,papers=a4.papers;
+assert.equal(Object.keys(papers).length,82);
+assert.equal(Object.values(papers).reduce((n,p)=>n+p.count,0),1242);
+for(const book of fixedBooks){const p=papers[book.code];assert.ok(p&&p.first>=1&&p.last>=p.first&&/^[a-f0-9]{64}$/.test(p.sha));}
+for(const paper of fixedContext.window.HSKFixedExamData.advancedPapers){const p=papers["H79-"+String(paper.number).padStart(2,"0")];assert.equal(p.first,paper.pdfPage+1);assert.equal(p.last,paper.pdfEnd);assert.ok(paper.questionGroups.every(g=>g[2]>=p.first&&g[3]<=p.last));}
+for(const spec of Object.values(papers)){const calls=[],doc=a4.wrap({numPages:spec.count,getPage:async n=>{calls.push(n);return n;},destroy:async()=>{}},spec);assert.equal(await doc.getPage(spec.first),1);assert.equal(await doc.getPage(spec.last),spec.count);await assert.rejects(doc.getPage(spec.first-1));await assert.rejects(doc.getPage(spec.last+1));}
+assert.match(html,/hsk-a4-papers-v827\.js/);assert.match(nativeCode,/HSKA4Papers\.wrap/);assert.match(advancedRoomSource,/HSKA4Papers\.wrap/);assert.match(pageReaderSource,/1488,h=2105/);
+console.log("PASS: all 82 A4 manifests, 1242 pages, logical-to-local PDF mappings and out-of-range guards");

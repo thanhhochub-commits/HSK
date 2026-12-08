@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v830"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v832"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -274,6 +274,11 @@ console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-pa
  assert.throws(()=>htmlAPI.validate(invalid,code));
  console.log("PASS: native layout data validation and full-page raster rejection");
 }
+const bulkPage=await fs.readFile(path.join(root,"exam-library-import.html"),"utf8");
+const bulkScript=await fs.readFile(path.join(root,"exam-library-import.js"),"utf8");
+assert.match(bulkPage,/multiple disabled/);assert.match(bulkPage,/id="consent"/);assert.match(duckApp,/exam-library-import\.html/);
+assert.match(bulkScript,/api\.load\(file,code\)/);assert.match(bulkScript,/api\.localCodes/);assert.match(bulkScript,/api\.publicCodes/);
+new (await import("node:vm")).Script(bulkScript);
 const originalPage=await fs.readFile(path.join(root,"duck-original-practice.html"),"utf8");
 const originalSource=await fs.readFile(path.join(root,"duck-original-hsk1-v830.js"),"utf8");
 const originalContext={window:{}};new (await import("node:vm")).Script(originalSource).runInNewContext(originalContext);

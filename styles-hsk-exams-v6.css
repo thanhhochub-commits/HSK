@@ -210,3 +210,11 @@
 @media(min-width:1001px){.app-shell .exam-independent-room .exam-independent-reader{position:sticky;top:76px}}
 @media(max-width:1000px){.app-shell .exam-native-room.exam-independent-room{grid-template-columns:minmax(0,1fr)}.app-shell .exam-independent-reader{padding:12px}.app-shell .exam-reader-scroll{height:clamp(280px,52vh,600px)}.app-shell .exam-independent-answers .exam-native-nav{max-height:320px}.app-shell .exam-reader-zoom{margin-left:0}}
 @media(max-width:480px){.app-shell .exam-reader-tools{gap:5px}.app-shell .exam-reader-tools .btn{font-size:12px;padding:7px 9px}.app-shell .exam-reader-jump{gap:4px}.app-shell .exam-reader-jump input{width:45px}.app-shell .exam-independent-answers .exam-native-paper,.app-shell .exam-independent-answers .exam-native-nav{padding:12px}}
+
+/* V8.28 selectable native web paper; independent of answer pane. */
+.app-shell .exam-web-import{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;border:1px solid #e5d9cc;border-radius:9px;background:#fff}
+.app-shell .exam-web-import [data-web-status]{font-size:12px;color:#69514b;flex:1 1 160px}
+.app-shell .exam-web-sheet{width:var(--exam-reader-zoom,100%);max-width:none;background:#fff;color:#000;line-height:normal;user-select:text;-webkit-user-select:text}
+.app-shell .exam-web-sheet>svg{display:block;width:100%;height:auto;background:#fff;overflow:hidden}
+.app-shell .exam-web-sheet svg text,.app-shell .exam-web-sheet svg tspan{user-select:text;-webkit-user-select:text}
+.app-shell .exam-reader-scroll [hidden],.app-shell .exam-web-import [hidden]{display:none!important}

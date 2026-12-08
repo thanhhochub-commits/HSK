@@ -14,12 +14,46 @@ assert.ok(executablePath,"Chrome must be available on the runner");
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url);
 const axePath=require.resolve("axe-core/axe.min.js");
-const routes=["home","roadmap","textbook-lesson?id=book-1-1","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","grammar-quiz","exam","exam-result","games","tutor","leaderboard","progress","pro","checkout","account","payment-status","settings"];
+const routes=["home","roadmap","textbook-lesson?id=book-1-1","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","grammar-quiz","exam","exam-result","games","leaderboard","progress","pro","checkout","account","payment-status","settings"];
 let browser;
 let failures=[];let unresolved=[];
 try{
  browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox"]});
  await mkdir("audit-screenshots",{recursive:true});
+ // Dedicated sidebar regression: route changes, mobile drawer and desktop/tablet toggle.
+ for(const width of [1366,1024,768,390]){
+  const p=await browser.newPage({viewport:{width,height:844},reducedMotion:"reduce"});
+  await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  await p.goto(base+"/#textbook-lesson?id=book-1-4&step=grammar");
+  await p.locator(".duck-v730-workspace").waitFor();
+  if(width>680){
+   const toggle=p.locator(".duck-nav-collapse"),side=p.locator(".sidebar");
+   assert.ok(await toggle.isVisible(),"toggle "+width);
+   if(await toggle.getAttribute("aria-expanded")==="false")await toggle.click();
+   assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+   assert.ok(await side.locator('.nav-item[data-to="home"] span').isVisible());
+   assert.ok((await side.boundingBox()).width>=230);
+   await toggle.click();assert.equal(await toggle.getAttribute("aria-expanded"),"false");
+   assert.ok((await side.boundingBox()).width<100);
+   await toggle.click();
+   for(const route of ["home","roadmap","textbook-lesson?id=book-1-4&step=grammar","listening","exam?library=1","settings"]){
+    await p.evaluate(r=>location.hash=r,route);
+    await p.locator('main[data-view="'+route.split("?")[0]+'"]').waitFor();
+    assert.equal(await toggle.getAttribute("aria-expanded"),"true",route);
+    assert.ok(await side.locator('.nav-item[data-to="home"] span').isVisible(),route);
+   }
+   await p.reload();await p.locator('.duck-nav-collapse[aria-expanded="true"]').waitFor();
+  }else{
+   await p.locator(".topbar .mobile-menu").click();
+   await p.locator(".sidebar.open").waitFor();
+   assert.ok(await p.locator('.sidebar .nav-item[data-to="home"] span').isVisible());
+   await p.locator(".duck-nav-collapse").click();assert.equal(await p.locator(".sidebar.open").count(),0);
+  }
+  assert.equal(await p.locator('[data-to="tutor"]').count(),0);
+  await p.evaluate(()=>location.hash="tutor");await p.locator('main[data-view="home"]').waitFor();assert.equal(await p.locator('[data-to="tutor"]').count(),0);
+  await p.close();console.log("PASS V8.11 sidebar and removed tutor",width);
+ }
+
  // Exercise the real advanced renderer with a deterministic synthetic page and the production CSS.
  // This isolates the shared canvas visibility contract from network and copyrighted source files.
  for(const width of [1366,390]){
@@ -104,7 +138,7 @@ try{
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
   assert.equal(await page.locator(".home-task").count(),4);
-  assert.equal(await page.locator(".method-chip").count(),7);
+  assert.equal(await page.locator(".method-chip").count(),6);
   assert.equal(await page.locator(".duck-goal-card").count(),3);
   assert.equal(await page.locator(".duck-goal-card.is-current").count(),1);
   await page.locator('[data-action="duckChooseGoal"]').click();
@@ -239,10 +273,6 @@ try{
     await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   }
   await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),98);await page.locator("#advancedRecovery").waitFor({timeout:75000});assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);await page.locator('[data-advanced-external="1"]').click();await page.locator('[data-advanced-choice="T"]').click();await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);await page.locator('[data-advanced-qnav="-1"]').click();assert.equal(await page.locator('[data-advanced-choice="T"]').getAttribute("aria-pressed"),"true");await page.locator('[data-advanced-question="11"]').click();await page.locator('[data-advanced-external="1"]').click();await page.locator("#advancedResponse").fill("测试");await page.locator('[data-advanced-question="12"]').click();await page.locator('[data-advanced-question="11"]').click();assert.equal(await page.locator("#advancedResponse").inputValue(),"测试");await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
-  await page.evaluate(()=>location.hash="tutor");await page.locator('[data-ai-action="tab"][data-tab="word"]').click();await inspect("tutor-word");
-  await page.locator('[data-ai-action="tab"][data-tab="quiz"]').click();await inspect("tutor-quiz");
-  await page.locator('[data-ai-action="quiz-start"]').click();await inspect("tutor-quiz-running");
-  await page.locator('[data-ai-action="quiz-answer"]').first().click();await inspect("tutor-quiz-answered");
   if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
   else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
   assert.deepEqual(errors,[]);
@@ -254,7 +284,7 @@ try{
   const errors=[];p.on("pageerror",e=>errors.push(String(e)));
   await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await p.goto(base,{waitUntil:"domcontentloaded"});await p.locator(".app-shell .container").waitFor();
-  for(const route of ["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","exam","games","tutor","progress","pro","checkout","account","settings"]){
+  for(const route of ["home","roadmap","course-lesson","vocab","discover","word-set?pack=1-1","flashcards","listening","grammar","exam","games","progress","pro","checkout","account","settings"]){
    await p.evaluate(r=>location.hash=r,route);await p.waitForTimeout(120);
    const q=await p.evaluate(()=>{const app=document.querySelector(".app-shell"),h=app.querySelector(".container h1"),cs=getComputedStyle(app),hs=getComputedStyle(h);return {width:innerWidth,scroll:document.documentElement.scrollWidth,font:cs.fontFamily,title:h.textContent,letter:hs.letterSpacing};});
    if(q.scroll>width+2)failures.push({name:route,width,type:"responsive overflow",scroll:q.scroll});

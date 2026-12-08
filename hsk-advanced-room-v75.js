@@ -4,7 +4,7 @@
 const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const key="hsk-duck-advanced-v75",hash="d0fa82e4baa365716d6d47ee4ef7fe7f33f4cb80c784edaff45945419e17f1cd",size=228974172;
 let draft=null,pdf=null,lib=null,loading=false,serial=0,loadSerial=0,cachePromise=null,remoteTask=null,remoteFailed=false,remotePDF=false,sourceReady=false,remoteController=null;
-const audios=new Map();let questionZoom=100;
+const audios=new Map();let questionZoom=window.matchMedia("(max-width:600px)").matches?150:100;
 function cacheDB(){
  if(!("indexedDB" in window))return Promise.reject(Error("Thiết bị không hỗ trợ lưu tệp."));
  if(!cachePromise)cachePromise=new Promise((resolve,reject)=>{const req=indexedDB.open("hsk-duck-advanced-assets",1);req.onupgradeneeded=()=>req.result.createObjectStore("assets");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error("Kho lưu trữ đang bận."));}).catch(e=>{cachePromise=null;throw e;});
@@ -64,7 +64,7 @@ function start(paper,level,mode){sourceReady=false;remoteFailed=false;
  if(draft.finished&&!draft.finishedAt)draft.finishedAt=Date.now();persist();
 }
 function grade(p,a){const items=[];for(let q=1;q<=73;q++){const k=p.objectiveKey[q-1];if(k==="-")continue;items.push({q,key:k,answer:String(a[q-1]||""),ok:a[q-1]===k});}return {total:items.length,correct:items.filter(x=>x.ok).length,items};}
-function setQuestion(q){if(!draft)return;setReady(false);draft.externalConfirmed=false;draft.reviewMode=false;draft.fullContext=false;draft.q=Math.min(98,Math.max(1,q));draft.sourcePage=groupFor(draft.paper,draft.q)[2];persist();paint();}
+function setQuestion(q){if(!draft)return;setReady(false);draft.externalConfirmed=false;draft.reviewMode=false;draft.fullContext=false;draft.q=Math.min(98,Math.max(1,q));draft.sourcePage=groupFor(draft.paper,draft.q)[2];persist();return paint();}
 function exit(){setReady(false);persist();draft=null;if(remoteController){remoteController.abort();remoteController=null;}serial++;loadSerial++;loading=false;if(remoteTask){remoteTask.destroy().catch(()=>{});remoteTask=null;}if(remotePDF&&pdf){pdf.destroy().catch(()=>{});pdf=null;remotePDF=false;}clearPageCache();document.querySelectorAll(".exam-advanced-shell audio").forEach(a=>a.pause());}
 const link=(url,label)=>"";
 function render(){

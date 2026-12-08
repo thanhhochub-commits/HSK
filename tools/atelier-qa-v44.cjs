@@ -71,33 +71,16 @@ async function run(){
     }catch(e){fails.push({label,error:e.message});reports.push({label,pass:false,error:e.message});}
    }
    if(width===1440){
-    // Verify that navigation routes and the top search CTA are real actions.
+    // The tutor was intentionally removed in V8.11. Verify the redirect,
+    // and the current global search dialog rather than deleted tutor inputs.
     await page.goto(BASE+"/#tutor");
-    await page.waitForSelector("#ai-sentence-input",{timeout:12000});
-    await page.locator("#ai-sentence-input").fill("我昨天去学校学习中文。");
-    await page.locator('[data-ai-action="rules"]').click();
-    const rulesBox=await page.locator("#ai-sentence-result").innerText();
-    if(!rulesBox.includes("Nhận diện từ vựng"))fails.push({label:"tutor-rules",error:"HSK rule-based sentence check did not render"});
-    await page.locator('.ai-tabs [data-tab="word"]').click();
-    await page.locator("#ai-word-input").fill("你好");
-    await page.locator('[data-ai-action="lookup"]').click();
-    const lookup=await page.locator("#ai-word-result").innerText();
-    if(!lookup.includes("nǐ hǎo"))fails.push({label:"tutor-dictionary",error:"HSK lookup missing verified pinyin"});
-    await page.locator('.ai-tabs [data-tab="quiz"]').click();
-    await page.locator('[data-ai-action="quiz-start"]').click();
-    const quizOpts=await page.locator(".ai-option").count();
-    if(quizOpts!==4)fails.push({label:"tutor-quiz",error:"Quiz does not offer exactly four choices"});
-    const meanings=await page.locator(".ai-option").allInnerTexts();
-    if(new Set(meanings.map(x=>x.trim())).size!==meanings.length)fails.push({label:"tutor-quiz-unique",error:"Multiple-choice answers contain duplicate meanings"});
-    else{
-     await page.locator(".ai-option").first().click();
-     if(await page.locator(".ai-result-inline").count()!==1)fails.push({label:"tutor-quiz-feedback",error:"Quiz feedback is missing"});
-    }
+    await page.locator('main[data-view="home"]').waitFor({timeout:12000});
+    if(await page.locator('[data-to="tutor"]').count()!==0)fails.push({label:"removed-tutor",error:"Deleted tutor still visible"});
     await page.goto(BASE+"/#home");
-    const search=page.locator(".topbar-search");
-    await search.click();
-    await page.waitForTimeout(150);
-    if(!page.url().includes("#vocab"))fails.push({label:"functional-topbar-search",error:"Did not route to vocabulary"});
+    await page.locator(".topbar-search").click();
+    await page.locator("#duckSearchDialog[open]").waitFor({timeout:12000});
+    await page.locator("#duckGlobalQuery").fill("你好");
+    if(await page.locator("#duckGlobalQuery").inputValue()!=="你好")fails.push({label:"functional-topbar-search",error:"Global search input not editable"});
    }
    await context.close();
   }

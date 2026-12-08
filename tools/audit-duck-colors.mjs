@@ -145,7 +145,10 @@ try{
   await p.unroute("**/exam-content/H79-01.json");
   await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
   await p.locator("[data-reader-retry]").click();
-  await p.locator("[data-html-sheet] article").waitFor({state:"visible"});
+  await p.locator("[data-html-sheet] article").first().waitFor({state:"visible"});
+  assert.equal(await p.locator("[data-html-sheet] article").count(),fixture.pages.length);
+  await p.locator("[data-reader-flow]").click();
+  assert.equal(await p.locator("[data-html-sheet] article").count(),1);
   await p.locator('[data-reader-step="1"]').click();
   await p.waitForFunction(()=>document.querySelector(".exam-html-question")?.textContent==="测试 2");
   await p.evaluate(()=>window.__sheet=document.querySelector("[data-html-sheet] article"));
@@ -469,6 +472,7 @@ try{
   await page.route(advRoute,r=>r.fulfill({status:404,body:"Not found"}));
   const blocked=page.waitForEvent("dialog").then(async d=>{assert.match(d.message(),/chưa tải được nội dung HTML/);await d.accept();});
   await page.locator('[data-action="advancedStart"]').first().click();await blocked;
+  await page.waitForFunction(()=>!document.querySelector('[data-action="advancedStart"]')?.disabled);
   assert.equal(await page.locator(".exam-advanced-shell").count(),0,"Missing source must not start exam");
   await page.unroute(advRoute);
   await page.route(advRoute,r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(advFixture)}));

@@ -260,6 +260,20 @@ console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-pa
 }
 
 
+// Native HTML fixture: real text, individually placed illustrations, and vector table borders.
+{
+ const [code,spec]=Object.entries(papers)[0];
+ const block={type:"layout",width:595,height:842,items:[
+  {kind:"text",text:"测试",origin:[90,120],size:14,angle:0,color:"#000000",opacity:1,family:"serif",bold:false,italic:false},
+  {kind:"rect",box:[90,130,200,170],fill:null,stroke:"#000000",strokeWidth:.5},
+  {kind:"line",xy:[90,150,200,150],stroke:"#000000",strokeWidth:.5}
+ ]};
+ const pack={format:"hsk-html-v1",code,source:"Original synthetic test data",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[block]}))};
+ assert.equal(htmlAPI.validate(pack,code),pack);
+ const invalid={...pack,pages:pack.pages.map(p=>({...p,blocks:[{...block,items:[...block.items,{kind:"image",box:[0,0,595,842],src:"data:image/png;base64,AAAA",alt:"Full scan"}]}]}))};
+ assert.throws(()=>htmlAPI.validate(invalid,code));
+ console.log("PASS: native layout data validation and full-page raster rejection");
+}
 const originalPage=await fs.readFile(path.join(root,"duck-original-practice.html"),"utf8");
 const originalSource=await fs.readFile(path.join(root,"duck-original-hsk1-v830.js"),"utf8");
 const originalContext={window:{}};new (await import("node:vm")).Script(originalSource).runInNewContext(originalContext);

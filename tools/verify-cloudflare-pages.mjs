@@ -236,7 +236,7 @@ console.log("PASS: all 82 A4 manifests, 1242 pages, logical-to-local PDF mapping
 const webPaperSource=await fs.readFile(path.join(root,"hsk-exam-html-v829.js"),"utf8");
 // Minimal DOM for a full data-preservation audit of real published packs.
 class ExamAuditNode {
- constructor(tag){this.tag=tag;this.style={};this.children=[];this.textContent="";this.attrs={};this.classList={add:(...names)=>{this.className=[this.className||"",...names].join(" ").trim();}};}
+ constructor(tag){this.tag=tag;this.style={};this.children=[];this.textContent="";this.attrs={};this.dataset={};this.classList={add:(...names)=>{this.className=[this.className||"",...names].join(" ").trim();}};}
  append(...nodes){this.children.push(...nodes);}
  setAttribute(k,v){this.attrs[k]=v;}
 }
@@ -296,11 +296,11 @@ console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-pa
    for(let i=0;i<page.blocks.length;i++){
     const b=page.blocks[i];if(b.type!=="layout")continue;layouts++;
     const rendered=article.children[i],all=flatten(rendered);
-    assert.equal(rendered.className,"exam-web-content-flow",entry.code+" web flow");
+    assert.ok(rendered.className.split(" ").includes("exam-web-content-flow"),entry.code+" web flow");
     assert.equal(chars(all.map(n=>n.textContent).join("")),chars(b.items.filter(x=>x.kind==="text").map(x=>x.text).join("")),entry.code+" source text preservation on "+page.sourcePage);
     const expected=b.items.filter(x=>x.kind==="image"),actual=all.filter(n=>n.tag==="img");images+=expected.length;
     assert.deepEqual(counts(actual.map(n=>n.src+"|"+n.alt)),counts(expected.map(n=>n.src+"|"+n.alt)),entry.code+" image preservation");
-    assert.equal(all.filter(n=>n.attrs["aria-hidden"]==="true").length,b.items.filter(x=>x.kind==="rect"||x.kind==="line").length,entry.code+" rules preservation");
+    if(rendered.className.includes("exam-picture-exercise")){assert.equal(all.filter(n=>n.className==="exam-picture-card").length,7,entry.code+" picture exercise cards");assert.deepEqual(all.filter(n=>n.dataset.question).map(n=>n.dataset.question),["1","2","3","4","5"]);}else assert.equal(all.filter(n=>n.attrs["aria-hidden"]==="true").length,b.items.filter(x=>x.kind==="rect"||x.kind==="line").length,entry.code+" rules preservation");
    }
   }
  }

@@ -236,8 +236,38 @@ try{
   assert.equal(await page.locator('[data-writing-id="name"]').inputValue(),"我叫林安。");
   await page.locator('[data-writing-id="name"]').fill("");
   await page.locator('.duck-v730-step[data-value="flash"]').click();
+  const chapterRows=await page.locator(".duck-linked [data-chapter-word-id]").evaluateAll(rows=>rows.map(r=>({id:r.dataset.chapterWordId,h:r.querySelector(".word-char").textContent})));
+  assert.ok(chapterRows.length>0);
+  assert.equal(new Set(chapterRows.map(r=>r.id)).size,chapterRows.length);
   await page.locator('.duck-linked [data-action="duckStart"]').click();await page.locator(".duck-session-bar").waitFor();
+  await page.waitForURL("**/#flashcards?pack=book-1-3");
+  assert.equal(await page.locator("[data-flash-book]").getAttribute("data-flash-book"),"book-1-3");
+  assert.equal(Number(await page.locator("[data-flash-total]").getAttribute("data-flash-total")),chapterRows.length);
+  const firstChapterWord=await page.locator(".flash-v714-front .hanzi").textContent();assert.ok(chapterRows.some(r=>r.h===firstChapterWord),"First flashcard must belong to the chapter");
+  await page.reload();await page.locator("[data-flash-book]").waitFor();await page.addScriptTag({path:axePath});
+  assert.equal(await page.locator("[data-flash-book]").getAttribute("data-flash-book"),"book-1-3");
+  assert.equal(Number(await page.locator("[data-flash-total]").getAttribute("data-flash-total")),chapterRows.length);
+  const reloadedWord=await page.locator(".flash-v714-front .hanzi").textContent();assert.ok(chapterRows.some(r=>r.h===reloadedWord));
   await inspect("textbook-flash");
+  if(width===1366){
+    const snapshot=await page.evaluate(()=>localStorage.getItem("hsk-panda-v1"));
+    for(const [level,count] of [[1,15],[2,15],[3,20],[4,20],[5,36],[6,40],[79,24]]){
+      for(let n=1;n<=count;n++){
+        const id="book-"+level+"-"+n;
+        await page.evaluate(id=>location.hash="textbook-lesson?id="+id+"&step=flash",id);
+        await page.locator('.duck-linked [data-action="duckStart"][data-pack="'+id+'"]').waitFor();
+        const rows=await page.locator("[data-chapter-word-id]").evaluateAll(rs=>rs.map(r=>({id:r.dataset.chapterWordId,h:r.querySelector(".word-char").textContent})));
+        assert.ok(rows.length>0,id+" empty");assert.equal(new Set(rows.map(r=>r.id)).size,rows.length,id+" duplicate IDs");
+        await page.evaluate(id=>location.hash="flashcards?pack="+id,id);
+        const panel=page.locator('[data-flash-book="'+id+'"]');await panel.waitFor();
+        assert.equal(Number(await panel.getAttribute("data-flash-total")),rows.length,id+" count mismatch");
+        const word=await page.locator(".flash-v714-front .hanzi").textContent();assert.ok(rows.some(r=>r.h===word),id+" wrong flashcard");
+      }
+    }
+    await page.evaluate(data=>{if(data===null)localStorage.removeItem("hsk-panda-v1");else localStorage.setItem("hsk-panda-v1",data);},snapshot);
+    await page.reload();await page.addScriptTag({path:axePath});
+    console.log("PASS: 170 textbook chapter flashcard scopes and counts");
+  }
   console.log("DUCK_LINKED_LESSON_SMOKE_PASS",width);
   await page.evaluate(()=>location.hash="roadmap?mode=practice");await page.locator(".study-step [data-action=studyOpen]").first().waitFor();
   await page.locator('.study-level-tab[data-id="1"]').click();await page.locator(".study-step [data-action=studyOpen]").first().click();

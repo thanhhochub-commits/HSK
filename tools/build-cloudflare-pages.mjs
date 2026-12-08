@@ -69,7 +69,7 @@ while(queue.length){
   const file=queue.shift();
   if(seen.has(file))continue;
   seen.add(file);
-  if(seen.size>250)throw Error("Refusing to publish more than 250 assets");
+  if(seen.size>350)throw Error("Refusing to publish more than 350 assets");
   let bytes;
   try{bytes=await fs.readFile(path.join(root,file));}
   catch(e){if(e.code==="ENOENT"){missing.add(file);continue;}throw e;}
@@ -101,6 +101,8 @@ console.log("FLASH_EXAMPLES_V717",JSON.stringify(exampleCounts));
 const html=await fs.readFile(path.join(output,"index.html"),"utf8");
 if(!html.includes("hsk-panda-ai-v45b-20261201"))throw Error("This builder only deploys the restored V45b product");
 if(html.includes("app-hsk-billing-v22-8.js"))throw Error("Refusing to publish V46 redesign");
+await fs.mkdir(path.join(output,"exam-content"),{recursive:true});
+await fs.writeFile(path.join(output,"exam-content","approved.json"),JSON.stringify([...approvedCodes].map(code=>({code}))));
 await fs.writeFile(path.join(output,"_headers"),[
  "/*",
  "  X-Content-Type-Options: nosniff",

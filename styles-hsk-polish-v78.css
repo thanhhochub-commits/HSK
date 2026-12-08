@@ -915,3 +915,6 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .app-shell.duck-workspace .sidebar.open .duck-sidebar-bottom .nav-item>span{display:grid}
  .app-shell.duck-workspace .sidebar.open .duck-nav-collapse{display:grid;place-items:center}
 }
+
+/* V8.12 shared listening exercise, no duplicate course library. */
+.app-shell .duck-v730-segments{grid-template-columns:repeat(6,minmax(0,1fr))}.app-shell .duck-listen-shared{min-width:0}.app-shell .duck-listen-shared .duck-room-top{flex-wrap:wrap}.app-shell .duck-listen-shared .duck-listen-player{margin:14px 0}.app-shell .duck-listen-shared textarea{width:100%;box-sizing:border-box}.app-shell .duck-listen-question-grid{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.app-shell .duck-listen-question-grid .btn{min-width:36px;justify-content:center}.app-shell .duck-listen-question-grid .duck-listen-done:not([aria-current="true"]){background:#edf2e8;color:#345c3b;border-color:#a5b49c}.app-shell .duck-listen-chapter-list{display:grid;gap:6px;max-height:65vh;overflow:auto}.app-shell .duck-listen-chapter-list .duck-v730-step{width:100%;text-align:left}.app-shell .duck-listen-shared .exercise-control{flex-wrap:wrap;gap:8px}

@@ -185,3 +185,28 @@
 
 /* V8.05 compact source recovery, never display a blank iframe */
 .app-shell .exam-advanced-shell #advancedDriveView{display:none!important}.app-shell .exam-advanced-shell .advanced-recovery[hidden]{display:none!important}.app-shell .exam-advanced-shell .advanced-recovery{border:1px solid #e4d0b4;border-radius:12px;padding:16px;margin:12px 0;background:#fffdf9;line-height:1.6}.app-shell .exam-advanced-shell .advanced-recovery p{font-size:13px;margin:6px 0 10px}.app-shell .exam-advanced-shell .advanced-recovery .exam-actions{flex-wrap:wrap;gap:8px;margin:8px 0}.app-shell .exam-advanced-shell .exam-native-prompt{max-height:none;overflow:hidden}.app-shell .exam-advanced-shell .exam-native-prompt .exam-crop{width:100%;height:auto;max-height:none}.app-shell .exam-advanced-shell #advancedPlaceholder{overflow-wrap:anywhere}
+
+/* V8.25: separate reading and answer surfaces, preserve original exam pages. */
+.app-shell .exam-native-room.exam-independent-room{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);align-items:start;gap:16px}
+.app-shell .exam-independent-answers{display:grid;gap:12px;min-width:0;align-content:start}
+.app-shell .exam-independent-answers .exam-native-paper,.app-shell .exam-independent-answers .exam-native-nav{width:100%;max-width:none;min-width:0;position:static;margin:0;padding:16px}
+.app-shell .exam-independent-answers .exam-native-nav{max-height:46vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.app-shell .exam-independent-answers .exam-actions{flex-wrap:wrap;gap:7px}
+.app-shell .exam-independent-answers .exam-number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.app-shell .exam-independent-reader{min-width:0;align-self:start;padding:14px;display:grid;gap:10px}
+.app-shell .exam-reader-header h2{margin:0 0 5px;font-size:19px;line-height:1.4}
+.app-shell .exam-reader-header small{display:block;color:#69514b;font-size:12px;line-height:1.55}
+.app-shell .exam-reader-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.app-shell .exam-reader-tools .btn{min-height:38px;white-space:nowrap}
+.app-shell .exam-reader-jump,.app-shell .exam-reader-zoom{display:flex;align-items:center;gap:6px;font-size:12px;color:#69514b}
+.app-shell .exam-reader-jump input{width:56px;min-width:0;height:36px;border:1px solid #d8c5b5;border-radius:8px;background:#fffefa;color:#49252d;text-align:center;font:inherit}
+.app-shell .exam-reader-zoom{margin-left:auto}
+.app-shell .exam-reader-zoom [data-reader-percent]{min-width:40px;text-align:center}
+.app-shell .exam-reader-scroll{width:100%;max-width:100%;min-width:0;height:clamp(360px,69vh,850px);overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #e5d9cc;border-radius:10px;scrollbar-width:thin}
+.app-shell .exam-reader-scroll canvas{display:block;width:var(--exam-reader-zoom,100%);max-width:none;height:auto;margin:0;object-fit:contain}
+.app-shell .exam-independent-room [hidden]{display:none!important}
+.app-shell .exam-reader-scroll:focus-visible,.app-shell .exam-reader-jump input:focus-visible{outline:2px solid #7b1732;outline-offset:2px}
+.app-shell .exam-independent-reader [data-reader-status]{margin:0;font-size:12px}
+@media(min-width:1001px){.app-shell .exam-independent-room .exam-independent-reader{position:sticky;top:76px}}
+@media(max-width:1000px){.app-shell .exam-native-room.exam-independent-room{grid-template-columns:minmax(0,1fr)}.app-shell .exam-independent-reader{padding:12px}.app-shell .exam-reader-scroll{height:clamp(280px,52vh,600px)}.app-shell .exam-independent-answers .exam-native-nav{max-height:320px}.app-shell .exam-reader-zoom{margin-left:0}}
+@media(max-width:480px){.app-shell .exam-reader-tools{gap:5px}.app-shell .exam-reader-tools .btn{font-size:12px;padding:7px 9px}.app-shell .exam-reader-jump{gap:4px}.app-shell .exam-reader-jump input{width:45px}.app-shell .exam-independent-answers .exam-native-paper,.app-shell .exam-independent-answers .exam-native-nav{padding:12px}}

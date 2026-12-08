@@ -33,10 +33,10 @@ function parse(svg){
 function validate(pack,code){
  const spec=window.HSKA4Papers?.papers?.[code];
  if(!spec||!/^H[1-6]\d{4}$/.test(code)||pack?.format!=="hsk-web-svg-v1"||pack.code!==code||pack.first!==spec.first||pack.last!==spec.last||!Array.isArray(pack.pages)||pack.pages.length!==spec.count)throw Error("Tệp web không đúng mã đề hoặc thiếu trang.");
- for(let i=0;i<pack.pages.length;i++){const p=pack.pages[i];if(p?.sourcePage!==spec.first+i)throw Error("Sai thứ tự trang.");parse(p.svg);}
+ for(let i=0;i<pack.pages.length;i++){const p=pack.pages[i];if(p?.sourcePage!==spec.first+i)throw Error("Sai thứ tự trang.");parse(p["svg"]);}
  return pack;
 }
 async function load(file,code){if(!file||file.size>24*1024*1024)throw Error("Tệp web không hợp lệ hoặc quá lớn.");const pack=validate(JSON.parse(await file.text()),code);documents.set(code,pack);return pack;}
-function render(pack,n){const page=pack.pages[n-pack.first];if(!page||page.sourcePage!==n)throw Error("Trang không nằm trong đề.");return document.importNode(parse(page.svg),true);}
+function render(pack,n){const page=pack.pages[n-pack.first];if(!page||page.sourcePage!==n)throw Error("Trang không nằm trong đề.");return document.importNode(parse(page["svg"]),true);}
 window.HSKExamWeb=Object.freeze({load,render,get:code=>documents.get(code),has:code=>documents.has(code),clear:code=>documents.delete(code)});
 })();

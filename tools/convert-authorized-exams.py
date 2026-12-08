@@ -10,10 +10,9 @@ import fitz
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def manifest():
     text=(ROOT/"hsk-a4-papers-v827.js").read_text(encoding="utf8")
-    rows=re.findall(r"^(H(?:[1-6]\d{4}|79-0[1-5])) (\d+) (\d+) ([0-9a-f]{64})$",text,re.M)
-    if len(rows)==81:
-        m=re.search(r"const rows=`(H\d{5}) (\d+) (\d+) ([0-9a-f]{64})",text)
-        if m and not any(x[0]==m[1] for x in rows): rows.insert(0,m.groups())
+    block=re.search(r"const rows=`([\s\S]*?)`;",text)
+    if not block: raise ValueError("Missing paper manifest")
+    rows=re.findall(r"^(H(?:[1-6]\d{4}|79-0[1-5])) (\d+) (\d+) ([0-9a-f]{64})$",block[1],re.M)
     if len(rows)!=82: raise ValueError("Expected exactly 82 paper specifications")
     return {c:(int(a),int(b),sha) for c,a,b,sha in rows}
 def rnd(v): return round(float(v),3)

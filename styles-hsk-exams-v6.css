@@ -229,3 +229,23 @@
 .app-shell .exam-html-page ol{padding-left:2em;margin:.6em 0}
 .app-shell .exam-html-page footer{font-size:.75em;color:#666;border-top:1px solid #eee;padding-top:1em;margin-top:2em}
 .app-shell .exam-independent-reader [hidden]{display:none!important}
+
+
+/* Native question workspace: text and individual source figures, not a PDF viewer. */
+.app-shell .exam-independent-room.exam-question-mode{display:block}
+.app-shell .exam-question-mode .exam-independent-reader{display:none}
+.app-shell .exam-question-mode.exam-question-source-open .exam-independent-reader{display:grid;position:static;margin-bottom:16px}
+.app-shell .exam-question-mode .exam-independent-answers{grid-template-columns:minmax(0,1fr) minmax(230px,.38fr);align-items:start}
+.app-shell .exam-question-mode .exam-native-nav{position:sticky;top:76px;max-height:75vh}
+.app-shell .exam-question-content{min-width:0;font-family:"Noto Sans SC","Be Vietnam Pro",sans-serif;color:#452b2b;font-size:16px;line-height:1.8}
+.app-shell .exam-question-content:empty{display:none}
+.app-shell .exam-question-region{min-width:0;margin:0 0 12px;padding:8px 4px;border-bottom:1px solid #e8ded2;overflow-wrap:anywhere;user-select:text}
+.app-shell .exam-question-region .exam-flow-line{font-size:1em;color:#452b2b}
+.app-shell .exam-question-credit{display:block;color:#76645d;font-size:11px;line-height:1.5;margin:8px 0}
+.app-shell .exam-question-source-toggle{margin-bottom:14px}
+.app-shell .exam-question-has-options .exam-native-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.app-shell .exam-question-has-options .exam-native-option{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding:12px;gap:8px;overflow:visible;height:auto}
+.app-shell .exam-question-choice-content{display:block;width:100%;min-width:0;font-family:"Noto Sans SC",sans-serif;line-height:1.65}
+.app-shell .exam-question-choice-content .exam-question-region{border:0;padding:0;margin:0;overflow:hidden}
+.app-shell .exam-question-region img{max-width:100%;object-fit:contain}
+@media(max-width:900px){.app-shell .exam-question-mode .exam-independent-answers{grid-template-columns:minmax(0,1fr)}.app-shell .exam-question-mode .exam-native-nav{position:static;max-height:320px}}

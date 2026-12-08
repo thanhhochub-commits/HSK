@@ -71,6 +71,9 @@ function nativeLayout(b){
   const groups=[];
   for(const e of entries){const g=groups.at(-1);if(g&&e.b[1]<=g.bottom+12){g.entries.push(e);g.bottom=Math.max(g.bottom,e.b[3]);}else groups.push({top:e.b[1],bottom:e.b[3],entries:[e]});}
   for(const g of groups){
+   if(g.entries.every(e=>e.i.kind==="text"&&Math.abs(e.i.angle)<1)){
+    root.append(nativeLayout({...b,items:g.entries.sort((a,c)=>a.index-c.index).map(e=>e.i)}));continue;
+   }
    const x0=Math.max(-100,Math.min(...g.entries.map(e=>e.b[0]))-8);
    const x1=Math.min(b.width+100,Math.max(...g.entries.map(e=>e.b[2]),x0+60)+12);
    const y0=g.top-5,y1=Math.max(g.bottom+5,y0+16),w=Math.max(60,x1-x0),h=y1-y0;
@@ -125,5 +128,33 @@ function node(tag,value){const e=document.createElement(tag);if(value!==undefine
 function imageNode(b){const figure=node("figure"),img=node("img");img.src=b.src;img.alt=b.alt;img.decoding="async";img.style.maxWidth="100%";img.style.height="auto";figure.append(img);return figure;}
 function rubyNode(b){const p=node("p"),r=node("ruby",b.text);r.append(node("rt",b.pinyin));p.append(r);return p;}
 function render(pack,n){const page=pack.pages[n-specFor(pack.code).first];if(!page||page.sourcePage!==n)throw Error("Trang ngoài phạm vi.");const a=node("article");a.className="exam-html-page";a.lang="zh-Hans";for(const b of page.blocks){let e;if(b.type==="layout"){a.classList.add("has-native-layout","has-web-flow");e=nativeLayout(b);}else if(b.type==="image"){e=imageNode(b);}else if(b.type==="options"){e=node("ol");e.type="A";for(const item of b.items){if(typeof item==="string"){e.append(node("li",item));continue;}const li=node("li");li.style.listStyle="none";const label=node("span",item.label);label.style.fontWeight="600";li.append(label);for(const part of item.blocks){li.append(part.type==="image"?imageNode(part):part.type==="ruby"?rubyNode(part):node("p",part.text));}e.append(li);}}else if(b.type==="ruby"){e=rubyNode(b);}else{e=node(b.type==="heading"?"h3":"p",b.text);e.style.whiteSpace="pre-wrap";if(b.type==="question")e.className="exam-html-question";}a.append(e);}const credit=node("footer",pack.source);credit.lang="vi";a.append(credit);return a;}
-window.HSKExamHTML=Object.freeze({load,get,render,validate,localCodes,publicCodes,removeLocal,has:code=>mem.has(code)});
+// Select original text spans and individual figures using the existing verified
+// question coordinates; never rasterize the source question or its page.
+function region(pack,r){
+ if(!Array.isArray(r)||r.length!==5||!r.every(Number.isFinite))return null;
+ const [n,x,y,R,B]=r,page=pack.pages[n-specFor(pack.code).first];
+ if(!page||page.sourcePage!==n||R<=x||B<=y)return null;
+ const out=node("div");out.className="exam-question-region";out.lang="zh-Hans";
+ for(const b of page.blocks){
+  if(b.type!=="layout")continue;
+  // The existing map is measured against a 595 x 842 source page.
+  const sx=b.width/595,sy=b.height/842,l=x*sx,t=y*sy,right=R*sx,bottom=B*sy;
+  const inside=(X,Y)=>X>=l-1&&X<=right+1&&Y>=t-1&&Y<=bottom+1;
+  const selected=b.items.filter(i=>{
+   if(sourceCredit(i))return false;
+   if(i.kind==="text")return inside(i.origin[0],i.origin[1]-i.size*.35);
+   if(i.kind==="image"){
+    const [a,c,d,e]=i.box,area=(d-a)*(e-c);
+    const overlap=Math.max(0,Math.min(right,d)-Math.max(l,a))*Math.max(0,Math.min(bottom,e)-Math.max(t,c));
+    return area>0&&overlap/area>=.55;
+   }
+   if(i.kind==="rect")return inside(i.box[0],i.box[1])&&inside(i.box[2],i.box[3]);
+   if(i.kind==="line")return inside(i.xy[0],i.xy[1])&&inside(i.xy[2],i.xy[3]);
+   return false;
+  });
+  if(selected.some(i=>i.kind==="text"||i.kind==="image"))out.append(nativeLayout({...b,items:selected}));
+ }
+ return out.childElementCount?out:null;
+}
+window.HSKExamHTML=Object.freeze({load,get,render,region,validate,localCodes,publicCodes,removeLocal,has:code=>mem.has(code)});
 })();

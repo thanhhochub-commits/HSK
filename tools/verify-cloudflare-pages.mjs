@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v827"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v828"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -231,3 +231,12 @@ for(const paper of fixedContext.window.HSKFixedExamData.advancedPapers){const p=
 for(const spec of Object.values(papers)){const calls=[],doc=a4.wrap({numPages:spec.count,getPage:async n=>{calls.push(n);return n;},destroy:async()=>{}},spec);assert.equal(await doc.getPage(spec.first),1);assert.equal(await doc.getPage(spec.last),spec.count);await assert.rejects(doc.getPage(spec.first-1));await assert.rejects(doc.getPage(spec.last+1));}
 assert.match(html,/hsk-a4-papers-v827\.js/);assert.match(nativeCode,/HSKA4Papers\.wrap/);assert.match(advancedRoomSource,/HSKA4Papers\.wrap/);assert.match(pageReaderSource,/1488,h=2105/);
 console.log("PASS: all 82 A4 manifests, 1242 pages, logical-to-local PDF mappings and out-of-range guards");
+
+const webPaperSource=await fs.readFile(path.join(root,"hsk-exam-web-v828.js"),"utf8");
+new (await import("node:vm")).Script(webPaperSource);
+assert.match(html,/hsk-exam-web-v828\.js/);
+assert.match(webPaperSource,/hsk-web-svg-v1/);
+assert.match(webPaperSource,/DOMParser/);
+assert.match(pageReaderSource,/webSheet\.replaceChildren\(page\)/);
+assert.match(nativeCode,/hasWeb\(code\)/);
+console.log("PASS: native web import and independent reader integration registered");

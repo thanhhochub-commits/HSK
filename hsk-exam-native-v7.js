@@ -676,7 +676,7 @@ function question(code,n){
  return {prompt,choices,instruction,note,part:n<=20?"Nghe":"Đọc"};
 }
 const states=new Map();let enginePromise;
-const hasWeb=code=>!!window.HSKExamWeb?.has(code);
+const hasWeb=code=>!!window.HSKExamHTML?.has(code);
 const mapFiles={3:"hsk-native-map-3-v75.txt",4:"hsk-native-map-4-v75.txt",5:"hsk-native-map-5-v75.txt",6:"hsk-native-map-6-v75.txt"};
 const mapPromises=new Map();
 const mappedBook=code=>(window.HSKFixedExamData?.books||[]).find(b=>b.code===code&&b.level>=3&&b.level<=6&&b.parts);
@@ -720,7 +720,7 @@ async function accept(s,kind,bytes){
 }
 function setStatus(s){
  const el=visible(s.code);if(!el)return;
- const status=el.querySelector(".exam-source-status"),documentReady=!!(s.pdf||hasWeb(s.code));
+ const status=el.querySelector(".exam-source-status"),documentReady=hasWeb(s.code);
  if(status)status.textContent=documentReady&&s.audio?(mappedBook(s.code)?"Nội dung đề và bài nghe đã sẵn sàng.":"Bài thi đã sẵn sàng."):Object.values(s.pending).some(Boolean)?"Đang tải bài thi…":Object.values(s.errors).filter(Boolean).join(" · ")||"Bài thi chưa tải được. Hãy thử lại hoặc nạp nội dung hợp lệ.";
  const details=el.querySelector(".exam-source-details");if(details)details.open=!(documentReady&&s.audio);
  const audio=el.querySelector("#examNativeAudio");if(audio&&s.audio&&audio.getAttribute("src")!==s.audio)audio.src=s.audio;
@@ -728,7 +728,7 @@ function setStatus(s){
  const a=el.querySelector(".exam-file-audio");if(a)a.textContent=s.audio?(mappedBook(s.code)?"MP3: đã nạp":"MP3: đã xác thực"):"MP3: chưa nạp";
 }
 function refreshAnswers(code,onReady){
- const el=visible(code),s=current(code);if(!el)return;const ready=!!((s.pdf||hasWeb(code))&&s.audio&&s.pageReady);
+ const el=visible(code),s=current(code);if(!el)return;const ready=!!(hasWeb(code)&&s.audio&&s.pageReady);
  el.querySelectorAll("[data-native-enable]").forEach(b=>b.disabled=!ready);
  const submit=el.querySelector('[data-action="finishExam"]');if(submit)submit.disabled=!ready;
  if(ready&&typeof onReady==="function")onReady(code);
@@ -736,15 +736,13 @@ function refreshAnswers(code,onReady){
 async function paint(code,onReady){
  const el=visible(code);if(!el)return;const s=current(code);setStatus(s);
  const reader=el.querySelector('[data-page-reader="native"]');if(!reader)return;
- if(!s.pdf){const a4=window.HSKA4Papers?.papers[code];if(!s.readerPage){try{s.readerPage=Number(sessionStorage.getItem("hsk-reader:"+code))||a4?.first||1;}catch(e){s.readerPage=a4?.first||1;}}refreshAnswers(code,onReady);return window.HSKExamPages.bind(reader,{pdf:null,min:a4?.first||1,max:a4?.last||1,page:s.readerPage,zoom:s.readerZoom,error:s.errors.pdf||undefined,onPage:n=>{s.readerPage=n;try{sessionStorage.setItem("hsk-reader:"+code,String(n));}catch(e){}},onZoom:z=>{s.readerZoom=z;},onReady:()=>{s.pageReady=true;setStatus(s);refreshAnswers(code,onReady);},onError:()=>{s.pageReady=false;refreshAnswers(code,onReady);},onRetry:()=>{s.errors.pdf="";load(s,"pdf",null,onReady);}});}
- // Source PDFs may include scripts or answer keys after the final question. Do not expose them in the live room.
- const b=(window.HSKFixedExamData?.books||[]).find(x=>x.code===code),total=b.parts.reduce((a,n)=>a+n,0),regions=s.map||Array.from({length:total},(_,i)=>{const q=question(code,i+1);return [...q.prompt,...q.choices.flat()];});
- const min=s.a4Spec?.first||1,max=s.a4Spec?.last||Math.min(s.pdf.numPages,Math.max(1,...regions.flat().map(r=>r[0])));
- if(!s.readerPage){try{s.readerPage=Number(sessionStorage.getItem("hsk-reader:"+code))||1;}catch(e){s.readerPage=1;}}
- s.readerPage=Math.max(min,Math.min(max,s.readerPage));
- return window.HSKExamPages.bind(reader,{pdf:s.pdf,min,max,page:s.readerPage,a4:!!s.a4Spec,zoom:s.readerZoom,onPage:n=>{s.readerPage=n;try{sessionStorage.setItem("hsk-reader:"+code,String(n));}catch(e){}},onZoom:z=>{s.readerZoom=z;},onReady:()=>{s.pageReady=true;setStatus(s);refreshAnswers(code,onReady);},onError:()=>refreshAnswers(code,onReady)});
+ const spec=window.HSKA4Papers?.papers[code];if(!spec)return;
+ if(!s.readerPage){try{s.readerPage=Number(sessionStorage.getItem("hsk-reader:"+code))||spec.first;}catch(e){s.readerPage=spec.first;}}
+ refreshAnswers(code,onReady);
+ return window.HSKExamPages.bind(reader,{min:spec.first,max:spec.last,page:s.readerPage,zoom:s.readerZoom,onPage:n=>{s.readerPage=n;try{sessionStorage.setItem("hsk-reader:"+code,String(n));}catch(e){}},onZoom:z=>{s.readerZoom=z;},onReady:()=>{s.pageReady=true;setStatus(s);refreshAnswers(code,onReady);},onError:()=>{s.pageReady=false;setStatus(s);refreshAnswers(code,onReady);}});
 }
 async function load(s,kind,file,onReady){
+ if(kind!=="audio")return;
  if(!file&&(s.pending[kind]||s[kind]))return;if(file&&kind!=="pdf"&&(s.pending[kind]||s[kind]))return;
  const token=(s.requests?.[kind]||0)+1;(s.requests||={})[kind]=token;
  s.pending[kind]=true;s.errors[kind]="";setStatus(s);
@@ -765,11 +763,11 @@ async function load(s,kind,file,onReady){
 function mount(code,onReady){
  const el=visible(code);if(!el||!has(code))return;
  const s=current(code);setStatus(s);
- for(const kind of ["pdf","audio"]){
+ for(const kind of ["audio"]){
   const input=el.querySelector('input[data-native-file="'+kind+'"]');if(input)input.onchange=()=>{if(input.files[0])load(s,kind,input.files[0],onReady);input.value="";};
   if(!s[kind]&&!s.pending[kind]&&!s.errors[kind]&&!(kind==="pdf"&&hasWeb(code)))load(s,kind,null,onReady);
  }
  paint(code,onReady);
 }
-window.HSKExamNative={has,question:activeQuestion,ready:code=>{const s=states.get(code);return !!(s&&(s.pdf||hasWeb(code))&&s.audio&&s.pageReady);},mount,paint,refreshAnswers};
+window.HSKExamNative={has,question:activeQuestion,ready:code=>{const s=states.get(code);return !!(s&&hasWeb(code)&&s.audio&&s.pageReady);},mount,paint,refreshAnswers};
 })();

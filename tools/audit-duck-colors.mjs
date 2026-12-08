@@ -64,10 +64,10 @@ try{
   await p.locator('[data-action="duckV812Reveal"]').click();
   assert.equal(await p.locator("#duckListenAnswer b").textContent(),answer);
   await p.locator('[data-action="duckV812Reveal"]').click();assert.equal(await p.locator("#duckListenAnswer").isVisible(),false);
-  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),15);
+  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),36);
   await p.locator('[data-action=duckListenLevel][data-id="79"]').click();
   await p.locator('.duck-listen-chapter-list [data-book="book-79-1"]').waitFor();
-  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),24);
+  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),336);
   await p.close();console.log("PASS V8.12 shared listening UI and cross-route saved state");
  }
 

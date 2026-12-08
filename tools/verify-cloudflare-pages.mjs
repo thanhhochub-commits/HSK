@@ -112,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v814"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v815"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -206,3 +206,5 @@ assert.match(stages,/body=duckSharedListening\(l\)/);assert.match(duckApp.slice(
 assert.match(duckApp,/function duckListenRateControl/);assert.match(duckApp,/ut\.rate=duckListenRate\(\)/);assert.match(duckApp,/listenRateV813/);assert.doesNotMatch(duckApp,/0,8× · Chậm/);console.log("PASS V8.13 shared adjustable speech rate");
 
 assert.doesNotMatch(duckApp,/Giọng tổng hợp · TTS/);assert.match(duckApp,/duck-listen-player-v814/);assert.match(duckApp,/function duckListenPlayIcon/);console.log("PASS V8.14 reference listening layout");
+
+assert.doesNotMatch(duckApp,/class="duck-listen-player-top"/);console.log("PASS V8.15 compact player without redundant question counter");

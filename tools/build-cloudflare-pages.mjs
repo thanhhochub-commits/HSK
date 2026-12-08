@@ -39,7 +39,7 @@ if(approved.length){
 console.log("Approved HTML exam packs:",approvedCodes.size);
 const htmlRefs=/(?:src|href)\s*=\s*["']([^"']+)["']/g;
 const cssRefs=/url\(\s*["']?([^)'"]+)["']?\s*\)/g;
-const fileRefs=/(?:^|[^A-Za-z0-9_./:-])((?:\.\/)?[A-Za-z0-9_./-]+\.(?:svg|png|jpe?g|webp|gif|ico|woff2?|css|js)(?:\?[A-Za-z0-9_.=-]+)?)/g;
+const fileRefs=/(?:^|[^A-Za-z0-9_./:-])((?:\.\/)?[A-Za-z0-9_./-]+\.(?:svg|png|jpe?g|webp|gif|ico|woff2?|css|js)(?![A-Za-z0-9_.-])(?:\?[A-Za-z0-9_.=-]+)?)/g;
 
 function localName(value){
   if(!value||/^(?:https?:|data:|blob:|mailto:|tel:|#|\/\/)/i.test(value))return null;

@@ -248,6 +248,18 @@ assert.doesNotMatch(duckApp,/data-native-file="pdf"/);
 assert.doesNotMatch(advancedRoomSource,/data-advanced-file="pdf"/);
 console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-page rejection");
 
+{
+ const code="H10901",spec=a4.papers[code];
+ const image={type:"image",src:"data:image/png;base64,iVBORw0KGgo=",alt:"Synthetic test image"};
+ const block={type:"options",items:[{label:"A",blocks:[image]},{label:"B",blocks:[{type:"ruby",text:"Test",pinyin:"test"},{type:"paragraph",text:"Test line"}]}]};
+ const fixture={format:"hsk-html-v1",code,source:"Synthetic test fixture",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[block]}))};
+ assert.equal(htmlAPI.validate(fixture,code),fixture);
+ const bad={...fixture,pages:fixture.pages.map(p=>({...p,blocks:[{type:"options",items:[{label:"A",blocks:[{...image,src:"https://invalid.example/image.png"}]}]}]}))};
+ assert.throws(()=>htmlAPI.validate(bad,code));
+ console.log("PASS: explicit source option labels, image choices, pinyin, and remote image rejection");
+}
+
+
 const originalPage=await fs.readFile(path.join(root,"duck-original-practice.html"),"utf8");
 const originalSource=await fs.readFile(path.join(root,"duck-original-hsk1-v830.js"),"utf8");
 const originalContext={window:{}};new (await import("node:vm")).Script(originalSource).runInNewContext(originalContext);

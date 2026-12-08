@@ -1,0 +1,37 @@
+/* V8.25. Independent full-page viewer. Never crops or alters source pixels. */
+(function(){
+"use strict";
+const caches=new WeakMap();
+function cache(pdf){if(!caches.has(pdf))caches.set(pdf,new Map());return caches.get(pdf);}
+function pageCanvas(pdf,n){
+ const m=cache(pdf);if(m.has(n)){const p=m.get(n);m.delete(n);m.set(n,p);return p;}
+ const p=(async()=>{const page=await pdf.getPage(n),vp=page.getViewport({scale:2}),canvas=document.createElement("canvas");canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);const task=page.render({canvasContext:canvas.getContext("2d"),viewport:vp});await task.promise;return canvas;})();
+ m.set(n,p);p.catch(()=>{if(m.get(n)===p)m.delete(n);});while(m.size>4)m.delete(m.keys().next().value);return p;
+}
+function markup(prefix){return '<section class="panel exam-independent-reader" data-page-reader="'+prefix+'"><div class="exam-reader-header"><h2>Nội dung đề thi</h2><small>Trang đề và phiếu trả lời hoạt động độc lập.</small></div><div class="exam-reader-tools"><button type="button" class="btn secondary sm" data-reader-step="-1" aria-label="Trang trước">‹ Trang trước</button><label class="exam-reader-jump"><span>Trang</span><input type="number" min="1" value="1" aria-label="Số trang" data-reader-page><span data-reader-total>/ —</span></label><button type="button" class="btn secondary sm" data-reader-step="1" aria-label="Trang sau">Trang sau ›</button><div class="exam-reader-zoom"><button type="button" class="btn secondary sm" data-reader-zoom="-25" aria-label="Thu nhỏ">−</button><span data-reader-percent>100%</span><button type="button" class="btn secondary sm" data-reader-zoom="25" aria-label="Phóng to">+</button></div></div><p class="exam-native-loading" data-reader-status role="status">Đang chuẩn bị nội dung đề…</p><div class="exam-reader-scroll" tabindex="0" aria-label="Đọc trang đề"><canvas class="exam-crop" id="'+prefix+'Canvas" hidden role="img" aria-label="Trang đề thi"></canvas></div><button type="button" class="btn secondary sm" data-reader-retry hidden>Thử tải lại trang</button></section>';}
+function bind(root,config){
+ if(!root)return;
+ let v=root._pageViewer;if(!v){v={serial:0,shown:null,pdf:null,zoom:100};root._pageViewer=v;}
+ v.config=config;const input=root.querySelector("[data-reader-page]"),status=root.querySelector("[data-reader-status]"),cv=root.querySelector("canvas"),scroll=root.querySelector(".exam-reader-scroll"),retry=root.querySelector("[data-reader-retry]");
+ const min=config.min,max=config.max;v.zoom=config.zoom||v.zoom||100;
+ const clamp=n=>Math.max(min,Math.min(max,Math.trunc(Number(n)||min)));
+ const sync=()=>{input.max=max-min+1;input.value=clamp(v.config.page)-min+1;root.querySelector("[data-reader-total]").textContent="/ "+(max-min+1);root.querySelector("[data-reader-percent]").textContent=v.zoom+"%";scroll.style.setProperty("--exam-reader-zoom",v.zoom+"%");root.querySelectorAll("[data-reader-step]").forEach(b=>b.disabled=!v.config.pdf||clamp(v.config.page)+Number(b.dataset.readerStep)<min||clamp(v.config.page)+Number(b.dataset.readerStep)>max);input.disabled=!v.config.pdf;};
+ async function show(){
+  sync();const c=v.config,pdf=c.pdf,n=clamp(c.page);
+  if(!pdf){status.hidden=false;status.textContent="Đang chuẩn bị nội dung đề…";return false;}
+  if(v.pdf===pdf&&v.shown===n&&cv.dataset.rendered){status.hidden=true;cv.hidden=false;c.onReady?.();return true;}
+  const token=++v.serial;status.hidden=false;status.textContent="Đang tải trang "+(n-min+1)+"…";retry.hidden=true;
+  try{const src=await pageCanvas(pdf,n);if(token!==v.serial||!root.isConnected)return false;
+   const samePage=v.pdf===pdf&&v.shown===n;cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0);
+   cv.dataset.rendered="1";cv.dataset.sourcePage=String(n);cv.hidden=false;status.hidden=true;v.pdf=pdf;v.shown=n;if(!samePage){scroll.scrollTop=0;scroll.scrollLeft=0;}c.onReady?.();
+   for(const next of [n+1,n-1])if(next>=min&&next<=max)pageCanvas(pdf,next).catch(()=>{});
+   return true;
+  }catch(e){if(token===v.serial&&root.isConnected){status.hidden=false;status.textContent="Chưa tải được trang này. Có thể thử lại hoặc chọn trang khác.";retry.hidden=false;c.onError?.(e);}return false;}
+ }
+ const navigate=n=>{if(!v.config.pdf)return;v.config.page=clamp(n);v.config.onPage?.(v.config.page);show();};
+ root.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.readerStep!==undefined){navigate(v.config.page+Number(b.dataset.readerStep));}else if(b.dataset.readerZoom!==undefined){v.zoom=Math.max(75,Math.min(200,v.zoom+Number(b.dataset.readerZoom)));v.config.zoom=v.zoom;v.config.onZoom?.(v.zoom);sync();}else if(b.hasAttribute("data-reader-retry")){show();}};
+ input.onchange=()=>navigate(min+Number(input.value)-1);
+ return show();
+}
+window.HSKExamPages={markup,bind};
+})();

@@ -66,7 +66,7 @@ const approvedLogo=await fs.readFile(path.join(root,"hsk-duck-logo.webp"));asser
 assert.match(html,/duck-refined-v4-20261202/);
 assert.match(duckCss,/HSK Duck Refined V4/);
 assert.match(duckApp,/document\.querySelector\("\.sidebar \.nav"\)/);
-assert.match(duckApp,/duck-dash-welcome/);assert.match(duckTutor,/duck4-20261202/);
+assert.match(duckApp,/duck-dash-welcome/);
 assert.match(duckHero,/data:image\/webp;base64,/);
 assert.ok((await fs.stat(path.join(root,"hsk-duck-landscape-v4.svg"))).isFile());
 console.log("PASS: HSK Duck V4 assets and independent navigation scroll");

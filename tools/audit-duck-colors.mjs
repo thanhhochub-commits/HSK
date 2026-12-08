@@ -20,6 +20,31 @@ let failures=[];let unresolved=[];
 try{
  browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox"]});
  await mkdir("audit-screenshots",{recursive:true});
+ // Original, self-contained practice must work without exam source files.
+ for(const width of [1366,390]){
+  const p=await browser.newPage({viewport:{width,height:768}}),errors=[];
+  p.on("pageerror",e=>errors.push(String(e)));
+  await p.goto(base+"/duck-original-practice.html");
+  await p.locator("#sheet .qrow").first().waitFor();
+  assert.equal(await p.locator("#numbers button").count(),40);
+  assert.equal(await p.locator("canvas,iframe,input[type=file]").count(),0);
+  await p.locator("#nextPage").click();assert.equal(await p.locator("#pageCount").textContent(),"2 / 8");
+  await p.evaluate(()=>{window.__originalNode=document.querySelector("#sheet .qrow");document.getElementById("sheet").scrollTop=100;window.__originalScroll=document.getElementById("sheet").scrollTop;});
+  await p.locator('[data-q="9"]').click();
+  await p.locator('[data-answer="B"]').click();
+  assert.ok(await p.evaluate(()=>window.__originalNode===document.querySelector("#sheet .qrow")&&window.__originalScroll===document.getElementById("sheet").scrollTop));
+  assert.equal(await p.locator("#progress").textContent(),"1/40");
+  await p.reload();await p.locator("#sheet .qrow").first().waitFor();
+  assert.equal(await p.locator("#pageCount").textContent(),"2 / 8");
+  assert.equal(await p.locator("#progress").textContent(),"1/40");
+  assert.equal(await p.locator('[data-answer="B"]').getAttribute("aria-pressed"),"true");
+  await p.evaluate(()=>{window.confirm=()=>true;});
+  await p.locator("#submit").click();await p.locator("#result").waitFor({state:"visible"});
+  assert.match(await p.locator("#result h2").textContent(),/1\/40/);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  assert.deepEqual(errors,[]);await p.close();
+ }
+
  // Both entry points must show the same question, answer and persisted draft.
  {
   const p=await browser.newPage({viewport:{width:1366,height:768}});

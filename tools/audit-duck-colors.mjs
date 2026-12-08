@@ -185,7 +185,7 @@ try{
   // Legacy route must redirect, with no obsolete controls anywhere on the home dashboard.
   await page.evaluate(()=>location.hash="pronunciation");await page.waitForFunction(()=>location.hash==="#listening");
   await page.locator("#duckLinkedInput").waitFor();assert.equal(await page.locator(".duck-listen-player").count(),1);assert.equal(await page.locator('[data-to="pronunciation"],[data-action="recognize"]').count(),0);
-  await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".duck-v730-roadmap").waitFor(); assert.ok((await page.locator(".duck-v730-lesson-row").count())>0, "Textbook roadmap must contain lessons");
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
   assert.equal(await page.locator(".home-task").count(),4);
@@ -194,7 +194,7 @@ try{
   assert.equal(await page.locator(".duck-goal-card.is-current").count(),1);
   await page.locator('[data-action="duckChooseGoal"]').click();
   await page.locator('.duck-goal-card.is-current [data-action="duckGoal"]').click();
-  await page.waitForURL("**/#roadmap");await page.locator(".study-roadmap-grid").waitFor();
+  await page.waitForURL("**/#roadmap");await page.locator(".duck-v730-roadmap").waitFor(); assert.ok((await page.locator(".duck-v730-lesson-row").count())>0, "Textbook roadmap must contain lessons");
   await page.evaluate(()=>location.hash="home");await page.locator(".duck-goals").waitFor();
   // Search opens a real dialog instead of changing page unexpectedly.
   await page.locator(".topbar-search").click();

@@ -218,3 +218,14 @@
 .app-shell .exam-web-sheet>svg{display:block;width:100%;height:auto;background:#fff;overflow:hidden}
 .app-shell .exam-web-sheet svg text,.app-shell .exam-web-sheet svg tspan{user-select:text;-webkit-user-select:text}
 .app-shell .exam-reader-scroll [hidden],.app-shell .exam-web-import [hidden]{display:none!important}
+
+/* V8.29 semantic question blocks */
+.app-shell .exam-html-page{background:#fff;color:#111;padding:clamp(14px,3vw,30px);font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:1em;line-height:1.85;overflow-wrap:anywhere}
+.app-shell .exam-html-page h3{color:#111;font-size:1.25em;margin:0 0 1em;line-height:1.5}
+.app-shell .exam-html-page p{white-space:pre-wrap;margin:.7em 0;color:#111}
+.app-shell .exam-html-page .exam-html-question{font-weight:600;margin-top:1.2em}
+.app-shell .exam-html-page figure{margin:.75em 0;text-align:center}
+.app-shell .exam-html-page img{max-width:100%;height:auto;object-fit:contain}
+.app-shell .exam-html-page ol{padding-left:2em;margin:.6em 0}
+.app-shell .exam-html-page footer{font-size:.75em;color:#666;border-top:1px solid #eee;padding-top:1em;margin-top:2em}
+.app-shell .exam-independent-reader [hidden]{display:none!important}

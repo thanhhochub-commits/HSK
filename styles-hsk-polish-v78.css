@@ -888,3 +888,30 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 
 /* V8.10 native exercise groups and writing */
 .app-shell .duck-v810-provenance{margin:0 0 18px;padding:12px 14px;border-radius:8px;background:#f8f2e7;line-height:1.6}.app-shell .duck-v810-group{font-size:16px;margin:20px 0 8px;padding:12px 0 0;border-top:1px solid #e4d0b4}.app-shell .duck-v810-writing{margin-top:24px;padding-top:16px;border-top:1px solid #e4d0b4}.app-shell .duck-v810-writing textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;line-height:1.6}.app-shell .duck-v810-writing .duck-linked-line{margin:12px 0}.app-shell .duck-v810-writing small{display:block;margin-top:8px}
+
+/* V8.11: the saved sidebar state, not the current page, controls desktop/tablet layout. */
+@media(min-width:681px){
+ .app-shell.duck-workspace:has(>.sidebar:not(.duck-compact)){grid-template-columns:247px minmax(0,1fr)}
+ .app-shell.duck-workspace:has(>.sidebar.duck-compact){grid-template-columns:76px minmax(0,1fr)}
+ .app-shell.duck-workspace .sidebar{min-width:0;position:sticky;top:0}
+ .app-shell.duck-workspace .sidebar .duck-nav-collapse{display:grid;place-items:center;z-index:2}
+ .app-shell.duck-workspace .sidebar:not(.duck-compact) .brand{justify-content:flex-start;padding:12px 15px;gap:9px}
+ .app-shell.duck-workspace .sidebar:not(.duck-compact) .brand>div:nth-child(2){display:block;min-width:0;padding-right:20px}
+ .app-shell.duck-workspace .sidebar:not(.duck-compact) .brand b,.app-shell.duck-workspace .sidebar:not(.duck-compact) .brand small,.app-shell.duck-workspace .sidebar:not(.duck-compact) .nav-label,.app-shell.duck-workspace .sidebar:not(.duck-compact) .nav-item>span{display:block}
+ .app-shell.duck-workspace .sidebar:not(.duck-compact) .nav-item{justify-content:flex-start;padding:8px 12px}
+ .app-shell.duck-workspace .sidebar:not(.duck-compact) .duck-sidebar-bottom{padding:9px 12px 12px}
+ .app-shell.duck-workspace .sidebar:not(.duck-compact) .duck-sidebar-bottom .nav-item>span{display:grid}
+ .app-shell.duck-workspace .sidebar:not(.duck-compact) .duck-side-profile>.icon:last-child{display:block}
+ .app-shell.duck-workspace .sidebar.duck-compact .brand{padding:12px 8px;justify-content:center}
+ .app-shell.duck-workspace .sidebar.duck-compact .brand>div:nth-child(2),.app-shell.duck-workspace .sidebar.duck-compact .nav-label,.app-shell.duck-workspace .sidebar.duck-compact .nav-item>span,.app-shell.duck-workspace .sidebar.duck-compact .duck-side-profile>.icon:last-child{display:none}
+ .app-shell.duck-workspace .sidebar.duck-compact .nav-item{justify-content:center;padding:10px 7px}
+ .app-shell.duck-workspace .sidebar.duck-compact .duck-nav-collapse{position:static;align-self:center;margin:4px 0}
+ .app-shell.duck-workspace .main{min-width:0}
+}
+@media(max-width:680px){
+ .app-shell.duck-workspace .sidebar.open{width:min(247px,90vw)}
+ .app-shell.duck-workspace .sidebar.open .brand>div:nth-child(2),.app-shell.duck-workspace .sidebar.open .brand b,.app-shell.duck-workspace .sidebar.open .brand small,.app-shell.duck-workspace .sidebar.open .nav-label,.app-shell.duck-workspace .sidebar.open .nav-item>span{display:block}
+ .app-shell.duck-workspace .sidebar.open .nav-item{justify-content:flex-start}
+ .app-shell.duck-workspace .sidebar.open .duck-sidebar-bottom .nav-item>span{display:grid}
+ .app-shell.duck-workspace .sidebar.open .duck-nav-collapse{display:grid;place-items:center}
+}

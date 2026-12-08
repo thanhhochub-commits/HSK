@@ -151,6 +151,21 @@ try{
   await page.locator('[data-action="duckFolder"][data-id="1"]').waitFor();
   assert.equal(await page.locator('[data-action="duckFolder"]').count(),7);
   await page.locator('[data-action="duckFolder"][data-id="1"]').click();
+  const firstChapter=page.locator('[data-catalog-pack="book-1-1"]');
+  await firstChapter.waitFor();assert.equal(await firstChapter.getAttribute("data-word-count"),"6");
+  assert.equal(await page.locator("[data-catalog-pack]").count(),15);
+  assert.deepEqual(await firstChapter.locator(".duck-pack-preview span").allTextContents(),["你","好","您","你们"]);
+  await firstChapter.locator('[data-action="duckOpen"]').click();
+  await page.waitForURL("**/#textbook-lesson?id=book-1-1&step=flash");
+  assert.equal(await page.locator("[data-chapter-word-id]").count(),6);
+  await page.evaluate(()=>location.hash="discover");
+  await page.locator('[data-catalog-pack="book-1-1"]').locator('[data-action="duckStart"]').click();
+  await page.waitForURL("**/#flashcards?pack=book-1-1");
+  assert.equal(await page.locator("[data-flash-total]").getAttribute("data-flash-total"),"6");
+  await page.evaluate(()=>location.hash="discover");
+  await page.locator('[data-catalog-pack="book-1-1"]').waitFor();
+  await page.locator('[data-action="duckSave"][data-pack="book-1-1"]').click(); // remove auto-saved chapter before independent legacy test
+  await page.locator('[data-action="duckCatalog"][data-value="prep"]').click();
   await page.locator('[data-action="duckSave"][data-pack="1-1"]').click();
   assert.equal(await page.locator('[data-action="duckSave"][data-pack="1-1"]').getAttribute("aria-pressed"),"true");
   await page.locator('[data-action="duckLibrary"]').first().click();

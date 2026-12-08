@@ -9,9 +9,9 @@ import { fileURLToPath } from "node:url";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..","dist");
 const required=["index.html","billing-config.js","app-hsk-billing-v22-7.js",
- "hsk-billing-v18-1.js","hsk-panda-tutor-v45.js",
+ "hsk-billing-v18-1.js",
  "hsk-study-content-v20.js","hsk-atelier-hero-v44.svg",
- "styles-hsk-atelier-v44.css","styles-hsk-panda-ai-v45.css","favicon.svg","_headers"];
+ "styles-hsk-atelier-v44.css","favicon.svg","_headers"];
 for(const file of required)assert.ok((await fs.stat(path.join(root,file))).isFile(),"Missing release asset: "+file);
 for(const blocked of [".github","supabase","tools",".env",".env.local","DESIGN-ATELIER.md","PAYMENT_GO_LIVE.md","README.md"]){
   await assert.rejects(fs.stat(path.join(root,blocked)),{code:"ENOENT"},"Development/server content leaked: "+blocked);
@@ -51,14 +51,13 @@ const duckHero=await fs.readFile(path.join(root,"hsk-atelier-hero-v44.svg"),"utf
 assert.match(duckHero,/<title[^>]*>Vịt học giả HSK Duck/);
 assert.match(await fs.readFile(path.join(root,"favicon.svg"),"utf8"),/aria-label="HSK Duck"/);
 const duckApp=await fs.readFile(path.join(root,"app-hsk-billing-v22-7.js"),"utf8");
-const duckTutor=await fs.readFile(path.join(root,"hsk-panda-tutor-v45.js"),"utf8");
-for(const source of [duckApp,duckTutor]){
+for(const source of [duckApp]){
   assert.ok(!/HSK Panda|HSK PANDA|Panda AI Tutor|🐼|gấu trúc/.test(source),"Old visible brand remains");
   new (await import("node:vm")).Script(source);
 }
 assert.ok(duckApp.includes('localStorage.getItem("hsk-panda-v1")'),"Preserve stored progress");
 assert.ok(duckApp.includes('localStorage.setItem("hsk-panda-v1"'),"Preserve progress persistence");
-assert.ok(duckApp.includes("window.HSKPandaTutor")&&duckTutor.includes("window.HSKPandaTutor"),"Preserve tutor integration");
+assert.doesNotMatch(duckApp,/HSKPandaTutor|Duck AI Tutor|tutorPage/);assert.doesNotMatch(html,/hsk-panda-tutor-v45\.js|styles-hsk-panda-ai-v45\.css/);
 console.log("PASS: HSK Duck branding, JavaScript syntax and existing progress keys");
 
 const approvedLogo=await fs.readFile(path.join(root,"hsk-duck-logo.webp"));assert.equal(approvedLogo.toString("ascii",0,4),"RIFF");assert.equal(approvedLogo.toString("ascii",8,12),"WEBP");assert.match(html,/hsk-duck-logo\.webp/);assert.match(duckApp,/hsk-duck-logo\.webp/);console.log("PASS: approved HSK Duck logo asset");
@@ -113,7 +112,7 @@ for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l
 assert.match(html,/roadmap77/);assert.match(duckApp,/function appendTopicRoadmap/);console.log("PASS: 48 source-grounded topics across nine levels; original lesson IDs preserved");
 
 const polish=await fs.readFile(path.join(root,"styles-hsk-polish-v78.css"),"utf8");
-assert.match(html,/hsk-ui-release" content="v810"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
+assert.match(html,/hsk-ui-release" content="v811"/);assert.ok(html.indexOf("styles-hsk-polish-v78.css")>html.indexOf("styles-hsk-exams-v6.css"));
 assert.match(polish,/Microsoft YaHei/);assert.match(polish,/focus-visible/);assert.match(duckApp,/class="grammar-translation"/);console.log("PASS: final UI theme and mixed-language fallback");
 
 assert.match(polish,/text-decoration-color:#7b1732/);assert.match(html,/remove713-20261202/);
@@ -199,3 +198,5 @@ assert.match(advancedRoomSource,/cv\.setAttribute\("data-rendered","1"\)/);asser
 assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
 
 assert.equal(bookCatalog.filter(b=>b.titleVerified).length,170);assert.equal(bookCatalog.find(b=>b.id==="book-5-18").titleCN,"抽象艺术美不美？");assert.equal(bookCatalog.filter(b=>b.wbStart).length,146);for(const b of bookCatalog){assert.ok(b.pdfStart>=1&&b.pdfEnd>=b.pdfStart&&b.pdfEnd<=b.pdfPages,b.id);if(b.workbook)assert.ok(b.wbStart>=1&&b.wbEnd>=b.wbStart&&b.wbEnd<=b.wbPages,b.id);}const stages=duckApp.slice(duckApp.indexOf("function duckLinkedBody(l)"),duckApp.indexOf("function duckLinkedStep(id,step)"));assert.doesNotMatch(stages,/\["listen",/);assert.match(stages,/n\+'\/5 phần/);assert.doesNotMatch(stages,/duckSourceReader|data-reader-canvas|<iframe/);assert.doesNotMatch(duckApp,/HSKTextbookReader\.mount/);const l3=allChapters.find(l=>l.id==="book-1-3"),p3=lessonScope.window.DUCK_V8.plan(l3,allChapters);assert.equal(l3.words.length,12);assert.equal(l3.grammar.length,3);assert.equal(l3.dialogue.length,9);assert.equal(p3.cloze.length,18);assert.equal(new Set(p3.cloze.map(q=>q[5])).size,3);assert.match(duckApp,/function duckWritingPractice/);console.log("PASS V8.10 native lesson UI, expanded tests, and lesson 3 format coverage");
+
+assert.match(duckApp,/var compact=duckNavCompact\(\)/);assert.match(duckApp,/case "navCompact":duckToggleNav\(\)/);assert.doesNotMatch(duckApp,/active==="textbook-lesson"\|\|state.settings.navCompact/);console.log("PASS V8.11 sidebar user preference and removed AI tutor");

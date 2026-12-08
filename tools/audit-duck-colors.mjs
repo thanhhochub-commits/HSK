@@ -137,6 +137,7 @@ try{
   async function inspect(name){
    await page.locator(".app-shell .container").waitFor();
    const info=await page.evaluate(()=>({title:document.querySelector(".container h1")?.textContent,scroll:document.documentElement.scrollWidth,width:innerWidth}));
+   assert.equal(await page.locator('main a[href*="drive.google.com"], main a[href*="docs.google.com"], main iframe[src*="drive.google.com"], main .exam-source[href]').count(),0,name+" external learning document link");
    assert.ok(info.title,name+" missing title");if(info.scroll>width+2)failures.push({name,width,type:"overflow",scroll:info.scroll});
    if(!await page.evaluate(()=>typeof window.axe!=="undefined"))await page.addScriptTag({path:axePath});
    const result=await page.evaluate(async()=>{const r=await axe.run(document.querySelector(".app-shell"),{runOnly:{type:"rule",values:["color-contrast"]}});return {violations:r.violations.flatMap(v=>v.nodes.map(n=>({target:n.target.join(" "),summary:n.failureSummary,html:n.html.slice(0,180)}))),incomplete:r.incomplete.flatMap(v=>v.nodes.map(n=>({target:n.target.join(" "),summary:n.failureSummary,html:n.html.slice(0,180)})))};});
@@ -145,6 +146,8 @@ try{
    console.log("ROUTE",width,name,JSON.stringify({title:info.title,violations:result.violations.length,incomplete:result.incomplete.length,scroll:info.scroll}));
   }
   for(const route of routes){await page.evaluate(r=>{location.hash=r;},route);await page.waitForFunction(r=>location.hash==="#"+r,route);await page.waitForTimeout(80);await inspect(route);}
+  await page.evaluate(()=>location.hash="credits");await page.locator("main h1").waitFor();assert.match(await page.locator("main").textContent(),/CC BY-SA 4\.0/);assert.match(await page.locator("main").textContent(),/CC-CEDICT/);await inspect("credits");
+  console.log("PASS: internal learning navigation and central attribution");
   // Discovery interaction: folder, saved library, deep-linked pack, retry queue, undo and practice.
   const priorData=await page.evaluate(()=>localStorage.getItem("hsk-panda-v1"));
   await page.evaluate(()=>location.hash="discover");
@@ -411,7 +414,7 @@ try{
     await inspect("exam-mapped-"+level);
     await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   }
-  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),98);await page.locator("#advancedRecovery").waitFor({timeout:75000});assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);await page.locator('[data-advanced-external="1"]').click();await page.locator('[data-advanced-choice="T"]').click();await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);await page.locator('[data-advanced-qnav="-1"]').click();assert.equal(await page.locator('[data-advanced-choice="T"]').getAttribute("aria-pressed"),"true");await page.locator('[data-advanced-question="11"]').click();await page.locator('[data-advanced-external="1"]').click();await page.locator("#advancedResponse").fill("测试");await page.locator('[data-advanced-question="12"]').click();await page.locator('[data-advanced-question="11"]').click();assert.equal(await page.locator("#advancedResponse").inputValue(),"测试");await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
+  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),98);await page.locator("#advancedRecovery").waitFor({timeout:75000});assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);assert.equal(await page.locator('[data-advanced-external], [data-advanced-preview], #advancedExternalLink, #advancedDriveView').count(),0);await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);await page.locator('[data-advanced-qnav="-1"]').click();assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
   if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
   else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
   assert.deepEqual(errors,[]);

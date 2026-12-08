@@ -30,7 +30,7 @@ try{
   assert.equal(await p.locator("#duckListenRate").inputValue(),"1");
   await p.locator("#duckListenRate").selectOption("1.2");
   // Simulated speech service verifies real utterance rates without relying on installed voices.
-  await p.evaluate(()=>{window.__rates=[];Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[{name:"Test Mandarin",lang:"zh-CN"}],cancel(){},speak(u){window.__rates.push(u.rate);u.onstart?.();}}});});
+  await p.evaluate(()=>{window.__rates=[];Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:class {constructor(text){this.text=text;}}});Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[{name:"Test Mandarin",lang:"zh-CN"}],cancel(){},speak(u){window.__rates.push(u.rate);u.onstart?.();}}});});
   await p.locator('[data-action="duckV8Listen"]').click();
   assert.equal(await p.evaluate(()=>window.__rates.at(-1)),1.2);
   await p.locator("#duckListenRate").selectOption("0.7");

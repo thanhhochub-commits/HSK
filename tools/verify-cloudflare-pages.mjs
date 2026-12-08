@@ -234,7 +234,13 @@ console.log("PASS: all 82 A4 manifests, 1242 pages, logical-to-local PDF mapping
 
 
 const webPaperSource=await fs.readFile(path.join(root,"hsk-exam-html-v829.js"),"utf8");
-const htmlContext={window:{HSKA4Papers:a4},Map};new (await import("node:vm")).Script(webPaperSource).runInNewContext(htmlContext);
+// Minimal DOM for a full data-preservation audit of real published packs.
+class ExamAuditNode {
+ constructor(tag){this.tag=tag;this.style={};this.children=[];this.textContent="";this.attrs={};this.classList={add:(...names)=>{this.className=[this.className||"",...names].join(" ").trim();}};}
+ append(...nodes){this.children.push(...nodes);}
+ setAttribute(k,v){this.attrs[k]=v;}
+}
+const htmlContext={window:{HSKA4Papers:a4},Map,document:{createElement:tag=>new ExamAuditNode(tag)}};new (await import("node:vm")).Script(webPaperSource).runInNewContext(htmlContext);
 const htmlAPI=htmlContext.window.HSKExamHTML;
 for(const [code,spec] of Object.entries(papers)){
  const fixture={format:"hsk-html-v1",code,source:"Synthetic fixture",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"Test "+i}]}))};
@@ -273,6 +279,32 @@ console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-pa
  const invalid={...pack,pages:pack.pages.map(p=>({...p,blocks:[{...block,items:[...block.items,{kind:"image",box:[0,0,595,842],src:"data:image/png;base64,AAAA",alt:"Full scan"}]}]}))};
  assert.throws(()=>htmlAPI.validate(invalid,code));
  console.log("PASS: native layout data validation and full-page raster rejection");
+}
+// Every approved real page must keep all native text, figures and rules.
+{
+ const entries=JSON.parse(await fs.readFile(path.join(root,"exam-content","approved.json"),"utf8"));
+ const flatten=n=>[n,...n.children.flatMap(flatten)];
+ const chars=s=>Array.from(s).sort().join("");
+ const counts=items=>{const m=new Map();for(const k of items)m.set(k,(m.get(k)||0)+1);return m;};
+ let pages=0,layouts=0,images=0;
+ for(const entry of entries){
+  const pack=JSON.parse(await fs.readFile(path.join(root,"exam-content",entry.code+".json"),"utf8"));
+  htmlAPI.validate(pack,entry.code);
+  for(const page of pack.pages){
+   const article=htmlAPI.render(pack,page.sourcePage);pages++;
+   assert.equal(article.children.length,page.blocks.length+1,entry.code+" block count");
+   for(let i=0;i<page.blocks.length;i++){
+    const b=page.blocks[i];if(b.type!=="layout")continue;layouts++;
+    const rendered=article.children[i],all=flatten(rendered);
+    assert.equal(rendered.className,"exam-web-content-flow",entry.code+" web flow");
+    assert.equal(chars(all.map(n=>n.textContent).join("")),chars(b.items.filter(x=>x.kind==="text").map(x=>x.text).join("")),entry.code+" source text preservation on "+page.sourcePage);
+    const expected=b.items.filter(x=>x.kind==="image"),actual=all.filter(n=>n.tag==="img");images+=expected.length;
+    assert.deepEqual(counts(actual.map(n=>n.src+"|"+n.alt)),counts(expected.map(n=>n.src+"|"+n.alt)),entry.code+" image preservation");
+    assert.equal(all.filter(n=>n.attrs["aria-hidden"]==="true").length,b.items.filter(x=>x.kind==="rect"||x.kind==="line").length,entry.code+" rules preservation");
+   }
+  }
+ }
+ console.log("PASS: web-flow data preservation",JSON.stringify({packs:entries.length,pages,layouts,images}));
 }
 const bulkPage=await fs.readFile(path.join(root,"exam-library-import.html"),"utf8");
 const bulkScript=await fs.readFile(path.join(root,"exam-library-import.js"),"utf8");

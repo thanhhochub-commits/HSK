@@ -3,10 +3,10 @@
 "use strict";
 const caches=new WeakMap();
 function cache(pdf){if(!caches.has(pdf))caches.set(pdf,new Map());return caches.get(pdf);}
-function pageCanvas(pdf,n){
- const m=cache(pdf);if(m.has(n)){const p=m.get(n);m.delete(n);m.set(n,p);return p;}
- const p=(async()=>{let timer,task;try{const page=await Promise.race([pdf.getPage(n),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Quá thời gian tải trang")),25000);})]);clearTimeout(timer);const vp=page.getViewport({scale:2}),canvas=document.createElement("canvas");canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);if(!canvas.width||!canvas.height)throw Error("Kích thước trang không hợp lệ");task=page.render({canvasContext:canvas.getContext("2d"),viewport:vp});await Promise.race([task.promise,new Promise((_,reject)=>{timer=setTimeout(()=>{task.cancel();reject(Error("Quá thời gian hiển thị trang"));},25000);})]);return canvas;}finally{clearTimeout(timer);}})();
- m.set(n,p);p.catch(()=>{if(m.get(n)===p)m.delete(n);});while(m.size>4)m.delete(m.keys().next().value);return p;
+function pageCanvas(pdf,n,a4=false){
+ const m=cache(pdf),key=n+":"+Number(a4);if(m.has(key)){const p=m.get(key);m.delete(key);m.set(key,p);return p;}
+ const p=(async()=>{let timer,task;try{const page=await Promise.race([pdf.getPage(n),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Quá thời gian tải trang")),25000);})]);clearTimeout(timer);const canvas=document.createElement("canvas"),base=page.getViewport({scale:1}),w=1488,h=2105;const scale=a4?Math.min(w/base.width,h/base.height):2,vp=page.getViewport({scale});canvas.width=a4?w:Math.ceil(vp.width);canvas.height=a4?h:Math.ceil(vp.height);if(!canvas.width||!canvas.height)throw Error("Kích thước trang không hợp lệ");const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);task=page.render({canvasContext:ctx,viewport:vp,background:"rgb(255,255,255)",...(a4?{transform:[1,0,0,1,(w-vp.width)/2,(h-vp.height)/2]}:{})});await Promise.race([task.promise,new Promise((_,reject)=>{timer=setTimeout(()=>{task.cancel();reject(Error("Quá thời gian hiển thị trang"));},25000);})]);return canvas;}finally{clearTimeout(timer);}})();
+ m.set(key,p);p.catch(()=>{if(m.get(key)===p)m.delete(key);});while(m.size>4)m.delete(m.keys().next().value);return p;
 }
 function markup(prefix){return '<section class="panel exam-independent-reader" data-page-reader="'+prefix+'"><div class="exam-reader-header"><h2>Nội dung đề thi</h2><small>Trang đề và phiếu trả lời hoạt động độc lập.</small></div><div class="exam-reader-tools"><button type="button" class="btn secondary sm" data-reader-step="-1" disabled aria-label="Trang trước">‹ Trang trước</button><label class="exam-reader-jump"><span>Trang</span><input type="number" min="1" value="1" disabled aria-label="Số trang" data-reader-page><span data-reader-total>/ —</span><span class="exam-reader-shown" data-reader-shown aria-live="polite"></span></label><button type="button" class="btn secondary sm" data-reader-step="1" disabled aria-label="Trang sau">Trang sau ›</button><div class="exam-reader-zoom"><button type="button" class="btn secondary sm" data-reader-zoom="-25" disabled aria-label="Thu nhỏ">−</button><span data-reader-percent>100%</span><button type="button" class="btn secondary sm" data-reader-zoom="25" disabled aria-label="Phóng to">+</button></div></div><p class="exam-native-loading" data-reader-status role="status">Đang chuẩn bị nội dung đề…</p><div class="exam-reader-scroll" tabindex="0" aria-label="Đọc trang đề"><canvas class="exam-crop" id="'+prefix+'Canvas" hidden role="img" aria-label="Trang đề thi"></canvas></div><button type="button" class="btn secondary sm" data-reader-retry hidden>Thử tải lại trang</button></section>';}
 function bind(root,config){
@@ -19,13 +19,13 @@ function bind(root,config){
  async function show(){
   sync();const c=v.config,pdf=c.pdf,n=clamp(c.page);
   if(!pdf){status.hidden=false;status.textContent=c.error||"Đang chuẩn bị nội dung đề…";retry.hidden=!c.onRetry;return false;}
-  if(v.pdf===pdf&&v.shown===n&&cv.dataset.rendered){status.hidden=true;cv.hidden=false;c.onReady?.();return true;}
+  if(v.pdf===pdf&&v.shown===n&&v.a4===!!c.a4&&cv.dataset.rendered){status.hidden=true;cv.hidden=false;c.onReady?.();return true;}
   const token=++v.serial;if(v.pdf!==pdf){cv.hidden=true;delete cv.dataset.rendered;v.shown=null;}status.hidden=false;status.textContent="Đang tải trang "+(n-min+1)+"…";retry.hidden=true;
-  try{const src=await pageCanvas(pdf,n);if(token!==v.serial||!root.isConnected)return false;
+  try{const src=await pageCanvas(pdf,n,!!c.a4);if(token!==v.serial||!root.isConnected)return false;
    const samePage=v.pdf===pdf&&v.shown===n;cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0);
-   cv.dataset.rendered="1";cv.dataset.sourcePage=String(n);cv.hidden=false;status.hidden=true;v.pdf=pdf;v.shown=n;if(!samePage){scroll.scrollTop=0;scroll.scrollLeft=0;}sync();c.onReady?.();
+   cv.dataset.rendered="1";cv.dataset.sourcePage=String(n);cv.hidden=false;status.hidden=true;v.pdf=pdf;v.shown=n;v.a4=!!c.a4;if(!samePage){scroll.scrollTop=0;scroll.scrollLeft=0;}sync();c.onReady?.();
    // Preload neighboring pages only after the visible page is ready, and stop on navigation.
-   (async()=>{for(const next of [n+1,n-1]){if(token!==v.serial||!root.isConnected)break;if(next>=min&&next<=max)await pageCanvas(pdf,next).catch(()=>{});}})();
+   (async()=>{for(const next of [n+1,n-1]){if(token!==v.serial||!root.isConnected)break;if(next>=min&&next<=max)await pageCanvas(pdf,next,!!c.a4).catch(()=>{});}})();
    return true;
   }catch(e){if(token===v.serial&&root.isConnected){status.hidden=false;status.textContent="Chưa tải được trang này. Có thể thử lại hoặc chọn trang khác.";retry.hidden=false;sync();c.onError?.(e);}return false;}
  }

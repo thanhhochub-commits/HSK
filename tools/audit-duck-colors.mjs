@@ -64,10 +64,10 @@ try{
   await p.locator('[data-action="duckV812Reveal"]').click();
   assert.equal(await p.locator("#duckListenAnswer b").textContent(),answer);
   await p.locator('[data-action="duckV812Reveal"]').click();assert.equal(await p.locator("#duckListenAnswer").isVisible(),false);
-  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),15);
+  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),36);
   await p.locator('[data-action=duckListenLevel][data-id="79"]').click();
   await p.locator('.duck-listen-chapter-list [data-book="book-79-1"]').waitFor();
-  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),24);
+  assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),336);
   await p.close();console.log("PASS V8.12 shared listening UI and cross-route saved state");
  }
 
@@ -161,15 +161,30 @@ try{
   console.log("UNIFIED_VOCABULARY_AUDIT",JSON.stringify(audit));
   const extra=page.locator('[data-catalog-pack^="extra-1-"]').first();
   await extra.waitFor();const extraKey=await extra.getAttribute("data-catalog-pack"),extraCount=Number(await extra.getAttribute("data-word-count"));
-  await extra.locator('[data-action="duckOpen"]').click();await page.waitForURL("**/#word-set?pack="+extraKey);
-  assert.equal(await page.locator(".duck-word-row").count(),extraCount);
+  await extra.locator('[data-action="duckOpen"]').click();await page.waitForURL("**/#textbook-lesson?id="+extraKey+"&step=flash");
+  await page.locator(".duck-v730-workspace").waitFor();
+  assert.equal(await page.locator(".duck-v730-step").count(),6);
+  assert.equal(await page.locator("[data-chapter-word-id]").count(),extraCount);
+  for(const step of ["read","grammar","listen","practice","test"]){
+    await page.locator('.duck-v730-step[data-value="'+step+'"]').click();
+    if(step==="listen"){await page.locator(".duck-listen-shared").waitFor();assert.ok(await page.locator(".duck-listen-question-grid button").count()>=2);}
+    else{await page.locator(".duck-v8-question").first().waitFor();assert.ok(await page.locator(".duck-v8-question").count()>0);}
+  }
+  await page.locator('.duck-v730-step[data-value="flash"]').click();
   await page.locator('[data-action="duckStart"][data-pack="'+extraKey+'"]').click();
   await page.waitForURL("**/#flashcards?pack="+extraKey);
   await page.reload();await page.locator(".duck-session-bar").waitFor();
-  assert.match(await page.locator(".duck-session-bar").textContent(),new RegExp("/ "+extraCount+"$"));
+  assert.equal(await page.locator("[data-flash-total]").getAttribute("data-flash-total"),String(extraCount));
   await page.evaluate(()=>location.hash="discover");await page.locator('[data-action="duckFolder"][data-id="1"]').waitFor();await page.locator('[data-action="duckFolder"][data-id="1"]').click();await page.locator('[data-catalog-pack="'+extraKey+'"]').waitFor();
   await page.locator('[data-action="duckSave"][data-pack="'+extraKey+'"]').click();
   await page.locator('[data-catalog-pack="book-1-1"]').waitFor();
+  console.log("PASS: thematic lesson has six working stages and persistent chapter Flashcard");
+  if(width===1366){
+    const isolatedContext=await browser.newContext();const isolated=await isolatedContext.newPage();await isolated.goto(base+"/#home");await isolated.waitForFunction(()=>typeof window.HSKDuckAuditFullLessons==="function");
+    const full=await isolated.evaluate(()=>window.HSKDuckAuditFullLessons());
+    assert.equal(full.count,audit.extraPacks);assert.deepEqual(full.empty,[]);
+    console.log("FULL_THEMATIC_LESSON_AUDIT",JSON.stringify(full));await isolatedContext.close();
+  }
   assert.deepEqual(await firstChapter.locator(".duck-pack-preview span").allTextContents(),["你","好","您","你们"]);
   await firstChapter.locator('[data-action="duckOpen"]').click();
   await page.waitForURL("**/#textbook-lesson?id=book-1-1&step=flash");

@@ -151,8 +151,42 @@ try{
   await page.locator('[data-action="duckFolder"][data-id="1"]').waitFor();
   assert.equal(await page.locator('[data-action="duckFolder"]').count(),7);
   await page.locator('[data-action="duckFolder"][data-id="1"]').click();
+  const firstChapter=page.locator('[data-catalog-pack="book-1-1"]');
+  await firstChapter.waitFor();assert.equal(await firstChapter.getAttribute("data-word-count"),"6");
+  assert.equal(await page.locator('[data-catalog-pack^="book-1-"]').count(),15);
+  const audit=await page.evaluate(()=>window.HSKDuckVocabularyAudit);
+  assert.equal(audit.missing,0);assert.equal(audit.overlap,0);
+  assert.equal(audit.prepRecords,audit.extraWords+audit.matched+audit.duplicate);
+  assert.equal(audit.unique,audit.chapterUnique+audit.extraWords);
+  console.log("UNIFIED_VOCABULARY_AUDIT",JSON.stringify(audit));
+  const extra=page.locator('[data-catalog-pack^="extra-1-"]').first();
+  await extra.waitFor();const extraKey=await extra.getAttribute("data-catalog-pack"),extraCount=Number(await extra.getAttribute("data-word-count"));
+  await extra.locator('[data-action="duckOpen"]').click();await page.waitForURL("**/#word-set?pack="+extraKey);
+  assert.equal(await page.locator(".duck-word-row").count(),extraCount);
+  await page.locator('[data-action="duckStart"][data-pack="'+extraKey+'"]').click();
+  await page.waitForURL("**/#flashcards?pack="+extraKey);
+  await page.reload();await page.locator(".duck-session-bar").waitFor();
+  assert.match(await page.locator(".duck-session-bar").textContent(),new RegExp("/ "+extraCount+"$"));
+  await page.evaluate(()=>location.hash="discover");await page.locator('[data-action="duckFolder"][data-id="1"]').waitFor();await page.locator('[data-action="duckFolder"][data-id="1"]').click();await page.locator('[data-catalog-pack="'+extraKey+'"]').waitFor();
+  await page.locator('[data-action="duckSave"][data-pack="'+extraKey+'"]').click();
+  await page.locator('[data-catalog-pack="book-1-1"]').waitFor();
+  assert.deepEqual(await firstChapter.locator(".duck-pack-preview span").allTextContents(),["你","好","您","你们"]);
+  await firstChapter.locator('[data-action="duckOpen"]').click();
+  await page.waitForURL("**/#textbook-lesson?id=book-1-1&step=flash");
+  assert.equal(await page.locator("[data-chapter-word-id]").count(),6);
+  await page.evaluate(()=>location.hash="discover");
+  await page.locator('[data-catalog-pack="book-1-1"]').locator('[data-action="duckStart"]').click();
+  await page.waitForURL("**/#flashcards?pack=book-1-1");
+  assert.equal(await page.locator("[data-flash-total]").getAttribute("data-flash-total"),"6");
+  await page.evaluate(()=>location.hash="discover");
+  await page.locator('[data-catalog-pack="book-1-1"]').waitFor();
+  await page.locator('[data-action="duckSave"][data-pack="book-1-1"]').click(); // remove auto-saved chapter before independent legacy test
+  // Preserve legacy links without displaying a separate PREP learning catalog.
+  assert.equal(await page.locator('[data-action="duckCatalog"]').count(),0);
+  await page.evaluate(()=>location.hash="word-set?pack=1-1");
+  await page.locator('[data-action="duckSave"][data-pack="1-1"]').waitFor();
   await page.locator('[data-action="duckSave"][data-pack="1-1"]').click();
-  assert.equal(await page.locator('[data-action="duckSave"][data-pack="1-1"]').getAttribute("aria-pressed"),"true");
+  await page.evaluate(()=>location.hash="discover");
   await page.locator('[data-action="duckLibrary"]').first().click();
   assert.equal(await page.locator(".duck-pack-card").count(),1);
   await page.locator('[data-action="duckOpen"][data-pack="1-1"]').click();
@@ -217,7 +251,16 @@ try{
   assert.equal(await page.locator('.sidebar .nav-item[data-to="progress"]').count(),1);
   await page.evaluate(()=>location.hash="roadmap");await page.locator(".duck-v730-roadmap").waitFor();
   const textbookCounts=[15,15,20,20,36,40,24];
-  for(let level=1;level<=7;level++){await page.locator('.duck-v730-level[data-id="'+level+'"]').click();assert.equal(await page.locator(".duck-v730-lesson-row").count(),textbookCounts[level-1]);}
+  for(let level=1;level<=7;level++){
+    await page.locator('.duck-v730-level[data-id="'+level+'"]').click();
+    const band=level===7?79:level,stats=audit.levels.find(x=>x.level===band);
+    const rows=await page.locator(".duck-v730-lesson-row").evaluateAll(rs=>rs.map(r=>({key:r.dataset.roadmapPack,count:Number(r.dataset.wordCount),label:r.querySelector(".duck-v730-lesson-meta span").textContent})));
+    assert.equal(rows.length,textbookCounts[level-1]+stats.extraPacks);
+    assert.equal(rows.filter(r=>r.key.startsWith("book-")).length,textbookCounts[level-1]);
+    assert.equal(rows.filter(r=>r.key.startsWith("extra-")).reduce((n,r)=>n+r.count,0),stats.extraWords);
+    assert.deepEqual(rows.map(r=>r.label),rows.map((r,i)=>"BÀI "+(i+1)));
+    assert.equal(await page.locator("[data-extra-roadmap]").count(),0);
+  }
   await page.locator('.duck-v730-level[data-id="1"]').click();
   await page.locator('[data-action="duckResume"][data-book="book-1-1"]').last().click();
   await page.locator(".duck-v730-workspace").waitFor();assert.equal(await page.locator(".duck-v730-step").count(),6);

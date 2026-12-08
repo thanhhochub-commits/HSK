@@ -535,6 +535,73 @@ function duckKnownWord(w){return !!w&&(duckVocabularyModel.aliases.get(duckLexKe
 function duckReviewFor(w){var ids=duckVocabularyModel.aliases.get(duckLexKey(w))||[w.id];return ids.map(id=>state.reviews[id]).filter(r=>r&&Number.isFinite(Number(r.next))).sort((a,b)=>Number(b.next)-Number(a.next))[0];}
 function duckExtras(level){return duckVocabularyModel.packs.filter(p=>!level||p.level===level);}
 
+/* V8.21 Full lesson workspace for thematic vocabulary. Sources: PREP vocabulary, original
+   situations, and attributed contextual sentences from the existing CC BY-SA example assets. */
+var duckExtraThemes={
+ numbers:["数字和数量","几","几 + lượng từ + danh từ: hỏi số lượng.","你要几本书？","Bạn muốn mấy quyển sách?","我要三本书，一共多少钱？","Tôi muốn ba quyển sách, tổng cộng bao nhiêu tiền?","按","按 + căn cứ: tính hoặc thực hiện theo một tiêu chuẩn.","请按实际数量计算费用。","Hãy tính chi phí theo số lượng thực tế.","数量增加了，但单价没有变化。","Số lượng tăng nhưng đơn giá không đổi."],
+ time:["时间和安排","几点","几点 hỏi giờ; thời gian đặt trước hành động.","你今天几点出门？","Hôm nay bạn ra ngoài lúc mấy giờ?","我明天上午有课，下午有空。","Sáng mai tôi có tiết học, chiều rảnh.","自从…以来","Nêu mốc bắt đầu của tình trạng kéo dài.","自从调整时间表以来，我每天都能按时完成任务。","Từ khi điều chỉnh lịch, tôi đều hoàn thành nhiệm vụ đúng giờ.","我们需要根据实际情况调整进度。","Chúng ta cần điều chỉnh tiến độ theo thực tế."],
+ people:["人物与关系","的","的 nối người sở hữu với danh từ.","这是我的哥哥。","Đây là anh trai tôi.","他和我的朋友一起吃饭。","Anh ấy ăn cơm cùng bạn tôi.","既…又…","Nêu hai đặc điểm cùng tồn tại.","她既尊重家人的意见，又有自己的判断。","Cô ấy vừa tôn trọng ý kiến gia đình vừa có nhận định riêng.","良好的关系需要双方共同维护。","Quan hệ tốt cần hai bên cùng gìn giữ."],
+ food:["饮食与营养","想","想 + động từ: diễn tả mong muốn.","你想吃什么？","Bạn muốn ăn gì?","我想喝茶，也想吃一点儿东西。","Tôi muốn uống trà và ăn một chút.","不仅…还…","Nêu hai ý tăng tiến.","合理的饮食不仅能提供能量，还能帮助保持健康。","Chế độ ăn hợp lý không chỉ cung cấp năng lượng mà còn giúp giữ sức khỏe.","选择食物时，要考虑自己的实际需要。","Khi chọn thực phẩm cần cân nhắc nhu cầu thực tế."],
+ travel:["出行与地点","从…到…","从 chỉ điểm xuất phát, 到 chỉ đích đến.","我从学校到车站。","Tôi đi từ trường đến trạm xe.","然后我坐车回家。","Sau đó tôi đi xe về nhà.","与其…不如…","So sánh hai lựa chọn, ưu tiên lựa chọn sau.","与其在路上浪费时间，不如提前安排好路线。","Thay vì lãng phí thời gian trên đường, chi bằng lên tuyến đường trước.","出发之前，我们先了解当地的交通情况。","Trước khi xuất phát, chúng ta tìm hiểu giao thông địa phương."],
+ study:["学习与研究","会","会 chỉ khả năng do học được.","你会写汉字吗？","Bạn biết viết chữ Hán không?","我每天学习，今天也要做练习。","Tôi học mỗi ngày, hôm nay cũng làm bài tập.","只有…才…","Nêu điều kiện cần thiết.","只有不断检验自己的理解，才能真正掌握知识。","Chỉ khi liên tục kiểm tra hiểu biết mới thực sự nắm kiến thức.","遇到不懂的问题，应该先查资料再讨论。","Gặp vấn đề chưa hiểu nên tra tài liệu trước rồi thảo luận."],
+ business:["工作与经济","在","在 + địa điểm + động từ: nơi thực hiện hành động.","你在哪儿工作？","Bạn làm việc ở đâu?","我在公司工作，今天很忙。","Tôi làm việc ở công ty, hôm nay rất bận.","随着","Nêu thay đổi đi cùng một quá trình.","随着市场需求的变化，企业需要及时调整计划。","Cùng với thay đổi nhu cầu thị trường, doanh nghiệp cần điều chỉnh kế hoạch kịp thời.","作出决定之前，必须分析成本和风险。","Trước khi quyết định cần phân tích chi phí và rủi ro."],
+ health:["身体与健康","太…了","Nhấn mạnh mức độ.","你太累了，应该休息。","Bạn mệt quá, nên nghỉ ngơi.","我今天不太舒服。","Hôm nay tôi không khỏe lắm.","即使…也…","Diễn tả nhượng bộ giả định.","即使工作再忙，也要注意身体健康。","Dù công việc bận đến đâu cũng phải chú ý sức khỏe.","出现不适时，应及时寻求专业帮助。","Khi thấy không khỏe nên tìm trợ giúp chuyên môn kịp thời."],
+ home:["日常生活与用品","在","在 + địa điểm biểu thị vị trí.","杯子在哪儿？","Cái cốc ở đâu?","杯子在桌子上，我去拿。","Cốc ở trên bàn, tôi đi lấy.","把","把 đưa đối tượng chịu tác động lên trước động từ, nêu cách xử lý hoặc kết quả.","请把常用物品放在容易找到的地方。","Hãy để đồ thường dùng ở nơi dễ tìm.","良好的生活习惯可以减少不必要的麻烦。","Thói quen sinh hoạt tốt giúp giảm phiền toái."],
+ nature:["自然与环境","很","很 thường nối chủ ngữ với tính từ.","今天很冷。","Hôm nay rất lạnh.","外面下雨了，我们在家吧。","Ngoài trời mưa rồi, chúng ta ở nhà nhé.","由于","Giới thiệu nguyên nhân.","由于天气发生变化，原来的安排需要调整。","Do thời tiết thay đổi, lịch ban đầu cần điều chỉnh.","保护环境离不开每个人的努力。","Bảo vệ môi trường không thể thiếu nỗ lực của mỗi người."],
+ tech:["科技与信息","用","用 giới thiệu công cụ.","我用手机学习。","Tôi dùng điện thoại để học.","你可以在网上找资料。","Bạn có thể tìm tài liệu trên mạng.","通过","Giới thiệu phương tiện đạt mục tiêu.","通过合理利用技术，我们可以提高处理信息的效率。","Bằng cách sử dụng công nghệ hợp lý, ta có thể nâng cao hiệu quả xử lý thông tin.","使用新工具时，也要了解它的局限。","Khi dùng công cụ mới cũng cần hiểu giới hạn."],
+ society:["社会与文化","和","和 nối danh từ hoặc người cùng thực hiện hành động.","我和朋友去看展览。","Tôi và bạn đi xem triển lãm.","我们想了解中国文化。","Chúng tôi muốn tìm hiểu văn hóa Trung Quốc.","从…角度来看","Giới thiệu góc nhìn phân tích.","从社会发展的角度来看，文化交流具有重要意义。","Xét từ góc độ phát triển xã hội, giao lưu văn hóa có ý nghĩa quan trọng.","理解不同的观点，有助于减少误解。","Hiểu các quan điểm khác nhau giúp giảm hiểu lầm."],
+ leisure:["休闲与艺术","喜欢","喜欢 + danh từ hoặc động từ chỉ sở thích.","你喜欢做什么？","Bạn thích làm gì?","我喜欢听音乐，也喜欢看电影。","Tôi thích nghe nhạc và xem phim.","一方面…另一方面…","Nêu hai phương diện cùng cần cân nhắc.","休闲活动一方面能够放松身心，另一方面也能丰富生活。","Giải trí một mặt giúp thư giãn, mặt khác làm phong phú cuộc sống.","我们可以根据兴趣选择适合自己的活动。","Ta có thể chọn hoạt động phù hợp sở thích."],
+ emotion:["情感与交流","觉得","Giới thiệu nhận xét hoặc cảm nhận.","你觉得怎么样？","Bạn thấy thế nào?","我觉得今天很开心。","Tôi thấy hôm nay rất vui.","尽管…还是…","Nêu nhượng bộ và kết quả vẫn giữ nguyên.","尽管双方意见不同，他们还是愿意继续交流。","Dù hai bên khác ý kiến, họ vẫn sẵn sàng trao đổi.","表达感受时，应注意对方的反应。","Khi bày tỏ cảm xúc nên chú ý phản ứng đối phương."],
+ function:["句子连接与虚词","因为…所以…","因为 nêu nguyên nhân, 所以 nêu kết quả.","因为下雨，所以我不出门。","Vì trời mưa nên tôi không ra ngoài.","如果你有空，我们一起学习。","Nếu bạn rảnh, chúng ta học cùng nhau.","不仅…而且…","Nối hai ý tăng tiến.","这不仅是一个语言问题，而且涉及表达习惯。","Đây không chỉ là vấn đề ngôn ngữ mà còn liên quan thói quen diễn đạt.","选择连接词时，要注意两句话之间的关系。","Khi chọn liên từ cần chú ý quan hệ giữa hai câu."],
+ verb:["动作与行为","先…再…","Nêu hành động trước và sau.","我先吃饭，再学习。","Tôi ăn cơm trước rồi học.","你做完以后告诉我。","Làm xong thì báo tôi.","一旦…就…","Nêu điều kiện xảy ra và kết quả.","一旦确定了目标，就应该采取具体行动。","Một khi xác định mục tiêu thì nên hành động cụ thể.","执行过程中需要不断总结经验。","Trong quá trình thực hiện cần liên tục tổng kết kinh nghiệm."],
+ adjective:["性质与状态","比","A 比 B + tính từ dùng để so sánh.","这本书比那本书大。","Quyển này lớn hơn quyển kia.","今天比昨天冷。","Hôm nay lạnh hơn hôm qua.","越…越…","Diễn tả hai mức độ thay đổi tương ứng.","对情况了解得越全面，判断就越准确。","Càng hiểu tình hình toàn diện thì nhận định càng chính xác.","评价事物时，不能只看一个方面。","Khi đánh giá sự vật không thể chỉ nhìn một mặt."],
+ noun:["事物与概念","这","这 chỉ gần, 那 chỉ xa; chọn lượng từ thích hợp.","这是一本书。","Đây là một quyển sách.","那是什么东西？","Kia là thứ gì?","所谓","Dẫn thuật ngữ hoặc khái niệm cần giải thích.","所谓有效的方法，是指能够解决实际问题的方法。","Phương pháp hiệu quả là phương pháp có thể giải quyết vấn đề thực tế.","理解概念时，要区分它和相近的概念。","Khi hiểu khái niệm cần phân biệt với khái niệm gần nghĩa."],
+ phrase:["词组与表达","可以","Biểu thị khả năng hoặc sự cho phép.","我可以进来吗？","Tôi có thể vào không?","你可以再说一遍吗？","Bạn có thể nói lại một lần không?","换句话说","Diễn đạt lại một ý bằng cách khác.","换句话说，表达准确比使用复杂的词语更重要。","Nói cách khác, diễn đạt chính xác quan trọng hơn dùng từ phức tạp.","同一个意思可以用不同的方式表达。","Cùng một ý có thể diễn đạt bằng nhiều cách."],
+ review:["词义与读音辨析","怎么","怎么 hỏi cách thực hiện.","这个字怎么读？","Chữ này đọc thế nào?","这个词是什么意思？","Từ này có nghĩa là gì?","究竟","Nhấn mạnh việc muốn xác định rõ vấn đề.","这个词在不同语境中究竟有什么区别？","Từ này trong các ngữ cảnh khác nhau rốt cuộc khác biệt thế nào?","遇到不确定的读音和词义，要查阅可靠的词典。","Khi gặp cách đọc và nghĩa chưa chắc chắn, cần tra từ điển đáng tin cậy."]
+};
+var duckExtraBooks=new Map(),duckExtraUnits=new Map(),duckExtraLoads=new Map(),duckExtraErrors=new Set(),duckExtraAssets=new Map();
+for(var _lev of [1,2,3,4,5,6,79]){
+ var _offset=DUCK_TEXTBOOKS.filter(l=>l.level===_lev).length;
+ duckExtras(_lev).forEach((p,i)=>{
+  var t=duckExtraThemes[p.topic]||duckExtraThemes.phrase,j=p.level>=4?7:1,n=_offset+i+1,part=p.title.match(/Phần (\d+\/\d+)$/);
+  var l={id:p.key,n,level:p.level,extra:true,title:t[0]+(part?" · "+part[1]:""),titleVI:p.title};
+  var dialogue=[[t[j+2],t[j+3]],[t[j+4],t[j+5]]];
+  duckExtraBooks.set(l.id,l);duckExtraUnits.set(l.id,{id:l.id,n,level:l.level,extra:true,sourceStatus:"authored-topic",words:p.words.map(w=>Object.assign({},w)),grammar:[[t[j],t[j+1],t[j+2],t[j+3]]],dialogue,contextLines:dialogue.slice(),questions:[],ready:false});
+ });
+}
+function duckExtraLoadAsset(group){
+ if(!duckExtraAssets.has(group))duckExtraAssets.set(group,fetch("flash-examples-v717-"+group+".json").then(r=>{if(!r.ok)throw Error("example asset");return r.json();}).then(d=>{if(!d.entries)throw Error("example data");return d.entries;}).catch(e=>{duckExtraAssets.delete(group);throw e;}));
+ return duckExtraAssets.get(group);
+}
+function duckExtraLoad(l){
+ if(!l?.extra)return;var u=duckExtraUnits.get(l.id);if(u.ready||duckExtraLoads.has(l.id)||duckExtraErrors.has(l.id))return;
+ var groups=[...new Set(u.words.map(w=>flashExampleGroupV717(w)).filter(Boolean))];
+ var task=Promise.all(groups.map(async g=>[g,await duckExtraLoadAsset(g)])).then(rows=>{
+  var assets=new Map(rows),seen=new Set(u.contextLines.map(d=>normalizeHan(d[0]))),examples=[];
+  for(var w of u.words){
+   var e=assets.get(flashExampleGroupV717(w))?.[w.n],h=String(w.h).replace(/\s/g,"");
+   if(!e||String(e.w).replace(/\s/g,"")!==h||!e.cn||!e.vi||!e.cn.includes(h)||w.flagged||l.id.includes("-review-"))continue;
+   w.lessonExample={cn:e.cn,py:e.py||"",vi:e.vi,src:e.src,viStatus:e.viStatus};var k=normalizeHan(e.cn);
+   if(!seen.has(k)){seen.add(k);examples.push([e.cn,e.vi]);}
+  }
+  u.dialogue=u.contextLines.concat(examples);u.ready=true;duckV8Plans.delete(l.id);
+  var plan=duckV8Plan(l);duckLinkedSave(l.id,{extraPlanV821:{listenKeys:plan.listening.map(duckListenKey),assessment:plan.assessment.length}});
+ }).catch(()=>duckExtraErrors.add(l.id)).finally(()=>{duckExtraLoads.delete(l.id);var q=new URLSearchParams(location.hash.split("?")[1]||"");if((q.get("id")===l.id||urlPage()==="listening"&&duckListenChapter()?.id===l.id)&&["textbook-lesson","listening"].includes(urlPage()))render();});
+ duckExtraLoads.set(l.id,task);
+}
+function duckExtraPlan(l,u){
+ var base=window.DUCK_V8.plan(u,DUCK_LINKED_LESSONS),pool=duckAllWords().filter(w=>w.level===l.level&&!w.flagged&&w.v&&w.h);
+ function q(prompt,answer,wrong,why,kind,seed){var opts=[...new Set(wrong.filter(x=>x&&x!==answer))].slice(0,3);var i=seed%(opts.length+1);opts.splice(i,0,answer);return [prompt,opts,i,why,kind];}
+ var meanings=u.words.map((w,i)=>q("Chọn nghĩa của "+w.h,w.v,u.words.filter(x=>x.id!==w.id).map(x=>x.v).concat(pool.slice(w.id%Math.max(1,pool.length),w.id%Math.max(1,pool.length)+20).map(x=>x.v),pool.slice(0,8).map(x=>x.v)),w.h+" · "+w.p+" · "+w.v,"vocab",i+l.n));
+ var context=base.cloze.slice();
+ if(!context.length)context=u.words.map((w,i)=>q("Chọn chữ Hán ứng với nghĩa: "+w.v,w.h,pool.filter(x=>x.v!==w.v).slice(i,i+8).map(x=>x.h),w.h+" · "+w.p,"vocab",i));
+ var assessment=[...meanings,...context,...base.grammar,...base.read].filter((q,i,a)=>a.findIndex(x=>x[0]===q[0])===i);
+ return {...base,cloze:context,assessment};
+}
+function duckStudyBooks(level){var n=hskVocabLevel(level);return duckBooks(level).concat([...duckExtraBooks.values()].filter(l=>l.level===n));}
+function duckExtraLoading(l){if(!l.extra)return "";var u=duckExtraUnits.get(l.id);if(u.ready)return "";duckExtraLoad(l);return '<section class="panel duck-book-detail"><h2>'+ (duckExtraErrors.has(l.id)?"Chưa tải được nội dung":"Đang mở bài học")+'</h2><p>Đang lấy câu mẫu theo đúng bộ từ của bài. '+(duckExtraErrors.has(l.id)?"Tải lại trang để thử lại.":"")+'</p></section>';}
+
+
 function duckAllWords(){return duckVocabularyModel.words;}
 function duckLevelWords(){return duckAllWords().filter(w=>w.level===hskVocabLevel(state.level));}
 function duckDueWords(){return duckLevelWords().filter(w=>duckKnownWord(w)&&duckReviewFor(w)&&Number(duckReviewFor(w).next)<=Date.now());}

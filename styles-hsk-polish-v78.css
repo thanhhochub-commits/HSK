@@ -922,8 +922,6 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 
 /* V8.14: reference layout, no technical badge. Explicitly override inherited centered player and button styles. */
 .app-shell.duck-workspace .duck-listen-shared .duck-listen-player.duck-listen-player-v814{display:block!important;box-sizing:border-box;width:100%;min-height:0;height:auto;text-align:left!important;align-items:initial;justify-content:initial;gap:0;margin:16px 0 8px;padding:16px;background:#f5f1e5;border:0;border-radius:15px;box-shadow:none}
-.app-shell.duck-workspace .duck-listen-player-v814 .duck-listen-player-top{display:block;text-align:left;margin:0 0 14px;padding:0}
-.app-shell.duck-workspace .duck-listen-player-v814 .duck-listen-player-top .duck-caption{font-size:12px;font-weight:600;letter-spacing:.02em;color:#786044}
 .app-shell.duck-workspace .duck-listen-player-v814 .duck-listen-player-main{display:grid!important;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;justify-content:stretch;gap:12px;width:100%;text-align:left!important}
 .app-shell.duck-workspace .duck-listen-player-v814 .btn.duck-listen-play{display:grid!important;place-items:center;justify-self:start;align-self:center;width:54px;height:54px;min-width:54px;min-height:54px;max-width:54px;padding:0!important;margin:0;border:0!important;border-radius:50%!important;background:#761932;color:#fff;box-shadow:none!important;transition:background .15s}
 .app-shell.duck-workspace .duck-listen-player-v814 .btn.duck-listen-play:hover{background:#65152c;transform:none}

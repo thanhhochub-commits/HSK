@@ -1126,7 +1126,27 @@ function examOptions(level,n){
 }
 function examPreview(url){var m=String(url||"").match(/^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)\//);return m?"https://drive.google.com/file/d/"+m[1]+"/preview":"";}
 function examMedia(b){return '<section class="panel exam-media"><h2>Nội dung bài thi chưa khả dụng</h2><p>Vui lòng chọn một bài thi có hỗ trợ luyện tập trực tiếp.</p>'+button("Về kho đề","nav",'data-to="exam"',"secondary")+'</section>';}
-function examRenderAnswers(){var room=document.querySelector(".exam-room");if(urlPage()==="exam"&&room&&exam){var tpl=document.createElement("template");tpl.innerHTML=examRunning();var oldAnswers=room.querySelector(".exam-independent-answers"),newAnswers=tpl.content.querySelector(".exam-independent-answers");if(oldAnswers&&newAnswers){var oldNav=oldAnswers.querySelector(".exam-native-nav"),top=oldNav?.scrollTop||0;oldAnswers.replaceWith(newAnswers);var newNav=newAnswers.querySelector(".exam-native-nav");if(newNav)newNav.scrollTop=top;updateClock();window.HSKExamNative.refreshAnswers(exam.code,examNativeReady);return;}var next=tpl.content.querySelector(".exam-room");if(next){room.replaceWith(next);updateClock();return;}}render();}
+function examRenderAnswers(){
+ var b=exam&&examBook(exam.code),shell=document.querySelector(".exam-native-shell:not(.exam-advanced-shell)");
+ if(!b)return;
+ if(examNativeHas(b)){
+  if(urlPage()!=="exam"||!shell||shell.dataset.code!==b.code)return;
+  var oldAnswers=shell.querySelector(".exam-independent-answers"),tpl=document.createElement("template");
+  tpl.innerHTML=examNativeRunning(b);
+  var newAnswers=tpl.content.querySelector(".exam-independent-answers"),paper=oldAnswers?.querySelector(".exam-native-paper"),nextPaper=newAnswers?.querySelector(".exam-native-paper"),nav=oldAnswers?.querySelector(".exam-native-nav"),nextNav=newAnswers?.querySelector(".exam-native-nav");
+  if(!paper||!nextPaper||!nav||!nextNav)return;
+  var active=document.activeElement,focusAction=active?.dataset?.action,focusValue=active?.dataset?.value;
+  paper.replaceWith(nextPaper);
+  var oldButtons=nav.querySelectorAll("[data-action=examJump]"),newButtons=nextNav.querySelectorAll("[data-action=examJump]");
+  oldButtons.forEach((button,i)=>{var next=newButtons[i];if(next){button.className=next.className;button.setAttribute("aria-current",next.getAttribute("aria-current"));}});
+  var count=nav.querySelector(".exam-native-nav-head strong"),newCount=nextNav.querySelector(".exam-native-nav-head strong");if(count&&newCount)count.textContent=newCount.textContent;
+  var bar=nav.querySelector(".bar span"),newBar=nextNav.querySelector(".bar span");if(bar&&newBar)bar.style.width=newBar.style.width;
+  updateClock();window.HSKExamNative.refreshAnswers(exam.code,examNativeReady);
+  if(focusAction&&active&&!active.isConnected){var target=Array.from(nextPaper.querySelectorAll("[data-action]")).find(x=>x.dataset.action===focusAction&&(focusValue===undefined||x.dataset.value===focusValue));if(target&&!target.disabled)target.focus({preventScroll:true});}
+  return;
+ }
+ var room=document.querySelector(".exam-room");if(urlPage()==="exam"&&room){var tpl=document.createElement("template");tpl.innerHTML=examRunning();var next=tpl.content.querySelector(".exam-room");if(next){room.replaceWith(next);updateClock();return;}}render();
+}
 function examSanitize(b){if(!exam||!b)return;var changed=false;exam.answers=exam.answers.map(function(a,i){var opts=examOptions(b.level,i+1);if(opts.length&&a&&!opts.includes(a)){changed=true;return "";}return a;});if(changed)examDraftSave();}
 function examNativeHas(b){return !!(b&&window.HSKExamNative&&window.HSKExamNative.has(b.code));}
 function examNativeCanvas(parts){return (parts||[]).map(r=>'<canvas class="exam-crop" data-crop="'+esc(JSON.stringify(r))+'" role="img" aria-label="Nội dung trích từ đề gốc"></canvas>').join("");}

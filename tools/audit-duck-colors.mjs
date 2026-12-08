@@ -413,6 +413,25 @@ try{
     assert.ok(await page.evaluate(()=>{const a=window.__nativeReader,c=document.getElementById("nativeCanvas"),r=document.querySelector('[data-page-reader="native"]');return a.reader===r&&a.canvas===c&&a.nav===document.querySelector(".exam-native-nav")&&a.audio===document.getElementById("examNativeAudio")&&a.scroll.scrollTop===a.top&&a.scroll.scrollLeft===a.left&&c.dataset.sourcePage==="2"&&r.querySelector("[data-reader-percent]").textContent==="125%"&&a.writes===0&&JSON.stringify(a.pixels)===JSON.stringify(Array.from(c.getContext("2d").getImageData(10,10,1,1).data));}),"Native answer actions must not replace, redraw or scroll the reader");
   }
   console.log("PASS V8.26 loaded native reader survives actual question and answer clicks",width);
+  // Import a synthetic web document through the actual local file input; no PDF is needed.
+  const webFixture=await page.evaluate(()=>{const code=document.querySelector(".exam-native-shell").dataset.code,spec=window.HSKA4Papers.papers[code];return {format:"hsk-web-svg-v1",code,first:spec.first,last:spec.last,pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842"><text x="60" y="70" font-family="SimSun">测试 '+(i+1)+'</text></svg>'}))};});
+  const wrong={...webFixture,code:"H00000"};
+  await page.locator("[data-web-paper]").setInputFiles({name:"wrong.hsk.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(wrong))});
+  await page.waitForFunction(()=>document.querySelector("[data-web-status]").textContent.includes("Không nạp được"));
+  await page.locator("[data-web-paper]").setInputFiles({name:webFixture.code+".hsk.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(webFixture))});
+  await page.locator("[data-web-sheet] svg text").waitFor({state:"visible"});
+  assert.equal(await page.locator("#nativeCanvas").isVisible(),false);
+  assert.match(await page.locator("[data-web-sheet] svg text").textContent(),/测试/);
+  await page.locator('[data-reader-step="1"]').click();
+  await page.waitForFunction(()=>document.querySelector("[data-web-sheet] svg text")?.textContent==="测试 2");
+  await page.evaluate(()=>{window.__webSheet=document.querySelector("[data-web-sheet] svg");});
+  await page.locator('[data-action="examJump"][data-id="20"]').click();
+  assert.ok(await page.evaluate(()=>window.__webSheet===document.querySelector("[data-web-sheet] svg")));
+  assert.equal(await page.locator("[data-web-sheet] svg text").textContent(),"测试 2");
+  await page.locator("[data-web-clear]").click();
+  await page.locator("#nativeCanvas[data-rendered='1']").waitFor({state:"visible"});
+  console.log("PASS V8.28 native web document import, wrong-code rejection and independent navigation",width);
+
   await inspect("exam-native-reading");await page.evaluate(()=>{window.confirm=()=>true;});await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   for(let n=2;n<=12;n++){await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();await page.locator(".exam-native-shell").waitFor();assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.match(await page.locator(".container h1").textContent(),new RegExp("Đề "+String(n).padStart(2,"0")));await page.locator('[data-action="examJump"][data-id="25"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),1);await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();}
   assert.equal(await page.locator(".exam-levels .btn").count(),7);await page.locator('.exam-levels [data-id="7"]').click();assert.equal(await page.locator(".exam-card[data-advanced-paper]").count(),5);assert.equal(await page.locator('.exam-levels [aria-pressed="true"]').textContent(),"HSK 7–9");assert.equal(await page.locator('.exam-levels [data-id="8"],.exam-levels [data-id="9"]').count(),0);await inspect("exam-level-7-9");

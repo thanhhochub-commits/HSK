@@ -24,20 +24,76 @@ function layoutOK(b){
   return false;
  });
 }
+// Readable web flow: source spans remain text; only existing individual
+// figures and meaningful diagram/table rules retain local coordinates.
+const approxWidth=i=>Array.from(i.text).reduce((n,c)=>n+(/[\u0000-\u007f]/.test(c)?0.55:1),0)*i.size;
+const sourceCredit=i=>i.kind==="text"&&Math.abs(i.angle)>1&&(/(?:https?:|www\.|[\w-]+\.(?:com|net|org|cn|vn))/i.test(i.text)||i.opacity<0.3);
 function nativeLayout(b){
- const p=node("div");p.className="exam-native-html-layout";p.style.aspectRatio=b.width+"/"+b.height;p.style.position="relative";p.style.containerType="inline-size";p.style.width="100%";p.style.background="#fff";
- const pct=(v,d)=>100*v/d+"%";const cw=v=>100*v/b.width+"cqw";
- const position=(e,x,y)=>{e.style.position="absolute";e.style.left=pct(x,b.width);e.style.top=pct(y,b.height);};
- const box=(e,a)=>{position(e,a[0],a[1]);e.style.width=pct(a[2]-a[0],b.width);e.style.height=pct(a[3]-a[1],b.height);};
- for(const i of b.items){
-  let e;
-  if(i.kind==="text"){e=node("span",i.text);position(e,...i.origin);Object.assign(e.style,{display:"block",fontSize:cw(i.size),lineHeight:"1",whiteSpace:"pre",overflowWrap:"normal",color:i.color,opacity:i.opacity??1,fontFamily:i.family==="serif"?' "Noto Serif CJK SC","SimSun","Songti SC","Times New Roman",serif':' "Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif',fontWeight:i.bold?"700":"400",fontStyle:i.italic?"italic":"normal",transformOrigin:"0 0",transform:"rotate("+i.angle+"deg) translateY(-0.8em)"});}
-  else if(i.kind==="image"){e=node("img");e.src=i.src;e.alt=i.alt;e.decoding="async";box(e,i.box);Object.assign(e.style,{objectFit:"fill",maxWidth:"none",display:"block"});}
-  else if(i.kind==="rect"){e=node("div");e.setAttribute("aria-hidden","true");box(e,i.box);e.style.boxSizing="border-box";e.style.background=i.fill||"transparent";if(i.stroke)e.style.border=cw(i.strokeWidth)+" solid "+i.stroke;}
-  else{e=node("div");e.setAttribute("aria-hidden","true");const [x,y,X,Y]=i.xy;position(e,x,y);Object.assign(e.style,{width:cw(Math.hypot(X-x,Y-y)),height:cw(i.strokeWidth),background:i.stroke,transformOrigin:"0 0",transform:"rotate("+Math.atan2(Y-y,X-x)+"rad)"});}
-  p.append(e);
+ const root=node("div");root.className="exam-web-content-flow";
+ const credits=b.items.filter(sourceCredit),items=b.items.filter(i=>!sourceCredit(i));
+ const font=(e,i,relative)=>Object.assign(e.style,{color:i.color,opacity:i.opacity??1,fontWeight:i.bold?"700":"400",fontStyle:i.italic?"italic":"normal",fontSize:relative});
+ const textOnly=items.every(i=>i.kind==="text"&&Math.abs(i.angle)<1);
+ if(textOnly){
+  const rows=[];
+  for(const i of items){
+   const last=rows.at(-1);
+   // Keep extraction order for multi-column questions. Start a new line
+   // whenever the baseline changes or the x coordinate resets.
+   if(last&&Math.abs(i.origin[1]-last.y)<=Math.max(2,i.size*.24)&&i.origin[0]>=last.items.at(-1).origin[0]-1){last.items.push(i);}
+   else rows.push({y:i.origin[1],items:[i]});
+  }
+  const footerRows=[];
+  let prev=null;
+  for(const row of rows){
+   const value=row.items.map(i=>i.text).join("");
+   if(row.y>b.height*.92&&/^\s*H(?:[1-6]\d{4}|79-0[1-5])\s*[-–]\s*\d+\s*$/i.test(value)){footerRows.push(value);continue;}
+   const size=Math.max(...row.items.map(i=>i.size));
+   const heading=size>=18&&value.trim().length<35||/^\s*第[一二三四五六七八九十]+部分\s*$/.test(value);
+   const q=/^\s*\d{1,3}\s*[.．、]/.test(value);
+   const line=node(heading?"h3":"p");line.className="exam-flow-line"+(q?" exam-flow-question":"");
+   Object.assign(line.style,{margin:q?"1em 0 .25em":heading?".8em 0 .6em":prev&&row.y-prev.y>size*2.3?".75em 0 .2em":".16em 0",lineHeight:"1.75",whiteSpace:"pre-wrap",overflowWrap:"anywhere"});
+   if(heading)line.style.fontWeight="700";
+   let previous=null;
+   for(const i of row.items){
+    const e=node("span",i.text);
+    font(e,i,Math.max(.78,Math.min(1.8,i.size/12))+"em");
+    if(previous){const gap=i.origin[0]-previous.origin[0]-approxWidth(previous);if(gap>i.size*.3)e.style.marginInlineStart=Math.min(1.25,gap/i.size*.5)+"em";}
+    line.append(e);previous=i;
+   }
+   root.append(line);prev=row;
+  }
+  for(const value of footerRows){const f=node("small",value);f.className="exam-flow-source";Object.assign(f.style,{display:"block",marginTop:"1em",color:"#666"});root.append(f);}
+ }else{
+  // Group intersecting visual elements so labels, sliced illustrations,
+  // answer blanks and tables never become detached from one another.
+  const bounds=i=>i.kind==="text"?[i.origin[0],i.origin[1]-i.size,i.origin[0]+approxWidth(i),i.origin[1]+i.size*.3]:i.kind==="line"?[Math.min(i.xy[0],i.xy[2]),Math.min(i.xy[1],i.xy[3]),Math.max(i.xy[0],i.xy[2]),Math.max(i.xy[1],i.xy[3])]:i.box;
+  const entries=items.map((i,index)=>({i,index,b:bounds(i)})).sort((a,c)=>a.b[1]-c.b[1]||a.index-c.index);
+  const groups=[];
+  for(const e of entries){const g=groups.at(-1);if(g&&e.b[1]<=g.bottom+12){g.entries.push(e);g.bottom=Math.max(g.bottom,e.b[3]);}else groups.push({top:e.b[1],bottom:e.b[3],entries:[e]});}
+  for(const g of groups){
+   const x0=Math.max(-100,Math.min(...g.entries.map(e=>e.b[0]))-8);
+   const x1=Math.min(b.width+100,Math.max(...g.entries.map(e=>e.b[2]),x0+60)+12);
+   const y0=g.top-5,y1=Math.max(g.bottom+5,y0+16),w=Math.max(60,x1-x0),h=y1-y0;
+   const wrap=node("div");wrap.className="exam-flow-figure-scroll";Object.assign(wrap.style,{overflowX:"auto",margin:".25em 0 .6em",maxWidth:"100%"});
+   const p=node("div");p.className="exam-native-html-layout exam-flow-figure";Object.assign(p.style,{aspectRatio:w+"/"+h,position:"relative",containerType:"inline-size",width:"100%",minWidth:(w*1.30/16)+"em",background:"#fff"});
+   // Avoid magnifying short labels to the width of an entire viewport.
+   p.style.width="min(100%, "+(w*1.65/16)+"em)";
+   const pct=(v,d)=>100*v/d+"%",cw=v=>100*v/w+"cqw";
+   const position=(e,x,y)=>{e.style.position="absolute";e.style.left=pct(x-x0,w);e.style.top=pct(y-y0,h);};
+   const box=(e,a)=>{position(e,a[0],a[1]);e.style.width=pct(a[2]-a[0],w);e.style.height=pct(a[3]-a[1],h);};
+   for(const {i} of g.entries.sort((a,c)=>a.index-c.index)){
+    let e;
+    if(i.kind==="text"){e=node("span",i.text);position(e,...i.origin);font(e,i,cw(i.size));Object.assign(e.style,{display:"block",lineHeight:"1",whiteSpace:"pre",overflowWrap:"normal",fontFamily:i.family==="serif"?'"Noto Serif CJK SC","SimSun","Songti SC",serif':'"Noto Sans SC","Microsoft YaHei",Arial,sans-serif',transformOrigin:"0 0",transform:"rotate("+i.angle+"deg) translateY(-0.8em)"});}
+    else if(i.kind==="image"){e=node("img");e.src=i.src;e.alt=i.alt;e.decoding="async";box(e,i.box);Object.assign(e.style,{objectFit:"fill",maxWidth:"none",display:"block"});}
+    else if(i.kind==="rect"){e=node("div");e.setAttribute("aria-hidden","true");box(e,i.box);e.style.boxSizing="border-box";e.style.background=i.fill||"transparent";if(i.stroke)e.style.border=cw(i.strokeWidth)+" solid "+i.stroke;}
+    else{e=node("div");e.setAttribute("aria-hidden","true");const [x,y,X,Y]=i.xy;position(e,x,y);Object.assign(e.style,{width:cw(Math.hypot(X-x,Y-y)),height:cw(i.strokeWidth),background:i.stroke,transformOrigin:"0 0",transform:"rotate("+Math.atan2(Y-y,X-x)+"rad)"});}
+    p.append(e);
+   }
+   wrap.append(p);root.append(wrap);
+  }
  }
- return p;
+ for(const i of credits){const f=node("small",i.text);f.className="exam-flow-source";Object.assign(f.style,{display:"block",marginTop:".5em",color:"#666",overflowWrap:"anywhere"});root.append(f);}
+ return root;
 }
 
 function validate(p,code){
@@ -68,6 +124,6 @@ async function get(code){if(!validCode(code))return null;if(mem.has(code))return
 function node(tag,value){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e;}
 function imageNode(b){const figure=node("figure"),img=node("img");img.src=b.src;img.alt=b.alt;img.decoding="async";img.style.maxWidth="100%";img.style.height="auto";figure.append(img);return figure;}
 function rubyNode(b){const p=node("p"),r=node("ruby",b.text);r.append(node("rt",b.pinyin));p.append(r);return p;}
-function render(pack,n){const page=pack.pages[n-specFor(pack.code).first];if(!page||page.sourcePage!==n)throw Error("Trang ngoài phạm vi.");const a=node("article");a.className="exam-html-page";a.lang="zh-Hans";for(const b of page.blocks){let e;if(b.type==="layout"){a.classList.add("has-native-layout");a.style.padding="0";e=nativeLayout(b);}else if(b.type==="image"){e=imageNode(b);}else if(b.type==="options"){e=node("ol");e.type="A";for(const item of b.items){if(typeof item==="string"){e.append(node("li",item));continue;}const li=node("li");li.style.listStyle="none";const label=node("span",item.label);label.style.fontWeight="600";li.append(label);for(const part of item.blocks){li.append(part.type==="image"?imageNode(part):part.type==="ruby"?rubyNode(part):node("p",part.text));}e.append(li);}}else if(b.type==="ruby"){e=rubyNode(b);}else{e=node(b.type==="heading"?"h3":"p",b.text);e.style.whiteSpace="pre-wrap";if(b.type==="question")e.className="exam-html-question";}a.append(e);}const credit=node("footer",pack.source);credit.lang="vi";a.append(credit);return a;}
+function render(pack,n){const page=pack.pages[n-specFor(pack.code).first];if(!page||page.sourcePage!==n)throw Error("Trang ngoài phạm vi.");const a=node("article");a.className="exam-html-page";a.lang="zh-Hans";for(const b of page.blocks){let e;if(b.type==="layout"){a.classList.add("has-native-layout","has-web-flow");e=nativeLayout(b);}else if(b.type==="image"){e=imageNode(b);}else if(b.type==="options"){e=node("ol");e.type="A";for(const item of b.items){if(typeof item==="string"){e.append(node("li",item));continue;}const li=node("li");li.style.listStyle="none";const label=node("span",item.label);label.style.fontWeight="600";li.append(label);for(const part of item.blocks){li.append(part.type==="image"?imageNode(part):part.type==="ruby"?rubyNode(part):node("p",part.text));}e.append(li);}}else if(b.type==="ruby"){e=rubyNode(b);}else{e=node(b.type==="heading"?"h3":"p",b.text);e.style.whiteSpace="pre-wrap";if(b.type==="question")e.className="exam-html-question";}a.append(e);}const credit=node("footer",pack.source);credit.lang="vi";a.append(credit);return a;}
 window.HSKExamHTML=Object.freeze({load,get,render,validate,localCodes,publicCodes,removeLocal,has:code=>mem.has(code)});
 })();

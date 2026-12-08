@@ -188,7 +188,7 @@ try{
   await page.evaluate(()=>location.hash="writing");await page.waitForFunction(()=>location.hash==="#roadmap");await page.locator(".duck-v730-roadmap").waitFor(); assert.ok((await page.locator(".duck-v730-lesson-row").count())>0, "Textbook roadmap must contain lessons");
   assert.equal(await page.locator('[data-to="writing"],#writeCanvas').count(),0);
   await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();
-  assert.equal(await page.locator(".home-task").count(),4);
+  assert.equal(await page.locator(".home-task").count(),6); // textbook dashboard has six linked learning stages
   assert.equal(await page.locator(".method-chip").count(),6);
   assert.equal(await page.locator(".duck-goal-card").count(),3);
   assert.equal(await page.locator(".duck-goal-card.is-current").count(),1);

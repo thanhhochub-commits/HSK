@@ -138,9 +138,13 @@ try{
   for(const name of ["hsk-fixed-exam-data-v6.js","hsk-a4-papers-v827.js","hsk-exam-html-v829.js","hsk-exam-reader-html-v829.js","hsk-advanced-room-v75.js"])await p.addScriptTag({path:path.join(root,name)});
   await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:404,body:""}));
   const fixture=await p.evaluate(()=>{const code="H79-01",spec=window.HSKA4Papers.papers[code],r=window.HSKAdvancedRoom;r.start(window.HSKFixedExamData.advancedPapers[0],7,"mock");document.querySelector("#testRoot").innerHTML=r.render();r.mount();return {format:"hsk-html-v1",code,source:"Original synthetic test",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"测试 "+(i+1)}]}))};});
-  await p.locator("[data-html-file]").waitFor({state:"visible"});
+  await p.locator("[data-reader-retry]").waitFor({state:"visible"});
+  assert.equal(await p.locator("[data-html-file], [data-advanced-file]").count(),0);
+  assert.equal(await p.locator(".exam-reader-scroll").isVisible(),false);
   assert.equal(await p.locator("[data-page-reader] canvas,[data-page-reader] svg").count(),0);
-  await p.locator("[data-html-file]").setInputFiles({name:"H79-01.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fixture))});
+  await p.unroute("**/exam-content/H79-01.json");
+  await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
+  await p.locator("[data-reader-retry]").click();
   await p.locator("[data-html-sheet] article").waitFor({state:"visible"});
   await p.locator('[data-reader-step="1"]').click();
   await p.waitForFunction(()=>document.querySelector(".exam-html-question")?.textContent==="测试 2");

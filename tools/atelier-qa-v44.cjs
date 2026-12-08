@@ -36,9 +36,9 @@ async function run(){
      const result=await page.evaluate(()=>{
       const target=document.querySelector(".app-shell .container");
       const heading=target?.querySelector("h1,h2");
-      const preview=document.querySelector(".atelier-mascot-art");
+      const preview=document.querySelector(".sidebar .brand-logo img");
       const topbar=document.querySelector(".topbar");
-      const menu=document.querySelectorAll(".sidebar .nav-item").length;
+      const navItems=Array.from(document.querySelectorAll(".sidebar .nav-item[data-to]"),n=>n.dataset.to);
       const side=document.querySelector(".sidebar");
       const style=topbar?getComputedStyle(topbar):null;
       const r=target?.getBoundingClientRect();
@@ -47,7 +47,7 @@ async function run(){
        width:window.innerWidth,contentWidth:r?.width||0,
        scrollWidth:document.documentElement.scrollWidth,
        imageLoaded:preview?preview.complete&&preview.naturalWidth>0:null,
-       navCount:menu,
+       navCount:navItems.length,navItems,
        headerPresent:!!topbar,
        headerHeight:topbar?Math.round(topbar.getBoundingClientRect().height):0,
        topBackground:style?.backgroundColor||"",
@@ -59,7 +59,8 @@ async function run(){
      const flags=[];
      if(result.scrollWidth>width+3)flags.push("horizontal-overflow:"+result.scrollWidth);
      if(result.contentWidth<width*.48)flags.push("too-narrow-content");
-     if(result.navCount<16)flags.push("missing-navigation");
+     const expectedNav=["home","roadmap","vocab","discover","pro","flashcards","listening","grammar","exam","games","leaderboard","settings","progress","account"];
+     if(result.navCount!==expectedNav.length||expectedNav.some(route=>!result.navItems.includes(route)))flags.push("missing-navigation");
      if(route==="home"&&result.imageLoaded!==true)flags.push("missing-mascot-art");
      if(!result.headerPresent)flags.push("no-topbar");
      if(!result.title)flags.push("no-page-heading");

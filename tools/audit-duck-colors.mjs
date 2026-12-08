@@ -145,7 +145,10 @@ try{
   await p.unroute("**/exam-content/H79-01.json");
   await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
   await p.locator("[data-reader-retry]").click();
-  await p.locator("[data-html-sheet] article").waitFor({state:"visible"});
+  await p.locator("[data-html-sheet] article").first().waitFor({state:"visible"});
+  assert.equal(await p.locator("[data-html-sheet] article").count(),fixture.pages.length);
+  await p.locator("[data-reader-flow]").click();
+  assert.equal(await p.locator("[data-html-sheet] article").count(),1);
   await p.locator('[data-reader-step="1"]').click();
   await p.waitForFunction(()=>document.querySelector(".exam-html-question")?.textContent==="测试 2");
   await p.evaluate(()=>window.__sheet=document.querySelector("[data-html-sheet] article"));
@@ -417,7 +420,10 @@ try{
   // Synthetic content is served by the same automatic HTTP path used in production.
   await page.route("**/exam-content/"+webFixture.code+".json",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(webFixture)}));
   await page.locator("[data-reader-retry]").click();
-  await page.locator("[data-html-sheet] article").waitFor({state:"visible"});
+  await page.locator("[data-html-sheet] article").first().waitFor({state:"visible"});
+  assert.equal(await page.locator("[data-html-sheet] article").count(),webFixture.pages.length,"Continuous mode must include every source page");
+  await page.locator("[data-reader-flow]").click();
+  assert.equal(await page.locator("[data-html-sheet] article").count(),1,"Single page mode");
   await page.locator('[data-reader-step="1"]').click();
   await page.waitForFunction(()=>document.querySelector(".exam-html-question")?.textContent==="测试 2");
   await page.evaluate(()=>window.__webSheet=document.querySelector("[data-html-sheet] article"));
@@ -460,7 +466,25 @@ try{
     await inspect("exam-mapped-"+level);
     await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   }
-  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),98);await page.locator("[data-reader-retry]").waitFor({timeout:75000});assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);assert.equal(await page.locator('[data-advanced-external], [data-advanced-preview], #advancedExternalLink, #advancedDriveView').count(),0);await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);await page.locator('[data-advanced-qnav="-1"]').click();assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
+  await page.locator('.exam-levels [data-id="7"]').click();
+  const advCode="H79-01",advFixture=await page.evaluate(code=>{const spec=window.HSKA4Papers.papers[code];return {format:"hsk-html-v1",code,source:"Synthetic QA fixture only",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"测试 "+(i+1)}]}))};},advCode);
+  const advRoute="**/exam-content/"+advCode+".json";
+  await page.route(advRoute,r=>r.fulfill({status:404,body:"Not found"}));
+  const blocked=page.waitForEvent("dialog").then(async d=>{assert.match(d.message(),/chưa tải được nội dung HTML/);await d.accept();});
+  await page.locator('[data-action="advancedStart"]').first().click();await blocked;
+  await page.waitForFunction(()=>!document.querySelector('[data-action="advancedStart"]')?.disabled);
+  assert.equal(await page.locator(".exam-advanced-shell").count(),0,"Missing source must not start exam");
+  await page.unroute(advRoute);
+  await page.route(advRoute,r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(advFixture)}));
+  await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();
+  await page.locator("[data-html-sheet] article").first().waitFor({state:"visible"});
+  assert.equal(await page.locator("[data-html-sheet] article").count(),advFixture.pages.length);
+  assert.equal(await page.locator("#advancedNumbers button").count(),98);
+  assert.equal(await page.locator('[data-advanced-external], [data-advanced-preview], #advancedExternalLink, #advancedDriveView,[data-page-reader] canvas,[data-page-reader] iframe').count(),0);
+  await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);
+  await page.locator('[data-advanced-qnav="-1"]').click();await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
+  await page.unroute(advRoute);
+
   if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
   else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
   assert.deepEqual(errors,[]);

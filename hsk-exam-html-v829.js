@@ -124,6 +124,39 @@ async function get(code){if(!validCode(code))return null;if(mem.has(code))return
 function node(tag,value){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e;}
 function imageNode(b){const figure=node("figure"),img=node("img");img.src=b.src;img.alt=b.alt;img.decoding="async";img.style.maxWidth="100%";img.style.height="auto";figure.append(img);return figure;}
 function rubyNode(b){const p=node("p"),r=node("ruby",b.text);r.append(node("rt",b.pinyin));p.append(r);return p;}
-function render(pack,n){const page=pack.pages[n-specFor(pack.code).first];if(!page||page.sourcePage!==n)throw Error("Trang ngoài phạm vi.");const a=node("article");a.className="exam-html-page";a.lang="zh-Hans";for(const b of page.blocks){let e;if(b.type==="layout"){a.classList.add("has-native-layout","has-web-flow");e=nativeLayout(b);}else if(b.type==="image"){e=imageNode(b);}else if(b.type==="options"){e=node("ol");e.type="A";for(const item of b.items){if(typeof item==="string"){e.append(node("li",item));continue;}const li=node("li");li.style.listStyle="none";const label=node("span",item.label);label.style.fontWeight="600";li.append(label);for(const part of item.blocks){li.append(part.type==="image"?imageNode(part):part.type==="ruby"?rubyNode(part):node("p",part.text));}e.append(li);}}else if(b.type==="ruby"){e=rubyNode(b);}else{e=node(b.type==="heading"?"h3":"p",b.text);e.style.whiteSpace="pre-wrap";if(b.type==="question")e.className="exam-html-question";}a.append(e);}const credit=node("footer",pack.source);credit.lang="vi";a.append(credit);return a;}
+// Turn the HSK 1 true/false picture exercise into responsive question cards.
+function pictureExercise(pack,page){
+ if(!/^H1\d{4}$/.test(pack.code)||page.sourcePage!==specFor(pack.code).first||page.blocks.length!==1)return null;
+ const b=page.blocks[0];if(b.type!=="layout")return null;
+ const credits=b.items.filter(sourceCredit),items=b.items.filter(i=>!sourceCredit(i)),texts=items.filter(i=>i.kind==="text"),images=items.filter(i=>i.kind==="image");
+ const rows=[];
+ for(const i of texts.slice().sort((a,b)=>a.origin[1]-b.origin[1]||a.origin[0]-b.origin[0])){
+  const row=rows.at(-1);if(row&&Math.abs(row.y-i.origin[1])<2)row.items.push(i);else rows.push({y:i.origin[1],items:[i]});
+ }
+ const val=row=>row.items.map(i=>i.text).join("").trim();
+ const qs=rows.filter(row=>/^[1-5][.．、]$/.test(val(row).replace(/\s/g,"")));
+ if(qs.length!==5||qs.some((row,i)=>Number(val(row)[0])!==i+1)||images.length<7)return null;
+ const signs=rows.filter(row=>/^[√×✓✗✕]$/.test(val(row)));
+ if(signs.length!==2||signs[1].y>=qs[0].y)return null;
+ const centers=[...signs,...qs].map(r=>r.y);
+ const buckets=centers.map(()=>[]);
+ for(const im of images){const y=(im.box[1]+im.box[3])/2;let index=0;for(let j=1;j<centers.length;j++)if(Math.abs(centers[j]-y)<Math.abs(centers[index]-y))index=j;buckets[index].push(im);}
+ if(buckets.some(a=>!a.length))return null;
+ const example=rows.filter(r=>/例如/.test(val(r)));
+ const head=rows.filter(r=>r.y<signs[0].y&&!example.includes(r));
+ if(!head.some(r=>/第一部分/.test(val(r)))||!head.some(r=>/第\s*1\s*[-–]\s*5\s*题/.test(val(r))))return null;
+ const remainder=rows.filter(r=>!head.includes(r)&&!example.includes(r)&&!signs.includes(r)&&!qs.includes(r));
+ const root=node("div");root.className="exam-web-content-flow exam-picture-exercise";
+ const makeRow=(row,tag="p")=>{const e=node(tag);for(const i of row.items)e.append(node("span",i.text));return e;};
+ for(let i=0;i<head.length;i++){const e=makeRow(head[i],i===0?"h3":"p");Object.assign(e.style,{fontSize:i===0?"1.35em":"1em",margin:"0 0 .45em",fontWeight:i===0?"700":"500"});root.append(e);}
+ const makeCard=(row,ims,isExample)=>{const card=node("section");card.className="exam-picture-card";Object.assign(card.style,{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gap:".6em",border:"1px solid #e5d9cc",borderRadius:"14px",padding:"1em",margin:".65em 0",background:"#fff"});const title=makeRow(row,"h4");Object.assign(title.style,{fontSize:"1em",margin:"0",fontWeight:"700"});if(!isExample)card.dataset.question=val(row)[0];card.append(title);const media=node("div");Object.assign(media.style,{display:"flex",flexDirection:"column",alignItems:"center",gap:"0",padding:".4em",background:"#faf7f2",borderRadius:"10px"});for(const im of ims.sort((a,b)=>a.box[1]-b.box[1]||a.box[0]-b.box[0])){const e=node("img");e.src=im.src;e.alt=im.alt;e.loading="lazy";e.decoding="async";const w=im.box[2]-im.box[0];Object.assign(e.style,{width:Math.max(2,w*2/17)+"em",maxWidth:"100%",height:"auto",display:"block"});media.append(e);}card.append(media);return card;};
+ for(const row of example)root.append(makeRow(row,"h4"));
+ for(let j=0;j<2;j++)root.append(makeCard(signs[j],buckets[j],true));
+ for(let j=0;j<5;j++)root.append(makeCard(qs[j],buckets[j+2],false));
+ for(const row of remainder)root.append(makeRow(row,"small"));
+ for(const i of credits)root.append(node("small",i.text));
+ return root;
+}
+function render(pack,n){const page=pack.pages[n-specFor(pack.code).first];if(!page||page.sourcePage!==n)throw Error("Trang ngoài phạm vi.");const a=node("article");a.className="exam-html-page";a.lang="zh-Hans";const cards=pictureExercise(pack,page);if(cards){a.classList.add("has-web-flow");a.append(cards);const credit=node("footer",pack.source);credit.lang="vi";a.append(credit);return a;}for(const b of page.blocks){let e;if(b.type==="layout"){a.classList.add("has-native-layout","has-web-flow");e=nativeLayout(b);}else if(b.type==="image"){e=imageNode(b);}else if(b.type==="options"){e=node("ol");e.type="A";for(const item of b.items){if(typeof item==="string"){e.append(node("li",item));continue;}const li=node("li");li.style.listStyle="none";const label=node("span",item.label);label.style.fontWeight="600";li.append(label);for(const part of item.blocks){li.append(part.type==="image"?imageNode(part):part.type==="ruby"?rubyNode(part):node("p",part.text));}e.append(li);}}else if(b.type==="ruby"){e=rubyNode(b);}else{e=node(b.type==="heading"?"h3":"p",b.text);e.style.whiteSpace="pre-wrap";if(b.type==="question")e.className="exam-html-question";}a.append(e);}const credit=node("footer",pack.source);credit.lang="vi";a.append(credit);return a;}
 window.HSKExamHTML=Object.freeze({load,get,render,validate,localCodes,publicCodes,removeLocal,has:code=>mem.has(code)});
 })();

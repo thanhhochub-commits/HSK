@@ -110,6 +110,15 @@ await fs.writeFile(path.join(output,"_headers"),[
  "  X-Frame-Options: DENY",
  "  Permissions-Policy: camera=(), geolocation=(), microphone=(self)",
  "",
+ "/",
+ "  Cache-Control: no-cache, must-revalidate",
+ "",
+ "/index.html",
+ "  Cache-Control: no-cache, must-revalidate",
+ "",
+ "/exam-content/*",
+ "  Cache-Control: no-cache, must-revalidate",
+ "",
 ].join("\n"));
 console.log("Cloudflare package:",published.length,"website assets in dist/");
 console.log("Release: HSK Panda V45b. Original billing configuration unchanged.");

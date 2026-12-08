@@ -28,9 +28,9 @@ try{
   await p.locator(".duck-listen-shared").waitFor();
   for(const width of [1366,1024,390]){
    await p.setViewportSize({width,height:768});
-   const v=await p.locator(".duck-listen-player-v814").evaluate(e=>{const b=e.querySelector(".duck-listen-play"),c=e.querySelector(".duck-listen-player-copy"),s=e.querySelector(".duck-listen-speed"),top=e.querySelector(".duck-listen-player-top"),br=b.getBoundingClientRect(),cr=c.getBoundingClientRect(),sr=s.getBoundingClientRect(),tr=top.getBoundingClientRect();return {radius:getComputedStyle(b).borderTopLeftRadius,width:br.width,height:br.height,left:br.left,copy:cr.left,speed:sr.left,top:tr.top,buttonTop:br.top,align:getComputedStyle(c).textAlign,overflow:e.scrollWidth>e.clientWidth};});
-   assert.equal(v.radius,"50%");assert.equal(v.width,v.height);assert.ok(v.left<v.copy&&v.copy<v.speed);assert.ok(v.top<v.buttonTop);assert.equal(v.align,"left");assert.equal(v.overflow,false);
-   assert.equal(await p.locator(".duck-listen-source").count(),0);
+   const v=await p.locator(".duck-listen-player-v814").evaluate(e=>{const b=e.querySelector(".duck-listen-play"),c=e.querySelector(".duck-listen-player-copy"),s=e.querySelector(".duck-listen-speed"),br=b.getBoundingClientRect(),cr=c.getBoundingClientRect(),sr=s.getBoundingClientRect();return {radius:getComputedStyle(b).borderTopLeftRadius,width:br.width,height:br.height,left:br.left,copy:cr.left,speed:sr.left,align:getComputedStyle(c).textAlign,overflow:e.scrollWidth>e.clientWidth};});
+   assert.equal(v.radius,"50%");assert.equal(v.width,v.height);assert.ok(v.left<v.copy&&v.copy<v.speed);assert.equal(v.align,"left");assert.equal(v.overflow,false);
+   assert.equal(await p.locator(".duck-listen-source").count(),0);assert.equal(await p.locator(".duck-listen-player-top").count(),0);
   }
   await p.setViewportSize({width:1366,height:768});
   assert.equal(await p.locator("#duckListenRate option").count(),11);

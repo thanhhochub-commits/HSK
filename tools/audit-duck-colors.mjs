@@ -46,7 +46,12 @@ try{
   assert.equal(await p.locator('[data-action="duckV8Listen"]').getAttribute("aria-pressed"),"false");
 
   await p.locator('[data-action="duckV812Reveal"]').click();
-  const answer=await p.locator("#duckLinkedFeedback b").textContent();
+  const answer=await p.locator("#duckListenAnswer b").textContent();
+  const reveal=p.locator('[data-action="duckV812Reveal"]');
+  assert.equal(await reveal.getAttribute("aria-expanded"),"true");
+  await reveal.click();assert.equal(await reveal.getAttribute("aria-expanded"),"false");assert.equal(await p.locator("#duckListenAnswer").isVisible(),false);assert.equal(await p.locator("#duckListenAnswer").textContent(),"");
+  await reveal.click();assert.equal(await p.locator("#duckListenAnswer b").textContent(),answer);
+  await reveal.click();assert.equal(await p.locator("#duckListenAnswer").isVisible(),false);
   await p.locator("#duckLinkedInput").fill(answer);
   await p.locator('[data-action="duckV8Dictation"]').click();
   assert.match(await p.locator("#duckLinkedFeedback").textContent(),/Chính xác/);
@@ -57,7 +62,8 @@ try{
   assert.equal(await p.locator("#duckLinkedInput").inputValue(),answer);
   assert.equal(await p.locator(".duck-listen-shared .study-pill").textContent(),score);
   await p.locator('[data-action="duckV812Reveal"]').click();
-  assert.equal(await p.locator("#duckLinkedFeedback b").textContent(),answer);
+  assert.equal(await p.locator("#duckListenAnswer b").textContent(),answer);
+  await p.locator('[data-action="duckV812Reveal"]').click();assert.equal(await p.locator("#duckListenAnswer").isVisible(),false);
   assert.equal(await p.locator(".duck-listen-chapter-list [data-action=duckListenBook]").count(),15);
   await p.locator('[data-action=duckListenLevel][data-id="79"]').click();
   await p.locator('.duck-listen-chapter-list [data-book="book-79-1"]').waitFor();

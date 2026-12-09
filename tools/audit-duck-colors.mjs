@@ -468,7 +468,16 @@ try{
     await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   }
   await page.route("**/exam-content/H79-01.json",route=>route.fulfill({status:404,body:""}));
-  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),98);await page.locator("#advancedQuestionContent").getByText(/chưa có nội dung HTML/).waitFor();assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);assert.equal(await page.locator('[data-advanced-external], [data-advanced-preview], #advancedExternalLink, #advancedDriveView').count(),0);await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);await page.locator('[data-advanced-qnav="-1"]').click();assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
+  await page.locator('.exam-levels [data-id="7"]').click();
+  const unpublishedNotice=page.waitForEvent("dialog").then(async dialog=>{
+    const message=dialog.message();
+    await dialog.accept();
+    return message;
+  });
+  await page.locator('[data-action="advancedStart"]').first().click();
+  assert.match(await unpublishedNotice,/H79-01 chưa tải được nội dung HTML/);
+  assert.equal(await page.locator(".exam-advanced-shell").count(),0);
+  await inspect("exam-advanced-unpublished");
   if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
   else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
   assert.deepEqual(errors,[]);

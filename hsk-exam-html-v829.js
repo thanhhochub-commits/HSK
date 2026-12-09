@@ -46,7 +46,7 @@ function nativeLayout(b){
   let prev=null;
   for(const row of rows){
    const value=row.items.map(i=>i.text).join("");
-   if(row.y>b.height*.92&&/^\s*H(?:[1-6]\d{4}|79-0[1-5])\s*[-–]\s*\d+\s*$/i.test(value)){footerRows.push(value);continue;}
+   if(row.y>b.height*.92&&/^\s*(?:H(?:[1-6]\d{4}|79-0[1-5])\s*[-–]\s*)?\d{1,3}\s*$/i.test(value)){footerRows.push(value);continue;}
    const size=Math.max(...row.items.map(i=>i.size));
    const heading=size>=18&&value.trim().length<35||/^\s*第[一二三四五六七八九十]+部分\s*$/.test(value);
    const q=/^\s*\d{1,3}\s*[.．、]/.test(value);
@@ -56,7 +56,7 @@ function nativeLayout(b){
    let previous=null;
    for(const i of row.items){
     const e=node("span",i.text);
-    font(e,i,Math.max(.78,Math.min(1.8,i.size/12))+"em");
+    font(e,i,heading?"1em":Math.max(.9,Math.min(1.18,i.size/12))+"em");
     if(previous){const gap=i.origin[0]-previous.origin[0]-approxWidth(previous);if(gap>i.size*.3)e.style.marginInlineStart=Math.min(1.25,gap/i.size*.5)+"em";}
     line.append(e);previous=i;
    }
@@ -71,6 +71,10 @@ function nativeLayout(b){
   const groups=[];
   for(const e of entries){const g=groups.at(-1);if(g&&e.b[1]<=g.bottom+12){g.entries.push(e);g.bottom=Math.max(g.bottom,e.b[3]);}else groups.push({top:e.b[1],bottom:e.b[3],entries:[e]});}
   for(const g of groups){
+   if(g.entries.every(e=>e.i.kind==="image")){
+    for(const {i} of g.entries.sort((a,c)=>a.b[0]-c.b[0]||a.index-c.index)){const f=imageNode({src:i.src,alt:i.alt});f.className="exam-flow-image";root.append(f);}
+    continue;
+   }
    if(g.entries.every(e=>e.i.kind==="text"&&Math.abs(e.i.angle)<1)){
     root.append(nativeLayout({...b,items:g.entries.sort((a,c)=>a.index-c.index).map(e=>e.i)}));continue;
    }
@@ -123,7 +127,7 @@ async function load(file,code){if(!file||file.size>32*1024*1024)throw Error("Gó
 async function localCodes(){const d=await db();try{return await new Promise((res,rej)=>{const q=d.transaction("papers","readonly").objectStore("papers").getAllKeys();q.onsuccess=()=>res(q.result.filter(validCode));q.onerror=()=>rej(q.error);});}finally{d.close();}}
 async function removeLocal(code){if(!validCode(code))throw Error("Mã đề không hợp lệ.");const d=await db();try{await new Promise((res,rej)=>{const t=d.transaction("papers","readwrite");t.objectStore("papers").delete(code);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});mem.delete(code);}finally{d.close();}}
 async function publicCodes(){try{const r=await fetch(new URL("exam-content/approved.json",document.baseURI),{cache:"no-cache",signal:AbortSignal.timeout(5000)});if(!r.ok)return [];const a=await r.json();return Array.isArray(a)?a.map(x=>x.code).filter(validCode):[];}catch{return [];}}
-async function get(code){if(!validCode(code))return null;if(mem.has(code))return mem.get(code);if(pending.has(code))return pending.get(code);const job=(async()=>{try{const saved=await restore(code);if(saved){const p=validate(saved,code);mem.set(code,p);return p;}}catch(e){}try{const r=await fetch(new URL("exam-content/"+code+".json",document.baseURI),{signal:AbortSignal.timeout(10000)});if(!r.ok||!r.headers.get("content-type")?.includes("json"))return null;const p=validate(await r["json"](),code);mem.set(code,p);return p;}catch(e){return null;}})().finally(()=>pending.delete(code));pending.set(code,job);return job;}
+async function get(code){if(!validCode(code))return null;if(mem.has(code))return mem.get(code);if(pending.has(code))return pending.get(code);const job=(async()=>{try{const saved=await restore(code);if(saved){const p=validate(saved,code);mem.set(code,p);return p;}}catch(e){}try{const r=await fetch(new URL("exam-content/"+code+".json",document.baseURI),{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok||!r.headers.get("content-type")?.includes("json"))return null;const p=validate(await r["json"](),code);mem.set(code,p);return p;}catch(e){return null;}})().finally(()=>pending.delete(code));pending.set(code,job);return job;}
 function node(tag,value){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e;}
 function imageNode(b){const figure=node("figure"),img=node("img");img.src=b.src;img.alt=b.alt;img.decoding="async";img.style.maxWidth="100%";img.style.height="auto";figure.append(img);return figure;}
 function rubyNode(b){const p=node("p"),r=node("ruby",b.text);r.append(node("rt",b.pinyin));p.append(r);return p;}
@@ -156,5 +160,44 @@ function region(pack,r){
  }
  return out.childElementCount?out:null;
 }
-window.HSKExamHTML=Object.freeze({load,get,render,region,validate,localCodes,publicCodes,removeLocal,has:code=>mem.has(code)});
+// Display the verified source range as one responsive content group, not a paper viewer.
+function questionNumber(s){
+ const m=String(s||"").trim().match(/^(?:第\s*(\d{1,3})\s*题(?!\s*[-—至])|(\d{1,3})\s*[.．、)）])/);
+ return m?Number(m[1]||m[2]):null;
+}
+function renderGroup(pack,first,last,q){
+ const spec=specFor(pack.code);
+ if(!Number.isInteger(first)||!Number.isInteger(last)||first<spec.first||last>spec.last||last<first)throw Error("Phạm vi nội dung nhóm không hợp lệ.");
+ const group=node("div");group.className="exam-content-group";group.lang="zh-Hans";
+ for(let n=first;n<=last;n++){
+  const a=render(pack,n);
+  a.classList.add("exam-group-fragment");
+  a.querySelectorAll("footer,.exam-flow-source").forEach(x=>x.remove());
+  group.append(a);
+ }
+ const rows=Array.from(group.querySelectorAll("p,h3"));
+ const matches=rows.filter(e=>questionNumber(e.textContent)===q);
+ if(matches.length===1){matches[0].classList.add("exam-current-source-line");matches[0].setAttribute("aria-current","true");}
+ const credit=node("small",pack.source);credit.className="exam-question-credit";credit.lang="vi";group.append(credit);
+ return group;
+}
+// Only promote choices to buttons when their labels and order are unambiguous.
+function choiceTexts(container,q,labels){
+ if(!Array.isArray(labels)||labels.length<3||!labels.every((x,i)=>x===String.fromCharCode(65+i)))return null;
+ const rows=Array.from(container.querySelectorAll("p,h3")).filter(x=>!x.closest(".exam-flow-figure"));
+ const anchors=rows.map((x,i)=>questionNumber(x.textContent)===q?i:-1).filter(i=>i>=0);
+ if(anchors.length!==1)return null;
+ const start=anchors[0],result=[];
+ for(let i=start;i<rows.length;i++){
+  let line=rows[i].textContent.trim();
+  if(i>start&&questionNumber(line)!==null)break;
+  if(i===start)line=line.replace(/^(?:第\s*\d{1,3}\s*题|\d{1,3}\s*[.．、)）])\s*/,"");
+  const m=line.match(/^([A-G])(?:[.．、:：)\s]+|(?=[\u3400-\u9fff]))(.+)$/u);
+  if(!m)continue;
+  if(m[1]!==labels[result.length]||/[ \u3000][A-G][.．、:：)]/.test(m[2]))return null;
+  result.push(m[2].trim());
+ }
+ return result.length===labels.length?result:null;
+}
+window.HSKExamHTML=Object.freeze({load,get,render,region,renderGroup,choiceTexts,validate,localCodes,publicCodes,removeLocal,has:code=>mem.has(code)});
 })();

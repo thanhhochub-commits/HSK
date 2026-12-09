@@ -183,7 +183,7 @@ assert.equal(allChapters.filter(l=>l.capstoneSourceV8).length,24);
 assert.ok(capstoneV8>80);
 console.log("PASS V8: "+wordsV8+" chapter word records, "+questionsV8+" assessment items, "+listeningV8+" listening sentences, "+capstoneV8+" additional Capstone terms");
 
-const advancedRoomSource=await fs.readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");assert.doesNotMatch(advancedRoomSource,/function previewURL/);assert.match(advancedRoomSource,/indexedDB.open/);assert.match(advancedRoomSource,/data-advanced-finish/);console.log("PASS: advanced exam Drive preview, optional local cache and saved completion controls");
+const advancedRoomSource=await fs.readFile(path.join(root,"hsk-advanced-room-v75.js"),"utf8");assert.doesNotMatch(advancedRoomSource,/function previewURL/);assert.match(advancedRoomSource,/indexedDB.open/);assert.match(advancedRoomSource,/data-advanced-finish/);console.log("PASS: advanced exam audio cache and completion controls");
 
 assert.match(advancedRoomSource,/function grade/);assert.match(advancedRoomSource,/data-advanced-question/);console.log("PASS V8.02: five distinct source page maps, 490 question slots, objective reference marking");
 
@@ -199,10 +199,12 @@ assert.match(nativeCode,/function refreshAnswers\(/);
 assert.match(pageReaderSource,/HSKExamHTML/);
 assert.doesNotMatch(pageReaderSource,/<canvas|createElement\("canvas"\)|getDocument\(/);
 assert.match(duckApp,/paper\.replaceWith\(nextPaper\)/);assert.match(duckApp,/oldButtons\.forEach/);assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/paintPage\(|sourcePage\s*=/);
-assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/groupFor\(draft\.paper,draft\.q\)/);
-assert.match(advancedRoomSource,/HSKExamPages\.bind/);
+assert.match(advancedRoomSource,/function setQuestion\([^\n]+refreshAnswers\(\)/);
+assert.match(advancedRoomSource,/const group=api\.renderGroup\(pack,g\[2\],g\[3\],q\)/);
+assert.match(advancedRoomSource,/slot\.replaceChildren\(h,group\)/);
+assert.doesNotMatch(advancedRoomSource,/Xem đáp án trong PDF|HSKExamPages\.bind/);
 assert.match(nativeCode,/HSKExamPages\.bind/);
-console.log("PASS V8.26: isolated answer updates and independent reader");
+console.log("PASS: isolated answer updates, HTML source reader and inline advanced question groups");
 
 assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
 
@@ -229,7 +231,7 @@ assert.equal(Object.values(papers).reduce((n,p)=>n+p.count,0),1242);
 for(const book of fixedBooks){const p=papers[book.code];assert.ok(p&&p.first>=1&&p.last>=p.first&&/^[a-f0-9]{64}$/.test(p.sha));}
 for(const paper of fixedContext.window.HSKFixedExamData.advancedPapers){const p=papers["H79-"+String(paper.number).padStart(2,"0")];assert.equal(p.first,paper.pdfPage+1);assert.equal(p.last,paper.pdfEnd);assert.ok(paper.questionGroups.every(g=>g[2]>=p.first&&g[3]<=p.last));}
 for(const spec of Object.values(papers)){const calls=[],doc=a4.wrap({numPages:spec.count,getPage:async n=>{calls.push(n);return n;},destroy:async()=>{}},spec);assert.equal(await doc.getPage(spec.first),1);assert.equal(await doc.getPage(spec.last),spec.count);await assert.rejects(doc.getPage(spec.first-1));await assert.rejects(doc.getPage(spec.last+1));}
-assert.match(html,/hsk-a4-papers-v827\.js/);assert.match(nativeCode,/HSKA4Papers\.wrap/);assert.match(advancedRoomSource,/HSKA4Papers\?\.papers/);assert.match(pageReaderSource,/api\.render/);
+assert.match(html,/hsk-a4-papers-v827\.js/);assert.match(nativeCode,/HSKA4Papers\.wrap/);assert.match(pageReaderSource,/api\.render/);
 console.log("PASS: all 82 A4 manifests, 1242 pages, logical-to-local PDF mappings and out-of-range guards");
 
 

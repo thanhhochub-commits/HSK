@@ -5,7 +5,7 @@ import {existsSync} from "node:fs";
 import path from "node:path";
 import {chromium} from "playwright-core";
 const root=path.resolve("dist");
-const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png"};
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".json":"application/json"};
 const server=createServer(async(req,res)=>{try{const url=new URL(req.url,"http://127.0.0.1");const file=path.resolve(root,"."+ (url.pathname==="/"?"/index.html":url.pathname));if(!file.startsWith(root+path.sep))throw Error("invalid path");const data=await readFile(file);res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"application/octet-stream"});res.end(data);}catch{res.writeHead(404);res.end();}});
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const base="http://127.0.0.1:"+server.address().port;
@@ -130,7 +130,7 @@ try{
   await p.close();console.log("PASS V8.11 sidebar and removed tutor",width);
  }
 
- // Exercise the actual HTML reader and advanced room with original synthetic fixtures.
+ // Exercise the inline advanced question room without publishing draft exam data.
  for(const width of [1366,390]){
   const p=await browser.newPage({viewport:{width,height:768}});
   await p.route(base+"/__advanced_render_test",r=>r.fulfill({contentType:"text/html",body:'<!doctype html><html><head><link rel="stylesheet" href="/styles-hsk-exams-v6.css"></head><body><div class="app-shell"><div class="container" id="testRoot"></div></div></body></html>'}));
@@ -138,20 +138,25 @@ try{
   for(const name of ["hsk-fixed-exam-data-v6.js","hsk-a4-papers-v827.js","hsk-exam-html-v829.js","hsk-exam-reader-html-v829.js","hsk-advanced-room-v75.js"])await p.addScriptTag({path:path.join(root,name)});
   await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:404,body:""}));
   const fixture=await p.evaluate(()=>{const code="H79-01",spec=window.HSKA4Papers.papers[code],r=window.HSKAdvancedRoom;r.start(window.HSKFixedExamData.advancedPapers[0],7,"mock");document.querySelector("#testRoot").innerHTML=r.render();r.mount();return {format:"hsk-html-v1",code,source:"Original synthetic test",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"测试 "+(i+1)}]}))};});
-  await p.locator("[data-reader-retry]").waitFor({state:"visible"});
-  assert.equal(await p.locator("[data-html-file], [data-advanced-file]").count(),0);
-  assert.equal(await p.locator(".exam-reader-scroll").isVisible(),false);
-  assert.equal(await p.locator("[data-page-reader] canvas,[data-page-reader] svg").count(),0);
+  const group=p.locator("#advancedQuestionContent");
+  const retry=p.locator("[data-advanced-retry]");
+  await group.getByText(/chưa có nội dung HTML/).waitFor();
+  assert.equal(await p.locator('[data-advanced-choice="T"]').isDisabled(),true);
+  assert.equal(await p.locator(".exam-advanced-shell canvas, .exam-advanced-shell iframe, .exam-advanced-shell input[type=file]").count(),0);
   await p.unroute("**/exam-content/H79-01.json");
   await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
-  await p.locator("[data-reader-retry]").click();
-  await p.locator("[data-html-sheet] article").waitFor({state:"visible"});
-  await p.locator('[data-reader-step="1"]').click();
-  await p.waitForFunction(()=>document.querySelector(".exam-html-question")?.textContent==="测试 2");
-  await p.evaluate(()=>window.__sheet=document.querySelector("[data-html-sheet] article"));
+  await retry.click();
+  await group.getByText("测试 1",{exact:true}).waitFor();
+  await p.locator('[data-advanced-choice="T"]').click();
+  assert.equal(await p.locator("#advancedCount").textContent(),"1/98");
   await p.locator('[data-advanced-question="54"]').click();
-  assert.ok(await p.evaluate(()=>window.__sheet===document.querySelector("[data-html-sheet] article")));
+  await group.getByText(/Nội dung chung|Nội dung câu 54/).waitFor();
+  assert.equal(await group.getAttribute("data-question"),"54");
   assert.match(await p.locator("#advancedQuestionTitle").textContent(),/Câu 54/);
+  p.once("dialog",dialog=>dialog.accept());
+  await p.locator("[data-advanced-finish]").click();
+  await p.locator("#advancedResult").getByRole("heading",{name:"Đối chiếu câu sai"}).waitFor();
+  assert.equal(await p.locator("#advancedResult a").count(),0);
   await p.close();
  }
  for(const [width,height] of [[1366,768],[390,844]]){
@@ -399,6 +404,7 @@ try{
   assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();const allExamCount=await page.locator(".exam-card").count();await page.locator('[data-action="duckExamFilter"][data-value="done"]').click();assert.equal(await page.locator(".exam-card").count(),0);await page.locator('[data-action="duckExamFilter"][data-value="all"]').click();assert.equal(await page.locator(".exam-card").count(),allExamCount);assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Có đáp án"}).count(),12);
+  await page.route("**/exam-content/H10901.json",route=>route.fulfill({status:404,body:""}));
   await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await page.locator(".exam-native-shell").waitFor();await inspect("exam-native-unloaded");
   assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
   assert.equal(await page.locator('[data-action="examPick"]').first().isDisabled(),true);
@@ -415,6 +421,7 @@ try{
   await page.locator("[data-reader-retry]").waitFor({state:"visible"});
   assert.equal(await page.locator(".exam-reader-scroll").isVisible(),false);
   // Synthetic content is served by the same automatic HTTP path used in production.
+  await page.unroute("**/exam-content/"+webFixture.code+".json");
   await page.route("**/exam-content/"+webFixture.code+".json",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(webFixture)}));
   await page.locator("[data-reader-retry]").click();
   await page.locator("[data-html-sheet] article").waitFor({state:"visible"});
@@ -460,7 +467,8 @@ try{
     await inspect("exam-mapped-"+level);
     await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   }
-  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),98);await page.locator("[data-reader-retry]").waitFor({timeout:75000});assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);assert.equal(await page.locator('[data-advanced-external], [data-advanced-preview], #advancedExternalLink, #advancedDriveView').count(),0);await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);await page.locator('[data-advanced-qnav="-1"]').click();assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
+  await page.route("**/exam-content/H79-01.json",route=>route.fulfill({status:404,body:""}));
+  await page.locator('.exam-levels [data-id="7"]').click();await page.locator('[data-action="advancedStart"]').first().click();await page.locator(".exam-advanced-shell").waitFor();assert.equal(await page.locator("#advancedNumbers button").count(),98);await page.locator("#advancedQuestionContent").getByText(/chưa có nội dung HTML/).waitFor();assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);assert.equal(await page.locator('[data-advanced-external], [data-advanced-preview], #advancedExternalLink, #advancedDriveView').count(),0);await page.locator('[data-advanced-qnav="1"]').click();assert.match(await page.locator("#advancedQuestionTitle").textContent(),/Câu 2/);await page.locator('[data-advanced-qnav="-1"]').click();assert.equal(await page.locator('[data-advanced-choice="T"]').isDisabled(),true);await inspect("exam-advanced");await page.locator('[data-action="advancedExit"]').click();
   if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
   else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
   assert.deepEqual(errors,[]);

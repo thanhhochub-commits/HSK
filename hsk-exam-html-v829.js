@@ -172,7 +172,8 @@ function renderGroup(pack,first,last,q){
  for(let n=first;n<=last;n++){
   const a=render(pack,n);
   a.classList.add("exam-group-fragment");
-  a.querySelectorAll("footer,.exam-flow-source").forEach(x=>x.remove());
+  a.querySelectorAll("footer").forEach(x=>x.remove());
+  a.querySelectorAll(".exam-flow-source").forEach(x=>{if(/^\s*(?:H(?:[1-6]\d{4}|79-0[1-5])\s*[-–]\s*)?\d{1,3}\s*$/i.test(x.textContent))x.remove();});
   group.append(a);
  }
  const rows=Array.from(group.querySelectorAll("p,h3"));
@@ -193,7 +194,7 @@ function choiceTexts(container,q,labels){
   if(i>start&&questionNumber(line)!==null)break;
   if(i===start)line=line.replace(/^(?:第\s*\d{1,3}\s*题|\d{1,3}\s*[.．、)）])\s*/,"");
   const m=line.match(/^([A-G])(?:[.．、:：)\s]+|(?=[\u3400-\u9fff]))(.+)$/u);
-  if(!m)continue;
+  if(!m){if(result.length&&result.length<labels.length)return null;continue;}
   if(m[1]!==labels[result.length]||/[ \u3000][A-G][.．、:：)]/.test(m[2]))return null;
   result.push(m[2].trim());
  }

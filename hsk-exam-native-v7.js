@@ -724,7 +724,7 @@ function setStatus(s){
  if(status)status.textContent=documentReady&&s.audio?(mappedBook(s.code)?"Nội dung đề và bài nghe đã sẵn sàng.":"Bài thi đã sẵn sàng."):Object.values(s.pending).some(Boolean)?"Đang tải bài thi…":Object.values(s.errors).filter(Boolean).join(" · ")||"Bài thi chưa tải được. Hãy thử lại hoặc nạp nội dung hợp lệ.";
  const details=el.querySelector(".exam-source-details");if(details)details.open=!(documentReady&&s.audio);
  const audio=el.querySelector("#examNativeAudio");if(audio&&s.audio&&audio.getAttribute("src")!==s.audio)audio.src=s.audio;
- const p=el.querySelector(".exam-file-pdf");if(p)p.textContent=hasWeb(s.code)?"Nội dung web: đã nạp":s.pdf?(s.prepared?"PDF A4 riêng: đã xác thực":"Nội dung đề A4: sẵn sàng"):"Nội dung đề: chưa tải";
+ const p=el.querySelector(".exam-file-pdf");if(p)p.textContent=hasWeb(s.code)?"Nội dung web: đã nạp":"Nội dung đề: chưa tải";
  const a=el.querySelector(".exam-file-audio");if(a)a.textContent=s.audio?(mappedBook(s.code)?"MP3: đã nạp":"MP3: đã xác thực"):"MP3: chưa nạp";
 }
 // Native question display reuses the existing coordinate maps and the exact
@@ -736,7 +736,8 @@ async function mountQuestion(code,el){
  const api=window.HSKExamHTML,n=Number(paper.dataset.question);
  if(!api?.region||!Number.isInteger(n)||n<1)return;
  slot.dataset.state="loading";
- room.classList.remove("exam-question-mode","exam-question-source-open");
+ room.classList.add("exam-question-mode");room.classList.remove("exam-question-source-open");
+ slot.textContent="Đang tải câu hỏi…";
  try{
   const pack=await api.get(code);
   if(!pack)throw Error("No source pack");
@@ -772,13 +773,16 @@ async function mountQuestion(code,el){
    });
   }
   slot.replaceChildren(...content,source,toggle);
+  if(!optionNodes.length){const values=api.choiceTexts?.(slot,n,buttons.map(b=>b.dataset.value));if(values){buttons.forEach((b,i)=>{const t=document.createElement("span");t.className="exam-choice-text";t.lang="zh-Hans";t.textContent=values[i];b.append(t);});paper.classList.add("exam-question-has-options");}}
   optionNodes.forEach((nodes,i)=>{const wrap=document.createElement("span");wrap.className="exam-question-choice-content";wrap.append(...nodes);buttons[i].append(wrap);});
   if(optionNodes.length)paper.classList.add("exam-question-has-options");
   slot.dataset.state="ready";room.classList.add("exam-question-mode");
  }catch(e){
   if(!paper.isConnected)return;
   slot.dataset.state="fallback";
-  slot.textContent="Nội dung câu này cần đối chiếu với phần đề gốc hiển thị bên cạnh.";
+  room.classList.remove("exam-question-mode");
+  slot.textContent="Câu này chưa có bản ghép riêng đủ tin cậy. Nội dung web liên quan được hiển thị trong khung đọc; không thay thế bằng ảnh hoặc PDF.";
+  slot.classList.add("exam-question-notice");
  }
 }
 function refreshAnswers(code,onReady){

@@ -321,3 +321,156 @@
 .app-shell .exam-question-content .exam-flow-question,.app-shell .exam-question-content .exam-flow-option,.app-shell .exam-choice-text{font-weight:600;color:var(--duck-text,#49252d)}
 .app-shell .exam-question-content .exam-flow-pinyin,.app-shell .exam-question-choice-content .exam-flow-pinyin{font-family:var(--hsk-pinyin-font,sans-serif);font-weight:400;color:#76645d}
 .app-shell .exam-question-content .exam-flow-short,.app-shell .exam-question-choice-content .exam-flow-short{font-size:1.1em;font-weight:650;color:var(--duck-text,#49252d)}
+
+/* Exam workspace: shared lesson typography, balanced panels and compact navigation. */
+.app-shell .exam-native-shell{
+ --exam-border:#e9e0d4;
+ --exam-accent:#7b1732;
+ --exam-muted:#6d5b55;
+ --exam-soft:#f8f0ed;
+ max-width:1260px;
+ font-family:var(--hsk-ui-font);
+}
+.app-shell .exam-question-mode .exam-independent-answers{
+ grid-template-columns:minmax(0,1fr) minmax(270px, .34fr);
+ gap:20px;
+ align-items:start;
+}
+.app-shell .exam-question-mode .exam-native-paper,
+.app-shell .exam-question-mode .exam-native-nav{
+ border:1px solid var(--exam-border);
+ border-radius:18px;
+ background:#fff;
+ box-shadow:0 4px 20px #49252d06;
+ margin:0;
+ min-width:0;
+}
+.app-shell .exam-question-mode .exam-native-paper{padding:clamp(22px,2.6vw,32px)}
+.app-shell .exam-native-paper .exam-card-top{gap:12px;align-items:center}
+.app-shell .exam-native-paper .exam-native-label{
+ display:inline-flex;align-items:center;min-height:33px;padding:7px 11px;
+ border-radius:9px;font-size:12px;letter-spacing:.02em;font-weight:750;
+ background:#f7f0e4;color:#79511e;
+}
+.app-shell .exam-native-paper .exam-clock{
+ border:1px solid #ead9d7;background:#f9efef;min-width:76px;text-align:center;
+ border-radius:10px;padding:7px 12px;color:var(--exam-accent);font-size:18px;
+}
+.app-shell .exam-native-paper .exam-question-progress{margin:16px 0 22px}
+.app-shell .exam-native-paper .exam-question-progress .bar{height:5px;background:#eee4da;border-radius:99px}
+.app-shell .exam-question-mode .exam-native-paper h2{
+ font-family:var(--hsk-ui-font);font-size:clamp(24px,2.2vw,30px);font-weight:800;
+ line-height:1.35;margin:0 0 6px;color:var(--exam-accent);letter-spacing:normal;
+}
+.app-shell .exam-native-paper .exam-instruction{font-size:14px;line-height:1.65;color:var(--exam-muted);margin:0 0 18px}
+.app-shell .exam-native-paper .exam-question-content:empty{display:none;margin:0;padding:0;border:0}
+.app-shell .exam-native-paper .exam-question-content[data-state="ready"]:not(:empty){
+ margin:0 0 18px;padding:16px 18px;background:#fdfbf8;
+ border:1px solid var(--exam-border);border-radius:12px;
+}
+.app-shell .exam-native-paper .exam-question-content:has(img){background:#fff}
+.app-shell .exam-native-paper .exam-question-region{
+ border:0;padding:0;margin:0;min-width:0;
+}
+.app-shell .exam-native-paper .exam-question-region+.exam-question-region{margin-top:12px;padding-top:12px;border-top:1px solid var(--exam-border)}
+.app-shell .exam-native-paper :is(.exam-question-content,.exam-question-choice-content,.exam-choice-text){
+ font-family:var(--hsk-han-font);font-size:18px;font-weight:600;line-height:1.7;
+ color:var(--duck-text,#49252d);letter-spacing:normal;overflow-wrap:anywhere;
+}
+.app-shell .exam-native-paper :is(.exam-question-content,.exam-question-choice-content) .exam-flow-line{
+ font-size:1em;font-weight:600;line-height:1.7!important;margin:.4em 0;color:inherit;
+}
+.app-shell .exam-native-paper :is(.exam-question-content,.exam-question-choice-content) .exam-flow-pinyin{
+ font-family:var(--hsk-pinyin-font);font-size:14px;font-weight:400;line-height:1.5!important;color:var(--exam-muted);
+}
+.app-shell .exam-native-paper .exam-question-content h3.exam-flow-line{font-size:1.05em!important}
+.app-shell .exam-native-paper .exam-question-credit,
+.app-shell .exam-native-paper .exam-flow-source{display:none!important}
+.app-shell .exam-native-paper .exam-question-content .exam-flow-image{margin:9px auto}
+.app-shell .exam-native-paper .exam-question-content .exam-flow-image img{max-height:250px}
+.app-shell .exam-native-paper .exam-native-options{gap:10px;margin:0 0 16px}
+.app-shell .exam-native-paper .exam-native-option{
+ min-height:62px;gap:12px;padding:12px 15px;border:1px solid #e2d8cb;
+ border-radius:12px;background:#fff;box-shadow:none;transition:background .15s,border-color .15s;
+}
+.app-shell .exam-native-paper .exam-native-option:not(:disabled):hover{background:#fdf7f5;border-color:#c899a5}
+.app-shell .exam-native-paper .exam-choice-label{
+ display:grid;place-items:center;flex:none;min-width:34px;height:34px;
+ padding:0 8px;border:1px solid #e8ddd2;border-radius:9px;background:#f7f3ee;
+ font-family:var(--hsk-ui-font);font-size:14px;font-weight:750;color:#6d5048;
+}
+.app-shell .exam-native-paper .exam-choice-text{flex:1;text-align:left}
+.app-shell .exam-native-paper .exam-native-option[aria-pressed="true"] .exam-choice-label{
+ background:var(--exam-accent);border-color:var(--exam-accent);color:#fff;
+}
+.app-shell .exam-native-paper .exam-native-option[aria-pressed="true"]:not(.correct):not(.wrong){
+ background:#faf0f2;border-color:var(--exam-accent);box-shadow:inset 0 0 0 1px var(--exam-accent);
+}
+.app-shell .exam-native-paper .exam-native-option.correct .exam-choice-label{background:#e0f3e5;color:#1e6043;border-color:#8db49a}
+.app-shell .exam-native-paper .exam-native-option.wrong .exam-choice-label{background:#fff0eb;color:#974e3d;border-color:#d99381}
+.app-shell .exam-question-has-options:not(.exam-question-image-options) .exam-native-option,
+.app-shell .exam-has-choice-text .exam-native-option{flex-direction:row;align-items:center;justify-content:flex-start}
+.app-shell .exam-question-has-options:not(.exam-question-image-options) .exam-native-option::after,
+.app-shell .exam-has-choice-text .exam-native-option::after{
+ content:"";width:17px;height:17px;flex:none;border:1.5px solid #cfbfbb;border-radius:50%;margin-left:auto;
+}
+.app-shell .exam-question-has-options:not(.exam-question-image-options) .exam-native-option[aria-pressed="true"]::after,
+.app-shell .exam-has-choice-text .exam-native-option[aria-pressed="true"]::after{border:5px solid var(--exam-accent);background:#fff}
+.app-shell .exam-native-paper .exam-native-options.boolean .exam-choice-label{background:none;border:0;height:auto;min-width:0}
+.app-shell .exam-native-paper .exam-native-options.boolean .exam-native-option[aria-pressed="true"] .exam-choice-label{color:var(--exam-accent)}
+.app-shell .exam-question-image-options .exam-native-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.app-shell .exam-question-image-options .exam-native-option{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}
+.app-shell .exam-question-image-options .exam-native-option .exam-choice-label{align-self:flex-start}
+.app-shell .exam-question-image-options .exam-question-choice-content img{max-height:200px}
+.app-shell .exam-question-image-options .exam-question-choice-content .exam-flow-image-strips img{max-height:none}
+.app-shell .exam-native-paper .exam-native-actions{
+ display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+ padding-top:16px;margin-top:16px;border-top:1px solid var(--exam-border);
+}
+.app-shell .exam-native-paper .exam-native-actions .btn{min-height:44px;border-radius:10px;font-weight:700}
+.app-shell .exam-native-paper .exam-native-actions [data-action=finishExam],
+.app-shell .exam-native-paper .exam-native-actions [data-advanced-finish]{margin-left:auto;min-width:98px}
+.app-shell .exam-question-mode .exam-native-nav{
+ display:flex;flex-direction:column;gap:12px;padding:18px;
+ position:sticky;top:90px;max-height:calc(100dvh - 112px);overflow:hidden;
+}
+.app-shell .exam-native-nav-head h2{font-size:17px;font-weight:750;line-height:1.4;margin:0;color:var(--exam-accent)}
+.app-shell .exam-native-nav-head strong{font-size:12px;border-radius:7px;padding:5px 8px;background:var(--exam-soft);font-variant-numeric:tabular-nums}
+.app-shell .exam-native-nav>.bar{margin:0;height:5px;flex:none}
+.app-shell .exam-native-nav-scroll{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d9c7c3 transparent;padding-right:3px}
+.app-shell .exam-native-nav-scroll h3{font-size:12px;font-weight:750;margin:12px 0 8px;color:#705247}
+.app-shell .exam-native-nav-scroll h3:first-child{margin-top:0}
+.app-shell .exam-native-nav .exam-number-grid{gap:7px}
+.app-shell .exam-native-nav .exam-number{
+ min-height:36px;border:1px solid #e2d8cb;border-radius:9px;background:#fff;
+ font-size:13px;font-variant-numeric:tabular-nums;font-weight:700;
+}
+.app-shell .exam-native-nav .exam-number.filled{background:#f8e5e9;border-color:#d7a5b2;color:var(--exam-accent)}
+.app-shell .exam-native-nav .exam-number.current{background:var(--exam-accent);color:#fff;border-color:var(--exam-accent)}
+.app-shell .exam-native-nav .exam-number:not(.current):hover{border-color:var(--exam-accent);background:#fcf4f5}
+.app-shell .exam-native-nav .exam-native-legend{gap:8px;margin:0;padding:10px 0 0;border-top:1px solid var(--exam-border);font-size:10px}
+.app-shell .exam-native-nav .exam-actions{margin:0;display:flex;gap:8px;flex-wrap:wrap}
+.app-shell .exam-native-nav .exam-actions .btn{min-height:38px;flex:1;white-space:normal;border-radius:9px}
+.app-shell .exam-native-audio{padding:12px 18px;border:1px solid var(--exam-border);border-radius:14px;background:#fff;margin-bottom:12px}
+.app-shell .exam-native-audio-title strong{font-size:15px;font-weight:750;color:var(--exam-accent)}
+.app-shell .exam-native-audio-title small{font-size:12px;color:var(--exam-muted)}
+.app-shell .exam-native-shell .exam-source-details[hidden]{display:none!important}
+@media(max-width:900px){
+ .app-shell .exam-question-mode .exam-independent-answers{grid-template-columns:minmax(0,1fr);gap:14px}
+ .app-shell .exam-question-mode .exam-native-nav{position:static;max-height:420px;padding:16px}
+ .app-shell .exam-native-nav .exam-number-grid{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
+ .app-shell .exam-question-mode .exam-native-paper{padding:18px}
+}
+@media(max-width:480px){
+ .app-shell .exam-question-mode .exam-native-paper{padding:15px;border-radius:14px}
+ .app-shell .exam-native-paper :is(.exam-question-content,.exam-question-choice-content,.exam-choice-text){font-size:17px}
+ .app-shell .exam-native-paper .exam-question-content[data-state="ready"]:not(:empty){padding:13px}
+ .app-shell .exam-native-paper .exam-native-option{min-height:55px;padding:10px 12px}
+ .app-shell .exam-native-paper .exam-native-actions{display:grid;grid-template-columns:1fr 1fr}
+ .app-shell .exam-native-paper .exam-native-actions [data-action=finishExam],
+ .app-shell .exam-native-paper .exam-native-actions [data-advanced-finish]{grid-column:1/-1;margin:0;width:100%}
+ .app-shell .exam-question-mode .exam-native-nav{max-height:380px}
+ .app-shell .exam-question-image-options .exam-native-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .exam-question-image-options .exam-question-choice-content img{max-height:140px}
+}
+@media(prefers-reduced-motion:reduce){.app-shell .exam-native-paper .exam-native-option{transition:none}}

@@ -721,8 +721,8 @@ async function accept(s,kind,bytes){
 function setStatus(s){
  const el=visible(s.code);if(!el)return;
  const status=el.querySelector(".exam-source-status"),documentReady=hasWeb(s.code);
- if(status)status.textContent=documentReady?"Nội dung đề đã sẵn sàng.":Object.values(s.pending).some(Boolean)?"Đang tải bài thi…":Object.values(s.errors).filter(Boolean).join(" · ")||"Bài thi chưa tải được. Hãy thử lại hoặc nạp nội dung hợp lệ.";
- const details=el.querySelector(".exam-source-details");if(details)details.open=!documentReady||!!s.audioFailed;
+ if(status)status.textContent=documentReady?"Nội dung đề đã sẵn sàng.":Object.values(s.pending).some(Boolean)?"Đang tải bài thi…":Object.values(s.errors).filter(Boolean).join(" · ")||"Đang tải nội dung câu hỏi…";
+ const details=el.querySelector(".exam-source-details");if(details){details.open=!documentReady||!!s.audioFailed;details.hidden=documentReady&&!s.audioFailed;}
  const audio=el.querySelector("#examNativeAudio");if(audio&&s.audio&&audio.getAttribute("src")!==s.audio)audio.src=s.audio;
  const p=el.querySelector(".exam-file-pdf");if(p)p.textContent=hasWeb(s.code)?"Nội dung web: đã nạp":"Nội dung đề: chưa tải";
  const a=el.querySelector(".exam-file-audio");if(a&&!s.audioFailed&&!a.textContent)a.textContent="Bấm phát để nghe.";
@@ -743,11 +743,14 @@ async function mountQuestion(code,el,onReady){
   if(!paper.isConnected)return;
   const content=q.prompt,optionNodes=q.choices,buttons=Array.from(paper.querySelectorAll("[data-action=examPick]"));
   if((!content.length&&!optionNodes.length)||(optionNodes.length&&optionNodes.length!==buttons.length))throw Error("Incomplete question mapping");
-  const source=document.createElement("small");source.className="exam-question-credit";source.textContent=q.source;
-  slot.replaceChildren(...content,source);
+  slot.replaceChildren(...content);
+  slot.querySelectorAll(".exam-flow-source,.exam-question-credit").forEach(node=>node.remove());
   if(!optionNodes.length){const values=api.choiceTexts?.(slot,n,buttons.map(b=>b.dataset.value),true);if(values){buttons.forEach((b,i)=>{const t=document.createElement("span");t.className="exam-choice-text";t.lang="zh-Hans";t.textContent=values[i];b.append(t);});paper.classList.add("exam-question-has-options");}}
   optionNodes.forEach((nodes,i)=>{const wrap=document.createElement("span");wrap.className="exam-question-choice-content";wrap.append(...nodes);buttons[i].append(wrap);});
   if(optionNodes.length)paper.classList.add("exam-question-has-options");
+  for(const region of slot.querySelectorAll(".exam-question-region"))if(!region.textContent.trim()&&!region.querySelector("img,table"))region.remove();
+  if(!slot.textContent.trim()&&!slot.querySelector("img,table"))slot.replaceChildren();
+  paper.classList.toggle("exam-question-image-options",!!paper.querySelector(".exam-native-option img"));
   slot.dataset.state="ready";
  }catch(e){
   if(!paper.isConnected)return;
@@ -803,8 +806,8 @@ function mount(code,onReady){
   const status=el.querySelector(".exam-file-audio");
   const setAudioStatus=message=>{if(status)status.textContent=message;};
   setAudioStatus("Bấm phát để nghe.");
-  audio.addEventListener("playing",()=>{s.audioFailed=false;setAudioStatus("Đang phát bài nghe.");});
-  audio.addEventListener("error",()=>{s.audioFailed=true;setAudioStatus("Chưa tải được bài nghe. Bấm Tải lại âm thanh.");const details=el.querySelector(".exam-source-details");if(details)details.open=true;});
+  audio.addEventListener("playing",()=>{s.audioFailed=false;setAudioStatus("Đang phát bài nghe.");setStatus(s);});
+  audio.addEventListener("error",()=>{s.audioFailed=true;setAudioStatus("Chưa tải được bài nghe. Bấm Tải lại âm thanh.");const details=el.querySelector(".exam-source-details");if(details){details.hidden=false;details.open=true;}});
   const retry=el.querySelector("[data-audio-retry]");
   if(retry)retry.onclick=()=>{s.audioFailed=false;audio.load();setAudioStatus("Đang tải lại bài nghe…");audio.play().catch(()=>{});};
  }

@@ -278,13 +278,12 @@ function renderGroup(pack,first,last,q){
   const a=render(pack,n);
   a.classList.add("exam-group-fragment");
   a.querySelectorAll("footer").forEach(x=>x.remove());
-  a.querySelectorAll(".exam-flow-source").forEach(x=>{if(/^\s*(?:H(?:[1-6]\d{4}|79-0[1-5])\s*[-–]\s*)?\d{1,3}\s*$/i.test(x.textContent))x.remove();});
+  a.querySelectorAll(".exam-flow-source").forEach(x=>x.remove());
   group.append(a);
  }
  const rows=Array.from(group.querySelectorAll("p,h3"));
  const matches=rows.filter(e=>questionNumber(e.textContent)===q);
  if(matches.length===1){matches[0].classList.add("exam-current-source-line");matches[0].setAttribute("aria-current","true");}
- const credit=node("small",pack.source);credit.className="exam-question-credit";credit.lang="vi";group.append(credit);
  return group;
 }
 // Only promote choices to buttons when their labels and order are unambiguous.

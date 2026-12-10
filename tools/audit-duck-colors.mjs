@@ -421,10 +421,10 @@ try{
   await page.locator("[data-question-retry]").waitFor({state:"visible"});
   await page.unroute("**/exam-content/questions/"+code+".json");
   await page.locator("[data-question-retry]").click();
-  await page.locator('[data-question-content][data-state="ready"]').waitFor();
+  await page.locator('[data-question-content][data-state="ready"]').waitFor({state:"attached"});
   assert.equal(await page.locator('[data-action="examPick"]').first().isEnabled(),true);
   await page.locator('[data-action="examJump"][data-id="20"]').click();
-  await page.locator('[data-question-content][data-state="ready"]').waitFor();
+  await page.locator('[data-question-content][data-state="ready"]').waitFor({state:"attached"});
   assert.ok(await page.locator("[data-question-content] img").count()>0);
   const badContent=await page.locator("[data-question-content]").evaluate(el=>[...el.querySelectorAll("*")].some(node=>["absolute","fixed"].includes(getComputedStyle(node).position)));
   assert.equal(badContent,false);
@@ -461,7 +461,7 @@ try{
     assert.equal(await page.locator(".exam-native-nav .exam-number").count(),total);
     assert.equal(await page.locator("[data-page-reader]").count(),0);
     await page.locator(".exam-number").last().click();
-    assert.equal(await page.locator("#examText").count(),1);await page.locator('[data-question-content][data-state="ready"]').waitFor();assert.equal(await page.locator("#examText").isEnabled(),true);
+    assert.equal(await page.locator("#examText").count(),1);await page.locator('[data-question-content][data-state="ready"]').waitFor({state:"attached"});assert.equal(await page.locator("#examText").isEnabled(),true);
     await inspect("exam-mapped-"+level);
     await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   }

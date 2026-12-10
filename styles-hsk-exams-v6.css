@@ -313,3 +313,4 @@
 .app-shell .exam-flow-table td .exam-flow-line{margin:.2em 0}
 .app-shell .exam-flow-table td figure{margin:.3em auto}
 .app-shell .exam-flow-source{display:block;font-size:12px;color:#76645d;margin:.5em 0}
+.app-shell .exam-flow-blank{display:inline-block;min-width:2em;text-align:center;white-space:nowrap;text-decoration:underline;text-underline-offset:.2em}

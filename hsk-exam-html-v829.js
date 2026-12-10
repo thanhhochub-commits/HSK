@@ -37,7 +37,7 @@ function textRows(items){
  for(const row of rows)row.items.sort((a,b)=>a.origin[0]-b.origin[0]);
  return rows;
 }
-function flowText(parent,items){
+function flowText(parent,items,rules){
  let previous=null,paragraph=null;
  for(const row of textRows(items)){
   const groups=[];
@@ -64,6 +64,11 @@ function flowText(parent,items){
     const span=node("span",i.text);
     if(i.bold)span.style.fontWeight="700";
     if(i.italic)span.style.fontStyle="italic";
+    const underline=rules.some(r=>r[3]-r[1]<=2&&r[2]-r[0]>=6&&r[1]>=i.origin[1]-.5&&r[1]<=i.origin[1]+i.size*.35&&r[0]<=i.origin[0]+3&&r[2]>=i.origin[0]+Math.min(approxWidth(i)*.75,8));
+    if(underline){
+     span.style.textDecoration="underline";
+     if(/^\s*\d{1,3}\s*$/.test(i.text)){span.className="exam-flow-blank";span.setAttribute("aria-label","Chỗ trống "+i.text.trim());}
+    }
     paragraph.append(span);
    }
    previous={y:row.y,x:group[0].origin[0],pinyin,heading,choice};
@@ -72,7 +77,8 @@ function flowText(parent,items){
 }
 function flowContent(parent,items){
  let words=[],pictures=[];
- const flushWords=()=>{if(words.length){flowText(parent,words);words=[];}};
+ const rules=items.flatMap(i=>i.kind==="rect"?[i.box]:i.kind==="line"&&Math.abs(i.xy[1]-i.xy[3])<2?[[Math.min(i.xy[0],i.xy[2]),Math.min(i.xy[1],i.xy[3]),Math.max(i.xy[0],i.xy[2]),Math.max(i.xy[1],i.xy[3])]]:[]);
+ const flushWords=()=>{if(words.length){flowText(parent,words,rules);words=[];}};
  const flushPictures=()=>{
   if(!pictures.length)return;
   const figure=node("figure");figure.className="exam-flow-image";

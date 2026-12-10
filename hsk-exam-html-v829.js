@@ -191,6 +191,48 @@ async function localCodes(){const d=await db();try{return await new Promise((res
 async function removeLocal(code){if(!validCode(code))throw Error("Mã đề không hợp lệ.");const d=await db();try{await new Promise((res,rej)=>{const t=d.transaction("papers","readwrite");t.objectStore("papers").delete(code);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});mem.delete(code);}finally{d.close();}}
 async function publicCodes(){try{const r=await fetch(new URL("exam-content/approved.json",document.baseURI),{cache:"no-cache",signal:AbortSignal.timeout(5000)});if(!r.ok)return [];const a=await r.json();return Array.isArray(a)?a.map(x=>x.code).filter(validCode):[];}catch{return [];}}
 async function get(code){if(!validCode(code))return null;if(mem.has(code))return mem.get(code);if(pending.has(code))return pending.get(code);const job=(async()=>{try{const saved=await restore(code);if(saved){const p=validate(saved,code);mem.set(code,p);return p;}}catch(e){}try{const r=await fetch(new URL("exam-content/"+code+".json",document.baseURI),{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok||!r.headers.get("content-type")?.includes("json"))return null;const p=validate(await r["json"](),code);mem.set(code,p);return p;}catch(e){return null;}})().finally(()=>pending.delete(code));pending.set(code,job);return job;}
+// Public tests use prepared question records; no IndexedDB or page geometry
+// is required to display the learner's text.
+const quizMem=new Map(),quizPending=new Map();
+async function getQuiz(code){
+ if(!/^H[1-6]\d{4}$/.test(code))return null;
+ if(quizMem.has(code))return quizMem.get(code);
+ if(quizPending.has(code))return quizPending.get(code);
+ const work=(async()=>{
+  try{
+   const response=await fetch(new URL("exam-content/questions/"+code+".json",document.baseURI),{cache:"no-cache",signal:AbortSignal.timeout(15000)});
+   if(!response.ok)return null;
+   const pack=await response.json();
+   const book=window.HSKFixedExamData?.books.find(b=>b.code===code);
+   if(pack.format!=="hsk-question-web-v1"||pack.code!==code||!textOK(pack.source)||!book||!Array.isArray(pack.sections)||!Array.isArray(pack.questions)||pack.questions.length!==book.parts.reduce((a,b)=>a+b,0))return null;
+   const validIds=ids=>Array.isArray(ids)&&ids.every(id=>Number.isInteger(id)&&id>=0&&id<pack.sections.length);
+   if(!pack.questions.every(q=>validIds(q.prompt)&&Array.isArray(q.choices)&&q.choices.every(validIds)&&(q.prompt.length||q.choices.length)))return null;
+   quizMem.set(code,pack);return pack;
+  }catch{return null;}
+ })().finally(()=>quizPending.delete(code));
+ quizPending.set(code,work);return work;
+}
+function hydrate(d){
+ if(!d||!["div","p","h3","span","figure","img","table","tbody","tr","td","small"].includes(d.tag))throw Error("Invalid question content");
+ const el=node(d.tag,d.text);
+ if(d.className)el.className=d.className;
+ if(d.tag==="p"&&d.className?.includes("exam-flow-line")&&!d.className.includes("exam-flow-pinyin")&&(d.children||[]).map(x=>x.text||"").join("").trim().length<=40)el.classList.add("exam-flow-short");
+ if(d.lang==="zh-Hans")el.lang=d.lang;
+ for(const name of ["fontWeight","fontStyle","textDecoration"])if(typeof d.style?.[name]==="string")el.style[name]=d.style[name];
+ if(typeof d.attrs?.["aria-label"]==="string")el.setAttribute("aria-label",d.attrs["aria-label"]);
+ if(d.tag==="img"){
+  if(!/^exam-content\/media\/[a-f0-9]{64}\.(?:png|jpg|webp)$/.test(d.src)||!textOK(d.alt))throw Error("Invalid illustration");
+  el.src=new URL(d.src,document.baseURI).href;el.alt=d.alt;el.decoding="async";
+ }
+ for(const child of d.children||[])el.append(hydrate(child));
+ return el;
+}
+async function webQuestion(code,n){
+ const pack=await getQuiz(code),q=pack?.questions[n-1];
+ if(!q)return null;
+ const render=ids=>ids.map(id=>hydrate(pack.sections[id]));
+ return {prompt:render(q.prompt),choices:q.choices.map(render),source:pack.source};
+}
 function node(tag,value){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e;}
 function imageNode(b){const figure=node("figure"),img=node("img");img.src=b.src;img.alt=b.alt;img.decoding="async";img.style.maxWidth="100%";img.style.height="auto";figure.append(img);return figure;}
 function rubyNode(b){const p=node("p"),r=node("ruby",b.text);r.append(node("rt",b.pinyin));p.append(r);return p;}
@@ -265,5 +307,5 @@ function choiceTexts(container,q,labels,consume=false){
  if(consume&&optionRows.every(row=>!row.querySelector("img,ruby,table"))){for(const row of optionRows)row.remove();}
  return result;
 }
-window.HSKExamHTML=Object.freeze({load,get,render,region,renderGroup,choiceTexts,validate,localCodes,publicCodes,removeLocal,has:code=>mem.has(code)});
+window.HSKExamHTML=Object.freeze({load,get,render,region,renderGroup,choiceTexts,validate,localCodes,publicCodes,removeLocal,webQuestion,hasQuestions:code=>quizMem.has(code),has:code=>mem.has(code)});
 })();

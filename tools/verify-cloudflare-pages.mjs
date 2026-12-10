@@ -253,7 +253,8 @@ for(const [code,spec] of Object.entries(papers)){
 }
 assert.match(html,/hsk-exam-html-v829\.js/);
 assert.doesNotMatch(html,/hsk-exam-pages-v825\.js|hsk-exam-web-v828\.js/);
-assert.match(nativeCode,/for\(const kind of \["audio"\]\)/);
+assert.match(nativeCode,/audio\.preload="none"/);
+assert.match(nativeCode,/api\.webQuestion\(code,n\)/);
 assert.doesNotMatch(duckApp,/data-native-file="pdf"/);
 assert.doesNotMatch(advancedRoomSource,/data-advanced-file="pdf"/);
 console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-page rejection");
@@ -309,6 +310,30 @@ console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-pa
   }
  }
  console.log("PASS: web-flow data preservation",JSON.stringify({packs:entries.length,pages,layouts,images}));
+}
+// Verify every compiled question and media reference in the actual deployment.
+{
+ const manifest=JSON.parse(await fs.readFile(path.join(root,"exam-content","approved.json"),"utf8"));
+ let questions=0,largest=0;const media=new Set();
+ function inspect(n){
+  assert.ok(["div","p","h3","span","figure","img","table","tbody","tr","td","small"].includes(n.tag));
+  assert.ok(!n.style?.position);
+  if(n.tag==="img"){assert.match(n.src,/^exam-content\/media\/[a-f0-9]{64}\.(png|jpg|webp)$/);media.add(n.src);}
+  for(const child of n.children||[])inspect(child);
+ }
+ for(const {code} of manifest.filter(x=>/^H[1-6]\d{4}$/.test(x.code))){
+  const bytes=await fs.readFile(path.join(root,"exam-content","questions",code+".json")),pack=JSON.parse(bytes);
+  const book=fixedBooks.find(b=>b.code===code);
+  assert.equal(pack.code,code);assert.equal(pack.format,"hsk-question-web-v1");
+  assert.equal(pack.questions.length,book.parts.reduce((a,b)=>a+b,0));
+  const validIds=ids=>ids.every(id=>Number.isInteger(id)&&id>=0&&id<pack.sections.length);
+  for(const q of pack.questions){assert.ok(q.prompt.length||q.choices.length);assert.ok(validIds(q.prompt)&&q.choices.every(validIds));questions++;}
+  for(const section of pack.sections)inspect(section);
+  largest=Math.max(largest,bytes.length);
+ }
+ for(const name of media)await fs.access(path.join(root,name));
+ assert.ok(largest<512*1024,"question text too large");
+ console.log("PASS: compiled web questions",questions,"media",media.size,"largest",largest);
 }
 const bulkPage=await fs.readFile(path.join(root,"exam-library-import.html"),"utf8");
 const bulkScript=await fs.readFile(path.join(root,"exam-library-import.js"),"utf8");

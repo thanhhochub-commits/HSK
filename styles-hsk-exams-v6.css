@@ -314,3 +314,10 @@
 .app-shell .exam-flow-table td figure{margin:.3em auto}
 .app-shell .exam-flow-source{display:block;font-size:12px;color:#76645d;margin:.5em 0}
 .app-shell .exam-flow-blank{display:inline-block;min-width:2em;text-align:center;white-space:nowrap;text-decoration:underline;text-underline-offset:.2em}
+
+/* Match the lesson cards: selectable Chinese text, separate pinyin and choices. */
+.app-shell .exam-question-content,.app-shell .exam-question-choice-content,.app-shell .exam-choice-text{font-family:var(--hsk-han-font,"Noto Sans SC","Microsoft YaHei",sans-serif);color:var(--duck-text,#49252d);font-size:clamp(16px,1.2vw,19px);line-height:1.75}
+.app-shell .exam-question-content .exam-flow-line,.app-shell .exam-question-choice-content .exam-flow-line{color:inherit;font-weight:500;line-height:1.75}
+.app-shell .exam-question-content .exam-flow-question,.app-shell .exam-question-content .exam-flow-option,.app-shell .exam-choice-text{font-weight:600;color:var(--duck-text,#49252d)}
+.app-shell .exam-question-content .exam-flow-pinyin,.app-shell .exam-question-choice-content .exam-flow-pinyin{font-family:var(--hsk-pinyin-font,sans-serif);font-weight:400;color:#76645d}
+.app-shell .exam-question-content .exam-flow-short,.app-shell .exam-question-choice-content .exam-flow-short{font-size:1.1em;font-weight:650;color:var(--duck-text,#49252d)}

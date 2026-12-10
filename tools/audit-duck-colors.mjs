@@ -404,7 +404,7 @@ try{
   assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();const allExamCount=await page.locator(".exam-card").count();await page.locator('[data-action="duckExamFilter"][data-value="done"]').click();assert.equal(await page.locator(".exam-card").count(),0);await page.locator('[data-action="duckExamFilter"][data-value="all"]').click();assert.equal(await page.locator(".exam-card").count(),allExamCount);assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Có đáp án"}).count(),12);
-  await page.route("**/exam-content/H10901.json",route=>route.fulfill({status:404,body:""}));
+  await page.route("**/exam-content/questions/H10901.json",route=>route.fulfill({status:404,body:""}));
   await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await page.locator(".exam-native-shell").waitFor();await inspect("exam-native-unloaded");
   assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
   assert.equal(await page.locator('[data-action="examPick"]').first().isDisabled(),true);
@@ -419,7 +419,7 @@ try{
   const code=await page.evaluate(()=>{const code=document.querySelector(".exam-native-shell").dataset.code;window.HSKExamNative.testState(code).audio="data:audio/mpeg;base64,";return code;});
   assert.equal(await page.locator("[data-html-file], [data-native-file], [data-page-reader]").count(),0);
   await page.locator("[data-question-retry]").waitFor({state:"visible"});
-  await page.unroute("**/exam-content/"+code+".json");
+  await page.unroute("**/exam-content/questions/"+code+".json");
   await page.locator("[data-question-retry]").click();
   await page.locator('[data-question-content][data-state="ready"]').waitFor();
   assert.equal(await page.locator('[data-action="examPick"]').first().isEnabled(),true);
@@ -461,7 +461,7 @@ try{
     assert.equal(await page.locator(".exam-native-nav .exam-number").count(),total);
     assert.equal(await page.locator("[data-page-reader]").count(),0);
     await page.locator(".exam-number").last().click();
-    assert.equal(await page.locator("#examText").count(),1);assert.equal(await page.locator("#examText").isDisabled(),true);
+    assert.equal(await page.locator("#examText").count(),1);await page.locator('[data-question-content][data-state="ready"]').waitFor();assert.equal(await page.locator("#examText").isEnabled(),true);
     await inspect("exam-mapped-"+level);
     await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
   }

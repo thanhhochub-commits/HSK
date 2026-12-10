@@ -203,7 +203,9 @@ assert.match(advancedRoomSource,/function setQuestion\([^\n]+refreshAnswers\(\)/
 assert.match(advancedRoomSource,/const group=api\.renderGroup\(pack,g\[2\],g\[3\],q\)/);
 assert.match(advancedRoomSource,/slot\.replaceChildren\(h,group\)/);
 assert.doesNotMatch(advancedRoomSource,/Xem đáp án trong PDF|HSKExamPages\.bind/);
-assert.match(nativeCode,/HSKExamPages\.bind/);
+assert.doesNotMatch(nativeCode,/HSKExamPages\.bind/);
+assert.doesNotMatch(duckApp,/HSKExamPages\.markup/);
+assert.match(nativeCode,/s\.pageReady=slot\?\.dataset\.state==="ready"/);
 console.log("PASS: isolated answer updates, HTML source reader and inline advanced question groups");
 
 assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
@@ -282,7 +284,7 @@ console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-pa
  assert.throws(()=>htmlAPI.validate(invalid,code));
  console.log("PASS: native layout data validation and full-page raster rejection");
 }
-// Every approved real page must keep all native text, figures and rules.
+// Every approved real page must preserve all native text and image assets without positioned content.
 {
  const entries=JSON.parse(await fs.readFile(path.join(root,"exam-content","approved.json"),"utf8"));
  const flatten=n=>[n,...n.children.flatMap(flatten)];
@@ -302,7 +304,7 @@ console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-pa
     assert.equal(chars(all.map(n=>n.textContent).join("")),chars(b.items.filter(x=>x.kind==="text").map(x=>x.text).join("")),entry.code+" source text preservation on "+page.sourcePage);
     const expected=b.items.filter(x=>x.kind==="image"),actual=all.filter(n=>n.tag==="img");images+=expected.length;
     assert.deepEqual(counts(actual.map(n=>n.src+"|"+n.alt)),counts(expected.map(n=>n.src+"|"+n.alt)),entry.code+" image preservation");
-    assert.equal(all.filter(n=>n.attrs["aria-hidden"]==="true").length,b.items.filter(x=>x.kind==="rect"||x.kind==="line").length,entry.code+" rules preservation");
+    assert.ok(all.every(n=>n.style.position!=="absolute"&&n.style.position!=="fixed"&&n.tag!=="canvas"&&n.tag!=="iframe"&&n.tag!=="svg"),entry.code+" must render in normal web flow");
    }
   }
  }

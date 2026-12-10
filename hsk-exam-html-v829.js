@@ -24,82 +24,139 @@ function layoutOK(b){
   return false;
  });
 }
-// Readable web flow: source spans remain text; only existing individual
-// figures and meaningful diagram/table rules retain local coordinates.
+// Source coordinates are used only to associate content, never as CSS positions.
 const approxWidth=i=>Array.from(i.text).reduce((n,c)=>n+(/[\u0000-\u007f]/.test(c)?0.55:1),0)*i.size;
 const sourceCredit=i=>i.kind==="text"&&Math.abs(i.angle)>1&&(/(?:https?:|www\.|[\w-]+\.(?:com|net|org|cn|vn))/i.test(i.text)||i.opacity<0.3);
-function nativeLayout(b){
- const root=node("div");root.className="exam-web-content-flow";
- const credits=b.items.filter(sourceCredit),items=b.items.filter(i=>!sourceCredit(i));
- const font=(e,i,relative)=>Object.assign(e.style,{color:i.color,opacity:i.opacity??1,fontWeight:i.bold?"700":"400",fontStyle:i.italic?"italic":"normal",fontSize:relative});
- const textOnly=items.every(i=>i.kind==="text"&&Math.abs(i.angle)<1);
- if(textOnly){
-  const rows=[];
-  for(const i of items){
-   const last=rows.at(-1);
-   // Keep extraction order for multi-column questions. Start a new line
-   // whenever the baseline changes or the x coordinate resets.
-   if(last&&Math.abs(i.origin[1]-last.y)<=Math.max(2,i.size*.24)&&i.origin[0]>=last.items.at(-1).origin[0]-1){last.items.push(i);}
-   else rows.push({y:i.origin[1],items:[i]});
-  }
-  const footerRows=[];
-  let prev=null;
-  for(const row of rows){
-   const value=row.items.map(i=>i.text).join("");
-   if(row.y>b.height*.92&&/^\s*(?:H(?:[1-6]\d{4}|79-0[1-5])\s*[-–]\s*)?\d{1,3}\s*$/i.test(value)){footerRows.push(value);continue;}
-   const size=Math.max(...row.items.map(i=>i.size));
-   const heading=size>=18&&value.trim().length<35||/^\s*第[一二三四五六七八九十]+部分\s*$/.test(value);
-   const q=/^\s*\d{1,3}\s*[.．、]/.test(value);
-   const line=node(heading?"h3":"p");line.className="exam-flow-line"+(q?" exam-flow-question":"");
-   Object.assign(line.style,{margin:q?"1em 0 .25em":heading?".8em 0 .6em":prev&&row.y-prev.y>size*2.3?".75em 0 .2em":".16em 0",lineHeight:"1.75",whiteSpace:"pre-wrap",overflowWrap:"anywhere"});
-   if(heading)line.style.fontWeight="700";
-   let previous=null;
-   for(const i of row.items){
-    const e=node("span",i.text);
-    font(e,i,heading?"1em":Math.max(.9,Math.min(1.18,i.size/12))+"em");
-    if(previous){const gap=i.origin[0]-previous.origin[0]-approxWidth(previous);if(gap>i.size*.3)e.style.marginInlineStart=Math.min(1.25,gap/i.size*.5)+"em";}
-    line.append(e);previous=i;
-   }
-   root.append(line);prev=row;
-  }
-  for(const value of footerRows){const f=node("small",value);f.className="exam-flow-source";Object.assign(f.style,{display:"block",marginTop:"1em",color:"#666"});root.append(f);}
- }else{
-  // Group intersecting visual elements so labels, sliced illustrations,
-  // answer blanks and tables never become detached from one another.
-  const bounds=i=>i.kind==="text"?[i.origin[0],i.origin[1]-i.size,i.origin[0]+approxWidth(i),i.origin[1]+i.size*.3]:i.kind==="line"?[Math.min(i.xy[0],i.xy[2]),Math.min(i.xy[1],i.xy[3]),Math.max(i.xy[0],i.xy[2]),Math.max(i.xy[1],i.xy[3])]:i.box;
-  const entries=items.map((i,index)=>({i,index,b:bounds(i)})).sort((a,c)=>a.b[1]-c.b[1]||a.index-c.index);
+function textRows(items){
+ const rows=[];
+ for(const item of [...items].sort((a,b)=>a.origin[1]-b.origin[1]||a.origin[0]-b.origin[0])){
+  const row=rows.at(-1);
+  if(row&&Math.abs(item.origin[1]-row.y)<=Math.max(2,item.size*.25))row.items.push(item);
+  else rows.push({y:item.origin[1],items:[item]});
+ }
+ for(const row of rows)row.items.sort((a,b)=>a.origin[0]-b.origin[0]);
+ return rows;
+}
+function flowText(parent,items){
+ let previous=null,paragraph=null;
+ for(const row of textRows(items)){
   const groups=[];
-  for(const e of entries){const g=groups.at(-1);if(g&&e.b[1]<=g.bottom+12){g.entries.push(e);g.bottom=Math.max(g.bottom,e.b[3]);}else groups.push({top:e.b[1],bottom:e.b[3],entries:[e]});}
-  for(const g of groups){
-   if(g.entries.every(e=>e.i.kind==="image")){
-    for(const {i} of g.entries.sort((a,c)=>a.b[0]-c.b[0]||a.index-c.index)){const f=imageNode({src:i.src,alt:i.alt});f.className="exam-flow-image";root.append(f);}
-    continue;
+  for(const item of row.items){
+   const cell=groups.at(-1),last=cell?.at(-1);
+   if(last&&item.origin[0]-last.origin[0]-approxWidth(last)>Math.max(18,item.size*1.6)&&/^[A-G](?:\s|[.．、：:]|(?=[\u3400-\u9fff])|$)/.test(item.text.trim()))groups.push([item]);
+   else if(cell)cell.push(item);
+   else groups.push([item]);
+  }
+  for(const group of groups){
+   const value=group.map(i=>i.text).join(""),trimmed=value.trim();
+   const size=Math.max(...group.map(i=>i.size));
+   const heading=(size>=18&&trimmed.length<35)||/^第[一二三四五六七八九十]+部分$/.test(trimmed);
+   const question=/^\d{1,3}\s*[.．、)）]/.test(trimmed);
+   const choice=/^[A-G](?:\s|[.．、：:]|(?=[\u3400-\u9fff])|$)/.test(trimmed);
+   const pinyin=!/[\u3400-\u9fff]/.test(trimmed)&&/[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/i.test(trimmed)&&!choice;
+   const newParagraph=!paragraph||heading||question||choice||pinyin||previous.pinyin||previous.heading||previous.choice||row.y-previous.y>size*1.9||group[0].origin[0]-previous.x>size*1.4||groups.length>1;
+   if(newParagraph){
+    paragraph=node(heading?"h3":"p");
+    paragraph.className="exam-flow-line"+(question?" exam-flow-question":choice?" exam-flow-option":pinyin?" exam-flow-pinyin":"");
+    parent.append(paragraph);
    }
-   if(g.entries.every(e=>e.i.kind==="text"&&Math.abs(e.i.angle)<1)){
-    root.append(nativeLayout({...b,items:g.entries.sort((a,c)=>a.index-c.index).map(e=>e.i)}));continue;
+   for(const i of group){
+    const span=node("span",i.text);
+    if(i.bold)span.style.fontWeight="700";
+    if(i.italic)span.style.fontStyle="italic";
+    paragraph.append(span);
    }
-   const x0=Math.max(-100,Math.min(...g.entries.map(e=>e.b[0]))-8);
-   const x1=Math.min(b.width+100,Math.max(...g.entries.map(e=>e.b[2]),x0+60)+12);
-   const y0=g.top-5,y1=Math.max(g.bottom+5,y0+16),w=Math.max(60,x1-x0),h=y1-y0;
-   const wrap=node("div");wrap.className="exam-flow-figure-scroll";Object.assign(wrap.style,{overflowX:"auto",margin:".25em 0 .6em",maxWidth:"100%"});
-   const p=node("div");p.className="exam-native-html-layout exam-flow-figure";Object.assign(p.style,{aspectRatio:w+"/"+h,position:"relative",containerType:"inline-size",width:"100%",minWidth:(w*1.30/16)+"em",background:"#fff"});
-   // Avoid magnifying short labels to the width of an entire viewport.
-   p.style.width="min(100%, "+(w*1.65/16)+"em)";
-   const pct=(v,d)=>100*v/d+"%",cw=v=>100*v/w+"cqw";
-   const position=(e,x,y)=>{e.style.position="absolute";e.style.left=pct(x-x0,w);e.style.top=pct(y-y0,h);};
-   const box=(e,a)=>{position(e,a[0],a[1]);e.style.width=pct(a[2]-a[0],w);e.style.height=pct(a[3]-a[1],h);};
-   for(const {i} of g.entries.sort((a,c)=>a.index-c.index)){
-    let e;
-    if(i.kind==="text"){e=node("span",i.text);position(e,...i.origin);font(e,i,cw(i.size));Object.assign(e.style,{display:"block",lineHeight:"1",whiteSpace:"pre",overflowWrap:"normal",fontFamily:i.family==="serif"?'"Noto Serif CJK SC","SimSun","Songti SC",serif':'"Noto Sans SC","Microsoft YaHei",Arial,sans-serif',transformOrigin:"0 0",transform:"rotate("+i.angle+"deg) translateY(-0.8em)"});}
-    else if(i.kind==="image"){e=node("img");e.src=i.src;e.alt=i.alt;e.decoding="async";box(e,i.box);Object.assign(e.style,{objectFit:"fill",maxWidth:"none",display:"block"});}
-    else if(i.kind==="rect"){e=node("div");e.setAttribute("aria-hidden","true");box(e,i.box);e.style.boxSizing="border-box";e.style.background=i.fill||"transparent";if(i.stroke)e.style.border=cw(i.strokeWidth)+" solid "+i.stroke;}
-    else{e=node("div");e.setAttribute("aria-hidden","true");const [x,y,X,Y]=i.xy;position(e,x,y);Object.assign(e.style,{width:cw(Math.hypot(X-x,Y-y)),height:cw(i.strokeWidth),background:i.stroke,transformOrigin:"0 0",transform:"rotate("+Math.atan2(Y-y,X-x)+"rad)"});}
-    p.append(e);
-   }
-   wrap.append(p);root.append(wrap);
+   previous={y:row.y,x:group[0].origin[0],pinyin,heading,choice};
   }
  }
- for(const i of credits){const f=node("small",i.text);f.className="exam-flow-source";Object.assign(f.style,{display:"block",marginTop:".5em",color:"#666",overflowWrap:"anywhere"});root.append(f);}
+}
+function flowContent(parent,items){
+ let words=[],pictures=[];
+ const flushWords=()=>{if(words.length){flowText(parent,words);words=[];}};
+ const flushPictures=()=>{
+  if(!pictures.length)return;
+  const figure=node("figure");figure.className="exam-flow-image";
+  for(const i of pictures){const img=node("img");img.src=i.src;img.alt=i.alt;img.decoding="async";figure.append(img);}
+  if(pictures.length>1)figure.classList.add("exam-flow-image-strips");
+  parent.append(figure);pictures=[];
+ };
+ for(const i of items){
+  if(i.kind==="text"){flushPictures();words.push(i);}
+  else if(i.kind==="image"){
+   flushWords();
+   const p=pictures.at(-1);
+   if(p&&(Math.abs(i.box[0]-p.box[0])>3||Math.abs(i.box[2]-p.box[2])>3||Math.abs(i.box[1]-p.box[3])>4))flushPictures();
+   pictures.push(i);
+  }
+ }
+ flushWords();flushPictures();
+}
+// Recognize complete rectangular grids as HTML tables. Partial borders from
+// cropped questions are left to the normal question flow.
+function tableGrid(items){
+ const lines=[];
+ for(const i of items){
+  const b=i.kind==="rect"?i.box:i.kind==="line"?[Math.min(i.xy[0],i.xy[2]),Math.min(i.xy[1],i.xy[3]),Math.max(i.xy[0],i.xy[2]),Math.max(i.xy[1],i.xy[3])]:null;
+  if(!b)continue;
+  const [x,y,r,t]=b,w=r-x,h=t-y;
+  if(w<=2&&h>=12)lines.push({axis:"x",at:(x+r)/2,from:y,to:t});
+  if(h<=2&&w>=12)lines.push({axis:"y",at:(y+t)/2,from:x,to:r});
+ }
+ const groups=axis=>{
+  const result=[];
+  for(const line of lines.filter(l=>l.axis===axis).sort((a,b)=>a.at-b.at)){
+   const last=result.at(-1);
+   if(last&&Math.abs(line.at-last.at)<=2)last.parts.push(line);
+   else result.push({at:line.at,parts:[line]});
+  }
+  return result;
+ };
+ const xs=groups("x"),ys=groups("y");
+ if(xs.length<2||ys.length<2||xs.length>12||ys.length>30)return null;
+ const edges=(group,min,max)=>{
+  let end=min,covered=0;
+  for(const s of group.parts.sort((a,b)=>a.from-b.from)){
+   const a=Math.max(min,s.from),b=Math.min(max,s.to);
+   if(b>Math.max(end,a)){covered+=b-Math.max(end,a);end=b;}
+  }
+  return covered>=.75*(max-min);
+ };
+ const x0=xs[0].at,x1=xs.at(-1).at,y0=ys[0].at,y1=ys.at(-1).at;
+ if(x1-x0<65||y1-y0<24||!xs.every(g=>edges(g,y0,y1))||!ys.every(g=>edges(g,x0,x1)))return null;
+ const x=xs.map(g=>g.at),y=ys.map(g=>g.at);
+ const cells=Array.from({length:y.length-1},()=>Array.from({length:x.length-1},()=>[]));
+ const inside=new Set();
+ for(const i of items){
+  const p=i.kind==="text"?[i.origin[0]+Math.min(i.size/2,5),i.origin[1]-i.size*.35]:i.kind==="image"?[(i.box[0]+i.box[2])/2,(i.box[1]+i.box[3])/2]:null;
+  if(!p)continue;
+  const c=x.findIndex((v,j)=>j>0&&p[0]>=x[j-1]&&p[0]<v)-1;
+  const r=y.findIndex((v,j)=>j>0&&p[1]>=y[j-1]&&p[1]<v)-1;
+  if(c>=0&&r>=0){cells[r][c].push(i);inside.add(i);}
+ }
+ if(!inside.size)return null;
+ return {y0,cells,inside};
+}
+function nativeLayout(b){
+ const root=node("div");root.className="exam-web-content-flow";
+ const credits=b.items.filter(sourceCredit);
+ const items=b.items.filter(i=>!sourceCredit(i));
+ const grid=tableGrid(items);
+ if(grid){
+  const outer=items.filter(i=>!grid.inside.has(i));
+  const top=i=>i.kind==="text"?i.origin[1]:i.kind==="image"?i.box[1]:Infinity;
+  flowContent(root,outer.filter(i=>top(i)<grid.y0));
+  const wrap=node("div");wrap.className="exam-flow-table-wrap";
+  const table=node("table");table.className="exam-flow-table";
+  const body=node("tbody");
+  for(const cells of grid.cells){
+   const tr=node("tr");
+   for(const content of cells){const td=node("td");flowContent(td,content);tr.append(td);}
+   body.append(tr);
+  }
+  table.append(body);wrap.append(table);root.append(wrap);
+  flowContent(root,outer.filter(i=>top(i)>=grid.y0));
+ }else flowContent(root,items);
+ for(const i of credits){const f=node("small",i.text);f.className="exam-flow-source";root.append(f);}
  return root;
 }
 
@@ -183,12 +240,12 @@ function renderGroup(pack,first,last,q){
  return group;
 }
 // Only promote choices to buttons when their labels and order are unambiguous.
-function choiceTexts(container,q,labels){
+function choiceTexts(container,q,labels,consume=false){
  if(!Array.isArray(labels)||labels.length<3||!labels.every((x,i)=>x===String.fromCharCode(65+i)))return null;
  const rows=Array.from(container.querySelectorAll("p,h3")).filter(x=>!x.closest(".exam-flow-figure"));
  const anchors=rows.map((x,i)=>questionNumber(x.textContent)===q?i:-1).filter(i=>i>=0);
  if(anchors.length!==1)return null;
- const start=anchors[0],result=[];
+ const start=anchors[0],result=[],optionRows=[];
  for(let i=start;i<rows.length;i++){
   let line=rows[i].textContent.trim();
   if(i>start&&questionNumber(line)!==null)break;
@@ -196,9 +253,11 @@ function choiceTexts(container,q,labels){
   const m=line.match(/^([A-G])(?:[.．、:：)\s]+|(?=[\u3400-\u9fff]))(.+)$/u);
   if(!m){if(result.length&&result.length<labels.length)return null;continue;}
   if(m[1]!==labels[result.length]||/[ \u3000][A-G][.．、:：)]/.test(m[2]))return null;
-  result.push(m[2].trim());
+  result.push(m[2].trim());optionRows.push(rows[i]);
  }
- return result.length===labels.length?result:null;
+ if(result.length!==labels.length)return null;
+ if(consume&&optionRows.every(row=>!row.querySelector("img,ruby,table"))){for(const row of optionRows)row.remove();}
+ return result;
 }
 window.HSKExamHTML=Object.freeze({load,get,render,region,renderGroup,choiceTexts,validate,localCodes,publicCodes,removeLocal,has:code=>mem.has(code)});
 })();

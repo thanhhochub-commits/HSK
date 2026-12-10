@@ -296,3 +296,20 @@
  .app-shell .exam-question-mode .exam-native-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .app-shell .exam-question-mode .exam-native-actions [data-action=finishExam],.app-shell .exam-question-mode .exam-native-actions [data-advanced-finish]{grid-column:1/-1;width:100%;margin:0}
 }
+
+/* Exam content uses the ordinary document flow, with responsive image and table components. */
+.app-shell .exam-web-content-flow{min-width:0;line-height:1.85;overflow-wrap:anywhere}
+.app-shell .exam-web-content-flow .exam-flow-line{font-size:1em;line-height:1.85;margin:.45em 0;white-space:normal;word-break:normal}
+.app-shell .exam-web-content-flow .exam-flow-question{font-weight:600;margin-top:1.15em}
+.app-shell .exam-web-content-flow .exam-flow-option{padding:.35em .6em;border:1px solid #eae2d8;border-radius:8px}
+.app-shell .exam-web-content-flow .exam-flow-pinyin{font-size:.84em;color:#69514b;margin-bottom:.1em}
+.app-shell .exam-web-content-flow h3{font-size:1.12em;margin:1.15em 0 .5em}
+.app-shell .exam-web-content-flow .exam-flow-image{display:flex;flex-direction:column;align-items:center;gap:0;width:fit-content;max-width:100%;margin:.65em auto}
+.app-shell .exam-flow-image img{display:block;width:auto;max-width:100%;height:auto;max-height:320px;object-fit:contain}
+.app-shell .exam-flow-image-strips img{width:100%;max-height:none}
+.app-shell .exam-flow-table-wrap{max-width:100%;overflow-x:auto;margin:.75em 0}
+.app-shell .exam-flow-table{width:100%;border-collapse:collapse;table-layout:auto}
+.app-shell .exam-flow-table td{border:1px solid #dfd5c7;padding:8px;vertical-align:middle;min-width:44px}
+.app-shell .exam-flow-table td .exam-flow-line{margin:.2em 0}
+.app-shell .exam-flow-table td figure{margin:.3em auto}
+.app-shell .exam-flow-source{display:block;font-size:12px;color:#76645d;margin:.5em 0}

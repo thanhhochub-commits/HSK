@@ -375,16 +375,17 @@ try{
   assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
   await page.evaluate(()=>location.hash="exam?library=1");await page.locator(".exam-cards").waitFor();
-  const levels=[102,126,153,164,206,206,148];
+  const levels=[12,12,14,13,14,12,5];
   assert.equal(await page.locator(".exam-levels .btn").count(),7);
   for(let i=0;i<levels.length;i++){
     await page.locator('.exam-levels [data-id="'+(i+1)+'"]').click();
     await page.locator('[data-action="'+(i===6?'advancedStart':'startExam')+'"][data-mode="mock"]').nth(1).click();
     const reader=page.locator(".duck-pdf-reader");await reader.waitFor();
     const code=await reader.getAttribute("data-pdf-code");
-    const first=await page.evaluate(code=>window.HSKExamPDF.startPages[code][0],code);
+    const first=1;const expected=await page.evaluate(code=>window.HSKExamPDF.papers[code],code);
     await page.locator('.duck-pdf-sheet[data-pdf-page="'+first+'"][data-rendered="1"]').waitFor({timeout:30000});
-    assert.equal(await page.locator(".duck-pdf-sheet").count(),levels[i]);
+    assert.equal(await page.locator(".duck-pdf-sheet").count(),expected.pages);
+    assert.equal(await reader.locator("a[download]").getAttribute("href"),expected.url);
     assert.equal(await page.locator(".exam-native-nav").count(),1);
     assert.equal(await page.locator("canvas[data-crop]").count(),0);
     await page.locator("input[data-pdf-page]").fill(String(first+1));await page.locator("[data-pdf-jump]").click();
@@ -396,7 +397,7 @@ try{
     if(i===0||i===6)await inspect("exam-pdf-room-"+(i+1));
     await page.locator(i===6?'[data-action="advancedExit"]':'[data-action="examLibrary"]').first().click();await page.locator(".exam-cards").waitFor();
   }
-  console.log("PASS: original exam rooms, seven PDF sources and persistent scroll after answering",width);
+  console.log("PASS: original exam rooms, independent PDF sources and persistent scroll after answering",width);
   if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
   else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
   assert.deepEqual(errors,[]);

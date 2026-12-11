@@ -216,17 +216,22 @@ assert.match(pdfReader,/streamTextContent/);
 const pdfContext={window:{},Map};
 new (await import("node:vm")).Script(pdfReader).runInNewContext(pdfContext);
 const pdfAPI=pdfContext.window.HSKExamPDF;
-assert.equal(Object.keys(pdfAPI.startPages).length,82);
-for(const b of fixedBooks)assert.ok(pdfAPI.startPages[b.code][0]>0&&pdfAPI.startPages[b.code][0]<=pdfAPI.catalog[b.level-1].pages,b.code);
-for(let n=1;n<=5;n++)assert.ok(pdfAPI.startPages["H79-0"+n][0]>0);
-for(const level of ["1","2","3","4","5","6","7-9"]){
- const file=await fs.readFile(path.join(root,"exam-pdf","HSK_"+level+"_Bai_Tap_Sach.pdf"));
- assert.equal(file.toString("ascii",0,5),"%PDF-");
+const separate=JSON.parse(await fs.readFile(path.join(root,"exam-pdf","manifest.json"),"utf8"));
+assert.equal(Object.keys(pdfAPI.papers).length,82);
+assert.equal(Object.keys(separate).length,82);
+const actualPaths=new Set();
+for(const b of fixedBooks){const p=pdfAPI.papers[b.code];assert.equal(p.number,b.number,b.code);assert.equal(p.level,String(b.level));assert.ok(p.pages>0);}
+for(let n=1;n<=5;n++){const p=pdfAPI.papers["H79-0"+n];assert.equal(p.number,n);assert.equal(p.level,"7-9");}
+for(const [code,p] of Object.entries(separate)){
+ const file=await fs.readFile(path.join(root,p.url));assert.equal(file.toString("ascii",0,5),"%PDF-");
+ assert.equal(pdfAPI.papers[code].url,p.url);assert.equal(pdfAPI.papers[code].pages,p.pages);
+ assert.ok(!actualPaths.has(p.url));actualPaths.add(p.url);
 }
+for(const level of ["1","2","3","4","5","6","7-9"])await assert.rejects(fs.stat(path.join(root,"exam-pdf","HSK_"+level+"_Bai_Tap_Sach.pdf")),{code:"ENOENT"});
 assert.deepEqual(JSON.parse(await fs.readFile(path.join(root,"exam-content","approved.json"),"utf8")),[]);
 await assert.rejects(fs.stat(path.join(root,"exam-content","questions")),{code:"ENOENT"});
 for(const file of ["vendor/pdfjs/pdf.min.mjs","vendor/pdfjs/pdf.worker.min.mjs","vendor/pdfjs/LICENSE"])await fs.access(path.join(root,file));
-console.log("PASS: seven whole-document PDF files, local viewer, no published HTML question packs");
+console.log("PASS: 82 individual PDF files, local viewer, no published HTML question packs");
 
 assert.equal(bookCatalog.filter(b=>b.titleVerified).length,170);assert.equal(bookCatalog.find(b=>b.id==="book-5-18").titleCN,"抽象艺术美不美？");assert.equal(bookCatalog.filter(b=>b.wbStart).length,146);for(const b of bookCatalog){assert.ok(b.pdfStart>=1&&b.pdfEnd>=b.pdfStart&&b.pdfEnd<=b.pdfPages,b.id);if(b.workbook)assert.ok(b.wbStart>=1&&b.wbEnd>=b.wbStart&&b.wbEnd<=b.wbPages,b.id);}const stages=duckApp.slice(duckApp.indexOf("function duckLinkedBody(l)"),duckApp.indexOf("function duckLinkedStep(id,step)"));assert.match(stages,/\["listen",/);assert.match(stages,/n\+'\/6 phần/);assert.doesNotMatch(stages,/duckSourceReader|data-reader-canvas|<iframe/);assert.doesNotMatch(duckApp,/HSKTextbookReader\.mount/);const l3=allChapters.find(l=>l.id==="book-1-3"),p3=lessonScope.window.DUCK_V8.plan(l3,allChapters);assert.equal(l3.words.length,12);assert.equal(l3.grammar.length,3);assert.equal(l3.dialogue.length,9);assert.equal(p3.cloze.length,18);assert.equal(new Set(p3.cloze.map(q=>q[5])).size,3);assert.match(duckApp,/function duckWritingPractice/);console.log("PASS V8.10 native lesson UI, expanded tests, and lesson 3 format coverage");
 

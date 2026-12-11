@@ -7,7 +7,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildExamQuestions } from "./build-exam-questions.mjs";
+import { createHash } from "node:crypto";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
@@ -21,8 +21,18 @@ try { approved=JSON.parse(await fs.readFile(approvedPath,"utf8")); }
 catch(e){if(e.code!=="ENOENT")throw e;}
 if(!Array.isArray(approved)||approved.length>82)throw Error("Invalid approved exam manifest");
 const approvedCodes=new Set();
-// The new library publishes the seven user-authorized, complete PDF files.
-for(const level of ["1","2","3","4","5","6","7-9"])queue.push("exam-pdf/HSK_"+level+"_Bai_Tap_Sach.pdf");
+// Publish exactly one PDF for every named paper; no aggregated level PDFs.
+const paperManifest=JSON.parse(await fs.readFile(path.join(root,"exam-pdf","manifest.json"),"utf8"));
+const paperEntries=Object.entries(paperManifest);
+if(paperEntries.length!==82)throw Error("Expected 82 independent examination PDFs");
+const pdfPaths=new Set();
+for(const [code,paper] of paperEntries){
+ if(!/^H(?:[1-6]\d{4}|79-0[1-5])$/.test(code)||!Number.isInteger(paper.pages)||paper.pages<1||!/^exam-pdf\/papers\/HSK_(?:[1-6]|7-9)_De_\d{2}\.pdf$/.test(paper.url)||pdfPaths.has(paper.url))throw Error("Invalid PDF manifest "+code);
+ const bytes=await fs.readFile(path.join(root,paper.url));
+ if(bytes.subarray(0,5).toString()!=="%PDF-"||createHash("sha256").update(bytes).digest("hex")!==paper.sha256)throw Error("Incorrect PDF bytes "+code);
+ pdfPaths.add(paper.url);queue.push(paper.url);
+}
+queue.push("exam-pdf/manifest.json");
 queue.push("vendor/pdfjs/pdf.min.mjs","vendor/pdfjs/pdf.worker.min.mjs","vendor/pdfjs/LICENSE");
 if(approved.length){
  const vm=await import("node:vm");

@@ -2,575 +2,575 @@
   "H10901": {
     "level": "1",
     "number": 1,
-    "pages": 7,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_1_De_01.pdf",
-    "sha256": "62cd2e6abbff4461d52195a322d65cb2870812e326623afe6a08ef03f7b183ac"
+    "sha256": "b4449d525293010d51402d64ccd3f2442f6279aeb3b5dcdd8768287c182c49dd"
   },
   "H10902": {
     "level": "1",
     "number": 2,
-    "pages": 7,
+    "pages": 8,
     "url": "exam-pdf/papers/HSK_1_De_02.pdf",
-    "sha256": "6466ce1b85d87f50a2c85afe302a75f08f69e3787285b3c1cea0b6b2244db451"
+    "sha256": "5df22b6d459046c0bce30bc64cce1ba7e7366d1fc45c8a570bb1099f286e2ede"
   },
   "H11003": {
     "level": "1",
     "number": 3,
-    "pages": 7,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_1_De_03.pdf",
-    "sha256": "909a5a31a3b81506806a14fc4a4e8ebdfaa1f9006b8951bf81e818f457618039"
+    "sha256": "ca1920d16e6f9526afbf96134c9d15a1a5d392a32e069b038df2f43b240e3ac4"
   },
   "H11004": {
     "level": "1",
     "number": 4,
-    "pages": 7,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_1_De_04.pdf",
-    "sha256": "740eb78350591b6d89f6cb742acc344a42d8c0d310c731377b13d90aac31dbd3"
+    "sha256": "e87ea4b93ab7388e2744ff609e6f39b7a51362a4921107d345e6a0d49558cf47"
   },
   "H11005": {
     "level": "1",
     "number": 5,
-    "pages": 7,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_1_De_05.pdf",
-    "sha256": "cfb8cec938c7517e8d7f721da007d579c60d0cd12578a97eb82cf218a905280a"
+    "sha256": "ef0207fb7f13d72063b1ca2e125f9669bf9ac02bb77ef85198f1cac0487f47af"
   },
   "H11006": {
     "level": "1",
     "number": 6,
-    "pages": 7,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_1_De_06.pdf",
-    "sha256": "235740f275f102482750895123dd00724afeb3f799356d607fafad75b35bebc7"
+    "sha256": "5b1d72606c67de504259c28ca4b5590e54f6302dfa3f916bb18c3fb345bd0bf5"
   },
   "H11329": {
     "level": "1",
     "number": 7,
-    "pages": 7,
+    "pages": 8,
     "url": "exam-pdf/papers/HSK_1_De_07.pdf",
-    "sha256": "0cfe741d8b414f42e40d7601fee3dadb593cdf0cc26d45f6ebb1b0905e6e09ab"
+    "sha256": "8299cf6aba728346531d6bd128e38f81c53dd63686f875204d776f3ae54f6221"
   },
   "H11330": {
     "level": "1",
     "number": 8,
-    "pages": 7,
+    "pages": 8,
     "url": "exam-pdf/papers/HSK_1_De_08.pdf",
-    "sha256": "fe03296d04d3c31c0affec82f3f91625d12348fa0188f926b1b3a8e96f0dd6ba"
+    "sha256": "6c79ba295f8ea64b4e3396b84f592916f1b2e369997bee8b2c3477317a8ee4ca"
   },
   "H11331": {
     "level": "1",
     "number": 9,
-    "pages": 7,
+    "pages": 8,
     "url": "exam-pdf/papers/HSK_1_De_09.pdf",
-    "sha256": "04b7fdc43e2d08c9d03fb6544268ecac235283150f80b8588e24157cf0c10797"
+    "sha256": "5c40026d5365ab73cbccadb618c4e4ecbdc0e70eda90c13f18cbef7843454972"
   },
   "H11332": {
     "level": "1",
     "number": 10,
-    "pages": 7,
+    "pages": 8,
     "url": "exam-pdf/papers/HSK_1_De_10.pdf",
-    "sha256": "683cd116005938296ccf285aab8fbdc57e7ccd22456032a297a50a423d35eb8e"
+    "sha256": "8b35afcb7f6bcacdd087a315d2a5046197b4ea87a3edfb9cadf54394eda887f2"
   },
   "H11334": {
     "level": "1",
     "number": 11,
-    "pages": 7,
+    "pages": 8,
     "url": "exam-pdf/papers/HSK_1_De_11.pdf",
-    "sha256": "fca2497a4b75b7f49fb440484d933bebd71e6e149a6b35fdc7b854b040a78d93"
+    "sha256": "307076c77fe66e4f0c45765dd06b63e699bef992c0262a68e4021b46b4ef20d4"
   },
   "H11335": {
     "level": "1",
     "number": 12,
-    "pages": 7,
+    "pages": 8,
     "url": "exam-pdf/papers/HSK_1_De_12.pdf",
-    "sha256": "fc76ac1fe6dcef9c1dd33ff57478dca1aa6c70fe7f2674d36c27353b5bb0077d"
+    "sha256": "0d2f32ab74b071275434e65e8e9273c4e525361026c24ac7bd7e519bffc517b1"
   },
   "H20901": {
     "level": "2",
     "number": 1,
-    "pages": 8,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_2_De_01.pdf",
-    "sha256": "744afe4c21d911a61db1e11906642f9683d138b8579bbd2294369a706b1a0725"
+    "sha256": "9600f4400803f088eeb7578fa6f19dc3cee95fedaee957e76a5f9c358e5a8577"
   },
   "H20902": {
     "level": "2",
     "number": 2,
-    "pages": 8,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_2_De_02.pdf",
-    "sha256": "ef008b23b951d9670c8a6f8087ea41d1adc94c7193997b532a7d91a4efd1a308"
+    "sha256": "7e326812ebd1412e15aa3f474fad9900fb3265bc9637ecdd071e8b39dcb59475"
   },
   "H21003": {
     "level": "2",
     "number": 3,
-    "pages": 8,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_2_De_03.pdf",
-    "sha256": "bc50761c785dbd42c0cb0a50383571bd6d66532769ec6cd141f8e0c260f27b92"
+    "sha256": "5129bff8bfc492d82a541de85c4e80ba7db07442663f35c8ab0607ae06677253"
   },
   "H21004": {
     "level": "2",
     "number": 4,
-    "pages": 8,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_2_De_04.pdf",
-    "sha256": "80ed9414ffe7c4fd69c70384310d3e3915a770535ec52ce5376c470776c4c808"
+    "sha256": "651268013d79412a7eec8f4368b0a4821edb33cb064d209912e6cfb1b8321191"
   },
   "H21005": {
     "level": "2",
     "number": 5,
-    "pages": 9,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_2_De_05.pdf",
-    "sha256": "e7b3d3459ee9081218e12bddf74bd9ba47206263d32324174cc41cc244b61bac"
+    "sha256": "892a875186a1cc5f43be7581c3981de88aef448e3b3e46963c08b7c514e4fc5d"
   },
   "H21006": {
     "level": "2",
     "number": 6,
-    "pages": 8,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_2_De_06.pdf",
-    "sha256": "6af0a173812817dd38ccf8d83d5c4983e6a3909811cf9a12b86fff8871ab5f82"
+    "sha256": "3ebe67b724578f17dbe510b529f3286654b284063832e9b0e2be1ab80362116e"
   },
   "H21329": {
     "level": "2",
     "number": 7,
-    "pages": 8,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_2_De_07.pdf",
-    "sha256": "8a2740f7474a557da618f2951d601f78723494eee12b5cbc24ccb9062128bfab"
+    "sha256": "a4b86b48e60bab8d2a3f774291a67f6c9acd28c48df99047d220ddf7eedf870f"
   },
   "H21330": {
     "level": "2",
     "number": 8,
-    "pages": 8,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_2_De_08.pdf",
-    "sha256": "71f7db87206c7e11bbccce65124ef8fcb7cf07a1a78152a99689ef3985d12cf5"
+    "sha256": "b019dd7bf9e86e62a251b051d1a1da703d791768d4857f1e76cf5c7ff3d8d1ac"
   },
   "H21331": {
     "level": "2",
     "number": 9,
-    "pages": 8,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_2_De_09.pdf",
-    "sha256": "d757303f85a35ccdc2c160ce7cc90b068ce338d3a221128e42c7061c29a4ec4f"
+    "sha256": "1edb82d2041da6d6f014a1c158fafd9659cdeafb36d4b63bad5f047b3e0ef412"
   },
   "H21332": {
     "level": "2",
     "number": 10,
-    "pages": 8,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_2_De_10.pdf",
-    "sha256": "cc10cbe3805f8cf0ed86ce984922657dc904429cf376f628f91462b1d23833d4"
+    "sha256": "ce980d13bb743cf84992c1903027f73ddb50c7652aafca8fc65ae66a6fe8e126"
   },
   "H21334": {
     "level": "2",
     "number": 11,
-    "pages": 8,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_2_De_11.pdf",
-    "sha256": "c662304bf70492f4bed7784369a4e8424e213c1d89644190615244a71a2a64bb"
+    "sha256": "dc71c75cfca76e9234641509c0d6057546c4773c76cd0f1ff1530cad29f2df09"
   },
   "H21335": {
     "level": "2",
     "number": 12,
-    "pages": 8,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_2_De_12.pdf",
-    "sha256": "db814ce1aee6e39c2baf7e2f8eb3a742ff7234d777d47169f639bf63d8f256a9"
+    "sha256": "3cdf2ed95b2ff6be07d70b29c4379970c902f140dfde68241f61ab33b95818ec"
   },
   "H31001": {
     "level": "3",
     "number": 1,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_01.pdf",
-    "sha256": "1f397b428bb6f1b5fb31adb3501d4009fe9435943be7ac96d24f0c062b8e270f"
+    "sha256": "37238e62d048f8ff893aedfe71a29c493e118708b763ea3f703b9321cb5e7aff"
   },
   "H31002": {
     "level": "3",
     "number": 2,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_02.pdf",
-    "sha256": "24b1b9ea3b77b887b4880e213ae069314f4e5a35243e78afafaaca6c8cf33955"
+    "sha256": "2b1898b407fc6127553280e6878c47c640edbf5a8327ed6ad59834e310c36ce0"
   },
   "H31003": {
     "level": "3",
     "number": 3,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_03.pdf",
-    "sha256": "89416affc50ad6e0f542d513888d0ac91792c80b5b86073fedae848886c4d2e0"
+    "sha256": "2073870e2c9bca13aff121b552e5616099ea03f2d6b81c2d2c36d3f0c8d697e8"
   },
   "H31004": {
     "level": "3",
     "number": 4,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_04.pdf",
-    "sha256": "e0a38e9ba0108440306a6e9dac0d2520ed28f8fe4cace18a13d83acbfb1e88a8"
+    "sha256": "3e303388c981d4506cedfe9ca7e65057747ea00a2f3391dbeac0cad1dcee67f8"
   },
   "H31005": {
     "level": "3",
     "number": 5,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_05.pdf",
-    "sha256": "5f2cbd14a6be35620bee7bcc25540e91e6e42b4ee9f3b952bdbad1e3d735bcd2"
+    "sha256": "f44a45deb30013a48c9c0337eb88b67b12b5582bb100d456b80c79a9f81da2f1"
   },
   "H31006": {
     "level": "3",
     "number": 6,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_06.pdf",
-    "sha256": "897d39cfb37476d5ef3935e795c8fe7182210ad6224917e19e111e96aac653f6"
+    "sha256": "b1c35210802a2cc6ce587806b8f6ac7704e8bdf426dc4800591a70e44bd7ad37"
   },
   "H31007": {
     "level": "3",
     "number": 7,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_07.pdf",
-    "sha256": "26a5096325dd033cf90a7576f5c276a5d84a48684497dc9d1a824e39663e7ce1"
+    "sha256": "58564841fd8c4d41a37b4a74275c60a3a4fd599070958e9132a3959ec900634b"
   },
   "H31008": {
     "level": "3",
     "number": 8,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_08.pdf",
-    "sha256": "171540cf77de36a74dc549b65c193b7fd59a944aefcf48bae7aae3ae6da89f6b"
+    "sha256": "0d1d6d42bd156db361698dcc5dd978861f01d1a2b4e77eeb770985e4f0170c95"
   },
   "H31327": {
     "level": "3",
     "number": 9,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_09.pdf",
-    "sha256": "382a2afa9ca2059c9673836e2a8c97bef52fe9c6cbb8326467abaf9033be981b"
+    "sha256": "62e849576ad93f2b45ad5401637deafa9ed8f716d65a5311fc557d6605cbe5af"
   },
   "H31328": {
     "level": "3",
     "number": 10,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_10.pdf",
-    "sha256": "96aefa0134792cb4ff16045e0e045f2dd6e6310289f0ea37cc15a3514912889f"
+    "sha256": "c7e15a7cd25c638ce4dd13c841186ad9222309b389c88fef58b2acce361b63ae"
   },
   "H31329": {
     "level": "3",
     "number": 11,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_11.pdf",
-    "sha256": "279713d25626169879066f71e72783ae72e1068f0a2904345c6711321eedb1ed"
+    "sha256": "47b8765789160952dc068a7647876ade5d66f5bed57fcf5ae5f7ef87cbebbd43"
   },
   "H31330": {
     "level": "3",
     "number": 12,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_12.pdf",
-    "sha256": "795385ff398b1f248875f4f6bfbe5efd693202b8922c33968f50eb7371da84f4"
+    "sha256": "21c9d4a401d2d26d251098bc88309d314bea2d692b9450f06d7121ac998155b9"
   },
   "H31332": {
     "level": "3",
     "number": 13,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_13.pdf",
-    "sha256": "d48839279de479f86273caab7b62a9e0743740f137b3bf53fbd8e129c81b2af6"
+    "sha256": "d92b27dd28179b49b83e9dbd33a6c278392302c7d04eace3759d22e7eb34d614"
   },
   "H31333": {
     "level": "3",
     "number": 14,
-    "pages": 8,
+    "pages": 9,
     "url": "exam-pdf/papers/HSK_3_De_14.pdf",
-    "sha256": "5e2793240b343ab946f2d7d2d8d615181b6a5c426a8e75fe53ff7371e92a724c"
+    "sha256": "3b71981a03e9527d699fd194c3b6e76274cdb4619736a251b626f00bfa5ac48c"
   },
   "H41001": {
     "level": "4",
     "number": 1,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_01.pdf",
-    "sha256": "3071d3144190413ae3028faaa0914ce524dea46cc250a72c13e8d3d590ac7260"
+    "sha256": "1baebd189f3c4dda523fbe574481814281b903aa7d046b031323b0cb9517824d"
   },
   "H41002": {
     "level": "4",
     "number": 2,
-    "pages": 9,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_4_De_02.pdf",
-    "sha256": "2bb471cd75b8512a16a4cc9914459c03ec40b3fa8bb2c674dac9d10b5209958e"
+    "sha256": "cdb21477a3f7873c34c9602dd552a35a0d0d6a3e703bd5f853d3ac16aa0bcac4"
   },
   "H41003": {
     "level": "4",
     "number": 3,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_03.pdf",
-    "sha256": "dc7309bd8c6df84e49145d877b86b53cb0c4f528fea3b9a0b19ed3cc8284d7b4"
+    "sha256": "4b3a2ad07bcc568c9335cf8e76245056cfad21d3a5c7afdcd0cd25639e67a05e"
   },
   "H41004": {
     "level": "4",
     "number": 4,
-    "pages": 9,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_4_De_04.pdf",
-    "sha256": "28b8bd3d1c56dcf1b3d7d4c8cb0b96a7492a0632b50dc03a48dc910198db229a"
+    "sha256": "85772c7a17a19941dbb9c2b4a337055d3499cf82f23fabd725c4b4aee23a9242"
   },
   "H41005": {
     "level": "4",
     "number": 5,
-    "pages": 9,
+    "pages": 11,
     "url": "exam-pdf/papers/HSK_4_De_05.pdf",
-    "sha256": "d3cb33c04fc30678b58a53a17da6107c53fcb52b0c0230f870aadb070285d19e"
+    "sha256": "83acaeb80deb89e5ce25f1f604049ff43312aef3a3339d4787e349f2fd75a42e"
   },
   "H41006": {
     "level": "4",
     "number": 6,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_06.pdf",
-    "sha256": "c84c6424694a28b826879a68e3bc68c8e98814314faba2c47a038caf9ff7801c"
+    "sha256": "1de9c4883cd38d641139909a2e95c0e9bba48d4015cea5207e6102d898104fd4"
   },
   "H41008": {
     "level": "4",
     "number": 7,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_07.pdf",
-    "sha256": "3ac4bb19b907394a54171669e3b3d5188967985ebba58c41e4873d28149d10d9"
+    "sha256": "9150a9aa4d48483dd2c2d93af1cbd304dbedce7b35c1e8c36afc0d414a869fb3"
   },
   "H41327": {
     "level": "4",
     "number": 8,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_08.pdf",
-    "sha256": "b3b1ed1a4cf8a41a8b2b37e003ac70596f63376ca09ed01d56104ce1cf4e62b1"
+    "sha256": "d2e40c206d654df6d2ccb636b3022fdee22f796a4597320332fad5b3b8683529"
   },
   "H41328": {
     "level": "4",
     "number": 9,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_09.pdf",
-    "sha256": "55bcc908628fb968e0ba41fd6446cd746c6868a4d64bd36c929d29aa8ff405a4"
+    "sha256": "b8b38290f655e827b5eb5241641951cb5c32fcdaeb7bcde57b7c27ba43335e28"
   },
   "H41329": {
     "level": "4",
     "number": 10,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_10.pdf",
-    "sha256": "cf2609cc051748c01802b0eb9cbfb91496941b4ca20ef75a27798f5a591bfcf5"
+    "sha256": "b799c9cf083beb8007c2df713d9e116b9e6b53db954171caca757ad01b9a33aa"
   },
   "H41330": {
     "level": "4",
     "number": 11,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_11.pdf",
-    "sha256": "a54622b3b10a4936c90fb21910da746369daefcf8c24736ebe7177b1f802bc3b"
+    "sha256": "b95c262a2c2fbaf324c86ef010c5aadc7a0722e6ba9e610d0baecf7af185cf38"
   },
   "H41332": {
     "level": "4",
     "number": 12,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_12.pdf",
-    "sha256": "d020a7567f63f0372dae9dc941d0a4daa8182b2f6923de35d9440dcddb11eaca"
+    "sha256": "99999f87926985c132e28275a4c471c599ed6af50da57d0c3182cf542168c7f8"
   },
   "H41333": {
     "level": "4",
     "number": 13,
-    "pages": 9,
+    "pages": 10,
     "url": "exam-pdf/papers/HSK_4_De_13.pdf",
-    "sha256": "ac4b8fee19be588d1f40da81ac7e543f9cbfeec4d483cf0cd8d1e7acae9532d0"
+    "sha256": "c4014a181703374bef9b804adb74111a4cb6489f47a15bcef5df916d405bef1f"
   },
   "H51001": {
     "level": "5",
     "number": 1,
-    "pages": 11,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_01.pdf",
-    "sha256": "9c7296473fc6e7f9ce8aba473ff6b32cc51691f7be722ae35c8a313874f47650"
+    "sha256": "4fe810b9ce23c86be50924e5d645cf858d7e6691f1ca6176ca857f737c016521"
   },
   "H51002": {
     "level": "5",
     "number": 2,
-    "pages": 11,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_02.pdf",
-    "sha256": "b152858d83e7efebf42e242a9b5d2a472934ae552e16162c640af2b196cdfd58"
+    "sha256": "bccdf3de683165659d59f05fb00eebbcd71a7be8509f5dd09dac0d3f23b81723"
   },
   "H51003": {
     "level": "5",
     "number": 3,
-    "pages": 12,
+    "pages": 21,
     "url": "exam-pdf/papers/HSK_5_De_03.pdf",
-    "sha256": "a9c79b644434182c235a9b080a7e1271a7eaad622f0ea59e03330bb73e67ac1e"
+    "sha256": "88fe752e9dfb2b62731d1933f09792ad34276b83724086a50e0aefd6a999e51c"
   },
   "H51004": {
     "level": "5",
     "number": 4,
-    "pages": 11,
+    "pages": 21,
     "url": "exam-pdf/papers/HSK_5_De_04.pdf",
-    "sha256": "b1c3556a27ab42ec1e7d1c96786df522cb1c337dbd670635f56ceabbe1e8b21c"
+    "sha256": "785557c5ac4fc5e429fe97487c726d2fc8e83f027ffbcd176e9e7c4626a0c3d4"
   },
   "H51005": {
     "level": "5",
     "number": 5,
-    "pages": 11,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_05.pdf",
-    "sha256": "a90afcdaa11ab6950d43977a3dedd4d8d0f10458e616ed840ec35ffd208df082"
+    "sha256": "3d5e0609f22b17fcaad0562edfae4ced99fd755d883607acc394db472f3ce4da"
   },
   "H51006": {
     "level": "5",
     "number": 6,
-    "pages": 11,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_06.pdf",
-    "sha256": "47c6c2537379f509d64a719b4f4d3973caa9e52c53fa67d5cf400476dfa36dae"
+    "sha256": "1756c9e12693a40048e7075dad5b48f920de65a3783a4c5a396ce68c7b32c27d"
   },
   "H51008": {
     "level": "5",
     "number": 7,
-    "pages": 11,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_07.pdf",
-    "sha256": "83ff07ef253fc1799a1ab246ab177f3c174f8bbdcb26a3f6269493dcc5086b56"
+    "sha256": "816e6bc1df17971b519b2316ce70ab259b26081da9bef0edbd049746814a3c27"
   },
   "H51113": {
     "level": "5",
     "number": 8,
-    "pages": 17,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_08.pdf",
-    "sha256": "eb87bab85a17867c822f7f77d1bc9c28ca2c351b252501dc4a159d6e72dd6920"
+    "sha256": "b8b63980bb360150558ddc76cea8959986e9befc7034866bbcad766b2649d282"
   },
   "H51327": {
     "level": "5",
     "number": 9,
-    "pages": 11,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_09.pdf",
-    "sha256": "2731820aa513325e09de7ca4fb6c82bc22e3e31b9fce5334e81c0c04fd14f9cf"
+    "sha256": "75845eab2be5f3c8da73f1206b46ab75ce99e1464397e7e7ca8de18e11d6631c"
   },
   "H51328": {
     "level": "5",
     "number": 10,
-    "pages": 11,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_10.pdf",
-    "sha256": "a133ade1158ce42d19557ce2d70ec1329ef8fdf15e6ec3b7b388b6a29fd5f83e"
+    "sha256": "b2ea0de24f6f4c3c4e3347e348cfcb4c453545882aee12a98e0d8ad4f410712d"
   },
   "H51329": {
     "level": "5",
     "number": 11,
-    "pages": 12,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_11.pdf",
-    "sha256": "78ccacbdafebf624a4cd0cfbac59a232f99a271326848432674d25672176ec21"
+    "sha256": "67c7540393e18f78a7ee2df1541db29fede4ba357b5a96cefb04615520da0ed8"
   },
   "H51330": {
     "level": "5",
     "number": 12,
-    "pages": 11,
+    "pages": 21,
     "url": "exam-pdf/papers/HSK_5_De_12.pdf",
-    "sha256": "18033e4e4a4b3582677a5a09553a401e3999fad46b2a91e48fdc18afe3217a5c"
+    "sha256": "0ef79caf3ae4ec4c880a4ab6e17eb7e864717c6ae254a922ac4909dc5b8466a9"
   },
   "H51332": {
     "level": "5",
     "number": 13,
-    "pages": 11,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_13.pdf",
-    "sha256": "a25d6506adf9c07143f31bd728d0e5b6a4bf14d5b8ac92d4dae162686bd67282"
+    "sha256": "24c2a47f9dbb2c1d536feb433319cb7910731b2b25396260b3472dde66e560d8"
   },
   "H51333": {
     "level": "5",
     "number": 14,
-    "pages": 12,
+    "pages": 20,
     "url": "exam-pdf/papers/HSK_5_De_14.pdf",
-    "sha256": "481aaf5823ccd1cf5ff7367b4f2b5e335907432a1d2789398aeadbc64eea8fd1"
+    "sha256": "1a81edc82b920a13d5291919e225eb69008930be65cb244c34f7d66c8026875e"
   },
   "H61001": {
     "level": "6",
     "number": 1,
-    "pages": 13,
+    "pages": 28,
     "url": "exam-pdf/papers/HSK_6_De_01.pdf",
-    "sha256": "8be2f4d1a35a9734cf4d4def000a4c434fc61aafdf1048580d1e66dd396d177e"
+    "sha256": "87363b5ad04c008e40c60443f48ba3e1b24332f190e6434f19d797b0901eece2"
   },
   "H61002": {
     "level": "6",
     "number": 2,
-    "pages": 13,
+    "pages": 28,
     "url": "exam-pdf/papers/HSK_6_De_02.pdf",
-    "sha256": "f6aa49d3f173154be72753f5c8cb668cbc50e74b715f7cb86f59010c4e1cb17d"
+    "sha256": "22de4aece983ec79fe83c2b948cb5d31c00e34b0fb2e4678cc1888c7f042d9fa"
   },
   "H61003": {
     "level": "6",
     "number": 3,
-    "pages": 13,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_6_De_03.pdf",
-    "sha256": "b5714695a4e5307f2ede3f26187ef705dea4793e8fd196c1034626ad2a260ecf"
+    "sha256": "8d8b829057dfa674c1140f7500f14c56f9d3a0ede003190959eabc5ed6304b2c"
   },
   "H61004": {
     "level": "6",
     "number": 4,
-    "pages": 13,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_6_De_04.pdf",
-    "sha256": "7531d2c13fc2bc6cd1f2fc329344b1a18946ad0f6795e6ee2e255fca291a5f07"
+    "sha256": "778d2f0540fa91ecfe6d45c00b1d27e3f4b49f88fe47205a779d619e236c60c4"
   },
   "H61005": {
     "level": "6",
     "number": 5,
-    "pages": 13,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_6_De_05.pdf",
-    "sha256": "c4fe7b540fcb8aaa79d07e4f7fd3232a2129b755fa8e7465cc51746d0ed62478"
+    "sha256": "a4bbf172bb92ddd1a019251a4aec080d42d870d4d272d4c4143b5464d7c5eb84"
   },
   "H61006": {
     "level": "6",
     "number": 6,
-    "pages": 13,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_6_De_06.pdf",
-    "sha256": "c9eef4f97f961e7acab1316ba41548845c605d052beaef7f895386f260daa2b1"
+    "sha256": "cca0ad469bc6c0123baa0b1bb4ee1cb74dbc5133367ae9c10064bc5d12a69360"
   },
   "H61327": {
     "level": "6",
     "number": 7,
-    "pages": 13,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_6_De_07.pdf",
-    "sha256": "f092145615768026cfd447ca89874b19cd41d836a008b5c911019cda6821d1fa"
+    "sha256": "03bda5c7b54d219647d6daff95fcc3b04aff10d04e1596d20f50177bc60eb01c"
   },
   "H61328": {
     "level": "6",
     "number": 8,
-    "pages": 13,
+    "pages": 26,
     "url": "exam-pdf/papers/HSK_6_De_08.pdf",
-    "sha256": "d2703cdc1cca17d758f0376eec0bcac999adf0b4585da10abbb63a776ba2161d"
+    "sha256": "a32653194de68c2fbed2198b7cd8ce83fa73f7c73d072bab215d9c96378a5f59"
   },
   "H61329": {
     "level": "6",
     "number": 9,
-    "pages": 14,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_6_De_09.pdf",
-    "sha256": "736cdca55428caa906c678bf72ebc62f2319baaad34d681c2ba0cea2f05a217a"
+    "sha256": "9b8e7e3b74d91f7b2096140dee9bb8d5f6a7da35e7dd369cfe23460f6acc2d44"
   },
   "H61330": {
     "level": "6",
     "number": 10,
-    "pages": 14,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_6_De_10.pdf",
-    "sha256": "bca1d4e8facb8c13e79bc6fc7b89b63fd222759fa16d812589088f562d7732c8"
+    "sha256": "60226bade3068b2e8ccc5ac453dd5dc7657a72e5ad92884190846ef7c1271ce3"
   },
   "H61332": {
     "level": "6",
     "number": 11,
-    "pages": 13,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_6_De_11.pdf",
-    "sha256": "4f3cab451f18baf71fd3ffbbad5ded498496711e943801b9301f153e53cf3734"
+    "sha256": "7299ae1f887eae3026b3313cc77389a0511e0d334c0de52edd37dca4841f2256"
   },
   "H61333": {
     "level": "6",
     "number": 12,
-    "pages": 13,
+    "pages": 28,
     "url": "exam-pdf/papers/HSK_6_De_12.pdf",
-    "sha256": "0c2b652286c3ea01ff0e8e207bdf3fe6d056b408754ff8ef2bad2a9e6f7ed4f2"
+    "sha256": "3180de855ad02eb9af778a3d4efa018c9eb8dacd47d165f1ce7afb410cd1fb56"
   },
   "H79-01": {
     "level": "7-9",
     "number": 1,
-    "pages": 21,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_7-9_De_01.pdf",
-    "sha256": "c198ccb0a83866fcb8d0b60dfaeb49c7fb83acfef1049ee2439e10c594fac52b"
+    "sha256": "5062444e1cd7184e84d4b0c658d2918a28dcdc12ed758bd0d2ed63d00e0d1a28"
   },
   "H79-02": {
     "level": "7-9",
     "number": 2,
-    "pages": 21,
+    "pages": 26,
     "url": "exam-pdf/papers/HSK_7-9_De_02.pdf",
-    "sha256": "d50f03e827ffd2902e75dd9bf3b80c1bf4f312c93e47eefa3b36b8652134e5b5"
+    "sha256": "7d512f33914f2285c855e32079ffd215eed785bba8535b089cda6ae538450d4a"
   },
   "H79-03": {
     "level": "7-9",
     "number": 3,
-    "pages": 20,
+    "pages": 26,
     "url": "exam-pdf/papers/HSK_7-9_De_03.pdf",
-    "sha256": "a289218631d059231c5d1d44bd47256ea54e0b1d0c6bec65c0b3223101beb5e4"
+    "sha256": "9e66db0f9423c740c4c60253ac656708f662aeeef058221f590d47509dfcee09"
   },
   "H79-04": {
     "level": "7-9",
     "number": 4,
-    "pages": 19,
+    "pages": 27,
     "url": "exam-pdf/papers/HSK_7-9_De_04.pdf",
-    "sha256": "6a16d2a224ed24e7369d3bef87dc102a85ae280ec14ad7dc0de914fbf2ddbb30"
+    "sha256": "7d077e67a39be84e36f22bd801df8f792a22f247fb5ea87ff585c3c148c72087"
   },
   "H79-05": {
     "level": "7-9",
     "number": 5,
-    "pages": 19,
+    "pages": 28,
     "url": "exam-pdf/papers/HSK_7-9_De_05.pdf",
-    "sha256": "0ef22ab5175ea350412d817c8af8d78d6598a5b17811001c0d04222b57659d72"
+    "sha256": "3b10d1b20fcee1f9552a5ba7479c92282ad4ffaf31c80a9b448ef696016f7309"
   }
 }

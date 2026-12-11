@@ -1038,9 +1038,28 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell .exam-cards .exam-card .exam-actions:has(.exam-open-setup){display:grid;grid-template-columns:minmax(0,1fr);width:100%;margin-top:auto}
 .app-shell .exam-cards .exam-card .exam-open-setup{width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:750}
 .app-shell .exam-cards .exam-card .exam-open-setup .icon{width:17px;height:17px}
-.duck-exam-strict[hidden]{display:none}
-.duck-exam-strict{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start;padding:13px 15px;border:1px solid #e7d9cb;border-radius:11px;cursor:pointer;background:#fffefa}
-.duck-exam-strict:has(input:checked){border-color:#b97882;background:#f8e8e7}
-.duck-exam-strict input{width:17px;height:17px;margin:3px 0 0;accent-color:#7b1732}
-.duck-exam-strict strong{display:block;font-size:13px;color:#7b1732}
-.duck-exam-strict small{display:block;font-size:12px;line-height:1.6;color:#69514b;margin-top:4px}
+
+/* Independent time and grading choices; consistent with the existing HSK Duck workspace. */
+.duck-exam-setup{width:min(740px,calc(100% - 28px));margin:auto;max-height:calc(100dvh - 32px)}
+.duck-exam-setup-form{gap:18px;padding:26px}
+.duck-exam-setup-head{padding-bottom:17px;border-bottom:1px solid #e7d9cb;align-items:center}
+.duck-exam-setup-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.duck-exam-setup-body fieldset{min-width:0}
+.duck-exam-setup-body legend{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;font-weight:750;color:#49252d;margin-bottom:12px}
+.duck-exam-step{display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:8px;background:#f8e8e7;color:#7b1732;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.duck-exam-setup-body .duck-exam-time-choice{min-height:82px;align-items:center;padding:13px;gap:10px}
+.duck-exam-setup-body .duck-exam-time-choice:has(input:checked){background:#f8e8e7;border-color:#b97882;box-shadow:inset 0 0 0 1px #b97882}
+.duck-exam-setup-body .duck-exam-time-choice small{overflow-wrap:anywhere}
+.duck-exam-setup-note{padding:14px 16px;display:grid;gap:4px}
+.duck-exam-setup-note p{margin:0}
+.duck-exam-setup-note small{font-size:11px;line-height:1.6;color:#69514b}
+.duck-exam-setup [hidden]{display:none!important}
+.duck-exam-setup-actions{gap:10px;justify-content:flex-end}
+.duck-exam-setup-actions .btn[type="submit"]{min-width:160px}
+@media(max-width:600px){
+ .duck-exam-setup-form{padding:18px;gap:16px}
+ .duck-exam-setup-body{grid-template-columns:minmax(0,1fr);gap:18px}
+ .duck-exam-setup-body .duck-exam-time-choice{min-height:66px;padding:12px}
+ .duck-exam-setup-head{padding-bottom:13px}
+ .duck-exam-setup-actions .btn[type="submit"]{min-width:0}
+}

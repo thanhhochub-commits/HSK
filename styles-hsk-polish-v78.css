@@ -998,3 +998,38 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .app-shell.duck-workspace .container[data-view="games"] .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .app-shell.duck-workspace .container[data-view="games"] .game-grid .match-card{min-height:72px}
 }
+
+/* Exam practice setup dialog */
+.duck-exam-setup{width:min(540px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #e7d9cb;border-radius:18px;background:#fffefa;color:#49252d;box-shadow:0 24px 70px #49252d33;overflow:auto;font-family:var(--hsk-ui-font,"Be Vietnam Pro",Arial,sans-serif)}
+.duck-exam-setup::backdrop{background:#39252db3}
+.duck-exam-setup-form{display:grid;gap:20px;padding:24px;margin:0}
+.duck-exam-setup-head{display:grid;grid-template-columns:44px minmax(0,1fr) 30px;gap:12px;align-items:start}
+.duck-exam-setup-head .exam-paper-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;color:#7b1732;background:#f8e8e7}
+.duck-exam-setup-head .exam-paper-icon .icon{width:22px;height:22px}
+.duck-exam-setup-head .duck-caption{color:#69514b;font-size:10px;letter-spacing:.06em;font-weight:750}
+.duck-exam-setup-head h2{font-size:23px;line-height:1.35;color:#7b1732;margin:4px 0;font-weight:800}
+.duck-exam-setup-head p{font-size:13px;color:#69514b;margin:0;overflow-wrap:anywhere}
+.duck-exam-setup-close{width:30px;height:30px;border:1px solid #e7d9cb;border-radius:8px;background:#fffefa;color:#69514b;font-size:22px;line-height:1;display:grid;place-items:center}
+.duck-exam-setup fieldset{padding:0;margin:0;min-width:0;border:0;display:grid;gap:10px}
+.duck-exam-setup legend{font-size:14px;font-weight:750;margin-bottom:10px;padding:0}
+.duck-exam-time-choice{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:12px;padding:14px;border:1px solid #e7d9cb;border-radius:11px;background:#fffefa;cursor:pointer}
+.duck-exam-time-choice:hover{border-color:#b57668}
+.duck-exam-time-choice:has(input:checked){background:#f8e8e7;border-color:#b97882}
+.duck-exam-time-choice input{margin:0;width:18px;height:18px;accent-color:#7b1732}
+.duck-exam-time-choice strong{font-size:14px;color:#49252d;display:block;line-height:1.5}
+.duck-exam-time-choice small{display:block;color:#69514b;font-size:12px;line-height:1.65;margin-top:3px}
+.duck-exam-custom[hidden]{display:none}
+.duck-exam-custom{display:grid;grid-template-columns:auto minmax(65px,115px) auto;justify-content:start;align-items:center;gap:10px;padding:0 12px}
+.duck-exam-custom .field{width:100%;min-width:0;background:#fff;border:1px solid #e7d9cb;border-radius:8px;color:#49252d;padding:8px 10px}
+.duck-exam-setup-note{padding:14px 16px;border:1px solid #e7d9cb;border-radius:10px;background:#faf4eb}
+.duck-exam-setup-note strong{font-size:13px;color:#7b1732}
+.duck-exam-setup-note p,.duck-exam-saved-note{font-size:12px;line-height:1.65;color:#69514b;margin:4px 0 0}
+.duck-exam-setup-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;border-top:1px solid #e7d9cb;padding-top:16px}
+.duck-exam-setup .btn{min-height:42px;border-radius:9px;padding:10px 14px;background:#7b1732;color:#fff;border:1px solid #7b1732;box-shadow:none;font-size:13px;font-weight:650}
+.duck-exam-setup .btn.secondary{background:#fffefa;color:#7b1732;border-color:#e7d9cb}
+.duck-exam-setup :is(button,input):focus-visible{outline:2px solid #7b1732;outline-offset:3px}
+.app-shell .duck-exam-timing{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;min-width:0}
+.app-shell .duck-exam-timing small{flex-basis:100%;text-align:right;color:#69514b;font-size:11px;line-height:1.5}
+.app-shell .duck-exam-timing small:empty{display:none}
+.app-shell .duck-exam-timing .exam-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:550px){.duck-exam-setup-form{padding:16px;gap:15px}.duck-exam-setup-head h2{font-size:20px}.duck-exam-time-choice{padding:12px}.duck-exam-setup-actions .btn{flex:1 1 auto}.duck-exam-setup-actions .btn[type="submit"]{flex:1 0 100%}.app-shell .duck-exam-timing{justify-content:flex-start}.app-shell .duck-exam-timing small{text-align:left}}

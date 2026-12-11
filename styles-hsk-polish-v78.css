@@ -1163,3 +1163,60 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .duck-focus-motion{display:flex;align-items:center;gap:7px;font-size:12px;color:#69514b;white-space:nowrap;cursor:pointer}
 .duck-focus-motion input{accent-color:#7b1732;width:16px;height:16px}
 @media(max-width:420px){.app-shell .container .duck-focus-layout .duck-focus-browse-controls .btn{font-size:13px;padding:8px 10px}}
+
+/* V10: common Flashcard hierarchy for library and lesson sessions. */
+.app-shell .container .duck-focus-session{width:min(100%,900px)}
+.app-shell .container .duck-focus-layout .flash-v714-stage,
+.app-shell .container .duck-focus-layout .hsk-v39-card .flash-v714-stage{
+ height:clamp(430px,60vh,540px);min-height:430px;grid-template-rows:minmax(0,1fr);
+}
+.app-shell .container .duck-focus-layout .flash-v714-face{border-radius:22px;max-height:100%;min-width:0}
+.app-shell .container .duck-focus-layout .flash-v714-front{position:relative}
+.duck-focus-face-label{font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.4;text-align:center}
+.flash-v714-front .duck-focus-face-label{position:absolute;top:20px;left:20px;right:20px;color:#f4d9df}
+.app-shell .container .duck-focus-layout .flash-v714-front .duck-focus-hanzi{
+ font-family:var(--hsk-han-font);font-size:clamp(64px,9vw,100px);font-weight:600;line-height:1.2;margin:0;max-width:100%;color:#fffefa;word-break:break-word;
+}
+.app-shell .container .duck-focus-layout .flash-v714-front .duck-focus-hanzi.is-medium{font-size:clamp(42px,6vw,70px)}
+.app-shell .container .duck-focus-layout .flash-v714-front .duck-focus-hanzi.is-long{font-size:clamp(32px,4.5vw,50px)}
+.duck-focus-center{box-sizing:border-box;padding:52px 28px 22px;gap:12px}
+.duck-focus-pinyin{font-family:var(--hsk-pinyin-font);font-weight:500}
+.duck-focus-word-meta{font-size:21px;gap:8px}
+.app-shell .container .duck-focus-layout .flash-v714-back{overflow:auto;scrollbar-width:thin;scrollbar-color:#d6c2b7 transparent}
+.duck-focus-answer{box-sizing:border-box;min-height:100%;padding:20px clamp(18px,4vw,40px) 16px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.duck-focus-answer .duck-focus-face-label{color:#8d766b}
+.duck-focus-answer-word{display:grid;justify-items:center;align-content:center;gap:5px;flex:1 0 auto;min-width:0}
+.duck-focus-word-line{position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,720px);padding-inline:48px;box-sizing:border-box;min-width:0}
+.duck-focus-word-line .duck-focus-sound{position:absolute;right:0;top:50%;transform:translateY(-50%);background:#f8e8e7;color:#7b1732;border-color:#e6ccd0;width:40px;height:40px}
+.app-shell .container .duck-focus-layout .flash-v714-back .duck-focus-hanzi{
+ font-family:var(--hsk-han-font);font-size:clamp(48px,6.5vw,76px);font-weight:600;line-height:1.2;color:#7b1732;margin:0;max-width:100%;word-break:break-word;
+}
+.app-shell .container .duck-focus-layout .flash-v714-back .duck-focus-hanzi.is-medium{font-size:clamp(32px,4.7vw,52px)}
+.app-shell .container .duck-focus-layout .flash-v714-back .duck-focus-hanzi.is-long{font-size:clamp(24px,3.5vw,38px)}
+.duck-focus-answer-word .duck-focus-word-meta{font-size:20px;line-height:1.45;color:#69514b}
+.app-shell .container .duck-focus-layout .flash-v714-back .meaning{font-size:clamp(20px,2.7vw,27px);font-weight:650;line-height:1.4;color:#49252d;margin:2px 0 0}
+.duck-focus-example-shell{width:min(100%,740px);box-sizing:border-box;align-self:center;gap:16px;padding:16px 20px;border:1px solid #e9dfd1;border-radius:14px;flex:0 0 auto}
+.app-shell .container .duck-focus-layout .flash-v714-example .example-line{font-family:var(--hsk-han-font);font-size:clamp(20px,2.4vw,25px);font-weight:600;color:#7b1732;line-height:1.45}
+.app-shell .container .duck-focus-layout .flash-v714-example-pinyin{font-size:15px;line-height:1.55}
+.app-shell .container .duck-focus-layout .flash-v714-example-vi{font-size:15px;line-height:1.55}
+.duck-focus-hint,.duck-focus-answer .duck-focus-hint{box-sizing:border-box;text-align:center;padding:0 12px 16px;font-size:12px;line-height:1.5}
+.duck-focus-answer .duck-focus-hint{padding:0;margin-top:auto;color:#69514b}
+.app-shell .container .duck-focus-toolbar .duck-focus-toolbar-tools{display:flex;align-items:center;justify-content:flex-end;margin:0;gap:6px}
+.app-shell .container .duck-focus-toolbar .duck-focus-toolbar-tools .btn{min-height:40px;padding:8px 12px;white-space:nowrap;border-radius:10px;background:#fffefa;color:#7b1732;border:1px solid #e7d9cb}
+.app-shell .container .duck-focus-toolbar .duck-focus-toolbar-tools .btn[aria-pressed="true"]{background:#f8e8e7;border-color:#b97882}
+.app-shell .container .duck-focus-layout .duck-focus-ratings{margin:14px 0 0;gap:10px}
+.app-shell .container .duck-focus-layout .duck-focus-ratings .btn{min-height:54px;font-size:15px}
+.app-shell .container .duck-focus-layout .flash-swipe-help{text-align:center;margin:9px 0 0}
+@media(max-width:740px){
+ .app-shell .container .duck-focus-layout .flash-v714-stage,
+ .app-shell .container .duck-focus-layout .hsk-v39-card .flash-v714-stage{height:clamp(410px,63vh,500px);min-height:410px}
+ .duck-focus-answer{padding:16px 14px 12px;gap:10px}
+ .duck-focus-example-shell{padding:13px;gap:10px}
+ .duck-focus-word-line{padding-inline:38px}
+ .duck-focus-word-line .duck-focus-sound{width:34px;height:34px}
+ .duck-focus-answer-word .duck-focus-word-meta{font-size:17px}
+ .app-shell .container .duck-focus-layout .flash-v714-example-vi,.app-shell .container .duck-focus-layout .flash-v714-example-pinyin{font-size:13px}
+ .app-shell .container .duck-focus-toolbar .duck-focus-toolbar-tools .btn{min-height:34px;padding:6px 8px;font-size:11px}
+ .duck-focus-center{padding:42px 16px 16px}
+ .app-shell .container .duck-focus-layout .duck-focus-ratings .btn{font-size:13px}
+}

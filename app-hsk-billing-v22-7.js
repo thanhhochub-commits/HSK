@@ -1110,6 +1110,7 @@ function duckLessonEnsure(p){
  return duckLessonRoom;
 }
 function duckLessonPractice(p,mode,repeat=false){
+ if(mode==="cloze")p.words.forEach(w=>flashExampleEnsureV717(w));
  const seen=new Set(duckPracticeIds(p,mode)),ids=p.words.filter(w=>mode!=="cloze"||duckClozeExample(p,w)).map(w=>w.id),pending=ids.filter(id=>!seen.has(id)),queue=(repeat||mode==="speed"||!pending.length?ids:pending).slice();
  return {key:p.key,mode,queue,total:queue.length,done:0,feedback:null,typed:"",...(mode==="speed"?{remaining:60000,deadline:0,attempted:0,finished:false}:{})};
 }
@@ -1159,6 +1160,7 @@ function duckLessonPracticePanel(p,d){
 }
 function duckLessonWorkspace(p){
  const room=duckLessonEnsure(p),mode=room.mode,d=mode==="flash"?duckSession:(room.practices[mode]||(room.practices[mode]=duckLessonPractice(p,mode)));
+ if(mode==="cloze"&&!d.total&&p.words.some(w=>duckClozeExample(p,w))){room.practices[mode]=duckLessonPractice(p,mode);return duckLessonWorkspace(p);}
  if(mode!=="flash")duckPractice=d;
  const w=mode==="flash"?duckPackWord(p,d.queue[0]):null;
  const tools=mode==="flash"?'<div class="duck-lesson-tools">'+button(ic("headphones")+'<span>'+(duckFlashHands?"Dừng nghe":"Nghe rảnh tay")+'</span>',"duckFlashHands",'aria-pressed="'+duckFlashHands+'"',"secondary")+(w&&flashExampleV714(w)?.en&&!flashExampleV714(w)?.vi&&!flashExampleTranslationsV717.has(flashExampleV714(w)?.cn)?button("Dịch ví dụ","flashTranslateExample","","secondary"):"")+button(ic("settings"),"duckFlashSetup",'aria-label="Thiết lập"',"secondary duck-lesson-settings")+'</div>':"";

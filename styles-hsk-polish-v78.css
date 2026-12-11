@@ -1167,3 +1167,8 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .duck-practice-workspace .duck-focus-modes{margin:14px 0}
 @media(max-width:740px){.app-shell .container .duck-focus-toolbar{gap:8px}.duck-focus-modes{order:4;flex-basis:100%}.app-shell .container .duck-focus-layout .flash-v714-stage{height:clamp(350px,53vh,470px)}.duck-focus-answer{padding:18px 15px 10px}.duck-focus-example-shell{padding:12px;gap:8px}.duck-mastery-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.duck-daily-tasks{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.app-shell:has(.duck-focus-session[data-focus-active="true"]) .container[data-view="flashcards"]{padding:18px 12px}.duck-focus-title strong{font-size:13px}.app-shell .duck-focus-modes .btn{font-size:10px;padding:7px 6px}.duck-focus-ratings kbd{display:none}.app-shell .container .duck-focus-layout .duck-focus-ratings .btn{font-size:13px}.app-shell .container .duck-mastery-path,.app-shell .container .duck-daily-plan{padding:13px}.duck-mastery-title>strong{font-size:17px}.duck-daily-header h2{font-size:20px}.duck-focus-detail{grid-template-columns:65px minmax(0,1fr)}}
+
+.app-shell .container .duck-practice-workspace .duck-practice-options .btn.duck-practice-correct{background:#e8f1e9;color:#28613c;border-color:#6b9b78;opacity:1}
+.app-shell .container .duck-practice-workspace .duck-practice-options .btn.duck-practice-wrong{background:#f8e8e7;color:#9b253d;border-color:#b97882;opacity:1}
+.app-shell .container .duck-focus-session :is(button,[role="button"]):focus-visible,.duck-mastery-mode:focus-visible,.duck-daily-task:focus-visible{outline:2px solid #b97882;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.duck-focus-session *{scroll-behavior:auto}}

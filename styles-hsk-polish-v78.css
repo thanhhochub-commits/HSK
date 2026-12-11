@@ -1152,3 +1152,14 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell .container .duck-practice-workspace .duck-practice-options .btn.duck-practice-wrong{background:#f8e8e7;color:#9b253d;border-color:#b97882;opacity:1}
 .app-shell .container .duck-focus-session :is(button,[role="button"]):focus-visible,.duck-mastery-mode:focus-visible{outline:2px solid #b97882;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.duck-focus-session *{scroll-behavior:auto}}
+
+/* Full-level Flashcard uses the same card faces, with a neutral two-way navigation bar. */
+.app-shell .container .duck-focus-session[data-flash-browse="true"] .duck-focus-library{margin:0 0 20px}
+.app-shell .container .duck-focus-session[data-flash-browse="true"] .duck-focus-library .study-level-tabs{margin:0;width:100%}
+.app-shell .container .duck-focus-session[data-flash-browse="true"] .duck-focus-toolbar{padding:0 0 8px}
+.app-shell .container .duck-focus-layout .duck-focus-browse-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app-shell .container .duck-focus-layout .duck-focus-browse-controls .flash-prev{width:100%;min-width:0;padding:10px 14px;font-size:15px;background:#fffefa;color:#7b1732;border:1px solid #e7d9cb}
+.app-shell .container .duck-focus-layout .duck-focus-browse-controls .flash-next{width:100%;min-width:0;padding:10px 14px;font-size:15px}
+.duck-focus-motion{display:flex;align-items:center;gap:7px;font-size:12px;color:#69514b;white-space:nowrap;cursor:pointer}
+.duck-focus-motion input{accent-color:#7b1732;width:16px;height:16px}
+@media(max-width:420px){.app-shell .container .duck-focus-layout .duck-focus-browse-controls .btn{font-size:13px;padding:8px 10px}}

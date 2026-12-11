@@ -1033,3 +1033,14 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell .duck-exam-timing small:empty{display:none}
 .app-shell .duck-exam-timing .exam-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:550px){.duck-exam-setup-form{padding:16px;gap:15px}.duck-exam-setup-head h2{font-size:20px}.duck-exam-time-choice{padding:12px}.duck-exam-setup-actions .btn{flex:1 1 auto}.duck-exam-setup-actions .btn[type="submit"]{flex:1 0 100%}.app-shell .duck-exam-timing{justify-content:flex-start}.app-shell .duck-exam-timing small{text-align:left}}
+
+/* Unified exam card action and optional strict timing mode. */
+.app-shell .exam-cards .exam-card .exam-actions:has(.exam-open-setup){display:grid;grid-template-columns:minmax(0,1fr);width:100%;margin-top:auto}
+.app-shell .exam-cards .exam-card .exam-open-setup{width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:750}
+.app-shell .exam-cards .exam-card .exam-open-setup .icon{width:17px;height:17px}
+.duck-exam-strict[hidden]{display:none}
+.duck-exam-strict{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start;padding:13px 15px;border:1px solid #e7d9cb;border-radius:11px;cursor:pointer;background:#fffefa}
+.duck-exam-strict:has(input:checked){border-color:#b97882;background:#f8e8e7}
+.duck-exam-strict input{width:17px;height:17px;margin:3px 0 0;accent-color:#7b1732}
+.duck-exam-strict strong{display:block;font-size:13px;color:#7b1732}
+.duck-exam-strict small{display:block;font-size:12px;line-height:1.6;color:#69514b;margin-top:4px}

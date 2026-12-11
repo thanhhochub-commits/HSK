@@ -1143,32 +1143,12 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .duck-mastery-mode strong{font-size:12px;overflow-wrap:anywhere}
 .duck-mastery-mode small{font-size:11px;color:#69514b}
 .duck-mastery-mode .duck-meter{height:5px;margin:0}
-.app-shell .container .duck-daily-plan{padding:24px;margin:0 0 22px}
-.duck-daily-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.duck-daily-header h2{font-size:23px;color:#7b1732;margin:5px 0}
-.duck-daily-header p{margin:0;color:#69514b;font-size:13px}
-.duck-daily-count{display:grid;text-align:right;gap:3px}
-.duck-daily-count strong{font-size:26px;color:#7b1732;font-variant-numeric:tabular-nums}
-.duck-daily-count small{font-size:11px;color:#69514b}
-.duck-daily-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
-.duck-daily-task{min-width:0;display:grid;grid-template-columns:36px minmax(0,1fr) 18px;gap:10px;align-items:center;text-align:left;padding:13px;background:#fffefa;color:#49252d;border:1px solid #e7d9cb;border-radius:11px;cursor:pointer}
-.duck-daily-task.is-next{border-color:#b97882;background:#f8e8e7}
-.duck-daily-symbol{height:36px;width:36px;display:grid;place-items:center;border-radius:9px;background:#f8e8e7;color:#7b1732}
-.duck-daily-task.is-done .duck-daily-symbol{background:#e8f1e9;color:#28613c}
-.duck-daily-task strong,.duck-daily-task small{display:block}
-.duck-daily-task strong{font-size:13px}
-.duck-daily-task small{margin-top:4px;font-size:11px;color:#69514b}
-.duck-daily-task .icon{width:18px;height:18px}
-.duck-daily-arrow{color:#69514b}
-.duck-daily-review{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #e7d9cb;padding-top:16px;margin-top:16px}
-.duck-daily-review strong,.duck-daily-review small{display:block}
-.duck-daily-review small{font-size:12px;color:#69514b;margin-top:4px}
 .duck-practice-workspace{max-width:900px;margin:auto}
 .duck-practice-workspace .duck-focus-modes{margin:14px 0}
-@media(max-width:740px){.app-shell .container .duck-focus-toolbar{gap:8px}.duck-focus-modes{order:4;flex-basis:100%}.app-shell .container .duck-focus-layout .flash-v714-stage{height:clamp(350px,53vh,470px)}.duck-focus-answer{padding:18px 15px 10px}.duck-focus-example-shell{padding:12px;gap:8px}.duck-mastery-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.duck-daily-tasks{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.app-shell:has(.duck-focus-session[data-focus-active="true"]) .container[data-view="flashcards"]{padding:18px 12px}.duck-focus-title strong{font-size:13px}.app-shell .duck-focus-modes .btn{font-size:10px;padding:7px 6px}.duck-focus-ratings kbd{display:none}.app-shell .container .duck-focus-layout .duck-focus-ratings .btn{font-size:13px}.app-shell .container .duck-mastery-path,.app-shell .container .duck-daily-plan{padding:13px}.duck-mastery-title>strong{font-size:17px}.duck-daily-header h2{font-size:20px}.duck-focus-detail{grid-template-columns:65px minmax(0,1fr)}}
+@media(max-width:740px){.app-shell .container .duck-focus-toolbar{gap:8px}.duck-focus-modes{order:4;flex-basis:100%}.app-shell .container .duck-focus-layout .flash-v714-stage{height:clamp(350px,53vh,470px)}.duck-focus-answer{padding:18px 15px 10px}.duck-focus-example-shell{padding:12px;gap:8px}.duck-mastery-modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.app-shell:has(.duck-focus-session[data-focus-active="true"]) .container[data-view="flashcards"]{padding:18px 12px}.duck-focus-title strong{font-size:13px}.app-shell .duck-focus-modes .btn{font-size:10px;padding:7px 6px}.duck-focus-ratings kbd{display:none}.app-shell .container .duck-focus-layout .duck-focus-ratings .btn{font-size:13px}.app-shell .container .duck-mastery-path{padding:13px}.duck-mastery-title>strong{font-size:17px}.duck-focus-detail{grid-template-columns:65px minmax(0,1fr)}}
 
 .app-shell .container .duck-practice-workspace .duck-practice-options .btn.duck-practice-correct{background:#e8f1e9;color:#28613c;border-color:#6b9b78;opacity:1}
 .app-shell .container .duck-practice-workspace .duck-practice-options .btn.duck-practice-wrong{background:#f8e8e7;color:#9b253d;border-color:#b97882;opacity:1}
-.app-shell .container .duck-focus-session :is(button,[role="button"]):focus-visible,.duck-mastery-mode:focus-visible,.duck-daily-task:focus-visible{outline:2px solid #b97882;outline-offset:3px}
+.app-shell .container .duck-focus-session :is(button,[role="button"]):focus-visible,.duck-mastery-mode:focus-visible{outline:2px solid #b97882;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.duck-focus-session *{scroll-behavior:auto}}

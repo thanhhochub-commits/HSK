@@ -22,18 +22,18 @@ const digestBySize={
 60777800:"9037a75c5ea1ccdf6ae9ea4f5e3fd9e1a4d4c32d6b89adc0e8de8837f33ddc38",
 43418786:"d3a22c50184491f6e83ab3459901644a3c19157fad03896e00960de069ea2c07",
 9178445:"4e8a66f8683b7ff865f9f96f667d790f99bd7e7c7c98cfd3f40ae1c7f3789fa8"};
-function engine(){if(!enginePromise)enginePromise=import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";return m;}).catch(e=>{enginePromise=null;throw e;});return enginePromise;}
+function engine(){if(!enginePromise)enginePromise=import("./vendor/pdfjs/pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc=new URL("./vendor/pdfjs/pdf.worker.min.mjs",location.href).href;return m;}).catch(e=>{enginePromise=null;throw e;});return enginePromise;}
 const current=x=>active===x&&x.root.isConnected;
 function status(x,message){if(current(x))x.root.querySelector("[data-reader-status]").textContent=message;}
 function timeout(p,ms,onTimeout){let t;return Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>{try{onTimeout?.();}catch(e){}reject(Error("Quá thời gian tải tài liệu."));},ms);})]).finally(()=>clearTimeout(t));}
 function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function read(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}}
 function hideCanvas(x){const c=x.root.querySelector("canvas");c.hidden=true;c.removeAttribute("data-rendered");}
-function control(x){if(!current(x))return;let n=x.root.querySelector("[data-reader-number]");n.textContent="Trang "+x.page+" / "+x.spec.end;x.root.querySelector("[data-reader-prev]").disabled=!x.pdf||x.page<=x.spec.start;x.root.querySelector("[data-reader-next]").disabled=!x.pdf||x.page>=x.spec.end;}
+function control(x){if(!current(x))return;let n=x.root.querySelector("[data-reader-number]");n.textContent="Trang "+x.page+" / "+x.spec.end;const j=x.root.querySelector("[data-reader-jump]");if(j)j.value=x.page;x.root.querySelector("[data-reader-prev]").disabled=!x.pdf||x.page<=x.spec.start;x.root.querySelector("[data-reader-next]").disabled=!x.pdf||x.page>=x.spec.end;}
 function cache(id,pdf){if(documents.has(id)&&documents.get(id)!==pdf)documents.get(id).destroy().catch(()=>{});documents.delete(id);documents.set(id,pdf);while(documents.size>2){const [k,d]=documents.entries().next().value;documents.delete(k);d.destroy().catch(()=>{});}}
 async function openRemote(spec){
  const m=await engine(),url="/api/textbook-source?id="+encodeURIComponent(spec.id);
- async function bytes(a,b,signal){const headers={Range:"bytes="+a+"-"+(b-1)};const res=await fetch(url,{headers,credentials:"omit",cache:"no-store",signal:signal?AbortSignal.any([signal,AbortSignal.timeout(20000)]):AbortSignal.timeout(20000)});if(res.status!==206||res.headers.get("content-range")!=="bytes "+a+"-"+(b-1)+"/"+spec.bytes)throw Error("Drive chưa cho website đọc trực tiếp.");const data=new Uint8Array(await res.arrayBuffer());if(data.length!==b-a)throw Error("Thiếu dữ liệu PDF.");return data;}
+ async function bytes(a,b,signal){const headers={Range:"bytes="+a+"-"+(b-1)};const res=await fetch(url,{headers,credentials:"omit",cache:"no-store",signal:signal?AbortSignal.any([signal,AbortSignal.timeout(60000)]):AbortSignal.timeout(60000)});if(res.status!==206||res.headers.get("content-range")!=="bytes "+a+"-"+(b-1)+"/"+spec.bytes)throw Error("Drive chưa cho website đọc trực tiếp.");const data=new Uint8Array(await res.arrayBuffer());if(data.length!==b-a)throw Error("Thiếu dữ liệu PDF.");return data;}
  const head=await bytes(0,1024);if(String.fromCharCode(...head.slice(0,5))!=="%PDF-")throw Error("Nguồn không phải PDF.");
  let task,transportError;
  class R extends m.PDFDataRangeTransport{
@@ -43,14 +43,14 @@ async function openRemote(spec){
   abort(){this.controller.abort();}
  }
  task=m.getDocument({range:new R(),length:spec.bytes,disableStream:true,disableAutoFetch:true,rangeChunkSize:262144,isEvalSupported:false,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/"});
- try{const pdf=await timeout(task.promise,30000,()=>task.destroy());if(pdf.numPages!==spec.pages){await pdf.destroy();throw Error("Sai số trang nguồn.");}return pdf;}catch(e){task.destroy().catch(()=>{});throw transportError||e;}
+ try{const pdf=await timeout(task.promise,90000,()=>task.destroy());if(pdf.numPages!==spec.pages){await pdf.destroy();throw Error("Sai số trang nguồn.");}return pdf;}catch(e){task.destroy().catch(()=>{});throw transportError||e;}
 }
 async function loadFile(x,file){
  if(!file)return;if(file.size!==x.spec.bytes)throw Error("Không đúng kích thước của PDF gốc.");
  status(x,"Đang xác minh đúng bản PDF từ Drive…");const data=await file.arrayBuffer();
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),v=>v.toString(16).padStart(2,"0")).join("");if(sha!==digestBySize[x.spec.bytes])throw Error("PDF không khớp bản nguồn đã đối chiếu.");
  const m=await engine(),task=m.getDocument({data:new Uint8Array(data),isEvalSupported:false,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/"});
- const pdf=await timeout(task.promise,30000,()=>task.destroy());if(pdf.numPages!==x.spec.pages){await pdf.destroy();throw Error("Sai số trang nguồn.");}cache(x.spec.id,pdf);if(current(x)){x.pdf=pdf;await paint(x);}
+ const pdf=await timeout(task.promise,90000,()=>task.destroy());if(pdf.numPages!==x.spec.pages){await pdf.destroy();throw Error("Sai số trang nguồn.");}cache(x.spec.id,pdf);if(current(x)){x.pdf=pdf;await paint(x);}
 }
 async function paint(x){
  if(!x.pdf||!current(x))return;const serial=++x.serial;hideCanvas(x);control(x);status(x,"Đang hiển thị trang "+x.page+"…");
@@ -75,6 +75,7 @@ function mount(){
  const answer=root.querySelector("[data-reader-answer]");if(answer){answer.value=read(answerKey);answer.addEventListener("input",()=>store(answerKey,answer.value));}
  root.querySelector("[data-reader-load]").addEventListener("click",()=>load(x));
  root.querySelector("[data-reader-file]").addEventListener("change",async e=>{try{await loadFile(x,e.target.files[0]);}catch(err){status(x,"Không nạp được PDF: "+err.message);}});
+ root.querySelector("[data-reader-jump]")?.addEventListener("change",e=>{x.page=Number(e.target.value);paint(x);});
  root.querySelector("[data-reader-prev]").addEventListener("click",()=>{if(x.page>spec.start){x.page--;paint(x);}});
  root.querySelector("[data-reader-next]").addEventListener("click",()=>{if(x.page<spec.end){x.page++;paint(x);}});
  control(x);if(x.pdf)paint(x);else load(x);

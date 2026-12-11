@@ -39,7 +39,7 @@ def readings(s):
     return {reading(p) for p in re.split(r"[/／;；]", s) if p.strip()}
 def valid(w,x):
     if not x or x.get("w")!=w["h"] or not x.get("cn") or not x.get("py") or not (x.get("vi") or x.get("en")):return False
-    if form(w["h"]) not in x["cn"] and not ("（一）" in w["h"] and form(w["h"]).replace("一","") in x["cn"]):return False
+    if not any(v and v in x["cn"] for v in [form(w["h"]),re.sub(r"[（(][^）)]*[）)]","",form(w["h"])),re.sub(r"[（）()]","",form(w["h"]))]) and not ("…" in w["h"] and all(v in x["cn"] for v in w["h"].split("…") if v)) and not ("（一）" in w["h"] and form(w["h"]).replace("一","") in x["cn"]):return False
     return x.get("src")=="own" or bool(x.get("id") and x.get("head") and x.get("reading") and readings(x["reading"]) & readings(w["p"]))
 def main():
     parser=argparse.ArgumentParser()

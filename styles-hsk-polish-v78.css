@@ -1370,3 +1370,31 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 .app-shell .container .duck-six-stage-room .duck-lesson-tabs .btn{min-height:42px;flex-direction:row;font-size:12px}
 .app-shell .container .duck-six-stage-room .duck-lesson-tabs .btn.is-current{background:#fffefa;color:#7b1732;box-shadow:0 1px 4px #49252d15}
 @media(max-width:740px){.app-shell .container .duck-main-study-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.app-shell .container .duck-main-study-tabs .btn{min-height:51px;font-size:11px}.app-shell .container .duck-six-stage-room .duck-lesson-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.app-shell .container .duck-six-stage-room .duck-lesson-tabs .btn{font-size:11px;flex-direction:column}}
+
+/* V15: single compact lesson navigation, matching the former secondary strip. */
+.app-shell .container .duck-six-stage-room .duck-main-study-tabs{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;
+ width:100%;padding:5px;box-sizing:border-box;background:#f0e8dc;
+ border:1px solid #e7d9cb;border-radius:12px;
+}
+.app-shell .container .duck-six-stage-room .duck-main-study-tabs .btn{
+ display:flex;flex-direction:row;align-items:center;justify-content:center;
+ min-height:43px;padding:9px 6px;gap:6px;border-radius:9px;
+ font-size:12px;font-weight:650;line-height:1.35;color:#69514b;
+ background:transparent;box-shadow:none;white-space:nowrap;
+}
+.app-shell .container .duck-six-stage-room .duck-main-study-tabs .btn>.icon{width:16px;height:16px;flex-shrink:0}
+.app-shell .container .duck-six-stage-room .duck-main-study-tabs .btn.is-current{
+ background:#fffefa;color:#7b1732;box-shadow:0 1px 5px #49252d12;
+}
+.app-shell .container .duck-six-stage-room .duck-main-study-tabs .btn.secondary:hover{background:#fffefa9c;color:#7b1732}
+.duck-six-stage-room .duck-main-study-tabs .duck-stage-done{position:static;display:inline-flex;color:#28613c}
+.duck-six-stage-room .duck-main-study-tabs .is-current .duck-stage-done{color:#28613c}
+.duck-lesson-mode-picker{display:flex;align-items:center;gap:7px;border:1px solid #e7d9cb;background:#fffefa;border-radius:10px;padding:0 10px;min-height:42px;box-sizing:border-box;color:#69514b;font-size:11px;white-space:nowrap}
+.duck-lesson-mode-picker select{background:transparent;color:#7b1732;border:0;font:inherit;font-size:12px;font-weight:700;min-height:39px;max-width:160px;cursor:pointer;outline-offset:2px}
+.duck-six-stage-room .duck-lesson-header{gap:12px;margin-bottom:13px}
+.duck-six-stage-room .duck-lesson-stage-overview{gap:11px}
+.app-shell .container .duck-six-stage-room .duck-focus-layout{width:100%;max-width:none}
+@media(max-width:900px){.app-shell .container .duck-six-stage-room .duck-main-study-tabs .btn{font-size:11px;gap:4px;padding:8px 3px;white-space:normal}}
+@media(max-width:740px){.app-shell .container .duck-six-stage-room .duck-main-study-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.app-shell .container .duck-six-stage-room .duck-main-study-tabs .btn{min-height:38px}.duck-lesson-mode-picker{min-height:36px}.duck-lesson-mode-picker select{min-height:34px}}
+@media(max-width:420px){.app-shell .container .duck-six-stage-room .duck-main-study-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -1032,22 +1032,11 @@ async function flashTranslateExampleV717(){
  }catch(e){alert("Chưa thể tải mô hình dịch trên thiết bị. Vui lòng dùng bản dịch tiếng Anh tham khảo.");}finally{if(el.isConnected)el.disabled=false;}
 }
 function duckFocusCard(){document.querySelector(".flash-layout > .flash-central")?.focus({preventScroll:true});}
-function duckLibraryFlashFaces(w,revealed){
- flashExampleEnsureV717(w);var badge='<span class="flash-level badge">'+esc(hskVocabLabel(w.level))+'</span>';
- return '<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">← Chưa nhớ</span>'
- +'<span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">Tiếp theo →</span>'
- +'<div class="flash-v714-stage'+(revealed?' is-flipped':'')+'">'
- +'<div class="flash-v714-face flash-v714-front" aria-hidden="'+revealed+'">'+badge+'<small class="flash-v714-label">MẶT TRƯỚC</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="hint-text">Bạn có nhớ nghĩa của từ này?</div><div class="hint">Chạm để lật thẻ</div></div>'
- +'<div class="flash-v714-face flash-v714-back" aria-hidden="'+(!revealed)+'">'+badge+'<small class="flash-v714-label">MẶT SAU</small><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div><div class="pinyin">'+esc(w.p)+'</div><div class="meaning">'+esc(w.v)+'</div>'
- +(w.kind?'<div class="hsk-vocab-kind">'+esc(w.kind)+'</div>':'')
- +'<div class="flash-v714-example" data-word-id="'+w.id+'">'+flashExampleMarkupV717(w)+'</div>'
- +'<div class="hint">Chạm để lật lại</div></div></div>';
-}
 function duckIsLessonFlash(){const p=duckSession&&duckPack(duckSession.key);return !!p?.bookId;}
 function flashFacesV714(w,revealed){
- if(!duckIsLessonFlash())return duckLibraryFlashFaces(w,revealed);
+ const browse=!duckSession;
  flashExampleEnsureV717(w);const pos=w.pos||w.kind||"",meta='<div class="duck-focus-word-meta"><span>'+esc(w.p||"")+'</span>'+(pos?'<span class="duck-focus-pos">'+esc(pos)+'</span>':"")+'</div>';
- return '<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">Chưa thuộc</span><span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">Đã nhớ</span><div class="flash-v714-stage'+(revealed?' is-flipped':'')+'">'
+ return '<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">'+(browse?"← Quay lại":"Chưa thuộc")+'</span><span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">'+(browse?"Tiếp tục →":"Đã nhớ")+'</span><div class="flash-v714-stage'+(revealed?' is-flipped':'')+'">'
  +'<div class="flash-v714-face flash-v714-front" aria-hidden="'+revealed+'"><div class="duck-focus-center"><div class="hanzi" lang="zh-CN">'+esc(w.h)+'</div>'+meta+'<button type="button" class="duck-focus-sound" data-action="speak" data-id="'+w.id+'" aria-label="Nghe từ">'+ic("audio")+'</button></div><span class="duck-focus-hint">Space hoặc chạm để lật thẻ</span></div>'
  +'<div class="flash-v714-face flash-v714-back" aria-hidden="'+(!revealed)+'"><div class="duck-focus-answer"><div class="meaning">'+esc(w.v)+'</div><div class="duck-focus-answer-word"><strong lang="zh-CN">'+esc(w.h)+'</strong>'+meta+'</div><div class="duck-focus-example-shell"><div class="flash-v714-example" data-word-id="'+w.id+'">'+flashExampleMarkupV717(w)+'</div><button class="duck-focus-sound" type="button" data-action="flashSpeakExample" aria-label="Nghe câu ví dụ">'+ic("audio")+'</button></div>'+(pos?'<div class="duck-focus-detail"><b>Từ loại</b><span>'+esc(pos)+'</span></div>':"")+'<span class="duck-focus-hint">Space hoặc chạm để lật lại</span></div></div></div>';
 }
@@ -1088,39 +1077,21 @@ function duckFlashSetup(p){
 }
 function duckSessionIds(p,ids,pending){const cfg=state.settings.flashSessionV9||{},filter=cfg.filter||"pending";let a=filter==="all"?ids.slice():filter==="due"?p.words.filter(w=>duckReviewFor(w)&&Number(duckReviewFor(w).next)<=Date.now()).map(w=>w.id):pending.length||cfg.filter==="pending"?pending.slice():ids.slice();if(cfg.order==="random"){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}const limit=Number(cfg.limit)||0;return limit>0?a.slice(0,limit):a;}
 function duckStartLevelSession(){const l=duckActiveBook(),p=l&&duckLinkedPack(l.id);if(p){duckStart(p);return;}const words=flashSource();if(!words.length)return;const ids=words.map(w=>w.id),selected=duckSessionIds({words},ids,words.filter(w=>!duckKnownWord(w)).map(w=>w.id));duckDuePack={key:"review-v729",level:hskVocabLevel(state.level),number:0,reviewOnly:true,words:selected.map(id=>words.find(w=>w.id===id)).filter(Boolean)};duckStart(duckDuePack);}
-function duckLibraryFlashPage(){
- var routePack=new URLSearchParams(location.hash.split("?")[1]||"").get("pack");
- if(routePack&&!duckPack(routePack))return head("Flashcard bài học","Không tìm thấy bộ từ của bài này.")+button("Về lộ trình","nav",'data-to="roadmap"',"secondary");
- if(duckSession&&!duckSession.queue.length)return duckFinish();
- var arr=flashWords(),w=arr[((flashIndex%arr.length)+arr.length)%arr.length];
- if(!w)return head("Flashcard","Chưa có từ nào.");
- var pack=duckSession&&duckPack(duckSession.key),chapter=pack?.bookId&&duckLinked(pack.bookId),active=duckBook(state.settings.activeBooksV728?.[hskVocabLevel(state.level)])||duckActiveBook();
- var sourcePanel=!duckSession&&!courseFlashIds?'<div class="notice"><b>Kho từ vựng '+esc(hskVocabLabel(hskVocabLevel(state.level)))+'</b><p>'+flashSource().length+' từ · Học toàn bộ từ vựng của cấp độ, không giới hạn theo bài hoặc lịch ôn.</p></div>':"";
-
- return head("Flashcard & SRS",duckSession?duckTitle(duckPack(duckSession.key)):"Học và ôn toàn bộ từ vựng theo cấp HSK.")+sourcePanel+(duckSession?'<div class="duck-session-bar">'+(chapter?button("← Về từ vựng của bài","duckLinkedStep",'data-book="'+pack.bookId+'" data-value="flash"',"secondary sm"):button("← Về bộ từ","duckOpen",'data-pack="'+duckSession.key+'"',"secondary sm"))+duckMeter(duckSession.done,duckSession.total)+'<span>'+duckSession.done+' / '+duckSession.total+'</span></div>':studyLevelsBar())+(courseFlashIds?'<div class="study-lesson-head"><span class="study-pill">Ôn theo bài: '+esc(STUDY_LESSONS[courseIndex]?.title||"")+"</span>"+button("Về bài học","topicFlashExit","","secondary")+'</div>':"")
-  +'<div class="flash-layout"><div class="flash-count">Tổng số thẻ: '+arr.length+' · '+(((flashIndex%arr.length)+arr.length)%arr.length+1)+' / '+arr.length+'</div>'
-  +'<div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="Lật Flashcard, vuốt trái để ghi nhận chưa nhớ, vuốt phải để chuyển thẻ">'
-  +flashFacesV714(w,flipped)+'</div>'
-  +'<div class="flash-controls flash-audio">'+button(ic("audio")+" Nghe từ","speak",'data-id="'+w.id+'"',"secondary")+button("Nghe câu ví dụ","flashSpeakExample","","secondary")+'<button class="btn secondary" data-action="flashTranslateExample" '+((flashExampleV714(w)?.en&&!flashExampleV714(w)?.vi&&!flashExampleTranslationsV717.has(flashExampleV714(w)?.cn))?'':'hidden')+'>Dịch tiếng Việt</button></div>'
-  +'<div class="flash-swipe-actions">'+button("← Chưa nhớ","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Đã nhớ →","nextflash","","flash-next")+'</div>'
-  +'<div class="flash-back-row">'+button("← Thẻ trước","prevflash",duckSession&&!duckSession.history.length?"disabled":"","secondary flash-prev")+'</div>'
-  +'<p class="flash-swipe-help">Vuốt trái: Chưa nhớ · Vuốt phải: Tiếp theo · Chạm thẻ để lật</p>'
-  +'<div class="flash-motion-option"><label><input id="flashMotionV716" type="checkbox" '+(state.settings.flashMotion!==false?'checked':'')+'> Hiệu ứng lật 3D</label></div>'
-  +'<div class="notice duck-flash-sources">Lịch ôn tập được lưu trên thiết bị của bạn.</div></div>';
-}
 function flashPage(){
- if(!duckIsLessonFlash())return duckLibraryFlashPage();
- var routePack=new URLSearchParams(location.hash.split("?")[1]||"").get("pack");
+ const routePack=new URLSearchParams(location.hash.split("?")[1]||"").get("pack");
  if(routePack&&!duckPack(routePack))return head("Flashcard bài học","Không tìm thấy bộ từ của bài này.")+button("Về lộ trình","nav",'data-to="roadmap"',"secondary");
  if(duckSession&&!duckSession.queue.length)return duckFinish();
- var arr=flashWords(),w=arr[((flashIndex%arr.length)+arr.length)%arr.length];if(!w)return head("Flashcard","Chưa có từ nào.");
- var pack=duckSession&&duckPack(duckSession.key),chapter=pack?.bookId&&duckLinked(pack.bookId),active=duckBook(state.settings.activeBooksV728?.[hskVocabLevel(state.level)])||duckActiveBook();
- const total=duckSession?.total||arr.length,done=duckSession?.done??Math.max(0,Math.min(arr.length-1,flashIndex)),label=pack?duckTitle(pack):hskVocabLabel(hskVocabLevel(state.level))+" · Flashcard";
- const exit=button("×","duckLinkedStep",'data-book="'+esc(pack.bookId)+'" data-value="flash" aria-label="Về từ vựng của bài"',"duck-focus-exit");
- return '<div class="duck-focus-session" data-focus-active="'+(duckSession?"true":"false")+'">'+(!duckSession?'<div class="duck-focus-library">'+studyLevelsBar()+(active?button("Học từ bài hiện tại","duckStart",'data-pack="'+active.id+'"',"secondary sm"):"")+'</div>':"")+'<div class="duck-focus-toolbar">'+exit+'<div class="duck-focus-title"><strong>'+esc(label)+'</strong>'+(chapter?'<small data-flash-book="'+esc(pack.bookId)+'" data-flash-total="'+pack.words.length+'">'+pack.words.length+' từ của bài · '+duckFlashPassed(pack).length+' đã nhớ</small>':'<small>Ôn tập từ vựng</small>')+'</div>'+duckSessionTools(pack,"flash")+'<button class="duck-focus-settings" data-action="duckFlashSetup" aria-label="Thiết lập">'+ic("settings")+'</button></div><div class="duck-focus-progress">'+duckMeter(done,total)+'<strong>'+done+' / '+total+'</strong></div>'
- +'<div class="flash-layout duck-focus-layout"><div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="Lật Flashcard, vuốt trái để ghi nhận chưa nhớ, vuốt phải để ghi nhận đã nhớ">'+flashFacesV714(w,flipped)+'</div>'
- +'<div class="duck-focus-utilities"><button class="btn secondary" data-action="duckFlashHands" aria-pressed="'+duckFlashHands+'">'+ic("headphones")+(duckFlashHands?"Dừng nghe rảnh tay":"Nghe rảnh tay")+'</button><button class="btn secondary" data-action="flashTranslateExample" '+((flashExampleV714(w)?.en&&!flashExampleV714(w)?.vi&&!flashExampleTranslationsV717.has(flashExampleV714(w)?.cn))?'':'hidden')+'>Dịch tiếng Việt</button></div>'
- +'<div class="flash-swipe-actions duck-focus-ratings">'+button("↶","prevflash",(duckSession&&!duckSession.history.length?"disabled ":"")+'aria-label="Hoàn tác"',"secondary flash-prev")+button("Chưa thuộc <kbd>←</kbd>","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Đã nhớ <kbd>→</kbd>","nextflash","","flash-next")+'</div><p class="flash-swipe-help">Space để lật · ← Chưa thuộc · → Đã nhớ · Backspace hoàn tác</p></div></div>';
+ const arr=flashWords(),pos=arr.length?((flashIndex%arr.length)+arr.length)%arr.length:0,w=arr[pos];
+ const browse=!duckSession,pack=duckSession&&duckPack(duckSession.key),lesson=duckIsLessonFlash(),chapter=lesson&&duckLinked(pack.bookId),level=hskVocabLabel(hskVocabLevel(state.level));
+ const library=browse?head("Flashcard","Duyệt toàn bộ kho từ vựng theo cấp HSK.")+'<div class="duck-focus-library">'+studyLevelsBar()+'</div>':"";
+ if(!w)return library+head("Chưa có từ vựng","Hãy chọn cấp độ khác.");
+ const total=browse?arr.length:duckSession.total,done=browse?pos+1:duckSession.done,label=pack?duckTitle(pack):level+" · Kho từ vựng";
+ const exit=lesson?button("×","duckLinkedStep",'data-book="'+esc(pack.bookId)+'" data-value="flash" aria-label="Về từ vựng của bài"',"duck-focus-exit"):pack?button("×","duckOpen",'data-pack="'+esc(pack.key)+'" aria-label="Về bộ từ"',"duck-focus-exit"):"";
+ const sub=chapter?'<small data-flash-book="'+esc(pack.bookId)+'" data-flash-total="'+pack.words.length+'">'+pack.words.length+' từ của bài · '+duckFlashPassed(pack).length+' đã nhớ</small>':'<small>'+(browse?total+' từ · Duyệt tự do, không chấm mức độ nhớ':"Ôn tập từ vựng")+'</small>';
+ const controls=browse?'<div class="flash-swipe-actions duck-focus-ratings duck-focus-browse-controls">'+button("← Quay lại <kbd>←</kbd>","prevflash",'aria-label="Từ trước"',"secondary flash-prev")+button("Tiếp tục → <kbd>→</kbd>","nextflash",'aria-label="Từ tiếp theo"',"flash-next")+'</div><p class="flash-swipe-help">Space để lật · ← Từ trước · → Từ tiếp theo</p>':'<div class="flash-swipe-actions duck-focus-ratings">'+button("↶","prevflash",(!duckSession.history.length?"disabled ":"")+'aria-label="Hoàn tác"',"secondary flash-prev")+button("Chưa thuộc <kbd>←</kbd>","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Đã nhớ <kbd>→</kbd>","nextflash","","flash-next")+'</div><p class="flash-swipe-help">Space để lật · ← Chưa thuộc · → Đã nhớ · Backspace hoàn tác</p>';
+ return '<div class="duck-focus-session" data-focus-active="'+(lesson?"true":"false")+'" data-flash-browse="'+browse+'">'+library+'<div class="duck-focus-toolbar">'+exit+'<div class="duck-focus-title"><strong>'+esc(label)+'</strong>'+sub+'</div>'+duckSessionTools(pack,"flash")+(browse?'<label class="duck-focus-motion"><input id="flashMotionV716" type="checkbox" '+(state.settings.flashMotion!==false?"checked":"")+'> Lật 3D</label>':'<button class="duck-focus-settings" data-action="duckFlashSetup" aria-label="Thiết lập">'+ic("settings")+'</button>')+'</div><div class="duck-focus-progress">'+duckMeter(done,total)+'<strong>'+done+' / '+total+'</strong></div>'
+ +'<div class="flash-layout duck-focus-layout"><div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="'+(browse?"Lật Flashcard, dùng mũi tên trái hoặc phải để chuyển từ":"Lật Flashcard, vuốt trái nếu chưa thuộc, vuốt phải nếu đã nhớ")+'">'+flashFacesV714(w,flipped)+'</div>'
+ +'<div class="duck-focus-utilities"><button class="btn secondary" data-action="duckFlashHands" aria-pressed="'+duckFlashHands+'">'+ic("headphones")+(duckFlashHands?"Dừng nghe rảnh tay":"Nghe rảnh tay")+'</button><button class="btn secondary" data-action="flashTranslateExample" '+((flashExampleV714(w)?.en&&!flashExampleV714(w)?.vi&&!flashExampleTranslationsV717.has(flashExampleV714(w)?.cn))?'':'hidden')+'>Dịch tiếng Việt</button></div>'+controls+'</div></div>';
 }
 function studyListenSelector(){
  var arr=STUDY_LESSONS.filter(function(l){return l.level===state.level;});
@@ -1396,7 +1367,7 @@ function flashPreviewWord(direction){
  if(duckSession){var q=duckSession.queue,h=duckSession.history[duckSession.history.length-1];return duckPackWord(duckPack(duckSession.key),direction==="previous"?(h?.queue[0]||q[0]):(q[1]||q[0]));}
  var list=flashWords();if(!list.length)return null;
  var pos=((flashIndex%list.length)+list.length)%list.length;
- var nextIndex=pos+(direction==="previous"?-1:1);
+ var nextIndex=pos+(direction==="previous"||direction==="left"?-1:1);
  return list[((nextIndex%list.length)+list.length)%list.length];
 }
 function flashPreviewHTML(direction){
@@ -1434,8 +1405,8 @@ function flashCommit(direction,wordId){
   }
   flashIndex=0;flipped=false;render();var card=document.querySelector(".flash-layout > .flash-central");if(card)card.focus({preventScroll:true});return;
  }
- if(direction==="left")rate(wordId,"again");
- else if(direction==="right")rate(wordId,"good");else flashAdvance(-1);
+ if(!duckFlashHands&&duckSpeechSupported())window.speechSynthesis.cancel();
+ flashAdvance(direction==="left"||direction==="previous"?-1:1);duckFocusCard();if(duckFlashHands)duckHandsPlay();
 }
 function flipFlashcard(){
  if(flashIsBusy())return;
@@ -1706,7 +1677,7 @@ case "nextflash":flashMove("right");break;
 case "prevflash":flashMove("previous");break;
 case "rate":rate(id,el.dataset.grade);break;
 case "examLevel":if(id>=1&&id<=7){window.HSKAdvancedRoom?.exit();if(exam){examDraftSave();exam=null;}state.settings.examLevelV807=id;duckExamFilter="all";save();go("exam?library=1");}break;
-case "level":if(id>=1&&id<=9){if(urlPage()==="exam"){window.HSKAdvancedRoom?.exit();if(exam){examDraftSave();exam=null;}}duckExamFilter="all";matching=null;duckSession=null;courseFlashIds=null;state.level=id;vocabLevel=hskVocabLevel(id);vocabPageIndex=0;flashIndex=0;flipped=false;save();render();}break;
+case "level":if(id>=1&&id<=9){if(urlPage()==="flashcards")duckStopHands();if(urlPage()==="exam"){window.HSKAdvancedRoom?.exit();if(exam){examDraftSave();exam=null;}}duckExamFilter="all";matching=null;duckSession=null;courseFlashIds=null;state.level=id;vocabLevel=hskVocabLevel(id);vocabPageIndex=0;flashIndex=0;flipped=false;save();render();}break;
 case "listen":say(LISTEN[listenIndex].h,Number(el.dataset.speed)||.88);break;
 case "nextlisten":if(billingGate()){go("pro");break;}listenIndex=(listenIndex+1)%LISTEN.length;listenFeedback="";render();break;
 case "checklisten":checkListen(false);break;

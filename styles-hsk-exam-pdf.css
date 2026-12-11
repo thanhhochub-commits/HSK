@@ -16,3 +16,15 @@
 .duck-pdf-reader:fullscreen{display:flex;flex-direction:column;border-radius:0;border:0;width:100%;height:100%;background:#fffdf9}.duck-pdf-reader:fullscreen .duck-pdf-scroll{flex:1;min-height:0;height:auto}
 @media(max-width:850px){.duck-pdf-levels{grid-template-columns:repeat(4,minmax(0,1fr))}.duck-pdf-header,.duck-pdf-toolbar{padding:12px}.duck-pdf-scroll{min-height:400px}}
 @media(max-width:480px){.duck-pdf-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.duck-pdf-title h2{font-size:20px}.duck-pdf-tools{width:100%}.duck-pdf-toolbar{gap:7px}.duck-pdf-scroll{height:68dvh;min-height:360px}.duck-pdf-pages{gap:9px}}
+
+/* The existing room, audio, answer sheet, timer and controls remain unchanged. */
+.app-shell .exam-question-content .duck-pdf-reader{--pdf-ink:#392b27;--pdf-accent:#7b1732;--pdf-line:#e5d7cc;max-width:100%;min-width:0;margin:4px 0 16px;font-size:13px}
+.app-shell .exam-question-content .duck-pdf-header{padding:12px 14px}
+.app-shell .exam-question-content .duck-pdf-title h2{font-size:17px;margin:0}
+.app-shell .exam-question-content .duck-pdf-title>span:last-child{font-size:11px}
+.app-shell .exam-question-content .duck-pdf-toolbar{padding:8px 12px;gap:8px}
+.app-shell .exam-question-content .duck-pdf-status{padding:6px 12px}
+.app-shell .exam-question-content .duck-pdf-scroll{height:64dvh;min-height:350px}
+.app-shell .exam-question-content .duck-pdf-pages{gap:12px}
+.app-shell .exam-question-content .duck-pdf-reader:fullscreen .duck-pdf-scroll{flex:1;height:auto;min-height:0}
+@media(max-width:480px){.app-shell .exam-question-content .duck-pdf-scroll{height:58dvh;min-height:330px}.app-shell .exam-question-content .duck-pdf-toolbar{padding:7px}.app-shell .exam-question-content .duck-pdf-header{padding:10px}.app-shell .exam-question-content .duck-pdf-tools{gap:5px}.app-shell .exam-question-content .duck-pdf-control{padding:6px 8px}}

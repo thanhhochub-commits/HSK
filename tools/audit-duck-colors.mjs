@@ -130,35 +130,6 @@ try{
   await p.close();console.log("PASS V8.11 sidebar and removed tutor",width);
  }
 
- // Exercise the inline advanced question room without publishing draft exam data.
- for(const width of [1366,390]){
-  const p=await browser.newPage({viewport:{width,height:768}});
-  await p.route(base+"/__advanced_render_test",r=>r.fulfill({contentType:"text/html",body:'<!doctype html><html><head><link rel="stylesheet" href="/styles-hsk-exams-v6.css"></head><body><div class="app-shell"><div class="container" id="testRoot"></div></div></body></html>'}));
-  await p.goto(base+"/__advanced_render_test");
-  for(const name of ["hsk-fixed-exam-data-v6.js","hsk-a4-papers-v827.js","hsk-exam-html-v829.js","hsk-exam-reader-html-v829.js","hsk-advanced-room-v75.js"])await p.addScriptTag({path:path.join(root,name)});
-  await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:404,body:""}));
-  const fixture=await p.evaluate(()=>{const code="H79-01",spec=window.HSKA4Papers.papers[code],r=window.HSKAdvancedRoom;r.start(window.HSKFixedExamData.advancedPapers[0],7,"mock");document.querySelector("#testRoot").innerHTML=r.render();r.mount();return {format:"hsk-html-v1",code,source:"Original synthetic test",pages:Array.from({length:spec.count},(_,i)=>({sourcePage:spec.first+i,blocks:[{type:"question",text:"测试 "+(i+1)}]}))};});
-  const group=p.locator("#advancedQuestionContent");
-  const retry=p.locator("[data-advanced-retry]");
-  await group.getByText(/chưa có nội dung HTML/).waitFor();
-  assert.equal(await p.locator('[data-advanced-choice="T"]').isDisabled(),true);
-  assert.equal(await p.locator(".exam-advanced-shell canvas, .exam-advanced-shell iframe, .exam-advanced-shell input[type=file]").count(),0);
-  await p.unroute("**/exam-content/H79-01.json");
-  await p.route("**/exam-content/H79-01.json",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
-  await retry.click();
-  await group.getByText("测试 1",{exact:true}).waitFor();
-  await p.locator('[data-advanced-choice="T"]').click();
-  assert.equal(await p.locator("#advancedCount").textContent(),"1/98");
-  await p.locator('[data-advanced-question="54"]').click();
-  await group.getByText(/Nội dung chung|Nội dung câu 54/).waitFor();
-  assert.equal(await group.getAttribute("data-question"),"54");
-  assert.match(await p.locator("#advancedQuestionTitle").textContent(),/Câu 54/);
-  p.once("dialog",dialog=>dialog.accept());
-  await p.locator("[data-advanced-finish]").click();
-  await p.locator("#advancedResult").getByRole("heading",{name:"Đối chiếu câu sai"}).waitFor();
-  assert.equal(await p.locator("#advancedResult a").count(),0);
-  await p.close();
- }
  for(const [width,height] of [[1366,768],[390,844]]){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
   const errors=[];page.on("pageerror",e=>errors.push(String(e)));
@@ -403,21 +374,29 @@ try{
   await flash.press("Space");await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return !el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11-1)<.001&&!el.getAnimations().length;});
   assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
-  await page.evaluate(()=>location.hash="exam");await page.locator(".duck-pdf-reader").waitFor();
+  await page.evaluate(()=>location.hash="exam?library=1");await page.locator(".exam-cards").waitFor();
   const levels=[102,126,153,164,206,206,148];
-  assert.equal(await page.locator(".duck-pdf-level").count(),7);
+  assert.equal(await page.locator(".exam-levels .btn").count(),7);
   for(let i=0;i<levels.length;i++){
-    await page.locator('.duck-pdf-level[data-id="'+(i+1)+'"]').click();
-    await page.locator('.duck-pdf-sheet[data-pdf-page="1"][data-rendered="1"]').waitFor({timeout:30000});
+    await page.locator('.exam-levels [data-id="'+(i+1)+'"]').click();
+    await page.locator('[data-action="'+(i===6?'advancedStart':'startExam')+'"][data-mode="mock"]').nth(1).click();
+    const reader=page.locator(".duck-pdf-reader");await reader.waitFor();
+    const code=await reader.getAttribute("data-pdf-code");
+    const first=await page.evaluate(code=>window.HSKExamPDF.startPages[code][0],code);
+    await page.locator('.duck-pdf-sheet[data-pdf-page="'+first+'"][data-rendered="1"]').waitFor({timeout:30000});
     assert.equal(await page.locator(".duck-pdf-sheet").count(),levels[i]);
-    assert.equal(await page.locator(".exam-question-content, canvas[data-crop], .exam-native-shell").count(),0);
-    await page.locator("input[data-pdf-page]").fill(String(levels[i]));
-    await page.locator("[data-pdf-jump]").click();
-    await page.locator('.duck-pdf-sheet[data-pdf-page="'+levels[i]+'"][data-rendered="1"]').waitFor({timeout:30000});
-    assert.ok(await page.locator("[data-pdf-scroll]").evaluate(e=>e.scrollTop>0));
-    if(i===0||i===6)await inspect("exam-pdf-"+(i+1));
+    assert.equal(await page.locator(".exam-native-nav").count(),1);
+    assert.equal(await page.locator("canvas[data-crop]").count(),0);
+    await page.locator("input[data-pdf-page]").fill(String(first+1));await page.locator("[data-pdf-jump]").click();
+    await page.locator('.duck-pdf-sheet[data-pdf-page="'+(first+1)+'"][data-rendered="1"]').waitFor({timeout:30000});
+    const node=await reader.elementHandle(),scroll=await page.locator("[data-pdf-scroll]").evaluate(e=>e.scrollTop);
+    const answer=page.locator(i===6?"[data-advanced-choice]":"[data-action=examPick]").first();
+    assert.equal(await answer.isEnabled(),true);await answer.click();
+    assert.ok(await node.evaluate(e=>e.isConnected));assert.ok(Math.abs(await page.locator("[data-pdf-scroll]").evaluate(e=>e.scrollTop)-scroll)<4);
+    if(i===0||i===6)await inspect("exam-pdf-room-"+(i+1));
+    await page.locator(i===6?'[data-action="advancedExit"]':'[data-action="examLibrary"]').first().click();await page.locator(".exam-cards").waitFor();
   }
-  console.log("PASS: seven continuous document viewers, first and final pages",width);
+  console.log("PASS: original exam rooms, seven PDF sources and persistent scroll after answering",width);
   if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
   else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
   assert.deepEqual(errors,[]);

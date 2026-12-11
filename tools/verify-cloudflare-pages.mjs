@@ -200,19 +200,25 @@ assert.match(pageReaderSource,/HSKExamHTML/);
 assert.doesNotMatch(pageReaderSource,/<canvas|createElement\("canvas"\)|getDocument\(/);
 assert.match(duckApp,/paper\.replaceWith\(nextPaper\)/);assert.match(duckApp,/oldButtons\.forEach/);assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/paintPage\(|sourcePage\s*=/);
 assert.match(advancedRoomSource,/function setQuestion\([^\n]+refreshAnswers\(\)/);
-assert.match(advancedRoomSource,/const group=api\.renderGroup\(pack,g\[2\],g\[3\],q\)/);
-assert.match(advancedRoomSource,/slot\.replaceChildren\(h,group\)/);
+assert.match(advancedRoomSource,/HSKExamPDF\.mountFor/);
+assert.doesNotMatch(advancedRoomSource,/api\.renderGroup/);
 assert.doesNotMatch(advancedRoomSource,/Xem đáp án trong PDF|HSKExamPages\.bind/);
 assert.doesNotMatch(nativeCode,/HSKExamPages\.bind/);
 assert.doesNotMatch(duckApp,/HSKExamPages\.markup/);
-assert.match(nativeCode,/s\.pageReady=slot\?\.dataset\.state==="ready"/);
-console.log("PASS: isolated answer updates, HTML source reader and inline advanced question groups");
+assert.match(nativeCode,/HSKExamPDF\?\.isReady/);
+console.log("PASS: isolated answer updates and persistent document reader in both original exam rooms");
 
-assert.match(duckApp,/HSKExamPDF\.markup/);assert.match(duckApp,/case "examLevel"/);
+assert.match(duckApp,/oldPdf&&newSlot/);assert.match(duckApp,/case "examLevel"/);
 const pdfReader=await fs.readFile(path.join(root,"hsk-exam-pdf-reader.js"),"utf8");
 assert.match(html,/hsk-exam-pdf-reader\.js/);
 assert.match(pdfReader,/pdf\.numPages/);
 assert.match(pdfReader,/streamTextContent/);
+const pdfContext={window:{},Map};
+new (await import("node:vm")).Script(pdfReader).runInNewContext(pdfContext);
+const pdfAPI=pdfContext.window.HSKExamPDF;
+assert.equal(Object.keys(pdfAPI.startPages).length,82);
+for(const b of fixedBooks)assert.ok(pdfAPI.startPages[b.code][0]>0&&pdfAPI.startPages[b.code][0]<=pdfAPI.catalog[b.level-1].pages,b.code);
+for(let n=1;n<=5;n++)assert.ok(pdfAPI.startPages["H79-0"+n][0]>0);
 for(const level of ["1","2","3","4","5","6","7-9"]){
  const file=await fs.readFile(path.join(root,"exam-pdf","HSK_"+level+"_Bai_Tap_Sach.pdf"));
  assert.equal(file.toString("ascii",0,5),"%PDF-");
@@ -266,10 +272,10 @@ for(const [code,spec] of Object.entries(papers)){
 assert.match(html,/hsk-exam-html-v829\.js/);
 assert.doesNotMatch(html,/hsk-exam-pages-v825\.js|hsk-exam-web-v828\.js/);
 assert.match(nativeCode,/audio\.preload="none"/);
-assert.match(nativeCode,/api\.webQuestion\(code,n\)/);
+assert.doesNotMatch(nativeCode,/api\.webQuestion\(code,n\)/);assert.match(nativeCode,/HSKExamPDF\.mountFor/);
 assert.doesNotMatch(duckApp,/data-native-file="pdf"/);
 assert.doesNotMatch(advancedRoomSource,/data-advanced-file="pdf"/);
-console.log("PASS V8.29: HTML-only source registration, all 82 codes, missing-page rejection");
+console.log("PASS: legacy question data validation retained; the active rooms read PDF only");
 
 {
  const code="H10901",spec=a4.papers[code];

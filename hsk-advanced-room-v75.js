@@ -42,7 +42,7 @@ function exit(){setReady(false);persist();draft=null;if(remoteController){remote
 function render(){
  if(!draft)return "";const p=draft.paper,code="H79-"+String(p.number).padStart(2,"0"),q=draft.q;
  const source=["listening","speaking"].map((k,i)=>'<div class="exam-native-audio" data-advanced-track="'+k+'" '+""+'><div class="exam-native-audio-title"><span class="exam-native-label">AUDIO PHẦN '+(i?"NÓI · 口语":"NGHE · 听力")+'</span><strong>Audio gốc toàn bộ phần '+(i?"nói":"nghe")+'</strong><small>Phát liên tục theo đề gốc; không tự cắt hoặc giả lập thời điểm từng câu.</small></div><audio data-advanced-audio="'+k+'" controls preload="none" aria-label="Audio '+(i?"nói":"nghe")+' đề '+p.number+'"></audio></div>').join("")
- +'<details class="exam-source-details" '+(sourceReady?"":"open")+'><summary>Trạng thái tải bài thi</summary><p class="exam-source-status" id="advancedStatus" role="status">'+(sourceReady?"Nội dung câu hỏi đã sẵn sàng.":"Đang chuẩn bị bài thi…")+'</p><div class="exam-source-load"><div><small>Nội dung đề: HTML</small></div>'+["listening","speaking"].map((k,i)=>'<div><small>MP3 '+(i?"nói":"nghe")+'</small><small data-advanced-status="'+k+'"></small></div>').join("")+'</div><p class="small-note">Nếu nội dung hoặc âm thanh chưa tải được, bấm Tải lại bài thi.</p><label class="small-note exam-advanced-cache"><input type="checkbox" id="advancedCache"> Lưu nội dung trên thiết bị</label><div class="exam-actions"><button class="btn secondary sm" data-advanced-retry="1">Tải lại bài thi</button><button class="btn secondary sm" data-advanced-clear="1">Xóa tệp đã lưu</button></div></details>';
+ +'<details class="exam-source-details" '+(sourceReady?"":"open")+'><summary>Trạng thái tải bài thi</summary><p class="exam-source-status" id="advancedStatus" role="status">'+(sourceReady?"Nội dung câu hỏi đã sẵn sàng.":"Đang chuẩn bị bài thi…")+'</p><div class="exam-source-load"><div><small>Nội dung đề: PDF</small></div>'+["listening","speaking"].map((k,i)=>'<div><small>MP3 '+(i?"nói":"nghe")+'</small><small data-advanced-status="'+k+'"></small></div>').join("")+'</div><p class="small-note">Nếu nội dung hoặc âm thanh chưa tải được, bấm Tải lại bài thi.</p><label class="small-note exam-advanced-cache"><input type="checkbox" id="advancedCache"> Lưu nội dung trên thiết bị</label><div class="exam-actions"><button class="btn secondary sm" data-advanced-retry="1">Tải lại bài thi</button><button class="btn secondary sm" data-advanced-clear="1">Xóa tệp đã lưu</button></div></details>';
  const nav='<aside class="panel exam-nav exam-native-nav"><div class="exam-native-nav-head"><h2>Danh sách câu hỏi</h2><strong id="advancedCount">0/98</strong></div><div class="bar"><span id="advancedProgress" style="width:0%"></span></div><div id="advancedNumbers" class="exam-native-nav-scroll"></div><div class="exam-native-legend"><span><i></i> Chưa làm</span><span><i class="done"></i> Đã làm</span><span><i class="active"></i> Đang chọn</span></div><p id="advancedSaved" class="small-note" role="status">Bài làm tự lưu</p><div class="exam-actions"><button class="btn secondary" data-action="advancedExit">Thoát đề</button><button class="btn secondary" data-advanced-restart="1">Làm lại</button></div><button class="btn secondary sm" data-advanced-result="1" '+(draft.finished?"":"hidden")+'>Kết quả</button>'+(draft.notes.some(x=>String(x||"").trim())?'<details><summary>Ghi chú phiên bản cũ</summary>'+draft.notes.map((v,i)=>v?'<p>Trang '+(i+1)+': '+esc(v)+'</p>':"").join("")+'</details>':"")+'</aside>';
  return '<div class="page-head duck-page-heading"><h1>HSK 7–9 · Đề '+String(p.number).padStart(2,"0")+' · '+(draft.mode==="mock"?"Thi thử":"Luyện tập")+'</h1><p>Bộ đề '+p.number+' · Đề cố định HSK 7–9</p></div><div class="exam-native-shell exam-advanced-shell" data-code="'+code+'">'+'<div id="advancedResult" hidden></div><div id="advancedSourceGroup">'+source+'</div><div class="exam-room exam-native-room exam-independent-room exam-question-mode"><div class="exam-independent-answers"><section class="panel exam-paper exam-native-paper"><div class="exam-card-top"><span class="exam-native-label" id="advancedPageLabel"></span><span class="exam-clock" id="advancedElapsed">00:00:00</span></div><div class="exam-question-progress"><div class="bar"><span id="advancedQuestionProgress" style="width:'+(q/98*100)+'%"></span></div></div><h2 id="advancedQuestionTitle"></h2><p class="exam-instruction" id="advancedGroup"></p><div class="exam-question-content" id="advancedQuestionContent" aria-live="polite"></div><div id="advancedAnswer"></div><div id="advancedFeedback" role="status"></div><div class="exam-actions exam-native-actions"><button class="btn secondary" data-advanced-qnav="-1">Câu trước</button><button class="btn secondary" data-advanced-qnav="1">Câu tiếp theo</button><button class="btn" data-advanced-finish="1">Nộp bài</button></div></section>'+nav+'</div></div></div>';
 }
@@ -81,33 +81,15 @@ function refreshAnswers(auto=true){
  if(auto)void paintPage();
  document.querySelectorAll("[data-advanced-qnav]").forEach(el=>el.disabled=q+Number(el.dataset.advancedQnav)<1||q+Number(el.dataset.advancedQnav)>98);
 }
-function attachChoiceText(){
- const slot=document.getElementById("advancedQuestionContent"),answer=document.getElementById("advancedAnswer");
- if(!draft||!slot||!answer||Number(slot.dataset.question)!==draft.q)return;
- const buttons=Array.from(answer.querySelectorAll("[data-advanced-choice]"));
- const values=window.HSKExamHTML?.choiceTexts(slot,draft.q,buttons.map(b=>b.dataset.advancedChoice));
- answer.classList.toggle("exam-has-choice-text",!!values);
- if(!values)return;
- buttons.forEach((b,i)=>{if(b.querySelector(".exam-choice-text"))return;const t=document.createElement("span");t.className="exam-choice-text";t.lang="zh-Hans";t.textContent=values[i];b.append(t);});
-}
+function attachChoiceText(){} // Choices are read from the PDF, not copied into HTML.
 async function paintPage(){
  if(!draft||draft.finished&&!draft.resultReview)return false;
- const slot=document.getElementById("advancedQuestionContent");if(!slot)return false;
- const d=draft,q=d.q,g=groupFor(d.paper,q),code="H79-"+String(d.paper.number).padStart(2,"0"),api=window.HSKExamHTML,token=++groupRenderToken;
- if(!g||!api?.renderGroup){setReady(false);updateAvailability();slot.textContent="Chưa có bản đồ nhóm câu hợp lệ.";return false;}
- sourceReady=false;updateAvailability();slot.dataset.question="";slot.textContent="Đang tải nội dung nhóm câu…";
- try{
-  const pack=await api.get(code);
-  if(draft!==d||d.q!==q||token!==groupRenderToken||!slot.isConnected)return false;
-  if(!pack)throw Error("Đề chưa có nội dung HTML được phát hành.");
-  const group=api.renderGroup(pack,g[2],g[3],q);
-  const h=document.createElement("h3");h.className="exam-context-heading";h.textContent=g[0]===g[1]?"Nội dung câu "+q:"Nội dung chung · Câu "+g[0]+"–"+g[1];
-  slot.replaceChildren(h,group);slot.dataset.question=String(q);d.sourcePage=g[2];d.questionPage=g[2];
-  attachChoiceText();setReady(true);status("Nội dung câu hỏi đã sẵn sàng.");updateAvailability();return true;
- }catch(e){
-  if(draft!==d||d.q!==q||token!==groupRenderToken||!slot.isConnected)return false;
-  slot.textContent="Chưa tải được nhóm câu này. "+e.message;setReady(false);status("Chưa có nội dung web đã kiểm duyệt cho đề này.");updateAvailability();return false;
- }
+ const slot=document.getElementById("advancedQuestionContent");if(!slot||!window.HSKExamPDF)return false;
+ const d=draft,code="H79-"+String(d.paper.number).padStart(2,"0");
+ const ready=()=>{if(draft!==d||!slot.isConnected)return;setReady(true);status("Tài liệu PDF đã sẵn sàng.");updateAvailability();};
+ if(!slot.querySelector(".duck-pdf-reader"))window.HSKExamPDF.mountFor(code,slot,ready);
+ if(window.HSKExamPDF.isReady(code))ready();
+ return window.HSKExamPDF.isReady(code);
 }
 async function paint(){refreshAnswers(false);return paintPage();}
 function mount(){const root=document.querySelector(".exam-advanced-shell");if(!root||!draft)return;const paper=draft.paper;for(const k of ["listening","speaking"]){const au=root.querySelector('[data-advanced-audio="'+k+'"]'),url=audios.get(draft.paper.number+":"+k);if(url){au.src=url;}else{au.preload="none";au.src=sourceURL(paper,k);audioStatus(k,"Bấm phát để bắt đầu bài nghe.");cacheGet(audioKey(paper,k)).then(f=>{if(f&&root.isConnected&&draft?.paper.number===paper.number&&!audios.has(paper.number+":"+k))attachAudio(root,paper,k,f);}).catch(()=>{});}au.addEventListener("playing",()=>audioStatus(k,"Đang phát bài nghe."));au.addEventListener("error",()=>audioStatus(k,"Chưa tải được bài nghe. Hãy thử lại."));}

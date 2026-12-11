@@ -940,3 +940,14 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 
 /* V8.16 answer disclosure stays independent of grading feedback. */
 .app-shell .duck-listen-answer[hidden]{display:none!important}.app-shell .duck-listen-answer{margin:12px 0;padding:14px 16px;border:1px solid #e0d3ba;border-radius:10px;background:#f5f1e5;color:#342d26}.app-shell .duck-listen-answer b{display:block;font-size:19px;line-height:1.5;color:#761932}.app-shell .duck-listen-answer p{margin:5px 0;line-height:1.6}.app-shell .duck-listen-answer small{font-size:12px;color:#756d61}
+
+/* Games: keep the lesson context, heading, level tabs and memory room on one grid. */
+.app-shell.duck-workspace .container[data-view="games"] > :is(.duck-book-detail,.page-head,.study-level-tabs,.duck-game-room){
+ width:100%;
+ max-width:900px;
+ margin-inline:auto;
+ min-width:0;
+}
+@media(max-width:700px){
+ .app-shell.duck-workspace .container[data-view="games"] > .duck-book-detail .duck-section-line{flex-wrap:wrap}
+}

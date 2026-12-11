@@ -189,7 +189,7 @@ assert.match(advancedRoomSource,/function grade/);assert.match(advancedRoomSourc
 
 assert.doesNotMatch(advancedRoomSource,/function autoSource|PDFDataRangeTransport/);assert.doesNotMatch(advancedRoomSource,/if\(!pdf&&!loading\)autoSource\(\)/);const advancedAdapter=await fs.readFile(path.resolve("functions/api/advanced-source.js"),"utf8");assert.match(advancedAdapter,/Content-Range/);console.log("PASS V8.03 automatic source connection and verified-range adapter");
 
-for(const cls of ["exam-native-audio","exam-source-details","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");console.log("PASS V8.04 shared exam UI classes");
+for(const cls of ["exam-native-audio","exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-score-parts"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");assert.doesNotMatch(advancedRoomSource,/Trạng thái tải bài thi/);assert.doesNotMatch(duckApp,/Trạng thái tải bài thi/);console.log("PASS V8.04 shared exam UI classes");
 
 const pageReaderSource=await fs.readFile(path.join(root,"hsk-exam-reader-html-v829.js"),"utf8");
 assert.match(html,/hsk-exam-reader-html-v829\.js/);
@@ -372,3 +372,4 @@ for(let i=0;i<40;i++){const q=originalRows[i];assert.equal(q.n,i+1);assert.ok(q.
 assert.doesNotMatch(originalPage,/<canvas|<iframe|type="file"/);assert.doesNotMatch(duckApp.slice(duckApp.indexOf("function examPage()"),duckApp.indexOf("function examOptions(")),/duck-original-practice\.html/);
 new (await import("node:vm")).Script(await fs.readFile(path.join(root,"duck-original-practice-v830.js"),"utf8"));
 console.log("PASS: original HSK1 native web paper, 40 answers, 8 groups, no PDF or file input");
+

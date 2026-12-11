@@ -28,3 +28,31 @@
 .app-shell .exam-question-content .duck-pdf-pages{gap:12px}
 .app-shell .exam-question-content .duck-pdf-reader:fullscreen .duck-pdf-scroll{flex:1;height:auto;min-height:0}
 @media(max-width:480px){.app-shell .exam-question-content .duck-pdf-scroll{height:58dvh;min-height:330px}.app-shell .exam-question-content .duck-pdf-toolbar{padding:7px}.app-shell .exam-question-content .duck-pdf-header{padding:10px}.app-shell .exam-question-content .duck-pdf-tools{gap:5px}.app-shell .exam-question-content .duck-pdf-control{padding:6px 8px}}
+
+/* Compact exam document toolbar: visible controls only, consistent in full screen. */
+.duck-pdf-reader{--pdf-accent:#7b1732;--pdf-line:#e5d7cc;--pdf-ink:#392b27}
+.duck-pdf-reader .duck-pdf-header{padding:12px 16px;gap:10px;background:#fffdf9}
+.duck-pdf-reader .duck-pdf-title{display:flex;flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
+.duck-pdf-reader .duck-pdf-title h2{font-size:18px;line-height:1.3;color:var(--pdf-accent)}
+.duck-pdf-reader .duck-pdf-title>span{font-size:12px;color:#74625b}
+.duck-pdf-reader .duck-pdf-full{display:inline-flex;gap:7px;background:#7b1732;color:#fff;border-color:#7b1732;padding:8px 12px;font-weight:700}
+.duck-pdf-reader .duck-pdf-full:hover{background:#641128}
+.duck-pdf-reader .duck-pdf-toolbar{padding:8px 16px;background:#faf6f1;gap:12px;flex-shrink:0}
+.duck-pdf-reader .duck-pdf-page-control,.duck-pdf-reader .duck-pdf-zoom{gap:6px;flex-wrap:nowrap}
+.duck-pdf-reader .duck-pdf-control{min-height:34px;border-radius:8px;font-size:13px}
+.duck-pdf-reader .duck-pdf-icon{width:34px;min-width:34px;padding:0;font-size:20px;line-height:1}
+.duck-pdf-reader .duck-pdf-icon:disabled{opacity:.4;cursor:default;background:#fffdf9}
+.duck-pdf-reader .duck-pdf-page-control input{width:54px;text-align:center;padding:6px 4px;min-height:34px;box-sizing:border-box}
+.duck-pdf-reader .duck-pdf-page-control input::-webkit-inner-spin-button{appearance:none}
+.duck-pdf-reader .duck-pdf-total{color:#74625b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.duck-pdf-reader .duck-pdf-zoom span{min-width:45px;font-variant-numeric:tabular-nums}
+.duck-pdf-reader .duck-pdf-status[hidden],.exam-audio-error[hidden]{display:none!important}
+.duck-pdf-reader .duck-pdf-scroll{background:#eae6df}
+.duck-pdf-reader .duck-pdf-pages{gap:14px;padding:14px}
+.duck-pdf-reader:fullscreen,.duck-pdf-reader.duck-pdf-expanded{display:flex;flex-direction:column;background:#fffdf9;border-radius:0;border:0;width:100%;height:100%;max-width:none!important;margin:0!important}
+.duck-pdf-reader.duck-pdf-expanded{position:fixed;inset:0;z-index:99999;height:100dvh}
+.duck-pdf-reader:fullscreen .duck-pdf-scroll,.duck-pdf-reader.duck-pdf-expanded .duck-pdf-scroll{flex:1;min-height:0!important;height:auto!important}
+.duck-pdf-lock{overflow:hidden!important}
+.exam-audio-error{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#8c233a}
+@media(max-width:480px){.duck-pdf-reader .duck-pdf-header{padding:10px;gap:6px}.duck-pdf-reader .duck-pdf-title{gap:5px}.duck-pdf-reader .duck-pdf-title h2{font-size:16px}.duck-pdf-reader .duck-pdf-title>span{display:none}.duck-pdf-reader .duck-pdf-toolbar{padding:8px;gap:8px}.duck-pdf-reader .duck-pdf-page-label{display:none}.duck-pdf-reader .duck-pdf-full{padding:7px 9px}.duck-pdf-reader .duck-pdf-control{font-size:12px}.duck-pdf-reader .duck-pdf-icon{font-size:19px;width:32px;min-width:32px}.duck-pdf-reader .duck-pdf-page-control input{width:43px}.duck-pdf-reader .duck-pdf-zoom span{min-width:37px}}
+

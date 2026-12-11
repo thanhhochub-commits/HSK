@@ -5,7 +5,7 @@ import {existsSync} from "node:fs";
 import path from "node:path";
 import {chromium} from "playwright-core";
 const root=path.resolve("dist");
-const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".json":"application/json"};
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".webp":"image/webp",".png":"image/png",".json":"application/json",".mjs":"text/javascript; charset=utf-8",".pdf":"application/pdf"};
 const server=createServer(async(req,res)=>{try{const url=new URL(req.url,"http://127.0.0.1");const file=path.resolve(root,"."+ (url.pathname==="/"?"/index.html":url.pathname));if(!file.startsWith(root+path.sep))throw Error("invalid path");const data=await readFile(file);res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"application/octet-stream"});res.end(data);}catch{res.writeHead(404);res.end();}});
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const base="http://127.0.0.1:"+server.address().port;
@@ -403,79 +403,21 @@ try{
   await flash.press("Space");await page.waitForFunction(()=>{const el=document.querySelector(".flash-v714-stage");return !el?.classList.contains("is-flipped")&&Math.abs(new DOMMatrix(getComputedStyle(el).transform).m11-1)<.001&&!el.getAnimations().length;});
   assert.equal(await front.getAttribute("aria-hidden"),"false");
   await page.evaluate(()=>location.hash="grammar-quiz");await page.locator(".answer").first().click();await inspect("grammar-answered");
-  await page.evaluate(()=>location.hash="exam");await page.locator(".exam-cards").waitFor();const allExamCount=await page.locator(".exam-card").count();await page.locator('[data-action="duckExamFilter"][data-value="done"]').click();assert.equal(await page.locator(".exam-card").count(),0);await page.locator('[data-action="duckExamFilter"][data-value="all"]').click();assert.equal(await page.locator(".exam-card").count(),allExamCount);assert.equal(await page.locator(".exam-card h2").first().textContent(),"Đề 01");assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Có đáp án"}).count(),12);
-  await page.route("**/exam-content/questions/H10901.json",route=>route.fulfill({status:404,body:""}));
-  await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();await page.locator(".exam-native-shell").waitFor();await inspect("exam-native-unloaded");
-  assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
-  assert.equal(await page.locator('[data-action="examPick"]').first().isDisabled(),true);
-  assert.equal(await page.locator('[data-action="finishExam"]').isDisabled(),true);
-  const audio=await page.locator("#examNativeAudio").elementHandle();
-  await page.locator('[data-action="examJump"][data-id="5"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
-  assert.equal(await page.locator('[data-action="examPick"]').count(),3);assert.ok(await audio.evaluate(el=>el.isConnected));assert.equal(await page.locator("[data-page-reader]").count(),0);
-  await page.locator('[data-action="examJump"][data-id="10"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
-  await page.locator('[data-action="examJump"][data-id="20"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
-  await page.locator('[data-action="examJump"][data-id="30"]').click();assert.equal(await page.locator('[data-action="examPick"]').count(),6);
-  
-  const code=await page.evaluate(()=>{const code=document.querySelector(".exam-native-shell").dataset.code;window.HSKExamNative.testState(code).audio="data:audio/mpeg;base64,";return code;});
-  assert.equal(await page.locator("[data-html-file], [data-native-file], [data-page-reader]").count(),0);
-  await page.locator("[data-question-retry]").waitFor({state:"visible"});
-  await page.unroute("**/exam-content/questions/"+code+".json");
-  await page.locator("[data-question-retry]").click();
-  await page.locator('[data-question-content][data-state="ready"]').waitFor({state:"attached"});
-  assert.equal(await page.locator('[data-action="examPick"]').first().isEnabled(),true);
-  await page.locator('[data-action="examJump"][data-id="20"]').click();
-  await page.locator('[data-question-content][data-state="ready"]').waitFor({state:"attached"});
-  assert.ok(await page.locator("[data-question-content] img").count()>0);
-  const badContent=await page.locator("[data-question-content]").evaluate(el=>[...el.querySelectorAll("*")].some(node=>["absolute","fixed"].includes(getComputedStyle(node).position)));
-  assert.equal(badContent,false);
-  assert.equal(await page.locator(".exam-native-shell canvas, .exam-native-shell iframe, .exam-native-shell [data-page-reader]").count(),0);
-  console.log("PASS: direct native HTML question selection and retry using actual question data",width);
-  await inspect("exam-native-reading");await page.evaluate(()=>{window.confirm=()=>true;});await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
-  for(let n=2;n<=12;n++){await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();await page.locator(".exam-native-shell").waitFor();assert.equal(await page.locator(".exam-pdf-frame").count(),0);assert.match(await page.locator(".container h1").textContent(),new RegExp("Đề "+String(n).padStart(2,"0")));await page.locator('[data-action="examJump"][data-id="25"]').click();assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();}
-  assert.equal(await page.locator(".exam-levels .btn").count(),7);await page.locator('.exam-levels [data-id="7"]').click();assert.equal(await page.locator(".exam-card[data-advanced-paper]").count(),5);assert.equal(await page.locator('.exam-levels [aria-pressed="true"]').textContent(),"HSK 7–9");assert.equal(await page.locator('.exam-levels [data-id="8"],.exam-levels [data-id="9"]').count(),0);await inspect("exam-level-7-9");
-  await page.locator('.exam-levels [data-id="2"]').click();
-  assert.equal(await page.locator(".exam-card .exam-status").filter({hasText:"Có đáp án"}).count(),12);
-  for(let n=1;n<=12;n++){
-    await page.locator('[data-action="startExam"][data-mode="mock"]').nth(n-1).click();
-    await page.locator(".exam-native-shell").waitFor();
-    assert.equal(await page.locator(".exam-pdf-frame").count(),0);
-    assert.equal(await page.locator(".exam-native-nav .exam-number").count(),60);
-    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
-    await page.locator('[data-action="examJump"][data-id="10"]').click();
-    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
-    await page.locator('[data-action="examJump"][data-id="35"]').click();
-    assert.equal(await page.locator("canvas[data-crop]").count(),0);assert.equal(await page.locator("[data-page-reader] canvas").count(),0);
-    await page.locator('[data-action="examJump"][data-id="59"]').click();
-    assert.equal(await page.locator('[data-action="examPick"]').count(),5);
-    if(n===1)await inspect("exam-hsk2-reading");
-    await page.locator('[data-action="examExit"]').click();
-    await page.locator(".exam-cards").waitFor();
+  await page.evaluate(()=>location.hash="exam");await page.locator(".duck-pdf-reader").waitFor();
+  const levels=[102,126,153,164,206,206,148];
+  assert.equal(await page.locator(".duck-pdf-level").count(),7);
+  for(let i=0;i<levels.length;i++){
+    await page.locator('.duck-pdf-level[data-id="'+(i+1)+'"]').click();
+    await page.locator('.duck-pdf-sheet[data-pdf-page="1"][data-rendered="1"]').waitFor({timeout:30000});
+    assert.equal(await page.locator(".duck-pdf-sheet").count(),levels[i]);
+    assert.equal(await page.locator(".exam-question-content, canvas[data-crop], .exam-native-shell").count(),0);
+    await page.locator("input[data-pdf-page]").fill(String(levels[i]));
+    await page.locator("[data-pdf-jump]").click();
+    await page.locator('.duck-pdf-sheet[data-pdf-page="'+levels[i]+'"][data-rendered="1"]').waitFor({timeout:30000});
+    assert.ok(await page.locator("[data-pdf-scroll]").evaluate(e=>e.scrollTop>0));
+    if(i===0||i===6)await inspect("exam-pdf-"+(i+1));
   }
-  for(const level of [3,4,5,6]){
-    await page.locator('.exam-levels [data-id="'+level+'"]').click();
-    const total=[0,0,0,80,100,100,101][level],cards=await page.locator('.exam-card').count();
-    assert.equal(await page.locator('[data-action="startExam"][data-mode="mock"]').count(),cards);
-    await page.locator('[data-action="startExam"][data-mode="mock"]').first().click();
-    await page.locator(".exam-native-shell").waitFor();
-    assert.equal(await page.locator(".exam-pdf-frame").count(),0);
-    assert.equal(await page.locator(".exam-native-nav .exam-number").count(),total);
-    assert.equal(await page.locator("[data-page-reader]").count(),0);
-    await page.locator(".exam-number").last().click();
-    assert.equal(await page.locator("#examText").count(),1);await page.locator('[data-question-content][data-state="ready"]').waitFor({state:"attached"});assert.equal(await page.locator("#examText").isEnabled(),true);
-    await inspect("exam-mapped-"+level);
-    await page.locator('[data-action="examExit"]').click();await page.locator(".exam-cards").waitFor();
-  }
-  await page.route("**/exam-content/H79-01.json",route=>route.fulfill({status:404,body:""}));
-  await page.locator('.exam-levels [data-id="7"]').click();
-  const unpublishedNotice=page.waitForEvent("dialog").then(async dialog=>{
-    const message=dialog.message();
-    await dialog.accept();
-    return message;
-  });
-  await page.locator('[data-action="advancedStart"]').first().click();
-  assert.match(await unpublishedNotice,/H79-01 chưa tải được nội dung HTML/);
-  assert.equal(await page.locator(".exam-advanced-shell").count(),0);
-  await inspect("exam-advanced-unpublished");
+  console.log("PASS: seven continuous document viewers, first and final pages",width);
   if(width===390){await page.locator(".topbar .mobile-menu").click();await page.locator(".sidebar.open").waitFor();await inspect("mobile-menu-open");await page.locator('.sidebar .nav-item[data-to="home"]').click();}
   else{await page.evaluate(()=>location.hash="home");await page.locator(".welcome").waitFor();await page.locator(".sidebar .nav-item:not(.active)").first().hover();await inspect("menu-hover");await page.locator(".welcome-primary").hover();await inspect("primary-hover");}
   assert.deepEqual(errors,[]);

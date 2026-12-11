@@ -11,7 +11,7 @@ import { buildExamQuestions } from "./build-exam-questions.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
-const allowed=new Set([".html",".js",".css",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".woff",".woff2",".json"]);
+const allowed=new Set([".html",".js",".css",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".woff",".woff2",".json",".pdf",".mjs"]);
 const queue=["index.html","duck-original-practice.html","exam-library-import.html","hsk-atelier-hero-v44.svg","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
 for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"])queue.push("flash-examples-v717-"+band+".json");
 // Only publish explicitly reviewed, rights-cleared exam packs. Missing manifest means no approved packs.
@@ -21,6 +21,9 @@ try { approved=JSON.parse(await fs.readFile(approvedPath,"utf8")); }
 catch(e){if(e.code!=="ENOENT")throw e;}
 if(!Array.isArray(approved)||approved.length>82)throw Error("Invalid approved exam manifest");
 const approvedCodes=new Set();
+// The new library publishes the seven user-authorized, complete PDF files.
+for(const level of ["1","2","3","4","5","6","7-9"])queue.push("exam-pdf/HSK_"+level+"_Bai_Tap_Sach.pdf");
+queue.push("vendor/pdfjs/pdf.min.mjs","vendor/pdfjs/pdf.worker.min.mjs","vendor/pdfjs/LICENSE");
 if(approved.length){
  const vm=await import("node:vm");
  const ctx={window:{},Map};
@@ -34,7 +37,7 @@ if(approved.length){
   const bytes=await fs.readFile(path.join(root,name));
   if(bytes.length>32*1024*1024)throw Error("Exam pack exceeds size limit: "+code);
   ctx.window.HSKExamHTML.validate(JSON.parse(bytes.toString("utf8")),code);
-  approvedCodes.add(code);queue.push(name);
+  approvedCodes.add(code);
  }
 }
 console.log("Approved HTML exam packs:",approvedCodes.size);
@@ -102,9 +105,9 @@ console.log("FLASH_EXAMPLES_V717",JSON.stringify(exampleCounts));
 const html=await fs.readFile(path.join(output,"index.html"),"utf8");
 if(!html.includes("hsk-panda-ai-v45b-20261201"))throw Error("This builder only deploys the restored V45b product");
 if(html.includes("app-hsk-billing-v22-8.js"))throw Error("Refusing to publish V46 redesign");
-await buildExamQuestions(root,output,approvedCodes);
+// The legacy HTML question packs are no longer published in the PDF library.
 await fs.mkdir(path.join(output,"exam-content"),{recursive:true});
-await fs.writeFile(path.join(output,"exam-content","approved.json"),JSON.stringify([...approvedCodes].map(code=>({code}))));
+await fs.writeFile(path.join(output,"exam-content","approved.json"),JSON.stringify([]));
 await fs.writeFile(path.join(output,"_headers"),[
  "/*",
  "  X-Content-Type-Options: nosniff",

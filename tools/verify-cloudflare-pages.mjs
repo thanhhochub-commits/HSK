@@ -208,7 +208,19 @@ assert.doesNotMatch(duckApp,/HSKExamPages\.markup/);
 assert.match(nativeCode,/s\.pageReady=slot\?\.dataset\.state==="ready"/);
 console.log("PASS: isolated answer updates, HTML source reader and inline advanced question groups");
 
-assert.match(duckApp,/\[1,2,3,4,5,6,7\]\.map\(n=>\{var chosen=n===7\?level>=7/);assert.match(duckApp,/case "examLevel"/);assert.match(advancedRoomSource,/HSK 7–9 · Đề/);assert.equal(adv.length,5);console.log("PASS V8.07 single advanced exam category with five papers");
+assert.match(duckApp,/HSKExamPDF\.markup/);assert.match(duckApp,/case "examLevel"/);
+const pdfReader=await fs.readFile(path.join(root,"hsk-exam-pdf-reader.js"),"utf8");
+assert.match(html,/hsk-exam-pdf-reader\.js/);
+assert.match(pdfReader,/pdf\.numPages/);
+assert.match(pdfReader,/streamTextContent/);
+for(const level of ["1","2","3","4","5","6","7-9"]){
+ const file=await fs.readFile(path.join(root,"exam-pdf","HSK_"+level+"_Bai_Tap_Sach.pdf"));
+ assert.equal(file.toString("ascii",0,5),"%PDF-");
+}
+assert.deepEqual(JSON.parse(await fs.readFile(path.join(root,"exam-content","approved.json"),"utf8")),[]);
+await assert.rejects(fs.stat(path.join(root,"exam-content","questions")),{code:"ENOENT"});
+for(const file of ["vendor/pdfjs/pdf.min.mjs","vendor/pdfjs/pdf.worker.min.mjs","vendor/pdfjs/LICENSE"])await fs.access(path.join(root,file));
+console.log("PASS: seven whole-document PDF files, local viewer, no published HTML question packs");
 
 assert.equal(bookCatalog.filter(b=>b.titleVerified).length,170);assert.equal(bookCatalog.find(b=>b.id==="book-5-18").titleCN,"抽象艺术美不美？");assert.equal(bookCatalog.filter(b=>b.wbStart).length,146);for(const b of bookCatalog){assert.ok(b.pdfStart>=1&&b.pdfEnd>=b.pdfStart&&b.pdfEnd<=b.pdfPages,b.id);if(b.workbook)assert.ok(b.wbStart>=1&&b.wbEnd>=b.wbStart&&b.wbEnd<=b.wbPages,b.id);}const stages=duckApp.slice(duckApp.indexOf("function duckLinkedBody(l)"),duckApp.indexOf("function duckLinkedStep(id,step)"));assert.match(stages,/\["listen",/);assert.match(stages,/n\+'\/6 phần/);assert.doesNotMatch(stages,/duckSourceReader|data-reader-canvas|<iframe/);assert.doesNotMatch(duckApp,/HSKTextbookReader\.mount/);const l3=allChapters.find(l=>l.id==="book-1-3"),p3=lessonScope.window.DUCK_V8.plan(l3,allChapters);assert.equal(l3.words.length,12);assert.equal(l3.grammar.length,3);assert.equal(l3.dialogue.length,9);assert.equal(p3.cloze.length,18);assert.equal(new Set(p3.cloze.map(q=>q[5])).size,3);assert.match(duckApp,/function duckWritingPractice/);console.log("PASS V8.10 native lesson UI, expanded tests, and lesson 3 format coverage");
 
@@ -346,6 +358,6 @@ const originalContext={window:{}};new (await import("node:vm")).Script(originalS
 const original=originalContext.window.HSKDuckOriginal,originalRows=original.sections.flatMap(s=>s.rows);
 assert.equal(original.code,"DUCK-HSK1-01");assert.equal(original.sections.length,8);assert.equal(originalRows.length,40);
 for(let i=0;i<40;i++){const q=originalRows[i];assert.equal(q.n,i+1);assert.ok(q.options.includes(q.key));assert.ok(i<20?q.audio:q.text&&q.py);if(q.pic)assert.ok(original.pics[q.pic]);if(q.images)assert.ok(q.images.every(k=>original.pics[k]));}
-assert.doesNotMatch(originalPage,/<canvas|<iframe|type="file"/);assert.match(duckApp,/duck-original-practice\.html/);
+assert.doesNotMatch(originalPage,/<canvas|<iframe|type="file"/);assert.doesNotMatch(duckApp.slice(duckApp.indexOf("function examPage()"),duckApp.indexOf("function examOptions(")),/duck-original-practice\.html/);
 new (await import("node:vm")).Script(await fs.readFile(path.join(root,"duck-original-practice-v830.js"),"utf8"));
 console.log("PASS: original HSK1 native web paper, 40 answers, 8 groups, no PDF or file input");

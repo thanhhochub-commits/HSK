@@ -676,7 +676,7 @@ function duckResumeStep(l){
 function duckContextPanel(page){
  if(!["vocab","discover","flashcards","grammar","games","progress"].includes(page)||page==="flashcards"&&duckSession)return "";
  var l=duckActiveBook();if(!l)return "";
- return '<section class="panel duck-book-detail" style="margin-bottom:16px"><div class="duck-section-line"><div><span class="duck-caption">BÀI HỌC HIỆN TẠI</span><h2>'+esc(hskVocabLabel(l.level)+" · Bài "+l.n+" · "+l.title)+'</h2><p class="hint-text">Tiếp tục rèn luyện kiến thức của bài học đang chọn.</p></div><div class="duck-pack-actions">'+button("Tiếp tục học","duckResume",'data-book="'+l.id+'"',"sm")+'</div></div></section>';
+ return '<section class="panel duck-book-detail" style="margin-bottom:16px'+(page==="games"?';width:100%;max-width:none;margin-left:0;margin-right:0;min-width:0':'')+'"><div class="duck-section-line"><div><span class="duck-caption">BÀI HỌC HIỆN TẠI</span><h2>'+esc(hskVocabLabel(l.level)+" · Bài "+l.n+" · "+l.title)+'</h2><p class="hint-text">Tiếp tục rèn luyện kiến thức của bài học đang chọn.</p></div><div class="duck-pack-actions">'+button("Tiếp tục học","duckResume",'data-book="'+l.id+'"',"sm")+'</div></div></section>';
 }
 function duckLinked(id){return duckExtraUnits.get(id)||DUCK_LINKED_LESSONS.find(function(x){return x.id===id;});}
 function duckLinkedPack(id){var x=duckLinked(id),l=duckBook(id);return x&&l?{key:id,level:l.level,number:l.n,bookId:id,extra:!!l.extra,title:l.titleVI,words:x.words}:null;}

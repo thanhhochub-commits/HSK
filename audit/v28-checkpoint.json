@@ -1,0 +1,108 @@
+{
+  "status": "NOT_FINAL",
+  "revision": "V28 draft",
+  "counts": {
+    "1": {
+      "total": 15,
+      "indexed": 15,
+      "items": 88
+    },
+    "2": {
+      "total": 15,
+      "indexed": 15,
+      "items": 44
+    },
+    "3": {
+      "total": 20,
+      "indexed": 20,
+      "items": 47
+    },
+    "4": {
+      "total": 20,
+      "indexed": 20,
+      "items": 100
+    },
+    "5": {
+      "total": 36,
+      "indexed": 35,
+      "items": 142
+    },
+    "6": {
+      "total": 40,
+      "indexed": 40,
+      "items": 160
+    },
+    "79": {
+      "total": 24,
+      "indexed": 3,
+      "items": 30
+    }
+  },
+  "changed": 20,
+  "items": 611,
+  "examples": 1222,
+  "questions": 611,
+  "indexed": 148,
+  "missing": [
+    "book-5-18",
+    "book-79-4",
+    "book-79-5",
+    "book-79-6",
+    "book-79-7",
+    "book-79-8",
+    "book-79-9",
+    "book-79-10",
+    "book-79-11",
+    "book-79-12",
+    "book-79-13",
+    "book-79-14",
+    "book-79-15",
+    "book-79-16",
+    "book-79-17",
+    "book-79-18",
+    "book-79-19",
+    "book-79-20",
+    "book-79-21",
+    "book-79-22",
+    "book-79-23",
+    "book-79-24"
+  ],
+  "errors": [],
+  "sourceIndex": 24,
+  "sourcePatternHeadings": 195,
+  "sourceGaps": [
+    [
+      "book-79-4",
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    [
+      "book-79-7",
+      [
+        1
+      ]
+    ],
+    [
+      "book-79-15",
+      [
+        4
+      ]
+    ]
+  ],
+  "extraTopicModels": 140,
+  "standaloneGrammar": 306,
+  "mainUnchanged": true,
+  "mainRelease": "hsk-ui-release\" content=\"v27-source-aligned-20261213\"",
+  "notVerified": [
+    "full original text and vocabulary transcriptions of all fixed lessons",
+    "all 663 supplementary lessons independently authored and level-checked",
+    "listening and native-speaker verification",
+    "actual browser/mobile deployment",
+    "HSK 5 volume 1 lesson 18 missing from available 150-page scan",
+    "remaining Capstone lessons and collocations/idioms"
+  ],
+  "releaseGate": "Do not merge to main or label final until source gaps, lesson-level pedagogical audit, and actual browser tests are resolved."
+}

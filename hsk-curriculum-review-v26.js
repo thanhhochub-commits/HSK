@@ -248,11 +248,61 @@ G(4,20,"究竟","究竟 nhấn mạnh yêu cầu xác định rõ sự thật ho
 G(4,20,"起来 (đánh giá hoặc bắt đầu)","起来 sau động từ có thể biểu thị bắt đầu hoặc nêu cảm nhận khi thực hiện hành động.","这道题看起来很简单。","Bài này trông có vẻ đơn giản.","大家突然笑了起来。","Mọi người bỗng bật cười.");
 G(4,20,"V + 起","起 sau động từ có thể biểu thị nâng lên, bắt đầu hoặc khả năng chịu được tùy cấu trúc.","他拿起相机拍照。","Anh ấy cầm máy ảnh lên chụp hình.","大家谈起了旅行的经历。","Mọi người bắt đầu nói về trải nghiệm du lịch.");
 
+G(4,1,"不但…也/还/而且…","Hai vế tăng tiến; vế sau bổ sung ý cho vế trước.","他不但关心她，而且尊重她的选择。","Anh ấy không chỉ quan tâm cô ấy mà còn tôn trọng lựa chọn của cô ấy.","她不但会做饭，还会照顾孩子。","Cô ấy không chỉ biết nấu ăn mà còn biết chăm sóc trẻ.");
+G(4,1,"从来","Chỉ tình trạng từ trước đến nay, thường dùng với phủ định hoặc 就.","他从来不对我说谎。","Anh ấy chưa bao giờ nói dối tôi.","我从来没见过这样的人。","Tôi chưa từng gặp người như vậy.");
+G(4,1,"刚","Phó từ chỉ việc vừa xảy ra cách thời điểm nói không lâu.","我刚到家。","Tôi vừa về đến nhà.","他们刚认识不久。","Họ mới quen nhau chưa lâu.");
+G(4,1,"即使…也…","Nhượng bộ giả định: dù điều kiện xảy ra, kết quả vẫn không đổi.","即使很忙，他也会给家人打电话。","Dù rất bận, anh ấy vẫn gọi điện cho gia đình.","即使意见不同，我们也应该互相尊重。","Dù bất đồng, chúng ta vẫn nên tôn trọng nhau.");
+G(4,1,"(在)…上","Nêu phương diện mà nhận định hoặc hành động liên quan đến.","在生活习惯上，他们有不少差别。","Về thói quen sinh hoạt, họ có khá nhiều khác biệt.","我们在这个问题上有相同的看法。","Chúng tôi có cùng quan điểm về vấn đề này.");
+G(4,2,"正好","Chỉ sự trùng hợp hoặc phù hợp đúng lúc, đúng mức.","我正好有空，可以陪你去。","Tôi vừa hay rảnh, có thể đi cùng bạn.","这件衣服大小正好。","Chiếc áo này vừa đúng cỡ.");
+G(4,2,"差不多","Chỉ mức gần bằng nhau hoặc xấp xỉ.","我们的年龄差不多。","Tuổi chúng tôi gần bằng nhau.","我差不多八点到家。","Tôi về nhà khoảng tám giờ.");
+G(4,2,"尽管","Thừa nhận một tình huống bất lợi trước khi nêu ý tương phản.","尽管住得很远，我们还是经常联系。","Dù ở xa, chúng tôi vẫn thường xuyên liên lạc.","尽管他很忙，他仍然愿意帮助朋友。","Dù rất bận, anh ấy vẫn sẵn lòng giúp bạn bè.");
+G(4,2,"却","Phó từ nêu ý trái ngược với tình huống trước.","他认识很多人，却没有几个知心朋友。","Anh ấy quen nhiều người nhưng lại ít bạn tâm giao.","大家都很着急，她却很冷静。","Mọi người đều sốt ruột, riêng cô ấy lại bình tĩnh.");
+G(4,2,"而","Liên từ nối hai vế tương phản hoặc bổ sung.","真正的朋友重视感情，而不是利益。","Bạn chân chính coi trọng tình cảm chứ không phải lợi ích.","他喜欢安静，而我喜欢热闹。","Anh ấy thích yên tĩnh còn tôi thích náo nhiệt.");
+G(4,3,"挺","Phó từ khẩu ngữ chỉ mức độ khá cao, thường kết hợp 的 ở cuối.","这次面试挺顺利的。","Buổi phỏng vấn này khá thuận lợi.","我觉得这份工作挺有意思。","Tôi thấy công việc này khá thú vị.");
+G(4,3,"本来","Nêu tình trạng hoặc dự định ban đầu; cũng có thể chỉ điều vốn dĩ đúng.","我本来想早点到公司。","Ban đầu tôi định đến công ty sớm.","这件事本来就不难。","Việc này vốn dĩ không khó.");
+G(4,3,"另外","Bổ sung một nội dung khác hoặc chỉ đối tượng khác.","另外，我还有一个问题。","Ngoài ra, tôi còn một câu hỏi.","我们可以考虑另外一种办法。","Chúng ta có thể cân nhắc một cách khác.");
+G(4,3,"首先…其次…","Sắp xếp các ý hoặc bước theo thứ tự.","首先介绍自己，其次说明工作经验。","Trước tiên giới thiệu bản thân, tiếp theo trình bày kinh nghiệm làm việc.","首先要了解要求，其次要做好准备。","Trước hết cần hiểu yêu cầu, sau đó chuẩn bị kỹ.");
+G(4,3,"不管…都/也…","Dù điều kiện nào xảy ra, kết quả hay nguyên tắc vẫn giữ nguyên.","不管遇到什么问题，都要认真处理。","Dù gặp vấn đề gì, cũng cần xử lý nghiêm túc.","不管结果怎么样，我都会继续努力。","Dù kết quả thế nào, tôi vẫn sẽ cố gắng.");
+G(4,4,"以为","Nêu suy nghĩ hoặc giả định chủ quan, thường hóa ra không đúng.","我以为这份工作很简单。","Tôi cứ tưởng công việc này rất đơn giản.","他以为经理已经同意了。","Anh ấy tưởng quản lý đã đồng ý.");
+G(4,4,"原来","Nêu điều vừa phát hiện hoặc tình trạng trước đây.","原来他已经有工作了。","Hóa ra anh ấy đã có việc làm rồi.","我原来在一家小公司工作。","Trước đây tôi làm ở một công ty nhỏ.");
+G(4,4,"并","Trong 并不/并没有, nhấn mạnh sự phủ định một nhận định; cũng có thể nối hành động.","赚钱并不容易。","Kiếm tiền không hề dễ.","他并没有放弃自己的计划。","Anh ấy không hề từ bỏ kế hoạch của mình.");
+G(4,4,"按照","Nêu căn cứ hoặc trình tự thực hiện.","请按照公司的规定办理。","Hãy xử lý theo quy định công ty.","我们按照计划完成了任务。","Chúng tôi hoàn thành nhiệm vụ theo kế hoạch.");
+G(4,4,"甚至","Đưa ra trường hợp mạnh hơn hoặc ngoài dự đoán.","他忙得甚至忘了吃午饭。","Anh ấy bận đến mức quên cả ăn trưa.","有些人甚至不知道这项规定。","Một số người thậm chí không biết quy định này.");
+G(4,5,"肯定","Khẳng định chắc chắn theo đánh giá của người nói; cũng có nghĩa công nhận.","这件衣服肯定不适合我。","Chiếc áo này chắc chắn không hợp với tôi.","他肯定会喜欢这份礼物。","Anh ấy chắc chắn sẽ thích món quà này.");
+G(4,5,"再说","Bổ sung lý do khác hoặc hoãn việc bàn bạc.","这件衣服太贵了，再说，我也不需要。","Áo này quá đắt, hơn nữa tôi cũng không cần.","这件事明天再说吧。","Việc này để mai bàn nhé.");
+G(4,5,"实际","Chỉ tình hình thực tế; 实际上 đưa ra sự thật khác với nhận định bề ngoài.","我们要根据实际需要购物。","Chúng ta cần mua sắm theo nhu cầu thực tế.","这件衣服看着贵，实际上并不贵。","Áo này trông đắt nhưng thực ra không đắt.");
+G(4,5,"对…来说","Giới hạn nhận xét theo góc nhìn của đối tượng.","对我来说，质量比价格重要。","Với tôi, chất lượng quan trọng hơn giá.","对学生来说，这个价格有点儿高。","Với sinh viên, mức giá này hơi cao.");
+G(4,5,"尤其","Nhấn mạnh một đối tượng hoặc phương diện nổi bật trong nhóm.","我喜欢水果，尤其是苹果。","Tôi thích trái cây, đặc biệt là táo.","买东西要注意质量，尤其是食品的质量。","Khi mua hàng cần chú ý chất lượng, đặc biệt chất lượng thực phẩm.");
+G(4,6,"竟然","Biểu thị kết quả bất ngờ, ngoài dự đoán.","这件衣服竟然这么便宜。","Chiếc áo này không ngờ lại rẻ thế.","他竟然把价格记错了。","Không ngờ anh ấy nhớ nhầm giá.");
+G(4,6,"倍","Lượng từ chỉ số lần; A 是 B 的两倍 nghĩa là A bằng hai lần B.","这件衣服的价格是那件的两倍。","Giá áo này gấp đôi áo kia.","今年的产量是去年的三倍。","Sản lượng năm nay gấp ba năm ngoái.");
+G(4,6,"值得","Đáng để thực hiện một hành động hoặc dành công sức.","这本书值得一读。","Quyển sách này đáng đọc.","这款产品值得认真比较。","Sản phẩm này đáng được so sánh kỹ.");
+G(4,6,"其中","Chỉ một phần trong tập hợp vừa nêu.","这家店有十种商品，其中三种正在打折。","Cửa hàng có mười loại hàng, trong đó ba loại đang giảm giá.","我买了两本书，其中一本是词典。","Tôi mua hai quyển sách, trong đó một quyển là từ điển.");
+G(4,6,"(在)…下","Chỉ điều kiện hoặc hoàn cảnh mà sự việc diễn ra.","在这种情况下，我们应该先了解价格。","Trong tình huống này, nên tìm hiểu giá trước.","在老师的帮助下，他进步很快。","Nhờ giáo viên giúp đỡ, anh ấy tiến bộ nhanh.");
+G(4,7,"估计","Phỏng đoán hoặc ước tính dựa trên thông tin hiện có.","我估计他今天不能来。","Tôi đoán hôm nay anh ấy không đến được.","医生估计他还需要休息几天。","Bác sĩ ước tính anh ấy còn cần nghỉ vài ngày.");
+G(4,7,"来不及","Chỉ không còn đủ thời gian để làm việc gì.","再不出门就来不及了。","Nếu không ra ngoài ngay thì sẽ không kịp.","我今天来不及做早饭。","Hôm nay tôi không kịp làm bữa sáng.");
+G(4,7,"Ly hợp từ lặp","Động từ ly hợp thường lặp theo AAB khi biểu thị hành động ngắn.","我们出去散散步吧。","Chúng ta ra ngoài đi dạo một lát nhé.","工作累了，可以休息一下，聊聊天。","Làm việc mệt thì có thể nghỉ một chút, trò chuyện.");
+G(4,7,"要是…就…","Nêu giả định và kết quả, thường gặp trong khẩu ngữ.","要是觉得累，就早点休息。","Nếu thấy mệt thì nghỉ sớm.","要是明天不下雨，我们就去跑步。","Nếu mai không mưa, chúng ta đi chạy bộ.");
+G(4,7,"既…又/也/还…","Nối hai đặc điểm hoặc hành động cùng tồn tại.","散步既方便又省钱。","Đi dạo vừa tiện vừa tiết kiệm.","我们既要努力工作，也要注意休息。","Chúng ta vừa phải làm việc chăm chỉ vừa phải chú ý nghỉ ngơi.");
+G(4,8,"使","Động từ gây khiến; theo sau là đối tượng và trạng thái/hành động.","音乐使我感到放松。","Âm nhạc khiến tôi thư giãn.","这次旅行使我更加了解当地文化。","Chuyến đi khiến tôi hiểu hơn văn hóa địa phương.");
+G(4,8,"只要…就…","Nêu điều kiện đủ trong ngữ cảnh.","只要用心观察，就能发现生活中的美。","Chỉ cần quan sát kỹ thì có thể thấy vẻ đẹp trong cuộc sống.","只要你愿意，就可以试一试。","Chỉ cần bạn muốn thì có thể thử.");
+G(4,8,"可不是","Cách đáp khẩu ngữ thể hiện đồng tình mạnh với điều vừa được nói.","“这里真漂亮！”“可不是！”","“Ở đây đẹp thật!” “Đúng thế!”","“现在生活方便多了。”“可不是！”","“Bây giờ cuộc sống tiện hơn nhiều.” “Đúng vậy!”");
+G(4,8,"因此","Nêu hệ quả hoặc kết luận từ nguyên nhân trước.","他喜欢摄影，因此常去旅行。","Anh ấy thích chụp ảnh, vì vậy thường đi du lịch.","天气不好，因此活动取消了。","Thời tiết xấu, vì vậy hoạt động bị hủy.");
+G(4,8,"往往","Nêu khuynh hướng thường xảy ra theo kinh nghiệm.","生活中的美往往藏在小事里。","Vẻ đẹp cuộc sống thường ẩn trong những việc nhỏ.","经验丰富的人往往更冷静。","Người nhiều kinh nghiệm thường bình tĩnh hơn.");
+G(4,9,"难道…吗","Câu hỏi tu từ thể hiện thái độ phản đối hoặc nhấn mạnh.","难道失败一次就要放弃吗？","Chẳng lẽ thất bại một lần là phải bỏ cuộc sao?","难道你不想再试一次吗？","Chẳng lẽ bạn không muốn thử lại lần nữa sao?");
+G(4,9,"通过","Nêu phương thức hoặc quá trình đạt được kết quả.","我们通过练习提高口语水平。","Chúng tôi nâng cao khả năng nói qua luyện tập.","他通过努力实现了自己的目标。","Anh ấy đạt mục tiêu thông qua nỗ lực.");
+G(4,9,"可是","Liên từ biểu thị chuyển ý tương phản.","我想去，可是没有时间。","Tôi muốn đi nhưng không có thời gian.","这道题很难，可是他没有放弃。","Bài này rất khó nhưng anh ấy không bỏ cuộc.");
+G(4,9,"结果","Chỉ kết quả của việc đã nêu; thường dùng trong kể chuyện.","他没有认真准备，结果考试没通过。","Anh ấy không chuẩn bị kỹ, kết quả là thi không đỗ.","我们等了很久，结果他没来。","Chúng tôi đợi lâu, cuối cùng anh ấy không đến.");
+G(4,9,"上 (bổ ngữ)","上 sau động từ có thể chỉ đạt kết quả gắn kết, tiếp xúc hoặc hình thành trạng thái.","请把门关上。","Hãy đóng cửa lại.","他终于考上了大学。","Cuối cùng anh ấy đã đỗ đại học.");
+G(4,10,"不过","Nối ý hạn chế hoặc tương phản, thường nhẹ hơn 但是.","这份工作不错，不过有点儿忙。","Công việc này khá tốt, chỉ là hơi bận.","我很喜欢这里，不过离家太远。","Tôi rất thích nơi này, nhưng quá xa nhà.");
+G(4,10,"确实","Khẳng định điều được xác nhận là đúng hoặc có thật.","这次旅行确实让我很开心。","Chuyến đi này thực sự khiến tôi rất vui.","他的建议确实有道理。","Đề xuất của anh ấy quả thực có lý.");
+G(4,10,"在…看来","Nêu ý kiến hoặc đánh giá từ một góc nhìn.","在我看来，健康比金钱重要。","Theo tôi, sức khỏe quan trọng hơn tiền bạc.","在孩子看来，这件事很简单。","Theo đứa trẻ, việc này rất đơn giản.");
+G(4,10,"由于","Giới thiệu nguyên nhân, thường dùng trong văn viết.","由于工作太忙，他很少休息。","Do công việc quá bận, anh ấy ít nghỉ ngơi.","由于天气不好，比赛取消了。","Do thời tiết xấu, trận đấu bị hủy.");
+G(4,10,"比如","Dẫn ví dụ minh họa cho nhận định trước.","我有很多爱好，比如阅读和游泳。","Tôi có nhiều sở thích, chẳng hạn đọc sách và bơi.","有些小事能带来快乐，比如和朋友聊天。","Một số việc nhỏ đem lại niềm vui, ví dụ trò chuyện với bạn.");
 // Printed page starts checked directly against the source table of contents.
 const starts={1:[14,20,26,34,42,52,60,68,76,84,94,102,110,116,124,132],2:[15,23,31,39,47,55,63,71,79,87,95,103,111,119,127,135],3:[17,27,36,45,53,62,71,80,88,97,106,114,123,132,141,151,159,167,175,184,194]};
 const files={1:"1n9rCQi-xBvckcGACYv40icHP0XO0voDa",2:"1tj9TSxuUjowo1ruEyUeFp9uPLn_NLBLG",3:"1orTXWi4ktAAjQwGc_lVQTWH8kLyNPvD6"};
 const get=l=>lessons[l.id]||null;
-function source(l){if(l.level===4&&l.n>=11&&l.n<=20&&get(l)){const a=[10,23,36,50,64,80,94,108,122,135,149];return {id:"1Xl9-wnElsvrp_jhdubxT4384JVfSOwCI",page:a[l.n-11],end:a[l.n-10]-1,toc:"8"};}const a=starts[l.level];if(!a||!get(l))return null;return {id:files[l.level],page:a[l.n-1],end:a[l.n]-1,toc:l.level===3?"8, 10, 12, 14":l.level===2?"8, 10, 12":"8–13"};}
+function source(l){if(l.level===4&&l.n>=1&&l.n<=10&&get(l)){const a=[10,22,34,48,60,74,86,98,110,124,137];return {id:"1MiWGN4YU6TPYY__X6JJUlSVvXDeNqcvN",page:a[l.n-1],end:a[l.n]-1,toc:"8"};}if(l.level===4&&l.n>=11&&l.n<=20&&get(l)){const a=[10,23,36,50,64,80,94,108,122,135,149];return {id:"1Xl9-wnElsvrp_jhdubxT4384JVfSOwCI",page:a[l.n-11],end:a[l.n-10]-1,toc:"8"};}const a=starts[l.level];if(!a||!get(l))return null;return {id:files[l.level],page:a[l.n-1],end:a[l.n]-1,toc:l.level===3?"8, 10, 12, 14":l.level===2?"8, 10, 12":"8–13"};}
 function stage(l){const a=l&&get(l);if(a&&!a.some(p=>p.kind==="grammar"))return "Ngữ âm & giao tiếp";return a&&a.some(p=>p.kind==="pronunciation")?"Ngữ pháp & ngữ âm":a&&a.some(p=>p.kind==="usage")?"Ngữ pháp & cách dùng":"Ngữ pháp";}
 function quiz(l){
  const a=get(l);if(!a)return null;

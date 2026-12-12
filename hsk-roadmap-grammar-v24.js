@@ -310,6 +310,68 @@
 他把电脑修好了。~Anh ấy đã sửa xong máy tính.
 请把文件发给我。~Hãy gửi tài liệu cho tôi.
 我们把房间收拾好了。~Chúng tôi đã dọn phòng xong.`);
+
+ add("book-1-5","多 + tính từ","多 đứng trước tính từ trong câu hỏi về tuổi, chiều cao, khoảng cách, kích thước hoặc mức độ.",`你多大？~Bạn bao nhiêu tuổi?
+你妹妹多大了？~Em gái bạn bao nhiêu tuổi rồi?
+他有多高？~Anh ấy cao bao nhiêu?
+这张桌子有多长？~Chiếc bàn này dài bao nhiêu?
+这个箱子有多重？~Chiếc va li này nặng bao nhiêu?
+这条河有多宽？~Con sông này rộng bao nhiêu?
+这口井有多深？~Cái giếng này sâu bao nhiêu?
+你家离学校有多远？~Nhà bạn cách trường bao xa?
+这个房间有多大？~Căn phòng này rộng bao nhiêu?
+这道题有多难？~Bài này khó đến mức nào?`);
+ add("book-2-2","每天 + thời gian + động từ","每天 chỉ tần suất; thời điểm cụ thể đứng trước động từ.",`我每天六点起床。~Tôi thức dậy lúc 6 giờ mỗi ngày.
+她每天七点吃早饭。~Cô ấy ăn sáng lúc 7 giờ mỗi ngày.
+他每天八点上班。~Anh ấy đi làm lúc 8 giờ mỗi ngày.
+我们每天上午九点上课。~Chúng tôi vào lớp lúc 9 giờ sáng mỗi ngày.
+我每天中午十二点吃午饭。~Tôi ăn trưa lúc 12 giờ mỗi ngày.
+他每天下午三点去图书馆。~Anh ấy đến thư viện lúc 3 giờ chiều mỗi ngày.
+她每天五点下班。~Cô ấy tan làm lúc 5 giờ mỗi ngày.
+我每天晚上七点学习汉语。~Tôi học tiếng Trung lúc 7 giờ tối mỗi ngày.
+他们每天晚上八点散步。~Họ đi dạo lúc 8 giờ tối mỗi ngày.
+我每天十点半睡觉。~Tôi đi ngủ lúc 10 giờ rưỡi mỗi ngày.`);
+ add("book-2-4","给 + người + giới thiệu","给 + người nhận + 介绍 + đối tượng được giới thiệu: giới thiệu điều gì/ai cho người đó.",`我给你介绍一下我的朋友。~Tôi giới thiệu bạn tôi với bạn nhé.
+老师给我们介绍了这本书。~Giáo viên đã giới thiệu quyển sách này cho chúng tôi.
+他给我介绍了一位医生。~Anh ấy giới thiệu một bác sĩ cho tôi.
+她给同学介绍了自己的家乡。~Cô ấy giới thiệu quê hương mình với bạn học.
+我给你介绍一下这家餐厅。~Tôi giới thiệu nhà hàng này cho bạn.
+经理给新员工介绍了工作内容。~Quản lý giới thiệu nội dung công việc cho nhân viên mới.
+导游给我们介绍了这个地方。~Hướng dẫn viên giới thiệu nơi này cho chúng tôi.
+请给我介绍一下你的学校。~Hãy giới thiệu trường của bạn cho tôi.
+他给大家介绍了新同事。~Anh ấy giới thiệu đồng nghiệp mới với mọi người.
+我想给你介绍一个学习方法。~Tôi muốn giới thiệu một phương pháp học cho bạn.`);
+ add("book-3-8","跟 + người + động từ","跟 + người + 学/练习/做: học, thực hành hoặc làm theo/cùng người đó; ngữ cảnh xác định quan hệ.",`我跟老师学汉语。~Tôi học tiếng Trung với giáo viên.
+她跟妈妈学做饭。~Cô ấy học nấu ăn với mẹ.
+他跟教练练习游泳。~Anh ấy luyện bơi với huấn luyện viên.
+我跟哥哥学开车。~Tôi học lái xe với anh trai.
+请跟我读。~Hãy đọc theo tôi.
+孩子跟爸爸学写字。~Đứa trẻ học viết chữ với bố.
+我跟同学一起复习。~Tôi ôn tập cùng bạn học.
+她跟朋友练习口语。~Cô ấy luyện nói cùng bạn.
+我们跟师傅学修电脑。~Chúng tôi học sửa máy tính với người thợ.
+他跟老师一起做实验。~Anh ấy làm thí nghiệm cùng giáo viên.`);
+ add("book-3-9","A 比 B + động từ + 得 + tính từ","比以前 dùng để so với trước đây; động từ + 得 + tính từ miêu tả mức độ thực hiện.",`他比以前跑得快。~Anh ấy chạy nhanh hơn trước.
+我比以前起得早。~Tôi dậy sớm hơn trước.
+她比以前说得流利。~Cô ấy nói lưu loát hơn trước.
+他比以前写得好。~Anh ấy viết tốt hơn trước.
+我比以前学得认真。~Tôi học nghiêm túc hơn trước.
+她比以前唱得好听。~Cô ấy hát hay hơn trước.
+他比以前走得快。~Anh ấy đi nhanh hơn trước.
+我比以前睡得早。~Tôi ngủ sớm hơn trước.
+她比以前讲得清楚。~Cô ấy giải thích rõ hơn trước.
+他比以前做得仔细。~Anh ấy làm cẩn thận hơn trước.`);
+ add("book-5-9","从…的视角","从…的视角 nêu góc nhìn dùng để quan sát và phân tích vấn đề.",`从学生的视角看，这门课程很实用。~Từ góc nhìn học sinh, khóa học này rất thiết thực.
+从教师的视角看，练习质量十分重要。~Từ góc nhìn giáo viên, chất lượng luyện tập rất quan trọng.
+从消费者的视角看，价格并非唯一因素。~Từ góc nhìn người tiêu dùng, giá không phải yếu tố duy nhất.
+从投资者的视角看，风险需要认真评估。~Từ góc nhìn nhà đầu tư, rủi ro cần được đánh giá nghiêm túc.
+从历史的视角看，这一变化有其背景。~Từ góc nhìn lịch sử, thay đổi này có bối cảnh riêng.
+从管理者的视角看，沟通机制需要完善。~Từ góc nhìn nhà quản lý, cơ chế trao đổi cần hoàn thiện.
+从研究者的视角看，样本质量值得关注。~Từ góc nhìn nhà nghiên cứu, chất lượng mẫu đáng quan tâm.
+从居民的视角看，公共交通非常重要。~Từ góc nhìn cư dân, giao thông công cộng rất quan trọng.
+从使用者的视角看，操作流程应尽量简单。~Từ góc nhìn người sử dụng, quy trình thao tác nên đơn giản nhất có thể.
+从社会发展的视角看，教育具有长期意义。~Từ góc nhìn phát triển xã hội, giáo dục có ý nghĩa lâu dài.`);
+
  // Explicit generic title mapping for topic-based units and dynamically added contextual grammar.
  const aliases={
  "几":[1,"几 + 量词"],"在":[1,"在 + 地点"],"这":[1,"这 / 那"],"可以":[2,"可以"],

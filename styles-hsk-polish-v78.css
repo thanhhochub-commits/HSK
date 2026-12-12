@@ -1629,3 +1629,20 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .duck-grammar-levels .btn{min-width:0;padding-inline:6px}
  .duck-grammar-detail h2{font-size:25px}
 }
+
+/* V23: numbered bilingual grammar examples, desktop and mobile. */
+.duck-grammar-numbered{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:start;gap:12px;padding:14px}
+.duck-grammar-example-no{display:grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:#efe1d4;color:#801832;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.duck-grammar-numbered>div{display:grid;gap:4px;min-width:0}
+.duck-grammar-detail .duck-grammar-numbered .btn{justify-self:end;min-height:36px}
+.duck-grammar-archive{padding:16px;min-width:0}
+.duck-grammar-archive summary{cursor:pointer;font-weight:700}
+.duck-grammar-archive-item{border-top:1px solid var(--workspace-line,#e5ddd1);padding:12px 0;overflow-wrap:anywhere}
+.duck-grammar-archive-item p{margin:6px 0}
+.duck-grammar-archive-item small{color:var(--workspace-muted,#75675e)}
+@media(max-width:600px){
+ .duck-grammar-numbered{grid-template-columns:26px minmax(0,1fr) auto;gap:7px;padding:10px}
+ .duck-grammar-example-no{min-width:24px;height:26px;font-size:11px}
+ .duck-grammar-numbered strong{font-size:17px;line-height:1.6}
+ .duck-grammar-detail .duck-grammar-numbered .btn{min-height:36px;padding-inline:8px}
+}

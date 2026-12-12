@@ -1667,3 +1667,16 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .duck-roadmap-example-list .duck-grammar-numbered{grid-template-columns:24px minmax(0,1fr) auto;padding:9px;gap:6px}
  .duck-roadmap-example-list .duck-grammar-numbered .btn{padding-inline:7px;min-height:38px}
 }
+
+/* V25: compact grammar reading, shared desktop/mobile spacing. */
+.duck-grammar-library .duck-grammar-card{gap:9px;padding:16px}
+.duck-grammar-library .duck-grammar-card h2{font-size:21px;line-height:1.5}
+.duck-grammar-library .duck-grammar-card-actions{padding-top:4px}
+.duck-roadmap-grammar .duck-roadmap-grammar-point{gap:9px;padding:15px}
+.duck-roadmap-example-list{gap:6px}
+.duck-grammar-numbered{padding:11px}
+@media(max-width:600px){
+ .duck-grammar-library .duck-grammar-card{padding:12px;gap:8px}
+ .duck-roadmap-grammar .duck-roadmap-grammar-point{padding:11px}
+ .duck-grammar-numbered,.duck-roadmap-example-list .duck-grammar-numbered{padding:9px}
+}

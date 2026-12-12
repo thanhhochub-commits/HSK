@@ -1481,3 +1481,64 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .app-shell .mobilenav{padding-bottom:max(7px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.duck-summary-item,.duck-lesson-workspace .btn{transition:none}}
+
+/* V18: unified application activities, desktop and touch layouts. */
+.app-shell .container .duck-apply-workspace{display:grid;gap:20px;min-width:0;width:100%;padding:clamp(16px,3vw,30px)}
+.duck-apply-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+.duck-apply-heading>div{min-width:0}
+.duck-apply-heading h2{margin:5px 0 8px;color:#7b1732;font-size:clamp(21px,3vw,28px);line-height:1.35}
+.duck-apply-heading p{margin:0;color:#69514b;font-size:14px;line-height:1.6}
+.duck-apply-status{flex-shrink:0;background:#f5e9d8;color:#77572e;padding:6px 9px;border-radius:7px;font-size:11px;font-weight:650}
+.duck-apply-status.is-done{background:#e8f1e9;color:#28613c}
+.duck-apply-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.duck-apply-choice{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;min-width:0;min-height:91px;padding:12px 14px;text-align:left;border:1px solid #e7d9cb;border-radius:12px;color:#49252d;background:#f7f3eb;cursor:pointer;transition:background-color .15s,border-color .15s}
+.duck-apply-choice:hover{border-color:#b97882}
+.duck-apply-choice.is-current{background:#7b1732;border-color:#7b1732;color:#fffefa}
+.duck-apply-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#f8e8e7;color:#7b1732}
+.duck-apply-choice.is-current .duck-apply-icon{background:#ffffff22;color:#fffefa}
+.duck-apply-icon .icon{width:19px;height:19px}
+.duck-apply-choice-text{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.duck-apply-choice-text strong{font-size:14px;line-height:1.35}
+.duck-apply-choice-text small{font-size:12px;color:#69514b;line-height:1.4}
+.duck-apply-count{font-size:11px;color:#7b1732;font-weight:650}
+.duck-apply-choice.is-current .duck-apply-choice-text small,.duck-apply-choice.is-current .duck-apply-count{color:#f4dce1}
+.duck-apply-content{min-width:0;display:grid;gap:14px;border-top:1px solid #e7d9cb;padding-top:18px}
+.duck-apply-progress{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;color:#69514b;font-size:12px}
+.duck-apply-progress strong{color:#7b1732;font-size:15px}
+.duck-apply-progress .duck-meter{margin:0;min-width:0;height:6px}
+.app-shell .container .duck-apply-content .duck-lesson-practice-panel{min-width:0}
+.app-shell .container .duck-apply-content .duck-lesson-challenge{min-height:0;box-shadow:none;padding:0;border:0;background:transparent;gap:16px;border-radius:0}
+.duck-apply-content .duck-lesson-question{background:#f5f1e7;border:1px solid #ebe1d2;border-radius:13px;padding:20px;min-height:130px}
+.duck-apply-content .duck-lesson-complete{min-height:230px!important;padding:20px!important}
+.app-shell .container .duck-apply-content .duck-lesson-options .btn{min-height:64px}
+.app-shell .container .duck-apply-content .duck-lesson-practice-actions .btn{min-height:48px}
+.duck-apply-content .duck-lesson-match{padding:0;border:0;min-width:0}
+.duck-apply-content .duck-lesson-match .game-grid{max-width:none;width:100%}
+.duck-apply-content .duck-v810-writing{min-width:0;display:grid;gap:12px}
+.duck-apply-content .duck-v810-writing textarea{width:100%;box-sizing:border-box}
+.duck-apply-content .duck-v8-exercises{padding:0;border:0;box-shadow:none}
+.duck-apply-workspace :is(button,input,textarea):focus-visible{outline:2px solid #b97882;outline-offset:3px}
+@media(max-width:740px){
+ .app-shell .container .duck-apply-workspace{padding:14px;gap:16px}
+ .duck-apply-heading{gap:8px}
+ .duck-apply-heading p{font-size:13px}
+ .duck-apply-status{padding:5px 7px;font-size:10px}
+ .duck-apply-choices{gap:8px}
+ .duck-apply-choice{grid-template-columns:26px minmax(0,1fr);gap:7px;padding:9px 8px;min-height:83px}
+ .duck-apply-icon{width:26px;height:26px;border-radius:7px}
+ .duck-apply-icon .icon{width:15px;height:15px}
+ .duck-apply-choice-text strong{font-size:12px}
+ .duck-apply-choice-text small{font-size:11px}
+ .duck-apply-count{font-size:10px}
+ .duck-apply-content{padding-top:14px;gap:12px}
+ .duck-apply-progress{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .duck-apply-progress .duck-meter{grid-column:1/-1;grid-row:2}
+ .duck-apply-progress strong{font-size:14px}
+ .duck-apply-content .duck-lesson-question{padding:16px 12px;min-height:100px}
+ .app-shell .container .duck-apply-content .duck-lesson-options .btn{min-height:54px}
+ .app-shell .container .duck-apply-content .duck-lesson-input-row .field{font-size:20px}
+ .app-shell .container .duck-apply-content .duck-lesson-match .match-card{min-height:58px}
+ .duck-apply-content .duck-v810-writing textarea{font-size:16px}
+}
+@media(max-width:360px){.duck-apply-choice{grid-template-columns:minmax(0,1fr);gap:5px}.duck-apply-choice-text small{display:none}.duck-apply-heading{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.duck-apply-choice{transition:none}}

@@ -81,14 +81,15 @@
   },
   "supplementBatch": {
     "revision": "V28 HSK 2 batch",
-    "commit": "fc783305424462ea36af96028a159c20b129d43c",
+    "commit": "e7363fbb4126725e7f452f30646fee542a22da02",
     "added": 25,
     "scope": "Original practice, aligned to reconstructed HSK 2 vocabulary pack IDs; not textbook transcription",
     "checks": [
       "All 25 expected HSK 2 pack IDs authored",
       "Each new record has two examples and two reading lines with Vietnamese translations",
       "Unique IDs and unique Chinese lines in new batch",
-      "Re-read committed file and parsed JSON records"
+      "Re-read committed file and parsed JSON records",
+      "Refined four records; re-read final data and confirmed counts"
     ],
     "pending": [
       "Native browser integration",

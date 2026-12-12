@@ -1422,3 +1422,62 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .app-shell.duck-workspace .container > .duck-current-lesson-banner .duck-section-line{grid-template-columns:minmax(0,1fr)}
  .app-shell.duck-workspace .container > .duck-current-lesson-banner .duck-pack-actions{justify-content:flex-start}
 }
+
+/* V17: same lesson engine and layout system on all screen sizes. */
+.app-shell.duck-workspace:has(.duck-lesson-workspace)>.mobilenav,
+.app-shell.duck-workspace:has(.duck-focus-session[data-focus-active="true"])>.mobilenav{display:none!important}
+.app-shell.duck-workspace:has(.duck-lesson-workspace){padding-bottom:0!important;min-height:100dvh}
+.app-shell.duck-workspace:has(.duck-lesson-workspace) .container[data-view="flashcards"]{padding-bottom:max(24px,env(safe-area-inset-bottom))!important}
+.app-shell .container .duck-lesson-summary{width:100%;max-width:none;min-width:0;padding:clamp(16px,3vw,26px);margin:0;display:grid;gap:16px}
+.duck-summary-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.duck-summary-top h2{margin:5px 0;color:#7b1732;font-size:clamp(20px,2.5vw,27px)}
+.duck-summary-top p{margin:0;color:#69514b}
+.duck-summary-top .btn{min-height:44px;flex-shrink:0}
+.duck-lesson-summary h3{margin:4px 0 0;color:#49252d;font-size:17px}
+.duck-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duck-summary-item{display:grid;grid-template-columns:42px minmax(0,1fr) 14px;align-items:center;gap:12px;min-height:88px;padding:14px;border:1px solid #e7d9cb;border-radius:12px;background:#fffefa;text-align:left;color:#49252d;cursor:pointer}
+.duck-summary-item:hover{border-color:#b97882;background:#fcf7f3}
+.duck-summary-item strong,.duck-summary-item small{display:block;overflow-wrap:anywhere}
+.duck-summary-item small{color:#69514b;font-size:12px;margin-top:3px}
+.duck-summary-item .duck-summary-status{color:#7b1732;font-weight:600}
+.duck-summary-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:#f8e8e7;color:#7b1732}
+.duck-summary-extra{display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #e7d9cb}
+.duck-summary-extra .btn{min-height:44px}
+.app-shell .container .duck-six-stage-room .duck-main-study-tabs .btn{min-width:0}
+.app-shell .container .duck-lesson-stage-content :is(img,svg,video,canvas){max-width:100%}
+.app-shell .container .duck-lesson-stage-content :is(fieldset,form,.duck-linked-line,.duck-listen-shared){min-width:0;max-width:100%}
+.app-shell .container .duck-focus-layout .flash-v714-back{touch-action:pan-y;overscroll-behavior-y:contain}
+.app-shell .container .duck-focus-layout .flash-central{touch-action:pan-y}
+@media(max-width:740px){
+ .app-shell .container .duck-six-stage-room .duck-main-study-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#d6c2b7 transparent;scroll-snap-type:x proximity;gap:5px}
+ .app-shell .container .duck-six-stage-room .duck-main-study-tabs .btn{flex:0 0 auto;min-width:100px;min-height:44px;padding:9px 11px;white-space:nowrap;font-size:12px;scroll-snap-align:nearest}
+ .app-shell .container .duck-lesson-heading{display:grid;grid-template-columns:44px minmax(0,1fr);gap:9px}
+ .duck-lesson-heading .duck-lesson-tools{grid-column:1/-1;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:7px}
+ .duck-lesson-mode-picker{flex:1;min-width:0;min-height:44px}
+ .duck-lesson-mode-picker select{flex:1;min-width:0;max-width:none;min-height:42px;font-size:16px}
+ .app-shell .container .duck-lesson-tools .btn{min-height:44px}
+ .app-shell .container .duck-focus-layout .flash-v714-stage,.app-shell .container .duck-focus-layout .hsk-v39-card .flash-v714-stage{height:clamp(330px,50svh,450px);min-height:330px}
+ .app-shell .container .duck-focus-layout .flash-v714-front .duck-focus-hanzi{font-size:clamp(48px,13vw,86px)}
+ .app-shell .container .duck-focus-layout .flash-v714-back .duck-focus-hanzi{font-size:clamp(40px,10vw,68px)}
+ .app-shell .container .duck-focus-layout .flash-v714-front .duck-focus-hanzi.is-medium,.app-shell .container .duck-focus-layout .flash-v714-back .duck-focus-hanzi.is-medium{font-size:clamp(30px,8vw,52px)}
+ .app-shell .container .duck-focus-layout .flash-v714-front .duck-focus-hanzi.is-long,.app-shell .container .duck-focus-layout .flash-v714-back .duck-focus-hanzi.is-long{font-size:clamp(24px,6vw,38px)}
+ .app-shell .container .duck-focus-layout .duck-focus-ratings .btn{min-height:48px}
+ .app-shell .container .duck-lesson-options .btn{min-height:52px}
+ .app-shell .container .duck-lesson-input-row .field,.app-shell .container .duck-listen-shared textarea,.duck-exam-setup input,.duck-exam-setup select{font-size:16px}
+ .app-shell .container .duck-lesson-stage-content{padding:15px;overflow-wrap:anywhere}
+ .app-shell .container .duck-lesson-stage-content .duck-v8-options label{min-height:44px}
+ .app-shell .container .duck-lesson-stage-content .exercise-control{display:flex;flex-wrap:wrap;gap:8px}
+ .app-shell .container .duck-lesson-stage-content .exercise-control .btn{min-height:44px;flex:1 1 auto}
+ .app-shell .container .duck-current-lesson-banner .duck-pack-actions .btn{min-height:44px}
+ .app-shell .container .duck-summary-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .duck-summary-top{align-items:stretch;flex-direction:column}
+ .duck-summary-item{min-height:76px;padding:12px;gap:10px}
+ .app-shell .exam-native-room,.app-shell .exam-independent-answers,.app-shell .exam-native-paper,.app-shell .exam-native-nav{min-width:0;max-width:100%}
+ .app-shell .exam-native-actions .btn,.app-shell .exam-native-option,.duck-exam-setup .btn{min-height:44px}
+ .app-shell .exam-native-paper input:not([type=radio]):not([type=checkbox]),.app-shell .exam-native-paper textarea{font-size:16px}
+ .app-shell .exam-native-actions{flex-wrap:wrap}
+ .app-shell .exam-clock{white-space:nowrap}
+ .app-shell .container .duck-exam-timing{min-width:0}
+ .app-shell .mobilenav{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.duck-summary-item,.duck-lesson-workspace .btn{transition:none}}

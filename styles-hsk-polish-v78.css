@@ -1594,3 +1594,38 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .duck-rank-person{gap:6px;font-size:13px}
  .duck-rank-period .btn{min-height:40px}
 }
+
+/* V22: standalone grammar reference and practice */
+.duck-workspace .container .duck-grammar-library{display:grid;gap:18px;min-width:0}
+.duck-grammar-levels .btn{flex:1 1 78px;min-height:44px;white-space:nowrap}
+.duck-grammar-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px;padding:22px}
+.duck-grammar-summary h2{margin:8px 0;font-size:28px}
+.duck-grammar-summary label{display:block;font-weight:650;margin-bottom:8px}
+.duck-grammar-summary .field{width:100%}
+.duck-grammar-count{font-size:13px;color:var(--workspace-muted,#75675e);margin-bottom:10px}
+.duck-grammar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.duck-grammar-card{display:flex;flex-direction:column;gap:10px;padding:18px;min-width:0}
+.duck-grammar-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.duck-grammar-card h2,.duck-grammar-detail h2{font-size:24px;color:var(--workspace-wine,#801832);margin:0;overflow-wrap:anywhere}
+.duck-grammar-card p{line-height:1.6;margin:0;overflow-wrap:anywhere}
+.duck-grammar-mark{font-size:12px;color:#346747}
+.duck-grammar-example{display:grid;gap:6px;padding:12px;background:#f7f2e9;border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.duck-grammar-example strong{font-size:18px;line-height:1.6}
+.duck-grammar-example small{color:var(--workspace-muted,#75675e);line-height:1.6}
+.duck-grammar-card-actions{margin-top:auto;padding-top:6px}
+.duck-grammar-card-actions .btn{width:100%;min-height:42px}
+.duck-grammar-detail{display:grid;gap:12px;padding:24px}
+.duck-grammar-detail h2{font-size:30px}
+.duck-grammar-detail h3,.duck-grammar-detail p{margin:0;line-height:1.65;overflow-wrap:anywhere}
+.duck-grammar-detail .duck-grammar-example .btn{justify-self:start}
+.duck-grammar-detail-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:1050px){.duck-grammar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .duck-workspace .container .duck-grammar-library{gap:12px}
+ .duck-grammar-summary,.duck-grammar-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .duck-grammar-summary,.duck-grammar-card,.duck-grammar-detail{padding:16px}
+ .duck-grammar-levels{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .duck-grammar-levels .btn[data-id="7"]{grid-column:1/-1}
+ .duck-grammar-levels .btn{min-width:0;padding-inline:6px}
+ .duck-grammar-detail h2{font-size:25px}
+}

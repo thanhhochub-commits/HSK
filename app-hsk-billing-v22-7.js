@@ -733,10 +733,10 @@ function duckLessonCoverageText(u){return u?.sourceStatus==="supplement"?"Từ t
 function duckLessonCoverage(l,u){const v=window.HSK_CURRICULUM_V26?.source(l);return '<div class="duck-curriculum-source"><strong>'+(v?"Trọng điểm theo giáo trình":l.extra?"Bài bổ trợ theo chủ đề":l.level===79?"Luyện tập nâng cao HSK 7–9":"Bài luyện tập bổ trợ") +'</strong><span>'+(v?"Đã đối chiếu danh mục kiến thức HSK "+l.level+" · Bài "+l.n+" · trang in "+v.page+". Ví dụ và bài tập được biên soạn riêng.":"Nội dung thực hành theo chủ điểm; chưa xác nhận đầy đủ với giáo trình.")+'</span></div>';}
 /* V24: display enrichment in the existing lesson grammar stage, without changing grading or stored progress. */
 function duckReviewedKnowledgeHtml(l,points){
- const cats=[["grammar","Ngữ pháp"],["pronunciation","Ngữ âm"],["communication","Giao tiếp"],["characters","Chữ Hán"]];
+ const cats=[["grammar","Ngữ pháp"],["usage","Cách dùng từ"],["pronunciation","Ngữ âm"],["communication","Giao tiếp"],["characters","Chữ Hán"]];
  return '<section class="duck-roadmap-grammar duck-reviewed-knowledge">'+cats.map(([kind,title])=>{
   const group=points.filter(p=>p.kind===kind);if(!group.length)return "";
-  return '<section class="duck-knowledge-group"><div class="duck-roadmap-grammar-heading"><h2>'+title+'</h2><span class="study-pill">'+group.length+' mục</span></div>'+group.map((p,i)=>'<article class="duck-linked-line duck-roadmap-grammar-point"><div class="duck-roadmap-grammar-point-head"><span class="duck-caption">'+title.toUpperCase()+' · '+String(i+1).padStart(2,"0")+'</span><span class="hint-text">2 ví dụ</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.rule)+'</p><div class="duck-roadmap-example-list">'+p.examples.map((e,j)=>'<div class="duck-grammar-example duck-grammar-numbered"><span class="duck-grammar-example-no">'+String(j+1).padStart(2,"0")+'</span><div><strong lang="zh-CN">'+esc(e[0])+'</strong><small>'+esc(e[1])+'</small></div>'+((kind==="grammar"||kind==="communication")&&/^[\\u3400-\\u9fff，。！？、…：；“”‘’\\s]+$/.test(e[0])?button("Nghe","duckGrammarSpeak",'data-sentence="'+esc(e[0])+'" aria-label="Nghe ví dụ '+(j+1)+'"',"secondary sm"):"")+'</div>').join("")+'</div></article>').join("")+'</section>';
+  return '<section class="duck-knowledge-group"><div class="duck-roadmap-grammar-heading"><h2>'+title+'</h2><span class="study-pill">'+group.length+' mục</span></div>'+group.map((p,i)=>'<article class="duck-linked-line duck-roadmap-grammar-point"><div class="duck-roadmap-grammar-point-head"><span class="duck-caption">'+title.toUpperCase()+' · '+String(i+1).padStart(2,"0")+'</span><span class="hint-text">2 ví dụ</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.rule)+'</p><div class="duck-roadmap-example-list">'+p.examples.map((e,j)=>'<div class="duck-grammar-example duck-grammar-numbered"><span class="duck-grammar-example-no">'+String(j+1).padStart(2,"0")+'</span><div><strong lang="zh-CN">'+esc(e[0])+'</strong><small>'+esc(e[1])+'</small></div>'+((kind==="grammar"||kind==="usage"||kind==="communication")&&/^[\\u3400-\\u9fff，。！？、…：；“”‘’\\s]+$/.test(e[0])?button("Nghe","duckGrammarSpeak",'data-sentence="'+esc(e[0])+'" aria-label="Nghe ví dụ '+(j+1)+'"',"secondary sm"):"")+'</div>').join("")+'</div></article>').join("")+'</section>';
  }).join("")+'</section>';
 }
 function duckRoadmapGrammarHtml(l,u){
@@ -749,7 +749,7 @@ function duckRoadmapGrammarHtml(l,u){
   // Do not collapse different senses of a pattern merely because they look alike.
   const k=duckGrammarKey(p?.title||g[0])+"|"+String(p?.rule||g[1]).trim();
   if(seen.has(k))continue;seen.add(k);
-  const samples=compact?compact(p?.examples||(g[2]&&g[3]?[[g[2],g[3]]]:[])):(p?.examples||[]).slice(0,2);
+  const topical=rows.length===1?window.HSK_CURRICULUM_V26?.supplementExamples[l.id]:null;const samples=topical|| (compact?compact(p?.examples||(g[2]&&g[3]?[[g[2],g[3]]]:[])):(p?.examples||[]).slice(0,2));
   resolved.push({g,p,samples});
  }
  const count=resolved.reduce((n,x)=>n+x.samples.length,0);
@@ -780,7 +780,7 @@ function duckLessonRememberStage(p,stage){
 }
 function duckLinkedBody(l){
  const p=duckLinkedPack(l.id),st=duckLinkedStages(l),n=st.filter(Boolean).length,target=duckLessonResumeTarget(l);
- const desc=["Flashcard và luyện ghi nhớ","Câu mẫu và đọc hiểu","Cấu trúc và bài tập","Nghe và chép chính tả","Củng cố, ghép cặp và luyện tập","Đạt ít nhất 80%"];
+ const desc=["Flashcard và luyện ghi nhớ","Câu mẫu và đọc hiểu",l.level===1&&l.n<=2?"Ngữ âm, giao tiếp và chữ Hán":"Kiến thức trọng tâm và bài tập","Nghe và chép chính tả","Củng cố, ghép cặp và luyện tập","Đạt ít nhất 80%"];
  return '<section class="panel duck-lesson-summary"><div class="duck-summary-top"><div><span class="duck-caption">TIẾN ĐỘ BÀI HỌC</span><h2>'+n+' / 6 phần hoàn thành</h2><p>'+p.words.length+' từ · '+duckMastered(p).length+' đã thuộc</p></div>'+button(n===6?"Ôn lại":n||state.settings.lessonResumeV17?.[l.id]?"Tiếp tục học":"Bắt đầu học","duckLessonStage",'data-book="'+esc(l.id)+'" data-value="'+target+'"',"")+'</div>'+duckMeter(n,6)+'<h3>Nội dung bài học</h3><div class="duck-summary-grid">'+duckLessonStageList(l).slice(0,6).map(([k,label,icon],i)=>'<button type="button" class="duck-summary-item" data-action="duckLessonStage" data-book="'+esc(l.id)+'" data-value="'+k+'"><span class="duck-summary-icon">'+ic(st[i]?"check":icon)+'</span><span><strong>'+(i+1)+'. '+label+'</strong><small>'+desc[i]+'</small><small class="duck-summary-status">'+(st[i]?"Đã hoàn thành":k===target?"Học tiếp":"Chưa hoàn thành")+'</small></span><span aria-hidden="true">›</span></button>').join("")+'</div><div class="duck-summary-extra">'+button("Phản xạ 60 giây","duckLessonStage",'data-book="'+esc(l.id)+'" data-value="speed"',"secondary")+(duckPriorPack(l).length?button("Ôn bài trước","duckPrior",'data-book="'+esc(l.id)+'"',"secondary"):"")+'</div></section>';
 }
 function duckLinkedStep(id,step){if(!duckLinked(id))return;state.settings.studyScopeV729="lesson";duckRememberBook(duckBook(id));save();go("textbook-lesson?id="+id+"&step="+step);}

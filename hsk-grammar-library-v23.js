@@ -456,7 +456,16 @@ add(1,"怎么样","怎么样 hỏi nhận xét hoặc tình trạng.","这个{0}
 工作~công việc
 房间~phòng
 故事~câu chuyện`));
-add(1,"多少","多少 hỏi số lượng hoặc giá tiền.","这个{0}多少钱？","{0} này bao nhiêu tiền?",E);
+add(1,"多少","多少 hỏi số lượng hoặc giá tiền。","{0}多少钱？","{0} bao nhiêu tiền?",bank(`这本书~Quyển sách này
+这部手机~Điện thoại này
+这个杯子~Cái cốc này
+这台电脑~Máy tính này
+这件衣服~Chiếc áo này
+这辆自行车~Chiếc xe đạp này
+这张桌子~Chiếc bàn này
+这把椅子~Chiếc ghế này
+这张照片~Tấm ảnh này
+这个包~Cái túi này`));
 add(1,"几 + 量词","几 + lượng từ hỏi số lượng thường không lớn.","你有几{0}？","Bạn có mấy {0}?",bank(`本书~quyển sách
 个苹果~quả táo
 张照片~tấm ảnh
@@ -534,7 +543,16 @@ add(2,"一下","Động từ + 一下: làm trong chốc lát hoặc làm nhẹ 
 检查~kiểm tra
 介绍~giới thiệu
 考虑~cân nhắc`),["động từ + 一下"]);
-add(2,"动词 + 动词","Lặp động từ đơn âm biểu thị thử làm hoặc hành động ngắn.","你可以{0}{0}。","Bạn có thể {0} thử một chút.",NEG);
+add(2,"动词 + 动词","Lặp động từ đơn âm biểu thị thử làm hoặc hành động ngắn.","你可以{0}{0}。","Bạn có thể {0} thử một chút.",bank(`看~xem
+听~nghe
+想~nghĩ
+试~thử
+问~hỏi
+读~đọc
+写~viết
+找~tìm
+说~nói
+练~luyện`));
 add(2,"离","A 离 B + tính từ: nói về khoảng cách.","{0}离{1}不远。","{0} không xa {1}.",P,["A 离 B + tính từ"]);
 add(2,"从…到…","从…到… chỉ điểm bắt đầu và kết thúc.","从{0}到{1}要十分钟。","Từ {0} đến {1} mất mười phút.",P);
 add(2,"给","给 + người nhận + động từ: thực hiện việc gì cho người đó.","我给{0}打电话。","Tôi gọi điện cho {0}.",bank(`妈妈~mẹ
@@ -669,7 +687,7 @@ add(3,"是…的 (nhấn mạnh)","是…的 nhấn mạnh thời gian, nơi ch�
 add(3,"对…感兴趣","对 + đối tượng + 感兴趣: có hứng thú với.","我对{0}感兴趣。","Tôi hứng thú với {0}.",PROCESS);
 add(3,"跟…一样","跟…一样 biểu thị giống nhau.","{0}跟{1}一样{2}。","{0} {2} giống như {1}.",K);
 add(3,"除了…还…","Ngoài đối tượng/hành động đầu, còn có thêm điều khác.","除了{0}，我还喜欢{1}。","Ngoài {0}, tôi còn thích {1}.",SIM);
-add(3,"一…也/都不…","Số lượng tối thiểu + 也/都 + phủ định: không một chút/đơn vị nào.","我一个{0}也没有。","Tôi không có một {0} nào.",bank(`苹果~quả táo
+add(3,"一…也/都不/没…","Số lượng tối thiểu + 也/都 + phủ định: không một chút/đơn vị nào.","我一个{0}也没有。","Tôi không có một {0} nào.",bank(`苹果~quả táo
 朋友~người bạn
 杯子~cái cốc
 问题~câu hỏi
@@ -684,7 +702,16 @@ add(3,"为了","为了 + mục đích: nêu mục tiêu của hành động.","�
 add(3,"对…有影响","对 + đối tượng + 有影响: có ảnh hưởng tới.","{0}对生活有影响。","{0} có ảnh hưởng đến cuộc sống.",FACTOR);
 add(3,"记得","记得 + động từ: nhớ thực hiện việc gì.","记得{0}。","Nhớ {0} nhé.",B,["记得 + động từ"]);
 add(3,"跟 + 人 + 动词","跟 + người + động từ: cùng hoặc với ai.","我跟{0}一起学习。","Tôi học cùng {0}.",PEOPLE,["跟 + người + động từ"]);
-add(3,"动词 + 了 + 就 + 动词","Việc thứ hai diễn ra sau khi việc đầu hoàn thành.","我{0}以后就{1}。","Tôi {0} xong thì {1}.",ACTION,["Động từ 1 + 了 + 就 + động từ 2"]);
+add(3,"动词 + 了 + 就 + 动词","Việc thứ hai diễn ra sau khi việc đầu hoàn thành.","我{0}就{1}。","Tôi {0} xong thì {1}.",bank(`吃了饭|去上课~ăn cơm|đi học
+洗了手|吃饭~rửa tay|ăn cơm
+买了菜|回家做饭~mua rau|về nhà nấu ăn
+下了课|去图书馆~tan học|đến thư viện
+交了作业|去休息~nộp bài tập|đi nghỉ
+拿了钥匙|出门~lấy chìa khóa|ra ngoài
+买了票|进站~mua vé|vào ga
+看了医生|回家休息~khám bác sĩ|về nhà nghỉ
+收到了通知|开始准备~nhận thông báo|bắt đầu chuẩn bị
+签了合同|开始工作~ký hợp đồng|bắt đầu làm việc`),["Động từ 1 + 了 + 就 + động từ 2"]);
 add(3,"动词 + 出","出 biểu thị kết quả nhận ra, tìm ra hoặc tạo ra.","他想出了一个{0}的办法。","Anh ấy nghĩ ra một cách để {0}.",PURPOSE,["động từ + 出 chỉ kết quả"]);
 add(3,"把…带到…","把…带到… đưa vật đến một địa điểm.","请把{0}带到{1}。","Hãy mang {0} đến {1}.",bank(`书|学校~sách|trường học
 文件|办公室~tài liệu|văn phòng
@@ -710,7 +737,7 @@ add(3,"动词 + 得很…","得 sau động từ giới thiệu bổ ngữ mức
 add(4,"不仅…而且…","Hai vế tăng tiến, bổ sung đặc điểm hoặc lợi ích.","这个方案不仅{0}，而且{1}。","Phương án này không chỉ {0} mà còn {1}.",BOTH);
 add(4,"既…又…","既…又… nối hai đặc điểm cùng tồn tại.","这个方案既{0}又{1}。","Phương án này vừa {0} vừa {1}.",BOTH);
 add(4,"无论…都…","无论 nêu các khả năng, 都 nêu kết quả không thay đổi.","无论{0}如何变化，我们都要认真分析。","Dù {0} thay đổi thế nào, chúng ta đều phải phân tích nghiêm túc.",FACTOR);
-add(4,"即使…也…","Nhượng bộ giả định: ngay cả khi có trở ngại, kết quả vẫn giữ nguyên.","即使{0}，{1}。","Ngay cả khi {0}, {1}.",CONCESS);
+add(4,"即使…也…","Nhượng bộ giả định: ngay cả khi có trở ngại, kết quả vẫn giữ nguyên.","即使{0}，{1}。","Ngay cả khi {0}, {1}.",CONCESS.map(([c,v])=>[[c[0],c[1].replace("仍然","也")],v]));
 add(4,"只有…才…","只有 nêu điều kiện cần, 才 nêu kết quả mới có thể đạt.","只有{0}，才有可能{1}。","Chỉ khi {0} mới có khả năng {1}.",NEED);
 add(4,"只要…就…","Điều kiện đủ, không có nghĩa mọi điều kiện cần khác đều không quan trọng.","只要{0}，就有希望{1}。","Chỉ cần {0}, sẽ có hy vọng {1}.",NEED);
 add(4,"与其…不如…","So sánh hai phương án và ưu tiên phương án sau.","与其{0}，不如{1}。","Thay vì {0}, thà {1} hơn.",bank(`一直抱怨|想办法解决~than phiền mãi|tìm cách giải quyết
@@ -733,7 +760,7 @@ add(4,"使","使 + đối tượng + kết quả, thường dùng trong văn vi�
 add(4,"随着","随着 + sự thay đổi, nêu tình huống đi kèm.","随着{0}的{1}，原来的计划需要调整。","Cùng với việc {0} {1}, kế hoạch ban đầu cần điều chỉnh.",INCREASE,["随着…"]);
 add(4,"不一定","Không nhất định/không chắc chắn; phủ định tính tất yếu.","这个方法不一定能{0}。","Phương pháp này chưa chắc có thể {0}.",PURPOSE);
 add(4,"反而","Phản lại điều thường kỳ vọng.","这种做法不仅没有解决{0}，反而使情况更复杂。","Cách làm này không những không giải quyết {0}, trái lại còn khiến tình hình phức tạp hơn.",ISSUE);
-add(4,"尽管…还是…","尽管 nêu sự thật bất lợi, 还是 nêu hành động vẫn tiếp tục.","尽管{0}，{1}。","Dù {0}, {1}.",CONCESS);
+add(4,"尽管…还是…","尽管 nêu sự thật bất lợi, 还是 nêu hành động vẫn tiếp tục.","尽管{0}，{1}。","Dù {0}, {1}.",CONCESS.map(([c,v])=>[[c[0],c[1].replace("仍然","还是")],v]));
 add(4,"从…中…","从…中… chỉ nguồn thu nhận thông tin, kinh nghiệm.","我们从{0}中学到了很多。","Chúng tôi học được nhiều điều từ {0}.",PROCESS);
 add(4,"给…留下…印象","给 + người + 留下 + ấn tượng.","这次活动给{0}留下了深刻的印象。","Hoạt động lần này để lại ấn tượng sâu sắc cho {0}.",PEOPLE);
 add(4,"一方面…另一方面…","Trình bày hai phương diện của cùng một vấn đề.","一方面要重视{0}，另一方面也要考虑成本。","Một mặt phải coi trọng {0}, mặt khác cũng phải cân nhắc chi phí.",ABST);
@@ -911,7 +938,16 @@ add(79,"未经…不得…","Điều kiện thủ tục: khi chưa qua bước x
 add(79,"有必要","Nêu sự cần thiết của một hành động.","有必要进一步分析{0}。","Cần phân tích sâu hơn về {0}.",ISSUE,["有必要…"]);
 add(79,"应当优先","应当优先 + động từ: cần ưu tiên việc gì.","应当优先解决{0}。","Cần ưu tiên giải quyết {0}.",ISSUE,["应当优先…"]);
 add(79,"涉及","涉及 + lĩnh vực/vấn đề: liên quan đến.","该方案涉及{0}，需要进一步讨论。","Phương án này liên quan đến {0}, cần thảo luận thêm.",ISSUE,["涉及…"]);
-add(79,"不宜以…概括…","Nêu giới hạn của cách khái quát hóa.","不宜以单一指标概括{0}的整体情况。","Không nên dùng một chỉ số duy nhất để khái quát tình hình tổng thể về {0}.",ABST);
+add(79,"不宜以…概括…","Nêu giới hạn của cách khái quát hóa.","不宜以单一指标概括{0}的整体情况。","Không nên dùng một chỉ số duy nhất để khái quát tình hình tổng thể về {0}.",bank(`教育发展~phát triển giáo dục
+经济发展~phát triển kinh tế
+公共卫生~y tế công cộng
+环境保护~bảo vệ môi trường
+企业经营~hoạt động doanh nghiệp
+社会治理~quản trị xã hội
+科研成果~thành quả nghiên cứu
+就业市场~thị trường việc làm
+服务质量~chất lượng dịch vụ
+技术创新~đổi mới công nghệ`));
 add(79,"应兼顾","Yêu cầu cân nhắc đồng thời nhiều mục tiêu.","制定政策时应兼顾效率与{0}。","Khi xây dựng chính sách cần cân nhắc cả hiệu suất và {0}.",ABST.filter((_,i)=>i!==2).concat(bank(`社会责任~trách nhiệm xã hội`)),["应兼顾…"]);
 add(79,"随着…不断…","Nêu diễn biến kéo dài và sự thay đổi song hành.","随着{0}不断{1}，相关制度也需要完善。","Cùng với việc {0} không ngừng {1}, cơ chế liên quan cũng cần hoàn thiện.",INCREASE);
 add(79,"从而","Nối nguyên nhân, biện pháp với kết quả phát sinh.","通过改进管理，我们减少了重复工作，从而{0}。","Thông qua cải tiến quản lý, chúng tôi giảm công việc trùng lặp, nhờ đó {0}.",RESULT,["从而…"]);
@@ -957,6 +993,423 @@ add(79,"不容忽视","Nhấn mạnh một vấn đề cần được coi trọn
 add(79,"以致","Nêu hệ quả thường không mong muốn do tình huống trước.","他们忽视了{0}，以致项目被迫暂停。","Họ đã xem nhẹ {0}, đến mức dự án buộc phải tạm dừng.",ISSUE);
 add(79,"以便","Nêu mục đích giúp hành động sau thuận lợi hơn.","我们应保存完整记录，以便进一步分析{0}。","Chúng ta nên lưu hồ sơ đầy đủ để thuận tiện phân tích sâu hơn về {0}.",ISSUE);
 add(79,"抑或","Liên từ lựa chọn trong văn viết trang trọng.","这是由{0}造成的，抑或另有原因？","Điều này do {0} gây ra, hay còn nguyên nhân khác?",FACTOR);
-add(79,"换言之","Diễn đạt lại ý vừa nêu bằng cách khác.","我们必须重视{0}。换言之，不能只追求短期效果。","Chúng ta phải coi trọng {0}. Nói cách khác, không thể chỉ chạy theo hiệu quả ngắn hạn.",ABST);
+direct(79,"换言之","Diễn đạt lại cùng một ý bằng cách khác.",`这项任务尚未完成。换言之，工作还没有结束。~Nhiệm vụ này chưa hoàn thành. Nói cách khác, công việc vẫn chưa kết thúc.
+两个方案的成本相同。换言之，成本不是区分它们的依据。~Hai phương án có chi phí như nhau. Nói cách khác, chi phí không phải căn cứ phân biệt chúng.
+该项目没有盈利。换言之，其收入不足以覆盖成本，或者仅能覆盖成本。~Dự án không có lãi. Nói cách khác, doanh thu không đủ bù chi phí hoặc chỉ vừa đủ bù chi phí.
+结果仍有不确定性。换言之，我们还不能作出确定判断。~Kết quả vẫn chưa chắc chắn. Nói cách khác, chúng ta chưa thể đưa ra nhận định chắc chắn.
+样本不具有代表性。换言之，不能直接将结果推广到总体。~Mẫu không có tính đại diện. Nói cách khác, không thể trực tiếp khái quát kết quả cho tổng thể.
+会议已经推迟。换言之，会议不会按原定时间举行。~Cuộc họp đã bị hoãn. Nói cách khác, cuộc họp sẽ không diễn ra vào thời gian dự kiến ban đầu.
+这项规定只适用于成年人。换言之，未成年人不在其适用范围内。~Quy định này chỉ áp dụng cho người trưởng thành. Nói cách khác, người chưa thành niên nằm ngoài phạm vi áp dụng.
+两者没有必然联系。换言之，前者发生并不必然导致后者。~Hai điều không có liên hệ tất yếu. Nói cách khác, điều trước xảy ra không tất yếu dẫn đến điều sau.
+该服务完全免费。换言之，使用者无需支付费用。~Dịch vụ hoàn toàn miễn phí. Nói cách khác, người dùng không cần trả phí.
+这一决定尚未获得批准。换言之，审批程序还没有完成。~Quyết định này chưa được phê duyệt. Nói cách khác, thủ tục phê duyệt chưa hoàn tất.`);
+
+// Additional coverage: preserve and expand existing grammar topics, while excluding pronunciation from grammar counts.
+add(1,"哪","哪 + lượng từ + danh từ hỏi lựa chọn cụ thể.","你想买哪{0}？","Bạn muốn mua {0} nào?",bank(`本书~quyển sách
+件衣服~chiếc áo
+双鞋~đôi giày
+辆车~chiếc xe
+台电脑~máy tính
+部手机~điện thoại
+把椅子~chiếc ghế
+张票~tấm vé
+个包~cái túi
+支笔~cây bút`),["谁 / 哪"]);
+add(1,"多 + 形容词","多 + tính từ trong câu hỏi về mức độ hoặc kích thước.","这个{0}有多{1}？","{0} này {1} đến mức nào?",bank(`房间|大~phòng|rộng
+孩子|高~đứa trẻ|cao
+箱子|重~va li|nặng
+地方|远~nơi|xa
+桌子|长~bàn|dài
+水池|深~bể nước|sâu
+问题|难~vấn đề|khó
+杯子|大~cốc|lớn
+袋子|重~túi|nặng
+房子|旧~nhà|cũ`),["多 + tính từ"]);
+add(1,"名词谓语句","Trong câu giới thiệu tuổi, ngày hoặc giờ, danh từ/cụm danh từ có thể làm vị ngữ mà không cần 是.","我今年{0}岁。","Năm nay tôi {0} tuổi.",bank(`十六~16
+十七~17
+十八~18
+十九~19
+二十~20
+二十一~21
+二十二~22
+二十三~23
+二十四~24
+二十五~25`),["Câu vị ngữ danh từ"]);
+add(1,"主谓谓语句","Một cụm chủ-vị làm vị ngữ của chủ đề lớn hơn.","他{0}{1}。","Anh ấy có {0} {1}.",bank(`眼睛|大~mắt|to
+个子|高~dáng người|cao
+头发|长~tóc|dài
+手|大~bàn tay|to
+腿|长~chân|dài
+声音|大~giọng|to
+鼻子|高~mũi|cao
+皮肤|白~da|trắng
+牙齿|白~răng|trắng
+脸|圆~mặt|tròn`),["Câu chủ-vị làm vị ngữ"]);
+add(1,"是…的","是…的 nhấn mạnh thời điểm, nơi chốn hoặc phương thức của hành động đã xảy ra.","我是{0}来的。","Tôi đến vào {0}.",bank(`昨天~hôm qua
+前天~hôm kia
+今天早上~sáng nay
+昨天晚上~tối qua
+星期一~thứ Hai
+上个月~tháng trước
+去年~năm ngoái
+前年~năm kia
+早上八点~tám giờ sáng
+下午三点~ba giờ chiều`));
+add(1,"坐 + 交通工具","坐 + phương tiện: đi bằng phương tiện đó.","我坐{0}去学校。","Tôi đi học bằng {0}.",bank(`公交车~xe buýt
+地铁~tàu điện ngầm
+出租车~taxi
+汽车~ô tô
+火车~tàu hỏa
+校车~xe đưa đón học sinh
+电车~xe điện
+船~thuyền
+大巴~xe khách
+摩托车~xe máy`),["Phương tiện: 坐 + phương tiện"]);
+add(1,"元 / 块","元 là đơn vị tiền tệ; 块 là cách nói thông dụng trong khẩu ngữ.","这本书{0}块钱。","Quyển sách này giá {0} tệ.",bank(`十~10
+十二~12
+十五~15
+十八~18
+二十~20
+二十五~25
+三十~30
+三十五~35
+四十~40
+五十~50`),["Số tiền với 元 / 块"]);
+add(1,"年 + 月 + 日","Thứ tự ngày tháng tiếng Trung: năm, tháng, ngày.","今天是{0}。","Hôm nay là {0}.",bank(`二〇二六年一月一日~ngày 1/1/2026
+二〇二六年二月十日~ngày 10/2/2026
+二〇二六年三月八日~ngày 8/3/2026
+二〇二六年四月十五日~ngày 15/4/2026
+二〇二六年五月一日~ngày 1/5/2026
+二〇二六年六月六日~ngày 6/6/2026
+二〇二六年七月二日~ngày 2/7/2026
+二〇二六年八月二十日~ngày 20/8/2026
+二〇二六年九月十日~ngày 10/9/2026
+二〇二六年十二月十二日~ngày 12/12/2026`),["Năm + tháng + ngày","Tháng + 月 + ngày + 号 / 日"]);
+add(1,"十 / 百","Đọc số đếm dưới 100: 十, 二十, 二十一; 100 là 一百.","我买了{0}个苹果。","Tôi đã mua {0} quả táo.",bank(`十~10
+十一~11
+十二~12
+十五~15
+二十~20
+二十一~21
+三十~30
+四十~40
+五十~50
+九十九~99`),["Số dưới 100"]);
+add(1,"跟","跟 + người: cùng ai hoặc với ai.","我跟{0}一起去学校。","Tôi đến trường cùng {0}.",bank(`妈妈~mẹ
+爸爸~bố
+姐姐~chị gái
+哥哥~anh trai
+弟弟~em trai
+妹妹~em gái
+朋友~bạn
+同学~bạn học
+老师~giáo viên
+邻居~hàng xóm`));
+add(1,"还是 (hỏi lựa chọn)","还是 dùng nối các phương án trong câu hỏi lựa chọn.","你想喝{0}还是{1}？","Bạn muốn uống {0} hay {1}?",bank(`茶|咖啡~trà|cà phê
+水|牛奶~nước|sữa
+果汁|茶~nước trái cây|trà
+咖啡|牛奶~cà phê|sữa
+热水|冷水~nước nóng|nước lạnh
+绿茶|红茶~trà xanh|trà đen
+豆浆|牛奶~sữa đậu nành|sữa bò
+可乐|果汁~coca|nước trái cây
+柠檬水|茶~nước chanh|trà
+温水|冰水~nước ấm|nước đá`));
+add(1,"要 (mong muốn)","要 + danh từ/động từ diễn tả nhu cầu hoặc lựa chọn.","我要{0}。","Tôi muốn {0}.",F);
+add(2,"太…了","太 + tính từ + 了 chỉ mức độ vượt mong đợi hoặc nhấn mạnh.","这件事太{0}了！","Việc này {0} quá!",bank(`难~khó
+简单~đơn giản
+重要~quan trọng
+突然~đột ngột
+有意思~thú vị
+麻烦~phiền phức
+奇怪~kỳ lạ
+复杂~phức tạp
+危险~nguy hiểm
+可惜~đáng tiếc`),["太 + tính từ + 了"]);
+add(2,"每…都…","每 + đơn vị + 都 nêu tính phổ quát.","每个{0}都需要时间。","Mỗi {0} đều cần thời gian.",bank(`学生~học sinh
+老师~giáo viên
+员工~nhân viên
+项目~dự án
+任务~nhiệm vụ
+过程~quá trình
+计划~kế hoạch
+团队~nhóm
+家庭~gia đình
+人~người`));
+add(2,"就","就 có thể nêu hành động xảy ra sớm hơn dự kiến.","我{0}就起床了。","Tôi đã thức dậy ngay từ {0}.",bank(`凌晨三点~ba giờ sáng
+凌晨四点~bốn giờ sáng
+早上五点~năm giờ sáng
+五点半~năm giờ rưỡi
+六点~sáu giờ
+六点半~sáu giờ rưỡi
+七点~bảy giờ
+七点半~bảy giờ rưỡi
+八点~tám giờ
+八点半~tám giờ rưỡi`));
+add(2,"才","才 diễn tả hành động xảy ra muộn hoặc sau khi điều kiện được đáp ứng.","他{0}才到家。","Mãi đến {0} anh ấy mới về tới nhà.",bank(`晚上七点~bảy giờ tối
+晚上八点~tám giờ tối
+晚上九点~chín giờ tối
+晚上十点~mười giờ tối
+晚上十一点~mười một giờ tối
+半夜十二点~nửa đêm
+凌晨一点~một giờ sáng
+凌晨两点~hai giờ sáng
+凌晨三点~ba giờ sáng
+凌晨四点~bốn giờ sáng`));
+add(2,"一起","一起 đứng trước động từ, biểu thị làm cùng nhau.","我们一起{0}吧。","Chúng ta cùng {0} nhé.",B);
+add(2,"可能","可能 biểu thị khả năng chưa chắc chắn.","他明天可能去{0}。","Ngày mai anh ấy có thể đến {0}.",D);
+add(2,"是不是","是不是 tạo câu hỏi xác nhận điều người nói suy đoán.","你是不是想{0}？","Có phải bạn muốn {0} không?",B);
+add(2,"一会儿","一会儿 biểu thị khoảng thời gian ngắn.","我想{0}一会儿。","Tôi muốn {0} một lát.",bank(`休息~nghỉ
+睡~ngủ
+坐~ngồi
+走~đi bộ
+等~đợi
+看书~đọc sách
+听音乐~nghe nhạc
+聊天~trò chuyện
+学习~học
+练习~luyện tập`));
+add(3,"那 (nối tình huống)","那 ở đầu câu nối thông tin trước và phản ứng tiếp theo.","那我们就先{0}吧。","Vậy chúng ta {0} trước nhé.",B,["那"]);
+add(3,"能…吗？","能…吗？ hỏi khả năng hoặc đề nghị người nghe thực hiện việc gì.","你能帮我{0}吗？","Bạn có thể giúp tôi {0} không?",bank(`开门~mở cửa
+关窗~đóng cửa sổ
+拿书~lấy sách
+买票~mua vé
+找钥匙~tìm chìa khóa
+搬桌子~chuyển bàn
+查资料~tra tài liệu
+写名字~viết tên
+问老师~hỏi giáo viên
+打电话~gọi điện thoại`));
+add(3,"还是 / 或者","还是 thường dùng trong câu hỏi lựa chọn; 或者 thường dùng trong câu kể.","你想{0}还是{1}？","Bạn muốn {0} hay {1}?",ACTION);
+add(3,"会 (dự đoán)","会 còn biểu thị dự đoán về tương lai, không chỉ kỹ năng.","他以后会{0}的。","Sau này anh ấy sẽ {0}.",bank(`明白~hiểu
+成功~thành công
+进步~tiến bộ
+回来~quay lại
+适应~thích nghi
+改变~thay đổi
+长大~lớn lên
+找到工作~tìm được việc
+学会汉语~học được tiếng Trung
+完成任务~hoàn thành nhiệm vụ`),["会 + động từ"]);
+add(3,"动词 + 到","到 làm bổ ngữ kết quả, biểu thị đạt được đích hoặc mục tiêu.","我终于找到了{0}。","Cuối cùng tôi đã tìm thấy {0}.",E,["động từ + 到 chỉ kết quả"]);
+add(3,"A 比 B + 动词 + 得","So sánh mức độ thực hiện hành động bằng 比 và bổ ngữ 得.","他比我{0}得{1}。","Anh ấy {0} {1} hơn tôi.",bank(`跑|快~chạy|nhanh
+起|早~dậy|sớm
+睡|晚~ngủ|muộn
+走|慢~đi|chậm
+写|好~viết|tốt
+说|清楚~nói|rõ ràng
+跳|高~nhảy|cao
+唱|好听~hát|hay
+做|认真~làm|nghiêm túc
+学|快~học|nhanh`),["A 比 B + động từ + 得 + tính từ"]);
+add(3,"没有…那么…","A 没有 B 那么 + tính từ: A không đạt mức như B.","{0}没有{1}那么{2}。","{0} không {2} bằng {1}.",K);
+add(3,"应该","应该 + động từ diễn tả điều nên làm theo lời khuyên hoặc lý lẽ.","遇到{0}时，应该先了解情况。","Khi gặp {0}, nên tìm hiểu tình hình trước.",ISSUE,["应该 + động từ"]);
+add(3,"越…越…","越…越… diễn tả hai mức độ cùng thay đổi.","{0}得越多，就越容易进步。","Càng {1} nhiều thì càng dễ tiến bộ.",bank(`练|练~luyện|luyện
+读|读~đọc|đọc
+写|写~viết|viết
+听|听~nghe|nghe
+说|说~nói|nói
+学|学~học|học
+问|问~hỏi|hỏi
+想|想~suy nghĩ|suy nghĩ
+看|看~xem|xem
+做|做~làm|làm`));
+add(3,"又…又…","Nêu hai đặc điểm cùng tồn tại.","这个地方又{0}又{1}。","Nơi này vừa {0} vừa {1}.",bank(`安静|干净~yên tĩnh|sạch sẽ
+漂亮|舒服~đẹp|dễ chịu
+热闹|方便~náo nhiệt|thuận tiện
+宽敞|明亮~rộng rãi|sáng sủa
+安全|整洁~an toàn|gọn gàng
+温暖|舒适~ấm áp|thoải mái
+干净|漂亮~sạch sẽ|đẹp
+安静|凉快~yên tĩnh|mát mẻ
+有趣|热闹~thú vị|náo nhiệt
+方便|安全~thuận tiện|an toàn`));
+add(3,"把 + 宾语 + 动词 + 完","把 + đối tượng + động từ + 完 nhấn mạnh việc đã xử lý xong đối tượng.","我把{1}{0}完了。","Tôi đã {0} xong {1}.",DONE);
+add(3,"越来越不…","越来越不… diễn tả xu hướng ngày càng ít hoặc không còn như trước.","我越来越不喜欢{0}。","Tôi ngày càng không thích {0}.",B);
+add(4,"对…感兴趣","对…感兴趣 biểu thị hứng thú với lĩnh vực hoặc chủ đề.","我对{0}越来越感兴趣。","Tôi ngày càng hứng thú với {0}.",PROCESS);
+add(4,"与…和谐相处","与…和谐相处: sống hoặc làm việc hòa hợp với người/đối tượng khác.","我们应该学会与{0}和谐相处。","Chúng ta nên học cách hòa hợp với {0}.",PEOPLE);
+add(4,"一边…一边…","Hai hành động diễn ra song song trong cùng thời gian.","我一边{0}，一边{1}。","Tôi vừa {0} vừa {1}.",SIM);
+add(4,"无论是否…都…","Dù điều kiện đúng hay không, kết quả vẫn không thay đổi.","无论是否能够{0}，我们都应该认真总结。","Dù có thể {0} hay không, chúng ta đều nên tổng kết nghiêm túc.",PURPOSE);
+add(4,"即将","即将 nêu việc sắp xảy ra, thường dùng trong văn viết.","我们即将{0}。","Chúng tôi sắp {0}.",bank(`出发~xuất phát
+毕业~tốt nghiệp
+开会~họp
+开始工作~bắt đầu làm việc
+提交报告~nộp báo cáo
+结束课程~kết thúc khóa học
+开展调查~triển khai khảo sát
+公布结果~công bố kết quả
+完成任务~hoàn thành nhiệm vụ
+进入下一阶段~bước sang giai đoạn tiếp theo`));
+add(4,"无非","无非 giới hạn bản chất của sự việc, nghĩa là chẳng qua là.","我们的目的无非是{0}。","Mục đích của chúng tôi chẳng qua là {0}.",PURPOSE);
+add(4,"不如","不如 nêu phương án tốt hơn hoặc so sánh không bằng.","与其继续等待，不如先{0}。","Thay vì tiếp tục chờ đợi, chi bằng {0} trước.",ACTION.map(([c,v])=>[[c[1]],[v[1]]]));
+add(5,"无论…都…","Dù hoàn cảnh thay đổi thế nào, kết quả hoặc nguyên tắc vẫn giữ nguyên.","无论{0}如何变化，都不能放松管理。","Dù {0} thay đổi thế nào, cũng không được buông lỏng quản lý.",FACTOR);
+add(5,"与其…不如…","So sánh phương án và nêu lựa chọn tốt hơn.","与其继续抱怨{0}，不如寻找解决办法。","Thay vì tiếp tục phàn nàn về {0}, chi bằng tìm cách giải quyết.",ISSUE);
+add(5,"既…也…","Kết hợp hai đặc điểm hoặc trách nhiệm cùng tồn tại.","我们既要重视效率，也要考虑{0}。","Chúng ta vừa phải coi trọng hiệu suất, vừa phải cân nhắc {0}.",ABST.filter((_,i)=>i!==2).concat(bank(`社会责任~trách nhiệm xã hội`)));
+add(5,"从…涌出","从…涌出 diễn tả người hoặc vật tuôn ra từ một nơi.","人群从{0}涌出。","Đám đông ùa ra từ {0}.",bank(`车站~nhà ga
+体育馆~nhà thi đấu
+电影院~rạp phim
+会场~hội trường
+商场~trung tâm thương mại
+地铁站~ga tàu điện
+展览馆~nhà triển lãm
+剧院~nhà hát
+学校~trường học
+大楼~tòa nhà`));
+add(5,"只有…才…","Chỉ khi điều kiện cần được đáp ứng thì kết quả mới có khả năng xảy ra.","只有{0}，才有可能{1}。","Chỉ khi {0} mới có khả năng {1}.",NEED);
+add(5,"让…想起…","让…想起… biểu thị điều gì khiến ai nhớ lại một người hoặc kỷ niệm.","这张照片让我想起了{0}。","Tấm ảnh này khiến tôi nhớ đến {0}.",bank(`童年~tuổi thơ
+家乡~quê hương
+父母~bố mẹ
+老师~giáo viên
+老朋友~bạn cũ
+那次旅行~chuyến đi ấy
+大学生活~cuộc sống đại học
+过去的经历~trải nghiệm trước đây
+那个夏天~mùa hè ấy
+第一次见面~lần đầu gặp mặt`));
+add(5,"一边…一边…","Nêu hai hành động diễn ra đồng thời.","他一边{0}，一边{1}。","Anh ấy vừa {0} vừa {1}.",SIM);
+add(5,"对…着迷","对…着迷 biểu thị bị cuốn hút mạnh bởi điều gì.","她从小就对{0}着迷。","Từ nhỏ cô ấy đã say mê {0}.",bank(`音乐~âm nhạc
+绘画~hội họa
+文学~văn học
+历史~lịch sử
+数学~toán học
+天文学~thiên văn
+电影~điện ảnh
+摄影~nhiếp ảnh
+书法~thư pháp
+舞蹈~múa`));
+add(5,"通过…为…","通过 nêu phương thức, 为 giới thiệu đối tượng hưởng lợi hoặc mục tiêu.","我们通过技术改进，为{0}提供更好的服务。","Thông qua cải tiến công nghệ, chúng tôi cung cấp dịch vụ tốt hơn cho {0}.",PEOPLE);
+add(5,"把…分成…","把 + đối tượng + 分成 + nhóm/phần: chia đối tượng thành nhiều phần.","我们把{0}分成三个部分。","Chúng tôi chia {0} thành ba phần.",bank(`报告~báo cáo
+文章~bài viết
+课程~khóa học
+任务~nhiệm vụ
+项目~dự án
+计划~kế hoạch
+调查问卷~bảng khảo sát
+培训内容~nội dung đào tạo
+研究过程~quá trình nghiên cứu
+演讲内容~nội dung diễn thuyết`));
+add(5,"既…又…","Hai đặc điểm hoặc lợi ích đồng thời tồn tại.","这个方案既{0}又{1}。","Phương án này vừa {0} vừa {1}.",BOTH);
+add(5,"先…然后…","Sắp xếp trình tự hành động.","我们先{0}，然后{1}。","Chúng tôi {0} trước, sau đó {1}.",ACTION);
+add(5,"通过…进行…","Nêu phương thức tiến hành một hoạt động.","我们通过网络平台进行{0}。","Chúng tôi tiến hành {0} qua nền tảng trực tuyến.",PROCESS);
+add(5,"以…为例","Lấy một trường hợp làm ví dụ trong lập luận.","以{0}为例，可以看出这个问题的复杂性。","Lấy {0} làm ví dụ, có thể thấy tính phức tạp của vấn đề này.",ISSUE);
+add(5,"除非…否则…","除非 nêu ngoại lệ hoặc điều kiện cần; 否则 nêu hệ quả nếu không đáp ứng.","除非解决了{0}，否则不能贸然实施。","Trừ khi đã giải quyết {0}, nếu không không thể vội vàng triển khai.",ISSUE);
+add(5,"究竟","究竟 nhấn mạnh yêu cầu làm rõ điều chưa biết.","{0}究竟是怎样形成的？","Rốt cuộc {0} hình thành như thế nào?",ISSUE);
+add(5,"难道…吗？","Câu hỏi tu từ dùng 难道 để biểu thị điều khó tin hoặc nhấn mạnh.","难道我们可以忽视{0}吗？","Chẳng lẽ chúng ta có thể xem nhẹ {0} sao?",ISSUE);
+add(6,"从…身上…","从…身上… biểu thị học được hoặc nhận ra điều gì từ một người hoặc nhóm người.","我们可以从{0}身上学到很多东西。","Chúng ta có thể học được nhiều điều từ {0}.",PEOPLE);
+add(6,"无条件地","无条件地 + động từ: thực hiện không kèm điều kiện.","不能无条件地接受{0}。","Không thể chấp nhận {0} một cách vô điều kiện.",OBJ);
+add(6,"象征着","象征着 + ý nghĩa trừu tượng: tượng trưng cho.","这个标志象征着{0}。","Biểu tượng này tượng trưng cho {0}.",ABST,["象征着…"]);
+add(6,"既然…就…","Nêu căn cứ đã được chấp nhận để đưa ra quyết định.","既然已经发现{0}，就应该制定应对措施。","Đã phát hiện {0} thì nên xây dựng biện pháp ứng phó.",ISSUE);
+add(6,"随着…逐渐…","Nêu diễn biến song hành theo quá trình thay đổi.","随着{0}的{1}，人们的观念也逐渐发生变化。","Cùng với việc {0} {1}, quan niệm của mọi người cũng dần thay đổi.",INCREASE);
+add(6,"为了适应","为了适应 + tình hình mới: nhằm thích ứng với.","为了适应{0}的变化，我们需要调整计划。","Để thích ứng với sự thay đổi của {0}, chúng tôi cần điều chỉnh kế hoạch.",FACTOR,["为了适应…"]);
+add(6,"出乎意料","出乎意料: nằm ngoài dự đoán.","{0}的变化出乎意料。","Sự thay đổi của {0} nằm ngoài dự đoán.",FACTOR);
+add(6,"善于","善于 + động từ: giỏi trong việc thực hiện.","他善于{0}。","Anh ấy giỏi {0}.",bank(`沟通~giao tiếp
+分析~phân tích
+总结~tổng kết
+协调~điều phối
+观察~quan sát
+表达~diễn đạt
+发现问题~phát hiện vấn đề
+解决问题~giải quyết vấn đề
+组织活动~tổ chức hoạt động
+利用资源~sử dụng nguồn lực`),["善于…"]);
+add(6,"在…之下","Nêu điều kiện, tác động hoặc khuôn khổ của hành động.","在{0}之下，项目仍然取得了进展。","Trong {0}, dự án vẫn đạt tiến triển.",bank(`压力~áp lực
+困难条件~điều kiện khó khăn
+资源限制~hạn chế nguồn lực
+时间限制~hạn chế thời gian
+严格监管~sự giám sát nghiêm ngặt
+多重约束~nhiều ràng buộc
+不确定性~tình trạng bất định
+外部冲击~cú sốc bên ngoài
+技术约束~ràng buộc kỹ thuật
+资金压力~áp lực tài chính`));
+add(6,"有助于","Có ích cho việc đạt mục tiêu, không nhất thiết bảo đảm kết quả.","持续改进有助于{0}。","Cải tiến liên tục góp phần {0}.",PURPOSE,["有助于…"]);
+add(6,"根据…调整…","根据 nêu căn cứ để điều chỉnh hành động hoặc phương án.","我们将根据{0}调整实施方案。","Chúng tôi sẽ điều chỉnh phương án triển khai dựa trên {0}.",OBJ);
+add(6,"并非","Phủ định mạnh hoặc sửa nhận định: không phải, không hẳn.","这个决定并非只考虑了{0}。","Quyết định này không chỉ cân nhắc {0}.",FACTOR,["并非…"]);
+add(6,"通过…呈现","通过 nêu phương tiện trình bày thông tin.","研究结果可以通过{0}呈现。","Kết quả nghiên cứu có thể được trình bày qua {0}.",bank(`图表~biểu đồ
+表格~bảng
+报告~báo cáo
+地图~bản đồ
+视频~video
+照片~ảnh
+模型~mô hình
+案例~trường hợp minh họa
+演示文稿~bài trình chiếu
+数据可视化~trực quan hóa dữ liệu`));
+add(6,"在履行…时","Nêu thời điểm thực hiện nghĩa vụ hoặc trách nhiệm.","在履行{0}时，应遵守相关规定。","Khi thực hiện {0}, cần tuân thủ quy định liên quan.",bank(`合同义务~nghĩa vụ hợp đồng
+法定义务~nghĩa vụ pháp lý
+工作职责~trách nhiệm công việc
+管理职责~trách nhiệm quản lý
+监督职责~trách nhiệm giám sát
+报告义务~nghĩa vụ báo cáo
+保密义务~nghĩa vụ bảo mật
+社会责任~trách nhiệm xã hội
+服务承诺~cam kết dịch vụ
+岗位职责~trách nhiệm vị trí công tác`));
+add(6,"在享受…的同时","Nêu quyền/lợi ích đồng thời với nghĩa vụ hoặc điều cần chú ý.","在享受{0}的同时，也应承担相应责任。","Trong khi hưởng {0}, cũng nên gánh vác trách nhiệm tương ứng.",bank(`便利~sự tiện lợi
+自由~tự do
+权利~quyền lợi
+优惠~ưu đãi
+公共服务~dịch vụ công
+技术成果~thành quả công nghệ
+发展红利~lợi ích phát triển
+教育资源~nguồn lực giáo dục
+社会福利~phúc lợi xã hội
+合作成果~thành quả hợp tác`));
+add(6,"不言而喻","Nêu điều được xem là rõ ràng, không cần giải thích thêm.","{0}的重要性不言而喻。","Tầm quan trọng của {0} là điều hiển nhiên.",ABST);
+add(6,"归根结底","Nêu nguyên nhân hoặc bản chất căn bản sau khi phân tích.","归根结底，我们必须解决{0}。","Xét đến cùng, chúng ta phải giải quyết {0}.",ISSUE);
+add(6,"唯有…方能…","Cách nói trang trọng nêu điều kiện cần.","唯有{0}，方能更好地{1}。","Chỉ khi {0} mới có thể {1} tốt hơn.",NEED);
+add(6,"鉴于","Nêu căn cứ đã có để đề xuất hành động.","鉴于{0}的变化，原计划需要重新评估。","Xét sự thay đổi của {0}, kế hoạch ban đầu cần được đánh giá lại.",FACTOR);
+add(79,"有赖于","Biểu thị kết quả đạt được nhờ vào điều kiện hoặc sự hỗ trợ.","目标的实现有赖于{0}。","Việc đạt mục tiêu phụ thuộc vào {0}.",bank(`充分准备~sự chuẩn bị đầy đủ
+有效沟通~giao tiếp hiệu quả
+制度保障~bảo đảm thể chế
+科学决策~quyết định khoa học
+技术支持~hỗ trợ công nghệ
+资源投入~đầu tư nguồn lực
+团队协作~phối hợp nhóm
+持续改进~cải tiến liên tục
+公众参与~sự tham gia của công chúng
+严格监督~giám sát nghiêm ngặt`));
+add(79,"有别于","Nêu đặc điểm khác biệt so với đối tượng khác.","这种模式有别于{0}。","Mô hình này khác với {0}.",bank(`传统模式~mô hình truyền thống
+以往的做法~cách làm trước đây
+原有制度~thể chế hiện có
+一般方法~phương pháp thông thường
+第一种方案~phương án thứ nhất
+第二种方案~phương án thứ hai
+常规流程~quy trình thông thường
+其他机制~cơ chế khác
+旧有框架~khung cũ
+现行模式~mô hình hiện hành`));
+add(79,"不失为","Đánh giá một phương án vẫn có giá trị hoặc là lựa chọn hợp lý.","在处理{0}时，加强沟通不失为一种可行的办法。","Khi xử lý {0}, tăng cường trao đổi vẫn là một cách khả thi.",ISSUE);
+add(79,"未尝不可","Nêu phương án đáng cân nhắc, không phải không thể thực hiện.","如果条件允许，尝试新的方法以{0}也未尝不可。","Nếu điều kiện cho phép, thử phương pháp mới để {0} cũng không phải là không thể.",PURPOSE);
+add(79,"与其…毋宁…","Cách nói trang trọng ưu tiên lựa chọn ở vế sau.","与其仓促决定{0}，毋宁先开展调查。","Thay vì vội quyết định về {0}, chi bằng tiến hành khảo sát trước.",ISSUE);
+add(79,"若非…便…","Giả định phủ định: nếu không có điều kiện trước thì kết quả khác có thể xảy ra.","若非及时处理{0}，项目便可能受到更大影响。","Nếu không xử lý kịp thời {0}, dự án có thể đã chịu ảnh hưởng lớn hơn.",ISSUE);
+add(79,"诚如…所言","Dẫn lại ý kiến của người khác một cách trang trọng.","诚如{0}所言，进一步核实是必要的。","Đúng như {0} đã nói, việc xác minh thêm là cần thiết.",bank(`专家~chuyên gia
+研究人员~nhà nghiên cứu
+负责人~người phụ trách
+老师~giáo viên
+评审人员~người thẩm định
+发言人~người phát ngôn
+顾问~cố vấn
+作者~tác giả
+报告撰写者~người viết báo cáo
+与会代表~đại biểu tham dự`));
+add(79,"由此可见","Từ căn cứ trước suy ra kết luận.","多项研究均提及{0}。由此可见，有必要进一步探讨该问题。","Nhiều nghiên cứu đều đề cập {0}. Từ đó có thể thấy cần tìm hiểu thêm vấn đề này.",ISSUE);
+add(79,"基于","Dựa trên căn cứ để tiến hành phân tích hoặc hành động.","基于{0}，我们提出了以下建议。","Dựa trên {0}, chúng tôi đưa ra các đề xuất sau.",OBJ);
+add(79,"立足于","Lấy tình hình thực tế hoặc nguồn lực làm điểm xuất phát.","制定方案必须立足于{0}。","Xây dựng phương án phải xuất phát từ {0}.",bank(`实际情况~tình hình thực tế
+客观事实~sự thật khách quan
+现有资源~nguồn lực hiện có
+本地需求~nhu cầu địa phương
+市场环境~môi trường thị trường
+现实条件~điều kiện thực tế
+已有经验~kinh nghiệm sẵn có
+长远目标~mục tiêu dài hạn
+调查结果~kết quả khảo sát
+具体问题~vấn đề cụ thể`));
+add(79,"就…而言","Giới hạn nhận định theo một phương diện cụ thể.","就{0}而言，这个方案仍有改进空间。","Xét về {0}, phương án này vẫn còn chỗ để cải thiện.",ABST);
+add(79,"不乏","Nêu sự tồn tại với ý không thiếu.","在这个领域不乏关于{0}的研究。","Trong lĩnh vực này không thiếu nghiên cứu về {0}.",ISSUE);
+add(79,"何以","Cách hỏi trang trọng về lý do hoặc cách thức.","这一现象何以与{0}有关？","Vì sao hiện tượng này lại có liên quan đến {0}?",FACTOR);
+add(79,"岂能…","Câu hỏi tu từ phản đối mạnh mẽ, thường trong văn viết.","我们岂能忽视{0}？","Sao chúng ta có thể xem nhẹ {0} được?",ISSUE);
+add(79,"不无…","Phủ định kép nhẹ, biểu thị có phần hoặc không phải không có.","这种做法对于{0}不无益处。","Cách làm này không phải không có lợi đối với việc {0}.",PURPOSE);
+
 window.HSK_GRAMMAR_V23=rows;
 })();

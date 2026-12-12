@@ -138,7 +138,7 @@ G(2,15,"都…了","都 + thời điểm/số lượng + 了 nhấn mạnh mức
 G(3,1,"好 (bổ ngữ kết quả)","Động từ + 好 chỉ việc đã hoàn thành và đạt trạng thái sẵn sàng hoặc phù hợp.","我已经准备好材料了。","Tôi đã chuẩn bị xong hồ sơ.","饭做好了。","Cơm đã nấu xong.");
 G(3,1,"一…也/都不/没…","Số lượng tối thiểu + 也/都 + phủ định nhấn mạnh không một chút/đơn vị nào.","我一口水也没喝。","Tôi chưa uống một ngụm nước nào.","他一个字都不认识。","Anh ấy không biết một chữ nào.");
 G(3,1,"那 (liên từ)","那 nối tình huống vừa nêu với quyết định hoặc phản ứng sau đó.","你没时间？那我们明天见吧。","Bạn không có thời gian à? Vậy mai gặp nhé.","外面下雨了，那就坐车去吧。","Ngoài trời mưa rồi, vậy đi xe nhé.");
-G(3,2,"Bổ ngữ phương hướng đơn","来 hướng về điểm nhìn của người nói, 去 hướng ra xa; đặt sau động từ chỉ hướng hoặc hành động.","请进来。","Mời vào đây.","他走出去了。","Anh ấy đi ra ngoài rồi.");
+G(3,2,"Bổ ngữ phương hướng đơn","来 hướng về điểm nhìn của người nói, 去 hướng ra xa; đặt sau động từ chỉ hướng hoặc hành động.","请进来。","Mời vào đây.","他出去了。","Anh ấy đi ra ngoài rồi.");
 G(3,2,"V₁ + 了 + 就 + V₂","Hành động thứ hai diễn ra ngay sau khi hành động đầu hoàn thành.","我吃了饭就去学校。","Ăn cơm xong tôi đi học ngay.","他下了课就回家。","Tan học anh ấy về nhà ngay.");
 G(3,2,"能…吗？ (phản vấn)","Trong ngữ cảnh phản vấn, 能…吗？ ngụ ý khó hoặc không thể làm điều đó, không chỉ hỏi khả năng.","不练习，能说得流利吗？","Không luyện tập thì sao nói lưu loát được?","没有证据，能下结论吗？","Không có chứng cứ thì sao kết luận được?");
 G(3,3,"还是 / 或者","还是 thường nối lựa chọn trong câu hỏi; 或者 thường nối lựa chọn trong câu kể.","你想喝茶还是咖啡？","Bạn muốn uống trà hay cà phê?","我想喝茶或者咖啡。","Tôi muốn uống trà hoặc cà phê.");
@@ -182,11 +182,77 @@ G(3,19,"Nghĩa mở rộng của bổ ngữ phương hướng","出来 có thể
 G(3,19,"使 / 叫 / 让","Động từ khiến/cho phép, theo sau là người/vật và hành động hoặc trạng thái được gây ra; 使 thường trang trọng hơn.","这个消息让我很高兴。","Tin này khiến tôi rất vui.","新的方法使工作更方便。","Phương pháp mới giúp công việc thuận tiện hơn.");
 G(3,20,"被","Câu bị động: đối tượng chịu tác động + 被 + tác nhân (có thể lược) + động từ và thành phần bổ sung.","我的手机被别人拿走了。","Điện thoại tôi bị người khác lấy đi.","门被风吹开了。","Cửa bị gió thổi mở.");
 G(3,20,"只有…才…","只有 nêu điều kiện cần để kết quả mới có thể xảy ra.","只有努力学习，才能取得好成绩。","Chỉ khi chăm học mới có thể đạt điểm tốt.","只有带了票，才能进站。","Chỉ khi mang vé mới có thể vào ga.");
+
+// HSK 1: character work continued from the original contents.
+H(6,"Chữ độc thể và chữ hợp thể","Chữ độc thể là đơn vị cấu tạo không dễ tách thành các thành phần chữ độc lập; chữ hợp thể gồm các thành phần kết hợp.","东、我、西","Đông, tôi, tây.","好 = 女 + 子","Ví dụ chữ hợp thể.");
+H(7,"Kết cấu trái–phải và trái–giữa–phải","Nhận diện vị trí các thành phần trong chữ; bộ 讠 liên quan đến lời nói, 扌 thường liên quan hoạt động tay.","说 = 讠 + 兑","Nói; kết cấu trái–phải.","谢 = 讠 + 身 + 寸","Cảm ơn; kết cấu trái–giữa–phải.");
+H(8,"Kết cấu trên–dưới và trên–giữa–dưới","Nhận diện cách sắp xếp thành phần theo chiều dọc; chú ý bộ 人/亻 và 口.","想 = 相 + 心","Nghĩ/muốn; trên–dưới.","意","Ý; có thể nhận diện các lớp 立、日、心.");
+H(9,"Kết cấu bao quanh một phần","Thành phần bên ngoài bao một phần chữ, như 辶 hoặc 门 trong nhiều chữ thông dụng.","这 = 辶 + 文","Này.","问 = 门 + 口","Hỏi.");
+H(10,"Kết cấu bao quanh hoàn toàn","Khung 囗 bao quanh phần bên trong; phân biệt 囗 với chữ 口 đứng riêng.","国","Nước, quốc gia.","园","Vườn.");
+H(11,"Nhận diện chữ và bộ thủ","Nhận diện các chữ 午、也; phân biệt bộ 阝 và 亻 trong các chữ thông dụng.","午 / 也","Trưa / cũng.","他 = 亻 + 也","Anh ấy; bộ nhân đứng.");
+H(12,"Nhận diện chữ và bộ thủ","Nhận diện 天、气、雨; chú ý thành phần 冫 và 女.","冷 = 冫 + 令","Lạnh.","她 = 女 + 也","Cô ấy.");
+H(13,"Nhận diện chữ và bộ thủ","Nhận diện 日、目、习 và phân biệt thành phần 日 với 灬.","日 / 目","Mặt trời / mắt.","热","Nóng; phần dưới là 灬.");
+H(14,"Nhận diện chữ và bộ thủ","Nhận diện 开、车、回 và các thành phần 纟, 扌 trong chữ thường gặp.","红 = 纟 + 工","Đỏ.","打 = 扌 + 丁","Đánh/gõ.");
+H(15,"Nhận diện chữ và bộ thủ","Nhận diện 年、出、飞; chú ý thành phần 艹 và 宀.","花 = 艹 + 化","Hoa.","家","Nhà; phần trên là 宀.");
+// HSK 4 lower volume: five listed points per lesson, based on TOC p.8.
+// Lexical usage is kept as vocabulary-in-context rather than called a grammatical construction.
+const W=(l,n,...r)=>add(l,n,"usage",...r);
+G(4,11,"连…都/也…","连 nêu trường hợp có vẻ khó xảy ra hoặc đáng chú ý, kết hợp 都/也 để nhấn mạnh.","这本书连小学生都能看懂。","Quyển sách này ngay cả học sinh tiểu học cũng đọc hiểu được.","他忙得连饭也没吃。","Anh ấy bận đến mức ngay cả cơm cũng chưa ăn.");
+G(4,11,"否则","否则 nêu hệ quả nếu không đáp ứng điều vừa nêu.","请按时还书，否则会影响下一次借阅。","Hãy trả sách đúng hạn, nếu không sẽ ảnh hưởng lần mượn sau.","要认真复习，否则很难取得好成绩。","Phải ôn tập nghiêm túc, nếu không khó đạt điểm tốt.");
+G(4,11,"无论…都…","无论 nêu các khả năng; 都 biểu thị kết quả hoặc nguyên tắc không đổi.","无论多忙，我都坚持读书。","Dù bận đến đâu, tôi vẫn kiên trì đọc sách.","无论你选择哪本书，都要认真读。","Dù bạn chọn quyển nào, cũng phải đọc nghiêm túc.");
+G(4,11,"然而","然而 nối hai ý tương phản, thường dùng trong văn viết.","这本书不长，然而内容很丰富。","Quyển sách không dài, tuy nhiên nội dung rất phong phú.","他买了很多书，然而很少读。","Anh ấy mua nhiều sách, tuy nhiên ít đọc.");
+G(4,11,"同时","同时 chỉ hai sự việc diễn ra cùng lúc hoặc hai phương diện cần kết hợp.","阅读能增长知识，同时也能开阔眼界。","Đọc sách giúp tăng kiến thức, đồng thời mở rộng tầm nhìn.","他在学习汉语的同时，也学习英语。","Trong khi học tiếng Trung, anh ấy cũng học tiếng Anh.");
+G(4,12,"并且","并且 nối các hành động/đặc điểm có quan hệ bổ sung.","我们观察了现象，并且记录了结果。","Chúng tôi quan sát hiện tượng và ghi lại kết quả.","她提出了问题，并且找到了解决办法。","Cô ấy nêu vấn đề và tìm được cách giải quyết.");
+G(4,12,"再…也…","再 + mức độ + 也 biểu thị nhượng bộ: dù đến mức nào vẫn…","问题再难，也要认真思考。","Dù vấn đề khó đến đâu, vẫn phải suy nghĩ nghiêm túc.","事情再小，也值得用心观察。","Dù việc nhỏ đến đâu, cũng đáng quan sát kỹ.");
+G(4,12,"对于","对于 + đối tượng nêu phạm vi hoặc chủ đề của nhận xét.","对于这个问题，我有不同的看法。","Đối với vấn đề này, tôi có cách nhìn khác.","对于初学者来说，实践很重要。","Đối với người mới học, thực hành rất quan trọng.");
+G(4,12,"Lặp danh lượng từ","Một số danh từ chỉ đơn vị hoặc lượng từ lặp lại biểu thị từng đơn vị hoặc toàn bộ trong phạm vi.","这里家家户户都种花。","Ở đây nhà nhà đều trồng hoa.","人人都有自己的长处。","Ai cũng có sở trường riêng.");
+G(4,12,"相反","相反 nêu ý hoặc tình huống trái ngược với nhận định trước.","他没有放弃，相反，他更加努力了。","Anh ấy không bỏ cuộc; trái lại, anh ấy càng cố gắng.","我并不觉得无聊，相反，我觉得很有意思。","Tôi không thấy chán; trái lại, tôi thấy rất thú vị.");
+W(4,13,"大概","大概 chỉ ước lượng hoặc phỏng đoán, không khẳng định tuyệt đối.","演出大概需要两个小时。","Buổi diễn kéo dài khoảng hai giờ.","他大概已经到剧院了。","Có lẽ anh ấy đã đến nhà hát rồi.");
+W(4,13,"偶尔","偶尔 biểu thị tần suất thấp, thỉnh thoảng.","我偶尔去看京剧。","Thỉnh thoảng tôi đi xem Kinh kịch.","她周末偶尔喝茶。","Cuối tuần cô ấy thỉnh thoảng uống trà.");
+G(4,13,"由","由 giới thiệu nguồn gốc, tác nhân hoặc người chịu trách nhiệm trong văn viết.","这场演出由学生组织。","Buổi diễn này do học sinh tổ chức.","这项工作由他负责。","Công việc này do anh ấy phụ trách.");
+W(4,13,"进行","进行 thường đi với danh từ chỉ hoạt động hoặc quá trình có tổ chức.","演员正在进行排练。","Các diễn viên đang tập dượt.","我们正在进行文化交流。","Chúng tôi đang tiến hành giao lưu văn hóa.");
+G(4,13,"随着","随着 nêu quá trình biến đổi đi kèm diễn biến khác.","随着时间的推移，观众越来越多。","Theo thời gian, khán giả ngày càng đông.","随着生活水平的提高，人们更重视文化活动。","Cùng với mức sống tăng lên, mọi người coi trọng hoạt động văn hóa hơn.");
+W(4,14,"够","够 biểu thị đạt mức cần thiết; có thể dùng trước tính từ hoặc sau danh từ tùy cấu trúc.","这些水够我们用一天。","Lượng nước này đủ cho chúng ta dùng một ngày.","这个袋子不够结实。","Chiếc túi này chưa đủ chắc.");
+G(4,14,"以","以 trong văn viết có thể nêu phương thức, mục đích hoặc căn cứ; cần xét cấu trúc cụ thể.","我们以步行代替开车。","Chúng tôi đi bộ thay cho lái xe.","公司采取措施，以减少浪费。","Công ty áp dụng biện pháp nhằm giảm lãng phí.");
+G(4,14,"既然…就…","既然 nêu căn cứ đã được chấp nhận; 就 nêu hành động hoặc kết luận hợp lý.","既然要保护环境，就应该减少浪费。","Đã muốn bảo vệ môi trường thì nên giảm lãng phí.","既然知道了原因，就要解决问题。","Đã biết nguyên nhân thì phải giải quyết vấn đề.");
+G(4,14,"于是","于是 nối sự việc trước với hành động hoặc kết quả phát sinh sau đó.","垃圾太多了，于是大家决定分类处理。","Rác quá nhiều, vì vậy mọi người quyết định phân loại.","他忘了带袋子，于是回家去拿。","Anh ấy quên mang túi, vì vậy quay về nhà lấy.");
+G(4,14,"什么的","什么的 đứng sau một vài ví dụ để chỉ những thứ cùng loại, nghĩa là vân vân; thường dùng khẩu ngữ.","纸、塑料瓶什么的，可以分类回收。","Giấy, chai nhựa và những thứ tương tự có thể phân loại tái chế.","我喜欢散步、骑车什么的。","Tôi thích đi dạo, đạp xe và những hoạt động tương tự.");
+W(4,15,"想起来","想起来 có thể biểu thị chợt nhớ ra điều đã quên hoặc nghĩ đến sự việc.","我突然想起了老师的话。","Tôi chợt nhớ đến lời giáo viên.","我想起来了，今天有家长会。","Tôi nhớ ra rồi, hôm nay có họp phụ huynh.");
+W(4,15,"弄","弄 là động từ khẩu ngữ khá linh hoạt, chỉ làm/xử lý; thường có bổ ngữ nêu kết quả.","别把孩子的书弄丢了。","Đừng làm mất sách của trẻ.","他把玩具弄坏了。","Anh ấy làm hỏng đồ chơi.");
+G(4,15,"千万","千万 thường đứng trước yêu cầu hoặc lời nhắc mạnh, đặc biệt 千万别/不要.","千万别替孩子做所有事情。","Nhất định đừng làm mọi việc thay trẻ.","出门前千万要检查门窗。","Trước khi ra ngoài nhất định phải kiểm tra cửa.");
+G(4,15,"来 (nêu mục đích/cách thực hiện)","来 đứng trước động từ nêu hành động nhằm đạt mục tiêu vừa đề cập.","我们用游戏来帮助孩子学习。","Chúng tôi dùng trò chơi để giúp trẻ học.","请举个例子来说明你的意思。","Hãy đưa ví dụ để giải thích ý bạn.");
+G(4,15,"左右","Số lượng + 左右 biểu thị xấp xỉ.","孩子每天读书半个小时左右。","Mỗi ngày trẻ đọc sách khoảng nửa giờ.","这次活动有二十人左右。","Hoạt động này có khoảng 20 người.");
+G(4,16,"可 (ngữ khí)","可 trong khẩu ngữ có thể nhấn mạnh ý kiến, nhắc nhở hoặc mức độ.","这件事可不能马虎。","Việc này tuyệt đối không được qua loa.","今天可真冷啊！","Hôm nay lạnh thật đấy!");
+W(4,16,"恐怕","恐怕 nêu phỏng đoán thường có sắc thái lo ngại.","时间不够，恐怕来不及了。","Không đủ thời gian, e rằng không kịp rồi.","这件事恐怕没那么简单。","Việc này e rằng không đơn giản như vậy.");
+G(4,16,"到底","到底 trong câu hỏi nhấn mạnh muốn biết rõ; trong câu kể có thể nghĩa là cuối cùng/suy cho cùng tùy ngữ cảnh.","你到底想怎么做？","Rốt cuộc bạn muốn làm thế nào?","问题到底出在哪儿？","Rốt cuộc vấn đề nằm ở đâu?");
+G(4,16,"拿…来说","拿…来说 đưa một trường hợp làm ví dụ minh họa.","拿运动来说，坚持比强度更重要。","Lấy vận động làm ví dụ, kiên trì quan trọng hơn cường độ.","拿我自己来说，我更喜欢早起。","Lấy bản thân tôi làm ví dụ, tôi thích dậy sớm hơn.");
+W(4,16,"敢","敢 + động từ biểu thị có đủ can đảm hoặc dám làm việc gì.","他敢提出不同意见。","Anh ấy dám nêu ý kiến khác.","我不敢一个人走夜路。","Tôi không dám đi đường đêm một mình.");
+G(4,17,"倒","倒 có thể nêu ý trái với dự đoán hoặc làm mềm ý đối chiếu.","这条路不长，走起来倒不容易。","Con đường không dài nhưng đi lại không dễ.","大家都很着急，他倒很冷静。","Mọi người đều sốt ruột, riêng anh ấy lại rất bình tĩnh.");
+W(4,17,"干","干 (gàn) là động từ nghĩa là làm, thực hiện; không nhầm với 干 (gān) nghĩa là khô.","你在干什么？","Bạn đang làm gì?","这份工作他干了三年。","Anh ấy làm công việc này ba năm rồi.");
+G(4,17,"趟","趟 là lượng từ chỉ chuyến đi hoặc lượt di chuyển.","我昨天去了一趟公园。","Hôm qua tôi đi công viên một chuyến.","他每个月回一趟家。","Mỗi tháng anh ấy về nhà một chuyến.");
+G(4,17,"为了…而…","为了 nêu mục đích; 而 dẫn hành động hướng đến mục đích đó, thường dùng văn viết.","我们为了保护森林而努力。","Chúng tôi nỗ lực để bảo vệ rừng.","他们为了改善环境而开展调查。","Họ tiến hành khảo sát để cải thiện môi trường.");
+G(4,17,"仍然","仍然 chỉ trạng thái hoặc hành động tiếp tục dù hoàn cảnh thay đổi.","虽然天气很冷，鸟儿仍然在活动。","Dù trời rất lạnh, chim vẫn hoạt động.","经过多年努力，问题仍然存在。","Sau nhiều năm nỗ lực, vấn đề vẫn tồn tại.");
+G(4,18,"是否","是否 nêu hai khả năng có/không, thường dùng trong câu hỏi gián tiếp hoặc văn viết.","我们需要确认设备是否安全。","Chúng ta cần xác nhận thiết bị có an toàn không.","他还不知道这个方案是否可行。","Anh ấy vẫn chưa biết phương án có khả thi không.");
+W(4,18,"受不了","受不了 là dạng bổ ngữ khả năng phủ định, nghĩa là không chịu nổi.","我受不了这么大的噪音。","Tôi không chịu nổi tiếng ồn lớn như vậy.","他受不了长期熬夜。","Anh ấy không chịu nổi việc thức khuya dài ngày.");
+G(4,18,"接着","接着 nêu hành động tiếp theo, nối tiếp hành động vừa diễn ra.","先打开电脑，接着输入密码。","Mở máy tính trước, tiếp theo nhập mật khẩu.","她介绍完设备，接着演示了操作方法。","Cô ấy giới thiệu thiết bị xong, tiếp theo trình diễn cách thao tác.");
+G(4,18,"除此以外","除此以外 nêu thông tin ngoài điều vừa đề cập.","这个软件可以查资料，除此以外，还能整理笔记。","Phần mềm này có thể tra tài liệu; ngoài ra còn sắp xếp ghi chú.","我们需要技术支持，除此以外，还需要培训。","Chúng tôi cần hỗ trợ kỹ thuật; ngoài ra còn cần đào tạo.");
+G(4,18,"把…叫作…","把 + đối tượng + 叫作 + tên gọi để định danh hoặc giới thiệu khái niệm.","我们把这种设备叫作机器人。","Chúng tôi gọi thiết bị này là robot.","人们把这种现象叫作信息过载。","Người ta gọi hiện tượng này là quá tải thông tin.");
+G(4,19,"Đại từ nghi vấn chỉ phiếm định/toàn thể","Đại từ nghi vấn không nhất thiết để hỏi; có thể chỉ người/vật bất kỳ hoặc toàn thể với 都/也.","谁都能参加这次活动。","Ai cũng có thể tham gia hoạt động này.","你想吃什么就点什么。","Bạn muốn ăn gì thì gọi món đó.");
+G(4,19,"上 (bổ ngữ)","上 sau động từ có thể biểu thị đạt kết quả tiếp xúc, gắn kết hoặc hình thành trạng thái tùy động từ.","请把门关上。","Hãy đóng cửa lại.","我终于爱上了做饭。","Cuối cùng tôi đã yêu thích nấu ăn.");
+G(4,19,"出来 (nghĩa mở rộng)","出来 sau động từ nhận thức/biểu đạt có thể biểu thị nhận ra hoặc đưa điều ẩn ra ngoài.","我尝出来了，这是家乡的味道。","Tôi nếm ra rồi, đây là hương vị quê nhà.","我听出来了，那是他的声音。","Tôi nghe ra rồi, đó là giọng anh ấy.");
+G(4,19,"总的来说","总的来说 tổng kết đánh giá chung sau khi xét nhiều khía cạnh.","总的来说，这次旅行很愉快。","Nhìn chung, chuyến đi lần này rất vui.","总的来说，这家餐厅的服务不错。","Nhìn chung, dịch vụ nhà hàng này khá tốt.");
+G(4,19,"在于","在于 chỉ nguyên nhân, bản chất hoặc trọng tâm của vấn đề.","美味的关键在于食材新鲜。","Điều quan trọng để món ăn ngon nằm ở nguyên liệu tươi.","学习的意义在于不断进步。","Ý nghĩa của việc học nằm ở tiến bộ không ngừng.");
+G(4,20,"V + 着 + V + 着","Lặp cụm động từ + 着 để nêu hành động đang tiếp diễn trước khi xuất hiện thay đổi.","走着走着，我们来到了一条小河边。","Đang đi, chúng tôi đến bên một con sông nhỏ.","聊着聊着，他突然笑了。","Đang trò chuyện, anh ấy bỗng cười.");
+G(4,20,"一…就…","Hành động hoặc kết quả sau xảy ra ngay khi điều kiện trước xuất hiện.","我一到山顶，就看见了美丽的风景。","Vừa lên đỉnh núi, tôi đã thấy cảnh đẹp.","他一听到消息，就打电话给我。","Vừa nghe tin, anh ấy gọi điện cho tôi.");
+G(4,20,"究竟","究竟 nhấn mạnh yêu cầu xác định rõ sự thật hoặc nguyên nhân.","这条路究竟通向哪里？","Rốt cuộc con đường này dẫn đến đâu?","你究竟为什么选择这条路线？","Rốt cuộc vì sao bạn chọn tuyến đường này?");
+G(4,20,"起来 (đánh giá hoặc bắt đầu)","起来 sau động từ có thể biểu thị bắt đầu hoặc nêu cảm nhận khi thực hiện hành động.","这道题看起来很简单。","Bài này trông có vẻ đơn giản.","大家突然笑了起来。","Mọi người bỗng bật cười.");
+G(4,20,"V + 起","起 sau động từ có thể biểu thị nâng lên, bắt đầu hoặc khả năng chịu được tùy cấu trúc.","他拿起相机拍照。","Anh ấy cầm máy ảnh lên chụp hình.","大家谈起了旅行的经历。","Mọi người bắt đầu nói về trải nghiệm du lịch.");
+
 // Printed page starts checked directly against the source table of contents.
 const starts={1:[14,20,26,34,42,52,60,68,76,84,94,102,110,116,124,132],2:[15,23,31,39,47,55,63,71,79,87,95,103,111,119,127,135],3:[17,27,36,45,53,62,71,80,88,97,106,114,123,132,141,151,159,167,175,184,194]};
 const files={1:"1n9rCQi-xBvckcGACYv40icHP0XO0voDa",2:"1tj9TSxuUjowo1ruEyUeFp9uPLn_NLBLG",3:"1orTXWi4ktAAjQwGc_lVQTWH8kLyNPvD6"};
 const get=l=>lessons[l.id]||null;
-function source(l){const a=starts[l.level];if(!a||!get(l))return null;return {id:files[l.level],page:a[l.n-1],end:a[l.n]-1,toc:l.level===3?"8, 10, 12, 14":l.level===2?"8, 10, 12":"8–13"};}
+function source(l){if(l.level===4&&l.n>=11&&l.n<=20&&get(l)){const a=[10,23,36,50,64,80,94,108,122,135,149];return {id:"1Xl9-wnElsvrp_jhdubxT4384JVfSOwCI",page:a[l.n-11],end:a[l.n-10]-1,toc:"8"};}const a=starts[l.level];if(!a||!get(l))return null;return {id:files[l.level],page:a[l.n-1],end:a[l.n]-1,toc:l.level===3?"8, 10, 12, 14":l.level===2?"8, 10, 12":"8–13"};}
 function stage(l){const a=l&&get(l);if(a&&!a.some(p=>p.kind==="grammar"))return "Ngữ âm & giao tiếp";return a&&a.some(p=>p.kind!=="grammar")?"Ngữ pháp & ngữ âm":"Ngữ pháp";}
 function quiz(l){
  const a=get(l);if(!a)return null;

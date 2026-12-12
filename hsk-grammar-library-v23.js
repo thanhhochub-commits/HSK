@@ -363,8 +363,8 @@ add(1,"没有","没有 phủ định 有; cũng dùng phủ định việc đã 
 add(1,"也","也 đứng trước vị ngữ, nghĩa là cũng.","我也{0}。","Tôi cũng {0}.",B);
 add(1,"都","都 đứng trước vị ngữ, chỉ tất cả các thành viên.","我们都{0}。","Chúng tôi đều {0}.",B);
 add(1,"的","Danh từ/đại từ + 的 + danh từ biểu thị sở hữu hoặc bổ nghĩa.","这是我的{0}。","Đây là {0} của tôi.",E,["Định ngữ + 的 + danh từ"]);
-add(1,"这 / 那","这 chỉ vật gần, 那 chỉ vật xa; có thể đi với lượng từ.","这是{0}。","Đây là {0}.",F);
-add(1,"这些 / 那些","这些 và 那些 chỉ nhiều đối tượng gần hoặc xa.","这些是我的{0}。","Những {0} này là của tôi.",E,["这些"]);
+add(1,"这 / 那","这 chỉ vật gần, 那 chỉ vật xa; có thể đi với lượng từ.","{0}是{1}。","{0} là {1}.",F.map(([c,v],i)=>[[i<5?"这":"那",c[0]],[i<5?"Đây":"Kia",v[0]]]));
+add(1,"这些 / 那些","这些 và 那些 chỉ nhiều đối tượng gần hoặc xa.","{0}是我的{1}。","Những {1} {0} là của tôi.",E.map(([c,v],i)=>[[i<5?"这些":"那些",c[0]],[i<5?"này":"kia",v[0]]]),["这些"]);
 add(1,"谁","谁 hỏi về người, đứng ở vị trí thành phần được hỏi.","谁{0}？","Ai {0}?",B);
 add(1,"什么","什么 hỏi về sự vật hoặc nội dung.","你想{0}什么？","Bạn muốn {0} gì?",bank(`吃~ăn
 喝~uống
@@ -662,8 +662,8 @@ add(3,"动词 + 懂","懂 làm bổ ngữ kết quả, chỉ hiểu được n�
 这个例子~ví dụ này
 这条消息~tin này
 这个问题的说明~phần giải thích vấn đề này`));
-add(3,"动词 + 来/去","来 hướng về người nói, 去 hướng ra xa.","请把{0}拿过来。","Hãy mang {0} lại đây.",E,["Động từ + 来/去"]);
-add(3,"动词 + 得/不 + 到","Bổ ngữ khả năng biểu thị có thể hoặc không thể đạt kết quả.","我找不到{0}。","Tôi không tìm thấy {0}.",E);
+add(3,"动词 + 来/去","来 hướng về người nói, 去 hướng ra xa.","请把{0}拿{1}。","Hãy mang {0} {1}.",E.map(([c,v],i)=>[[c[0],i<5?"过来":"过去"],[v[0],i<5?"lại đây":"qua đó"]]),["Động từ + 来/去"]);
+add(3,"动词 + 得/不 + 到","Bổ ngữ khả năng biểu thị có thể hoặc không thể đạt kết quả.","我找{1}到{0}。","Tôi {1} tìm thấy {0}.",E.map(([c,v],i)=>[[c[0],i<5?"不":"得"],[v[0],i<5?"không":"có thể"]]));
 add(3,"动词 + 了 + 时量","Động từ + 了 + khoảng thời gian: hành động đã kéo dài bao lâu.","我学了{0}汉语。","Tôi đã học tiếng Trung trong {0}.",bank(`一天~một ngày
 两天~hai ngày
 三天~ba ngày
@@ -775,7 +775,7 @@ add(4,"不得不","不得不 + động từ: buộc phải làm điều gì.","�
 调查~khảo sát
 讨论~thảo luận
 发布会~buổi công bố`));
-add(4,"来得及 / 来不及","来得及 biểu thị còn kịp thời gian làm việc gì; 来不及 biểu thị không kịp.","现在还来得及{0}。","Bây giờ vẫn còn kịp {0}.",B);
+add(4,"来得及 / 来不及","来得及 biểu thị còn kịp thời gian làm việc gì; 来不及 biểu thị không kịp.","现在{1}{0}。","Bây giờ {1} {0}.",B.map(([c,v],i)=>[[c[0],i<5?"还来得及":"来不及"],[v[0],i<5?"vẫn còn kịp":"không kịp"]]));
 add(4,"值得","值得 + động từ: đáng để thực hiện.","这个问题值得{0}。","Vấn đề này đáng được {0}.",bank(`研究~nghiên cứu
 讨论~thảo luận
 思考~suy ngẫm
@@ -982,7 +982,16 @@ add(79,"伴随着","Nêu hiện tượng xuất hiện đi kèm một diễn bi�
 add(79,"有鉴于此","Dựa trên tình hình vừa nêu để đưa ra hành động tiếp theo.","有鉴于此，我们应进一步关注{0}。","Xét tình hình đó, chúng ta nên quan tâm sâu hơn đến {0}.",ISSUE);
 add(79,"诚然…然而…","Thừa nhận một nhận định, sau đó bổ sung giới hạn hoặc ý tương phản.","诚然，该方案能够{0}；然而，其长期效果仍需验证。","Quả thực phương án có thể {0}; tuy nhiên, hiệu quả dài hạn vẫn cần kiểm chứng.",PURPOSE);
 add(79,"固然…但…","Thừa nhận điều đúng hoặc hợp lý ở vế đầu, nêu giới hạn ở vế sau.","{0}固然重要，但不能忽视其他因素。","{0} đương nhiên quan trọng, nhưng không thể bỏ qua các yếu tố khác.",ABST);
-add(79,"与其说…不如说…","Điều chỉnh cách diễn giải: cách nói sau chính xác hơn cách nói trước.","与其说这是{0}，不如说这是多种因素共同作用的结果。","Thay vì nói đây là {0}, đúng hơn là kết quả tác động đồng thời của nhiều yếu tố.",ISSUE);
+direct(79,"与其说…不如说…","Điều chỉnh cách diễn giải: cách nói sau chính xác hơn cách nói trước.",`与其说这是偶然成功，不如说这是长期准备的结果。~Thay vì nói đây là thành công tình cờ, đúng hơn là kết quả của sự chuẩn bị lâu dài.
+与其说他不愿意合作，不如说他还没有了解合作的条件。~Thay vì nói anh ấy không muốn hợp tác, đúng hơn là anh ấy chưa hiểu điều kiện hợp tác.
+与其说这是技术问题，不如说这是管理不到位的表现。~Thay vì nói đây là vấn đề kỹ thuật, đúng hơn là biểu hiện của quản lý chưa tốt.
+与其说她在抱怨，不如说她在表达自己的需求。~Thay vì nói cô ấy đang than phiền, đúng hơn là cô ấy đang bày tỏ nhu cầu của mình.
+与其说这是一次失败，不如说这是一次学习的机会。~Thay vì nói đây là một thất bại, đúng hơn là một cơ hội học hỏi.
+与其说他缺乏能力，不如说他缺少实践经验。~Thay vì nói anh ấy thiếu năng lực, đúng hơn là anh ấy thiếu kinh nghiệm thực hành.
+与其说这是命令，不如说这是一项建议。~Thay vì nói đây là mệnh lệnh, đúng hơn là một đề xuất.
+与其说这是一场比赛，不如说这是一次交流活动。~Thay vì nói đây là cuộc thi, đúng hơn là hoạt động giao lưu.
+与其说市场没有需求，不如说现有产品没有满足需求。~Thay vì nói thị trường không có nhu cầu, đúng hơn là sản phẩm hiện tại chưa đáp ứng nhu cầu.
+与其说这个方案毫无价值，不如说它需要进一步改进。~Thay vì nói phương án này hoàn toàn vô giá trị, đúng hơn là nó cần được cải tiến thêm.`);
 add(79,"无异于","Biểu thị hai hành vi tương đương về hệ quả, thường mang sắc thái đánh giá.","忽视{0}无异于给未来埋下隐患。","Xem nhẹ {0} chẳng khác nào gieo rủi ro cho tương lai.",ISSUE);
 add(79,"不啻于","Cách nói trang trọng: chẳng khác nào, không kém gì.","忽视{0}不啻于放弃改进的机会。","Xem nhẹ {0} chẳng khác nào từ bỏ cơ hội cải tiến.",ISSUE);
 add(79,"姑且","姑且 biểu thị tạm thời chấp nhận hoặc làm một việc trước khi có căn cứ đầy đủ.","我们姑且把{0}作为讨论的起点。","Chúng ta tạm lấy {0} làm điểm xuất phát cho thảo luận.",OBJ);
@@ -1065,7 +1074,7 @@ add(1,"坐 + 交通工具","坐 + phương tiện: đi bằng phương tiện đ
 船~thuyền
 大巴~xe khách
 摩托车~xe máy`),["Phương tiện: 坐 + phương tiện"]);
-add(1,"元 / 块","元 là đơn vị tiền tệ; 块 là cách nói thông dụng trong khẩu ngữ.","这本书{0}块钱。","Quyển sách này giá {0} tệ.",bank(`十~10
+add(1,"元 / 块","元 là đơn vị tiền tệ; 块 là cách nói thông dụng trong khẩu ngữ.","这本书{0}{1}。","Quyển sách này giá {0} tệ.",bank(`十~10
 十二~12
 十五~15
 十八~18
@@ -1074,7 +1083,7 @@ add(1,"元 / 块","元 là đơn vị tiền tệ; 块 là cách nói thông d�
 三十~30
 三十五~35
 四十~40
-五十~50`),["Số tiền với 元 / 块"]);
+五十~50`).map(([c,v],i)=>[[c[0],i<5?"元":"块钱"],v]),["Số tiền với 元 / 块"]);
 add(1,"年 + 月 + 日","Thứ tự ngày tháng tiếng Trung: năm, tháng, ngày.","今天是{0}。","Hôm nay là {0}.",bank(`二〇二六年一月一日~ngày 1/1/2026
 二〇二六年二月十日~ngày 10/2/2026
 二〇二六年三月八日~ngày 8/3/2026
@@ -1180,7 +1189,7 @@ add(3,"能…吗？","能…吗？ hỏi khả năng hoặc đề nghị ngườ
 写名字~viết tên
 问老师~hỏi giáo viên
 打电话~gọi điện thoại`));
-add(3,"还是 / 或者","还是 thường dùng trong câu hỏi lựa chọn; 或者 thường dùng trong câu kể.","你想{0}还是{1}？","Bạn muốn {0} hay {1}?",ACTION);
+add(3,"还是 / 或者","还是 thường dùng trong câu hỏi lựa chọn; 或者 thường dùng trong câu kể.","{0}{1}{2}{3}{4}","{0} {1} {2} {3}{4}",ACTION.map(([c,v],i)=>[[i<5?"你想":"我打算",c[0],i<5?"还是":"或者",c[1],i<5?"？":"。"],[i<5?"Bạn muốn":"Tôi dự định",v[0],i<5?"hay":"hoặc",v[1],i<5?"?":"."]]));
 add(3,"会 (dự đoán)","会 còn biểu thị dự đoán về tương lai, không chỉ kỹ năng.","他以后会{0}的。","Sau này anh ấy sẽ {0}.",bank(`明白~hiểu
 成功~thành công
 进步~tiến bộ
@@ -1410,6 +1419,70 @@ add(79,"不乏","Nêu sự tồn tại với ý không thiếu.","在这个领�
 add(79,"何以","Cách hỏi trang trọng về lý do hoặc cách thức.","这一现象何以与{0}有关？","Vì sao hiện tượng này lại có liên quan đến {0}?",FACTOR);
 add(79,"岂能…","Câu hỏi tu từ phản đối mạnh mẽ, thường trong văn viết.","我们岂能忽视{0}？","Sao chúng ta có thể xem nhẹ {0} được?",ISSUE);
 add(79,"不无…","Phủ định kép nhẹ, biểu thị có phần hoặc không phải không có.","这种做法对于{0}不无益处。","Cách làm này không phải không có lợi đối với việc {0}.",PURPOSE);
+
+
+add(1,"好不好？","Câu hỏi chính phản A 不 A để hỏi ý kiến hoặc xin xác nhận.","我们{0}，好不好？","Chúng ta {0}, được không?",B);
+add(1,"A 不 A","Lặp vị ngữ khẳng định và phủ định để tạo câu hỏi có/không.","你{0}不{0}{1}？","Bạn có {2} không?",bank(`喝|茶~uống|trà|uống trà
+吃|饭~ăn|cơm|ăn cơm
+看|书~đọc|sách|đọc sách
+买|水果~mua|trái cây|mua trái cây
+听|音乐~nghe|nhạc|nghe nhạc
+说|汉语~nói|tiếng Trung|nói tiếng Trung
+写|汉字~viết|chữ Hán|viết chữ Hán
+去|学校~đến|trường|đến trường
+做|饭~nấu|cơm|nấu cơm
+学|汉语~học|tiếng Trung|học tiếng Trung`));
+add(1,"喜欢","喜欢 + danh từ hoặc động từ: biểu thị sở thích.","我喜欢{0}。","Tôi thích {0}.",B);
+add(1,"叫","叫 + tên dùng khi giới thiệu tên người.","我叫{0}。","Tôi tên là {0}.",bank(`小明~Tiểu Minh
+小红~Tiểu Hồng
+王华~Vương Hoa
+李娜~Lý Na
+张伟~Trương Vĩ
+陈芳~Trần Phương
+刘洋~Lưu Dương
+赵敏~Triệu Mẫn
+周林~Chu Lâm
+吴杰~Ngô Kiệt`),["我叫 + tên"]);
+add(1,"姓","姓 + họ để giới thiệu họ.","我姓{0}。","Tôi họ {0}.",bank(`王~Vương
+李~Lý
+张~Trương
+刘~Lưu
+陈~Trần
+杨~Dương
+赵~Triệu
+黄~Hoàng
+周~Chu
+吴~Ngô`));
+add(1,"只","只 đứng trước động từ, giới hạn phạm vi: chỉ.","我只{0}。","Tôi chỉ {0}.",B);
+add(1,"先","先 + động từ chỉ hành động làm trước.","我先{0}。","Tôi {0} trước.",B);
+add(1,"什么时候","什么时候 hỏi thời điểm thực hiện hành động.","你什么时候{0}？","Khi nào bạn {0}?",B);
+add(1,"还是…吧","还是…吧 biểu thị lựa chọn hoặc đề nghị sau khi cân nhắc.","我们还是{0}吧。","Chúng ta vẫn nên {0} thì hơn.",B);
+add(1,"好吗？","Câu hỏi mềm dùng để đề nghị hoặc xác nhận sự đồng ý.","我们一起{0}，好吗？","Chúng ta cùng {0}, được không?",B);
+add(1,"没 + 动词","没 + động từ phủ định việc đã xảy ra; thường không dùng 了 hoàn thành sau động từ.","我昨天没{0}。","Hôm qua tôi không {0}.",B);
+add(1,"动词谓语句","Cấu trúc cơ bản chủ ngữ + động từ + tân ngữ.","我每天{0}。","Tôi {0} mỗi ngày.",B);
+add(2,"往 + 方向","往 + phương hướng + động từ chỉ hướng di chuyển.","请往{0}走。","Xin đi về phía {0}.",bank(`东~đông
+西~tây
+南~nam
+北~bắc
+前~trước
+左边~bên trái
+右边~bên phải
+里边~bên trong
+外边~bên ngoài
+前面~phía trước`));
+add(2,"有…的时候","Chỉ thời điểm hoặc điều kiện khi có một trạng thái.","有时间的时候，我喜欢{0}。","Khi có thời gian, tôi thích {0}.",B);
+add(2,"快…了","快…了 diễn tả thời điểm hoặc việc sắp đến.","快到{0}了。","Sắp đến {0} rồi.",TIME);
+add(3,"即使…也…","Ngay cả khi điều kiện bất lợi xảy ra, kết quả vẫn không thay đổi.","即使{0}，{1}。","Ngay cả khi {0}, {1}.",CONCESS.map(([c,v])=>[[c[0],c[1].replace("仍然","也")],v]));
+add(4,"不但…而且…","Liên từ tăng tiến: vế thứ hai bổ sung đặc điểm hoặc ý nghĩa.","这个方案不但{0}，而且{1}。","Phương án này không những {0} mà còn {1}.",BOTH);
+add(4,"然而","然而 nối hai ý tương phản, thường dùng văn viết.","这个方案有不少优点，然而在{0}方面还需改进。","Phương án này có nhiều ưu điểm, tuy nhiên vẫn cần cải tiến về {0}.",ABST);
+add(5,"不但不…反而…","Nêu kết quả ngược lại hoàn toàn so với mong đợi.","这种做法不但不能解决{0}，反而可能使问题更加严重。","Cách làm này không những không thể giải quyết {0}, mà ngược lại có thể làm vấn đề nghiêm trọng hơn.",ISSUE);
+add(5,"以…为目标","Chỉ mục tiêu hướng tới của một hoạt động.","我们以{0}为目标，不断改进工作方法。","Chúng tôi lấy việc {0} làm mục tiêu, không ngừng cải tiến phương pháp làm việc.",PURPOSE);
+add(6,"因而","Nối nguyên nhân với hệ quả, sắc thái văn viết.","{0}，因而{1}。","{0}, do đó {1}.",CAUSE);
+add(6,"一则…二则…","Nêu lần lượt hai lý do hoặc hai phương diện.","我们选择这一方案，一则可以{0}，二则便于后续管理。","Chúng tôi chọn phương án này, một là có thể {0}, hai là thuận tiện cho quản lý về sau.",PURPOSE);
+add(79,"尽管…仍然…","Thừa nhận sự thật bất lợi nhưng khẳng định kết quả vẫn giữ nguyên.","尽管{0}，{1}。","Mặc dù {0}, {1}.",CONCESS);
+add(79,"在…前提下","Nêu điều kiện tiên quyết hoặc giới hạn cho một hành động.","在保证{0}的前提下，可以适当调整方案。","Với điều kiện đảm bảo {0}, có thể điều chỉnh phương án phù hợp.",ABST);
+add(79,"只有…才…","Điều kiện cần trong lập luận: chỉ khi đáp ứng điều kiện thì mới có khả năng đạt kết quả.","只有{0}，才有可能{1}。","Chỉ khi {0} mới có khả năng {1}.",NEED);
+add(79,"即使…也…","Nhượng bộ giả định, kết quả vẫn không thay đổi.","即使{0}，{1}。","Ngay cả khi {0}, {1}.",CONCESS.map(([c,v])=>[[c[0],c[1].replace("仍然","也")],v]));
 
 window.HSK_GRAMMAR_V23=rows;
 })();

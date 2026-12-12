@@ -1646,3 +1646,24 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .duck-grammar-numbered strong{font-size:17px;line-height:1.6}
  .duck-grammar-detail .duck-grammar-numbered .btn{min-height:36px;padding-inline:8px}
 }
+
+/* V24: lesson grammar cards, numbered examples and original example separation. */
+.duck-roadmap-grammar{display:grid;gap:14px;min-width:0}
+.duck-roadmap-grammar-heading,.duck-roadmap-grammar-point-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.duck-roadmap-grammar-heading h2,.duck-roadmap-grammar-heading p{margin:0}
+.duck-roadmap-grammar .duck-roadmap-grammar-point{display:grid;gap:11px;border:1px solid var(--workspace-line,#e5ddd1);border-radius:12px;padding:18px;min-width:0}
+.duck-roadmap-grammar-point h3,.duck-roadmap-grammar-point h4,.duck-roadmap-grammar-point p{margin:0;line-height:1.65;overflow-wrap:anywhere}
+.duck-roadmap-grammar-point h3{color:var(--workspace-wine,#801832);font-size:22px}
+.duck-roadmap-original{display:grid;gap:5px;padding:12px;border:1px solid var(--workspace-line,#e5ddd1);border-radius:9px;min-width:0;overflow-wrap:anywhere}
+.duck-roadmap-original strong{font-size:18px}
+.duck-roadmap-original small,.duck-roadmap-example-list small{color:var(--workspace-muted,#75675e);line-height:1.6}
+.duck-roadmap-example-list{display:grid;gap:7px;min-width:0}
+.duck-roadmap-example-list .duck-grammar-numbered{min-width:0;align-items:start}
+.duck-roadmap-example-list .duck-grammar-numbered .btn{min-height:40px;white-space:nowrap;justify-self:end}
+@media(max-width:600px){
+ .duck-roadmap-grammar{gap:10px}
+ .duck-roadmap-grammar .duck-roadmap-grammar-point{padding:12px;gap:10px}
+ .duck-roadmap-grammar-point h3{font-size:19px}
+ .duck-roadmap-example-list .duck-grammar-numbered{grid-template-columns:24px minmax(0,1fr) auto;padding:9px;gap:6px}
+ .duck-roadmap-example-list .duck-grammar-numbered .btn{padding-inline:7px;min-height:38px}
+}

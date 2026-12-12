@@ -1542,3 +1542,15 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 }
 @media(max-width:360px){.duck-apply-choice{grid-template-columns:minmax(0,1fr);gap:5px}.duck-apply-choice-text small{display:none}.duck-apply-heading{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.duck-apply-choice{transition:none}}
+
+/* V19: one shared advanced HSK band; keep all level controls legible. */
+.app-shell .container .study-level-tabs .study-level-tab[data-id="7"]{white-space:nowrap;min-width:0}
+.app-shell .container .study-level-tabs .study-level-tab{min-height:44px}
+.app-shell.duck-home .container .duck-goal-grid,
+.app-shell.duck-workspace .container .duck-track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){
+ .app-shell.duck-home .container .duck-goal-grid,
+ .app-shell.duck-workspace .container .duck-track-grid{grid-template-columns:minmax(0,1fr)}
+ .app-shell .container .study-level-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .app-shell .container .study-level-tabs .study-level-tab[data-id="7"]{grid-column:1/-1}
+}

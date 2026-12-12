@@ -479,7 +479,7 @@ add(1,"几 + 量词","几 + lượng từ hỏi số lượng thường không l
 add(1,"数词 + 量词 + 名词","Số từ + lượng từ + danh từ; chọn lượng từ theo danh từ.","我看见了{0}。","Tôi nhìn thấy {0}.",F,["个 / 口"]);
 add(1,"时间 + 动词","Thời gian thường đứng trước động từ hoặc trước chủ ngữ.","我{0}去学校。","Tôi đi học vào {0}.",T,["Thời gian làm trạng ngữ"]);
 add(1,"几点","几点 hỏi giờ; số + 点 biểu thị giờ.","我{0}起床。","Tôi thức dậy lúc {0}.",TIME,["Giờ + 点 + phút + 分"]);
-add(1,"去 + 地点 + 动词","Câu liên động: đi đến một nơi để thực hiện hành động.","我去{0}等你。","Tôi đến {0} để đợi bạn.",D,["去 + địa điểm + động từ"]);
+add(1,"去 + 地点 + 动词","Câu liên động: đi đến một nơi để thực hiện hành động.","我去{0}等你。","Tôi đến {0} để đợi bạn.",D.map(([c,v])=>c[0]==="家"?[["你家"],["nhà bạn"]]:[c,v]),["去 + địa điểm + động từ"]);
 add(1,"在…呢 (đang)","在 + động từ + 呢 biểu thị hành động đang diễn ra.","我在{0}呢。","Tôi đang {0} đây.",B,["在 + động từ + 呢"]);
 add(1,"时间 + 前","Mốc thời gian + 前: trước mốc đó.","请在{0}前到学校。","Hãy đến trường trước {0}.",TIME,["Thời gian + 前"]);
 add(1,"时间 + 后","Mốc thời gian + 后: sau mốc đó.","我{0}后有空。","Tôi rảnh sau {0}.",TIME,["Thời gian + 后"]);
@@ -530,7 +530,7 @@ add(2,"每天","每天 đặt trước vị ngữ, diễn tả tần suất mỗ
 add(2,"正在","正在 + động từ biểu thị hành động đang diễn ra.","他正在{0}。","Anh ấy đang {0}.",B,["正在 + động từ"]);
 add(2,"已经…了","已经…了 diễn tả việc đã xảy ra hoặc trạng thái đã hình thành.","我已经{0}了。","Tôi đã {0} rồi.",B);
 add(2,"还没","还没 + động từ: chưa thực hiện tính đến hiện tại.","我还没{0}。","Tôi vẫn chưa {0}.",B,["还没 + động từ"]);
-add(2,"过","Động từ + 过 chỉ trải nghiệm đã từng có.","我去过{0}。","Tôi từng đến {0}.",D,["động từ + 过 diễn tả trải nghiệm"]);
+add(2,"过","Động từ + 过 chỉ trải nghiệm đã từng có.","我去过{0}。","Tôi từng đến {0}.",D.map(([c,v])=>c[0]==="家"?[["朋友家"],["nhà bạn"]]:[c,v]),["động từ + 过 diễn tả trải nghiệm"]);
 add(2,"再","再 + động từ: làm lại hoặc tiếp tục trong tương lai.","明天再{0}。","Ngày mai sẽ {0} tiếp.",B);
 add(2,"又","又 + động từ thường chỉ hành động lặp lại đã xảy ra.","他今天又{0}了。","Hôm nay anh ấy lại {0}.",B);
 add(2,"一下","Động từ + 一下: làm trong chốc lát hoặc làm nhẹ lời yêu cầu.","请{0}一下。","Xin {0} một chút.",bank(`等~đợi
@@ -684,7 +684,16 @@ add(3,"是…的 (nhấn mạnh)","是…的 nhấn mạnh thời gian, nơi ch�
 前年~năm kia
 早上八点~tám giờ sáng
 下午三点~ba giờ chiều`),["是…的 nhấn mạnh cách thức"]);
-add(3,"对…感兴趣","对 + đối tượng + 感兴趣: có hứng thú với.","我对{0}感兴趣。","Tôi hứng thú với {0}.",PROCESS);
+add(3,"对…感兴趣","对 + đối tượng + 感兴趣: có hứng thú với.","我对{0}感兴趣。","Tôi hứng thú với {0}.",bank(`音乐~âm nhạc
+历史~lịch sử
+汉语~tiếng Trung
+文学~văn học
+科技~khoa học công nghệ
+体育~thể thao
+摄影~nhiếp ảnh
+数学~toán học
+艺术~nghệ thuật
+经济~kinh tế`));
 add(3,"跟…一样","跟…一样 biểu thị giống nhau.","{0}跟{1}一样{2}。","{0} {2} giống như {1}.",K);
 add(3,"除了…还…","Ngoài đối tượng/hành động đầu, còn có thêm điều khác.","除了{0}，我还喜欢{1}。","Ngoài {0}, tôi còn thích {1}.",SIM);
 add(3,"一…也/都不/没…","Số lượng tối thiểu + 也/都 + phủ định: không một chút/đơn vị nào.","我一个{0}也没有。","Tôi không có một {0} nào.",bank(`苹果~quả táo
@@ -723,16 +732,16 @@ add(3,"把…带到…","把…带到… đưa vật đến một địa điểm
 行李|车站~hành lý|nhà ga
 药|医院~thuốc|bệnh viện
 水|操场~nước|sân vận động`),["把…带到…来"]);
-add(3,"动词 + 得很…","得 sau động từ giới thiệu bổ ngữ mức độ.","他{0}，做得很{1}。","Anh ấy {0}, làm rất {1}.",bank(`工作|认真~làm việc|nghiêm túc
-写报告|仔细~viết báo cáo|cẩn thận
-做作业|认真~làm bài tập|nghiêm túc
-准备材料|充分~chuẩn bị hồ sơ|đầy đủ
-整理资料|细致~sắp xếp tài liệu|tỉ mỉ
-安排活动|周到~sắp xếp hoạt động|chu đáo
-设计方案|好~thiết kế phương án|tốt
-检查设备|仔细~kiểm tra thiết bị|cẩn thận
-打扫房间|好~dọn phòng|tốt
-记录数据|准确~ghi dữ liệu|chính xác`));
+add(3,"动词 + 得很…","得 sau động từ giới thiệu bổ ngữ mức độ.","他{0}得很{1}。","Anh ấy {0} rất {1}.",bank(`工作|认真~làm việc|nghiêm túc
+写报告写|仔细~viết báo cáo|cẩn thận
+做作业做|认真~làm bài tập|nghiêm túc
+材料准备|充分~chuẩn bị hồ sơ|đầy đủ
+整理资料整理|细致~sắp xếp tài liệu|tỉ mỉ
+安排活动安排|周到~sắp xếp hoạt động|chu đáo
+方案设计|好~thiết kế phương án|tốt
+检查设备检查|仔细~kiểm tra thiết bị|cẩn thận
+房间打扫|干净~dọn phòng|sạch
+数据记录|准确~ghi dữ liệu|chính xác`));
 // HSK 4.
 add(4,"不仅…而且…","Hai vế tăng tiến, bổ sung đặc điểm hoặc lợi ích.","这个方案不仅{0}，而且{1}。","Phương án này không chỉ {0} mà còn {1}.",BOTH);
 add(4,"既…又…","既…又… nối hai đặc điểm cùng tồn tại.","这个方案既{0}又{1}。","Phương án này vừa {0} vừa {1}.",BOTH);
@@ -750,7 +759,16 @@ add(4,"与其…不如…","So sánh hai phương án và ưu tiên phương án
 逃避问题|面对现实~né vấn đề|đối mặt thực tế
 随便决定|仔细考虑~quyết định tùy tiện|cân nhắc kỹ
 争论不休|寻找共识~tranh luận không ngừng|tìm đồng thuận`));
-add(4,"按照","按照 + căn cứ, rồi thực hiện hành động.","请按照{0}进行调整。","Hãy điều chỉnh theo {0}.",OBJ,["按照 + căn cứ + hành động"]);
+add(4,"按照","按照 + căn cứ, rồi thực hiện hành động.","请按照{0}进行调整。","Hãy điều chỉnh theo {0}.",bank(`规定~quy định
+要求~yêu cầu
+指示~chỉ dẫn
+计划~kế hoạch
+合同约定~thỏa thuận hợp đồng
+操作流程~quy trình thao tác
+时间安排~lịch trình
+技术标准~tiêu chuẩn kỹ thuật
+工作程序~trình tự công việc
+修改意见~ý kiến chỉnh sửa`),["按照 + căn cứ + hành động"]);
 add(4,"根据","根据 + căn cứ: dựa trên dữ liệu hoặc thông tin để nhận định.","我们根据{0}作出判断。","Chúng tôi đưa ra nhận định dựa trên {0}.",OBJ);
 add(4,"对…来说","Đối với ai đó hoặc một nhóm người.","对{0}来说，时间很重要。","Đối với {0}, thời gian rất quan trọng.",PEOPLE);
 add(4,"通过","通过 + phương thức để đạt mục tiêu.","我们通过{0}积累经验。","Chúng tôi tích lũy kinh nghiệm thông qua {0}.",PROCESS,["通过…"]);
@@ -821,7 +839,16 @@ add(5,"一旦…就…","Một khi điều kiện xảy ra, hệ quả thường
 add(5,"有助于","有助于 + động từ hoặc mục tiêu: có ích cho việc đạt mục tiêu.","这项措施有助于{0}。","Biện pháp này góp phần {0}.",PURPOSE,["有助于…"]);
 add(5,"有利于","有利于 + đối tượng/mục tiêu: có lợi cho.","这种做法有利于{0}。","Cách làm này có lợi cho việc {0}.",PURPOSE,["有利于…"]);
 add(5,"以…为中心","以…为中心 chỉ trọng tâm của hoạt động.","我们的工作应以{0}为中心。","Công việc của chúng tôi nên lấy {0} làm trọng tâm.",ABST);
-add(5,"借助","借助 + công cụ hoặc nguồn hỗ trợ để thực hiện việc gì.","我们可以借助{0}了解实际情况。","Chúng tôi có thể nhờ đến {0} để hiểu tình hình thực tế.",OBJ,["借助…"]);
+add(5,"借助","借助 + công cụ hoặc nguồn hỗ trợ để thực hiện việc gì.","我们可以借助{0}了解实际情况。","Chúng tôi có thể nhờ đến {0} để hiểu tình hình thực tế.",bank(`调查问卷~bảng khảo sát
+统计数据~dữ liệu thống kê
+网络平台~nền tảng trực tuyến
+地图~bản đồ
+相关资料~tài liệu liên quan
+分析工具~công cụ phân tích
+实地访谈~phỏng vấn thực địa
+监测设备~thiết bị giám sát
+专家的帮助~sự hỗ trợ của chuyên gia
+历史记录~hồ sơ lịch sử`),["借助…"]);
 add(5,"从…的角度来看","Nêu góc độ xem xét một vấn đề.","从{0}的角度来看，这个方案还有改进空间。","Xét từ góc độ {0}, phương án này vẫn còn chỗ để cải thiện.",ABST,["从…的视角"]);
 add(5,"并不意味着","Phủ định suy luận rằng A tất yếu dẫn tới B.","增加投入并不意味着一定能{0}。","Tăng đầu tư không có nghĩa chắc chắn có thể {0}.",PURPOSE,["并不意味着…"]);
 add(5,"并不等于","Phủ định việc đồng nhất hai khái niệm.","制定计划并不等于已经解决了{0}。","Lập kế hoạch không đồng nghĩa đã giải quyết {0}.",ISSUE);
@@ -924,7 +951,16 @@ add(79,"即便…也未必…","Nhượng bộ giả định kết hợp phủ �
 add(79,"不仅在于…还在于…","Nhấn mạnh giá trị hoặc nguyên nhân ở nhiều phương diện.","方案的价值不仅在于降低成本，还在于{0}。","Giá trị của phương án không chỉ ở việc giảm chi phí mà còn ở việc {0}.",PURPOSE);
 add(79,"以…为基础","Xác định nền tảng của hành động hoặc nhận định.","结论应以{0}为基础。","Kết luận nên lấy {0} làm cơ sở.",OBJ);
 add(79,"以…为依据","Nêu căn cứ chính thức hoặc thực tế để ra quyết định.","我们应以{0}为依据作出判断。","Chúng ta nên dựa vào {0} để đưa ra nhận định.",OBJ);
-add(79,"按照…进行…","Nêu căn cứ và cách thực hiện công việc.","应按照{0}进行必要的调整。","Cần tiến hành điều chỉnh cần thiết theo {0}.",OBJ);
+add(79,"按照…进行…","Nêu căn cứ và cách thực hiện công việc.","应按照{0}进行必要的调整。","Cần tiến hành điều chỉnh cần thiết theo {0}.",bank(`规定~quy định
+要求~yêu cầu
+指示~chỉ dẫn
+计划~kế hoạch
+合同约定~thỏa thuận hợp đồng
+操作流程~quy trình thao tác
+时间安排~lịch trình
+技术标准~tiêu chuẩn kỹ thuật
+工作程序~trình tự công việc
+修改意见~ý kiến chỉnh sửa`));
 add(79,"未经…不得…","Điều kiện thủ tục: khi chưa qua bước xác nhận thì không được làm việc nhất định.","未经{0}，不得擅自实施。","Khi chưa qua {0}, không được tự ý triển khai.",bank(`审批~phê duyệt
 审核~thẩm tra
 授权~ủy quyền
@@ -1103,7 +1139,7 @@ add(1,"十 / 百","Đọc số đếm dưới 100: 十, 二十, 二十一; 100 l
 三十~30
 四十~40
 五十~50
-九十九~99`),["Số dưới 100"]);
+一百~100`),["Số dưới 100"]);
 add(1,"跟","跟 + người: cùng ai hoặc với ai.","我跟{0}一起去学校。","Tôi đến trường cùng {0}.",bank(`妈妈~mẹ
 爸爸~bố
 姐姐~chị gái
@@ -1168,16 +1204,16 @@ add(2,"才","才 diễn tả hành động xảy ra muộn hoặc sau khi điề
 add(2,"一起","一起 đứng trước động từ, biểu thị làm cùng nhau.","我们一起{0}吧。","Chúng ta cùng {0} nhé.",B);
 add(2,"可能","可能 biểu thị khả năng chưa chắc chắn.","他明天可能去{0}。","Ngày mai anh ấy có thể đến {0}.",D);
 add(2,"是不是","是不是 tạo câu hỏi xác nhận điều người nói suy đoán.","你是不是想{0}？","Có phải bạn muốn {0} không?",B);
-add(2,"一会儿","一会儿 biểu thị khoảng thời gian ngắn.","我想{0}一会儿。","Tôi muốn {0} một lát.",bank(`休息~nghỉ
-睡~ngủ
-坐~ngồi
-走~đi bộ
-等~đợi
-看书~đọc sách
-听音乐~nghe nhạc
-聊天~trò chuyện
-学习~học
-练习~luyện tập`));
+add(2,"一会儿","一会儿 biểu thị khoảng thời gian ngắn.","我想{0}。","Tôi muốn {0} một lát.",bank(`休息一会儿~nghỉ
+睡一会儿~ngủ
+坐一会儿~ngồi
+走一会儿~đi bộ
+等一会儿~đợi
+看一会儿书~đọc sách
+听一会儿音乐~nghe nhạc
+聊一会儿天~trò chuyện
+学习一会儿~học
+练习一会儿~luyện tập`));
 add(3,"那 (nối tình huống)","那 ở đầu câu nối thông tin trước và phản ứng tiếp theo.","那我们就先{0}吧。","Vậy chúng ta {0} trước nhé.",B,["那"]);
 add(3,"能…吗？","能…吗？ hỏi khả năng hoặc đề nghị người nghe thực hiện việc gì.","你能帮我{0}吗？","Bạn có thể giúp tôi {0} không?",bank(`开门~mở cửa
 关窗~đóng cửa sổ
@@ -1235,7 +1271,16 @@ add(3,"又…又…","Nêu hai đặc điểm cùng tồn tại.","这个地方�
 方便|安全~thuận tiện|an toàn`));
 add(3,"把 + 宾语 + 动词 + 完","把 + đối tượng + động từ + 完 nhấn mạnh việc đã xử lý xong đối tượng.","我把{1}{0}完了。","Tôi đã {0} xong {1}.",DONE);
 add(3,"越来越不…","越来越不… diễn tả xu hướng ngày càng ít hoặc không còn như trước.","我越来越不喜欢{0}。","Tôi ngày càng không thích {0}.",B);
-add(4,"对…感兴趣","对…感兴趣 biểu thị hứng thú với lĩnh vực hoặc chủ đề.","我对{0}越来越感兴趣。","Tôi ngày càng hứng thú với {0}.",PROCESS);
+add(4,"对…感兴趣","对…感兴趣 biểu thị hứng thú với lĩnh vực hoặc chủ đề.","我对{0}越来越感兴趣。","Tôi ngày càng hứng thú với {0}.",bank(`中国文化~văn hóa Trung Quốc
+环境保护~bảo vệ môi trường
+经济学~kinh tế học
+人工智能~trí tuệ nhân tạo
+心理学~tâm lý học
+现代文学~văn học hiện đại
+历史研究~nghiên cứu lịch sử
+语言学习~học ngôn ngữ
+社会调查~khảo sát xã hội
+国际贸易~thương mại quốc tế`));
 add(4,"与…和谐相处","与…和谐相处: sống hoặc làm việc hòa hợp với người/đối tượng khác.","我们应该学会与{0}和谐相处。","Chúng ta nên học cách hòa hợp với {0}.",PEOPLE);
 add(4,"一边…一边…","Hai hành động diễn ra song song trong cùng thời gian.","我一边{0}，一边{1}。","Tôi vừa {0} vừa {1}.",SIM);
 add(4,"无论是否…都…","Dù điều kiện đúng hay không, kết quả vẫn không thay đổi.","无论是否能够{0}，我们都应该认真总结。","Dù có thể {0} hay không, chúng ta đều nên tổng kết nghiêm túc.",PURPOSE);
@@ -1366,7 +1411,7 @@ add(6,"在享受…的同时","Nêu quyền/lợi ích đồng thời với ngh�
 合作成果~thành quả hợp tác`));
 add(6,"不言而喻","Nêu điều được xem là rõ ràng, không cần giải thích thêm.","{0}的重要性不言而喻。","Tầm quan trọng của {0} là điều hiển nhiên.",ABST);
 add(6,"归根结底","Nêu nguyên nhân hoặc bản chất căn bản sau khi phân tích.","归根结底，我们必须解决{0}。","Xét đến cùng, chúng ta phải giải quyết {0}.",ISSUE);
-add(6,"唯有…方能…","Cách nói trang trọng nêu điều kiện cần.","唯有{0}，方能更好地{1}。","Chỉ khi {0} mới có thể {1} tốt hơn.",NEED);
+add(6,"唯有…方能…","Cách nói trang trọng nêu điều kiện cần.","唯有{0}，方能{1}。","Chỉ khi {0} mới có thể {1}.",NEED);
 add(6,"鉴于","Nêu căn cứ đã có để đề xuất hành động.","鉴于{0}的变化，原计划需要重新评估。","Xét sự thay đổi của {0}, kế hoạch ban đầu cần được đánh giá lại.",FACTOR);
 add(79,"有赖于","Biểu thị kết quả đạt được nhờ vào điều kiện hoặc sự hỗ trợ.","目标的实现有赖于{0}。","Việc đạt mục tiêu phụ thuộc vào {0}.",bank(`充分准备~sự chuẩn bị đầy đủ
 有效沟通~giao tiếp hiệu quả

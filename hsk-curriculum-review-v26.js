@@ -535,9 +535,9 @@ function stage(l){const a=l&&get(l);if(a&&!a.some(p=>p.kind==="grammar"))return 
 function quiz(l){
  const a=get(l);if(!a)return null;
  const out=[];
- const pool=Object.values(lessons).flat();
+ const pool=Object.entries(lessons).filter(([id])=>id.startsWith('book-'+l.level+'-')).flatMap(([,items])=>items);
  for(const p of a){
-  const wrong=[...new Set(pool.filter(x=>x.kind===p.kind&&x.title!==p.title&&x.rule!==p.rule).map(x=>x.rule))].filter(x=>x!==p.rule).slice(0,3);
+  const candidates=[...new Set(pool.filter(x=>x.kind===p.kind&&x.title!==p.title&&x.rule!==p.rule).map(x=>x.rule))];const offset=(l.n*7+out.length*3)%Math.max(1,candidates.length);const wrong=candidates.slice(offset).concat(candidates.slice(0,offset)).slice(0,3);
   if(!wrong.length)continue;
   const i=(out.length+l.n)%(wrong.length+1);wrong.splice(i,0,p.rule);
   out.push(["Chọn giải thích đúng nhất cho: "+p.title,wrong,i,p.rule+" Ví dụ: "+p.examples[0][0]+" · "+p.examples[0][1],p.kind==="grammar"?"grammar":"knowledge"]);

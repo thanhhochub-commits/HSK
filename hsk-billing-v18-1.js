@@ -38,6 +38,19 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
   });
   billing.configured=true;
   billing.live=true;
+  // Account leaderboard uses the same authenticated Supabase session as billing.
+  const rankRPC=async(name,args)=>{
+    const {data,error}=await db.rpc(name,args);
+    if(error)throw Error(error.message||"Không kết nối được bảng xếp hạng");
+    return data;
+  };
+  billing.rankRead=period=>rankRPC("hsk_rank_read_v1",{p_period:period});
+  billing.rankJoin=(name,join)=>rankRPC("hsk_rank_join_v1",{p_name:name,p_join:join});
+  billing.rankAward=async(userId,event)=>{
+    const {data}=await db.auth.getSession();
+    if(data?.session?.user?.id!==userId)throw Error("Phiên đăng nhập đã thay đổi");
+    return rankRPC("hsk_rank_add_xp_v1",{p_event:event.id,p_xp:event.xp});
+  };
   const base=window.location.origin+window.location.pathname;
 
   const recognized=(token)=>/^[a-f0-9]{64}$/.test(String(token||""));

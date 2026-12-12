@@ -1554,3 +1554,43 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .app-shell .container .study-level-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .app-shell .container .study-level-tabs .study-level-tab[data-id="7"]{grid-column:1/-1}
 }
+
+/* V21: live account leaderboard */
+.duck-workspace .container .duck-rank-board{display:grid;gap:16px;min-width:0}
+.duck-rank-controls,.duck-rank-period{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.duck-rank-controls{justify-content:space-between}
+.duck-rank-self{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px;gap:12px}
+.duck-rank-self>div{min-width:0;padding:6px 12px;border-right:1px solid var(--workspace-line,#e5ddd1)}
+.duck-rank-self>div:last-child{border:0}
+.duck-rank-self h2{margin:8px 0 0;font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums}
+.duck-rank-join{display:grid;gap:10px}
+.duck-rank-join .field{width:100%;max-width:420px}
+.duck-rank-join>.btn{justify-self:start}
+.duck-rank-list{padding:0;overflow:hidden}
+.duck-rank-list-head{padding:18px 20px}
+.duck-rank-list-head h2{margin:0 0 5px}
+.duck-rank-list-head p{margin:0;color:var(--workspace-muted,#75675e);font-size:13px}
+.duck-rank-row{display:grid;grid-template-columns:64px minmax(0,1fr) 104px;align-items:center;gap:14px;padding:12px 20px;border-top:1px solid var(--workspace-line,#e5ddd1)}
+.duck-rank-labels{font-size:12px;font-weight:700;color:var(--workspace-muted,#75675e);background:#f7f2e9}
+.duck-rank-row>:last-child{text-align:right}
+.duck-rank-row.is-me{background:#f9edf0}
+.duck-rank-number{display:grid;place-items:center;justify-self:start;min-width:32px;height:32px;border-radius:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.duck-rank-number.is-top{background:#f4e6ce;color:#815b24}
+.duck-rank-person{display:flex;align-items:center;gap:10px;min-width:0}
+.duck-rank-person strong{min-width:0;overflow-wrap:anywhere}
+.duck-rank-person small{font-weight:500;color:var(--workspace-muted,#75675e)}
+.duck-rank-avatar{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:#f5e8ea;color:#801832;font-size:12px;font-weight:800}
+.duck-rank-xp{font-variant-numeric:tabular-nums;color:#801832;overflow-wrap:anywhere}
+.duck-rank-empty{text-align:center;padding:26px 18px}
+@media(max-width:600px){
+ .duck-workspace .container .duck-rank-board{gap:12px}
+ .duck-rank-self{padding:12px 6px;gap:0}
+ .duck-rank-self>div{padding:4px 8px}
+ .duck-rank-self .duck-caption{font-size:10px;line-height:1.4}
+ .duck-rank-self h2{font-size:20px}
+ .duck-rank-row{grid-template-columns:35px minmax(0,1fr) 68px;gap:8px;padding:11px 12px}
+ .duck-rank-list-head{padding:14px 12px}
+ .duck-rank-avatar{flex-basis:30px;height:30px}
+ .duck-rank-person{gap:6px;font-size:13px}
+ .duck-rank-period .btn{min-height:40px}
+}

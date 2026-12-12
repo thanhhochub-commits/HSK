@@ -3,7 +3,8 @@
   "source": {
     "title": "顶石中文.pdf",
     "id": "1bS1K63N3CGfN-LbC-pi-ri94rrtGOWnm",
-    "section": "重点句型与词汇"
+    "section": "重点句型与词汇",
+    "headingCount": 199
   },
   "status": "NOT_FINAL",
   "limitations": [
@@ -165,6 +166,21 @@
       "status": "source-index-extracted-not-fully-reviewed",
       "items": [
         {
+          "number": 1,
+          "title": "（以）……居多",
+          "verifiedPdfPage": 51
+        },
+        {
+          "number": 2,
+          "title": "纵然……，也……",
+          "verifiedPdfPage": 51
+        },
+        {
+          "number": 3,
+          "title": "……固然……，可（是）/（但）是……",
+          "verifiedPdfPage": 51
+        },
+        {
           "number": 4,
           "title": "……不复……"
         },
@@ -185,12 +201,10 @@
           "title": "……，这样一来，……"
         }
       ],
-      "missingNumbers": [
-        1,
-        2,
-        3
-      ],
-      "notes": []
+      "missingNumbers": [],
+      "notes": [
+        "Missing headings recovered from original page image."
+      ]
     },
     {
       "id": "book-79-5",
@@ -292,6 +306,11 @@
       "status": "source-index-extracted-not-fully-reviewed",
       "items": [
         {
+          "number": 1,
+          "title": "就……+V",
+          "verifiedPdfPage": 93
+        },
+        {
           "number": 2,
           "title": "简单一句话，……"
         },
@@ -320,10 +339,10 @@
           "title": "……取决于……"
         }
       ],
-      "missingNumbers": [
-        1
-      ],
-      "notes": []
+      "missingNumbers": [],
+      "notes": [
+        "Missing headings recovered from original page image."
+      ]
     },
     {
       "id": "book-79-8",
@@ -657,7 +676,9 @@
       "missingNumbers": [
         4
       ],
-      "notes": []
+      "notes": [
+        "Item 4 not recoverable: page image read for PDF pages 205–209 returned unavailable. Do not infer content."
+      ]
     },
     {
       "id": "book-79-16",

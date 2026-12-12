@@ -733,16 +733,22 @@ function duckLessonCoverageText(u){return u?.sourceStatus==="supplement"?"Từ t
 function duckLessonCoverage(l,u){return "";}
 /* V24: display enrichment in the existing lesson grammar stage, without changing grading or stored progress. */
 function duckRoadmapGrammarHtml(l,u){
- const rows=Array.isArray(u.grammar)?u.grammar:[],api=window.HSK_ROADMAP_GRAMMAR_V24;
+ const rows=Array.isArray(u.grammar)?u.grammar:[],api=window.HSK_ROADMAP_GRAMMAR_V24,compact=window.HSK_GRAMMAR_V25?.compact;
  if(!rows.length)return '<h2>Ngữ pháp trọng tâm</h2><p class="hint-text">Bài này chưa có cấu trúc ngữ pháp được biên soạn.</p>';
- const resolved=rows.map(g=>({g,p:api?.resolve(l,g)||null}));
- const count=resolved.reduce((n,x)=>n+(x.p?.examples.length||0),0);
+ const seen=new Set(),resolved=[];
+ for(const g of rows){
+  const p=api?.resolve(l,g)||null;
+  // Do not collapse different senses of a pattern merely because they look alike.
+  const k=duckGrammarKey(p?.title||g[0])+"|"+String(p?.rule||g[1]).trim();
+  if(seen.has(k))continue;seen.add(k);
+  const samples=compact?compact(p?.examples||(g[2]&&g[3]?[[g[2],g[3]]]:[])):(p?.examples||[]).slice(0,2);
+  resolved.push({g,p,samples});
+ }
+ const count=resolved.reduce((n,x)=>n+x.samples.length,0);
  const title=resolved.every(x=>x.p&&x.p.kind!=="grammar")?"Kiến thức giao tiếp và phát âm":"Ngữ pháp trọng tâm";
- return '<section class="duck-roadmap-grammar"><div class="duck-roadmap-grammar-heading"><div><h2>'+title+'</h2><p class="hint-text">'+rows.length+' mục kiến thức · '+count+' ví dụ bổ trợ song ngữ</p></div><span class="study-pill">'+esc(hskVocabLabel(l.level))+'</span></div><p class="hint-text">Ví dụ do HSK Duck bổ sung theo từng mục của bài; không phải trích nguyên văn giáo trình.</p>'+resolved.map(({g,p},i)=>{
+ return '<section class="duck-roadmap-grammar"><div class="duck-roadmap-grammar-heading"><div><h2>'+title+'</h2><p class="hint-text">'+resolved.length+' mục kiến thức · '+count+' ví dụ song ngữ</p></div><span class="study-pill">'+esc(hskVocabLabel(l.level))+'</span></div>'+resolved.map(({g,p,samples},i)=>{
  const kind=p?.kind==="pronunciation"?"PHÁT ÂM":p?.kind==="communication"?"GIAO TIẾP":"NGỮ PHÁP";
- const note=p?.source==="library"&&p.referenceLevel!==l.level?(p.referenceLevel<l.level?"Ôn lại cấu trúc nền tảng":"Cấu trúc mở rộng theo chủ điểm")+" · Thư viện "+hskVocabLabel(p.referenceLevel):"";
- const samples=p?.examples||[];
- return '<article class="duck-linked-line duck-roadmap-grammar-point"><div class="duck-roadmap-grammar-point-head"><span class="duck-caption">'+kind+' · '+String(i+1).padStart(2,"0")+'</span><span class="hint-text">'+samples.length+' ví dụ bổ trợ</span></div><h3 lang="zh-CN">'+esc(g[0])+'</h3><p><b>Cách dùng trong bài:</b> '+esc(g[1])+'</p>'+(p?.rule&&p.rule!==g[1]?'<p><b>Giải thích thêm:</b> '+esc(p.rule)+'</p>':"")+(note?'<p class="hint-text">'+esc(note)+'</p>':"")+(g[2]&&g[3]?'<div class="duck-roadmap-original"><span class="duck-caption">VÍ DỤ ĐANG CÓ TRONG BÀI</span><strong lang="zh-CN">'+esc(g[2])+'</strong><small>'+esc(g[3])+'</small></div>':"")+(samples.length?'<h4>Ví dụ luyện tập ('+samples.length+')</h4><div class="duck-roadmap-example-list">'+samples.map((e,j)=>'<div class="duck-grammar-example duck-grammar-numbered"><span class="duck-grammar-example-no">'+String(j+1).padStart(2,"0")+'</span><div><strong lang="zh-CN">'+esc(e[0])+'</strong><small>'+esc(e[1])+'</small></div>'+(p.kind==="pronunciation"?"":button("Nghe","duckGrammarSpeak",'data-sentence="'+esc(e[0])+'" aria-label="Nghe ví dụ '+(j+1)+'"',"secondary sm"))+'</div>').join("")+'</div>':'<p class="hint-text">Chưa có đủ ví dụ được đối chiếu với mục này. Giữ nguyên câu mẫu hiện có.</p>')+'</article>';
+ return '<article class="duck-linked-line duck-roadmap-grammar-point"><div class="duck-roadmap-grammar-point-head"><span class="duck-caption">'+kind+' · '+String(i+1).padStart(2,"0")+'</span><span class="hint-text">'+samples.length+' ví dụ</span></div><h3 lang="zh-CN">'+esc(g[0])+'</h3><p><b>Cách dùng:</b> '+esc(p?.rule||g[1])+'</p>'+(samples.length?'<div class="duck-roadmap-example-list">'+samples.map((e,j)=>'<div class="duck-grammar-example duck-grammar-numbered"><span class="duck-grammar-example-no">'+String(j+1).padStart(2,"0")+'</span><div><strong lang="zh-CN">'+esc(e[0])+'</strong><small>'+esc(e[1])+'</small></div>'+(p?.kind==="pronunciation"?"":button("Nghe","duckGrammarSpeak",'data-sentence="'+esc(e[0])+'" aria-label="Nghe ví dụ '+(j+1)+'"',"secondary sm"))+'</div>').join("")+'</div>':'<p class="hint-text">Chưa có ví dụ đã đối chiếu.</p>')+'</article>';
  }).join("")+'</section>';
 }
 function duckLinkedStageContent(l,selected){var u=duckLinked(l.id),p=duckLinkedPack(l.id);
@@ -1313,7 +1319,7 @@ function listenPage(){
 }
 /* V22: standalone grammar library. No chapter routes, shared stage flags or roadmap level changes. */
 var duckGrammarFilter="",duckGrammarAnswers={};
-function duckGrammarLevel(){return hskUILevel(state.settings.grammarLevelV22??state.level);}
+function duckGrammarLevel(){const old=new URLSearchParams(location.hash.split("?")[1]||"").get("point"),target=old&&window.HSK_GRAMMAR_V25?.lookup(old);return hskUILevel(target?.level??state.settings.grammarLevelV22??state.level);}
 function duckGrammarKey(t){return String(t||"").normalize("NFKC").trim().replace(/\s+/g,"").replace(/\.{2,}|…+/g,"…");}
 function duckGrammarID(level,title){return String(hskVocabLevel(level))+":"+duckGrammarKey(title);}
 function duckGrammarLegacyCatalog(level){
@@ -1333,9 +1339,9 @@ function duckGrammarLegacyCatalog(level){
  return [...map.values()];
 }
 function duckGrammarCatalog(level){
- const band=hskVocabLevel(level),source=window.HSK_GRAMMAR_V23;
+ const band=hskVocabLevel(level),source=window.HSK_GRAMMAR_V25?.points;
  if(!Array.isArray(source))return [];
- return source.filter(p=>p.level===band).map(p=>({id:duckGrammarID(level,p.title),title:p.title,level:band,rules:[p.rule],examples:p.examples,quizzes:[],legacy:[],aliases:(p.aliases||[]).map(t=>duckGrammarID(level,t))}));
+ return source.filter(p=>p.level===band).map(p=>({id:duckGrammarID(level,p.title),title:p.title,level:band,rules:[p.rule],examples:p.examples,quizzes:[],legacy:[],aliases:p.oldIds.filter(id=>id!==duckGrammarID(level,p.title))}));
 }
 function duckGrammarDone(p){const store=state.settings.grammarMasteryV22||{};return !!store[p.id]||(p.aliases||[]).some(id=>!!store[id]);}
 function duckGrammarArchive(level,all){const covered=new Set(all.flatMap(p=>[p.id,...(p.aliases||[])]));const items=duckGrammarLegacyCatalog(level).filter(p=>!covered.has(p.id));if(!items.length)return "";return '<details class="panel duck-grammar-archive"><summary>Tài liệu tham khảo cũ ('+items.length+' mục)</summary><p class="hint-text">Các mục phát âm, cách nói hoặc mẫu cũ chưa được chuẩn hóa đủ 10 ví dụ. Giữ nguyên để tham khảo, không tính vào tổng số cấu trúc mới.</p>'+items.map(p=>'<div class="duck-grammar-archive-item"><strong>'+esc(p.title)+'</strong>'+p.rules.map(t=>'<p>'+esc(t)+'</p>').join("")+p.examples.map(e=>'<p lang="zh-CN">'+esc(e[0])+'</p><small>'+esc(e[1])+'</small>').join("")+'</div>').join("")+'</details>';}
@@ -1345,15 +1351,15 @@ function duckGrammarQuestion(p,all){
  const right=p.rules[0],wrong=[...new Set(all.filter(x=>x.id!==p.id).flatMap(x=>x.rules.slice(0,1)))].filter(x=>x!==right).slice(0,3);
  if(!wrong.length)return null;const opts=wrong.slice(),a=[...p.id].reduce((n,c)=>n+c.codePointAt(0),0)%(opts.length+1);opts.splice(a,0,right);return {q:"Chọn cách dùng phù hợp với cấu trúc "+p.title,opts,a};
 }
-function duckGrammarSelected(){const id=new URLSearchParams(location.hash.split("?")[1]||"").get("point");return duckGrammarCatalog(duckGrammarLevel()).find(p=>p.id===id||p.aliases?.includes(id));}
+function duckGrammarSelected(){const id=new URLSearchParams(location.hash.split("?")[1]||"").get("point");const target=id&&window.HSK_GRAMMAR_V25?.lookup(id);return target?duckGrammarCatalog(target.level).find(p=>p.id===duckGrammarID(target.level,target.title)):null;}
 function duckGrammarSearchText(p){return hskSearchNormalize([p.title,...p.rules,...p.examples.flat()].join(" "));}
-function duckGrammarCards(all){const q=hskSearchNormalize(duckGrammarFilter),items=all.filter(p=>!q||duckGrammarSearchText(p).includes(q));return '<div class="duck-grammar-count">'+items.length+' / '+all.length+' cấu trúc</div><div class="duck-grammar-grid">'+items.map(p=>'<article class="panel duck-grammar-card"><div class="duck-grammar-card-top"><span class="duck-caption">'+esc(hskVocabLabel(p.level))+' · '+p.examples.length+' ví dụ</span><span class="duck-grammar-mark">'+(duckGrammarDone(p)?"Đã luyện":"")+'</span></div><h2 lang="zh-CN">'+esc(p.title)+'</h2><p>'+esc(p.rules[0])+'</p>'+(p.examples[0]?'<div class="duck-grammar-example"><strong lang="zh-CN">'+esc(p.examples[0][0])+'</strong><small>'+esc(p.examples[0][1])+'</small></div>':"")+'<div class="duck-grammar-card-actions">'+button(duckGrammarDone(p)?"Ôn lại":"Học cấu trúc","duckGrammarPoint",'data-point="'+esc(p.id)+'"',"secondary")+'</div></article>').join("")+'</div>'+(!items.length?'<p class="hint-text">Không tìm thấy cấu trúc phù hợp.</p>':"");}
+function duckGrammarCards(all){const q=hskSearchNormalize(duckGrammarFilter),items=all.filter(p=>!q||duckGrammarSearchText(p).includes(q));return '<div class="duck-grammar-count">'+items.length+' / '+all.length+' cấu trúc</div><div class="duck-grammar-grid">'+items.map(p=>'<article class="panel duck-grammar-card"><div class="duck-grammar-card-top"><span class="duck-caption">'+esc(hskVocabLabel(p.level))+' · '+p.examples.length+' ví dụ</span><span class="duck-grammar-mark">'+(duckGrammarDone(p)?"Đã luyện":"")+'</span></div><h2 lang="zh-CN">'+esc(p.title)+'</h2><p>'+esc(p.rules[0])+'</p>'+'<div class="duck-grammar-card-actions">'+button(duckGrammarDone(p)?"Ôn lại":"Học cấu trúc","duckGrammarPoint",'data-point="'+esc(p.id)+'"',"secondary")+'</div></article>').join("")+'</div>'+(!items.length?'<p class="hint-text">Không tìm thấy cấu trúc phù hợp.</p>':"");}
 function grammarPage(){
  const level=duckGrammarLevel(),all=duckGrammarCatalog(level),p=duckGrammarSelected(),done=all.filter(duckGrammarDone).length;
  const tabs=[1,2,3,4,5,6,7].map(n=>button(hskVocabLabel(n),"duckGrammarLevel",'data-id="'+n+'" aria-pressed="'+(n===level)+'"',n===level?"sm":"secondary sm")).join("");
- const top=head("Ngữ pháp tiếng Trung","Học cấu trúc theo cấp độ HSK, với 10 ví dụ song ngữ cho mỗi cấu trúc.")+'<nav class="duck-v730-levels duck-grammar-levels" aria-label="Chọn cấp độ ngữ pháp">'+tabs+'</nav>';
+ const top=head("Ngữ pháp tiếng Trung","Tra cứu theo cấp độ HSK. Mỗi cấu trúc có 2 ví dụ song ngữ ngắn gọn.")+'<nav class="duck-v730-levels duck-grammar-levels" aria-label="Chọn cấp độ ngữ pháp">'+tabs+'</nav>';
  if(p){const quiz=duckGrammarQuestion(p,all),answer=duckGrammarAnswers[p.id],answered=Number.isInteger(answer),pos=all.indexOf(p),next=all[pos+1],prev=all[pos-1];return '<div class="duck-grammar-library">'+top+'<div class="duck-grammar-detail-nav">'+button("← Tất cả cấu trúc","duckGrammarBack","","secondary sm")+'<span>'+esc(hskVocabLabel(level))+' · '+(pos+1)+' / '+all.length+'</span></div><section class="panel duck-grammar-detail"><span class="duck-caption">CẤU TRÚC NGỮ PHÁP</span><h2 lang="zh-CN">'+esc(p.title)+'</h2><h3>Cách dùng</h3>'+p.rules.map(t=>'<p>'+esc(t)+'</p>').join("")+(p.examples.length?'<h3>Ví dụ minh họa ('+p.examples.length+')</h3>'+p.examples.map((e,i)=>'<div class="duck-grammar-example duck-grammar-numbered"><span class="duck-grammar-example-no">'+String(i+1).padStart(2,"0")+'</span><div><strong lang="zh-CN">'+esc(e[0])+'</strong><small>'+esc(e[1])+'</small></div>'+button("Nghe","duckGrammarSpeak",'data-sentence="'+esc(e[0])+'" aria-label="Nghe ví dụ '+(i+1)+'"',"secondary sm")+'</div>').join(""):"")+'</section>'+(quiz?'<section class="panel duck-grammar-detail"><h3>Luyện tập</h3><p>'+esc(quiz.q)+'</p><div class="quiz-answers">'+quiz.opts.map((o,i)=>'<button class="answer '+(answered?(i===quiz.a?"correct":i===answer?"wrong":""):"")+'" data-action="duckGrammarAnswer" data-id="'+i+'" '+(answered?"disabled":"")+'>'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join("")+'</div>'+(answered?'<div class="feedback '+(answer===quiz.a?"":"error")+'"><strong>'+(answer===quiz.a?"Chính xác!":"Chưa đúng.")+'</strong><p>'+esc(quiz.opts[quiz.a])+'</p><p>'+esc(p.rules[0])+'</p></div>'+button("Làm lại","duckGrammarRetry","","secondary sm"):"")+'</section>':"")+'<div class="duck-grammar-detail-nav">'+(prev?button("← Cấu trúc trước","duckGrammarPoint",'data-point="'+esc(prev.id)+'"',"secondary"):"")+(next?button("Cấu trúc tiếp theo →","duckGrammarPoint",'data-point="'+esc(next.id)+'"',""):"")+'</div></div>';}
- return '<div class="duck-grammar-library">'+top+'<section class="panel duck-grammar-summary"><div><span class="duck-caption">THƯ VIỆN NGỮ PHÁP</span><h2>'+esc(hskVocabLabel(level))+'</h2><p>'+done+' / '+all.length+' cấu trúc đã luyện</p><p class="hint-text">'+all.reduce((n,p)=>n+p.examples.length,0)+' ví dụ song ngữ</p>'+duckMeter(done,all.length)+'</div><div><label for="duckGrammarSearch">Tìm cấu trúc hoặc cách dùng</label><input class="field" id="duckGrammarSearch" placeholder="Ví dụ: 是, 因为, câu hỏi..." value="'+esc(duckGrammarFilter)+'"></div></section><div id="duckGrammarCards">'+(all.length?duckGrammarCards(all):'<p class="hint-text">Chưa tải được thư viện ngữ pháp. Hãy tải lại trang.</p>')+'</div><p class="hint-text">Phân cấp phục vụ học tập, không phải danh mục ngữ pháp HSK chính thức đã được chứng nhận.</p>'+duckGrammarArchive(level,all)+'</div>';
+ return '<div class="duck-grammar-library">'+top+'<section class="panel duck-grammar-summary"><div><span class="duck-caption">THƯ VIỆN NGỮ PHÁP</span><h2>'+esc(hskVocabLabel(level))+'</h2><p>'+done+' / '+all.length+' cấu trúc đã luyện</p><p class="hint-text">'+all.reduce((n,p)=>n+p.examples.length,0)+' ví dụ song ngữ</p>'+duckMeter(done,all.length)+'</div><div><label for="duckGrammarSearch">Tìm cấu trúc hoặc cách dùng</label><input class="field" id="duckGrammarSearch" placeholder="Ví dụ: 是, 因为, câu hỏi..." value="'+esc(duckGrammarFilter)+'"></div></section><div id="duckGrammarCards">'+(all.length?duckGrammarCards(all):'<p class="hint-text">Chưa tải được thư viện ngữ pháp. Hãy tải lại trang.</p>')+'</div><p class="hint-text">Phân cấp phục vụ học tập, không phải danh mục ngữ pháp HSK chính thức đã được chứng nhận.</p>'+'</div>';
 }
 function grammarQuizPage(){return grammarPage();}
 function examData(){return window.HSKFixedExamData||{books:[],collection:[]};}
@@ -1849,7 +1855,7 @@ case "duckLinkedDictation":{var u=duckLinked(el.dataset.book),input=document.get
 case "duckGrammarOpen":go("grammar");break;
 case "duckGrammarLevel":if(id>=1&&id<=7){state.settings.grammarLevelV22=id;duckGrammarFilter="";save();go("grammar");}break;
 case "duckGrammarPoint":{const p=duckGrammarCatalog(duckGrammarLevel()).find(x=>x.id===el.dataset.point);if(p){delete duckGrammarAnswers[p.id];go("grammar?point="+encodeURIComponent(p.id));}break;}
-case "duckGrammarBack":go("grammar");break;
+case "duckGrammarBack":state.settings.grammarLevelV22=duckGrammarLevel();save();go("grammar");break;
 case "duckGrammarSpeak":if(el.dataset.sentence)say(el.dataset.sentence);break;
 case "duckGrammarRetry":{const p=duckGrammarSelected();if(p){delete duckGrammarAnswers[p.id];render();}break;}
 case "duckGrammarAnswer":{const p=duckGrammarSelected(),q=p&&duckGrammarQuestion(p,duckGrammarCatalog(duckGrammarLevel()));if(!q||!Number.isInteger(id)||id<0||id>=q.opts.length||Number.isInteger(duckGrammarAnswers[p.id]))break;duckGrammarAnswers[p.id]=id;if(id===q.a&&!duckGrammarDone(p)){const store=state.settings.grammarMasteryV22||(state.settings.grammarMasteryV22={});store[p.id]=true;earn(10,"quizzes");}save();render();break;}

@@ -1153,6 +1153,7 @@ function duckLessonChoices(p,w){
 }
 function duckLessonComplete(p,mode,d){
  const label=mode==="flash"?"Flashcard":duckLessonModes().find(m=>m[0]===mode)[1];
+ if(duckLessonRoom?.stage==="practice"&&(mode==="quiz"||mode==="type"))return '<section class="duck-lesson-challenge duck-lesson-complete"><span class="duck-lesson-complete-icon">'+ic("check")+'</span><h2>Hoàn thành '+esc(label)+'</h2><p>'+d.done+' / '+d.total+' từ trong lượt này</p><div class="duck-lesson-complete-actions">'+button("Ôn lại","duckApplyRestart","","secondary")+button("Bài tập ngữ cảnh →","duckApplyMode",'data-mode="context"',"")+'</div></section>';
  const next=([["flash","Flashcard"],...duckPracticeModes()]).find(m=>m[0]!==mode&&(m[0]==="flash"?duckFlashPassed(p).length<p.words.length:duckPracticeIds(p,m[0]).length<p.words.length));
  return '<section class="duck-lesson-challenge duck-lesson-complete"><span class="duck-lesson-complete-icon">'+ic("check")+'</span><h2>'+(!d.total?"Không có từ phù hợp":"Hoàn thành "+esc(label))+'</h2><p>'+d.done+' / '+d.total+' từ trong lượt này</p><div class="duck-lesson-complete-actions">'+(next&&!duckVocabReady(p)?button("Học tiếp · "+next[1],"duckLessonMode",'data-mode="'+next[0]+'"',""):duckVocabReady(p)?button("Tiếp tục bài học","duckResume",'data-book="'+esc(p.bookId)+'"',""):"")+button(mode==="flash"?"Học thêm / đổi lượt":"Ôn lại chế độ này","duckLessonRestart","","secondary")+'</div></section>';
 }
@@ -1176,6 +1177,35 @@ function duckLessonVocabulary(p){
  const w=mode==="flash"?duckPackWord(p,d.queue[0]):null;
  const tools='<div class="duck-lesson-tools">'+duckLessonModePicker(mode)+(mode==="flash"?button(ic("headphones")+'<span>'+(duckFlashHands?"Dừng nghe":"Nghe rảnh tay")+'</span>',"duckFlashHands",'aria-pressed="'+duckFlashHands+'"',"secondary")+(w&&flashExampleV714(w)?.en&&!flashExampleV714(w)?.vi&&!flashExampleTranslationsV717.has(flashExampleV714(w)?.cn)?button("Dịch ví dụ","flashTranslateExample","","secondary"):"")+button(ic("settings"),"duckFlashSetup",'aria-label="Thiết lập"',"secondary duck-lesson-settings"):"")+'</div>';
  return {tools,content:'<div class="duck-focus-progress"><span>'+(mode==="flash"?"Đã nhớ":"Đã đúng")+'</span>'+duckMeter(d.done,d.total)+'<strong>'+d.done+' / '+d.total+'</strong></div>'+(mode==="flash"?duckLessonFlashPanel(p):duckLessonPracticePanel(p,d))};
+}
+/* V18: inline application activities, sharing the existing vocabulary and assessment state. */
+function duckApplyModes(){return [["quiz","Trắc nghiệm","clipboard","Củng cố nhận diện từ"],["type","Gõ chữ Hán","pen","Nhớ cách viết chữ"],["match","Ghép cặp","layers","Kết nối từ và nghĩa"],["context","Bài tập ngữ cảnh","book","Sử dụng từ trong câu"]];}
+function duckApplyCapture(){if(duckPractice?.mode==="type"&&!duckPractice.feedback){const input=document.getElementById("duckPracticeInput");if(input)duckPractice.typed=input.value;}duckLessonCapture();}
+function duckApplyActivate(p,mode){
+ const room=duckLessonEnsure(p);
+ if(!duckApplyModes().some(x=>x[0]===mode))return false;
+ room.applyMode=mode;
+ duckPractice=mode==="quiz"||mode==="type"?(room.practices[mode]||(room.practices[mode]=duckLessonPractice(p,mode))):null;
+ return true;
+}
+function duckApplyOpen(p,mode){
+ if(!p?.bookId||duckLessonRoom?.stage!=="practice"||duckLessonRoom.applyMode===mode)return;
+ duckApplyCapture();duckStopHands();duckListenStop();
+ if(duckApplyActivate(p,mode)){render();document.querySelector('.duck-apply-choices [aria-pressed="true"]')?.focus({preventScroll:true});}
+}
+function duckApplyPanel(l,p){
+ const room=duckLessonEnsure(p),mode=room.applyMode||"quiz";
+ duckApplyActivate(p,mode);
+ const completed=duckLinkedStages(l)[4],contextDone=duckLinkedProgress(l.id).contextV8===true,qs=duckV8StageQuestions(l,"context");
+ const status=k=>{if(k==="quiz"||k==="type"){const n=p.words.filter(w=>duckPracticeIds(p,k).includes(w.id)).length;return n+"/"+p.words.length+" từ đúng";}if(k==="match")return (room.match?.matched.length||0)+"/"+Math.min(6,p.words.length)+" cặp";return qs.length?(contextDone?"Đã đạt":qs.length+" câu hỏi"):"Chưa có câu hỏi";};
+ const choices='<div class="duck-apply-choices" role="group" aria-label="Hoạt động vận dụng">'+duckApplyModes().map(([k,label,icon,desc])=>'<button type="button" class="duck-apply-choice '+(mode===k?"is-current":"")+'" data-action="duckApplyMode" data-mode="'+k+'" aria-pressed="'+(mode===k)+'"><span class="duck-apply-icon">'+ic(icon)+'</span><span class="duck-apply-choice-text"><strong>'+label+'</strong><small>'+desc+'</small><span class="duck-apply-count">'+status(k)+'</span></span></button>').join("")+'</div>';
+ let content="";
+ if(mode==="quiz"||mode==="type"){
+ const d=duckPractice;
+ content='<div class="duck-apply-progress"><strong>'+duckApplyModes().find(m=>m[0]===mode)[1]+'</strong>'+duckMeter(d.done,d.total)+'<span>'+d.done+' / '+d.total+' từ</span></div>'+duckLessonPracticePanel(p,d);
+ }else if(mode==="match")content=duckLessonMatchPanel(p);
+ else content=duckV8QuizHtml(l,"context")+duckWritingPractice(l);
+ return '<section class="duck-lesson-challenge duck-lesson-stage-content duck-apply-workspace"><div class="duck-apply-heading"><div><span class="duck-caption">PHẦN 05 / 06</span><h2>Luyện tập và vận dụng</h2><p>Củng cố kiến thức đã học qua các hoạt động thực hành.</p></div><span class="duck-apply-status '+(completed?"is-done":"")+'">'+(completed?"Đã hoàn thành":"Đang học")+'</span></div>'+choices+'<div class="duck-apply-content">'+content+'</div></section>';
 }
 function duckLessonMatchPanel(p){
  const room=duckLessonRoom;if(!room.match){const pool=p.words.slice(0,6),cards=pool.flatMap(w=>[{id:w.id,text:w.h,side:"h"},{id:w.id,text:w.v,side:"v"}]);for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}room.match={cards,selected:[],matched:[],moves:0,message:"Chọn một chữ Hán và nghĩa tương ứng."};}
@@ -1207,7 +1237,7 @@ function duckLessonStageOpen(p,stage){
  if(!p?.bookId||!duckLessonStageList().some(x=>x[0]===stage))return;
  if(!duckSession||duckSession.key!==p.key||urlPage()!=="flashcards"){duckStart(p,"stage:"+stage);return;}
  const room=duckLessonEnsure(p);if(room.stage===stage||flashIsBusy())return;
- if(room.stage==="flash"&&duckPractice?.mode==="type"&&!duckPractice.feedback){const input=document.getElementById("duckPracticeInput");if(input)duckPractice.typed=input.value;}
+ if((room.stage==="flash"||room.stage==="practice")&&duckPractice?.mode==="type"&&!duckPractice.feedback){const input=document.getElementById("duckPracticeInput");if(input)duckPractice.typed=input.value;}
  duckLessonCapture();duckSpeedPause(duckPractice);duckStopHands();duckListenStop();flashDrag=null;room.stage=stage;duckLessonRememberStage(p,stage);
  if(stage==="flash")duckLessonActivate(p,room.mode);else duckPractice=stage==="speed"?(room.practices.speed||(room.practices.speed=duckLessonPractice(p,"speed"))):null;
  render();window.scrollTo(0,0);
@@ -1225,6 +1255,7 @@ function duckLessonWorkspace(p){
  const room=duckLessonEnsure(p),l=duckBook(p.bookId),stage=room.stage,steps=duckLessonStageList(),i=steps.findIndex(x=>x[0]===stage);
  let v;
  if(stage==="flash")v=duckLessonVocabulary(p);
+ else if(stage==="practice"){v={tools:"",content:duckExtraLoading(l)||duckApplyPanel(l,p)};}
  else if(stage==="speed"){duckPractice=room.practices.speed||(room.practices.speed=duckLessonPractice(p,"speed"));v={tools:"",content:duckSpeedPanel(p,duckPractice)};}
  else v={tools:"",content:'<section class="duck-lesson-challenge duck-lesson-stage-content"><div class="duck-lesson-stage-caption"><span class="duck-caption">PHẦN '+(i+1)+' / 6</span><h2>'+steps[i][1]+'</h2></div>'+(duckExtraLoading(l)||duckLinkedStageContent(l,stage))+'</section>'};
  const footer=stage==="speed"?"":'<div class="duck-lesson-stage-footer">'+(i>0?button("← "+steps[i-1][1],"duckLessonStage",'data-value="'+steps[i-1][0]+'"',"secondary"):button("← Về bài học","duckLessonExit",'data-book="'+esc(p.bookId)+'"',"secondary"))+(i<5?button(steps[i+1][1]+" →","duckLessonStage",'data-value="'+steps[i+1][0]+'"',""):button(duckLinkedStages(l).every(Boolean)?"Hoàn thành · về lộ trình":"Tiếp tục phần chưa đạt","duckResume",'data-book="'+esc(p.bookId)+'"',""))+'</div>';
@@ -1719,7 +1750,7 @@ function nextGrammar(){var next=(grammarIndex+1)%GRAMMAR.length;if(billingGate()
 function match(n){if(!matching||matching.locked||matching.selected.indexOf(n)>=0)return;var c=matching.cards[n];if(matching.matched.indexOf(c.id)>=0)return;matching.selected.push(n);if(matching.selected.length===2){matching.moves++;matching.locked=true;var a=matching.cards[matching.selected[0]],b=matching.cards[matching.selected[1]];if(a.id===b.id){matching.matched.push(a.id);matching.selected=[];matching.locked=false;earn(5);render();if(matching.matched.length===matching.cards.length/2)setTimeout(function(){alert("🦆 Hoàn thành! Bạn đã ghép đúng tất cả các cặp.");},80);}else{render();setTimeout(function(){if(matching){matching.selected=[];matching.locked=false;render();}},650);}}else render();}
 function downloadData(){var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});var link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="hsk-duck-tien-do-"+day()+".json";link.click();setTimeout(function(){URL.revokeObjectURL(link.href);},1000);}
 function importData(file){if(!file)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(reader.result);if(!data||typeof data!=="object"||!Array.isArray(data.learned)||!Array.isArray(data.results))throw Error("Định dạng không hợp lệ");if(!confirm("Nhập bản sao lưu sẽ thay thế tiến độ hiện tại. Tiếp tục?"))return;state=Object.assign({},seed,data);save();go("home");alert("Đã nhập tiến độ thành công.");}catch(e){alert("Không đọc được dữ liệu hợp lệ: "+e.message);}};reader.readAsText(file);}
-document.addEventListener("input",function(e){if(e.target.id==="duckLinkedInput"){var room=e.target.closest(".duck-listen-shared"),l=room&&duckBook(room.dataset.listenBook),item=l&&duckListenItems(l).find(x=>x.id===room.dataset.listenItem);if(item){var old=duckLinkedProgress(l.id).listenDraftV812||{};duckLinkedSave(l.id,{listenDraftV812:Object.assign({},old,{[duckListenKey(item)]:e.target.value})});}return;}if(e.target.dataset.writingBook&&e.target.dataset.writingId){var id=e.target.dataset.writingBook,key=e.target.dataset.writingId,old=duckLinkedProgress(id).writtenV810||{};duckLinkedSave(id,{writtenV810:Object.assign({},old,{[key]:e.target.value})});return;}if(e.target.id==="duckGlobalQuery"){duckSearchResults();return;}if(e.target.id==="duckQuery"){duckQuery=e.target.value;duckPage=0;duckResults();return;}if(e.target.id==="vocabSearch"){vocabSearch=e.target.value;vocabPageIndex=0;renderVocabResults();}});
+document.addEventListener("input",function(e){if(e.target.id==="duckPracticeInput"&&duckPractice?.mode==="type"&&!duckPractice.feedback){duckPractice.typed=e.target.value;return;}if(e.target.id==="duckLinkedInput"){var room=e.target.closest(".duck-listen-shared"),l=room&&duckBook(room.dataset.listenBook),item=l&&duckListenItems(l).find(x=>x.id===room.dataset.listenItem);if(item){var old=duckLinkedProgress(l.id).listenDraftV812||{};duckLinkedSave(l.id,{listenDraftV812:Object.assign({},old,{[duckListenKey(item)]:e.target.value})});}return;}if(e.target.dataset.writingBook&&e.target.dataset.writingId){var id=e.target.dataset.writingBook,key=e.target.dataset.writingId,old=duckLinkedProgress(id).writtenV810||{};duckLinkedSave(id,{writtenV810:Object.assign({},old,{[key]:e.target.value})});return;}if(e.target.id==="duckGlobalQuery"){duckSearchResults();return;}if(e.target.id==="duckQuery"){duckQuery=e.target.value;duckPage=0;duckResults();return;}if(e.target.id==="vocabSearch"){vocabSearch=e.target.value;vocabPageIndex=0;renderVocabResults();}});
 document.addEventListener("change",function(e){if(e.target.closest?.("#duckV8Quiz")&&duckLessonRoom)duckLessonCapture();if(e.target.id==="duckLessonModePicker"){const p=duckSession&&duckPack(duckSession.key);if(p?.bookId){duckLessonOpen(p,e.target.value);if(duckLessonRoom?.mode!==e.target.value)e.target.value=duckLessonRoom.mode;}return;}if(e.target.id==="duckListenRate"){state.settings.listenRateV813=duckListenRate(e.target.value);save();if(duckListenSpeech){var room=e.target.closest(".duck-listen-shared"),l=room&&duckBook(room.dataset.listenBook);duckListenStop();duckListenPlay(l);}return;}if(e.target.id==="duckLevel"){duckFolder=Number(e.target.value);duckPage=0;duckResults();return;}if(e.target.id==="flashMotionV716"){state.settings.flashMotion=e.target.checked;save();return;}if(e.target.id==="vocabLevel"){state.settings.studyScopeV729="library";save();vocabLevel=Number(e.target.value);vocabPageIndex=0;renderVocabResults();}if(e.target.id==="importFile")importData(e.target.files[0]);});
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&!document.getElementById("duckProfileMenu")?.hidden){var menu=document.getElementById("duckProfileMenu");if(menu){menu.hidden=true;document.querySelector(".top-profile")?.setAttribute("aria-expanded","false");}}
@@ -1743,6 +1774,8 @@ case "duckGoal":if(id>=1&&id<=9){duckSession=null;duckPractice=null;courseFlashI
 case "duckResume":{var l=duckBook(el.dataset.book);if(l){var q=new URLSearchParams(location.hash.split("?")[1]||"");if(duckLessonRoom?.key===l.id&&urlPage()==="flashcards"){if(duckLinkedStages(l).every(Boolean)){duckSession=null;duckPractice=null;duckLessonRoom=null;go("roadmap");}else duckLessonStageOpen(duckLinkedPack(l.id),duckResumeStep(l));}else if(duckLinkedPack(l.id))duckLessonStageOpen(duckLinkedPack(l.id),duckLessonResumeTarget(l));else duckBookOpen(l);}break;}
 case "duckSupplementOpen":{var l=duckBook(el.dataset.book);if(l)duckLinkedStep(l.id,duckResumeStep(l));break;}
 case "duckLessonExit":{const l=duckBook(el.dataset.book),step=duckLessonRoom?.stage==="speed"?"flash":duckLessonRoom?.stage||"flash";duckLessonCapture();duckLessonPersistDraft();duckSpeedPause(duckPractice);duckStopHands();duckSession=null;duckPractice=null;duckLessonRoom=null;if(l)duckBookOpen(l);break;}
+case "duckApplyMode":{const p=duckSession&&duckPack(duckSession.key);if(p?.bookId)duckApplyOpen(p,el.dataset.mode);break;}
+case "duckApplyRestart":{const p=duckSession&&duckPack(duckSession.key),room=duckLessonRoom,m=room?.applyMode;if(p?.bookId&&room.stage==="practice"&&(m==="quiz"||m==="type")){room.practices[m]=duckLessonPractice(p,m,true);duckApplyActivate(p,m);render();}break;}
 case "duckLessonMatch":duckLessonMatchPick(id);break;
 case "duckLessonMatchReset":{if(duckLessonRoom){duckLessonCapture();duckLessonRoom.match=null;render();}break;}
 case "duckLessonStage":{const p=duckLinkedPack(el.dataset.book||duckLessonRoom?.key);if(p)duckLessonStageOpen(p,el.dataset.value);break;}

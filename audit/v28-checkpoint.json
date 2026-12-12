@@ -47,10 +47,10 @@
   "questions": 780,
   "errors": [],
   "extraTotal": 663,
-  "extraAuthored": 21,
-  "uniqueExamples": 42,
-  "uniqueReading": 42,
-  "extraRemaining": 642,
+  "extraAuthored": 46,
+  "uniqueExamples": 92,
+  "uniqueReading": 92,
+  "extraRemaining": 617,
   "sourcePatternHeadings": 199,
   "sourceGaps": [
     [
@@ -65,9 +65,35 @@
     "HSK 5 lesson 18 missing from 150-page source",
     "Capstone lesson 15 heading 4 unavailable",
     "full original lesson texts and vocabulary, collocations, idioms, audio and exercises",
-    "642 supplementary lessons still using shared topic models",
+    "617 supplementary lessons still using shared topic models",
     "full integration test exceeded connector call limit; only isolated syntax, data and quiz tests verified",
     "live browser/mobile tests"
   ],
-  "releaseGate": "Do not merge to main until source and content gaps and full browser testing are resolved."
+  "releaseGate": "Do not merge to main until source and content gaps and full browser testing are resolved.",
+  "extraAuthoredByLevel": {
+    "1": 21,
+    "2": 25,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "79": 0
+  },
+  "supplementBatch": {
+    "revision": "V28 HSK 2 batch",
+    "commit": "fc783305424462ea36af96028a159c20b129d43c",
+    "added": 25,
+    "scope": "Original practice, aligned to reconstructed HSK 2 vocabulary pack IDs; not textbook transcription",
+    "checks": [
+      "All 25 expected HSK 2 pack IDs authored",
+      "Each new record has two examples and two reading lines with Vietnamese translations",
+      "Unique IDs and unique Chinese lines in new batch",
+      "Re-read committed file and parsed JSON records"
+    ],
+    "pending": [
+      "Native browser integration",
+      "Per-word and formal proficiency-level verification",
+      "Pinyin and audio verification"
+    ]
+  }
 }

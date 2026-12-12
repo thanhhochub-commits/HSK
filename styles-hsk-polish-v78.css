@@ -1680,3 +1680,22 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  .duck-roadmap-grammar .duck-roadmap-grammar-point{padding:11px}
  .duck-grammar-numbered,.duck-roadmap-example-list .duck-grammar-numbered{padding:9px}
 }
+
+/* V26: separate knowledge disciplines and curriculum references. */
+.duck-curriculum-source{display:grid;gap:5px;padding:13px 15px;margin:0 0 16px;border:1px solid var(--workspace-line,#e5ddd1);border-radius:10px;background:#fbf8f1;min-width:0}
+.duck-curriculum-source strong{font-size:13px;color:var(--workspace-wine,#801832)}
+.duck-curriculum-source span{font-size:13px;line-height:1.6;color:var(--workspace-muted,#75675e);overflow-wrap:anywhere}
+.duck-reviewed-knowledge{gap:20px}
+.duck-knowledge-group{display:grid;gap:10px;min-width:0}
+.duck-knowledge-group>.duck-roadmap-grammar-heading{padding:6px 0;border-bottom:1px solid var(--workspace-line,#e5ddd1)}
+.duck-knowledge-group>.duck-roadmap-grammar-heading h2{font-size:21px;margin:0}
+.duck-reviewed-knowledge .duck-roadmap-grammar-point p{font-size:15px;line-height:1.65}
+.duck-reviewed-knowledge .duck-grammar-numbered strong{font-size:18px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .duck-curriculum-source{padding:10px 11px;margin-bottom:12px}
+ .duck-reviewed-knowledge{gap:15px}
+ .duck-knowledge-group{gap:8px}
+ .duck-knowledge-group>.duck-roadmap-grammar-heading h2{font-size:19px}
+ .duck-reviewed-knowledge .duck-roadmap-grammar-point p{font-size:14px}
+ .duck-reviewed-knowledge .duck-grammar-numbered strong{font-size:17px}
+}

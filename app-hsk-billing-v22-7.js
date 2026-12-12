@@ -606,7 +606,7 @@ function duckExtraLoad(l,auditOnly){
   var assets=new Map(rows),seen=new Set(u.contextLines.map(d=>normalizeHan(d[0]))),examples=[];
   for(var w of u.words){
    var e=assets.get(flashExampleGroupV717(w))?.[w.n],h=String(w.h).replace(/\s/g,"");
-   if(!e||String(e.w).replace(/\s/g,"")!==h||!e.cn||!e.vi||!e.cn.includes(h)||w.flagged||l.id.includes("-review-"))continue;
+   if(!e||String(e.w).replace(/\s/g,"")!==h||!e.cn||!e.vi||!e.cn.includes(h)||w.flagged||l.id.includes("-review-")||e.viStatus==="machine"||e.viStatus==="draft")continue;
    w.lessonExample={cn:e.cn,py:e.py||"",vi:e.vi,src:e.src,viStatus:e.viStatus};var k=normalizeHan(e.cn);
    if(!seen.has(k)){seen.add(k);examples.push([e.cn,e.vi]);}
   }
@@ -639,11 +639,11 @@ function duckExtraAddGrammar(u,examples){
  for(var x of available.slice(0,2))u.grammar.push([x.p[0],x.p[2],x.example[0],x.example[1]]);
 }
 function duckExtraPlan(l,u){
- var base=window.DUCK_V8.plan(u,DUCK_LINKED_LESSONS),pool=duckAllWords().filter(w=>w.level===l.level&&!w.flagged&&w.v&&w.h);
+ var validWords=u.words.filter(w=>!w.flagged&&w.v&&w.h),base=window.DUCK_V8.plan({...u,words:validWords},DUCK_LINKED_LESSONS),pool=duckAllWords().filter(w=>w.level===l.level&&!w.flagged&&w.v&&w.h);
  function q(prompt,answer,wrong,why,kind,seed){var opts=[...new Set(wrong.filter(x=>x&&x!==answer))].slice(0,3);var i=seed%(opts.length+1);opts.splice(i,0,answer);return [prompt,opts,i,why,kind];}
- var meanings=u.words.map((w,i)=>q("Chọn nghĩa của "+w.h,w.v,u.words.filter(x=>x.id!==w.id).map(x=>x.v).concat(pool.slice(w.id%Math.max(1,pool.length),w.id%Math.max(1,pool.length)+20).map(x=>x.v),pool.slice(0,8).map(x=>x.v)),w.h+" · "+w.p+" · "+w.v,"vocab",i+l.n));
+ var meanings=validWords.map((w,i)=>q("Chọn nghĩa của "+w.h+" ("+w.p+")",w.v,validWords.filter(x=>x.id!==w.id&&x.h!==w.h).map(x=>x.v).concat(pool.slice(w.id%Math.max(1,pool.length),w.id%Math.max(1,pool.length)+20).map(x=>x.v),pool.slice(0,8).map(x=>x.v)),w.h+" · "+w.p+" · "+w.v,"vocab",i+l.n));
  var context=base.cloze.slice();
- for(var [i,w] of u.words.entries())if(!context.some(item=>item[1][item[2]]===w.h))context.push(q("Chọn chữ Hán ứng với nghĩa: "+w.v,w.h,u.words.filter(x=>x.id!==w.id).map(x=>x.h).concat(pool.filter(x=>x.v!==w.v).slice(i,i+8).map(x=>x.h)),w.h+" · "+w.p,"vocab",i));
+ for(var [i,w] of validWords.entries())if(!context.some(item=>item[1][item[2]]===w.h))context.push(q("Chọn chữ Hán ứng với nghĩa và âm đọc: "+w.v+" ("+w.p+")",w.h,validWords.filter(x=>x.id!==w.id&&x.v!==w.v).map(x=>x.h).concat(pool.filter(x=>x.v!==w.v).slice(i,i+8).map(x=>x.h)),w.h+" · "+w.p,"vocab",i));
  if(u.curated){const c=u.curated,other=(window.HSK_EXTRA_V27?.data||[]).filter(x=>x.level===l.level&&x.topic!==c.topic&&x.title!==c.title).map(x=>x.rule);base.grammar=[q("Chọn cách dùng đúng của "+c.title,c.rule,other,c.rule+" · "+c.examples[0][0]+" · "+c.examples[0][1],"grammar",l.n)];}var assessment=[...meanings,...context,...base.grammar,...base.read].filter((q,i,a)=>a.findIndex(x=>x[0]===q[0])===i);
  return {...base,cloze:context,assessment};
 }
@@ -754,7 +754,7 @@ function duckWritingPractice(l){
  return '<section class="duck-v810-writing"><h3>Luyện chữ Hán và vận dụng</h3><p class="hint-text">Thực hành viết theo yêu cầu và tự đánh giá bài làm.</p>'+tasks.map(([id,title,prompt])=>'<div class="duck-linked-line"><h3>'+esc(title)+'</h3><p>'+esc(prompt)+'</p><textarea class="field" data-writing-book="'+l.id+'" data-writing-id="'+id+'" aria-label="'+esc(title)+'" rows="3" maxlength="3000">'+esc(saved[id]||"")+'</textarea></div>').join("")+'<small class="hint-text">Tự lưu nội dung khi nhập.</small></section>';
 }
 function duckLessonCoverageText(u){return u?.extra?"Bộ từ mở rộng theo cấp độ HSK":u?.sourceStatus==="supplement"?"Từ trọng tâm bổ trợ · chưa phải danh sách đầy đủ của giáo trình":"Từ vựng trọng tâm";}
-function duckLessonCoverage(l,u){const v=window.HSK_CURRICULUM_V26?.source(l);return '<div class="duck-curriculum-source"><strong>'+(v?.supplementaryReference?"Trọng điểm theo tài liệu nâng cao":v?"Trọng điểm theo giáo trình":l.extra?"Bài bổ trợ theo chủ đề":l.level===79?"Luyện tập nâng cao HSK 7–9":"Bài luyện tập bổ trợ") +'</strong><span>'+(v?.supplementaryReference?"Đối chiếu mẫu câu theo 顶石中文 · Bài "+l.n+". Đây là tài liệu nâng cao bổ trợ HSK 7–9; không phải đề cương thi chính thức.":v?"Đã đối chiếu danh mục kiến thức HSK "+l.level+" · Bài "+l.n+" · trang in "+v.page+". Ví dụ và bài tập được biên soạn riêng.":l.extra&&u.curated?"Luyện tập mở rộng "+hskVocabLabel(l.level)+" · chủ điểm và mẫu câu biên soạn riêng, không phải bài trong giáo trình.":"Nội dung thực hành theo chủ điểm; chưa xác nhận đầy đủ với giáo trình.")+'</span></div>';}
+function duckLessonCoverage(l,u){const v=window.HSK_CURRICULUM_V26?.source(l);return '<div class="duck-curriculum-source"><strong>'+(v?.supplementaryReference?"Trọng điểm theo tài liệu nâng cao":v?"Trọng điểm theo giáo trình":l.extra?"Bài bổ trợ theo chủ đề":l.level===79?"Luyện tập nâng cao HSK 7–9":"Bài luyện tập bổ trợ") +'</strong><span>'+(v?.supplementaryReference?"Đối chiếu mẫu câu theo 顶石中文 · Bài "+l.n+". Đây là tài liệu nâng cao bổ trợ HSK 7–9; không phải đề cương thi chính thức.":v?"Đã đối chiếu danh mục kiến thức HSK "+l.level+" · Bài "+l.n+" · trang in "+v.page+". Ví dụ và bài tập được biên soạn riêng.":l.extra&&u.curated?.id===l.id?"Luyện tập mở rộng "+hskVocabLabel(l.level)+" · chủ điểm và mẫu câu biên soạn riêng, không phải bài trong giáo trình.":l.extra?"Bài mở rộng dùng mẫu chủ điểm chung; nội dung riêng đang được bổ sung.":l.id==="book-5-18"?"Ngữ liệu bổ trợ tự biên soạn theo chủ đề nghệ thuật trừu tượng; chưa đối chiếu phần trang gốc còn thiếu.":"Nội dung thực hành theo chủ điểm; chưa xác nhận đầy đủ với giáo trình.")+'</span></div>';}
 /* V24: display enrichment in the existing lesson grammar stage, without changing grading or stored progress. */
 function duckReviewedKnowledgeHtml(l,points){
  const cats=[["grammar","Ngữ pháp"],["usage","Cách dùng và phân biệt từ"],["discourse","Diễn đạt và tổ chức văn bản"],["pronunciation","Ngữ âm"],["communication","Giao tiếp"],["characters","Chữ Hán"]];
@@ -819,8 +819,8 @@ function duckBookSelfDone(l){return duckBookChecks(l.id).length===duckBookTasks.
 function duckBookLink(id,label){return "";}
 function duckBookOpen(l){if(!l)return;state.settings.studyScopeV729="lesson";state.settings.supplementExplicitV808=false;duckRememberBook(l);duckSession=null;duckPractice=null;courseFlashIds=null;state.level=hskUILevel(l.level);vocabLevel=hskVocabLevel(state.level);save();go("textbook-lesson?id="+l.id);}
 /* V7.30: compact curriculum dashboard and focused chapter workspace. */
-function duckSourceLabel(u){return !u?"Chưa có bài tương tác":window.HSK_CURRICULUM_V26?.lessons[u.id]?"Trọng điểm theo giáo trình":"Luyện tập bổ trợ";}
-function duckSourceNote(u){return window.HSK_CURRICULUM_V26?.lessons[u?.id]?"Phần kiến thức bám mục lục giáo trình; ví dụ và bài tập được biên soạn riêng.":"Củng cố theo chủ điểm; nội dung tương tác chưa được đối chiếu đầy đủ với sách.";}
+function duckSourceLabel(u){return !u?"Chưa có bài tương tác":u.id==="book-5-18"?"Luyện tập bổ trợ":window.HSK_CURRICULUM_V26?.lessons[u.id]?"Trọng điểm theo giáo trình":"Luyện tập bổ trợ";}
+function duckSourceNote(u){return u?.id==="book-5-18"?"Kiến thức bổ trợ tự biên soạn, chưa đối chiếu trang gốc.":window.HSK_CURRICULUM_V26?.lessons[u?.id]?"Phần kiến thức bám mục lục giáo trình; ví dụ và bài tập được biên soạn riêng.":"Củng cố theo chủ điểm; nội dung tương tác chưa được đối chiếu đầy đủ với sách.";}
 function duckBookReference(l){return (duckLinkedPack(l.id)?.words.length||0)+" từ";}
 function duckBookSourceLink(l,label){return "";}
 function roadmapPage(){
@@ -1069,11 +1069,11 @@ function flashExampleMarkupV717(w){
  var ex=flashExampleV714(w),group=flashExampleGroupV717(w);
  if(!ex){var msg=group&&flashExampleFailuresV717.has(group)?"Không tải được câu mẫu. Chuyển thẻ hoặc tải lại trang để thử lại.":group&&!flashExampleFilesV717.has(group)?"Đang tải câu mẫu…":"Từ này đang chờ bổ sung ví dụ đúng nghĩa.";
  return '<small>CÂU VÍ DỤ</small><p class="hint-text">'+esc(msg)+'</p>';}
- var cached=flashExampleTranslationsV717.get(ex.cn),vi=ex.vi||cached;
+ var cached=flashExampleTranslationsV717.get(ex.cn),unreviewed=ex.viStatus==="machine"||ex.viStatus==="draft"||!!cached,vi=unreviewed?null:ex.vi;
  return '<small>CÂU VÍ DỤ</small><p class="example-line" lang="zh-CN">'+esc(ex.cn)+'</p>'
  +(ex.py?'<div class="flash-v714-example-pinyin">'+esc(ex.py)+'</div>':'')
  +(vi?'<div class="flash-v714-example-vi">'+esc(vi)+'</div>':ex.en?'<div class="flash-v714-example-vi" lang="en">'+esc(ex.en)+'</div>':'')
- +(ex.viStatus==="machine"||cached?'<small>Dịch máy tham khảo · chưa hiệu đính</small>':ex.viStatus==="draft"?'<small>Bản dịch tham khảo</small>':!vi&&ex.en?'<small>Bản dịch tiếng Anh · tiếng Việt đang bổ sung</small>':'')
+ +(unreviewed?'<small>Bản dịch tiếng Việt chưa hiệu đính, không dùng để chấm điểm</small>':!vi&&ex.en?'<small>Bản dịch tiếng Anh · tiếng Việt đang bổ sung</small>':'')
  ;
 }
 function flashExampleRefreshV717(){

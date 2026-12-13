@@ -103,6 +103,20 @@ try {
   assert.match(await page.locator('#duckV8Feedback').innerText(),/Cần ôn lại/);
   await choices.nth(correct).click();await submit.click();
   assert.match(await page.locator('#duckV8Feedback').innerText(),/Kết quả đã được lưu/);
+  // Persist feedback and the functional Continue action, not just its text.
+  await page.locator('[data-action=duckLessonStage][data-value=read]').first().click();
+  await page.locator('.duck-lesson-workspace[data-study-mode=read]').waitFor();
+  await page.locator('[data-action=duckLessonStage][data-value=grammar]').first().click();
+  await page.locator('.duck-lesson-workspace[data-study-mode=grammar]').waitFor();
+  assert.equal(await page.locator('#duckV8Quiz input:checked').count(),1);
+  assert.match(await page.locator('#duckV8Feedback').innerText(),/Kết quả đã được lưu/);
+  const restoredAction=page.locator('#duckV8Feedback [data-action=duckResume]');
+  assert.equal((await restoredAction.innerText()).trim(),'Tiếp tục học');
+  await restoredAction.click();
+  await page.locator('.duck-lesson-workspace[data-study-mode=flash]').waitFor();
+  console.log('CURRICULUM_DRAFT_ACTION_PASS',viewport.width);
+  // Reopen the completed grammar stage so the separate resume regression still exercises its saved value.
+  await page.locator('[data-action=duckLessonStage][data-value=grammar]').first().click();
   await open('textbook-lesson?id='+lesson.id);
   await page.locator('.duck-summary-item[data-value=grammar]').waitFor();
   assert.match(await page.locator('.duck-summary-item[data-value=grammar]').innerText(),/Đã hoàn thành/);

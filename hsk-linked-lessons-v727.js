@@ -2512,8 +2512,8 @@ window.DUCK_LINKED_LESSONS_V727=[
         "Cảm ơn! Trên bàn có máy tính và sách không?"
       ],
       [
-        "有，两本书。",
-        "Có, hai cuốn sách."
+        "有，有电脑，还有两本书。",
+        "Có, có máy tính và hai cuốn sách."
       ]
     ],
     "listen": "没有，你能坐这儿。",

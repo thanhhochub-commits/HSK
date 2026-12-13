@@ -403,7 +403,13 @@ var DUCK_TEXTBOOKS=[{"id":"book-1-1","level":1,"volume":1,"n":1,"page":14,"title
 /* V7.27: explicit chapter-scoped content; no fallback to unrelated vocabulary. */
 var DUCK_LINKED_LESSONS=(window.DUCK_LINKED_LESSONS_V727||[]).concat(window.DUCK_SUPPLEMENT_LESSONS_V729||[]);
 DUCK_LINKED_LESSONS.forEach(l=>{if(!Number.isFinite(l.level))l.level=Number(l.id.split("-")[1]);});
+function duckCurriculumReadingNote(w){
+ const notes={"倒车":"dǎochē: đổi xe giữa đường; dàochē: lùi xe. Ví dụ: 中途需要倒车。 / 请慢慢倒车。","结果":"jiēguǒ: kết trái; jiéguǒ: kết quả. Ví dụ: 果树开始结果了。 / 考试结果出来了。","穿着":"chuānzhuó: trang phục, cách ăn mặc; chuānzhe: đang mặc (着 là trợ từ). Ví dụ: 她的穿着很朴素。 / 她穿着白衬衫。","供养":"gōngyǎng: nuôi dưỡng, phụng dưỡng; gòngyǎng: dâng cúng trong ngữ cảnh tôn giáo. Ví dụ: 他供养年迈的父母。 / 信徒供养佛像。","一行":"yìxíng: đoàn người cùng đi; yìháng: một hàng, một dòng. Ví dụ: 我们一行五人。 / 请写一行字。"};
+ if(Object.prototype.hasOwnProperty.call(notes,w.h))w.lessonReadingNoteV28=notes[w.h];
+ return w;
+}
 if(window.DUCK_V8)window.DUCK_V8.enrich(DUCK_LINKED_LESSONS,HSK_IMPORTED_WORDS);
+DUCK_LINKED_LESSONS.forEach(l=>{l.words=l.words.map(w=>duckCurriculumReadingNote({...w}));});
 var duckV8Plans=new Map();
 function duckV26Fixed(l){return !!(l.extra||window.HSK_CURRICULUM_V26?.get(l)||window.HSK_CURRICULUM_V26?.supplementExamples[l.id]);}
 function duckV26Revision(l){if(l.extra&&duckExtraUnits.get(l.id)?.words.some(w=>w.source==="Hiệu đính trong Lộ trình"))return "v28-reading1";if(["extra-79-verb-70","extra-79-adjective-5"].includes(l.id))return "v28-paired1";if(l.id==="book-5-18")return "v28-source18";if(l.extra&&window.HSK_EXTRA_V27?.get(l.level,l.topic,l.id)?.id===l.id||l.id==="book-5-18"&&window.HSK_CURRICULUM_V26?.get(l)||l.level===5&&l.n<=17&&window.HSK_CURRICULUM_V26?.get(l)||l.level===79&&window.HSK_CURRICULUM_V26?.get(l))return "v28";return l.extra||l.level===4&&l.n<=10||l.level===5&&l.n>=19||l.level===6?"v27":duckV26Fixed(l)?"v26":"v810";}
@@ -663,14 +669,7 @@ for(var _lev of [1,2,3,4,5,6,79]){
    const fixes={"79:2054":["脚踏实地","jiǎotàshídì","Làm việc thiết thực, vững vàng, không viển vông"],"79:3415":["任性","rènxìng","Tùy ý làm theo ý mình; bướng bỉnh, ngang ngạnh"]};
    const fix=fixes[w.level+":"+w.n];
    if(fix&&w.h===fix[0]){copy.identityKeyV28=duckLexKey(w);copy.p=fix[1];copy.v=fix[2];copy.source="Hiệu đính trong Lộ trình";}
-   const notes={
-    "6:278":["倒车","dǎochē: đổi xe giữa đường; dàochē: lùi xe. Ví dụ: 中途需要倒车。 / 请慢慢倒车。"],
-    "6:682":["结果","jiēguǒ: kết trái; jiéguǒ: kết quả. Ví dụ: 果树开始结果了。 / 考试结果出来了。"],
-    "79:621":["穿着","chuānzhuó: trang phục, cách ăn mặc; chuānzhe: đang mặc (着 là trợ từ). Ví dụ: 她的穿着很朴素。 / 她穿着白衬衫。"],
-    "79:1403":["供养","gōngyǎng: nuôi dưỡng, phụng dưỡng; gòngyǎng: dâng cúng trong ngữ cảnh tôn giáo. Ví dụ: 他供养年迈的父母。 / 信徒供养佛像。"],
-    "79:4891":["一行","yìxíng: đoàn người cùng đi; yìháng: một hàng, một dòng. Ví dụ: 我们一行五人。 / 请写一行字。"]
-   };
-   const note=notes[w.level+":"+w.n];if(note&&w.h===note[0])copy.lessonReadingNoteV28=note[1];
+   duckCurriculumReadingNote(copy);
    return copy;
   }),grammar:curated?[[curated.title,curated.rule,...curated.examples[0]]]:[[t[j],t[j+1],t[j+2],t[j+3]]],curated,dialogue,contextLines:dialogue.slice(),questions:[],ready:false});
  });

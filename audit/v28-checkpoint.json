@@ -222,9 +222,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49102830488,
-    "lastVerifiedCommit": "53fe20d0db7ffd146403f179e39427ceef939b39",
-    "lastVerifiedJob": 151044629145,
+    "lastVerifiedRun": 49103697566,
+    "lastVerifiedCommit": "e28d7417693c0f97651bed8a695d70d068f14d5c",
+    "lastVerifiedJob": 151047360817,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -246,7 +246,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "e8f3393b2f1dd78922d8534141ede531c9567dd1"
+      "63b97b77240ba277a453ecae69b1804f79cd4b2e"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -312,7 +312,7 @@
     },
     "expandedCurriculumGate": {
       "status": "PASS structural and repeated-prompt checks; no candidates from current structural diagnostics",
-      "run": 49102830488,
+      "run": 49103697566,
       "lessons": 823,
       "levels": {
         "1": 36,
@@ -468,7 +468,7 @@
       "remaining": "Manual variant and contextual review remains open."
     },
     "contextualLessonBatch": {
-      "status": "Applied, full structural gate passed, targeted assertions pending",
+      "status": "PASS runtime data audit for all five headwords, including 3 actual occurrences of 结果; full browser regression passed on desktop/mobile. Targeted visual interaction test separately pending.",
       "sourceQueueJob": 151007123870,
       "corrected": [
         [
@@ -520,7 +520,29 @@
         "9eb742601c82ad22cfc99cc96ceaca7c361c5678",
         "e8f3393b2f1dd78922d8534141ede531c9567dd1"
       ],
-      "remaining": "Other 140 contextual records and 297 variant records require explicit disposition, plus full language review. Do not label all checked."
+      "remaining": "Other 140 contextual records and 297 variant records require explicit disposition, plus full language review. Do not label all checked.",
+      "verifiedRun": 49103697566,
+      "resultNoteRepair": {
+        "commit": "fab52b531a556f44356a669df40d6bf8d49a0d33",
+        "test": "e28d7417693c0f97651bed8a695d70d068f14d5c",
+        "occurrences": [
+          [
+            "book-3-15",
+            "jiéguǒ"
+          ],
+          [
+            "book-6-23",
+            "jiēguǒ"
+          ],
+          [
+            "extra-4-noun-6",
+            "jiéguǒ"
+          ]
+        ],
+        "targetedUITest": "63b97b77240ba277a453ecae69b1804f79cd4b2e",
+        "targetedUIRun": 49104193462,
+        "status": "Data and full browser smoke PASS; awaiting actual flip interaction gate"
+      }
     }
   },
   "scopeCorrection": {

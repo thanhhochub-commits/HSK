@@ -231,9 +231,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49073044568,
-    "lastVerifiedCommit": "c53fd1a970257bbb8f5009b9374fe135aadf6804",
-    "lastVerifiedJob": 150950766039,
+    "lastVerifiedRun": 49090957163,
+    "lastVerifiedCommit": "d9c8e276aa8806d3d76450381e72b69e475b8844",
+    "lastVerifiedJob": 151007123870,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -255,7 +255,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "403098d4fb15a50db160b4d76ef702142237e293"
+      "bc071cfabf1c41122bd2bba7d61ba8b7dd7f035e"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -263,7 +263,13 @@
       "job": 150989789578,
       "reason": "653 authored vs 654 runtime packs; six raw replacement rows duplicated existing post-group gloss fixes and omitted kind metadata",
       "fixCommit": "403098d4fb15a50db160b4d76ef702142237e293",
-      "verification": "pending"
+      "verification": "Resolved: run 49090948965 passed on fix commit 403098d4fb15a50db160b4d76ef702142237e293; run 49090957163 passed on subsequent checkpoint commit."
+    },
+    "speechWiringGate": {
+      "commit": "bc071cfabf1c41122bd2bba7d61ba8b7dd7f035e",
+      "run": 49092832202,
+      "status": "pending CI",
+      "scope": "Actual grammar example buttons at seven levels and two Chromium viewports using mocked OS speech interface. Checks exact Chinese sentence, zh-CN preference, positive rate, refusal when only Cantonese or English voices are available, warning. Exact 11866 runtime word count also guarded. Does not certify acoustic quality."
     }
   },
   "classification": {
@@ -320,9 +326,9 @@
       "interpretation": "No residual tone mismatch under permissive character/sandhi/neutral dictionary check. 444 variants/contextual readings still require manual review, not automatically certified."
     },
     "latestQueueRun": {
-      "commit": "c12e8fecb91f242efaf40a8b6b238ef7ae9c0f35",
-      "run": 49075128419,
-      "job": 150957266092,
+      "commit": "d9c8e276aa8806d3d76450381e72b69e475b8844",
+      "run": 49090957163,
+      "job": 151007123870,
       "conclusion": "success",
       "complex": 72,
       "variants": 297,

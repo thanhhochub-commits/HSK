@@ -66,8 +66,7 @@
     "Full linguistic audit across all 11866 unique vocabulary records and all lesson sentences",
     "Four contradictory source vocabulary rows quarantined; not part of reported runtime missing=0",
     "608 packs lack additional vetted external example assets; all have original authored examples",
-    "Complete end-to-end exams, SRS beyond queue/undo, actual sound, payments/account online behavior, physical devices and final regression after future changes",
-    "Native HTML for five HSK 7–9 scans not available; advanced rooms intentionally fail closed in V28 until approved."
+    "Curriculum only: full lesson linguistic audit, actual speech output, physical-device verification, and final regression. Standalone exam/account/payment audits are outside scope."
   ],
   "releaseGate": "Draft only. Must complete objective content and integration checks; preserve data; no claim of perfection or production deployment without evidence.",
   "extraAuthoredByLevel": {
@@ -221,75 +220,6 @@
       "driveId": "1bS1K63N3CGfN-LbC-pi-ri94rrtGOWnm",
       "lesson": 15,
       "result": "Reopened readable source section: printed/extracted numbering visibly skips 3 to 5. No missing heading inferred; image verification still required."
-    },
-    "hsk79Exam": {
-      "title": "HSK 7-9 (红色).pdf",
-      "driveId": "1Nj5IjbwTpl9-AueZGSwqxcjxR_TCB3Gh",
-      "sha256": "d0fa82e4baa365716d6d47ee4ef7fe7f33f4cb80c784edaff45945419e17f1cd",
-      "bytes": 228974172,
-      "pages": 212,
-      "targetPageRanges": [
-        [
-          9,
-          35
-        ],
-        [
-          37,
-          63
-        ],
-        [
-          65,
-          90
-        ],
-        [
-          92,
-          118
-        ],
-        [
-          120,
-          146
-        ]
-      ],
-      "targetPages": 134,
-      "pagesWithNativeText": 0,
-      "sourceVerified": true,
-      "status": "Verified exact source, OCR draft completed for every target page; independent line-by-line review pending. Five chart crops visually inspected; four pages manually first-pass transcribed, not independently certified.",
-      "ocrDraft": {
-        "status": "ALL_134_PAGES_OCR_EXTRACTED_NOT_FINAL",
-        "libraryFileId": "libfile_6025e6b90b788191ba2ff8b47ad3a3d3",
-        "filename": "HSK79_COMPLETE_OCR_DRAFT_NOT_FINAL.zip",
-        "sourcePagesExtracted": 134,
-        "visualFirstPassPages": [
-          9,
-          10,
-          15,
-          35
-        ],
-        "lowConfidenceWords": 4917,
-        "chartCrops": 5,
-        "chartSourcePages": [
-          27,
-          55,
-          82,
-          110,
-          138
-        ],
-        "orderDiagramPages": [
-          23,
-          51,
-          78,
-          106,
-          134
-        ],
-        "nativeTablePages": [
-          34,
-          62,
-          89,
-          117,
-          145
-        ],
-        "nextActions": "Materialize private Library checkpoint ZIP, read review-report.json, question-group-review.json and figure-review.json. Compare each draft page against exact authorized Drive scan, correct Chinese and English text, punctuation, question numbers, blanks, order and figures; rebuild table/grid in native HTML. Do not publish draft packs or put in approved.json until all source checks complete. Preserve existing production site and drafts."
-      }
     }
   },
   "contentCorrections": {
@@ -301,9 +231,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49093833410,
-    "lastVerifiedCommit": "6310dbcd6155fb59ba31e9dfb5f8dead425e2bd8",
-    "lastVerifiedJob": 151016165164,
+    "lastVerifiedRun": 49093300594,
+    "lastVerifiedCommit": "5a90ed360a1bd0f22370230f4dcc032a76a3aff4",
+    "lastVerifiedJob": 151014473083,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -324,9 +254,7 @@
       "packsWithoutAdditionalExternalExamples": 608,
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
-    "newerRunsPending": [
-      "56748dba949c707916232b23d0f6076f2686769e"
-    ],
+    "newerRunsPending": [],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
       "run": 49085469777,
@@ -370,39 +298,13 @@
       "verifiedRun": 49093300594
     },
     "flashcardGate": {
-      "status": "PASS on both Chromium viewports",
+      "status": "PASS on both Chromium viewports, lesson-linked",
       "commits": [
         "fd95921950ab0e72e7927a659c9e4c5d73cffb45",
         "48fb6b1c1499367654b4385bc72aecf9dbfc9a3c"
       ],
       "scope": "Real UI click actions: flip, retry to queue tail, remember, undo queue and XP, persistence after reload; both Chromium viewports. Not a comprehensive SRS audit.",
       "verifiedRun": 49093300594
-    },
-    "nativeExamGate": {
-      "status": "PASS actual dist build and one scored exam end-to-end at each HSK 1–6 level, both Chromium viewports; all five H79 unapproved-content gates pass. Not full question/answer or real audio audit.",
-      "approvedPacks": 77,
-      "advancedUnapprovedPacks": 5,
-      "compiledQuestions": 6232,
-      "uniqueIllustrations": 1294,
-      "largestQuestionPackBytes": 127682,
-      "buildEvidenceRun": 49093619211,
-      "changes": [
-        "52fcd0d41b6694a21ebda931eeb869888042a4d3",
-        "f30985fcc79556b6dd9437f5e00eafabf9d8f489",
-        "c3207ca2b80863f79d63568e6ccae6c512cae9dd",
-        "f8159fbe962acdedf919fa281b9fc52f7fe58e62",
-        "f1e449f33a864412a8f1ba7dce414e3cbdaa1d9c",
-        "02c260c6f51a8a8c4023309a843f5a1f8b5f5d22",
-        "c621ce0cc62c5c0f265ce500ee51f03b11d405ac"
-      ],
-      "blockers": [
-        "Five H79 scanned sources now have complete private OCR drafts for 134 pages and 5 chart crops. Review and correct all text, blanks, figures and ordering against exact Drive scan before approval; no PDF fallback in V28.",
-        "Full end-to-end exam tests and online audio not yet verified.",
-        "Check updated legacy deployment verifier; current v28 workflow uses actual dist."
-      ],
-      "failure": "Run 49093619211 compiled all approved packs but browser boot failed because of malformed library label JS string. Corrected and syntax-checked entire app at 02c260c6.",
-      "verifiedRun": 49093833410,
-      "verifiedJob": 151016165164
     }
   },
   "classification": {
@@ -501,5 +403,17 @@
       ],
       "remaining": "Manual variant and contextual review remains open."
     }
+  },
+  "scopeCorrection": {
+    "scope": "Lộ trình học only; preserve all other features",
+    "preExamBaseline": "5a90ed360a1bd0f22370230f4dcc032a76a3aff4",
+    "restoredThrough": "9e927aa10abc2ccbee728de088f81af45133ac02",
+    "verification": "GitHub compare against pre-exam baseline shows only checkpoint differences; all eight changed code/test/build files restored to exact original blobs. Main untouched.",
+    "excluded": [
+      "Standalone exams and OCR",
+      "Standalone vocabulary/grammar/flashcard redesign",
+      "Billing and accounts"
+    ],
+    "archivedOutOfScopeDraft": "Private Library HSK79_COMPLETE_OCR_DRAFT_NOT_FINAL.zip retained, not used in curriculum release."
   }
 }

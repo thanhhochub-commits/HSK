@@ -242,6 +242,12 @@ try {
    const audit=await page.evaluate(()=>window.HSKDuckAuditFullLessons());
    console.log('FULL_SUPPLEMENT_AUDIT',JSON.stringify({...audit,noExamplesCount:audit.noExamples.length,noExamples:undefined}));
    assert.equal(audit.count,653);assert.deepEqual(audit.empty,[]);
+   const curriculum=await page.evaluate(()=>window.HSKDuckAuditCurriculumV28());
+   console.log('CURRICULUM_FULL_AUDIT',JSON.stringify({...curriculum,reviewCandidates:undefined,reviewCount:curriculum.reviewCandidates.length}));
+   for(const candidate of curriculum.reviewCandidates)console.log('CURRICULUM_REVIEW_CANDIDATE',JSON.stringify(candidate));
+   assert.equal(curriculum.lessons,823);
+   assert.deepEqual(curriculum.issues,[],'Every curriculum stage must have structurally valid content');
+
   }
   assert.deepEqual(errors,[],'Browser exceptions at '+viewport.width);
   results.push({viewport,stats,status:'PASS'});

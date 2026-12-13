@@ -66,7 +66,7 @@
     "Full linguistic audit across all 11866 unique vocabulary records and all lesson sentences",
     "Four contradictory source vocabulary rows quarantined; not part of reported runtime missing=0",
     "608 packs lack additional vetted external example assets; all have original authored examples",
-    "Complete end-to-end tests of exams, flashcards, listening/audio fidelity, payments/account online behavior, physical devices and final browser regression on current HEAD"
+    "Complete end-to-end tests of exams, flashcards, listening/audio fidelity, payments/account online behavior, physical devices and final browser regression after all future changes"
   ],
   "releaseGate": "Draft only. Must complete objective content and integration checks; preserve data; no claim of perfection or production deployment without evidence.",
   "extraAuthoredByLevel": {
@@ -231,9 +231,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49072752772,
-    "lastVerifiedCommit": "42bdaa5a8204164bf622a31830b57d1fb263f63b",
-    "lastVerifiedJob": 150949862758,
+    "lastVerifiedRun": 49073044568,
+    "lastVerifiedCommit": "c53fd1a970257bbb8f5009b9374fe135aadf6804",
+    "lastVerifiedJob": 150950766039,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -254,10 +254,7 @@
       "packsWithoutAdditionalExternalExamples": 608,
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
-    "newerRunsPending": [
-      49072990705,
-      49073044568
-    ]
+    "newerRunsPending": []
   },
   "classification": {
     "grammar": 194,
@@ -294,6 +291,23 @@
     "spellingCandidates": 47,
     "toneCandidates": 428,
     "refinementCommit": "e1b9ce0cfeca979b80319d21aec413650ab06cb8",
-    "note": "Candidates not errors; standard GF 0025-2021 text and GB/T 16159-2012 consulted. Need review context, neutral tones, erhua and sandhi; screenshot unavailable."
+    "note": "Candidates not errors; standard GF 0025-2021 text and GB/T 16159-2012 consulted. Need review context, neutral tones, erhua and sandhi; screenshot unavailable.",
+    "refined": {
+      "run": 49073044568,
+      "job": 150950766039,
+      "total": 11084,
+      "checkedSimpleHanzi": 11012,
+      "complexSkipped": 72,
+      "spellingCandidates": 3,
+      "toneCandidates": 0,
+      "teachingVariantCandidates": 297,
+      "contextualReadingCandidates": 147,
+      "spellingCandidateKeys": [
+        "2:72",
+        "2:74",
+        "2:100"
+      ],
+      "interpretation": "No residual tone mismatch under permissive character/sandhi/neutral dictionary check. 444 variants/contextual readings still require manual review, not automatically certified."
+    }
   }
 }

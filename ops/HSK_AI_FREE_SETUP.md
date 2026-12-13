@@ -1,12 +1,13 @@
-# HSK Duck — Free AI pilot v2 (unlimited test attempts)
-## Required production configuration (one time)
-1. Confirm the Cloudflare account is on **Workers Free**, not Workers Paid. Do not enable paid AI Gateway credits or upgrade. Cloudflare's 10,000 free neurons/day allowance is account-wide and resets at 00:00 UTC (07:00 ICT). On Workers Free, requests beyond the allowance fail. On Paid, excess use can be billed; the repository cannot verify the account's billing plan.
-2. Pages project hsk > Settings > Bindings (Production): add Workers AI binding `AI`. Set Production variable `HSK_AI_FREE_ONLY=1` only after checking step 1. Redeploy.
-3. GET /api/hsk-ai-free should return enabled:true and version free-feedback-v2. Sign in using the existing nonanonymous account, submit test writing and speech, verify repeated feedback requests and consecutive speech segments work. Check provider usage. No API key or D1 quota database is required.
-## Behavior
-- No app-level daily limits, total reservation cap, duplicate rejection, or once-per-attempt lock. Users may request feedback again and transcribe consecutive 60-second segments. Technical bounds per request, login, consent, input validation and prevention of simultaneous double-clicks remain.
-- Provider free cap remains mandatory. On provider error 3036, show an explicit quota message. No paid fallback and no automatic retry. Disable HSK_AI_FREE_ONLY before changing billing plans.
-- Feedback only. HSK3–6 writing; HSK7–9 questions 88–93; HSKK transcription. No official or estimated numeric grading of subjective answers until verified prompts, references and appropriate assessment are available.
-- Text feedback is cached locally per account, but can be regenerated. Audio transcript is shown in the session. No raw answers/audio or quota metadata stored in D1 by this version. Provider data terms apply.
-- Existing D1 schema is legacy and no longer used. Do not provision it for v2; no existing database data is deleted.
-- Real deployment, free account status, model availability and mobile audio decoding still need verification.
+# HSK Duck — Free AI V3 (practice grading)
+## Activate once
+1. Confirm Cloudflare **Workers Free**, not Workers Paid. Do not enable paid AI Gateway credits or upgrade. Free provider allowance is account-wide and resets 00:00 UTC (07:00 ICT). The account plan cannot be verified by this repository.
+2. In Pages project hsk > Settings > Bindings (Production), add Workers AI binding `AI`. Set `HSK_AI_FREE_ONLY=1` only after verifying step 1. Redeploy. No API key or D1 required.
+3. GET /api/hsk-ai-free should return enabled:true, version free-feedback-v3. Verify actual model calls, image input, static source loading through ASSETS, login, and desktop/mobile microphone and WAV decoding before treating this as operational.
+## Assessment
+- Qwen 3.8 27B and Whisper Large V3 Turbo, no paid fallback or app daily cap. Provider free limit still applies.
+- HSK 3–6 writing: extract the original writing question and corresponding picture (when present) from existing authorized exam-content JSON; require a complete numbered section. For HSK6 extract full summary passage. Server weights each criterion, validates scores, and calculates practice points. No score enters the exam total unless source-grounded. Blank answers count zero; ungraded answers remain pending. A language-only score does not count as exam points.
+- HSKK: 101 extracted source items in 7 papers (H71002, H71311, H71416, H81002, H81416, H91002, H91416). Remaining scripts from supplied answer PDFs were not reliably extractable. Text similarity for repeat tasks; AI content rubric for answer/retell. Unmatched prompts receive language-only feedback. No pronunciation/tone grade, no official full HSKK score. Content average shows the number of covered questions.
+- HSKK question mode: pause source audio, select correct question, record the answer, then submit for sequential automatic analysis. Original full recording mode remains. No guessed timestamps. HSK 7–9 has recording questions 94–98 and language-only results after submission (no verified text prompts). HSK7–9 IRT unavailable.
+- Up to 180 seconds per individual recording, split into 60-second WAV chunks on backend. This is a technical per-question bound, not a quota on attempts. Recordings and speech results live in current browser session; refreshing clears them. Text grade cache and HSK3–6 writing practice result stored locally, not certified or tamper-proof. No raw answers/audio stored in D1.
+- User consent and existing signed-in account required. Text auto-grading after prior explicit opt-in; first use requires consent. Advanced speaking consent in recording panel starts grading on submission. No auto paid retries.
+- Model calls and live deployment still need verification. Do not claim official HSK or HSKK scoring accuracy until validated against teacher-rated samples.

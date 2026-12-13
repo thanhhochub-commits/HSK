@@ -25,6 +25,16 @@ try {
   const authored=await page.evaluate(()=>window.HSK_EXTRA_V27.lessonOverrides.length);
   assert.equal(authored,stats.extraPacks,'Authored records differ from actual runtime packs');
   assert.equal(authored,653);
+  const editorial=await page.evaluate(()=>window.HSKDuckV28EditorialAudit);
+  assert.equal(editorial.reviewed.length,37);
+  assert.equal(editorial.remainingFlagged,0);
+  if(viewport.width===1440){
+   const textbooks=await page.evaluate(()=>window.HSKDuckAuditTextbooksV28());
+   console.log('TEXTBOOK_AUDIT',JSON.stringify(textbooks));
+   assert.equal(textbooks.lessons,170);
+   assert.deepEqual(textbooks.missing,[]);
+   assert.deepEqual(textbooks.invalid,[]);
+  }
   for(const route of ['roadmap','vocab','grammar','listening','exam','progress','account','pro','settings']){
    await open(route);
    assert.equal(await page.locator('main').getAttribute('data-view'),route);
@@ -38,6 +48,28 @@ try {
    assert.equal(await page.locator('.duck-reviewed-knowledge .duck-grammar-example').count(),2);
    assert(await page.locator('.duck-reviewed-knowledge [data-action=duckGrammarSpeak]').count()>0,'Missing speech button '+id);
   }
+  // Exercise real scoring, incomplete submissions, and persisted lesson mastery.
+  const lesson=await page.evaluate(()=>window.HSK_EXTRA_V27.lessonOverrides[0]);
+  await open('textbook-lesson?id='+lesson.id);
+  await page.locator('[data-action=duckLessonStage][data-value=grammar]').first().click();
+  await page.locator('#duckV8Quiz').waitFor();
+  const submit=page.locator('[data-action=duckV8Submit][data-value=grammar]');
+  await submit.click();
+  assert.match(await page.locator('#duckV8Feedback').innerText(),/Vui lòng/);
+  const choices=page.locator('#duckV8Quiz label');
+  let correct=-1,wrong=-1;
+  for(let i=0;i<await choices.count();i++){
+   if((await choices.nth(i).innerText()).trim()===lesson.rule)correct=i;
+   else wrong=i;
+  }
+  assert(correct>=0&&wrong>=0,'Expected distinct grammar options');
+  await choices.nth(wrong).click();await submit.click();
+  assert.match(await page.locator('#duckV8Feedback').innerText(),/Cần ôn lại/);
+  await choices.nth(correct).click();await submit.click();
+  assert.match(await page.locator('#duckV8Feedback').innerText(),/Kết quả đã được lưu/);
+  await open('textbook-lesson?id='+lesson.id);
+  assert.match(await page.locator('[data-action=duckLessonStage][data-value=grammar]').first().innerText(),/Đã hoàn thành/);
+  console.log('SCORING_PERSISTENCE_PASS',viewport.width);
   await open('grammar');
   const first=page.locator('[data-action=duckGrammarPoint]').first();
   await first.click();await page.locator('.duck-grammar-detail').first().waitFor();
@@ -46,7 +78,7 @@ try {
   if(await next.count()){const previous=await page.evaluate(()=>location.hash);await next.click();assert.notEqual(await page.evaluate(()=>location.hash),previous);}
   if(viewport.width===1440){
    const audit=await page.evaluate(()=>window.HSKDuckAuditFullLessons());
-   console.log('FULL_SUPPLEMENT_AUDIT',JSON.stringify(audit));
+   console.log('FULL_SUPPLEMENT_AUDIT',JSON.stringify({...audit,noExamplesCount:audit.noExamples.length,noExamples:undefined}));
    assert.equal(audit.count,653);assert.deepEqual(audit.empty,[]);
   }
   assert.deepEqual(errors,[],'Browser exceptions at '+viewport.width);

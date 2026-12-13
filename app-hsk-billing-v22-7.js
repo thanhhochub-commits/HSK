@@ -893,8 +893,10 @@ function duckLinkedStageContent(l,selected){var u=duckLinked(l.id),p=duckLinkedP
  return body;
 }
 function duckLessonResumeTarget(l){
- const saved=state.settings.lessonResumeV17?.[l.id];
- return duckLessonStageList().some(x=>x[0]===saved)&&saved!=="speed"?saved:duckResumeStep(l);
+ const saved=state.settings.lessonResumeV17?.[l.id],steps=["flash","read","grammar","listen","practice","test"],st=duckLinkedStages(l),i=steps.indexOf(saved);
+ // Resume unfinished work. A completed stage remains available for deliberate review,
+ // but must not trap the main Continue button on a stage already passed.
+ return i>=0&&(!st[i]||st.every(Boolean))?saved:duckResumeStep(l);
 }
 function duckLessonRememberStage(p,stage){
  if(!p?.bookId||stage==="speed")return;

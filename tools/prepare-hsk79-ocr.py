@@ -48,8 +48,7 @@ def main():
         subprocess.run(["tesseract", str(listing), str(prefix), "-l", "chi_sim+eng", "--psm", "3", "tsv"], check=True, env=env)
         lines = defaultdict(lambda: defaultdict(list))
         with prefix.with_suffix(".tsv").open(encoding="utf-8", newline="") as src:
-            # OCR may emit literal double quotes; TSV has no CSV quoting semantics.
-            for row in csv.DictReader(src, delimiter="\t", quoting=csv.QUOTE_NONE):
+            for row in csv.DictReader(src, delimiter="\t"):
                 if row["level"] != "5" or not (row.get("text") or "").strip():
                     continue
                 i = int(row["page_num"])-1
@@ -72,7 +71,7 @@ def main():
                         blocks.append({"type":"paragraph","text":text})
                 pages.append({"sourcePage":n,"blocks":blocks})
                 audit.append({"code":code,"sourcePage":n,"words":len(words),"lowConfidence":sum(float(w["conf"])<85 for w in words),"status":"REVIEW_REQUIRED" if words else "MISSING_TEXT","figures":"MANUAL_CHECK_REQUIRED"})
-            pack = {"format":"hsk-html-v1","code":code,"source":SOURCE,"sourceSha256":digest,"pages":pages,"reviewStatus":"NOT_FINAL","publishable":False}
+            pack = {"format":"hsk-html-v1","code":code,"source":SOURCE,"pages":pages}
             (output / (code+".draft.json")).write_text(json.dumps(pack,ensure_ascii=False,indent=2),encoding="utf-8")
         (output/"review-report.json").write_text(json.dumps({"sourceSHA256":digest,"pages":audit,"publishable":False},ensure_ascii=False,indent=2),encoding="utf-8")
     print("Drafts only. No exam was approved or published.")

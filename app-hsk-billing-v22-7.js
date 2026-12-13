@@ -1378,14 +1378,20 @@ function duckLessonPersistDraft(){try{if(duckLessonRoom)sessionStorage.setItem("
 function duckLessonCapture(){
  const room=duckLessonRoom;if(!room||room.stage==="flash")return;
  const form=document.getElementById("duckV8Quiz");if(!form)return;
- room.stageDrafts[room.stage]={revision:duckV26Revision(duckBook(room.key)||{}),answers:Array.from(form.querySelectorAll("input:checked")).map(x=>[x.name,x.value]),explains:Array.from(form.querySelectorAll(".duck-v8-explain")).map(x=>({hidden:x.hidden,className:x.className,text:x.textContent})),feedbackText:document.getElementById("duckV8Feedback")?.textContent||""};duckLessonPersistDraft();
+ room.stageDrafts[room.stage]={revision:duckV26Revision(duckBook(room.key)||{}),answers:Array.from(form.querySelectorAll("input:checked")).map(x=>[x.name,x.value]),explains:Array.from(form.querySelectorAll(".duck-v8-explain")).map(x=>({hidden:x.hidden,className:x.className,text:x.textContent})),feedbackText:document.getElementById("duckV8Feedback")?.textContent||"",feedbackAction:document.querySelector("#duckV8Feedback [data-action=duckResume]")?.textContent?.trim()||""};duckLessonPersistDraft();
 }
 function duckLessonRestore(){
  const room=duckLessonRoom,d=room?.stageDrafts[room.stage],form=document.getElementById("duckV8Quiz");if(!d||!form)return;
  if(!Array.isArray(d.answers)||!Array.isArray(d.explains))return;
  form.querySelectorAll("input[type=radio]").forEach(x=>x.checked=d.answers.some(a=>a[0]===x.name&&a[1]===x.value));
  form.querySelectorAll(".duck-v8-explain").forEach((x,i)=>{const e=d.explains[i];if(e){x.hidden=e.hidden;x.className=e.className;x.textContent=e.text;}});
- const out=document.getElementById("duckV8Feedback");if(out){out.textContent=d.feedbackText||"";}
+ const out=document.getElementById("duckV8Feedback");if(out){
+  out.textContent=d.feedbackText||"";
+  // Restore only the two known curriculum navigation actions, never stored HTML.
+  if(d.feedbackAction==="Tiếp tục học"||d.feedbackAction==="Ôn phần chưa đạt"){
+   const b=document.createElement("button");b.type="button";b.className="btn secondary sm";b.dataset.action="duckResume";b.dataset.book=room.key;b.textContent=d.feedbackAction;out.append(document.createElement("p"),b);
+  }
+ }
 }
 function duckLessonStageOpen(p,stage){
  if(!p?.bookId||!duckLessonStageList().some(x=>x[0]===stage))return;

@@ -37,10 +37,10 @@ function setReady(ready){
  else if(!ready||draft.finished||draft.paused)stopPracticeClock();
  updateElapsed();persist();
 }
-function updateAvailability(){if(!draft)return;const allow=sourceReady||draft.externalConfirmed;document.querySelectorAll("[data-advanced-choice],#advancedResponse").forEach(el=>{if(!draft.finished&&!el.dataset.locked)el.disabled=!allow;});const submit=document.querySelector("[data-advanced-finish]");if(submit)submit.disabled=!allow&&!draft.finished;}
+function updateAvailability(){if(!draft)return;const allow=sourceReady||draft.externalConfirmed;document.querySelectorAll("[data-advanced-choice],#advancedResponse").forEach(el=>{if(!draft.finished&&!el.dataset.locked)el.disabled=!allow;});const submit=document.querySelector("[data-advanced-finish]");if(submit)submit.disabled=!allow&&!draft.finished;speakingRecorder?.sync();}
 let speakingRecorder=null;
 function speakingId(d=draft){return d?"advanced:"+d.paper.number+":"+d.mode+":"+d.started:"";}
-function speakingOpts(d=draft){return {code:"H79-"+String(d.paper.number).padStart(2,"0"),first:94,last:98,id:speakingId(d)};}
+function speakingOpts(d=draft){return {code:"H79-"+String(d.paper.number).padStart(2,"0"),first:94,last:98,id:speakingId(d),onRecordingChange:n=>{if(draft===d&&!d.finished){d.speechRecorded=[...new Set([...(d.speechRecorded||[]),n])];persist();refreshGrid();}}};}
 function finishAdvanced(){
  if(!draft||draft.finished)return;
  if(speakingRecorder?.session.active){speakingRecorder.session.active.rec.stop();setTimeout(finishAdvanced,300);return;}
@@ -76,7 +76,7 @@ function historyInfo(p){
 function persist(){
  if(!draft||draft.reviewOnly)return;
  try{
- const data={notes:draft.notes,answers:draft.answers,q:draft.q,sourcePage:draft.reviewMode?(draft.questionPage||draft.paper.pdfPage):draft.sourcePage,zoom:draft.zoom||100,started:draft.started,elapsedMs:elapsed()*1000,deadline:draft.deadline||0,timing:draft.timing,limitMinutes:draft.limitMinutes,paused:!!draft.paused,finished:!!draft.finished,finishedAt:draft.finishedAt,mode:draft.mode};
+ const data={notes:draft.notes,answers:draft.answers,speechRecorded:draft.speechRecorded||[],q:draft.q,sourcePage:draft.reviewMode?(draft.questionPage||draft.paper.pdfPage):draft.sourcePage,zoom:draft.zoom||100,started:draft.started,elapsedMs:elapsed()*1000,deadline:draft.deadline||0,timing:draft.timing,limitMinutes:draft.limitMinutes,paused:!!draft.paused,finished:!!draft.finished,finishedAt:draft.finishedAt,mode:draft.mode};
  localStorage.setItem(savedKey(draft.paper,draft.mode),JSON.stringify(data));
  if(draft.finished)localStorage.setItem(savedKey(draft.paper,draft.mode,true),JSON.stringify(data));
  }catch(e){status("Không lưu được bài làm trên thiết bị.");}
@@ -86,7 +86,7 @@ function start(paper,level,mode,settings,resume=false,review=false){
  mode=mode==="mock"?"mock":"practice";
  const a=review?readSaved(paper,mode,true):resume?readSaved(paper,mode):{},q=Math.min(98,Math.max(1,Number(a.q)||1));
  const timing=a.timing||settings?.timing||(mode==="mock"?"standard":"unlimited"),limitMinutes=Math.max(0,Number(a.limitMinutes??settings?.limitMinutes??(mode==="mock"?210:0))||0);
- draft={paper,level,mode,timing,limitMinutes,q,sourcePage:Math.min(paper.pdfEnd,Math.max(paper.pdfPage,Number(a.sourcePage)||paper.pdfPage)),questionPage:Math.min(paper.pdfEnd,Math.max(paper.pdfPage,Number(a.sourcePage)||paper.pdfPage)),zoom:Math.min(200,Math.max(75,Number(a.zoom)||100)),notes:Array.isArray(a.notes)?a.notes:[],answers:Array.from({length:98},(_,i)=>String(a.answers?.[i]||"")),started:Number(a.started)||Date.now(),elapsedMs:Math.max(0,Number(a.elapsedMs)||0),deadline:mode==="mock"&&limitMinutes?(Number(a.deadline)||0):0,paused:mode==="practice"&&!!a.paused,runningSince:0,externalConfirmed:false,finished:!!a.finished,finishedAt:Number(a.finishedAt)||0,reviewOnly:review};
+ draft={paper,level,mode,timing,limitMinutes,q,sourcePage:Math.min(paper.pdfEnd,Math.max(paper.pdfPage,Number(a.sourcePage)||paper.pdfPage)),questionPage:Math.min(paper.pdfEnd,Math.max(paper.pdfPage,Number(a.sourcePage)||paper.pdfPage)),zoom:Math.min(200,Math.max(75,Number(a.zoom)||100)),notes:Array.isArray(a.notes)?a.notes:[],answers:Array.from({length:98},(_,i)=>String(a.answers?.[i]||"")),speechRecorded:Array.isArray(a.speechRecorded)?a.speechRecorded.filter(n=>Number.isInteger(n)&&n>=94&&n<=98):[],started:Number(a.started)||Date.now(),elapsedMs:Math.max(0,Number(a.elapsedMs)||0),deadline:mode==="mock"&&limitMinutes?(Number(a.deadline)||0):0,paused:mode==="practice"&&!!a.paused,runningSince:0,externalConfirmed:false,finished:!!a.finished,finishedAt:Number(a.finishedAt)||0,reviewOnly:review};
  if(draft.finished&&!draft.finishedAt)draft.finishedAt=Date.now();persist();
 }
 function advancedClockHtml(){if(!draft.limitMinutes)return "";return '<div class="duck-exam-timing"><span class="exam-clock" id="advancedElapsed">--:--:--</span>'+(draft.mode==="practice"?'<button type="button" class="btn secondary sm" data-advanced-pause="1" disabled>'+(draft.paused?"Tiếp tục giờ":"Tạm dừng giờ")+'</button>':'')+'<small id="advancedTimeNotice" role="status"></small></div>';}
@@ -108,27 +108,27 @@ function renderAnswer(){
 }
 function refreshGrid(){
  if(!draft)return;const el=document.getElementById("advancedNumbers"),count=document.getElementById("advancedCount");if(!el||!count)return;
- const n=draft.answers.filter(x=>x.trim()).length;count.textContent=n+"/98";const bar=document.getElementById("advancedProgress");if(bar)bar.style.width=(n/98*100)+"%";
- const existing=el.querySelectorAll("[data-advanced-question]");if(existing.length===98){existing.forEach(button=>{const q=Number(button.dataset.advancedQuestion),k=q<=73?draft.paper.objectiveKey[q-1]:"-",v=draft.answers[q-1];button.className="exam-number "+(v.trim()?"filled ":"")+(q===draft.q?"current ":"")+(draft.finished&&k!=="-"?(v===k?"advanced-correct":"advanced-wrong"):"");button.setAttribute("aria-current",String(q===draft.q));});return;}
- el.innerHTML=bands.map(([name,a,b,min],i)=>'<h3>'+name+" · "+["听力","阅读","书写","翻译","口语"][i]+'</h3><div class="exam-number-grid">'+Array.from({length:b-a+1},(_,i)=>{const q=a+i,k=q<=73?draft.paper.objectiveKey[q-1]:"-",v=draft.answers[q-1];return '<button class="exam-number '+(v.trim()?"filled ":"")+(q===draft.q?"current ":"")+(draft.finished&&k!=="-"?(v===k?"advanced-correct":"advanced-wrong"):"")+'" data-advanced-question="'+q+'" aria-label="Câu '+q+'" aria-current="'+(q===draft.q?'true':'false')+'">'+q+'</button>';}) .join("")+'</div>').join("");
+ const n=draft.answers.filter((x,i)=>x.trim()||draft.speechRecorded?.includes(i+1)).length;count.textContent=n+"/98";const bar=document.getElementById("advancedProgress");if(bar)bar.style.width=(n/98*100)+"%";
+ const existing=el.querySelectorAll("[data-advanced-question]");if(existing.length===98){existing.forEach(button=>{const q=Number(button.dataset.advancedQuestion),k=q<=73?draft.paper.objectiveKey[q-1]:"-",v=draft.answers[q-1];button.className="exam-number "+(v.trim()||draft.speechRecorded?.includes(q)?"filled ":"")+(q===draft.q?"current ":"")+(draft.finished&&k!=="-"?(v===k?"advanced-correct":"advanced-wrong"):"");button.setAttribute("aria-current",String(q===draft.q));});return;}
+ el.innerHTML=bands.map(([name,a,b,min],i)=>'<h3>'+name+" · "+["听力","阅读","书写","翻译","口语"][i]+'</h3><div class="exam-number-grid">'+Array.from({length:b-a+1},(_,i)=>{const q=a+i,k=q<=73?draft.paper.objectiveKey[q-1]:"-",v=draft.answers[q-1];return '<button class="exam-number '+(v.trim()||draft.speechRecorded?.includes(q)?"filled ":"")+(q===draft.q?"current ":"")+(draft.finished&&k!=="-"?(v===k?"advanced-correct":"advanced-wrong"):"")+'" data-advanced-question="'+q+'" aria-label="Câu '+q+'" aria-current="'+(q===draft.q?'true':'false')+'">'+q+'</button>';}) .join("")+'</div>').join("");
 }
 
 /* HSK 7–9 practice: no official IRT or level prediction from partial answer key. */
 /* Automatic practice estimates: equal weight within each skill, never official IRT.
    Unknown answered items remain ungraded; blank items receive zero. */
-function advancedAutomaticScore(p,answers){
+function advancedAutomaticScore(p,answers,spoken=[]){
  const g=grade(p,answers),byQuestion=new Map(g.items.map(x=>[x.q,x]));
  const skills=bands.map(([name,start,end])=>{
   let correct=0,known=0,pending=0;
-  for(let q=start;q<=end;q++){const item=byQuestion.get(q);if(item){known++;if(item.ok)correct++;}else if(String(answers[q-1]??"").trim())pending++;}
+  for(let q=start;q<=end;q++){const item=byQuestion.get(q);if(item){known++;if(item.ok)correct++;}else if(String(answers[q-1]??"").trim()||spoken.includes(q))pending++;}
   const count=end-start+1,points=Math.round(100*correct/count),upper=Math.round(100*(correct+pending)/count);
   return {name,count,correct,known,pending,points,upper};
  });
  return {skills,points:skills.reduce((t,x)=>t+x.points,0),upper:skills.reduce((t,x)=>t+x.upper,0),pending:skills.reduce((t,x)=>t+x.pending,0)};
 }
-function advancedPracticeLabel(p,a){const s=advancedAutomaticScore(p,a.answers||[]);return s.points+"/500 · "+(s.pending?"Tạm tính":"Ước tính");}
+function advancedPracticeLabel(p,a){const s=advancedAutomaticScore(p,a.answers||[],a.speechRecorded||[]);return s.points+"/500 · "+(s.pending?"Tạm tính":"Ước tính");}
 function advancedPracticeHTML(p,a,g){
- const s=advancedAutomaticScore(p,a.answers||[]);
+ const s=advancedAutomaticScore(p,a.answers||[],a.speechRecorded||[]);
  return '<div id="advancedHskPracticeScore" class="exam-clean-score"><h2>Kết quả luyện đề HSK 7–9</h2><div class="exam-clean-skills exam-clean-skills-advanced">'+s.skills.map(x=>'<div class="exam-clean-skill"><h3>'+x.name+'</h3><span class="exam-clean-count">'+(x.known?x.correct+"/"+x.count+" câu đúng":x.pending?x.pending+" câu chưa chấm":"0/"+x.count+" câu đúng")+'</span><strong>'+x.points+'<span>/100</span></strong>'+(x.pending?'<span class="exam-clean-count">'+(x.known?x.pending+" câu chưa chấm":"Chưa có điểm tự luận")+'</span>':'')+'</div>').join("")+'</div><div class="exam-clean-total"><h3>Tổng điểm '+(s.pending?"tạm tính":"ước tính")+'</h3><strong>'+s.points+'<span>/500</span></strong>'+(s.pending?'<p>'+s.pending+' câu chưa chấm · khoảng '+s.points+'–'+s.upper+'/500</p>':'')+'<p>Quy đổi luyện tập, không phải điểm IRT chính thức.</p></div></div>';
 }
 
@@ -180,7 +180,7 @@ function mount(){const root=document.querySelector(".exam-advanced-shell");if(!r
   
   if(b.dataset.advancedPause){if(draft.mode!=="practice"||!draft.limitMinutes||draft.finished||!sourceReady)return;if(draft.paused){draft.paused=false;draft.runningSince=Date.now();}else{stopPracticeClock();draft.paused=true;}persist();updateElapsed();return;}
   if(b.dataset.advancedFinish){if(draft.finished){showResult();return;}if(!(sourceReady||draft.externalConfirmed))return;if(!confirm("Nộp bài? Câu chưa trả lời được ghi nhận bỏ trống. Các câu tự luận cần tự đối chiếu."))return;finishAdvanced();return;}
-  if(b.dataset.advancedRestart){if(!confirm("Làm lại đề và xóa câu trả lời hiện tại?"))return;speakingRecorder?.dispose();window.HSKFreeAI?.clearSession(speakingId());speakingRecorder=null;draft.answers=Array(98).fill("");draft.finished=false;draft.resultReview=false;draft.finishedAt=0;draft.started=Date.now();draft.elapsedMs=0;draft.runningSince=0;draft.deadline=0;draft.paused=false;draft.reviewOnly=false;draft.reviewMode=false;draft.sourcePage=draft.paper.pdfPage;draft.questionPage=draft.sourcePage;const recorder=root.querySelector("#advancedSpeakingRecorder");if(recorder&&window.HSKFreeAI)speakingRecorder=window.HSKFreeAI.mountRecorder(recorder,{...speakingOpts(),deferGrade:true,canRecord:()=>!!draft&&!draft.finished&&draft.q>=94&&(sourceReady||draft.externalConfirmed),pauseSource:()=>root.querySelectorAll("audio").forEach(a=>a.pause())});setQuestion(1);paintPage();return;}
+  if(b.dataset.advancedRestart){if(!confirm("Làm lại đề và xóa câu trả lời hiện tại?"))return;speakingRecorder?.dispose();window.HSKFreeAI?.clearSession(speakingId());speakingRecorder=null;draft.answers=Array(98).fill("");draft.speechRecorded=[];draft.finished=false;draft.resultReview=false;draft.finishedAt=0;draft.started=Date.now();draft.elapsedMs=0;draft.runningSince=0;draft.deadline=0;draft.paused=false;draft.reviewOnly=false;draft.reviewMode=false;draft.sourcePage=draft.paper.pdfPage;draft.questionPage=draft.sourcePage;const recorder=root.querySelector("#advancedSpeakingRecorder");if(recorder&&window.HSKFreeAI)speakingRecorder=window.HSKFreeAI.mountRecorder(recorder,{...speakingOpts(),deferGrade:true,canRecord:()=>!!draft&&!draft.finished&&draft.q>=94&&(sourceReady||draft.externalConfirmed),pauseSource:()=>root.querySelectorAll("audio").forEach(a=>a.pause())});setQuestion(1);paintPage();return;}
   if(b.dataset.advancedResult){draft.resultReview=false;refreshAnswers();return;}
 
 

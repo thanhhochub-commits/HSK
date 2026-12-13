@@ -215,6 +215,44 @@ try {
    console.log('FULL_SUPPLEMENT_AUDIT',JSON.stringify({...audit,noExamplesCount:audit.noExamples.length,noExamples:undefined}));
    assert.equal(audit.count,653);assert.deepEqual(audit.empty,[]);
   }
+  // Real published HTML questions; no PDF viewer, no page-size raster fallback.
+  const examBooks=await page.evaluate(()=>[1,2,3,4,5,6].map(level=>{
+   const books=window.HSKFixedExamData.books,b=books.find(x=>x.level===level&&x.key?.length);
+   return {level,code:b.code,index:books.indexOf(b),answer:b.key[0],total:b.parts.reduce((a,v)=>a+v,0)};
+  }));
+  for(const b of examBooks){
+   await open('exam?library=1');
+   await page.locator('[data-action=examLevel][data-id="'+b.level+'"]').click();
+   await page.locator('[data-action=examPracticeSetup][data-id="'+b.index+'"]').click();
+   const setup=page.locator('#duck-exam-setup');
+   await setup.locator('button[type=submit]').click();
+   const shell=page.locator('.exam-native-shell[data-code="'+b.code+'"]');
+   await shell.locator('.exam-web-question-native').waitFor({timeout:30000});
+   assert.equal(await shell.locator('canvas,iframe,.duck-pdf-reader').count(),0);
+   assert(await shell.locator('.exam-web-question-native p, .exam-web-question-native img, .exam-web-question-native table').count()>0,'No native question content '+b.code);
+   const answer=shell.locator('[data-action=examPick]').filter({has:page.locator('.exam-choice-label')});
+   const correct=answer.and(shell.locator('[data-value="'+b.answer+'"]'));
+   await correct.click();
+   await shell.locator('.exam-web-question-native').waitFor();
+   assert.match(await shell.locator('.exam-native-paper .feedback').innerText(),/Chính xác/);
+   assert(await correct.isDisabled(),'Immediate answer must lock');
+   await shell.locator('[data-action=nextExam]').click();
+   await shell.locator('.exam-native-paper[data-question="2"] .exam-web-question-native').waitFor();
+   assert.equal(await shell.locator('.exam-native-paper .feedback').count(),0);
+   await shell.locator('[data-action=prevExam]').click();
+   await shell.locator('.exam-native-paper[data-question="1"] .exam-web-question-native').waitFor();
+   assert.match(await shell.locator('.exam-native-paper .feedback').innerText(),/Chính xác/);
+   await shell.locator('[data-action=examLibrary]').click();
+   await page.locator('[data-action=examPracticeSetup][data-id="'+b.index+'"]').click();
+   await page.locator('#duck-exam-setup [data-setup-resume]').click();
+   await shell.locator('.exam-web-question-native').waitFor();
+   assert.match(await shell.locator('.exam-native-paper .feedback').innerText(),/Chính xác/);
+   page.once('dialog',d=>d.accept());
+   await shell.locator('[data-action=finishExam]').click();
+   await page.locator('main[data-view="exam-result"]').waitFor();
+   assert.match(await page.locator('.quiz-result .big-number').innerText(),/^1\s*\//);
+   console.log('NATIVE_EXAM_FLOW_PASS',viewport.width,b.level,b.code);
+  }
   assert.deepEqual(errors,[],'Browser exceptions at '+viewport.width);
   results.push({viewport,stats,status:'PASS'});
   await context.close();

@@ -1,6 +1,6 @@
 {
   "status": "NOT_FINAL",
-  "revision": "V28 browser validated, expanded curriculum and pronunciation audit in progress",
+  "revision": "V28 items 2 and 3 expanded audit; source contradictions restored locally, reference comparison and reading structural gate",
   "counts": {
     "1": {
       "total": 15,
@@ -54,12 +54,13 @@
   "mainRelease": "hsk-ui-release\" content=\"v27-source-aligned-20261213\"",
   "notVerified": [
     "Full linguistic audit across all 11866 unique vocabulary records and all lesson sentences",
-    "Four contradictory source vocabulary rows quarantined; not part of reported runtime missing=0",
     "608 packs lack additional vetted external example assets; all have original authored examples",
     "Curriculum only: full lesson linguistic audit, actual speech output, physical-device verification, and final regression. Standalone exam/account/payment audits are outside scope.",
-    "HSK5 lesson 18 source headings and Capstone numbering now visually verified; full lesson vocabulary, reading and collocations remain subject to linguistic review."
+    "HSK5 lesson 18 source headings and Capstone numbering now visually verified; full lesson vocabulary, reading and collocations remain subject to linguistic review.",
+    "Four contradictory printed PREP rows now handled in curriculum only; original raw rows remain quarantined and are not imported into standalone vocabulary.",
+    "48 flagged forms lack independent reference corroboration after two known corrections; semantic verification of all vocabulary and reading remains open."
   ],
-  "releaseGate": "NOT_FINAL. Do not merge or deploy without explicit user approval; complete source/linguistic review. No ChatGPT scheduled tasks.",
+  "releaseGate": "NOT_FINAL. Do not merge, deploy or schedule ChatGPT tasks without user approval. Full semantic and source alignment audit remains open.",
   "extraAuthoredByLevel": {
     "1": 21,
     "2": 26,
@@ -600,6 +601,54 @@
         ]
       },
       "mainShaObserved": "a6c5586cf9348f773bd37a7717d129cd63e3e0c0"
+    },
+    "referenceReview": {
+      "path": "audit/v28-pinyin-reference-review.json",
+      "commit": "2616496b73acbc42d91a5cb9ca536c81079a843a",
+      "total": 516,
+      "referenceMatches": 460,
+      "context": 147,
+      "variant": 297,
+      "complex": 72,
+      "differences": 6,
+      "absent": 50,
+      "knownCorrectedAbsent": 2,
+      "absentWithoutIndependentCrossReference": 48,
+      "scope": "Secondary transcription; no claim of full linguistic verification."
+    },
+    "sourceRestoration": {
+      "source": "tu_vung_hsk_2_prep_62814b81a1.pdf",
+      "pdfPages": [
+        6,
+        8,
+        10
+      ],
+      "originalCorruptRows": [
+        "2:72",
+        "2:74",
+        "2:100",
+        "2:130"
+      ],
+      "localRestoredWords": [
+        "过年",
+        "过去",
+        "绿"
+      ],
+      "existingCorrectWords": [
+        "开车",
+        "近",
+        "明年"
+      ],
+      "appCommit": "1ec569eb78031517059aac32e92d50b1ce3f5108",
+      "note": "Original raw entries quarantined; 3 local IDs added to existing lesson packs; old IDs unchanged. 绿 is independent editorial interpretation, not printed Hanzi."
+    },
+    "latestContextNotes": {
+      "headwords": 27,
+      "occurrences": 34,
+      "run": 49119611491,
+      "job": 151097674006,
+      "commit": "fc234a2b93e77087ce13314740a57e1f62cbf61f",
+      "note": "Preserve neutral forms including 固执 and 试探; no blanket normalization."
     }
   },
   "scopeCorrection": {
@@ -628,5 +677,25 @@
       "verified": true,
       "note": "Source itself skips number 4; no missing content inferred."
     }
-  ]
+  ],
+  "readingAuditV28": {
+    "structural": {
+      "run": 49119611491,
+      "pairs": 1821,
+      "lessons": 823,
+      "candidates": 0,
+      "scope": "Nonempty Hanzi and Vietnamese, mixed-language detection, repeated normalized Chinese and speaker consistency; not semantic certification."
+    },
+    "editorialCommits": [
+      "1cd2192544a5cf72e83eff7344b9183f91cbf633",
+      "33db9ef81b485ad514d4d30fc5c0e987083e6f1a",
+      "0d37fa9f97112358b029bc17f3898ba9719c3716",
+      "80e243fd51871dd90d76e0d1366d02784bd4d075",
+      "cb665f4f2b4450ab874d11a1392595c1148948da",
+      "f535099875f2afe838816527e8c10417785aa632"
+    ],
+    "revisedReadingPairs": 12,
+    "scope": "Authored topic-based practice; not complete textbook transcriptions. All textbook and supplemental pairs still require full individual semantic/source audit.",
+    "latestRetest": "Pending at checkpoint creation"
+  }
 }

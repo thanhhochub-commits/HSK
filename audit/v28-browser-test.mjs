@@ -230,9 +230,17 @@ try {
     const current=await resultCard.locator('.flash-v714-front .hanzi').textContent();
     if(current.trim()==='结果'){
      assert.equal((await resultCard.locator('.flash-v714-front .duck-focus-pinyin').textContent()).trim(),py);
+     const readingNote=page.locator('.duck-focus-layout .duck-reading-note-v28');
+     assert.equal(await readingNote.count(),1);
+     assert.equal(await readingNote.isVisible(),false,"Reading note must be hidden on front face");
      await resultCard.click();
-     await page.locator('.duck-focus-layout .duck-reading-note-v28').waitFor();
-     assert.match(await page.locator('.duck-focus-layout .duck-reading-note-v28').innerText(),/jiēguǒ: kết trái; jiéguǒ: kết quả/);
+     await readingNote.waitFor({state:"visible"});
+     assert.match(await readingNote.innerText(),/jiēguǒ: kết trái; jiéguǒ: kết quả/);
+     assert.match(await readingNote.innerText(),/Cây ăn quả bắt đầu kết trái/);
+     await page.waitForFunction(()=>!window.HSKDuckLocalAuditV28.flashBusy());
+     await resultCard.click();
+     await readingNote.waitFor({state:"hidden"});
+     await page.waitForFunction(()=>!window.HSKDuckLocalAuditV28.flashBusy());
      found=true;break;
     }
     await page.waitForFunction(()=>!window.HSKDuckLocalAuditV28.flashBusy());
@@ -298,7 +306,9 @@ try {
    assert.equal(curriculum.lessons,823);
    assert.deepEqual(curriculum.issues,[],'Every curriculum stage must have structurally valid content');
    assert.deepEqual(curriculum.reviewCandidates.filter(x=>x.includes("repeated-prompt")),[],"No ambiguous repeated prompts in curriculum");
-   assert.deepEqual([...new Set(curriculum.contextualNotes.map(x=>x[1]))].sort(),["倒车","结果","穿着","供养","一行"].sort());
+   const requiredReadingNotes=["倒车","结果","穿着","供养","一行","都会","难处","正当","一晃","地道","琢磨","上"];
+   assert.deepEqual([...new Set(curriculum.contextualNotes.map(x=>x[1]))].sort(),requiredReadingNotes.sort());
+   assert(curriculum.contextualNotes.filter(x=>x[1]==="上").every(x=>x[2]!=="shang"),"Standalone 上 must not have neutral tone");
    assert.deepEqual(curriculum.lessonCorrections.map(x=>[x[1],x[2]]).sort(),[["脚踏实地","jiǎotàshídì"],["任性","rènxìng"]].sort());
    console.log('CURRICULUM_CONTEXTUAL_READING_PASS',JSON.stringify(curriculum.contextualNotes.map(x=>x.slice(0,3))),JSON.stringify(curriculum.lessonCorrections));
 

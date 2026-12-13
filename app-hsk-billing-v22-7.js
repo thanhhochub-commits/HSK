@@ -2131,6 +2131,16 @@ window.addEventListener("hashchange",()=>{if(urlPage()==="leaderboard"){duckRank
 setInterval(()=>{void duckRankFlush();},30000);
 duckRankSession();
 duckMigrateChapterReviews();
+// Read-only test snapshots, available only to the loopback browser fixture.
+// Never expose mutable application state or account information.
+if(location.hostname==="127.0.0.1"&&window.__v28SpeechAudit){
+ Object.defineProperty(window,"HSKDuckLocalAuditV28",{value:Object.freeze({
+  listenDone:id=>{const l=duckBook(id);return l?duckListenDone(l):null;},
+  xp:()=>state.xp,
+  flash:id=>{const p=duckLinkedPack(id),d=duckSession;return {queue:d?d.queue.slice():[],done:d?.done,again:d?.again,passed:p?duckFlashPassed(p).slice():[],xp:state.xp};},
+  flashBusy:()=>flashIsBusy()
+ })});
+}
 setInterval(updateClock,1000);setInterval(duckSpeedTick,200);
 render();
 })();

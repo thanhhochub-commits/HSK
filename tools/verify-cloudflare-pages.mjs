@@ -208,7 +208,7 @@ assert.doesNotMatch(duckApp,/HSKExamPages\.markup/);
 assert.match(nativeCode,/ready:webSlotReady/);
 console.log("PASS: isolated answer updates and persistent document reader in both original exam rooms");
 
-assert.match(duckApp,/oldPdf&&newSlot/);assert.match(duckApp,/case "examLevel"/);
+assert.match(duckApp,/oldSlot&&newSlot&&paper\.dataset\.question===nextPaper\.dataset\.question/);assert.match(duckApp,/case "examLevel"/);
 const pdfReader=await fs.readFile(path.join(root,"hsk-exam-pdf-reader.js"),"utf8");
 assert.match(html,/hsk-exam-pdf-reader\.js/);
 assert.match(pdfReader,/pdf\.numPages/);

@@ -10,6 +10,19 @@ try {
    const url=new URL(route.request().url());
    return url.hostname==='127.0.0.1'?route.continue():route.abort();
   });
+  // Mock only the OS speech interface: check actual application click wiring and language selection.
+  // This does NOT certify audible output, tones, pronunciation, or physical-device support.
+  await context.addInitScript(()=>{
+   const audit=window.__v28SpeechAudit={spoken:[],alerts:[],voices:[
+    {name:'Cantonese',lang:'zh-HK'},{name:'English',lang:'en-US'},
+    {name:'Taiwan Mandarin',lang:'zh-TW'},{name:'Mandarin',lang:'zh-CN'}]};
+   Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class {constructor(text){this.text=text;}}});
+   Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+    getVoices:()=>audit.voices, cancel:()=>{}, addEventListener:()=>{}, removeEventListener:()=>{},
+    speak:u=>{audit.spoken.push({text:u.text,lang:u.lang,voice:u.voice?.lang,rate:u.rate});u.onstart?.();u.onend?.();}
+   }});
+   window.alert=message=>audit.alerts.push(String(message));
+  });
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const open=async hash=>{
@@ -22,6 +35,7 @@ try {
   const stats=await page.evaluate(()=>window.HSKDuckVocabularyAudit);
   assert(stats,'Vocabulary model missing');
   assert.equal(stats.missing,0);assert.equal(stats.overlap,0);
+  assert.equal(stats.unique,11866,'Runtime vocabulary count changed; review identity and coverage before updating baseline');
   const authored=await page.evaluate(()=>window.HSK_EXTRA_V27.lessonOverrides.length);
   assert.equal(authored,stats.extraPacks,'Authored records differ from actual runtime packs');
   assert.equal(authored,653);
@@ -47,6 +61,23 @@ try {
    await page.locator('.duck-reviewed-knowledge').waitFor();
    assert.equal(await page.locator('.duck-reviewed-knowledge .duck-grammar-example').count(),2);
    assert(await page.locator('.duck-reviewed-knowledge [data-action=duckGrammarSpeak]').count()>0,'Missing speech button '+id);
+   const speakButton=page.locator('.duck-reviewed-knowledge [data-action=duckGrammarSpeak]').first();
+   const expectedSentence=await speakButton.getAttribute('data-sentence');
+   assert(expectedSentence?.trim(),'Missing pronunciation sentence '+id);
+   await speakButton.click();
+   const spoken=await page.evaluate(()=>window.__v28SpeechAudit.spoken.at(-1));
+   assert.equal(spoken?.text,expectedSentence);
+   assert.equal(spoken?.lang,'zh-CN');
+   assert.equal(spoken?.voice,'zh-CN');
+   assert(Number.isFinite(spoken?.rate)&&spoken.rate>0);
+   // A Cantonese-only or non-Chinese voice list must not produce misleading Mandarin audio.
+   await page.evaluate(()=>{const a=window.__v28SpeechAudit;a.voices=[{name:'Cantonese',lang:'zh-HK'},{name:'English',lang:'en-US'}];a.spoken.length=0;a.alerts.length=0;});
+   await speakButton.click();
+   const unavailable=await page.evaluate(()=>({spoken:window.__v28SpeechAudit.spoken,alerts:window.__v28SpeechAudit.alerts}));
+   assert.equal(unavailable.spoken.length,0);
+   assert(unavailable.alerts.some(x=>x.includes('Mandarin')),'Missing Mandarin unavailable warning');
+   console.log('SPEECH_BUTTON_WIRING_PASS',viewport.width,level);
+
   }
   // Exercise real scoring, incomplete submissions, and persisted lesson mastery.
   const lesson=await page.evaluate(()=>window.HSK_EXTRA_V27.lessonOverrides[0]);

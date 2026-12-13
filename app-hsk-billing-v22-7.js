@@ -406,7 +406,9 @@ DUCK_LINKED_LESSONS.forEach(l=>{if(!Number.isFinite(l.level))l.level=Number(l.id
 function duckCurriculumReadingNote(w){
  const notes={"倒车":"dǎochē: đổi xe giữa đường; dàochē: lùi xe. Ví dụ: 中途需要倒车。 / 请慢慢倒车。","结果":"jiēguǒ: kết trái; jiéguǒ: kết quả. Ví dụ: 果树开始结果了。 (Cây ăn quả bắt đầu kết trái.) / 考试结果出来了。 (Kết quả thi đã có.)","穿着":"chuānzhuó: trang phục, cách ăn mặc; chuānzhe: đang mặc (着 là trợ từ). Ví dụ: 她的穿着很朴素。 / 她穿着白衬衫。","供养":"gōngyǎng: nuôi dưỡng, phụng dưỡng; gòngyǎng: dâng cúng trong ngữ cảnh tôn giáo. Ví dụ: 他供养年迈的父母。 / 信徒供养佛像。","一行":"yìxíng: đoàn người cùng đi; yìháng: một hàng, một dòng. Ví dụ: 我们一行五人。 / 请写一行字。"};
  Object.assign(notes,{"都会":"dūhuì: đô thị lớn. Trong cụm 都会 đọc dōu huì, 都 nghĩa là đều và 会 là biết/sẽ. Ví dụ: 上海是一座大都会。 (Thượng Hải là một đô thị lớn.) / 他们都会游泳。 (Họ đều biết bơi.)","难处":"nánchù (cũng có cách đọc nhẹ nánchu): khó khăn, nỗi khổ; nánchǔ: khó hòa hợp. Ví dụ: 每个人都有自己的难处。 (Ai cũng có khó khăn riêng.) / 他这个人很难处。 (Người này khó hòa hợp.)","正当":"zhèngdàng: chính đáng, hợp lý; zhèngdāng: đúng lúc, vào lúc. Ví dụ: 这是正当防卫。 (Đây là phòng vệ chính đáng.) / 正当我准备出门时，电话响了。 (Đúng lúc tôi chuẩn bị ra ngoài, điện thoại reo.)","一晃":"yíhuàng: thời gian trôi qua nhanh; yìhuǎng: thoáng qua trước mắt, lắc một cái. Ví dụ: 一晃三年过去了。 (Thoắt cái ba năm đã qua.) / 他在我眼前一晃就不见了。 (Anh ấy thoáng qua trước mắt tôi rồi biến mất.)","地道":"dìdao: chính gốc, đúng chất; dìdào: đường hầm. Ví dụ: 他说一口地道的北京话。 (Anh ấy nói tiếng Bắc Kinh rất chuẩn bản địa.) / 村民挖了一条地道。 (Dân làng đào một đường hầm.)","琢磨":"zuómo: suy nghĩ, cân nhắc; zhuómó: mài giũa, chạm khắc ngọc. Ví dụ: 我再琢磨一下这个办法。 (Tôi suy nghĩ thêm về cách này.) / 工匠正在琢磨玉石。 (Người thợ đang mài giũa ngọc.)","上":"shàng: ở trên, đi lên, lên; có thể đọc nhẹ shang khi đứng sau trong một số từ như 晚上 (wǎnshang, buổi tối). Ví dụ: 请上车。 (Mời lên xe.) / 我晚上学习。 (Tôi học vào buổi tối.)"});
+ Object.assign(notes,{"精神":"jīngshén: tinh thần, ý thức; jīngshen: sức sống, phấn chấn. Ví dụ: 我们要学习他的精神。 (Chúng ta nên học tinh thần của anh ấy.) / 他今天很精神。 (Hôm nay anh ấy rất tỉnh táo, đầy sức sống.)","运气":"yùnqi: vận may; yùnqì: vận khí, điều hòa hơi thở. Ví dụ: 今天我的运气不错。 (Hôm nay tôi khá may mắn.) / 他练习运气。 (Anh ấy luyện điều hòa hơi thở.)","摆设":"bǎishe: đồ bày biện, vật trang trí; bǎishè: bày biện. Ví dụ: 房间里的摆设很简单。 (Đồ bày biện trong phòng rất đơn giản.) / 她正在摆设家具。 (Cô ấy đang bày biện đồ nội thất.)","买卖":"mǎimai: việc buôn bán, việc kinh doanh; mǎimài: mua và bán. Ví dụ: 他做小买卖。 (Anh ấy buôn bán nhỏ.) / 不得非法买卖野生动物。 (Không được mua bán trái phép động vật hoang dã.)","裁缝":"cáifeng: thợ may; cáiféng: cắt may. Ví dụ: 她是一名裁缝。 (Cô ấy là thợ may.) / 她擅长裁缝衣服。 (Cô ấy giỏi cắt may quần áo.)","公道":"gōngdao: công bằng, hợp lý; gōngdào: lẽ công bằng. Ví dụ: 这家店的价格很公道。 (Giá ở cửa hàng này rất hợp lý.) / 大家希望讨回公道。 (Mọi người mong đòi lại công bằng.)","大意":"dàyi: sơ ý, bất cẩn; dàyì: ý chính. Ví dụ: 开车时不能大意。 (Khi lái xe không được bất cẩn.) / 请概括文章的大意。 (Hãy tóm tắt ý chính của bài viết.)","大方":"dàfang: hào phóng, tự nhiên; dàfāng: người am hiểu, chuyên gia (trong 见笑大方). Ví dụ: 他对朋友很大方。 (Anh ấy rất hào phóng với bạn bè.) / 这种错误难免见笑大方。 (Lỗi này khó tránh bị người am hiểu chê cười.)","结实":"jiēshi: chắc chắn, khỏe mạnh; jiēshí: kết hạt, kết quả (thực vật). Ví dụ: 这张桌子很结实。 (Chiếc bàn này rất chắc chắn.) / 植物开花结实。 (Cây ra hoa, kết hạt.)","踏实":"tāshi: vững vàng, yên tâm; 踏 trong 脚踏实地 đọc tà. Ví dụ: 他做事很踏实。 (Anh ấy làm việc rất chắc chắn.) / 做事要脚踏实地。 (Làm việc phải thực tế, vững vàng.)","标识":"biāoshí: dấu hiệu, nhận diện; biāozhì: cũng được dùng với nghĩa dấu hiệu, ký hiệu. Ví dụ: 请注意入口处的标识。 (Hãy chú ý biển chỉ dẫn ở lối vào.) / 这些标识可以帮助我们找到出口。 (Các biển này giúp chúng ta tìm lối ra.)","流血":"liúxuè: chảy máu, đổ máu (cách đọc đầy đủ); 血 cũng đọc xiě trong khẩu ngữ, ví dụ 流血 liúxiě. Ví dụ: 他的手指流血了。 (Ngón tay anh ấy chảy máu.) / 战争造成流血和伤亡。 (Chiến tranh gây đổ máu và thương vong.)","人家":"rénjia: người ta, đại từ chỉ người khác; rénjiā: nhà dân, hộ gia đình. Ví dụ: 别打扰人家。 (Đừng làm phiền người ta.) / 山下有几户人家。 (Dưới chân núi có vài hộ dân.)"});
  if(w.h==="上"&&w.p==="shang"){w.identityKeyV28=duckLexKey(w);w.p="shàng";}
+ const toneFixes={"固执":["gùzhi","gùzhí"],"格式":["géshi","géshì"],"试探":["shìtan","shìtàn"]};const toneFix=toneFixes[w.h];if(toneFix&&w.p===toneFix[0]){w.identityKeyV28=duckLexKey(w);w.p=toneFix[1];w.lessonPinyinRepairV28=true;}
  if(Object.prototype.hasOwnProperty.call(notes,w.h))w.lessonReadingNoteV28=notes[w.h];
  return w;
 }
@@ -414,7 +416,7 @@ if(window.DUCK_V8)window.DUCK_V8.enrich(DUCK_LINKED_LESSONS,HSK_IMPORTED_WORDS);
 DUCK_LINKED_LESSONS.forEach(l=>{l.words=l.words.map(w=>duckCurriculumReadingNote({...w}));});
 var duckV8Plans=new Map();
 function duckV26Fixed(l){return !!(l.extra||window.HSK_CURRICULUM_V26?.get(l)||window.HSK_CURRICULUM_V26?.supplementExamples[l.id]);}
-function duckV26Revision(l){if(l.extra&&duckExtraUnits.get(l.id)?.words.some(w=>w.source==="Hiệu đính trong Lộ trình"))return "v28-reading1";if(["extra-79-verb-70","extra-79-adjective-5"].includes(l.id))return "v28-paired1";if(l.id==="book-5-18")return "v28-source18";if(l.extra&&window.HSK_EXTRA_V27?.get(l.level,l.topic,l.id)?.id===l.id||l.id==="book-5-18"&&window.HSK_CURRICULUM_V26?.get(l)||l.level===5&&l.n<=17&&window.HSK_CURRICULUM_V26?.get(l)||l.level===79&&window.HSK_CURRICULUM_V26?.get(l))return "v28";return l.extra||l.level===4&&l.n<=10||l.level===5&&l.n>=19||l.level===6?"v27":duckV26Fixed(l)?"v26":"v810";}
+function duckV26Revision(l){if(l.extra&&duckExtraUnits.get(l.id)?.words.some(w=>w.lessonSourceRepairV28||w.lessonPinyinRepairV28))return "v28-prep-reading2";if(l.extra&&duckExtraUnits.get(l.id)?.words.some(w=>w.source==="Hiệu đính trong Lộ trình"))return "v28-reading1";if(["extra-79-verb-70","extra-79-adjective-5"].includes(l.id))return "v28-paired1";if(l.id==="book-5-18")return "v28-source18";if(l.extra&&window.HSK_EXTRA_V27?.get(l.level,l.topic,l.id)?.id===l.id||l.id==="book-5-18"&&window.HSK_CURRICULUM_V26?.get(l)||l.level===5&&l.n<=17&&window.HSK_CURRICULUM_V26?.get(l)||l.level===79&&window.HSK_CURRICULUM_V26?.get(l))return "v28";return l.extra||l.level===4&&l.n<=10||l.level===5&&l.n>=19||l.level===6?"v27":duckV26Fixed(l)?"v26":"v810";}
 function duckV26MasteryPassed(m){return !!m&&Number(m.total)>0&&Number(m.best)>=Math.ceil(Number(m.total)*.8);}
 function duckV26Questions(l,u){
  const api=window.HSK_CURRICULUM_V26;
@@ -676,6 +678,20 @@ for(var _lev of [1,2,3,4,5,6,79]){
   }),grammar:curated?[[curated.title,curated.rule,...curated.examples[0]]]:[[t[j],t[j+1],t[j+2],t[j+3]]],curated,dialogue,contextLines:dialogue.slice(),questions:[],ready:false});
  });
 }
+// PREP HSK2 printed rows 72,74,100,130 visually checked against the supplied PDF (pp.6,8,10).
+// Keep the imported catalog quarantine/IDs unchanged. Restore corrected learning entries only in existing lessons.
+// 近 already occurs in book-2-7; 开车 and 明年 already have correct HSK1 entries.
+// 绿 is independently supported and resolves the color gloss in row 130, not an assertion that PREP printed 绿.
+var duckRestoredPrepRowsV28=[["extra-2-time-1",920000072,72,"过年","guònián","Đón Tết, ăn Tết","Động từ","我们回家过年。","Wǒmen huí jiā guònián.","Chúng tôi về nhà ăn Tết."],["extra-2-verb-1",920000074,74,"过去","guòqù","Đi qua, trôi qua; trước đây, quá khứ","Động từ / danh từ","一个小时过去了。","Yí ge xiǎoshí guòqù le.","Một giờ đã trôi qua."],["extra-2-adjective-1",920000130,130,"绿","lǜ","Xanh lá cây","Tính từ","这件衣服是绿色的。","Zhè jiàn yīfu shì lǜsè de.","Chiếc áo này màu xanh lá cây."]];
+for(const [lessonId,id,n,h,p,v,kind,cn,py,vi] of duckRestoredPrepRowsV28){
+ const u=duckExtraUnits.get(lessonId);if(!u)throw Error("Missing PREP restoration lesson "+lessonId);
+ const exists=[...DUCK_LINKED_LESSONS,...duckExtraUnits.values()].some(x=>x.level===2&&x.words.some(w=>w.h===h));
+ if(exists)continue;
+ const word={id,n,h,p,v,kind,level:2,bookId:lessonId,source:"PREP HSK2 · hiệu đính riêng cho Lộ trình",lessonSourceRepairV28:true,lessonExample:{cn,py,vi,src:"own"}};
+ u.words.push(word);duckChapterWords.set(id,word);
+ // Separate sentences for the restored vocabulary. Preserve earlier reading order and IDs.
+ u.contextLines.push([cn,vi]);u.dialogue.push([cn,vi]);
+}
 function duckExtraLoadAsset(group){
  if(!duckExtraAssets.has(group))duckExtraAssets.set(group,fetch("flash-examples-v717-"+group+".json?v=lesson-audit-20261211").then(r=>{if(!r.ok)throw Error("example asset");return r["json"]();}).then(d=>{if(!d.entries)throw Error("example data");return d.entries;}).catch(e=>{duckExtraAssets.delete(group);throw e;}));
  return duckExtraAssets.get(group);
@@ -778,7 +794,7 @@ window.HSKDuckAuditTextbooksV28=function(){
 };
 // Comprehensive read-only curriculum diagnostics. Structural checks are not language certification.
 window.HSKDuckAuditCurriculumV28=async function(){
- const out={lessons:0,levels:{},stageQuestions:{read:0,grammar:0,cloze:0,assessment:0},listening:0,issues:[],reviewCandidates:[],contextualNotes:[],lessonCorrections:[]};
+ const out={lessons:0,levels:{},stageQuestions:{read:0,grammar:0,cloze:0,assessment:0},listening:0,issues:[],reviewCandidates:[],contextualNotes:[],lessonCorrections:[],sourceRestorations:[],pinyinRepairs:[],readingPairs:0,readingCandidates:[]};
  const ids=new Set();
  for(const l of [...DUCK_TEXTBOOKS,...duckExtraBooks.values()]){
   if(l.extra){duckExtraLoad(l,true);await duckExtraLoads.get(l.id);}
@@ -791,9 +807,24 @@ window.HSKDuckAuditCurriculumV28=async function(){
    if(!String(w.h||"").trim()||!String(w.p||"").trim()||!String(w.v||"").trim())out.issues.push([l.id,"word",i]);
    if(w.lessonReadingNoteV28)out.contextualNotes.push([l.id,w.h,w.p,w.lessonReadingNoteV28]);
    if(w.source==="Hiệu đính trong Lộ trình")out.lessonCorrections.push([l.id,w.h,w.p,w.v]);
+   if(w.lessonSourceRepairV28)out.sourceRestorations.push([l.id,w.h,w.p,w.id]);
+   if(w.lessonPinyinRepairV28)out.pinyinRepairs.push([l.id,w.h,w.p]);
 
   }
-  for(const [i,row] of (u?.dialogue||[]).entries())if(!String(row[0]||"").trim()||!String(row[1]||"").trim())out.issues.push([l.id,"reading",i]);
+  const readingSeen=new Map();
+  for(const [i,row] of (u?.dialogue||[]).entries()){
+   out.readingPairs++;
+   const cn=String(row[0]||"").trim(),vi=String(row[1]||"").trim();
+   if(!cn||!vi)out.issues.push([l.id,"reading",i]);
+   else{
+    const key=normalizeHan(cn);
+    if(!/[\u3400-\u9fff]/.test(cn)||!/[a-zA-Z\u00c0-\u024f]/.test(vi)||/[\u3400-\u9fff]/.test(vi))out.readingCandidates.push([l.id,i,"language-mix",cn,vi]);
+    if(readingSeen.has(key))out.readingCandidates.push([l.id,i,"duplicate-reading",cn,vi,readingSeen.get(key)]);
+    else readingSeen.set(key,vi);
+    const cSpeaker=cn.match(/^([ABＡＢ])[：:]/i),vSpeaker=vi.match(/^([ABＡＢ])[：:]/i);
+    if(!!cSpeaker!==!!vSpeaker||(cSpeaker&&vSpeaker&&cSpeaker[1].normalize("NFKC").toUpperCase()!==vSpeaker[1].normalize("NFKC").toUpperCase()))out.readingCandidates.push([l.id,i,"speaker-mismatch",cn,vi]);
+   }
+  }
   const k=window.HSK_CURRICULUM_V26?.get(l)||(u?.curated?[u.curated]:[]);
   for(const x of k){
    if(!x.title||!x.rule||x.examples?.length!==2||x.examples.some(e=>e.length!==2||e.some(t=>!String(t).trim())))out.issues.push([l.id,"knowledge",x.title]);
@@ -958,7 +989,7 @@ function duckRoadmapGrammarHtml(l,u){
 function duckLinkedStageContent(l,selected){var u=duckLinked(l.id),p=duckLinkedPack(l.id);
  var body="";
  if(selected==="flash"){body='<h2>Từ vựng bài '+l.n+'</h2><p class="hint-text">'+duckLinkedFlash(p).length+' / '+p.words.length+' thẻ đã nhớ · '+esc(duckLessonCoverageText(u))+'</p>'+button("Học Flashcard riêng bài này","duckStart",'data-pack="'+p.key+'"',"")+'<div class="duck-word-list">'+p.words.map(function(w){return '<article class="duck-word-row" data-chapter-word-id="'+w.id+'"><div><strong class="word-char" lang="zh-CN">'+esc(w.h)+'</strong><span class="word-pinyin">'+esc(w.p)+'</span></div><div><strong>'+esc(w.v)+'</strong>'+(w.pos?'<small class="duck-v8-word-source">'+esc(w.pos)+'</small>':"")+(w.lessonReadingNoteV28?'<p class="hint-text duck-reading-note-v28">'+esc(w.lessonReadingNoteV28)+'</p>':"")+(w.lessonExample?.cn?'<div class="duck-v8-example"><b lang="zh-CN">'+esc(w.lessonExample.cn)+'</b><small>'+esc(w.lessonExample.vi||"")+'</small></div>':"")+'</div>'+button(ic("audio"),"duckLinkedSpeak",'data-book="'+l.id+'" data-id="'+w.id+'"',"secondary sm")+'<span class="study-pill">'+(duckLinkedFlash(p).includes(w.id)?"Đã nhớ":"Chưa nhớ")+'</span></article>';}).join("")+'</div>';}
- if(selected==="read"){body=(l.extra&&u.curated?'<h2>Đọc theo chủ điểm</h2><p class="hint-text">Mẫu tình huống theo '+esc(hskVocabLabel(l.level))+'; các câu luyện từ bên dưới được trình bày riêng, không phải một đoạn hội thoại liên tục.</p>':'<h2>Luyện đọc bổ trợ</h2><p class="hint-text">Câu mẫu và câu hỏi dưới đây do HSK Duck bổ sung, không phải nội dung nguyên bản của sách bài tập.</p>')+u.dialogue.map(function(x,i){return (l.extra&&u.curated&&i===u.contextLines.length?'<h3 class="duck-extra-reading-heading">Câu luyện từ vựng trong ngữ cảnh</h3>':l.id==="book-1-3"&&i%3===0?'<h3>'+esc(["1. Hỏi tên","2. Hỏi nghề nghiệp","3. Hỏi quốc tịch"][i/3])+'</h3>':"")+'<div class="duck-linked-line"><b lang="zh-CN">'+esc(x[0])+'</b><p>'+esc(x[1])+'</p>'+button(ic("audio")+" Nghe","duckLinkedAudio",'data-book="'+l.id+'" data-id="'+i+'"',"secondary sm")+'</div>';}).join("")+duckV8QuizHtml(l,"read");}
+ if(selected==="read"){body=(l.extra&&u.curated?'<h2>Đọc theo chủ điểm</h2><p class="hint-text">Mẫu tình huống theo '+esc(hskVocabLabel(l.level))+'; các câu luyện từ bên dưới được trình bày riêng, không phải một đoạn hội thoại liên tục.</p>':'<h2>Luyện đọc bổ trợ</h2><p class="hint-text">Các đoạn hội thoại, câu mẫu và bản dịch dưới đây do HSK Duck biên soạn theo chủ đề bài học, không phải bản chép hoặc bản dịch đầy đủ của bài khóa giáo trình. Đọc bài khóa gốc trong tài liệu của bài.</p>')+u.dialogue.map(function(x,i){return (l.extra&&u.curated&&i===u.contextLines.length?'<h3 class="duck-extra-reading-heading">Câu luyện từ vựng trong ngữ cảnh</h3>':l.id==="book-1-3"&&i%3===0?'<h3>'+esc(["1. Hỏi tên","2. Hỏi nghề nghiệp","3. Hỏi quốc tịch"][i/3])+'</h3>':"")+'<div class="duck-linked-line"><b lang="zh-CN">'+esc(x[0])+'</b><p>'+esc(x[1])+'</p>'+button(ic("audio")+" Nghe","duckLinkedAudio",'data-book="'+l.id+'" data-id="'+i+'"',"secondary sm")+'</div>';}).join("")+duckV8QuizHtml(l,"read");}
  if(selected==="grammar"){body=duckRoadmapGrammarHtml(l,u)+duckV8QuizHtml(l,"grammar");}
  if(selected==="listen"){body=duckSharedListening(l);}
  if(selected==="practice"){body='<h2>Luyện tập bổ trợ và vận dụng</h2><p>Hoàn thành các bài trắc nghiệm và thực hành theo chủ điểm. Ghép cặp là hoạt động củng cố thêm.</p>'+duckPracticeCards(p,true)+(duckLessonRoom?.key===l.id&&urlPage()==="flashcards"?duckLessonMatchPanel(p):button("Ghép cặp từ của bài","nav",'data-to="games"',"secondary"))+duckV8QuizHtml(l,"context");}

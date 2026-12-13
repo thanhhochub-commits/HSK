@@ -255,7 +255,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "958aa41f5e45cc623fa94d4cf13697e04994b88f"
+      "48fb6b1c1499367654b4385bc72aecf9dbfc9a3c"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -280,14 +280,31 @@
       "verifiedJob": 151013320559
     },
     "dictationGate": {
-      "status": "Pending CI on final fix and regression tests",
+      "status": "Pending CI after fixing private-state access in test harness",
       "appFix": "008bd0b4ab9cc4ade12664b75e5d5ee84fcf16a9",
       "testCommits": [
         "c77da214e81a2bb7fc337a179030330d081c4dba",
         "958aa41f5e45cc623fa94d4cf13697e04994b88f"
       ],
       "bug": "After successful grading without explicit audio selection, lookup of first unfinished item could make replay, hint, reveal and grading use next sentence while previous still displayed.",
-      "scope": "Displayed sentence binding, reveal no credit, incorrect answer no credit, correct answer idempotent, XP and mastery persistence, speed change, stop and stale speech callback, speech error; mocked engine only."
+      "scope": "Displayed sentence binding, reveal no credit, incorrect answer no credit, correct answer idempotent, XP and mastery persistence, speed change, stop and stale speech callback, speech error; mocked engine only.",
+      "testHarnessFailure": {
+        "run": 49093167359,
+        "reason": "App is an IIFE; duckListenDone is private. Test attempted direct reference.",
+        "fixCommits": [
+          "f3ad106555d49116325d99d92373ce514c474d2c",
+          "48fb6b1c1499367654b4385bc72aecf9dbfc9a3c"
+        ],
+        "scope": "Read-only snapshots available only at hostname 127.0.0.1 with injected speech fixture. No production account or mutable state exposed."
+      }
+    },
+    "flashcardGate": {
+      "status": "Pending CI",
+      "commits": [
+        "fd95921950ab0e72e7927a659c9e4c5d73cffb45",
+        "48fb6b1c1499367654b4385bc72aecf9dbfc9a3c"
+      ],
+      "scope": "Real UI click actions: flip, retry to queue tail, remember, undo queue and XP, persistence after reload; both Chromium viewports. Not a comprehensive SRS audit."
     }
   },
   "classification": {

@@ -24,7 +24,7 @@ try {
    window.alert=message=>audit.alerts.push(String(message));
   });
   const page=await context.newPage(),errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE_EXCEPTION',e.message);});
   const open=async hash=>{
    await page.goto('http://127.0.0.1:8765/index.html#'+hash,{waitUntil:'domcontentloaded'});
    await page.locator('main[data-view]').waitFor();
@@ -253,6 +253,20 @@ try {
    assert.match(await page.locator('.quiz-result .big-number').innerText(),/^1\s*\//);
    console.log('NATIVE_EXAM_FLOW_PASS',viewport.width,b.level,b.code);
   }
+  // Advanced exams remain deliberately unavailable until a reviewed HTML pack exists.
+  await open('exam?library=1');
+  await page.locator('[data-action=examLevel][data-id="7"]').click();
+  for(const paper of [1,2,3,4,5]){
+   await page.locator('[data-action=advancedPracticeSetup][data-id="'+paper+'"]').click();
+   await page.locator('#duck-exam-setup button[type=submit]').click();
+   const advanced=page.locator('.exam-advanced-shell');
+   await advanced.locator('#advancedQuestionContent').getByText(/chưa có bản nội dung chữ được kiểm định/).waitFor();
+   assert.equal(await advanced.locator('canvas,iframe,.duck-pdf-reader').count(),0);
+   assert(await advanced.locator('[data-advanced-finish]').isDisabled());
+   await advanced.locator('[data-action=advancedExit]').first().click();
+   await page.locator('[data-action=advancedPracticeSetup][data-id="'+paper+'"]').waitFor();
+  }
+  console.log('ADVANCED_UNAPPROVED_CONTENT_BLOCK_PASS',viewport.width);
   assert.deepEqual(errors,[],'Browser exceptions at '+viewport.width);
   results.push({viewport,stats,status:'PASS'});
   await context.close();

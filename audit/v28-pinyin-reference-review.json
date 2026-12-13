@@ -1,0 +1,5706 @@
+{
+  "source": "https://github.com/ivankra/hsk30/blob/master/hsk30-expanded.csv",
+  "referenceBlob": "edcc4253437f651e008f6c6b9d3aa185ec6d5b3a",
+  "method": "Secondary transcription of 2021 HSK standard; exact normalized Pinyin compared to both Pinyin and WebPinyin, without stripping tone accents. Match is corroboration only, not semantic certification. Different or absent readings require lexical/context review; no automatic replacements.",
+  "counts": {
+    "COMPLEX": {
+      "reference_match": 66,
+      "different_review": 3,
+      "not_in_reference": 3
+    },
+    "VARIANT": {
+      "reference_match": 272,
+      "different_review": 3,
+      "not_in_reference": 22
+    },
+    "CONTEXT": {
+      "reference_match": 122,
+      "not_in_reference": 25
+    }
+  },
+  "rows": [
+    {
+      "queue": "COMPLEX",
+      "level": 2,
+      "n": 177,
+      "h": "上 面",
+      "p": "shàngmiàn",
+      "referencePinyin": [
+        "shàngmiàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 2,
+      "n": 179,
+      "h": "上 网",
+      "p": "shàngwǎng",
+      "referencePinyin": [
+        "shàngwǎng",
+        "shàng∥wǎng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 2,
+      "n": 221,
+      "h": "小 时",
+      "p": "xiǎoshí",
+      "referencePinyin": [
+        "xiǎoshí"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 2,
+      "n": 223,
+      "h": "下 去",
+      "p": "xiàqu",
+      "referencePinyin": [
+        "xiàqù",
+        "xià∥·qù"
+      ],
+      "status": "different_review"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 2,
+      "n": 249,
+      "h": "有时（候）",
+      "p": "yǒushí(hou)",
+      "referencePinyin": [
+        "yǒushí",
+        "yǒushíhou"
+      ],
+      "status": "different_review"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 2,
+      "n": 266,
+      "h": "这 样",
+      "p": "zhèyàng",
+      "referencePinyin": [
+        "zhèyàng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 78,
+      "h": "乘1",
+      "p": "chéng",
+      "referencePinyin": [
+        "chéng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 147,
+      "h": "等2",
+      "p": "děng",
+      "referencePinyin": [
+        "děng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 473,
+      "h": "两2",
+      "p": "liǎng",
+      "referencePinyin": [
+        "liǎng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 646,
+      "h": "生1",
+      "p": "shēng",
+      "referencePinyin": [
+        "shēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 647,
+      "h": "生2",
+      "p": "shēng",
+      "referencePinyin": [
+        "shēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 650,
+      "h": "省1",
+      "p": "shěng",
+      "referencePinyin": [
+        "shěng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 771,
+      "h": "为1",
+      "p": "wéi",
+      "referencePinyin": [
+        "wèi",
+        "wéi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 938,
+      "h": "之1",
+      "p": "zhī",
+      "referencePinyin": [
+        "zhī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 972,
+      "h": "转机1",
+      "p": "zhuǎnjī",
+      "referencePinyin": [
+        "zhuǎnjī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 4,
+      "n": 996,
+      "h": "作为1",
+      "p": "zuòwéi",
+      "referencePinyin": [
+        "zuòwéi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 40,
+      "h": "本2",
+      "p": "běn",
+      "referencePinyin": [
+        "běn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 66,
+      "h": "别2",
+      "p": "bié",
+      "referencePinyin": [
+        "bié"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 83,
+      "h": "才2",
+      "p": "cái",
+      "referencePinyin": [
+        "cái"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 132,
+      "h": "称1",
+      "p": "chēng",
+      "referencePinyin": [
+        "chēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 133,
+      "h": "称2",
+      "p": "chēng",
+      "referencePinyin": [
+        "chēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 143,
+      "h": "成年1",
+      "p": "chéngnián",
+      "referencePinyin": [
+        "chéngnián"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 284,
+      "h": "调1",
+      "p": "diào",
+      "referencePinyin": [
+        "diào",
+        "tiáo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 369,
+      "h": "副1",
+      "p": "fù",
+      "referencePinyin": [
+        "fù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 767,
+      "h": "面2",
+      "p": "miàn",
+      "referencePinyin": [
+        "miàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 779,
+      "h": "命1",
+      "p": "mìng",
+      "referencePinyin": [
+        "mìng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 825,
+      "h": "批1",
+      "p": "pī",
+      "referencePinyin": [
+        "pī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 826,
+      "h": "批2",
+      "p": "pī",
+      "referencePinyin": [
+        "pī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 859,
+      "h": "签1",
+      "p": "qiān",
+      "referencePinyin": [
+        "qiān"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 989,
+      "h": "升1",
+      "p": "shēng",
+      "referencePinyin": [
+        "shēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 998,
+      "h": "省2",
+      "p": "shěng",
+      "referencePinyin": [
+        "shěng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 1098,
+      "h": "所1",
+      "p": "suǒ",
+      "referencePinyin": [
+        "suǒ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 1184,
+      "h": "为2",
+      "p": "wéi",
+      "referencePinyin": [
+        "wèi",
+        "wéi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 1195,
+      "h": "喂2",
+      "p": "wèi",
+      "referencePinyin": [
+        "wèi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 5,
+      "n": 1499,
+      "h": "支1",
+      "p": "zhī",
+      "referencePinyin": [
+        "zhī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 157,
+      "h": "乘2",
+      "p": "chéng",
+      "referencePinyin": [
+        "chéng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 407,
+      "h": "副2",
+      "p": "fù",
+      "referencePinyin": [
+        "fù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 413,
+      "h": "该2",
+      "p": "gāi",
+      "referencePinyin": [
+        "gāi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 741,
+      "h": "局1",
+      "p": "jú",
+      "referencePinyin": [
+        "jú"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 742,
+      "h": "局2",
+      "p": "jú",
+      "referencePinyin": [
+        "jú"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 850,
+      "h": "料1",
+      "p": "liào",
+      "referencePinyin": [
+        "liào"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 851,
+      "h": "料2",
+      "p": "liào",
+      "referencePinyin": [
+        "liào"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 863,
+      "h": "露1",
+      "p": "lù",
+      "referencePinyin": [
+        "lòu",
+        "lù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 1169,
+      "h": "升2",
+      "p": "shēng",
+      "referencePinyin": [
+        "shēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 1254,
+      "h": "所2",
+      "p": "suǒ",
+      "referencePinyin": [
+        "suǒ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 1653,
+      "h": "则1",
+      "p": "zé",
+      "referencePinyin": [
+        "zé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 6,
+      "n": 1694,
+      "h": "支2",
+      "p": "zhī",
+      "referencePinyin": [
+        "zhī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 494,
+      "h": "成年2",
+      "p": "chéngnián",
+      "referencePinyin": [
+        "chéngnián"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 714,
+      "h": "打2",
+      "p": "dǎ",
+      "referencePinyin": [
+        "dǎ",
+        "dá"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 898,
+      "h": "调2",
+      "p": "diào",
+      "referencePinyin": [
+        "diào",
+        "tiáo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 1168,
+      "h": "粉丝1",
+      "p": "fěnsī",
+      "referencePinyin": [
+        "fěnsī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 1169,
+      "h": "粉丝2",
+      "p": "fěnsī",
+      "referencePinyin": [
+        "fěnsī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 1618,
+      "h": "和2",
+      "p": "hé",
+      "referencePinyin": [
+        "hé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 2681,
+      "h": "露2",
+      "p": "lù",
+      "referencePinyin": [
+        "lòu",
+        "lù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 2719,
+      "h": "麻1",
+      "p": "má",
+      "referencePinyin": [
+        "má"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 2720,
+      "h": "麻2",
+      "p": "má",
+      "referencePinyin": [
+        "má"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 2726,
+      "h": "码1",
+      "p": "mǎ",
+      "referencePinyin": [
+        "mǎ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 2727,
+      "h": "码2",
+      "p": "mǎ",
+      "referencePinyin": [
+        "mǎ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 2852,
+      "h": "命2",
+      "p": "mìng",
+      "referencePinyin": [
+        "mìng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 3202,
+      "h": "签2",
+      "p": "qiān",
+      "referencePinyin": [
+        "qiān"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 5123,
+      "h": "则2",
+      "p": "zé",
+      "referencePinyin": [
+        "zé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 5274,
+      "h": "之2",
+      "p": "zhī",
+      "referencePinyin": [
+        "zhī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 5331,
+      "h": "制服1",
+      "p": "zhìfú",
+      "referencePinyin": [
+        "zhìfú"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 5332,
+      "h": "制服2",
+      "p": "zhìfú",
+      "referencePinyin": [
+        "zhìfú"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 5444,
+      "h": "转机2",
+      "p": "zhuǎnjī",
+      "referencePinyin": [
+        "zhuǎnjī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 5513,
+      "h": "自负1",
+      "p": "zìfù",
+      "referencePinyin": [
+        "zìfù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 5514,
+      "h": "自负2",
+      "p": "zìfù",
+      "referencePinyin": [
+        "zìfù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 79,
+      "n": 5594,
+      "h": "作为2",
+      "p": "zuòwéi",
+      "referencePinyin": [
+        "zuòwéi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 1,
+      "n": 122,
+      "h": "没（有）",
+      "p": "méi(yǒu)",
+      "referencePinyin": [
+        "méi"
+      ],
+      "status": "different_review"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 2,
+      "n": 193,
+      "h": "虽然…但是…",
+      "p": "suīrán…dànshì…",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 2,
+      "n": 243,
+      "h": "因为…所以…",
+      "p": "yīnwèi…suǒyǐ…",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "COMPLEX",
+      "level": 1,
+      "n": 265,
+      "h": "有（一）点儿",
+      "p": "yǒu(yì)diǎnr",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 4,
+      "h": "爸爸",
+      "p": "bàba",
+      "referencePinyin": [
+        "bàba",
+        "bà"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 15,
+      "h": "不客气",
+      "p": "búkèqi",
+      "referencePinyin": [
+        "bù kèqì",
+        "bú kèqì"
+      ],
+      "status": "different_review"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 40,
+      "h": "弟弟",
+      "p": "dìdi",
+      "referencePinyin": [
+        "dìdi",
+        "dì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 41,
+      "h": "东西",
+      "p": "dōngxi",
+      "referencePinyin": [
+        "dōngxi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 47,
+      "h": "多少",
+      "p": "duōshao",
+      "referencePinyin": [
+        "duōshao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 61,
+      "h": "哥哥",
+      "p": "gēge",
+      "referencePinyin": [
+        "gēge",
+        "gē"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 119,
+      "h": "妈妈",
+      "p": "māma",
+      "referencePinyin": [
+        "māma",
+        "mā"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 124,
+      "h": "妹妹",
+      "p": "mèimei",
+      "referencePinyin": [
+        "mèimei",
+        "mèi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 132,
+      "h": "名字",
+      "p": "míngzi",
+      "referencePinyin": [
+        "míngzi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 136,
+      "h": "那个",
+      "p": "nàge",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 156,
+      "h": "女朋友",
+      "p": "nǚpéngyou",
+      "referencePinyin": [
+        "nǚpéngyou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 158,
+      "h": "朋友",
+      "p": "péngyou",
+      "referencePinyin": [
+        "péngyou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 160,
+      "h": "漂亮",
+      "p": "piàoliang",
+      "referencePinyin": [
+        "piàoliang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 173,
+      "h": "认识",
+      "p": "rènshi",
+      "referencePinyin": [
+        "rènshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 188,
+      "h": "时候",
+      "p": "shíhou",
+      "referencePinyin": [
+        "shíhou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 217,
+      "h": "晚上",
+      "p": "wǎnshang",
+      "referencePinyin": [
+        "wǎnshang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 230,
+      "h": "先生",
+      "p": "xiānsheng",
+      "referencePinyin": [
+        "xiānsheng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 241,
+      "h": "谢谢",
+      "p": "xièxie",
+      "referencePinyin": [
+        "xièxie"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 242,
+      "h": "喜欢",
+      "p": "xǐhuan",
+      "referencePinyin": [
+        "xǐhuan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 247,
+      "h": "休息",
+      "p": "xiūxi",
+      "referencePinyin": [
+        "xiūxi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 258,
+      "h": "衣服",
+      "p": "yīfu",
+      "referencePinyin": [
+        "yīfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 275,
+      "h": "早上",
+      "p": "zǎoshang",
+      "referencePinyin": [
+        "zǎoshang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 281,
+      "h": "这个",
+      "p": "zhège",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 19,
+      "h": "不好意思",
+      "p": "bùhǎoyìsi",
+      "referencePinyin": [
+        "bù hǎoyìsi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 46,
+      "h": "弟弟",
+      "p": "dìdi",
+      "referencePinyin": [
+        "dìdi",
+        "dì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 59,
+      "h": "告诉",
+      "p": "gàosu",
+      "referencePinyin": [
+        "gàosu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 61,
+      "h": "哥哥",
+      "p": "gēge",
+      "referencePinyin": [
+        "gēge",
+        "gē"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 69,
+      "h": "过",
+      "p": "guo",
+      "referencePinyin": [
+        "guò",
+        "guo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 76,
+      "h": "还是",
+      "p": "háishi",
+      "referencePinyin": [
+        "háishi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 89,
+      "h": "回去",
+      "p": "huíqu",
+      "referencePinyin": [
+        "huíqù",
+        "huí∥·qù"
+      ],
+      "status": "different_review"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 98,
+      "h": "姐姐",
+      "p": "jiějie",
+      "referencePinyin": [
+        "jiějie",
+        "jiě"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 131,
+      "h": "路上",
+      "p": "lùshang",
+      "referencePinyin": [
+        "lùshang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 137,
+      "h": "没意思",
+      "p": "méiyìsi",
+      "referencePinyin": [
+        "méi yìsi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 138,
+      "h": "妹妹",
+      "p": "mèimei",
+      "referencePinyin": [
+        "mèimei",
+        "mèi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 147,
+      "h": "奶奶",
+      "p": "nǎinai",
+      "referencePinyin": [
+        "nǎinai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 185,
+      "h": "事情",
+      "p": "shìqing",
+      "referencePinyin": [
+        "shìqing"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 190,
+      "h": "舒服",
+      "p": "shūfu",
+      "referencePinyin": [
+        "shūfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 210,
+      "h": "网上",
+      "p": "wǎngshang",
+      "referencePinyin": [
+        "wǎng shang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 211,
+      "h": "晚上",
+      "p": "wǎnshang",
+      "referencePinyin": [
+        "wǎnshang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 222,
+      "h": "小时候",
+      "p": "xiǎoshíhou",
+      "referencePinyin": [
+        "xiǎoshíhou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 229,
+      "h": "休息",
+      "p": "xiūxi",
+      "referencePinyin": [
+        "xiūxi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 233,
+      "h": "眼睛",
+      "p": "yǎnjing",
+      "referencePinyin": [
+        "yǎnjing"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 239,
+      "h": "爷爷",
+      "p": "yéye",
+      "referencePinyin": [
+        "yéye"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 245,
+      "h": "意思",
+      "p": "yìsi",
+      "referencePinyin": [
+        "yìsi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 250,
+      "h": "有意思",
+      "p": "yǒuyìsi",
+      "referencePinyin": [
+        "yǒu yìsi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 257,
+      "h": "早上",
+      "p": "zǎoshang",
+      "referencePinyin": [
+        "zǎoshang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 2,
+      "n": 259,
+      "h": "丈夫",
+      "p": "zhàngfu",
+      "referencePinyin": [
+        "zhàngfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 3,
+      "h": "爱人",
+      "p": "àiren",
+      "referencePinyin": [
+        "àiren"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 52,
+      "h": "差不多",
+      "p": "chàbuduō",
+      "referencePinyin": [
+        "chàbuduō"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 74,
+      "h": "大人",
+      "p": "dàren",
+      "referencePinyin": [
+        "dàren"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 91,
+      "h": "地方",
+      "p": "dìfang",
+      "referencePinyin": [
+        "dìfang",
+        "dìfāng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 113,
+      "h": "耳朵",
+      "p": "ěrduo",
+      "referencePinyin": [
+        "ěrduo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 152,
+      "h": "故事",
+      "p": "gùshi",
+      "referencePinyin": [
+        "gùshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 257,
+      "h": "凉快",
+      "p": "liángkuai",
+      "referencePinyin": [
+        "liángkuai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 345,
+      "h": "叔叔",
+      "p": "shūshu",
+      "referencePinyin": [
+        "shūshu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 366,
+      "h": "头发",
+      "p": "tóufa",
+      "referencePinyin": [
+        "tóufa"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 414,
+      "h": "行李",
+      "p": "xíngli",
+      "referencePinyin": [
+        "xíngli"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 466,
+      "h": "月亮",
+      "p": "yuèliang",
+      "referencePinyin": [
+        "yuèliang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 52,
+      "h": "部分",
+      "p": "bùfen",
+      "referencePinyin": [
+        "bùfen"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 96,
+      "h": "窗户",
+      "p": "chuānghu",
+      "referencePinyin": [
+        "chuānghu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 111,
+      "h": "答应",
+      "p": "dāying",
+      "referencePinyin": [
+        "dāying"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 115,
+      "h": "打招呼",
+      "p": "dǎzhāohu",
+      "referencePinyin": [
+        "dǎ zhāohu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 125,
+      "h": "大夫",
+      "p": "dàifu",
+      "referencePinyin": [
+        "dàifu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 154,
+      "h": "底下",
+      "p": "dǐxia",
+      "referencePinyin": [
+        "dǐxia"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 200,
+      "h": "费用",
+      "p": "fèiyong",
+      "referencePinyin": [
+        "fèiyong"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 241,
+      "h": "胳膊",
+      "p": "gēbo",
+      "referencePinyin": [
+        "gēbo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 251,
+      "h": "功夫",
+      "p": "gōngfu",
+      "referencePinyin": [
+        "gōngfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 264,
+      "h": "姑娘",
+      "p": "gūniang",
+      "referencePinyin": [
+        "gūniang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 300,
+      "h": "护士",
+      "p": "hùshi",
+      "referencePinyin": [
+        "hùshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 428,
+      "h": "咳嗽",
+      "p": "késou",
+      "referencePinyin": [
+        "késou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 432,
+      "h": "客气",
+      "p": "kèqi",
+      "referencePinyin": [
+        "kèqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 446,
+      "h": "困难",
+      "p": "kùnnan",
+      "referencePinyin": [
+        "kùnnan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 450,
+      "h": "来不及",
+      "p": "láibují",
+      "referencePinyin": [
+        "láibují"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 464,
+      "h": "厉害",
+      "p": "lìhai",
+      "referencePinyin": [
+        "lìhai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 465,
+      "h": "力气",
+      "p": "lìqi",
+      "referencePinyin": [
+        "lìqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 485,
+      "h": "留下",
+      "p": "liúxia",
+      "referencePinyin": [
+        "liúxia"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 494,
+      "h": "麻烦",
+      "p": "máfan",
+      "referencePinyin": [
+        "máfan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 552,
+      "h": "脾气",
+      "p": "píqi",
+      "referencePinyin": [
+        "píqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 559,
+      "h": "葡萄",
+      "p": "pútao",
+      "referencePinyin": [
+        "pútao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 560,
+      "h": "葡萄酒",
+      "p": "pútaojiǔ",
+      "referencePinyin": [
+        "pútaojiǔ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 584,
+      "h": "亲戚",
+      "p": "qīnqi",
+      "referencePinyin": [
+        "qīnqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 609,
+      "h": "热闹",
+      "p": "rènao",
+      "referencePinyin": [
+        "rènao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 614,
+      "h": "任务",
+      "p": "rènwu",
+      "referencePinyin": [
+        "rènwu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 629,
+      "h": "商量",
+      "p": "shāngliang",
+      "referencePinyin": [
+        "shāngliang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 649,
+      "h": "生意",
+      "p": "shēngyi",
+      "referencePinyin": [
+        "shēngyi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 653,
+      "h": "师傅",
+      "p": "shīfu",
+      "referencePinyin": [
+        "shīfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 679,
+      "h": "收拾",
+      "p": "shōushi",
+      "referencePinyin": [
+        "shōushi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 684,
+      "h": "受不了",
+      "p": "shòubuliǎo",
+      "referencePinyin": [
+        "shòubuliǎo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 689,
+      "h": "熟悉",
+      "p": "shúxi",
+      "referencePinyin": [
+        "shúxi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 811,
+      "h": "消息",
+      "p": "xiāoxi",
+      "referencePinyin": [
+        "xiāoxi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 817,
+      "h": "笑话",
+      "p": "xiàohua",
+      "referencePinyin": [
+        "xiàohua"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 826,
+      "h": "星星",
+      "p": "xīngxing",
+      "referencePinyin": [
+        "xīngxing"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 859,
+      "h": "要是",
+      "p": "yàoshi",
+      "referencePinyin": [
+        "yàoshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 908,
+      "h": "月饼",
+      "p": "yuèbing",
+      "referencePinyin": [
+        "yuèbing"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 919,
+      "h": "早晨",
+      "p": "zǎochen",
+      "referencePinyin": [
+        "zǎochen"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 944,
+      "h": "知识",
+      "p": "zhīshi",
+      "referencePinyin": [
+        "zhīshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 4,
+      "n": 964,
+      "h": "主意",
+      "p": "zhǔyi",
+      "referencePinyin": [
+        "zhǔyi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 71,
+      "h": "玻璃",
+      "p": "bōli",
+      "referencePinyin": [
+        "bōli"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 213,
+      "h": "打扮",
+      "p": "dǎban",
+      "referencePinyin": [
+        "dǎban"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 217,
+      "h": "打听",
+      "p": "dǎting",
+      "referencePinyin": [
+        "dǎting"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 230,
+      "h": "大爷",
+      "p": "dàye",
+      "referencePinyin": [
+        "dàye"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 276,
+      "h": "点心",
+      "p": "diǎnxin",
+      "referencePinyin": [
+        "diǎnxin"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 293,
+      "h": "豆腐",
+      "p": "dòufu",
+      "referencePinyin": [
+        "dòufu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 308,
+      "h": "队伍",
+      "p": "duìwu",
+      "referencePinyin": [
+        "duìwu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 582,
+      "h": "讲究",
+      "p": "jiǎngjiu",
+      "referencePinyin": [
+        "jiǎngjiu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 623,
+      "h": "精神",
+      "p": "jīngshen",
+      "referencePinyin": [
+        "jīngshén",
+        "jīngshen"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 674,
+      "h": "口袋",
+      "p": "kǒudai",
+      "referencePinyin": [
+        "kǒudai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 687,
+      "h": "姥姥",
+      "p": "lǎolao",
+      "referencePinyin": [
+        "lǎolao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 688,
+      "h": "老婆",
+      "p": "lǎopo",
+      "referencePinyin": [
+        "lǎopo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 689,
+      "h": "姥爷",
+      "p": "lǎoye",
+      "referencePinyin": [
+        "lǎoye"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 718,
+      "h": "粮食",
+      "p": "liángshi",
+      "referencePinyin": [
+        "liángshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 720,
+      "h": "了不起",
+      "p": "liǎobuqǐ",
+      "referencePinyin": [
+        "liǎobuqǐ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 749,
+      "h": "买卖",
+      "p": "mǎimai",
+      "referencePinyin": [
+        "mǎimai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 756,
+      "h": "玫瑰",
+      "p": "méigui",
+      "referencePinyin": [
+        "méigui"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 782,
+      "h": "模糊",
+      "p": "móhu",
+      "referencePinyin": [
+        "móhu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 970,
+      "h": "舍不得",
+      "p": "shěbude",
+      "referencePinyin": [
+        "shěbude"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 1075,
+      "h": "说不定",
+      "p": "shuōbudìng",
+      "referencePinyin": [
+        "shuōbudìng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 1103,
+      "h": "太太",
+      "p": "tàitai",
+      "referencePinyin": [
+        "tàitai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 1192,
+      "h": "尾巴",
+      "p": "wěiba",
+      "referencePinyin": [
+        "wěiba"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 1439,
+      "h": "运气",
+      "p": "yùnqi",
+      "referencePinyin": [
+        "yùnqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 1443,
+      "h": "在乎",
+      "p": "zàihu",
+      "referencePinyin": [
+        "zàihu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 5,
+      "n": 1594,
+      "h": "嘴巴",
+      "p": "zuǐba",
+      "referencePinyin": [
+        "zuǐba"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 49,
+      "h": "比方",
+      "p": "bǐfang",
+      "referencePinyin": [
+        "bǐfang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 154,
+      "h": "称呼",
+      "p": "chēnghu",
+      "referencePinyin": [
+        "chēnghu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 236,
+      "h": "打交道",
+      "p": "dǎjiāodao",
+      "referencePinyin": [
+        "dǎ jiāodao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 248,
+      "h": "大方",
+      "p": "dàfang",
+      "referencePinyin": [
+        "dàfang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 263,
+      "h": "耽误",
+      "p": "dānwu",
+      "referencePinyin": [
+        "dānwu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 285,
+      "h": "灯笼",
+      "p": "dēnglong",
+      "referencePinyin": [
+        "dēnglong"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 291,
+      "h": "地道",
+      "p": "dìdao",
+      "referencePinyin": [
+        "dìdào",
+        "dìdao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 344,
+      "h": "恶心",
+      "p": "ěxin",
+      "referencePinyin": [
+        "ěxin"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 454,
+      "h": "工夫",
+      "p": "gōngfu",
+      "referencePinyin": [
+        "gōngfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 474,
+      "h": "姑姑",
+      "p": "gūgu",
+      "referencePinyin": [
+        "gūgu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 503,
+      "h": "规矩",
+      "p": "guīju",
+      "referencePinyin": [
+        "guīju"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 684,
+      "h": "结实",
+      "p": "jiēshi",
+      "referencePinyin": [
+        "jiēshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 698,
+      "h": "戒指",
+      "p": "jièzhi",
+      "referencePinyin": [
+        "jièzhi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 735,
+      "h": "舅舅",
+      "p": "jiùjiu",
+      "referencePinyin": [
+        "jiùjiu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 767,
+      "h": "看不起",
+      "p": "kànbuqǐ",
+      "referencePinyin": [
+        "kànbuqǐ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 824,
+      "h": "老实",
+      "p": "lǎoshi",
+      "referencePinyin": [
+        "lǎoshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 826,
+      "h": "老太太",
+      "p": "lǎotàitai",
+      "referencePinyin": [
+        "lǎotàitai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 883,
+      "h": "马虎",
+      "p": "mǎhu",
+      "referencePinyin": [
+        "mǎhu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 898,
+      "h": "眉毛",
+      "p": "méimao",
+      "referencePinyin": [
+        "méimao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 927,
+      "h": "名气",
+      "p": "míngqi",
+      "referencePinyin": [
+        "míngqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 947,
+      "h": "脑袋",
+      "p": "nǎodai",
+      "referencePinyin": [
+        "nǎodai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1067,
+      "h": "情形",
+      "p": "qíngxing",
+      "referencePinyin": [
+        "qíngxing"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1178,
+      "h": "师父",
+      "p": "shīfu",
+      "referencePinyin": [
+        "shīfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1250,
+      "h": "岁数",
+      "p": "suìshu",
+      "referencePinyin": [
+        "suìshu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1255,
+      "h": "踏实",
+      "p": "tāshi",
+      "referencePinyin": [
+        "tāshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1349,
+      "h": "娃娃",
+      "p": "wáwa",
+      "referencePinyin": [
+        "wáwa"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1356,
+      "h": "外甥",
+      "p": "wàisheng",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1375,
+      "h": "委屈",
+      "p": "wěiqu",
+      "referencePinyin": [
+        "wěiqu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1403,
+      "h": "媳妇",
+      "p": "xífu",
+      "referencePinyin": [
+        "xífu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1414,
+      "h": "下功夫",
+      "p": "xiàgōngfu",
+      "referencePinyin": [
+        "xià gōngfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1443,
+      "h": "相声",
+      "p": "xiàngsheng",
+      "referencePinyin": [
+        "xiàngsheng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1451,
+      "h": "小气",
+      "p": "xiǎoqi",
+      "referencePinyin": [
+        "xiǎoqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1467,
+      "h": "薪水",
+      "p": "xīnshui",
+      "referencePinyin": [
+        "xīnshui"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1491,
+      "h": "学问",
+      "p": "xuéwen",
+      "referencePinyin": [
+        "xuéwen"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 6,
+      "n": 1772,
+      "h": "庄稼",
+      "p": "zhuāngjia",
+      "referencePinyin": [
+        "zhuāngjia"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 36,
+      "h": "巴不得",
+      "p": "bābudé",
+      "referencePinyin": [
+        "bābudé",
+        "bābu·dé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 39,
+      "h": "巴结",
+      "p": "bājie",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 41,
+      "h": "巴掌",
+      "p": "bāzhang",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 45,
+      "h": "把手",
+      "p": "bǎshou",
+      "referencePinyin": [
+        "bǎshou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 61,
+      "h": "摆设",
+      "p": "bǎishe",
+      "referencePinyin": [
+        "bǎishe"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 92,
+      "h": "帮手",
+      "p": "bāngshou",
+      "referencePinyin": [
+        "bāngshou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 100,
+      "h": "包袱",
+      "p": "bāofu",
+      "referencePinyin": [
+        "bāofu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 123,
+      "h": "报酬",
+      "p": "bàochou",
+      "referencePinyin": [
+        "bàochou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 161,
+      "h": "本事",
+      "p": "běnshi",
+      "referencePinyin": [
+        "běnshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 180,
+      "h": "比试",
+      "p": "bǐshi",
+      "referencePinyin": [
+        "bǐshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 254,
+      "h": "别扭",
+      "p": "bièniu",
+      "referencePinyin": [
+        "bièniu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 284,
+      "h": "伯伯",
+      "p": "bóbo",
+      "referencePinyin": [
+        "bóbo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 361,
+      "h": "裁缝",
+      "p": "cáifeng",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 390,
+      "h": "苍蝇",
+      "p": "cāngying",
+      "referencePinyin": [
+        "cāngying"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 554,
+      "h": "抽屉",
+      "p": "chōuti",
+      "referencePinyin": [
+        "chōuti"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 591,
+      "h": "出息",
+      "p": "chūxi",
+      "referencePinyin": [
+        "chūxi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 666,
+      "h": "伺候",
+      "p": "cìhou",
+      "referencePinyin": [
+        "cìhou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 681,
+      "h": "凑合",
+      "p": "còuhe",
+      "referencePinyin": [
+        "còuhe"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 721,
+      "h": "打发",
+      "p": "dǎfa",
+      "referencePinyin": [
+        "dǎfa"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 724,
+      "h": "打量",
+      "p": "dǎliang",
+      "referencePinyin": [
+        "dǎliang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 728,
+      "h": "大不了",
+      "p": "dàbuliǎo",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 729,
+      "h": "大大咧咧",
+      "p": "dàdaliēliē",
+      "referencePinyin": [
+        "dàdaliēliē"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 745,
+      "h": "大意",
+      "p": "dàyi",
+      "referencePinyin": [
+        "dàyì",
+        "dàyi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 767,
+      "h": "耽搁",
+      "p": "dānge",
+      "referencePinyin": [
+        "dānge"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 835,
+      "h": "提防",
+      "p": "dīfang",
+      "referencePinyin": [
+        "dīfang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 937,
+      "h": "动不动",
+      "p": "dòngbudòng",
+      "referencePinyin": [
+        "dòngbudòng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 942,
+      "h": "动静",
+      "p": "dòngjing",
+      "referencePinyin": [
+        "dòngjing"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 946,
+      "h": "动弹",
+      "p": "dòngtan",
+      "referencePinyin": [
+        "dòngtan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 989,
+      "h": "对付",
+      "p": "duìfu",
+      "referencePinyin": [
+        "duìfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1150,
+      "h": "分寸",
+      "p": "fēncun",
+      "referencePinyin": [
+        "fēncun"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1213,
+      "h": "风筝",
+      "p": "fēngzheng",
+      "referencePinyin": [
+        "fēngzheng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1233,
+      "h": "福气",
+      "p": "fúqi",
+      "referencePinyin": [
+        "fúqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1300,
+      "h": "干事",
+      "p": "gànshi",
+      "referencePinyin": [
+        "gànshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1327,
+      "h": "告示",
+      "p": "gàoshi",
+      "referencePinyin": [
+        "gàoshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1345,
+      "h": "格式",
+      "p": "géshi",
+      "referencePinyin": [
+        "géshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1371,
+      "h": "公道",
+      "p": "gōngdao",
+      "referencePinyin": [
+        "gōngdao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1460,
+      "h": "固执",
+      "p": "gùzhi",
+      "referencePinyin": [
+        "gùzhi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1465,
+      "h": "寡妇",
+      "p": "guǎfu",
+      "referencePinyin": [
+        "guǎfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1472,
+      "h": "怪不得",
+      "p": "guàibude",
+      "referencePinyin": [
+        "guàibude"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1473,
+      "h": "怪物",
+      "p": "guàiwu",
+      "referencePinyin": [
+        "guàiwu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1476,
+      "h": "棺材",
+      "p": "guāncai",
+      "referencePinyin": [
+        "guāncai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1485,
+      "h": "官司",
+      "p": "guānsi",
+      "referencePinyin": [
+        "guānsi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1522,
+      "h": "闺女",
+      "p": "guīnü",
+      "referencePinyin": [
+        "guīnü"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1547,
+      "h": "过不去",
+      "p": "guòbuqù",
+      "referencePinyin": [
+        "guòbuqù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1583,
+      "h": "含糊",
+      "p": "hánhu",
+      "referencePinyin": [
+        "hánhu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1640,
+      "h": "和气",
+      "p": "héqi",
+      "referencePinyin": [
+        "héqi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1641,
+      "h": "和尚",
+      "p": "héshang",
+      "referencePinyin": [
+        "héshang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1643,
+      "h": "核桃",
+      "p": "hétao",
+      "referencePinyin": [
+        "hétao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1656,
+      "h": "恨不得",
+      "p": "hènbude",
+      "referencePinyin": [
+        "hènbude"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1670,
+      "h": "红火",
+      "p": "hónghuo",
+      "referencePinyin": [
+        "hónghuo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1683,
+      "h": "厚道",
+      "p": "hòudao",
+      "referencePinyin": [
+        "hòudao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1700,
+      "h": "忽悠",
+      "p": "hūyou",
+      "referencePinyin": [
+        "hūyou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1703,
+      "h": "狐狸",
+      "p": "húli",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1709,
+      "h": "糊涂",
+      "p": "hútu",
+      "referencePinyin": [
+        "hútu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1718,
+      "h": "划不来",
+      "p": "huábulái",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1769,
+      "h": "皇上",
+      "p": "huángshang",
+      "referencePinyin": [
+        "huángshang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1776,
+      "h": "晃荡",
+      "p": "huàngdang",
+      "referencePinyin": [
+        "huàngdang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1815,
+      "h": "豁出去",
+      "p": "huōchuqu",
+      "referencePinyin": [
+        "huōchuqu",
+        "huō∥chuqu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1819,
+      "h": "火候",
+      "p": "huǒhou",
+      "referencePinyin": [
+        "huǒhou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1832,
+      "h": "祸害",
+      "p": "huòhai",
+      "referencePinyin": [
+        "huòhai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1849,
+      "h": "机灵",
+      "p": "jīling",
+      "referencePinyin": [
+        "jīling"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1902,
+      "h": "忌妒",
+      "p": "jìdu",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1904,
+      "h": "记号",
+      "p": "jìhao",
+      "referencePinyin": [
+        "jìhao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1917,
+      "h": "记性",
+      "p": "jìxing",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1942,
+      "h": "架势",
+      "p": "jiàshi",
+      "referencePinyin": [
+        "jiàshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1946,
+      "h": "嫁妆",
+      "p": "jiàzhuang",
+      "referencePinyin": [
+        "jiàzhuang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 1999,
+      "h": "见识",
+      "p": "jiànshi",
+      "referencePinyin": [
+        "jiànshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2014,
+      "h": "将就",
+      "p": "jiāngjiu",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2038,
+      "h": "交情",
+      "p": "jiāoqing",
+      "referencePinyin": [
+        "jiāoqing"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2073,
+      "h": "街坊",
+      "p": "jiēfang",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2128,
+      "h": "禁不住",
+      "p": "jīnbuzhù",
+      "referencePinyin": [
+        "jīnbuzhù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2344,
+      "h": "可不是",
+      "p": "kěbúshi",
+      "referencePinyin": [
+        "kěbùshi",
+        "kěbú·shi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2405,
+      "h": "窟窿",
+      "p": "kūlong",
+      "referencePinyin": [
+        "kūlong"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2426,
+      "h": "快活",
+      "p": "kuàihuo",
+      "referencePinyin": [
+        "kuàihuo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2427,
+      "h": "宽敞",
+      "p": "kuānchang",
+      "referencePinyin": [
+        "kuānchang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2488,
+      "h": "唠叨",
+      "p": "láodao",
+      "referencePinyin": [
+        "láodao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2499,
+      "h": "老人家",
+      "p": "lǎorenjia",
+      "referencePinyin": [
+        "lǎorenjia"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2501,
+      "h": "老字号",
+      "p": "lǎozìhao",
+      "referencePinyin": [
+        "lǎozìhao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2509,
+      "h": "累赘",
+      "p": "léizhui",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2557,
+      "h": "利索",
+      "p": "lìsuo",
+      "referencePinyin": [
+        "lìsuo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2647,
+      "h": "溜达",
+      "p": "liūda",
+      "referencePinyin": [
+        "liūda"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2708,
+      "h": "啰唆",
+      "p": "luōsuo",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2745,
+      "h": "忙活",
+      "p": "mánghuo",
+      "referencePinyin": [
+        "mánghuo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2777,
+      "h": "门路",
+      "p": "ménlu",
+      "referencePinyin": [
+        "ménlu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2806,
+      "h": "免不了",
+      "p": "miǎnbuliǎo",
+      "referencePinyin": [
+        "miǎnbuliǎo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2819,
+      "h": "苗条",
+      "p": "miáotiao",
+      "referencePinyin": [
+        "miáotiao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2859,
+      "h": "蘑菇",
+      "p": "mógu",
+      "referencePinyin": [
+        "mógu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2887,
+      "h": "牡丹",
+      "p": "mǔdan",
+      "referencePinyin": [
+        "mǔdan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2942,
+      "h": "能耐",
+      "p": "néngnai",
+      "referencePinyin": [
+        "néngnai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 2993,
+      "h": "女婿",
+      "p": "nǚxu",
+      "referencePinyin": [
+        "nǚxu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3013,
+      "h": "盘算",
+      "p": "pánsuan",
+      "referencePinyin": [
+        "pánsuan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3059,
+      "h": "屁股",
+      "p": "pìgu",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3140,
+      "h": "欺负",
+      "p": "qīfu",
+      "referencePinyin": [
+        "qīfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3144,
+      "h": "蹊跷",
+      "p": "qīqiao",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3292,
+      "h": "勤快",
+      "p": "qínkuai",
+      "referencePinyin": [
+        "qínkuai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3491,
+      "h": "扫帚",
+      "p": "sàozhou",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3536,
+      "h": "上司",
+      "p": "shàngsi",
+      "referencePinyin": [
+        "shàngsi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3550,
+      "h": "少不了",
+      "p": "shǎobuliǎo",
+      "referencePinyin": [
+        "shǎobuliǎo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3683,
+      "h": "使唤",
+      "p": "shǐhuan",
+      "referencePinyin": [
+        "shǐhuan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3706,
+      "h": "试探",
+      "p": "shìtan",
+      "referencePinyin": [
+        "shìtan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3765,
+      "h": "疏忽",
+      "p": "shūhu",
+      "referencePinyin": [
+        "shūhu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3811,
+      "h": "爽快",
+      "p": "shuǎngkuai",
+      "referencePinyin": [
+        "shuǎngkuai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 3838,
+      "h": "说不上",
+      "p": "shuōbushàng",
+      "referencePinyin": [
+        "shuōbushàng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4032,
+      "h": "挑剔",
+      "p": "tiāoti",
+      "referencePinyin": [
+        "tiāoti"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4168,
+      "h": "挖苦",
+      "p": "wāku",
+      "referencePinyin": [
+        "wāku"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4367,
+      "h": "稀罕",
+      "p": "xīhan",
+      "referencePinyin": [
+        "xīhan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4412,
+      "h": "吓唬",
+      "p": "xiàhu",
+      "referencePinyin": [
+        "xiàhu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4474,
+      "h": "乡下",
+      "p": "xiāngxia",
+      "referencePinyin": [
+        "xiāngxia"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4556,
+      "h": "心思",
+      "p": "xīnsi",
+      "referencePinyin": [
+        "xīnsi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4580,
+      "h": "猩猩",
+      "p": "xīngxing",
+      "referencePinyin": [
+        "xīngxing"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4647,
+      "h": "絮叨",
+      "p": "xùdao",
+      "referencePinyin": [
+        "xùdao"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4732,
+      "h": "阎王",
+      "p": "Yánwang",
+      "referencePinyin": [
+        "Yánwang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4763,
+      "h": "秧歌",
+      "p": "yāngge",
+      "referencePinyin": [
+        "yāngge"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4769,
+      "h": "养活",
+      "p": "yǎnghuo",
+      "referencePinyin": [
+        "yǎnghuo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4951,
+      "h": "应酬",
+      "p": "yìngchou",
+      "referencePinyin": [
+        "yìngchou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4952,
+      "h": "应付",
+      "p": "yìngfu",
+      "referencePinyin": [
+        "yìngfu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 4954,
+      "h": "硬朗",
+      "p": "yìnglang",
+      "referencePinyin": [
+        "yìnglang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5037,
+      "h": "冤枉",
+      "p": "yuānwang",
+      "referencePinyin": [
+        "yuānwang"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5134,
+      "h": "扎实",
+      "p": "zhāshi",
+      "referencePinyin": [
+        "zhāshi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5175,
+      "h": "帐篷",
+      "p": "zhàngpeng",
+      "referencePinyin": [
+        "zhàngpeng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5179,
+      "h": "招牌",
+      "p": "zhāopai",
+      "referencePinyin": [
+        "zhāopai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5201,
+      "h": "折腾",
+      "p": "zhēteng",
+      "referencePinyin": [
+        "zhēteng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5214,
+      "h": "真是",
+      "p": "zhēnshi",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5264,
+      "h": "正经",
+      "p": "zhèngjing",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5281,
+      "h": "芝麻",
+      "p": "zhīma",
+      "referencePinyin": [
+        "zhīma"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5284,
+      "h": "知识分子",
+      "p": "zhīshifènzǐ",
+      "referencePinyin": [
+        "zhīshi fènzǐ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5311,
+      "h": "指甲",
+      "p": "zhǐjia",
+      "referencePinyin": [
+        "zhǐjia"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5453,
+      "h": "转悠",
+      "p": "zhuànyou",
+      "referencePinyin": [
+        "zhuànyou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5467,
+      "h": "状元",
+      "p": "zhuàngyuan",
+      "referencePinyin": [
+        "zhuàngyuan"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5533,
+      "h": "自在",
+      "p": "zìzai",
+      "referencePinyin": [
+        "zìzai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5573,
+      "h": "祖宗",
+      "p": "zǔzong",
+      "referencePinyin": [
+        "zǔzong"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5584,
+      "h": "琢磨",
+      "p": "zuómo",
+      "referencePinyin": [
+        "zuómo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 79,
+      "n": 5591,
+      "h": "作料",
+      "p": "zuòliao",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 45,
+      "h": "对不起",
+      "p": "duìbuqǐ",
+      "referencePinyin": [
+        "duìbuqǐ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 137,
+      "h": "哪个",
+      "p": "nǎge",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 141,
+      "h": "男朋友",
+      "p": "nánpéngyou",
+      "referencePinyin": [
+        "nánpéngyou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 275,
+      "h": "明白",
+      "p": "míngbai",
+      "referencePinyin": [
+        "míngbai"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 3,
+      "n": 311,
+      "h": "清楚",
+      "p": "qīngchu",
+      "referencePinyin": [
+        "qīngchu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 123,
+      "h": "没关系",
+      "p": "méi guānxi",
+      "referencePinyin": [
+        "méi guānxi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "VARIANT",
+      "level": 1,
+      "n": 175,
+      "h": "上",
+      "p": "shang",
+      "referencePinyin": [
+        "shàng"
+      ],
+      "status": "different_review"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 1,
+      "n": 261,
+      "h": "一些",
+      "p": "yìxiē",
+      "referencePinyin": [
+        "yīxiē",
+        "yìxiē"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 2,
+      "n": 18,
+      "h": "不错",
+      "p": "búcuò",
+      "referencePinyin": [
+        "bùcuò",
+        "búcuò"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 2,
+      "n": 169,
+      "h": "妻子",
+      "p": "qīzi",
+      "referencePinyin": [
+        "qīzi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 2,
+      "n": 240,
+      "h": "一会儿",
+      "p": "yíhuìr",
+      "referencePinyin": [
+        "yīhuìr",
+        "yíhuìr"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 3,
+      "n": 38,
+      "h": "不但",
+      "p": "búdàn",
+      "referencePinyin": [
+        "bùdàn",
+        "búdàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 3,
+      "n": 40,
+      "h": "不用",
+      "p": "búyòng",
+      "referencePinyin": [
+        "bùyòng",
+        "búyòng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 3,
+      "n": 428,
+      "h": "一共",
+      "p": "yígòng",
+      "referencePinyin": [
+        "yīgòng",
+        "yígòng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 3,
+      "n": 439,
+      "h": "一会儿",
+      "p": "yíhuìr",
+      "referencePinyin": [
+        "yīhuìr",
+        "yíhuìr"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 3,
+      "n": 479,
+      "h": "照片",
+      "p": "zhàopiàn",
+      "referencePinyin": [
+        "zhàopiàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 43,
+      "h": "不必",
+      "p": "búbì",
+      "referencePinyin": [
+        "bùbì",
+        "búbì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 44,
+      "h": "不便",
+      "p": "búbiàn",
+      "referencePinyin": [
+        "bùbiàn",
+        "búbiàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 45,
+      "h": "不断",
+      "p": "búduàn",
+      "referencePinyin": [
+        "bùduàn",
+        "búduàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 46,
+      "h": "不够",
+      "p": "búgòu",
+      "referencePinyin": [
+        "bùgòu",
+        "búgòu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 47,
+      "h": "不过",
+      "p": "búguò",
+      "referencePinyin": [
+        "bùguò",
+        "búguò"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 48,
+      "h": "不论",
+      "p": "búlùn",
+      "referencePinyin": [
+        "bùlùn",
+        "búlùn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 171,
+      "h": "肚子",
+      "p": "dùzi",
+      "referencePinyin": [
+        "dùzi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 596,
+      "h": "取得",
+      "p": "qǔdé",
+      "referencePinyin": [
+        "qǔdé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 865,
+      "h": "一切",
+      "p": "yíqiè",
+      "referencePinyin": [
+        "yīqiè",
+        "yíqiè"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 875,
+      "h": "赢得",
+      "p": "yíngdé",
+      "referencePinyin": [
+        "yíngdé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 4,
+      "n": 947,
+      "h": "值得",
+      "p": "zhídé",
+      "referencePinyin": [
+        "zhídé",
+        "zhí∥·dé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 73,
+      "h": "不利",
+      "p": "búlì",
+      "referencePinyin": [
+        "bùlì",
+        "búlì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 74,
+      "h": "不幸",
+      "p": "búxìng",
+      "referencePinyin": [
+        "bùxìng",
+        "búxìng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 77,
+      "h": "不得了",
+      "p": "bùdéliǎo",
+      "referencePinyin": [
+        "bùdéliǎo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 102,
+      "h": "叉子",
+      "p": "chāzi",
+      "referencePinyin": [
+        "chāzi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 789,
+      "h": "难得",
+      "p": "nándé",
+      "referencePinyin": [
+        "nándé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 971,
+      "h": "舍得",
+      "p": "shěde",
+      "referencePinyin": [
+        "shěde"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 1010,
+      "h": "时差",
+      "p": "shíchā",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 1358,
+      "h": "一路顺风",
+      "p": "yílù-shùnfēng",
+      "referencePinyin": [
+        "yīlù-shùnfēng",
+        "yílù-shùnfēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 5,
+      "n": 1382,
+      "h": "影片",
+      "p": "yǐngpiàn",
+      "referencePinyin": [
+        "yǐngpiàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 67,
+      "h": "不耐烦",
+      "p": "búnàifán",
+      "referencePinyin": [
+        "bù nàifán",
+        "bú nàifán"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 68,
+      "h": "不顾",
+      "p": "búgù",
+      "referencePinyin": [
+        "bùgù",
+        "búgù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 69,
+      "h": "不料",
+      "p": "búliào",
+      "referencePinyin": [
+        "bùliào",
+        "búliào"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 70,
+      "h": "不适",
+      "p": "búshì",
+      "referencePinyin": [
+        "bùshì",
+        "búshì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 71,
+      "h": "不至于",
+      "p": "búzhìyú",
+      "referencePinyin": [
+        "bùzhìyú",
+        "búzhìyú"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 199,
+      "h": "处处",
+      "p": "chùchù",
+      "referencePinyin": [
+        "chùchù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 245,
+      "h": "大吃一惊",
+      "p": "dàchī -yìjīng",
+      "referencePinyin": [
+        "dàchī-yījīng",
+        "dàchī-yìjīng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 278,
+      "h": "倒车",
+      "p": "dǎochē",
+      "referencePinyin": [
+        "dǎochē",
+        "dǎo∥chē",
+        "dàochē",
+        "dào∥chē"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 281,
+      "h": "倒是",
+      "p": "dàoshì",
+      "referencePinyin": [
+        "dàoshì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 387,
+      "h": "分散",
+      "p": "fēnsàn",
+      "referencePinyin": [
+        "fēnsàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 480,
+      "h": "骨头",
+      "p": "gǔtou",
+      "referencePinyin": [
+        "gǔtou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 682,
+      "h": "结果",
+      "p": "jiēguǒ",
+      "referencePinyin": [
+        "jiéguǒ",
+        "jiēguǒ",
+        "jiē∥guǒ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1095,
+      "h": "人家",
+      "p": "rénjia",
+      "referencePinyin": [
+        "rénjia"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1129,
+      "h": "散发",
+      "p": "sànfā",
+      "referencePinyin": [
+        "sànfā"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1538,
+      "h": "一流",
+      "p": "yīliú",
+      "referencePinyin": [
+        "yīliú"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1555,
+      "h": "一系列",
+      "p": "yíxìliè",
+      "referencePinyin": [
+        "yīxìliè",
+        "yíxìliè"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1564,
+      "h": "一帆风顺",
+      "p": "yìfān-fēngshùn",
+      "referencePinyin": [
+        "yīfān-fēngshùn",
+        "yìfān-fēngshùn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1567,
+      "h": "一模一样",
+      "p": "yìmú-yíyàng",
+      "referencePinyin": [
+        "yīmú-yīyàng",
+        "yìmú-yíyàng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1571,
+      "h": "一同",
+      "p": "yìtóng",
+      "referencePinyin": [
+        "yītóng",
+        "yìtóng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1593,
+      "h": "用处",
+      "p": "yòngchù",
+      "referencePinyin": [
+        "yòngchù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 6,
+      "n": 1706,
+      "h": "只得",
+      "p": "zhǐdé",
+      "referencePinyin": [
+        "zhǐdé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 7,
+      "h": "爱不释手",
+      "p": "àibúshìshǒu",
+      "referencePinyin": [
+        "àibùshìshǒu",
+        "àibúshìshǒu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 238,
+      "h": "标识",
+      "p": "biāoshí",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 261,
+      "h": "冰山一角",
+      "p": "bīngshān-yìjiǎo",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 292,
+      "h": "不算",
+      "p": "búsuàn",
+      "referencePinyin": [
+        "bù suàn",
+        "bú suàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 293,
+      "h": "不当",
+      "p": "búdàng",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 294,
+      "h": "不定",
+      "p": "búdìng",
+      "referencePinyin": [
+        "bùdìng",
+        "búdìng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 295,
+      "h": "不动产",
+      "p": "búdòngchǎn",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 296,
+      "h": "不见得",
+      "p": "bújiàndé",
+      "referencePinyin": [
+        "bùjiàndé",
+        "bújiàn·dé"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 297,
+      "h": "不愧",
+      "p": "búkuì",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 298,
+      "h": "不力",
+      "p": "búlì",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 299,
+      "h": "不妙",
+      "p": "búmiào",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 300,
+      "h": "不慎",
+      "p": "búshèn",
+      "referencePinyin": [
+        "bùshèn",
+        "búshèn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 301,
+      "h": "不下",
+      "p": "búxià",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 302,
+      "h": "不像话",
+      "p": "búxiànghuà",
+      "referencePinyin": [
+        "bùxiànghuà",
+        "búxiànghuà"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 303,
+      "h": "不肖",
+      "p": "búxiào",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 304,
+      "h": "不屑",
+      "p": "búxiè",
+      "referencePinyin": [
+        "bùxiè",
+        "búxiè"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 305,
+      "h": "不懈",
+      "p": "búxiè",
+      "referencePinyin": [
+        "bùxiè",
+        "búxiè"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 306,
+      "h": "不厌其烦",
+      "p": "búyàn-qífán",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 308,
+      "h": "不翼而飞",
+      "p": "búyì’érfēi",
+      "referencePinyin": [
+        "bùyì'érfēi",
+        "búyì'érfēi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 309,
+      "h": "不亦乐乎",
+      "p": "búyìlèhū",
+      "referencePinyin": [
+        "bùyìlèhū",
+        "búyìlèhū"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 310,
+      "h": "不正之风",
+      "p": "búzhèngzhīfēng",
+      "referencePinyin": [
+        "bùzhèngzhīfēng",
+        "búzhèngzhīfēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 355,
+      "h": "不折不扣",
+      "p": "bùzhé-búkòu",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 621,
+      "h": "穿着",
+      "p": "chuānzhuó",
+      "referencePinyin": [
+        "chuānzhuó"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 647,
+      "h": "纯朴",
+      "p": "chúnpǔ",
+      "referencePinyin": [
+        "chúnpǔ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 678,
+      "h": "从容不迫",
+      "p": "cóngróng-búpò",
+      "referencePinyin": [
+        "cóngróng-bùpò",
+        "cóngróng-búpò"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 962,
+      "h": "都会",
+      "p": "dūhuì",
+      "referencePinyin": [
+        "dūhuì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1076,
+      "h": "反差",
+      "p": "fǎnchā",
+      "referencePinyin": [
+        "fǎnchā"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1085,
+      "h": "反弹",
+      "p": "fǎntán",
+      "referencePinyin": [
+        "fǎntán"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1209,
+      "h": "风土人情",
+      "p": "fēngtǔ-rénqíng",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1332,
+      "h": "疙瘩",
+      "p": "gēda",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1340,
+      "h": "格格不入",
+      "p": "gégé-búrù",
+      "referencePinyin": [
+        "gégé-bùrù",
+        "gégé-búrù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1350,
+      "h": "个头儿",
+      "p": "gètóur",
+      "referencePinyin": [
+        "gètóur"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1369,
+      "h": "供不应求",
+      "p": "gōngbúyìngqiú",
+      "referencePinyin": [
+        "gōngbùyìngqiú",
+        "gōngbúyìngqiú"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1390,
+      "h": "供暖",
+      "p": "gōngnuǎn",
+      "referencePinyin": [
+        "gōngnuǎn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1403,
+      "h": "供养",
+      "p": "gōngyǎng",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1422,
+      "h": "够呛",
+      "p": "gòuqiàng",
+      "referencePinyin": [
+        "gòuqiàng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1445,
+      "h": "古朴",
+      "p": "gǔpǔ",
+      "referencePinyin": [
+        "gǔpǔ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1545,
+      "h": "过意不去",
+      "p": "guòyìbúqù",
+      "referencePinyin": [
+        "guòyìbùqù",
+        "guòyìbúqù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1591,
+      "h": "行家",
+      "p": "hángjia",
+      "referencePinyin": [
+        "hángjia"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 1813,
+      "h": "混浊",
+      "p": "hùnzhuó",
+      "referencePinyin": [
+        "hùnzhuó"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2054,
+      "h": "脚踏实地",
+      "p": "jiǎotāshídì",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2241,
+      "h": "居高不下",
+      "p": "jūgāobúxià",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2251,
+      "h": "举棋不定",
+      "p": "jǔqí-búdìng",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2289,
+      "h": "君子",
+      "p": "jūnzǐ",
+      "referencePinyin": [
+        "jūnzǐ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2475,
+      "h": "来之不易",
+      "p": "láizhī -búyì",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2662,
+      "h": "流血",
+      "p": "liúxuè",
+      "referencePinyin": [
+        "liúxuè"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2714,
+      "h": "落差",
+      "p": "luòchā",
+      "referencePinyin": [
+        "luòchā"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2820,
+      "h": "苗头",
+      "p": "miáotou",
+      "referencePinyin": [
+        "miáotou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2916,
+      "h": "难处",
+      "p": "nánchù",
+      "referencePinyin": [
+        "nánchù"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2917,
+      "h": "难得一见",
+      "p": "nándéyíjiàn",
+      "referencePinyin": [
+        "nándé yī jiàn",
+        "nándé yí jiàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 2963,
+      "h": "念念不忘",
+      "p": "niànniàn-búwàng",
+      "referencePinyin": [
+        "niànniàn-bùwàng",
+        "niànniàn-búwàng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 3048,
+      "h": "碰钉子",
+      "p": "pèngdīngzi",
+      "referencePinyin": [
+        "pèng dīngzi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 3209,
+      "h": "千钧一发",
+      "p": "qiānjūn-yífà",
+      "referencePinyin": [
+        "qiānjūn-yīfà",
+        "qiānjūn-yífà"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 3315,
+      "h": "情不自禁",
+      "p": "qíngbúzìjīn",
+      "referencePinyin": [
+        "qíngbùzìjīn",
+        "qíngbúzìjīn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 3369,
+      "h": "拳头",
+      "p": "quántóu",
+      "referencePinyin": [
+        "quántóu",
+        "quán·tóu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 3415,
+      "h": "任性",
+      "p": "rénxìng",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 3538,
+      "h": "上调",
+      "p": "shàngtiáo",
+      "referencePinyin": [
+        "shàngtiáo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 3707,
+      "h": "势头",
+      "p": "shìtou",
+      "referencePinyin": [
+        "shìtou"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4054,
+      "h": "帖子",
+      "p": "tiězi",
+      "referencePinyin": [
+        "tiězi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4067,
+      "h": "通红",
+      "p": "tōnghóng",
+      "referencePinyin": [
+        "tōnghóng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4204,
+      "h": "万无一失",
+      "p": "wànwú-yìshī",
+      "referencePinyin": [
+        "wànwú-yīshī",
+        "wànwú-yìshī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4332,
+      "h": "无微不至",
+      "p": "wúwēi-búzhì",
+      "referencePinyin": [
+        "wúwēi-bùzhì",
+        "wúwēi-búzhì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4421,
+      "h": "下调",
+      "p": "xiàtiáo",
+      "referencePinyin": [
+        "xiàtiáo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4535,
+      "h": "卸载",
+      "p": "xièzài",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4788,
+      "h": "要好",
+      "p": "yàohǎo",
+      "referencePinyin": [
+        "yàohǎo"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4816,
+      "h": "一并",
+      "p": "yíbìng",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4818,
+      "h": "一动不动",
+      "p": "yídòng-búdòng",
+      "referencePinyin": [
+        "yīdòng-bùdòng",
+        "yídòng-búdòng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4821,
+      "h": "一概而论",
+      "p": "yígài’érlùn",
+      "referencePinyin": [
+        "yīgài'érlùn",
+        "yígài'érlùn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4822,
+      "h": "一晃",
+      "p": "yíhuàng",
+      "referencePinyin": [
+        "yīhuàng",
+        "yíhuàng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4824,
+      "h": "一技之长",
+      "p": "yíjìzhīcháng",
+      "referencePinyin": [
+        "yījìzhīcháng",
+        "yíjìzhīcháng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4830,
+      "h": "一目了然",
+      "p": "yímù-liǎorán",
+      "referencePinyin": [
+        "yīmù-liǎorán",
+        "yímù-liǎorán"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4852,
+      "h": "一成不变",
+      "p": "yìchéng-búbiàn",
+      "referencePinyin": [
+        "yīchéng-bùbiàn",
+        "yìchéng-búbiàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4853,
+      "h": "一筹莫展",
+      "p": "yìchóu-mòzhǎn",
+      "referencePinyin": [
+        "yīchóu-mòzhǎn",
+        "yìchóu-mòzhǎn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4854,
+      "h": "一干二净",
+      "p": "yìgān-èrjìng",
+      "referencePinyin": [
+        "yīgān-èrjìng",
+        "yìgān-èrjìng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4859,
+      "h": "一举两得",
+      "p": "yìjǔ-liǎngdé",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4869,
+      "h": "一毛不拔",
+      "p": "yìmáo-bùbá",
+      "referencePinyin": [
+        "yīmáo-bùbá",
+        "yìmáo-bùbá"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4872,
+      "h": "一齐",
+      "p": "yìqí",
+      "referencePinyin": [
+        "yīqí",
+        "yìqí"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4875,
+      "h": "一声不吭",
+      "p": "yìshēng-bùkēng",
+      "referencePinyin": [
+        "yīshēng-bùkēng",
+        "yìshēng-bùkēng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4877,
+      "h": "一丝不苟",
+      "p": "yìsī -bùgǒu",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4878,
+      "h": "一塌糊涂",
+      "p": "yìtāhútú",
+      "referencePinyin": [
+        "yītāhútú",
+        "yìtāhútú"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4880,
+      "h": "一体",
+      "p": "yìtǐ",
+      "referencePinyin": [
+        "yītǐ",
+        "yìtǐ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4881,
+      "h": "一头",
+      "p": "yìtóu",
+      "referencePinyin": [
+        "yītóu",
+        "yìtóu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4885,
+      "h": "一无所有",
+      "p": "yìwúsuǒyǒu",
+      "referencePinyin": [
+        "yīwúsuǒyǒu",
+        "yìwúsuǒyǒu"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4886,
+      "h": "一无所知",
+      "p": "yìwúsuǒzhī",
+      "referencePinyin": [
+        "yīwúsuǒzhī",
+        "yìwúsuǒzhī"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4888,
+      "h": "意想不到",
+      "p": "yìxiǎng-búdào",
+      "referencePinyin": [
+        "yìxiǎng bù dào",
+        "yìxiǎng bú dào"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4891,
+      "h": "一行",
+      "p": "yìxíng",
+      "referencePinyin": [
+        "yīxíng",
+        "yìxíng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4894,
+      "h": "一言不发",
+      "p": "yìyán-bùfā",
+      "referencePinyin": [
+        "yīyán-bùfā",
+        "yìyán-bùfā"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4896,
+      "h": "一言一行",
+      "p": "yìyán-yìxíng",
+      "referencePinyin": [
+        "yīyán-yīxíng",
+        "yìyán-yìxíng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4898,
+      "h": "一应俱全",
+      "p": "yìyīng-jùquán",
+      "referencePinyin": [
+        "yīyīng-jùquán",
+        "yìyīng-jùquán"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4903,
+      "h": "一针见血",
+      "p": "yìzhēn-jiànxiě",
+      "referencePinyin": [],
+      "status": "not_in_reference"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 4991,
+      "h": "有朝一日",
+      "p": "yǒuzhāo-yírì",
+      "referencePinyin": [
+        "yǒuzhāo-yīrì",
+        "yǒuzhāo-yírì"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 5049,
+      "h": "源源不断",
+      "p": "yuányuán-búduàn",
+      "referencePinyin": [
+        "yuányuán-bùduàn",
+        "yuányuán-búduàn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 5084,
+      "h": "运转",
+      "p": "yùnzhuǎn",
+      "referencePinyin": [
+        "yùnzhuǎn"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 5262,
+      "h": "正当",
+      "p": "zhèngdàng",
+      "referencePinyin": [
+        "zhèngdàng"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 5340,
+      "h": "质朴",
+      "p": "zhìpǔ",
+      "referencePinyin": [
+        "zhìpǔ"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 79,
+      "n": 5428,
+      "h": "爪子",
+      "p": "zhuǎzi",
+      "referencePinyin": [
+        "zhuǎzi"
+      ],
+      "status": "reference_match"
+    },
+    {
+      "queue": "CONTEXT",
+      "level": 1,
+      "n": 145,
+      "h": "哪些",
+      "p": "nǎxiē",
+      "referencePinyin": [
+        "nǎxiē"
+      ],
+      "status": "reference_match"
+    }
+  ]
+}

@@ -699,6 +699,24 @@ function duckExtraPlan(l,u){
  return {...base,cloze:context,assessment};
 }
 window.HSKDuckAuditFullLessons=async function(){var result={count:0,empty:[],noExamples:[],examples:0,questions:0,listening:0};for(var l of duckExtraBooks.values()){duckExtraLoad(l,true);await duckExtraLoads.get(l.id);var u=duckLinked(l.id),p=duckV8Plan(l);result.count++;if(!u.ready||!p.read.length||!p.grammar.length||!p.cloze.length||!p.assessment.length||!p.listening.length||!u.words.length||p.assessment.some(q=>q[1].length<2||!q[1][q[2]]))result.empty.push(l.id);if(!u.exampleCount)result.noExamples.push(l.id);result.examples+=u.exampleCount||0;result.questions+=p.assessment.length;result.listening+=p.listening.length;}return result;};
+/* Read-only diagnostic for full textbook content, not an answer export. */
+window.HSKDuckAuditTextbooksV28=function(){
+ const out={lessons:0,knowledge:0,examples:0,questions:0,listening:0,missing:[],invalid:[],levels:{}};
+ for(const l of DUCK_TEXTBOOKS){
+  out.lessons++;out.levels[l.level]=(out.levels[l.level]||0)+1;
+  const u=duckLinked(l.id),p=duckV8Plan(l),k=window.HSK_CURRICULUM_V26?.get(l)||[];
+  if(!u||!u.words.length||!u.dialogue.length)out.missing.push([l.id,"content"]);
+  out.knowledge+=k.length;out.examples+=k.reduce((n,x)=>n+x.examples.length,0);
+  for(const x of k)if(x.examples.length!==2||!x.rule||!x.title||x.examples.some(e=>e.length!==2||e.some(t=>!String(t).trim())))out.invalid.push([l.id,"knowledge",x.title]);
+  for(const key of ["read","grammar","cloze","assessment"]){
+   if(!p[key]?.length){out.missing.push([l.id,key]);continue;}
+   p[key].forEach((q,i)=>{if(!q[0]||q[1]?.length<2||!Number.isInteger(q[2])||!q[1][q[2]]||new Set(q[1]).size!==q[1].length)out.invalid.push([l.id,key,i]);});
+  }
+  out.questions+=p.assessment.length;out.listening+=p.listening.length;
+  if(!p.listening.length)out.missing.push([l.id,"listening"]);
+ }
+ return out;
+};
 function duckStudyBooks(level){var n=hskVocabLevel(level);return duckBooks(level).concat([...duckExtraBooks.values()].filter(l=>l.level===n));}
 function duckExtraLoading(l){if(!l.extra)return "";var u=duckExtraUnits.get(l.id);if(u.ready)return "";duckExtraLoad(l);return '<section class="panel duck-book-detail"><h2>'+ (duckExtraErrors.has(l.id)?"Chưa tải được nội dung":"Đang mở bài học")+'</h2><p>Đang lấy câu mẫu theo đúng bộ từ của bài. '+(duckExtraErrors.has(l.id)?"Tải lại trang để thử lại.":"")+'</p></section>';}
 

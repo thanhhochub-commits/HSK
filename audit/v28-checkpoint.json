@@ -213,7 +213,8 @@
     "hsk5": {
       "file": "HSK 5  上.pdf",
       "driveId": "1MLPrzqlL01N2J4liOamb06Ea6pec0o1t",
-      "result": "Drive returned no readable text; lesson 18 remains original supplementary content"
+      "result": "Drive returned no readable text; lesson 18 remains original supplementary content",
+      "latestRecheck": "Exact Drive file reopened; metadata 24529093 bytes; readable text length 0. Local visual inspection unavailable in this turn; do not invent original content."
     },
     "capstone": {
       "file": "顶石中文.pdf",
@@ -231,9 +232,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49093300594,
-    "lastVerifiedCommit": "5a90ed360a1bd0f22370230f4dcc032a76a3aff4",
-    "lastVerifiedJob": 151014473083,
+    "lastVerifiedRun": 49098981380,
+    "lastVerifiedCommit": "70157b9f98c54d17a918a980a25091f7092ca993",
+    "lastVerifiedJob": 151032501486,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -254,7 +255,9 @@
       "packsWithoutAdditionalExternalExamples": 608,
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
-    "newerRunsPending": [],
+    "newerRunsPending": [
+      "278f90039953d0ef7f004e0681d636334b44cb81"
+    ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
       "run": 49085469777,
@@ -305,6 +308,55 @@
       ],
       "scope": "Real UI click actions: flip, retry to queue tail, remember, undo queue and XP, persistence after reload; both Chromium viewports. Not a comprehensive SRS audit.",
       "verifiedRun": 49093300594
+    },
+    "resumeGate": {
+      "status": "PASS 1440 and 390 Chromium viewports",
+      "run": 49098715292,
+      "commit": "29776fb9674af15faba3fd9c9ccdf9e66b7b088a"
+    },
+    "draftActionGate": {
+      "status": "PASS 1440 and 390 Chromium viewports",
+      "run": 49098981380,
+      "fix": "d3776868b992b37f1a3a2e7b9efaefe64020c0da",
+      "test": "de951c898c9b96456e02f8f73c82d128d4c62824"
+    },
+    "expandedCurriculumGate": {
+      "status": "PASS structural, two editorial review candidates",
+      "run": 49098981380,
+      "lessons": 823,
+      "levels": {
+        "1": 36,
+        "2": 41,
+        "3": 57,
+        "4": 82,
+        "5": 127,
+        "6": 144,
+        "79": 336
+      },
+      "stageQuestions": {
+        "read": 1818,
+        "grammar": 1435,
+        "cloze": 12016,
+        "assessment": 27298
+      },
+      "listening": 3284,
+      "issues": [],
+      "reviewCandidates": [
+        [
+          "extra-79-verb-70",
+          "cloze",
+          4,
+          3
+        ],
+        [
+          "extra-79-adjective-5",
+          "cloze",
+          13,
+          12
+        ]
+      ],
+      "pendingDiagnosticCommit": "278f90039953d0ef7f004e0681d636334b44cb81",
+      "note": "Compare exact prompts/answers from pending CI before editing; structural pass is not complete semantic verification."
     }
   },
   "classification": {

@@ -1,3 +1,4 @@
+import {azureEnabled,assessPronunciation,aggregatePronunciation} from "../_lib/hsk-pronunciation-v4.js";
 import {loadWriting,writingSpec} from "../_lib/hsk-writing-source.js";
 import {references as a} from "../_lib/hskk-references-a.js";
 import {references as b} from "../_lib/hskk-references-b.js";
@@ -8,10 +9,10 @@ const speakingRefs={...a,...b,...c,...d};
    Enable only after verifying Workers FREE plan and binding AI. */
 const AUTH_URL="https://ylljdozgrfjtukfobzml.supabase.co",AUTH_KEY="sb_publishable_XAz145FugoePGVqMqiZx8w_uxVsdeh8";
 const TEXT="@cf/qwen/qwen3.8-27b",SPEECH="@cf/openai/whisper-large-v3-turbo";
-const VERSION="free-feedback-v3";
+const VERSION="free-feedback-v4";
 const response=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const enabled=e=>e.HSK_AI_FREE_ONLY==="1"&&!!e.AI?.run;
-export function onRequestGet({env}){return response(200,{enabled:enabled(env),version:VERSION,maxSeconds:180,mode:"practice-grading"});}
+export function onRequestGet({env}){return response(200,{enabled:enabled(env),version:VERSION,maxSeconds:180,mode:"practice-grading",pronunciation:azureEnabled(env)});}
 async function user(request){
  const token=request.headers.get("Authorization")||"";
  if(!/^Bearer [A-Za-z0-9._-]{20,8192}$/.test(token))return null;
@@ -107,9 +108,13 @@ export async function onRequestPost({request,env}){
  }catch{return response(400,{error:"invalid_input"});}
  try{
   if(kind==="speech"){
-   const parts=[];for(let off=44;off<bytes.length;off+=1920000){const len=Math.min(1920000,bytes.length-off);if(len<1600)break;const chunk=new Uint8Array(44+len);chunk.set(bytes.subarray(0,44));chunk.set(bytes.subarray(off,off+len),44);const view=new DataView(chunk.buffer);view.setUint32(4,chunk.length-8,true);view.setUint32(40,len,true);const a=await env.AI.run(SPEECH,{audio:b64(chunk),task:"transcribe",language:"zh",vad_filter:true,condition_on_previous_text:false});const t=typeof a?.text==="string"?a.text.trim():"";if(t&&/\p{Script=Han}/u.test(t))parts.push(t);}
+   const original=meta?speechReference(meta.code,meta.n):null,useAzure=!!meta&&azureEnabled(env),chunkBytes=useAzure?960000:1920000,parts=[],pron=[];for(let off=44;off<bytes.length;off+=chunkBytes){const len=Math.min(chunkBytes,bytes.length-off);if(len<1600)break;const chunk=new Uint8Array(44+len);chunk.set(bytes.subarray(0,44));chunk.set(bytes.subarray(off,off+len),44);const view=new DataView(chunk.buffer);view.setUint32(4,chunk.length-8,true);view.setUint32(40,len,true);const a=await env.AI.run(SPEECH,{audio:b64(chunk),task:"transcribe",language:"zh",vad_filter:true,condition_on_previous_text:false});const t=typeof a?.text==="string"?a.text.trim():"";if(t&&/\p{Script=Han}/u.test(t)){parts.push(t);if(useAzure){const scripted=original?.type==="repeat"&&bytes.length<=960044;const assessment=await assessPronunciation(env,chunk,scripted?original.prompt:t,scripted);pron.push({weight:Math.max(1,normalize(t).length),assessment});}}}
    const transcript=parts.join(" ").slice(0,6000);if(!transcript)return response(422,{error:"no_chinese_detected"});
-   const grade=meta?await gradeSpeech(env,meta,transcript):null;return response(200,{version:VERSION,kind:"speech",transcript,model:SPEECH,grade,score:null});
+   const grade=meta?await gradeSpeech(env,meta,transcript):null;
+   if(grade){const p=useAzure?aggregatePronunciation(pron):{status:"disabled"};grade.pronunciation=p;grade.contentScore=grade.score;grade.toneScore=null;
+    if(grade.scope==="source"&&grade.score!==null&&p.status==="ok"){grade.score=Math.round(.65*grade.score+.25*p.accuracy+.10*p.fluency);grade.composite=true;grade.criteria={...grade.criteria,pronunciation:p.accuracy,fluency:p.fluency};}
+   }
+   return response(200,{version:VERSION,kind:"speech",transcript,model:SPEECH,grade,score:null});
   }
   const items=await gradeText(env,request,payload);return response(200,{version:VERSION,kind:"text",model:TEXT,items,score:null});
  }catch(e){const detail=String(e?.message||"");if(Number(e?.code)===3036||/\b3036\b|daily free allocation/i.test(detail))return response(429,{error:"provider_quota",reset:"07:00 ICT"});return response(503,{error:"ai_unavailable"});}

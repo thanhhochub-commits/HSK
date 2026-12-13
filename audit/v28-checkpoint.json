@@ -1,6 +1,6 @@
 {
   "status": "NOT_FINAL",
-  "revision": "V28 draft",
+  "revision": "V28 draft, advanced batch 1",
   "counts": {
     "1": {
       "total": 15,
@@ -42,15 +42,15 @@
   "missing": [
     "book-5-18"
   ],
-  "points": 780,
-  "examples": 1560,
-  "questions": 780,
+  "points": 784,
+  "examples": 1568,
+  "questions": null,
   "errors": [],
   "extraTotal": 663,
-  "extraAuthored": 46,
-  "uniqueExamples": 92,
-  "uniqueReading": 92,
-  "extraRemaining": 617,
+  "extraAuthored": 446,
+  "uniqueExamples": 892,
+  "uniqueReading": 892,
+  "extraRemaining": 217,
   "sourcePatternHeadings": 199,
   "sourceGaps": [
     [
@@ -62,39 +62,46 @@
   ],
   "mainRelease": "hsk-ui-release\" content=\"v27-source-aligned-20261213\"",
   "notVerified": [
-    "HSK 5 lesson 18 missing from 150-page source",
+    "HSK 5 lesson 18 is original supplement; source pages missing",
     "Capstone lesson 15 heading 4 unavailable",
     "full original lesson texts and vocabulary, collocations, idioms, audio and exercises",
-    "617 supplementary lessons still using shared topic models",
-    "full integration test exceeded connector call limit; only isolated syntax, data and quiz tests verified",
-    "live browser/mobile tests"
+    "204 HSK 7–9 packs still require original lessons; 13-pack legacy denominator discrepancy needs investigation",
+    "full integrated browser, mobile and grading tests pending",
+    "all translation, Pinyin and proficiency-level accuracy not yet independently reviewed"
   ],
   "releaseGate": "Do not merge to main until source and content gaps and full browser testing are resolved.",
   "extraAuthoredByLevel": {
     "1": 21,
     "2": 25,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "79": 0
+    "3": 36,
+    "4": 62,
+    "5": 91,
+    "6": 103,
+    "79": 108
   },
   "supplementBatch": {
-    "revision": "V28 HSK 2 batch",
-    "commit": "e7363fbb4126725e7f452f30646fee542a22da02",
-    "added": 25,
-    "scope": "Original practice, aligned to reconstructed HSK 2 vocabulary pack IDs; not textbook transcription",
+    "revision": "HSK 1–6 and HSK 7–9 batches",
+    "commit": "fcc794b8b13d90ab31fc263da1d60e073af64e83",
+    "scope": "Original supplemental practice, not textbook transcription",
     "checks": [
-      "All 25 expected HSK 2 pack IDs authored",
-      "Each new record has two examples and two reading lines with Vietnamese translations",
-      "Unique IDs and unique Chinese lines in new batch",
-      "Re-read committed file and parsed JSON records",
-      "Refined four records; re-read final data and confirmed counts"
+      "Parsed authored record data",
+      "Executed actual advanced vocabulary grouping",
+      "Unique IDs and unique Chinese example/reading lines checked on insertion",
+      "Syntax checked before advanced commits"
     ],
     "pending": [
-      "Native browser integration",
-      "Per-word and formal proficiency-level verification",
-      "Pinyin and audio verification"
+      "Remaining advanced packs",
+      "Full integration and linguistic verification"
     ]
-  }
+  },
+  "extraTotalStatus": "Legacy denominator; HSK 7–9 grouping independently executed and confirmed 312; lower-level total not yet rerun together.",
+  "advanced": {
+    "total": 312,
+    "authored": 108,
+    "remaining": 204
+  },
+  "lessonsWithKnowledgeContent": 170,
+  "authoredMissingSource": [
+    "book-5-18"
+  ]
 }

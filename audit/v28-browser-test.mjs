@@ -164,6 +164,45 @@ try {
   assert.match(await page.locator('#duckLinkedFeedback').innerText(),/đã trả lời đúng/);
   assert.equal(await page.locator('#duckListenRate').inputValue(),'0.7');
   console.log('DICTATION_PLAYBACK_PERSISTENCE_PASS',viewport.width);
+  // Flashcard queue: retry, remember, undo, reload. Check real UI click handlers.
+  await open('textbook-lesson?id='+lesson.id);
+  await page.locator('[data-action=duckLessonStage][data-value=flash]').first().click();
+  await page.locator('.duck-lesson-workspace[data-study-mode=flash] .flash-central').waitFor();
+  const flashState=()=>page.evaluate(id=>({queue:duckSession.queue.slice(),done:duckSession.done,again:duckSession.again,passed:duckFlashPassed(duckLinkedPack(id)),xp:state.xp}),lesson.id);
+  const start=await flashState();
+  assert(start.queue.length>1,'Expected multiple fresh flashcards');
+  const card=page.locator('.flash-layout > .flash-central');
+  await card.click();
+  assert.equal(await card.getAttribute('aria-pressed'),'true');
+  await page.waitForFunction(()=>!flashIsBusy());
+  await page.locator('[data-action=flashAgain]').click();
+  await page.waitForFunction(n=>duckSession.again===n,start.again+1);
+  const retry=await flashState();
+  assert.deepEqual(retry.queue,start.queue.slice(1).concat(start.queue[0]));
+  assert.equal(retry.done,start.done);assert.deepEqual(retry.passed,start.passed);
+  await page.waitForFunction(()=>!flashIsBusy());
+  await page.locator('[data-action=prevflash]').click();
+  await page.waitForFunction(n=>duckSession.again===n,start.again);
+  assert.deepEqual(await flashState(),start,'Undo retry should restore queue and state');
+  await page.waitForFunction(()=>!flashIsBusy());
+  await page.locator('[data-action=nextflash]').click();
+  await page.waitForFunction(n=>duckSession.done===n,start.done+1);
+  const remembered=await flashState();
+  assert.deepEqual(remembered.queue,start.queue.slice(1));
+  assert(remembered.passed.includes(start.queue[0]));
+  assert.equal(remembered.passed.length,start.passed.length+1);
+  await page.waitForFunction(()=>!flashIsBusy());
+  await page.locator('[data-action=prevflash]').click();
+  await page.waitForFunction(n=>duckSession.done===n,start.done);
+  assert.deepEqual(await flashState(),start,'Undo remembered word must restore progress and XP');
+  await page.waitForFunction(()=>!flashIsBusy());
+  await page.locator('[data-action=nextflash]').click();
+  await page.waitForFunction(n=>duckSession.done===n,start.done+1);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('main[data-view]').waitFor();
+  assert(await page.evaluate(({id,word})=>duckFlashPassed(duckLinkedPack(id)).includes(word),{id:lesson.id,word:start.queue[0]}),'Remembered word did not persist');
+  console.log('FLASHCARD_QUEUE_UNDO_PERSISTENCE_PASS',viewport.width);
+
 
   await open('grammar');
   const first=page.locator('[data-action=duckGrammarPoint]').first();

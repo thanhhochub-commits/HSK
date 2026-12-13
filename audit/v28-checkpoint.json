@@ -24,7 +24,7 @@
     },
     "5": {
       "total": 36,
-      "indexed": 35,
+      "indexed": 36,
       "items": 142
     },
     "6": {
@@ -38,10 +38,8 @@
       "items": 199
     }
   },
-  "indexed": 169,
-  "missing": [
-    "book-5-18"
-  ],
+  "indexed": 170,
+  "missing": [],
   "points": 784,
   "examples": 1568,
   "questions": null,
@@ -52,21 +50,14 @@
   "uniqueReading": 1306,
   "extraRemaining": 0,
   "sourcePatternHeadings": 199,
-  "sourceGaps": [
-    [
-      "book-79-15",
-      [
-        4
-      ]
-    ]
-  ],
+  "sourceGaps": [],
   "mainRelease": "hsk-ui-release\" content=\"v27-source-aligned-20261213\"",
   "notVerified": [
-    "Exact HSK5 lesson 18 and Capstone lesson 15 numbering gap; original supplements allowed but must be labelled",
     "Full linguistic audit across all 11866 unique vocabulary records and all lesson sentences",
     "Four contradictory source vocabulary rows quarantined; not part of reported runtime missing=0",
     "608 packs lack additional vetted external example assets; all have original authored examples",
-    "Curriculum only: full lesson linguistic audit, actual speech output, physical-device verification, and final regression. Standalone exam/account/payment audits are outside scope."
+    "Curriculum only: full lesson linguistic audit, actual speech output, physical-device verification, and final regression. Standalone exam/account/payment audits are outside scope.",
+    "HSK5 lesson 18 source headings and Capstone numbering now visually verified; full lesson vocabulary, reading and collocations remain subject to linguistic review."
   ],
   "releaseGate": "Draft only. Must complete objective content and integration checks; preserve data; no claim of perfection or production deployment without evidence.",
   "extraAuthoredByLevel": {
@@ -99,9 +90,7 @@
     "remaining": 0
   },
   "lessonsWithKnowledgeContent": 170,
-  "authoredMissingSource": [
-    "book-5-18"
-  ],
+  "authoredMissingSource": [],
   "contentStatus": "All 653 actual vocabulary packs have original supplemental lessons",
   "planAudit": {
     "scope": "Base authored plans in isolated JavaScript; not browser or fetched media test",
@@ -213,14 +202,15 @@
     "hsk5": {
       "file": "HSK 5  上.pdf",
       "driveId": "1MLPrzqlL01N2J4liOamb06Ea6pec0o1t",
-      "result": "Drive returned no readable text; lesson 18 remains original supplementary content",
-      "latestRecheck": "Exact Drive file reopened; metadata 24529093 bytes; readable text length 0. Local visual inspection unavailable in this turn; do not invent original content."
+      "result": "Exact raw Drive PDF opened locally. PDF 152–159 = printed 162–169, lesson 18; printed 164–166 (PDF 154–156) visually checked. Core usage headings 极其, 其余, 可见 and distinction 目前/现在 restored with two original examples each. Collocation table and full chapter vocabulary/reading not independently certified.",
+      "commit": "4390f4cbd3905f93654c4efa17675100d9f5006f"
     },
     "capstone": {
       "file": "顶石中文.pdf",
       "driveId": "1bS1K63N3CGfN-LbC-pi-ri94rrtGOWnm",
       "lesson": 15,
-      "result": "Reopened readable source section: printed/extracted numbering visibly skips 3 to 5. No missing heading inferred; image verification still required."
+      "result": "Exact source PDF 206–207 rendered and read: section begins 1,2,3, then 5,6,7,8,9; number 4 is absent in printed source. No heading fabricated.",
+      "commit": "7db2a6a3477d8123e9ae2af03fc6ea7f23386c51"
     }
   },
   "contentCorrections": {
@@ -232,9 +222,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49098981380,
-    "lastVerifiedCommit": "70157b9f98c54d17a918a980a25091f7092ca993",
-    "lastVerifiedJob": 151032501486,
+    "lastVerifiedRun": 49099697502,
+    "lastVerifiedCommit": "394375f40fb9cca75c14dd7f7319fa41361c3aa9",
+    "lastVerifiedJob": 151034742873,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -256,7 +246,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "b67a0e15e14d50dee154874e389f0b084ff55c44"
+      "c13ecfc58daef6dd7881303823cbfbfaaa050a4b"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -321,8 +311,8 @@
       "test": "de951c898c9b96456e02f8f73c82d128d4c62824"
     },
     "expandedCurriculumGate": {
-      "status": "PASS structural, two editorial review candidates",
-      "run": 49098981380,
+      "status": "PASS structural and repeated-prompt checks; no candidates from current structural diagnostics",
+      "run": 49099697502,
       "lessons": 823,
       "levels": {
         "1": 36,
@@ -336,29 +326,16 @@
       "stageQuestions": {
         "read": 1818,
         "grammar": 1435,
-        "cloze": 12016,
+        "cloze": 12014,
         "assessment": 27298
       },
       "listening": 3284,
       "issues": [],
-      "reviewCandidates": [
-        [
-          "extra-79-verb-70",
-          "cloze",
-          4,
-          3
-        ],
-        [
-          "extra-79-adjective-5",
-          "cloze",
-          13,
-          12
-        ]
-      ],
+      "reviewCandidates": [],
       "pendingDiagnosticCommit": "278f90039953d0ef7f004e0681d636334b44cb81",
-      "note": "Compare exact prompts/answers from pending CI before editing; structural pass is not complete semantic verification.",
+      "note": "Zero detected structural issues or repeated prompts; not a complete linguistic audit.",
       "pairedWordRepair": {
-        "status": "Implemented; final CI pending",
+        "status": "PASS on both Chromium viewports and full structural audit",
         "evidenceRun": 49099171956,
         "fix": "3c418a4c29266a94cde9e8b13b7eceaaa4818145",
         "test": "c0e027f2cae2d75ccb5e2307cf4fd91985973b54",
@@ -383,7 +360,8 @@
             "source": "https://dict.cucldk.com/?w=%E6%B7%B3%E6%9C%B4"
           }
         ],
-        "note": "Identical prompt with distinct accepted answers replaced by a single paired-answer item, retaining vocabulary IDs and mastery. Only two lessons' outdated unsubmitted context/test drafts invalidated; reading/grammar drafts migrated."
+        "note": "Identical prompt with distinct accepted answers replaced by a single paired-answer item, retaining vocabulary IDs and mastery. Only two lessons' outdated unsubmitted context/test drafts invalidated; reading/grammar drafts migrated.",
+        "verifiedRun": 49099697502
       }
     }
   },
@@ -495,5 +473,20 @@
       "Billing and accounts"
     ],
     "archivedOutOfScopeDraft": "Private Library HSK79_COMPLETE_OCR_DRAFT_NOT_FINAL.zip retained, not used in curriculum release."
-  }
+  },
+  "sourceNumberingExceptions": [
+    {
+      "lesson": "book-79-15",
+      "printedSequence": [
+        3,
+        5
+      ],
+      "pdfPages": [
+        206,
+        207
+      ],
+      "verified": true,
+      "note": "Source itself skips number 4; no missing content inferred."
+    }
+  ]
 }

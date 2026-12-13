@@ -474,3 +474,24 @@
  .app-shell .exam-question-image-options .exam-question-choice-content img{max-height:140px}
 }
 @media(prefers-reduced-motion:reduce){.app-shell .exam-native-paper .exam-native-option{transition:none}}
+
+
+/* Compact result scorecard: scoped to submitted exam results only. */
+.app-shell .exam-clean-result{max-width:960px;margin:0 auto 24px;padding:clamp(20px,4vw,40px);text-align:center}
+.app-shell .exam-clean-score h2{font-size:clamp(20px,3vw,26px);line-height:1.3;margin:0 0 24px}
+.app-shell .exam-clean-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 24px}
+.app-shell .exam-clean-skill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;border:1px solid #eddfcd;border-radius:14px;padding:18px 10px;background:#fffdf8}
+.app-shell .exam-clean-skill h3{font-size:18px;line-height:1.3;margin:0;color:#49252d}
+.app-shell .exam-clean-count{font-size:15px;line-height:1.45;color:#634b43;font-weight:600}
+.app-shell .exam-clean-skill>strong{font-size:clamp(20px,3vw,30px);line-height:1.2;color:#7b1732;font-variant-numeric:tabular-nums}
+.app-shell .exam-clean-skill>strong span,.app-shell .exam-clean-total>strong span{font-size:.56em;font-weight:600}
+.app-shell .exam-clean-total{border-top:1px solid #eddfcd;padding:22px 0 14px}
+.app-shell .exam-clean-total h3{font-size:18px;margin:0 0 10px;color:#49252d}
+.app-shell .exam-clean-total>strong{display:block;font-size:clamp(30px,6vw,52px);line-height:1.15;color:#7b1732;font-variant-numeric:tabular-nums}
+.app-shell .exam-clean-total p{font-size:15px;margin:10px 0 0}
+.app-shell .exam-clean-status.is-pass{color:#287647}
+.app-shell .exam-clean-status.is-fail{color:#7b1732}
+.app-shell .exam-clean-manual{display:flex;align-items:center;justify-content:center;gap:4px;font-size:16px;color:#7b1732}
+.app-shell .exam-clean-manual input{width:76px;max-width:100%;text-align:center;font-size:16px}
+.app-shell .exam-clean-result .exam-actions{margin-top:16px;flex-wrap:wrap}
+@media(max-width:540px){.app-shell .exam-clean-result{padding:18px 12px}.app-shell .exam-clean-skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.app-shell .exam-clean-skill{padding:14px 6px}.app-shell .exam-clean-skills:not(.exam-clean-skills-advanced) .exam-clean-skill:last-child:nth-child(3){grid-column:1/-1}.app-shell .exam-clean-skill h3{font-size:17px}.app-shell .exam-clean-count{font-size:14px}}

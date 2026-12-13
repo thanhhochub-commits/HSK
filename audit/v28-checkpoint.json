@@ -221,6 +221,39 @@
       "driveId": "1bS1K63N3CGfN-LbC-pi-ri94rrtGOWnm",
       "lesson": 15,
       "result": "Reopened readable source section: printed/extracted numbering visibly skips 3 to 5. No missing heading inferred; image verification still required."
+    },
+    "hsk79Exam": {
+      "title": "HSK 7-9 (红色).pdf",
+      "driveId": "1Nj5IjbwTpl9-AueZGSwqxcjxR_TCB3Gh",
+      "sha256": "d0fa82e4baa365716d6d47ee4ef7fe7f33f4cb80c784edaff45945419e17f1cd",
+      "bytes": 228974172,
+      "pages": 212,
+      "targetPageRanges": [
+        [
+          9,
+          35
+        ],
+        [
+          37,
+          63
+        ],
+        [
+          65,
+          90
+        ],
+        [
+          92,
+          118
+        ],
+        [
+          120,
+          146
+        ]
+      ],
+      "targetPages": 134,
+      "pagesWithNativeText": 0,
+      "sourceVerified": true,
+      "status": "Exact Drive file fetched and SHA-256 confirmed against registered source. OCR is draft only; every page needs visual check. Three pages (9,10,15) manually transcribed first-pass; not independently certified. 77 JSONs in Drive HTML deploy folder; no H79 pack."
     }
   },
   "contentCorrections": {
@@ -232,9 +265,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49093300594,
-    "lastVerifiedCommit": "5a90ed360a1bd0f22370230f4dcc032a76a3aff4",
-    "lastVerifiedJob": 151014473083,
+    "lastVerifiedRun": 49093833410,
+    "lastVerifiedCommit": "6310dbcd6155fb59ba31e9dfb5f8dead425e2bd8",
+    "lastVerifiedJob": 151016165164,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -256,7 +289,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "c621ce0cc62c5c0f265ce500ee51f03b11d405ac"
+      "56748dba949c707916232b23d0f6076f2686769e"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -310,7 +343,7 @@
       "verifiedRun": 49093300594
     },
     "nativeExamGate": {
-      "status": "Deployment build compiled successfully; end-to-end browser tests pending after JS syntax correction",
+      "status": "PASS actual dist build and one scored exam end-to-end at each HSK 1–6 level, both Chromium viewports; all five H79 unapproved-content gates pass. Not full question/answer or real audio audit.",
       "approvedPacks": 77,
       "advancedUnapprovedPacks": 5,
       "compiledQuestions": 6232,
@@ -331,7 +364,9 @@
         "Full end-to-end exam tests and online audio not yet verified.",
         "Check updated legacy deployment verifier; current v28 workflow uses actual dist."
       ],
-      "failure": "Run 49093619211 compiled all approved packs but browser boot failed because of malformed library label JS string. Corrected and syntax-checked entire app at 02c260c6."
+      "failure": "Run 49093619211 compiled all approved packs but browser boot failed because of malformed library label JS string. Corrected and syntax-checked entire app at 02c260c6.",
+      "verifiedRun": 49093833410,
+      "verifiedJob": 151016165164
     }
   },
   "classification": {

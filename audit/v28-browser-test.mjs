@@ -219,6 +219,38 @@ try {
   assert.match(await page.locator('#duckLinkedFeedback').innerText(),/đã trả lời đúng/);
   assert.equal(await page.locator('#duckListenRate').inputValue(),'0.7');
   console.log('DICTATION_PLAYBACK_PERSISTENCE_PASS',viewport.width);
+  // Actual lesson UI regression: 结果 is a noun in HSK3/4 and a verb in HSK6.
+  for(const [lessonId,py] of [["book-3-15","jiéguǒ"],["book-6-23","jiēguǒ"],["extra-4-noun-6","jiéguǒ"]]){
+   await open('textbook-lesson?id='+lessonId);
+   const resultRow=page.locator('.duck-word-row').filter({has:page.locator('.word-char').getByText('结果',{exact:true})});
+   // Use the vocabulary overview if it is initially selected, otherwise select it via its overview tab.
+   if(!(await resultRow.count())) {
+    const tabs=page.locator('[data-action=duckBookStep]');
+    if(await tabs.count())await tabs.filter({hasText:'Từ vựng'}).first().click();
+   }
+   await resultRow.first().waitFor({timeout:10000});
+   assert.equal((await resultRow.first().locator('.word-pinyin').innerText()).trim(),py);
+   assert.match(await resultRow.first().locator('.duck-reading-note-v28').innerText(),/jiēguǒ: kết trái; jiéguǒ: kết quả/);
+   await page.locator('[data-action=duckLessonStage][data-value=flash]').first().click();
+   const resultCard=page.locator('.flash-layout > .flash-central');
+   await resultCard.waitFor();
+   let found=false;
+   for(let i=0;i<50;i++){
+    const current=await resultCard.locator('.flash-v714-front .hanzi').innerText();
+    if(current.trim()==='结果'){
+     assert.equal((await resultCard.locator('.flash-v714-front .duck-focus-pinyin').innerText()).trim(),py);
+     await resultCard.click();
+     await page.locator('.duck-focus-layout .duck-reading-note-v28').waitFor();
+     assert.match(await page.locator('.duck-focus-layout .duck-reading-note-v28').innerText(),/jiēguǒ: kết trái; jiéguǒ: kết quả/);
+     found=true;break;
+    }
+    await page.waitForFunction(()=>!window.HSKDuckLocalAuditV28.flashBusy());
+    await page.locator('[data-action=flashAgain]').click();
+    await page.waitForFunction(()=>!window.HSKDuckLocalAuditV28.flashBusy());
+   }
+   assert(found,'Expected 结果 in lesson flashcards: '+lessonId);
+   console.log('CURRICULUM_RESULT_UI_PASS',viewport.width,lessonId,py);
+  }
   // Flashcard queue: retry, remember, undo, reload. Check real UI click handlers.
   await open('textbook-lesson?id='+lesson.id);
   await page.locator('[data-action=duckLessonStage][data-value=flash]').first().click();

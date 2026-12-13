@@ -1,0 +1,27 @@
+name: V28 curriculum browser gate
+on:
+  push:
+    branches: [curriculum-audit-v28]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --ignore-scripts --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Validate browser behavior
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/hsk-http.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html > /dev/null && break; sleep 1; done
+          node audit/v28-browser-test.mjs

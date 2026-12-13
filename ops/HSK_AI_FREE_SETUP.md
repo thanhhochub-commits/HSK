@@ -1,0 +1,12 @@
+# HSK Duck — Free AI pilot v1
+## Required production configuration (one time)
+1. In Cloudflare Dashboard verify **Workers Free**, not Workers Paid or AI Gateway paid credits. Do not upgrade. The free 10,000 neurons/day limit is account-wide; no billing guarantee on a paid account. This pilot has no paid fallback.
+2. Create dedicated D1 database `hsk-ai-quota`, execute `ops/hsk-ai-free-schema.sql` in its Console.
+3. In Pages project hsk > Settings > Bindings (Production), add Workers AI binding `AI` and D1 binding `AI_QUOTA` to that DB. Set Production variable `HSK_AI_FREE_ONLY=1` only after checking step 1. Redeploy. No provider API key.
+4. GET /api/hsk-ai-free should return enabled:true. Sign in with the existing nonanonymous account, submit test writing and test speech. Confirm quota row increments, repeat submission rejected, and provider dashboard shows free usage. If changing account plan or encountering any unexpected usage, remove/set variable to 0 and redeploy.
+## Behavior
+- Opt-in feedback only. HSK3–6 writing; HSK7–9 questions 88–93; HSKK speech: choose one 60-second sample of your own voice, transcript only. No scores are generated or changed, since verified prompt/reference data and pronunciation assessment are missing. No Azure, no paid fallback, no automatic queue.
+- Max 3 text and 1 speech requests per signed-in user per UTC day; 6,000 conservative reservation units/day for the entire website (200 per text, 150 per sample), not measured neurons. Duplicate payload in same day refused, including failed requests, to avoid repeated compute. Provider Free hard cap remains essential. Actual reset is 07:00 ICT. Reservations count even on model failure. No automatic retry.
+- Only quota metadata (date, user ID, SHA-256 of input, type, units) is stored in D1. No raw answer/audio stored by this endpoint. Text feedback is cached locally per account on device. Audio transcription is shown during session, not saved in D1. Provider data terms apply. User explicitly consents to transmission. Remove old quota metadata periodically using DELETE FROM hsk_ai_usage WHERE day < date('now','-30 days'); only in the dedicated DB.
+- Keep listening/reading and existing score rules unchanged. Do not treat the language feedback or transcription as an HSK score.
+- Integration requires real deployment verification: model availability/output shape, speech decoding on mobile/Safari, account authentication, D1 quota behavior, actual usage and free plan. This repo change does not provision cloud resources.

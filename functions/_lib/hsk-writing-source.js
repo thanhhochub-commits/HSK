@@ -17,7 +17,9 @@ export function extractWriting(pack,code,level){
   const start=pages.findIndex(pg=>/三[、.\s]*书\s*写/.test(pg.items.filter(i=>i.kind==="text").map(i=>clean(i.text)).join(""))&&/缩写/.test(pg.items.map(i=>clean(i.text)).join("")));
   if(start<0)return out;const text=pages.slice(start).flatMap(p=>p.items.filter(i=>i.kind==="text").map(i=>clean(i.text))).join("");if(text.length>=400&&text.length<=6500&&/400/.test(text)&&/缩写/.test(text))out[101]={...writingSpec(6,101),prompt:text,sourcePage:pages[start].page};return out;
  }
- for(const pg of pages){
+ const start=pages.findIndex(pg=>/三[、.\s]*书\s*写/.test(pg.items.filter(i=>i.kind==="text").map(i=>clean(i.text)).join("")));
+ if(start<0)return out;
+ for(const pg of pages.slice(start)){
   const items=pg.items,anchors=[];
   for(let j=0;j<items.length;j++){
    const x=items[j];if(x.kind!=="text")continue;const t=clean(x.text),m=t.match(/^(\d{2,3})\s*[．.、](.*)$/s),pure=t.match(/^(\d{2,3})$/);

@@ -42,6 +42,7 @@ try {
   const editorial=await page.evaluate(()=>window.HSKDuckV28EditorialAudit);
   assert.equal(editorial.reviewed.length,37);
   assert.equal(editorial.remainingFlagged,0);
+  for(const key of ['5:1010','79:303'])assert(editorial.meaningReviewed.includes(key),'New contextual gloss correction not applied: '+key);
   if(viewport.width===1440){
    const textbooks=await page.evaluate(()=>window.HSKDuckAuditTextbooksV28());
    console.log('TEXTBOOK_AUDIT',JSON.stringify(textbooks));
@@ -61,6 +62,10 @@ try {
    await page.locator('.duck-reviewed-knowledge').waitFor();
    assert.equal(await page.locator('.duck-reviewed-knowledge .duck-grammar-example').count(),2);
    assert(await page.locator('.duck-reviewed-knowledge [data-action=duckGrammarSpeak]').count()>0,'Missing speech button '+id);
+   // Hash navigation can reuse the same document; restore voices between lessons.
+   await page.evaluate(()=>{const a=window.__v28SpeechAudit;a.voices=[
+    {name:'Cantonese',lang:'zh-HK'},{name:'English',lang:'en-US'},
+    {name:'Taiwan Mandarin',lang:'zh-TW'},{name:'Mandarin',lang:'zh-CN'}];a.spoken.length=0;a.alerts.length=0;});
    const speakButton=page.locator('.duck-reviewed-knowledge [data-action=duckGrammarSpeak]').first();
    const expectedSentence=await speakButton.getAttribute('data-sentence');
    assert(expectedSentence?.trim(),'Missing pronunciation sentence '+id);

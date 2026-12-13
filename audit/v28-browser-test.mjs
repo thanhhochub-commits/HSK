@@ -84,6 +84,19 @@ try {
    console.log('SPEECH_BUTTON_WIRING_PASS',viewport.width,level);
 
   }
+  // HSK5 lesson 18 source headings verified from original scan, and Capstone printed numbering gap.
+  await open('textbook-lesson?id=book-5-18');
+  await page.locator('[data-action=duckLessonStage][data-value=grammar]').first().click();
+  await page.locator('.duck-reviewed-knowledge').waitFor();
+  const headings=await page.locator('.duck-reviewed-knowledge .duck-roadmap-grammar-point h3').allTextContents();
+  assert.deepEqual(headings.slice().sort(),['极其','其余','（由此）可见…','目前 / 现在'].sort());
+  assert.equal(await page.locator('.duck-reviewed-knowledge .duck-grammar-example').count(),8);
+  assert.match(await page.locator('.duck-curriculum-source').innerText(),/trang in 162/);
+  await open('textbook-lesson?id=book-79-15');
+  await page.locator('[data-action=duckLessonStage][data-value=grammar]').first().click();
+  await page.locator('.duck-reviewed-knowledge').waitFor();
+  assert.match(await page.locator('.duck-curriculum-source').innerText(),/sách đánh số từ 3 sang 5/);
+  console.log('CURRICULUM_SOURCE_GAPS_PASS',viewport.width);
   // Both legitimate same-sound words must appear together as the correct answer.
   for(const [id,pair] of [["extra-79-verb-70","启程 / 起程"],["extra-79-adjective-5","纯朴 / 淳朴"]]){
    await open('textbook-lesson?id='+id);

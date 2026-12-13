@@ -255,7 +255,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "bc071cfabf1c41122bd2bba7d61ba8b7dd7f035e"
+      "bbc12c957fea0527af52c90c17691cf79507cd7d"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -268,8 +268,14 @@
     "speechWiringGate": {
       "commit": "bc071cfabf1c41122bd2bba7d61ba8b7dd7f035e",
       "run": 49092832202,
-      "status": "pending CI",
-      "scope": "Actual grammar example buttons at seven levels and two Chromium viewports using mocked OS speech interface. Checks exact Chinese sentence, zh-CN preference, positive rate, refusal when only Cantonese or English voices are available, warning. Exact 11866 runtime word count also guarded. Does not certify acoustic quality."
+      "status": "pending re-test after test harness fix",
+      "scope": "Actual grammar example buttons at seven levels and two Chromium viewports using mocked OS speech interface. Checks exact Chinese sentence, zh-CN preference, positive rate, refusal when only Cantonese or English voices are available, warning. Exact 11866 runtime word count also guarded. Does not certify acoustic quality.",
+      "initialFailure": {
+        "run": 49092832202,
+        "job": 151013024238,
+        "reason": "Hash navigation reused mocked no-Mandarin voice list after first lesson; next lesson speech assertion failed. Test fixture now reset per lesson."
+      },
+      "fixCommit": "bbc12c957fea0527af52c90c17691cf79507cd7d"
     }
   },
   "classification": {
@@ -295,7 +301,19 @@
     "remainingFlaggedImported": 0,
     "additionalEditorialEdits": 14,
     "editCommit": "c53fd1a970257bbb8f5009b9374fe135aadf6804",
-    "note": "Do not claim complete source coverage; four quarantined rows are excluded from runtime denominator. No renumbering old words/packs."
+    "note": "Do not claim complete source coverage; four quarantined rows are excluded from runtime denominator. No renumbering old words/packs.",
+    "contextualGlossBatch": {
+      "commit": "c896519f3bf7300b310122c961c3f785cae20116",
+      "keys": [
+        "5:1010",
+        "79:303"
+      ],
+      "scope": "Post-group display gloss corrections only; no changes to source headwords, pinyin, pack identities. Runtime application assertions added in bbc12c957fea0527af52c90c17691cf79507cd7d; CI pending.",
+      "references": [
+        "https://www.cidianwang.com/cd/s/shicha8818.htm",
+        "https://dict.concised.moe.edu.tw/dictView.jsp?ID=2139&la=0&powerMode=0"
+      ]
+    }
   },
   "pinyinAudit": {
     "script": "audit/v28-pinyin-triage.py",

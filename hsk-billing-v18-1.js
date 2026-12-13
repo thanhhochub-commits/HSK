@@ -38,6 +38,8 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
   });
   billing.configured=true;
   billing.live=true;
+  // Only the existing signed-in session; never expose a service role key.
+  billing.getAiAccessToken=async()=>{const {data,error}=await db.auth.getSession();if(error||!data?.session?.user||data.session.user.is_anonymous)return null;return data.session.access_token||null;};
   // Account leaderboard uses the same authenticated Supabase session as billing.
   const rankRPC=async(name,args)=>{
     const {data,error}=await db.rpc(name,args);

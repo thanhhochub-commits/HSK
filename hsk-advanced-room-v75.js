@@ -67,7 +67,7 @@ function historyInfo(p){
  const completed=["practice","mock"].map(mode=>({...readSaved(p,mode,true),mode})).filter(a=>a.finished).sort((a,b)=>(b.finishedAt||0)-(a.finishedAt||0));
  const pending=["practice","mock"].map(mode=>({...readSaved(p,mode),mode})).filter(a=>Array.isArray(a.answers)).sort((a,b)=>b.answers.filter(Boolean).length-a.answers.filter(Boolean).length);
  const a=completed[0]||pending[0]||{};
- return {count:Array.isArray(a.answers)?a.answers.filter(v=>String(v||"").trim()).length:0,page:Number(a.sourcePage)||p.pdfPage,finished:!!a.finished,mode:a.mode,score:a.finished?grade(p,a.answers||[]).correct+"/"+grade(p,a.answers||[]).total:""};
+ return {count:Array.isArray(a.answers)?a.answers.filter(v=>String(v||"").trim()).length:0,page:Number(a.sourcePage)||p.pdfPage,finished:!!a.finished,mode:a.mode,score:a.finished?advancedPracticeLabel(p,a):""};
 }
 function persist(){
  if(!draft||draft.reviewOnly)return;
@@ -108,6 +108,31 @@ function refreshGrid(){
  const existing=el.querySelectorAll("[data-advanced-question]");if(existing.length===98){existing.forEach(button=>{const q=Number(button.dataset.advancedQuestion),k=q<=73?draft.paper.objectiveKey[q-1]:"-",v=draft.answers[q-1];button.className="exam-number "+(v.trim()?"filled ":"")+(q===draft.q?"current ":"")+(draft.finished&&k!=="-"?(v===k?"advanced-correct":"advanced-wrong"):"");button.setAttribute("aria-current",String(q===draft.q));});return;}
  el.innerHTML=bands.map(([name,a,b,min],i)=>'<h3>'+name+" · "+["听力","阅读","书写","翻译","口语"][i]+'</h3><div class="exam-number-grid">'+Array.from({length:b-a+1},(_,i)=>{const q=a+i,k=q<=73?draft.paper.objectiveKey[q-1]:"-",v=draft.answers[q-1];return '<button class="exam-number '+(v.trim()?"filled ":"")+(q===draft.q?"current ":"")+(draft.finished&&k!=="-"?(v===k?"advanced-correct":"advanced-wrong"):"")+'" data-advanced-question="'+q+'" aria-label="Câu '+q+'" aria-current="'+(q===draft.q?'true':'false')+'">'+q+'</button>';}) .join("")+'</div>').join("");
 }
+
+/* HSK 7–9 practice: no official IRT or level prediction from partial answer key. */
+function advancedPracticeTotal(values){
+ const a=Array.from({length:5},(_,i)=>values?.[i]);
+ return a.every(v=>Number.isInteger(v)&&v>=0&&v<=100)?a.reduce((x,y)=>x+y,0):null;
+}
+function advancedScoreKey(p,a){return key+":self-score:"+p.number+":"+a.mode+":"+a.finishedAt;}
+function advancedScores(p,a){return a?.finished&&a.finishedAt?readJSON(advancedScoreKey(p,a))||{}:{};}
+function advancedPracticeLabel(p,a){const total=advancedPracticeTotal(advancedScores(p,a)),g=grade(p,a.answers||[]);return total===null?g.correct+"/"+g.total+" câu khách quan · Chờ chấm":total+"/500 · Tự đánh giá";}
+function advancedPracticeHTML(p,a,g){
+ const values=advancedScores(p,a),total=advancedPracticeTotal(values);
+ return '<section class="panel exam-history" id="advancedHskPracticeScore"><h2>Điểm luyện tập HSK 7–9</h2><div class="big-number" id="advancedHskTotal">'+(total===null?"Chưa đủ điểm":total+" / 500")+'</div><p class="small-note">Mỗi kỹ năng tối đa 100 điểm. Số câu đúng chỉ phản ánh phần có đáp án. Nhập điểm đánh giá toàn bộ kỹ năng từ giáo viên hoặc tự đánh giá; không dùng tỷ lệ câu khách quan làm điểm chuẩn hóa.</p>'+bands.map(([name,start,end],i)=>{const part=g.items.filter(x=>x.q>=start&&x.q<=end),v=values[i];return '<div class="exam-history-row"><b>'+name+' / 100</b><span>'+(part.length?part.filter(x=>x.ok).length+"/"+part.length+" câu khách quan đúng · ":"")+(end-start+1-part.length)+' câu cần đánh giá thêm</span><label>Điểm <input class="field" style="width:6em" type="number" inputmode="numeric" min="0" max="100" step="1" data-advanced-hsk-score="'+i+'" aria-label="Điểm '+name+'" value="'+(Number.isInteger(v)&&v>=0&&v<=100?v:"")+'"></label></div>';}).join("")+'<p class="small-note" id="advancedHskScoreStatus" role="status">Không suy ra cấp HSK 7, 8 hay 9 vì điểm chính thức dùng IRT. <a href="https://www.chinesetest.cn/HSK/7-9" target="_blank" rel="noopener noreferrer">Thang điểm CTI</a>.</p></section>';
+}
+function advancedScoreChange(el){
+ if(!draft?.finished)return;
+ const i=Number(el.dataset.advancedHskScore),values=advancedScores(draft.paper,draft),v=el.value.trim()===""?null:Number(el.value),note=document.getElementById("advancedHskScoreStatus");
+ if(!Number.isInteger(i)||i<0||i>4)return;
+ if(v!==null&&(!Number.isInteger(v)||v<0||v>100)){el.value=values[i]??"";if(note)note.textContent="Nhập số nguyên từ 0 đến 100.";return;}
+ if(!draft.finishedAt){if(note)note.textContent="Bài cũ thiếu mã lượt thi, không thể lưu điểm riêng.";el.value=values[i]??"";return;}
+ values[i]=v;
+ try{localStorage.setItem(advancedScoreKey(draft.paper,draft),JSON.stringify(values));}catch(e){if(note)note.textContent="Không lưu được điểm trên thiết bị.";return;}
+ const total=advancedPracticeTotal(values),out=document.getElementById("advancedHskTotal");if(out)out.textContent=total===null?"Chưa đủ điểm":total+" / 500";
+ if(note)note.textContent="Đã lưu điểm tự đánh giá. Không xác định cấp HSK chính thức.";
+}
+
 function showResult(){
  const out=document.getElementById("advancedResult");if(!out||!draft)return;
  const review=!!draft.resultReview,show=draft.finished&&!review,root=document.querySelector(".exam-advanced-shell"),room=root?.querySelector(".exam-native-room"),source=document.getElementById("advancedSourceGroup");
@@ -115,7 +140,7 @@ function showResult(){
  const resultButton=root?.querySelector("[data-advanced-result]");if(resultButton)resultButton.hidden=!draft.finished;
  if(!show){out.innerHTML="";return;}setReady(false);
  const p=draft.paper,g=grade(p,draft.answers),manual=98-g.total,wrong=g.items.filter(x=>!x.ok);
- out.innerHTML='<section class="panel quiz-result"><span class="pill">'+(draft.mode==="mock"?"Chấm sau khi nộp":"Chấm ngay")+'</span><div class="big-number">'+g.correct+' / '+g.total+'</div><h2>'+Math.round(g.correct/Math.max(1,g.total)*100)+'% câu khách quan đúng</h2><p>'+(draft.timing==="unlimited"?"":Math.floor(elapsed()/60)+" phút · ")+wrong.length+' câu sai hoặc bỏ trống</p><div class="exam-score-parts">'+bands.map(([name,a,b])=>{const part=g.items.filter(x=>x.q>=a&&x.q<=b);return '<div><small>'+name+'</small><strong>'+(part.length?part.filter(x=>x.ok).length+"/"+part.length:"Tự đối chiếu")+'</strong></div>';}).join("")+'</div><p class="small-note">'+manual+' câu mở tự đánh giá; không quy đổi thành điểm HSK chính thức.</p><div class="exam-actions"><button class="btn secondary" data-action="advancedExit">Về kho đề</button><button class="btn" data-advanced-restart="1">Làm lại đề</button></div></section><section class="panel exam-history"><h2>Đối chiếu câu sai</h2>'+(wrong.length?wrong.map(x=>'<div class="exam-history-row"><b>Câu '+x.q+'</b><span>'+esc(x.answer||"Chưa trả lời")+'</span><strong>Đáp án '+esc(x.key==="T"?"Đúng":x.key==="F"?"Sai":x.key)+'</strong><button class="btn secondary sm" data-advanced-question="'+x.q+'">Xem câu</button></div>').join(""):'<p>Đúng toàn bộ phần khách quan.</p>')+'<h3>Phần tự đánh giá · chưa chấm tự động</h3>'+Array.from({length:98},(_,i)=>i+1).filter(q=>q>73||p.objectiveKey[q-1]==="-").map(q=>'<div class="exam-history-row"><b>Câu '+q+'</b><span>'+esc(draft.answers[q-1]||"Chưa trả lời")+'</span><button class="btn secondary sm" data-advanced-question="'+q+'">Xem câu</button></div>').join("")+'</section>';
+ out.innerHTML='<section class="panel quiz-result"><span class="pill">'+(draft.mode==="mock"?"Chấm sau khi nộp":"Chấm ngay")+'</span><div class="big-number">'+g.correct+' / '+g.total+'</div><h2>'+Math.round(g.correct/Math.max(1,g.total)*100)+'% câu khách quan đúng</h2><p>'+(draft.timing==="unlimited"?"":Math.floor(elapsed()/60)+" phút · ")+wrong.length+' câu sai hoặc bỏ trống</p><div class="exam-score-parts">'+bands.map(([name,a,b])=>{const part=g.items.filter(x=>x.q>=a&&x.q<=b);return '<div><small>'+name+'</small><strong>'+(part.length?part.filter(x=>x.ok).length+"/"+part.length:"Tự đối chiếu")+'</strong></div>';}).join("")+'</div><p class="small-note">'+manual+' câu mở tự đánh giá; không quy đổi thành điểm HSK chính thức.</p><div class="exam-actions"><button class="btn secondary" data-action="advancedExit">Về kho đề</button><button class="btn" data-advanced-restart="1">Làm lại đề</button></div></section>'+advancedPracticeHTML(p,draft,g)+'<section class="panel exam-history"><h2>Đối chiếu câu sai</h2>'+(wrong.length?wrong.map(x=>'<div class="exam-history-row"><b>Câu '+x.q+'</b><span>'+esc(x.answer||"Chưa trả lời")+'</span><strong>Đáp án '+esc(x.key==="T"?"Đúng":x.key==="F"?"Sai":x.key)+'</strong><button class="btn secondary sm" data-advanced-question="'+x.q+'">Xem câu</button></div>').join(""):'<p>Đúng toàn bộ phần khách quan.</p>')+'<h3>Phần tự đánh giá · chưa chấm tự động</h3>'+Array.from({length:98},(_,i)=>i+1).filter(q=>q>73||p.objectiveKey[q-1]==="-").map(q=>'<div class="exam-history-row"><b>Câu '+q+'</b><span>'+esc(draft.answers[q-1]||"Chưa trả lời")+'</span><button class="btn secondary sm" data-advanced-question="'+q+'">Xem câu</button></div>').join("")+'</section>';
 }
 function status(t){const n=document.getElementById("advancedStatus");if(n)n.textContent=t;}
 function sourceURL(p,k){return "/api/advanced-source?paper="+p.number+"&kind="+k;}
@@ -143,7 +168,7 @@ async function paintPage(){
 async function paint(){refreshAnswers(false);return paintPage();}
 function mount(){const root=document.querySelector(".exam-advanced-shell");if(!root||!draft)return;const paper=draft.paper;for(const k of ["listening","speaking"]){const au=root.querySelector('[data-advanced-audio="'+k+'"]'),url=audios.get(draft.paper.number+":"+k);if(url){au.src=url;}else{au.preload="none";au.src=sourceURL(paper,k);audioStatus(k,"Bấm phát để bắt đầu bài nghe.");cacheGet(audioKey(paper,k)).then(f=>{if(f&&root.isConnected&&draft?.paper.number===paper.number&&!audios.has(paper.number+":"+k))attachAudio(root,paper,k,f);}).catch(()=>{});}au.addEventListener("playing",()=>audioStatus(k,"Đang phát bài nghe."));au.addEventListener("error",()=>audioStatus(k,"Chưa tải được bài nghe. Hãy thử lại."));}
 
- root.onchange=e=>{const k=e.target.dataset.advancedFile,file=e.target.files?.[0];if(!k||!file)return;if(k==="pdf"){return;}else{const p=draft.paper,expected=expectedAudioSizes[p.number]?.[k==="listening"?0:1];if(expected&&file.size!==expected){audioStatus(k,"Kích thước khác MP3 gốc của đề này. Hãy tải đúng audio từ liên kết bên cạnh.");return;}attachAudio(root,p,k,file);if(root.querySelector("#advancedCache")?.checked)cachePut(audioKey(p,k),file).then(()=>audioStatus(k,"Đã nạp và lưu MP3 trên thiết bị.")).catch(()=>audioStatus(k,"Đã nạp MP3 nhưng không lưu được vào bộ nhớ."));}};
+ root.onchange=e=>{if(e.target.dataset.advancedHskScore!==undefined){advancedScoreChange(e.target);return;}const k=e.target.dataset.advancedFile,file=e.target.files?.[0];if(!k||!file)return;if(k==="pdf"){return;}else{const p=draft.paper,expected=expectedAudioSizes[p.number]?.[k==="listening"?0:1];if(expected&&file.size!==expected){audioStatus(k,"Kích thước khác MP3 gốc của đề này. Hãy tải đúng audio từ liên kết bên cạnh.");return;}attachAudio(root,p,k,file);if(root.querySelector("#advancedCache")?.checked)cachePut(audioKey(p,k),file).then(()=>audioStatus(k,"Đã nạp và lưu MP3 trên thiết bị.")).catch(()=>audioStatus(k,"Đã nạp MP3 nhưng không lưu được vào bộ nhớ."));}};
  root.oninput=e=>{if(e.target.id==="advancedResponse"&&draft&&!draft.finished&&(sourceReady||draft.externalConfirmed)){draft.answers[draft.q-1]=e.target.value;persist();refreshGrid();}};
  root.onclick=e=>{
   const b=e.target.closest("button");if(!b||!draft)return;

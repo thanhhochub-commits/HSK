@@ -19,7 +19,7 @@ try {
    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class {constructor(text){this.text=text;}}});
    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
     getVoices:()=>audit.voices, cancel:()=>{}, addEventListener:()=>{}, removeEventListener:()=>{},
-    speak:u=>{audit.spoken.push({text:u.text,lang:u.lang,voice:u.voice?.lang,rate:u.rate});u.onstart?.();u.onend?.();}
+    speak:u=>{audit.spoken.push({text:u.text,lang:u.lang,voice:u.voice?.lang,rate:u.rate});audit.current=u;u.onstart?.();if(!audit.hold)u.onend?.();}
    }});
    window.alert=message=>audit.alerts.push(String(message));
   });
@@ -107,6 +107,58 @@ try {
   await page.locator('.duck-summary-item[data-value=grammar]').waitFor();
   assert.match(await page.locator('.duck-summary-item[data-value=grammar]').innerText(),/Đã hoàn thành/);
   console.log('SCORING_PERSISTENCE_PASS',viewport.width);
+  // Dictation: reveal and incorrect answers never count; correct submission is idempotent.
+  await open('textbook-lesson?id='+lesson.id);
+  await page.locator('[data-action=duckLessonStage][data-value=listen]').first().click();
+  const listen=page.locator('.duck-listen-shared');
+  await listen.waitFor();
+  const listenId=await listen.getAttribute('data-listen-item');
+  const readProgress=()=>page.evaluate(id=>duckListenDone(duckBook(id)),lesson.id);
+  const initial=await readProgress();
+  await listen.locator('[data-action=duckV812Reveal]').click();
+  const answer=(await page.locator('#duckListenAnswer b').innerText()).trim();
+  assert(answer,'Missing dictation answer');
+  assert.equal(await readProgress(),initial,'Reveal must not award completion');
+  await listen.locator('[data-action=duckV812Reveal]').click();
+  await page.locator('#duckLinkedInput').fill('not the Chinese sentence');
+  await listen.locator('[data-action=duckV8Dictation]').click();
+  assert.match(await page.locator('#duckLinkedFeedback').innerText(),/Chưa khớp/);
+  assert.equal(await readProgress(),initial);
+  // Start, change rate while playing, stop, ignore stale completion, and handle speech errors.
+  await page.evaluate(()=>{const a=window.__v28SpeechAudit;a.voices=[{name:'Mandarin',lang:'zh-CN'}];a.hold=true;a.spoken.length=0;});
+  const play=listen.locator('[data-action=duckV8Listen]');
+  await play.click();
+  assert.equal(await play.getAttribute('aria-pressed'),'true');
+  assert.equal(await page.evaluate(()=>window.__v28SpeechAudit.spoken.at(-1).text),answer);
+  await page.evaluate(()=>{window.__v28SpeechAudit.previous=window.__v28SpeechAudit.current;});
+  await listen.locator('#duckListenRate').selectOption('0.7');
+  assert.equal(await page.evaluate(()=>window.__v28SpeechAudit.spoken.at(-1).rate),0.7);
+  await page.evaluate(()=>window.__v28SpeechAudit.previous.onend?.());
+  assert.equal(await play.getAttribute('aria-pressed'),'true','Stale speech event interrupted current playback');
+  await play.click();
+  assert.equal(await play.getAttribute('aria-pressed'),'false');
+  await play.click();
+  await page.evaluate(()=>window.__v28SpeechAudit.current.onerror?.());
+  assert.equal(await play.getAttribute('aria-pressed'),'false');
+  assert.match(await page.locator('#duckV8AudioStatus').innerText(),/Không phát được/);
+  await page.evaluate(()=>{window.__v28SpeechAudit.hold=false;});
+  await page.locator('#duckLinkedInput').fill(answer);
+  await listen.locator('[data-action=duckV8Dictation]').click();
+  assert.match(await page.locator('#duckLinkedFeedback').innerText(),/Chính xác/);
+  assert.equal(await readProgress(),initial+1);
+  const xp=await page.evaluate(()=>state.xp);
+  await listen.locator('[data-action=duckV8Dictation]').click();
+  assert.equal(await readProgress(),initial+1);
+  assert.equal(await page.evaluate(()=>state.xp),xp,'Repeat answer must not grant XP twice');
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('main[data-view]').waitFor();
+  assert.equal(await readProgress(),initial+1,'Dictation mastery not persisted');
+  await open('listening?id='+lesson.id+'&audio='+encodeURIComponent(listenId));
+  await page.locator('.duck-listen-shared').waitFor();
+  assert.match(await page.locator('#duckLinkedFeedback').innerText(),/đã trả lời đúng/);
+  assert.equal(await page.locator('#duckListenRate').inputValue(),'0.7');
+  console.log('DICTATION_PLAYBACK_PERSISTENCE_PASS',viewport.width);
+
   await open('grammar');
   const first=page.locator('[data-action=duckGrammarPoint]').first();
   await first.click();await page.locator('.duck-grammar-detail').first().waitFor();

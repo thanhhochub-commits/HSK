@@ -306,7 +306,7 @@ try {
    assert.equal(curriculum.lessons,823);
    assert.deepEqual(curriculum.issues,[],'Every curriculum stage must have structurally valid content');
    assert.deepEqual(curriculum.reviewCandidates.filter(x=>x.includes("repeated-prompt")),[],"No ambiguous repeated prompts in curriculum");
-   const requiredReadingNotes=["倒车","结果","穿着","供养","一行","都会","难处","正当","一晃","地道","琢磨","上","精神","运气","摆设","买卖","裁缝","公道","大意","大方","结实","踏实","标识","流血","人家"];
+   const requiredReadingNotes=["倒车","结果","穿着","供养","一行","都会","难处","正当","一晃","地道","琢磨","上","精神","运气","摆设","买卖","裁缝","公道","大意","大方","结实","踏实","标识","流血","人家","固执","试探"];
    assert.deepEqual([...new Set(curriculum.contextualNotes.map(x=>x[1]))].sort(),requiredReadingNotes.sort());
    assert(curriculum.contextualNotes.filter(x=>x[1]==="上").every(x=>x[2]!=="shang"),"Standalone 上 must not have neutral tone");
    assert.deepEqual(curriculum.lessonCorrections.map(x=>[x[1],x[2]]).sort(),[["脚踏实地","jiǎotàshídì"],["任性","rènxìng"]].sort());
@@ -315,7 +315,7 @@ try {
    console.log("CURRICULUM_PINYIN_REPAIRS",JSON.stringify(curriculum.pinyinRepairs));
    console.log("CURRICULUM_READING_AUDIT",JSON.stringify({pairs:curriculum.readingPairs,candidates:curriculum.readingCandidates}));
    assert.deepEqual(curriculum.sourceRestorations.map(x=>x[1]).sort(),["过年","过去","绿"].sort());
-   assert.deepEqual(curriculum.pinyinRepairs.map(x=>[x[1],x[2]]).sort(),[["固执","gùzhí"],["格式","géshì"],["试探","shìtàn"]].sort());
+   assert.deepEqual(curriculum.pinyinRepairs,[]);
    assert(curriculum.readingPairs>=1736,"Reading audit must include all runtime reading pairs");
 
 

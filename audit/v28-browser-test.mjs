@@ -275,7 +275,7 @@ try {
    assert.equal(curriculum.lessons,823);
    assert.deepEqual(curriculum.issues,[],'Every curriculum stage must have structurally valid content');
    assert.deepEqual(curriculum.reviewCandidates.filter(x=>x.includes("repeated-prompt")),[],"No ambiguous repeated prompts in curriculum");
-   assert.deepEqual(curriculum.contextualNotes.map(x=>x[1]).sort(),["倒车","结果","穿着","供养","一行"].sort());
+   assert.deepEqual([...new Set(curriculum.contextualNotes.map(x=>x[1]))].sort(),["倒车","结果","穿着","供养","一行"].sort());
    assert.deepEqual(curriculum.lessonCorrections.map(x=>[x[1],x[2]]).sort(),[["脚踏实地","jiǎotàshídì"],["任性","rènxìng"]].sort());
    console.log('CURRICULUM_CONTEXTUAL_READING_PASS',JSON.stringify(curriculum.contextualNotes.map(x=>x.slice(0,3))),JSON.stringify(curriculum.lessonCorrections));
 

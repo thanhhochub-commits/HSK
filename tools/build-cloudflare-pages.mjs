@@ -8,7 +8,6 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-import { buildExamQuestions } from "./build-exam-questions.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
@@ -49,7 +48,6 @@ if(approved.length){
   if(bytes.length>32*1024*1024)throw Error("Exam pack exceeds size limit: "+code);
   ctx.window.HSKExamHTML.validate(JSON.parse(bytes.toString("utf8")),code);
   approvedCodes.add(code);
-  queue.push(name);
  }
 }
 console.log("Approved HTML exam packs:",approvedCodes.size);
@@ -117,10 +115,9 @@ console.log("FLASH_EXAMPLES_V717",JSON.stringify(exampleCounts));
 const html=await fs.readFile(path.join(output,"index.html"),"utf8");
 if(!html.includes("hsk-panda-ai-v45b-20261201"))throw Error("This builder only deploys the restored V45b product");
 if(html.includes("app-hsk-billing-v22-8.js"))throw Error("Refusing to publish V46 redesign");
-// Publish only approved HTML source packs and compile question-specific native web content.
+// The legacy HTML question packs are no longer published in the PDF library.
 await fs.mkdir(path.join(output,"exam-content"),{recursive:true});
-await fs.writeFile(path.join(output,"exam-content","approved.json"),JSON.stringify(approved));
-await buildExamQuestions(root,output,[...approvedCodes]);
+await fs.writeFile(path.join(output,"exam-content","approved.json"),JSON.stringify([]));
 await fs.writeFile(path.join(output,"_headers"),[
  "/*",
  "  X-Content-Type-Options: nosniff",

@@ -84,6 +84,20 @@ try {
    console.log('SPEECH_BUTTON_WIRING_PASS',viewport.width,level);
 
   }
+  // Both legitimate same-sound words must appear together as the correct answer.
+  for(const [id,pair] of [["extra-79-verb-70","启程 / 起程"],["extra-79-adjective-5","纯朴 / 淳朴"]]){
+   await open('textbook-lesson?id='+id);
+   await page.locator('[data-action=duckLessonStage][data-value=practice]').first().click();
+   await page.locator('.duck-apply-choices').waitFor();
+   const contextMode=page.locator('.duck-apply-choices [data-mode="context"]');
+   await contextMode.click();
+   const question=page.locator('#duckV8Quiz fieldset').filter({hasText:pair});
+   assert.equal(await question.count(),1,'Expected one unambiguous combined question '+id);
+   assert.match(await question.locator('legend').innerText(),/Chọn cặp từ đều/);
+   await question.getByText(pair,{exact:true}).click();
+   assert.equal(await question.locator('input:checked').count(),1);
+   console.log('CURRICULUM_PAIRED_WORD_PASS',viewport.width,id);
+  }
   // Exercise real scoring, incomplete submissions, and persisted lesson mastery.
   const lesson=await page.evaluate(()=>window.HSK_EXTRA_V27.lessonOverrides[0]);
   await open('textbook-lesson?id='+lesson.id);
@@ -247,6 +261,8 @@ try {
    for(const candidate of curriculum.reviewCandidates)console.log('CURRICULUM_REVIEW_CANDIDATE',JSON.stringify(candidate));
    assert.equal(curriculum.lessons,823);
    assert.deepEqual(curriculum.issues,[],'Every curriculum stage must have structurally valid content');
+   assert.deepEqual(curriculum.reviewCandidates.filter(x=>x.includes("repeated-prompt")),[],"No ambiguous repeated prompts in curriculum");
+
 
   }
   assert.deepEqual(errors,[],'Browser exceptions at '+viewport.width);

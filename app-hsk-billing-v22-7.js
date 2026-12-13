@@ -496,6 +496,7 @@ function duckWord(id){return duckChapterWords.get(id)||W[id];}
 /* V8.19: reconcile the existing source lists without changing chapter contents or historical IDs.
    Exact headword + tone-preserving reading, within the same level; no inferred textbook membership. */
 function duckLexKey(w){
+ if(w.identityKeyV28)return w.identityKeyV28;
  var h=String(w.h||"").normalize("NFC").replace(/\s+/g,"").replace(/[（）]/g,x=>x==="（"?"(":")");
  var p=String(w.p||"").toLowerCase().normalize("NFC").replace(/[\s'’·-]+/g,"").replace(/u:/g,"ü");
  return w.level+"|"+h+"|"+p;
@@ -590,7 +591,26 @@ var duckVocabularyModel=(function(){
   w.searchIndex=(w.h+" "+w.p+" "+w.v+" "+w.kind).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
   reviewed.push(key);
  }
- window.HSKDuckV28EditorialAudit=Object.freeze({reviewed,remainingFlagged:HSK_IMPORTED_WORDS.filter(w=>w.flagged).length});
+ const meaningFixes={
+  "1:143":["哪儿","Ở đâu, chỗ nào"],"1:275":["早上","Buổi sáng, sáng sớm"],"1:281":["这个","Cái này, người này, việc này"],
+  "2:19":["不好意思","Ngại, áy náy; xin lỗi"],"2:137":["没意思","Chán, không thú vị"],"2:138":["妹妹","Em gái"],
+  "2:245":["意思","Ý nghĩa; ý định, ý muốn; chút lòng thành"],"3:38":["不但","Không những (thường kết hợp với 而且)"],
+  "3:40":["不用","Không cần, khỏi phải"],"3:91":["地方","Nơi, chỗ, địa phương; phương diện"],
+  "3:260":["聊天儿","Trò chuyện, tán gẫu"],"3:439":["一会儿","Một lát, một lúc; lát nữa"],
+  "4:70":["差点儿","Suýt nữa, gần như; hơi kém một chút (tùy ngữ cảnh)"],
+  "4:200":["费用","Chi phí, phí tổn","fèiyòng"]
+ };
+ const meaningReviewed=[];
+ for(const w of HSK_IMPORTED_WORDS){
+  const key=w.level+":"+w.n,x=meaningFixes[key];
+  if(!x||w.h!==x[0])continue;
+  w.v=x[1];
+  if(x[2]&&w.p!==x[2]){w.identityKeyV28=duckLexKey(w);w.p=x[2];}
+  w.source="Hiệu đính ngôn ngữ";
+  w.searchIndex=(w.h+" "+w.p+" "+w.v+" "+w.kind).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
+  meaningReviewed.push(key);
+ }
+ window.HSKDuckV28EditorialAudit=Object.freeze({reviewed,meaningReviewed,remainingFlagged:HSK_IMPORTED_WORDS.filter(w=>w.flagged).length});
 })();
 function duckKnownWord(w){return !!w&&(duckVocabularyModel.aliases.get(duckLexKey(w))||[w.id]).some(id=>state.learned.includes(id));}
 function duckReviewFor(w){var ids=duckVocabularyModel.aliases.get(duckLexKey(w))||[w.id];return ids.map(id=>state.reviews[id]).filter(r=>r&&Number.isFinite(Number(r.next))).sort((a,b)=>Number(b.next)-Number(a.next))[0];}

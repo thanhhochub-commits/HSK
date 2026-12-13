@@ -110,27 +110,22 @@ function refreshGrid(){
 }
 
 /* HSK 7–9 practice: no official IRT or level prediction from partial answer key. */
-function advancedPracticeTotal(values){
- const a=Array.from({length:5},(_,i)=>values?.[i]);
- return a.every(v=>Number.isInteger(v)&&v>=0&&v<=100)?a.reduce((x,y)=>x+y,0):null;
+/* Automatic practice estimates: equal weight within each skill, never official IRT.
+   Unknown answered items remain ungraded; blank items receive zero. */
+function advancedAutomaticScore(p,answers){
+ const g=grade(p,answers),byQuestion=new Map(g.items.map(x=>[x.q,x]));
+ const skills=bands.map(([name,start,end])=>{
+  let correct=0,known=0,pending=0;
+  for(let q=start;q<=end;q++){const item=byQuestion.get(q);if(item){known++;if(item.ok)correct++;}else if(String(answers[q-1]??"").trim())pending++;}
+  const count=end-start+1,points=Math.round(100*correct/count),upper=Math.round(100*(correct+pending)/count);
+  return {name,count,correct,known,pending,points,upper};
+ });
+ return {skills,points:skills.reduce((t,x)=>t+x.points,0),upper:skills.reduce((t,x)=>t+x.upper,0),pending:skills.reduce((t,x)=>t+x.pending,0)};
 }
-function advancedScoreKey(p,a){return key+":self-score:"+p.number+":"+a.mode+":"+a.finishedAt;}
-function advancedScores(p,a){return a?.finished&&a.finishedAt?readJSON(advancedScoreKey(p,a))||{}:{};}
-function advancedPracticeLabel(p,a){const total=advancedPracticeTotal(advancedScores(p,a)),g=grade(p,a.answers||[]);return total===null?g.correct+"/"+g.total+" câu khách quan · Chờ chấm":total+"/500 · Tự đánh giá";}
+function advancedPracticeLabel(p,a){const s=advancedAutomaticScore(p,a.answers||[]);return s.points+"/500 · "+(s.pending?"Tạm tính":"Ước tính");}
 function advancedPracticeHTML(p,a,g){
- const values=advancedScores(p,a),total=advancedPracticeTotal(values);
- return '<div id="advancedHskPracticeScore" class="exam-clean-score"><h2>Kết quả luyện đề HSK 7–9</h2><div class="exam-clean-skills exam-clean-skills-advanced">'+bands.map(([name,start,end],i)=>{const part=g.items.filter(x=>x.q>=start&&x.q<=end),v=values[i];return '<div class="exam-clean-skill"><h3>'+name+'</h3><span class="exam-clean-count">'+(part.length?part.filter(x=>x.ok).length+"/"+part.length+" câu đúng (trắc nghiệm)":"Tự chấm")+'</span><label class="exam-clean-manual"><input class="field" type="number" inputmode="numeric" min="0" max="100" step="1" data-advanced-hsk-score="'+i+'" aria-label="Điểm '+name+'" placeholder="Điểm" value="'+(Number.isInteger(v)&&v>=0&&v<=100?v:"")+'"><span>/100</span></label></div>';}).join("")+'</div><div class="exam-clean-total"><h3>Tổng điểm tự đánh giá</h3><strong id="advancedHskTotal">'+(total===null?"Chờ chấm":total+" / 500")+'</strong><p id="advancedHskScoreStatus" role="status">Tự chấm 5 kỹ năng</p></div></div>';
-}
-function advancedScoreChange(el){
- if(!draft?.finished)return;
- const i=Number(el.dataset.advancedHskScore),values=advancedScores(draft.paper,draft),v=el.value.trim()===""?null:Number(el.value),note=document.getElementById("advancedHskScoreStatus");
- if(!Number.isInteger(i)||i<0||i>4)return;
- if(v!==null&&(!Number.isInteger(v)||v<0||v>100)){el.value=values[i]??"";if(note)note.textContent="Nhập số nguyên từ 0 đến 100.";return;}
- if(!draft.finishedAt){if(note)note.textContent="Bài cũ thiếu mã lượt thi, không thể lưu điểm riêng.";el.value=values[i]??"";return;}
- values[i]=v;
- try{localStorage.setItem(advancedScoreKey(draft.paper,draft),JSON.stringify(values));}catch(e){if(note)note.textContent="Không lưu được điểm trên thiết bị.";return;}
- const total=advancedPracticeTotal(values),out=document.getElementById("advancedHskTotal");if(out)out.textContent=total===null?"Chờ chấm":total+" / 500";
- if(note)note.textContent="Đã lưu điểm tự đánh giá.";
+ const s=advancedAutomaticScore(p,a.answers||[]);
+ return '<div id="advancedHskPracticeScore" class="exam-clean-score"><h2>Kết quả luyện đề HSK 7–9</h2><div class="exam-clean-skills exam-clean-skills-advanced">'+s.skills.map(x=>'<div class="exam-clean-skill"><h3>'+x.name+'</h3><span class="exam-clean-count">'+(x.known?x.correct+"/"+x.count+" câu đúng":x.pending?x.pending+" câu chưa chấm":"0/"+x.count+" câu đúng")+'</span><strong>'+x.points+'<span>/100</span></strong>'+(x.pending?'<span class="exam-clean-count">'+(x.known?x.pending+" câu chưa chấm":"Chưa có điểm tự luận")+'</span>':'')+'</div>').join("")+'</div><div class="exam-clean-total"><h3>Tổng điểm '+(s.pending?"tạm tính":"ước tính")+'</h3><strong>'+s.points+'<span>/500</span></strong>'+(s.pending?'<p>'+s.pending+' câu chưa chấm · khoảng '+s.points+'–'+s.upper+'/500</p>':'')+'<p>Quy đổi luyện tập, không phải điểm IRT chính thức.</p></div></div>';
 }
 
 function showResult(){
@@ -140,7 +135,7 @@ function showResult(){
  const resultButton=root?.querySelector("[data-advanced-result]");if(resultButton)resultButton.hidden=!draft.finished;
  if(!show){out.innerHTML="";return;}setReady(false);
  const p=draft.paper,g=grade(p,draft.answers),manual=98-g.total,wrong=g.items.filter(x=>!x.ok);
- out.innerHTML='<section class="panel quiz-result exam-clean-result">'+advancedPracticeHTML(p,draft,g)+'<div class="exam-actions"><button class="btn secondary" data-action="advancedExit">Về kho đề</button><button class="btn" data-advanced-restart="1">Làm lại đề</button></div></section><section class="panel exam-history"><h2>Đối chiếu câu sai</h2>'+(wrong.length?wrong.map(x=>'<div class="exam-history-row"><b>Câu '+x.q+'</b><span>'+esc(x.answer||"Chưa trả lời")+'</span><strong>Đáp án '+esc(x.key==="T"?"Đúng":x.key==="F"?"Sai":x.key)+'</strong><button class="btn secondary sm" data-advanced-question="'+x.q+'">Xem câu</button></div>').join(""):'<p>Đúng toàn bộ phần khách quan.</p>')+'<h3>Phần tự đánh giá · chưa chấm tự động</h3>'+Array.from({length:98},(_,i)=>i+1).filter(q=>q>73||p.objectiveKey[q-1]==="-").map(q=>'<div class="exam-history-row"><b>Câu '+q+'</b><span>'+esc(draft.answers[q-1]||"Chưa trả lời")+'</span><button class="btn secondary sm" data-advanced-question="'+q+'">Xem câu</button></div>').join("")+'</section>';
+ out.innerHTML='<section class="panel quiz-result exam-clean-result">'+advancedPracticeHTML(p,draft,g)+'<div class="exam-actions"><button class="btn secondary" data-action="advancedExit">Về kho đề</button><button class="btn" data-advanced-restart="1">Làm lại đề</button></div></section><section class="panel exam-history"><h2>Đối chiếu câu sai</h2>'+(wrong.length?wrong.map(x=>'<div class="exam-history-row"><b>Câu '+x.q+'</b><span>'+esc(x.answer||"Chưa trả lời")+'</span><strong>Đáp án '+esc(x.key==="T"?"Đúng":x.key==="F"?"Sai":x.key)+'</strong><button class="btn secondary sm" data-advanced-question="'+x.q+'">Xem câu</button></div>').join(""):'<p>Đúng toàn bộ phần khách quan.</p>')+'<h3>Phần chưa có đáp án chấm tự động</h3>'+Array.from({length:98},(_,i)=>i+1).filter(q=>q>73||p.objectiveKey[q-1]==="-").map(q=>'<div class="exam-history-row"><b>Câu '+q+'</b><span>'+esc(draft.answers[q-1]||"Chưa trả lời")+'</span><button class="btn secondary sm" data-advanced-question="'+q+'">Xem câu</button></div>').join("")+'</section>';
 }
 function status(t){const n=document.getElementById("advancedStatus");if(n)n.textContent=t;}
 function sourceURL(p,k){return "/api/advanced-source?paper="+p.number+"&kind="+k;}
@@ -168,7 +163,7 @@ async function paintPage(){
 async function paint(){refreshAnswers(false);return paintPage();}
 function mount(){const root=document.querySelector(".exam-advanced-shell");if(!root||!draft)return;const paper=draft.paper;for(const k of ["listening","speaking"]){const au=root.querySelector('[data-advanced-audio="'+k+'"]'),url=audios.get(draft.paper.number+":"+k);if(url){au.src=url;}else{au.preload="none";au.src=sourceURL(paper,k);audioStatus(k,"Bấm phát để bắt đầu bài nghe.");cacheGet(audioKey(paper,k)).then(f=>{if(f&&root.isConnected&&draft?.paper.number===paper.number&&!audios.has(paper.number+":"+k))attachAudio(root,paper,k,f);}).catch(()=>{});}au.addEventListener("playing",()=>audioStatus(k,"Đang phát bài nghe."));au.addEventListener("error",()=>audioStatus(k,"Chưa tải được bài nghe. Hãy thử lại."));}
 
- root.onchange=e=>{if(e.target.dataset.advancedHskScore!==undefined){advancedScoreChange(e.target);return;}const k=e.target.dataset.advancedFile,file=e.target.files?.[0];if(!k||!file)return;if(k==="pdf"){return;}else{const p=draft.paper,expected=expectedAudioSizes[p.number]?.[k==="listening"?0:1];if(expected&&file.size!==expected){audioStatus(k,"Kích thước khác MP3 gốc của đề này. Hãy tải đúng audio từ liên kết bên cạnh.");return;}attachAudio(root,p,k,file);if(root.querySelector("#advancedCache")?.checked)cachePut(audioKey(p,k),file).then(()=>audioStatus(k,"Đã nạp và lưu MP3 trên thiết bị.")).catch(()=>audioStatus(k,"Đã nạp MP3 nhưng không lưu được vào bộ nhớ."));}};
+ root.onchange=e=>{const k=e.target.dataset.advancedFile,file=e.target.files?.[0];if(!k||!file)return;if(k==="pdf"){return;}else{const p=draft.paper,expected=expectedAudioSizes[p.number]?.[k==="listening"?0:1];if(expected&&file.size!==expected){audioStatus(k,"Kích thước khác MP3 gốc của đề này. Hãy tải đúng audio từ liên kết bên cạnh.");return;}attachAudio(root,p,k,file);if(root.querySelector("#advancedCache")?.checked)cachePut(audioKey(p,k),file).then(()=>audioStatus(k,"Đã nạp và lưu MP3 trên thiết bị.")).catch(()=>audioStatus(k,"Đã nạp MP3 nhưng không lưu được vào bộ nhớ."));}};
  root.oninput=e=>{if(e.target.id==="advancedResponse"&&draft&&!draft.finished&&(sourceReady||draft.externalConfirmed)){draft.answers[draft.q-1]=e.target.value;persist();refreshGrid();}};
  root.onclick=e=>{
   const b=e.target.closest("button");if(!b||!draft)return;

@@ -256,7 +256,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "278f90039953d0ef7f004e0681d636334b44cb81"
+      "b67a0e15e14d50dee154874e389f0b084ff55c44"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -356,7 +356,35 @@
         ]
       ],
       "pendingDiagnosticCommit": "278f90039953d0ef7f004e0681d636334b44cb81",
-      "note": "Compare exact prompts/answers from pending CI before editing; structural pass is not complete semantic verification."
+      "note": "Compare exact prompts/answers from pending CI before editing; structural pass is not complete semantic verification.",
+      "pairedWordRepair": {
+        "status": "Implemented; final CI pending",
+        "evidenceRun": 49099171956,
+        "fix": "3c418a4c29266a94cde9e8b13b7eceaaa4818145",
+        "test": "c0e027f2cae2d75ccb5e2307cf4fd91985973b54",
+        "migration": "b67a0e15e14d50dee154874e389f0b084ff55c44",
+        "pairs": [
+          {
+            "lesson": "extra-79-verb-70",
+            "forms": [
+              "启程",
+              "起程"
+            ],
+            "pinyin": "qǐchéng",
+            "source": "https://www.guoxuedashi.com/hydcd/88701j.html"
+          },
+          {
+            "lesson": "extra-79-adjective-5",
+            "forms": [
+              "纯朴",
+              "淳朴"
+            ],
+            "pinyin": "chúnpǔ",
+            "source": "https://dict.cucldk.com/?w=%E6%B7%B3%E6%9C%B4"
+          }
+        ],
+        "note": "Identical prompt with distinct accepted answers replaced by a single paired-answer item, retaining vocabulary IDs and mastery. Only two lessons' outdated unsubmitted context/test drafts invalidated; reading/grammar drafts migrated."
+      }
     }
   },
   "classification": {

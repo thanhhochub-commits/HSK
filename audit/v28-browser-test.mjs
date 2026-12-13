@@ -68,7 +68,8 @@ try {
   await choices.nth(correct).click();await submit.click();
   assert.match(await page.locator('#duckV8Feedback').innerText(),/Kết quả đã được lưu/);
   await open('textbook-lesson?id='+lesson.id);
-  assert.match(await page.locator('[data-action=duckLessonStage][data-value=grammar]').first().innerText(),/Đã hoàn thành/);
+  await page.locator('.duck-summary-item[data-value=grammar]').waitFor();
+  assert.match(await page.locator('.duck-summary-item[data-value=grammar]').innerText(),/Đã hoàn thành/);
   console.log('SCORING_PERSISTENCE_PASS',viewport.width);
   await open('grammar');
   const first=page.locator('[data-action=duckGrammarPoint]').first();

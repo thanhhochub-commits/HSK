@@ -65,9 +65,9 @@ function mount(){
  const paper=rows().find(x=>x.code===root.dataset.hskkPaper);if(!paper)return;
  const q=s=>root.querySelector(s),audio=q("[data-hskk-audio]"),start=q("[data-hskk-start]"),stop=q("[data-hskk-stop]"),finish=q("[data-hskk-finish]"),status=q("[data-hskk-status]"),clock=q("[data-hskk-clock]"),playback=q("[data-hskk-playback]"),recorded=q("[data-hskk-recorded]"),download=q("[data-hskk-download]"),result=q("[data-hskk-result]");
  let practice=null,mode="questions",alive=true,rec=null,stream=null,url=null,timer=null,chunks=[],deadline=0,busy=false,finished=false,paperReady=false,audioReady=false,answerDispose=null,recordingBlob=null;
- function syncStart(){start.disabled=mode!=="full"||busy||finished||rec?.state==="recording"||!paperReady||!audioReady;}
+ function syncStart(){start.disabled=mode!=="full"||busy||finished||rec?.state==="recording"||!paperReady||!audioReady;practice?.sync();}
  const sessionId="hskk:"+paper.code,host=q("[data-hskk-questions]"),full=q("[data-hskk-full]");
- if(window.HSKFreeAI)practice=window.HSKFreeAI.mountRecorder(host,{code:paper.code,first:1,last:total(configs[paper.level]),id:sessionId,onSubmit:()=>{audio.pause();if(!practice.session.historySaved){practice.session.historySaved=true;saveDone(paper.code);}}});
+ if(window.HSKFreeAI)practice=window.HSKFreeAI.mountRecorder(host,{code:paper.code,first:1,last:total(configs[paper.level]),id:sessionId,canRecord:()=>mode==="questions"&&paperReady&&audioReady,pauseSource:()=>audio.pause(),onSubmit:()=>{audio.pause();if(!practice.session.historySaved){practice.session.historySaved=true;saveDone(paper.code);}}});
  root.querySelectorAll("[data-hskk-mode]").forEach(b=>b.onclick=()=>{if(rec?.state==="recording"||busy||practice?.session.active||practice?.session.busy)return;mode=b.dataset.hskkMode;host.hidden=mode!=="questions";full.hidden=mode!=="full";root.querySelectorAll("[data-hskk-mode]").forEach(x=>x.className="btn "+(x===b?"":"secondary"));syncStart();});
  const paperDispose=mountViewer(q('[data-hskk-viewer="question"]'),paper.code,"question",ok=>{paperReady=ok;syncStart();});
  function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}

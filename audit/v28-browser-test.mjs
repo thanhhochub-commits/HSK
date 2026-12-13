@@ -107,6 +107,20 @@ try {
   await page.locator('.duck-summary-item[data-value=grammar]').waitFor();
   assert.match(await page.locator('.duck-summary-item[data-value=grammar]').innerText(),/Đã hoàn thành/);
   console.log('SCORING_PERSISTENCE_PASS',viewport.width);
+  // A passed stage must not trap Continue on a completed activity.
+  const summary=page.locator('.duck-summary-top [data-action=duckLessonStage]');
+  assert.equal(await summary.getAttribute('data-value'),'flash','Continue must select unfinished vocabulary rather than passed grammar');
+  await summary.click();
+  await page.locator('.duck-lesson-workspace[data-study-mode=flash]').waitFor();
+  await page.locator('[data-action=duckLessonStage][data-value=read]').first().click();
+  await page.locator('.duck-lesson-workspace[data-study-mode=read]').waitFor();
+  await page.locator('[data-action=duckLessonExit]').first().click();
+  await page.locator('.duck-summary-top').waitFor();
+  assert.equal(await summary.getAttribute('data-value'),'read','Continue must preserve an unfinished stage intentionally selected by learner');
+  await summary.click();
+  await page.locator('.duck-lesson-workspace[data-study-mode=read]').waitFor();
+  console.log('CURRICULUM_RESUME_UNFINISHED_PASS',viewport.width);
+
   // Dictation: reveal and incorrect answers never count; correct submission is idempotent.
   await open('textbook-lesson?id='+lesson.id);
   await page.locator('[data-action=duckLessonStage][data-value=listen]').first().click();

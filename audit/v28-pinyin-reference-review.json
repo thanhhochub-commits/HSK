@@ -28,7 +28,8 @@
       "referencePinyin": [
         "shàngmiàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -40,7 +41,8 @@
         "shàngwǎng",
         "shàng∥wǎng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -51,7 +53,8 @@
       "referencePinyin": [
         "xiǎoshí"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -63,7 +66,8 @@
         "xiàqù",
         "xià∥·qù"
       ],
-      "status": "different_review"
+      "status": "different_review",
+      "editorialDisposition": "xiàqu and xiàqù are accepted depending on prosody; retain source form; https://zh.wiktionary.org/wiki/下去"
     },
     {
       "queue": "COMPLEX",
@@ -75,7 +79,8 @@
         "yǒushí",
         "yǒushíhou"
       ],
-      "status": "different_review"
+      "status": "different_review",
+      "editorialDisposition": "Optional 候 represented by parentheses; yǒushí and yǒushíhou are valid."
     },
     {
       "queue": "COMPLEX",
@@ -86,7 +91,8 @@
       "referencePinyin": [
         "zhèyàng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -97,7 +103,8 @@
       "referencePinyin": [
         "chéng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -108,7 +115,8 @@
       "referencePinyin": [
         "děng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -119,7 +127,8 @@
       "referencePinyin": [
         "liǎng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -130,7 +139,8 @@
       "referencePinyin": [
         "shēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -141,7 +151,8 @@
       "referencePinyin": [
         "shēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -152,7 +163,8 @@
       "referencePinyin": [
         "shěng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -164,7 +176,8 @@
         "wèi",
         "wéi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -175,7 +188,8 @@
       "referencePinyin": [
         "zhī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -186,7 +200,8 @@
       "referencePinyin": [
         "zhuǎnjī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -197,7 +212,8 @@
       "referencePinyin": [
         "zuòwéi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -208,7 +224,8 @@
       "referencePinyin": [
         "běn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -219,7 +236,8 @@
       "referencePinyin": [
         "bié"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -230,7 +248,8 @@
       "referencePinyin": [
         "cái"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -241,7 +260,8 @@
       "referencePinyin": [
         "chēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -252,7 +272,8 @@
       "referencePinyin": [
         "chēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -263,7 +284,8 @@
       "referencePinyin": [
         "chéngnián"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -275,7 +297,8 @@
         "diào",
         "tiáo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -286,7 +309,8 @@
       "referencePinyin": [
         "fù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -297,7 +321,8 @@
       "referencePinyin": [
         "miàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -308,7 +333,8 @@
       "referencePinyin": [
         "mìng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -319,7 +345,8 @@
       "referencePinyin": [
         "pī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -330,7 +357,8 @@
       "referencePinyin": [
         "pī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -341,7 +369,8 @@
       "referencePinyin": [
         "qiān"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -352,7 +381,8 @@
       "referencePinyin": [
         "shēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -363,7 +393,8 @@
       "referencePinyin": [
         "shěng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -374,7 +405,8 @@
       "referencePinyin": [
         "suǒ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -386,7 +418,8 @@
         "wèi",
         "wéi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -397,7 +430,8 @@
       "referencePinyin": [
         "wèi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -408,7 +442,8 @@
       "referencePinyin": [
         "zhī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -419,7 +454,8 @@
       "referencePinyin": [
         "chéng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -430,7 +466,8 @@
       "referencePinyin": [
         "fù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -441,7 +478,8 @@
       "referencePinyin": [
         "gāi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -452,7 +490,8 @@
       "referencePinyin": [
         "jú"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -463,7 +502,8 @@
       "referencePinyin": [
         "jú"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -474,7 +514,8 @@
       "referencePinyin": [
         "liào"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -485,7 +526,8 @@
       "referencePinyin": [
         "liào"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -497,7 +539,8 @@
         "lòu",
         "lù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -508,7 +551,8 @@
       "referencePinyin": [
         "shēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -519,7 +563,8 @@
       "referencePinyin": [
         "suǒ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -530,7 +575,8 @@
       "referencePinyin": [
         "zé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -541,7 +587,8 @@
       "referencePinyin": [
         "zhī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -552,7 +599,8 @@
       "referencePinyin": [
         "chéngnián"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -564,7 +612,8 @@
         "dǎ",
         "dá"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -576,7 +625,8 @@
         "diào",
         "tiáo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -587,7 +637,8 @@
       "referencePinyin": [
         "fěnsī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -598,7 +649,8 @@
       "referencePinyin": [
         "fěnsī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -609,7 +661,8 @@
       "referencePinyin": [
         "hé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -621,7 +674,8 @@
         "lòu",
         "lù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -632,7 +686,8 @@
       "referencePinyin": [
         "má"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -643,7 +698,8 @@
       "referencePinyin": [
         "má"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -654,7 +710,8 @@
       "referencePinyin": [
         "mǎ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -665,7 +722,8 @@
       "referencePinyin": [
         "mǎ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -676,7 +734,8 @@
       "referencePinyin": [
         "mìng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -687,7 +746,8 @@
       "referencePinyin": [
         "qiān"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -698,7 +758,8 @@
       "referencePinyin": [
         "zé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -709,7 +770,8 @@
       "referencePinyin": [
         "zhī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -720,7 +782,8 @@
       "referencePinyin": [
         "zhìfú"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -731,7 +794,8 @@
       "referencePinyin": [
         "zhìfú"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -742,7 +806,8 @@
       "referencePinyin": [
         "zhuǎnjī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -753,7 +818,8 @@
       "referencePinyin": [
         "zìfù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -764,7 +830,8 @@
       "referencePinyin": [
         "zìfù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -775,7 +842,8 @@
       "referencePinyin": [
         "zuòwéi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "COMPLEX",
@@ -786,7 +854,8 @@
       "referencePinyin": [
         "méi"
       ],
-      "status": "different_review"
+      "status": "different_review",
+      "editorialDisposition": "Optional 有 represented by parentheses; méi and méiyǒu are valid."
     },
     {
       "queue": "COMPLEX",
@@ -795,7 +864,8 @@
       "h": "虽然…但是…",
       "p": "suīrán…dànshì…",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "COMPLEX",
@@ -804,7 +874,8 @@
       "h": "因为…所以…",
       "p": "yīnwèi…suǒyǐ…",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "COMPLEX",
@@ -813,7 +884,8 @@
       "h": "有（一）点儿",
       "p": "yǒu(yì)diǎnr",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -825,7 +897,8 @@
         "bàba",
         "bà"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -837,7 +910,8 @@
         "bù kèqì",
         "bú kèqì"
       ],
-      "status": "different_review"
+      "status": "different_review",
+      "editorialDisposition": "bú kèqi is a common teaching form with 不 tone sandhi and neutral 气; retain; https://www.hsk.guide/zh/dictionary/不客气-bukeqi"
     },
     {
       "queue": "VARIANT",
@@ -849,7 +923,8 @@
         "dìdi",
         "dì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -860,7 +935,8 @@
       "referencePinyin": [
         "dōngxi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -871,7 +947,8 @@
       "referencePinyin": [
         "duōshao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -883,7 +960,8 @@
         "gēge",
         "gē"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -895,7 +973,8 @@
         "māma",
         "mā"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -907,7 +986,8 @@
         "mèimei",
         "mèi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -918,7 +998,8 @@
       "referencePinyin": [
         "míngzi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -927,7 +1008,8 @@
       "h": "那个",
       "p": "nàge",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -938,7 +1020,8 @@
       "referencePinyin": [
         "nǚpéngyou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -949,7 +1032,8 @@
       "referencePinyin": [
         "péngyou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -960,7 +1044,8 @@
       "referencePinyin": [
         "piàoliang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -971,7 +1056,8 @@
       "referencePinyin": [
         "rènshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -982,7 +1068,8 @@
       "referencePinyin": [
         "shíhou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -993,7 +1080,8 @@
       "referencePinyin": [
         "wǎnshang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1004,7 +1092,8 @@
       "referencePinyin": [
         "xiānsheng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1015,7 +1104,8 @@
       "referencePinyin": [
         "xièxie"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1026,7 +1116,8 @@
       "referencePinyin": [
         "xǐhuan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1037,7 +1128,8 @@
       "referencePinyin": [
         "xiūxi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1048,7 +1140,8 @@
       "referencePinyin": [
         "yīfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1059,7 +1152,8 @@
       "referencePinyin": [
         "zǎoshang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1068,7 +1162,8 @@
       "h": "这个",
       "p": "zhège",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -1079,7 +1174,8 @@
       "referencePinyin": [
         "bù hǎoyìsi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1091,7 +1187,8 @@
         "dìdi",
         "dì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1102,7 +1199,8 @@
       "referencePinyin": [
         "gàosu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1114,7 +1212,8 @@
         "gēge",
         "gē"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1126,7 +1225,8 @@
         "guò",
         "guo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1137,7 +1237,8 @@
       "referencePinyin": [
         "háishi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1149,7 +1250,8 @@
         "huíqù",
         "huí∥·qù"
       ],
-      "status": "different_review"
+      "status": "different_review",
+      "editorialDisposition": "huíqu is a documented neutral-tone variant of huíqù; retain; https://chinesedict.com/word/回去/"
     },
     {
       "queue": "VARIANT",
@@ -1161,7 +1263,8 @@
         "jiějie",
         "jiě"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1172,7 +1275,8 @@
       "referencePinyin": [
         "lùshang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1183,7 +1287,8 @@
       "referencePinyin": [
         "méi yìsi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1195,7 +1300,8 @@
         "mèimei",
         "mèi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1206,7 +1312,8 @@
       "referencePinyin": [
         "nǎinai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1217,7 +1324,8 @@
       "referencePinyin": [
         "shìqing"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1228,7 +1336,8 @@
       "referencePinyin": [
         "shūfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1239,7 +1348,8 @@
       "referencePinyin": [
         "wǎng shang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1250,7 +1360,8 @@
       "referencePinyin": [
         "wǎnshang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1261,7 +1372,8 @@
       "referencePinyin": [
         "xiǎoshíhou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1272,7 +1384,8 @@
       "referencePinyin": [
         "xiūxi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1283,7 +1396,8 @@
       "referencePinyin": [
         "yǎnjing"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1294,7 +1408,8 @@
       "referencePinyin": [
         "yéye"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1305,7 +1420,8 @@
       "referencePinyin": [
         "yìsi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1316,7 +1432,8 @@
       "referencePinyin": [
         "yǒu yìsi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1327,7 +1444,8 @@
       "referencePinyin": [
         "zǎoshang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1338,7 +1456,8 @@
       "referencePinyin": [
         "zhàngfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1349,7 +1468,8 @@
       "referencePinyin": [
         "àiren"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1360,7 +1480,8 @@
       "referencePinyin": [
         "chàbuduō"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1371,7 +1492,8 @@
       "referencePinyin": [
         "dàren"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1383,7 +1505,8 @@
         "dìfang",
         "dìfāng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1394,7 +1517,8 @@
       "referencePinyin": [
         "ěrduo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1405,7 +1529,8 @@
       "referencePinyin": [
         "gùshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1416,7 +1541,8 @@
       "referencePinyin": [
         "liángkuai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1427,7 +1553,8 @@
       "referencePinyin": [
         "shūshu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1438,7 +1565,8 @@
       "referencePinyin": [
         "tóufa"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1449,7 +1577,8 @@
       "referencePinyin": [
         "xíngli"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1460,7 +1589,8 @@
       "referencePinyin": [
         "yuèliang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1471,7 +1601,8 @@
       "referencePinyin": [
         "bùfen"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1482,7 +1613,8 @@
       "referencePinyin": [
         "chuānghu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1493,7 +1625,8 @@
       "referencePinyin": [
         "dāying"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1504,7 +1637,8 @@
       "referencePinyin": [
         "dǎ zhāohu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1515,7 +1649,8 @@
       "referencePinyin": [
         "dàifu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1526,7 +1661,8 @@
       "referencePinyin": [
         "dǐxia"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1537,7 +1673,8 @@
       "referencePinyin": [
         "fèiyong"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1548,7 +1685,8 @@
       "referencePinyin": [
         "gēbo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1559,7 +1697,8 @@
       "referencePinyin": [
         "gōngfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1570,7 +1709,8 @@
       "referencePinyin": [
         "gūniang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1581,7 +1721,8 @@
       "referencePinyin": [
         "hùshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1592,7 +1733,8 @@
       "referencePinyin": [
         "késou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1603,7 +1745,8 @@
       "referencePinyin": [
         "kèqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1614,7 +1757,8 @@
       "referencePinyin": [
         "kùnnan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1625,7 +1769,8 @@
       "referencePinyin": [
         "láibují"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1636,7 +1781,8 @@
       "referencePinyin": [
         "lìhai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1647,7 +1793,8 @@
       "referencePinyin": [
         "lìqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1658,7 +1805,8 @@
       "referencePinyin": [
         "liúxia"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1669,7 +1817,8 @@
       "referencePinyin": [
         "máfan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1680,7 +1829,8 @@
       "referencePinyin": [
         "píqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1691,7 +1841,8 @@
       "referencePinyin": [
         "pútao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1702,7 +1853,8 @@
       "referencePinyin": [
         "pútaojiǔ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1713,7 +1865,8 @@
       "referencePinyin": [
         "qīnqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1724,7 +1877,8 @@
       "referencePinyin": [
         "rènao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1735,7 +1889,8 @@
       "referencePinyin": [
         "rènwu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1746,7 +1901,8 @@
       "referencePinyin": [
         "shāngliang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1757,7 +1913,8 @@
       "referencePinyin": [
         "shēngyi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1768,7 +1925,8 @@
       "referencePinyin": [
         "shīfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1779,7 +1937,8 @@
       "referencePinyin": [
         "shōushi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1790,7 +1949,8 @@
       "referencePinyin": [
         "shòubuliǎo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1801,7 +1961,8 @@
       "referencePinyin": [
         "shúxi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1812,7 +1973,8 @@
       "referencePinyin": [
         "xiāoxi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1823,7 +1985,8 @@
       "referencePinyin": [
         "xiàohua"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1834,7 +1997,8 @@
       "referencePinyin": [
         "xīngxing"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1845,7 +2009,8 @@
       "referencePinyin": [
         "yàoshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1856,7 +2021,8 @@
       "referencePinyin": [
         "yuèbing"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1867,7 +2033,8 @@
       "referencePinyin": [
         "zǎochen"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1878,7 +2045,8 @@
       "referencePinyin": [
         "zhīshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1889,7 +2057,8 @@
       "referencePinyin": [
         "zhǔyi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1900,7 +2069,8 @@
       "referencePinyin": [
         "bōli"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1911,7 +2081,8 @@
       "referencePinyin": [
         "dǎban"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1922,7 +2093,8 @@
       "referencePinyin": [
         "dǎting"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1933,7 +2105,8 @@
       "referencePinyin": [
         "dàye"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1944,7 +2117,8 @@
       "referencePinyin": [
         "diǎnxin"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1955,7 +2129,8 @@
       "referencePinyin": [
         "dòufu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1966,7 +2141,8 @@
       "referencePinyin": [
         "duìwu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1977,7 +2153,8 @@
       "referencePinyin": [
         "jiǎngjiu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -1989,7 +2166,8 @@
         "jīngshén",
         "jīngshen"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2000,7 +2178,8 @@
       "referencePinyin": [
         "kǒudai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2011,7 +2190,8 @@
       "referencePinyin": [
         "lǎolao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2022,7 +2202,8 @@
       "referencePinyin": [
         "lǎopo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2033,7 +2214,8 @@
       "referencePinyin": [
         "lǎoye"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2044,7 +2226,8 @@
       "referencePinyin": [
         "liángshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2055,7 +2238,8 @@
       "referencePinyin": [
         "liǎobuqǐ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2066,7 +2250,8 @@
       "referencePinyin": [
         "mǎimai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2077,7 +2262,8 @@
       "referencePinyin": [
         "méigui"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2088,7 +2274,8 @@
       "referencePinyin": [
         "móhu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2099,7 +2286,8 @@
       "referencePinyin": [
         "shěbude"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2110,7 +2298,8 @@
       "referencePinyin": [
         "shuōbudìng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2121,7 +2310,8 @@
       "referencePinyin": [
         "tàitai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2132,7 +2322,8 @@
       "referencePinyin": [
         "wěiba"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2143,7 +2334,8 @@
       "referencePinyin": [
         "yùnqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2154,7 +2346,8 @@
       "referencePinyin": [
         "zàihu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2165,7 +2358,8 @@
       "referencePinyin": [
         "zuǐba"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2176,7 +2370,8 @@
       "referencePinyin": [
         "bǐfang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2187,7 +2382,8 @@
       "referencePinyin": [
         "chēnghu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2198,7 +2394,8 @@
       "referencePinyin": [
         "dǎ jiāodao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2209,7 +2406,8 @@
       "referencePinyin": [
         "dàfang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2220,7 +2418,8 @@
       "referencePinyin": [
         "dānwu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2231,7 +2430,8 @@
       "referencePinyin": [
         "dēnglong"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2243,7 +2443,8 @@
         "dìdào",
         "dìdao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2254,7 +2455,8 @@
       "referencePinyin": [
         "ěxin"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2265,7 +2467,8 @@
       "referencePinyin": [
         "gōngfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2276,7 +2479,8 @@
       "referencePinyin": [
         "gūgu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2287,7 +2491,8 @@
       "referencePinyin": [
         "guīju"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2298,7 +2503,8 @@
       "referencePinyin": [
         "jiēshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2309,7 +2515,8 @@
       "referencePinyin": [
         "jièzhi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2320,7 +2527,8 @@
       "referencePinyin": [
         "jiùjiu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2331,7 +2539,8 @@
       "referencePinyin": [
         "kànbuqǐ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2342,7 +2551,8 @@
       "referencePinyin": [
         "lǎoshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2353,7 +2563,8 @@
       "referencePinyin": [
         "lǎotàitai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2364,7 +2575,8 @@
       "referencePinyin": [
         "mǎhu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2375,7 +2587,8 @@
       "referencePinyin": [
         "méimao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2386,7 +2599,8 @@
       "referencePinyin": [
         "míngqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2397,7 +2611,8 @@
       "referencePinyin": [
         "nǎodai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2408,7 +2623,8 @@
       "referencePinyin": [
         "qíngxing"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2419,7 +2635,8 @@
       "referencePinyin": [
         "shīfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2430,7 +2647,8 @@
       "referencePinyin": [
         "suìshu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2441,7 +2659,8 @@
       "referencePinyin": [
         "tāshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2452,7 +2671,8 @@
       "referencePinyin": [
         "wáwa"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2461,7 +2681,8 @@
       "h": "外甥",
       "p": "wàisheng",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -2472,7 +2693,8 @@
       "referencePinyin": [
         "wěiqu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2483,7 +2705,8 @@
       "referencePinyin": [
         "xífu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2494,7 +2717,8 @@
       "referencePinyin": [
         "xià gōngfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2505,7 +2729,8 @@
       "referencePinyin": [
         "xiàngsheng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2516,7 +2741,8 @@
       "referencePinyin": [
         "xiǎoqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2527,7 +2753,8 @@
       "referencePinyin": [
         "xīnshui"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2538,7 +2765,8 @@
       "referencePinyin": [
         "xuéwen"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2549,7 +2777,8 @@
       "referencePinyin": [
         "zhuāngjia"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2561,7 +2790,8 @@
         "bābudé",
         "bābu·dé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2570,7 +2800,8 @@
       "h": "巴结",
       "p": "bājie",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -2579,7 +2810,8 @@
       "h": "巴掌",
       "p": "bāzhang",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -2590,7 +2822,8 @@
       "referencePinyin": [
         "bǎshou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2601,7 +2834,8 @@
       "referencePinyin": [
         "bǎishe"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2612,7 +2846,8 @@
       "referencePinyin": [
         "bāngshou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2623,7 +2858,8 @@
       "referencePinyin": [
         "bāofu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2634,7 +2870,8 @@
       "referencePinyin": [
         "bàochou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2645,7 +2882,8 @@
       "referencePinyin": [
         "běnshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2656,7 +2894,8 @@
       "referencePinyin": [
         "bǐshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2667,7 +2906,8 @@
       "referencePinyin": [
         "bièniu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2678,7 +2918,8 @@
       "referencePinyin": [
         "bóbo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2687,7 +2928,8 @@
       "h": "裁缝",
       "p": "cáifeng",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -2698,7 +2940,8 @@
       "referencePinyin": [
         "cāngying"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2709,7 +2952,8 @@
       "referencePinyin": [
         "chōuti"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2720,7 +2964,8 @@
       "referencePinyin": [
         "chūxi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2731,7 +2976,8 @@
       "referencePinyin": [
         "cìhou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2742,7 +2988,8 @@
       "referencePinyin": [
         "còuhe"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2753,7 +3000,8 @@
       "referencePinyin": [
         "dǎfa"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2764,7 +3012,8 @@
       "referencePinyin": [
         "dǎliang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2773,7 +3022,8 @@
       "h": "大不了",
       "p": "dàbuliǎo",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -2784,7 +3034,8 @@
       "referencePinyin": [
         "dàdaliēliē"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2796,7 +3047,8 @@
         "dàyì",
         "dàyi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2807,7 +3059,8 @@
       "referencePinyin": [
         "dānge"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2818,7 +3071,8 @@
       "referencePinyin": [
         "dīfang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2829,7 +3083,8 @@
       "referencePinyin": [
         "dòngbudòng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2840,7 +3095,8 @@
       "referencePinyin": [
         "dòngjing"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2851,7 +3107,8 @@
       "referencePinyin": [
         "dòngtan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2862,7 +3119,8 @@
       "referencePinyin": [
         "duìfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2873,7 +3131,8 @@
       "referencePinyin": [
         "fēncun"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2884,7 +3143,8 @@
       "referencePinyin": [
         "fēngzheng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2895,7 +3155,8 @@
       "referencePinyin": [
         "fúqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2906,7 +3167,8 @@
       "referencePinyin": [
         "gànshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2917,7 +3179,8 @@
       "referencePinyin": [
         "gàoshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2928,7 +3191,8 @@
       "referencePinyin": [
         "géshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2939,7 +3203,8 @@
       "referencePinyin": [
         "gōngdao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2950,7 +3215,8 @@
       "referencePinyin": [
         "gùzhi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2961,7 +3227,8 @@
       "referencePinyin": [
         "guǎfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2972,7 +3239,8 @@
       "referencePinyin": [
         "guàibude"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2983,7 +3251,8 @@
       "referencePinyin": [
         "guàiwu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -2994,7 +3263,8 @@
       "referencePinyin": [
         "guāncai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3005,7 +3275,8 @@
       "referencePinyin": [
         "guānsi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3016,7 +3287,8 @@
       "referencePinyin": [
         "guīnü"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3027,7 +3299,8 @@
       "referencePinyin": [
         "guòbuqù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3038,7 +3311,8 @@
       "referencePinyin": [
         "hánhu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3049,7 +3323,8 @@
       "referencePinyin": [
         "héqi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3060,7 +3335,8 @@
       "referencePinyin": [
         "héshang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3071,7 +3347,8 @@
       "referencePinyin": [
         "hétao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3082,7 +3359,8 @@
       "referencePinyin": [
         "hènbude"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3093,7 +3371,8 @@
       "referencePinyin": [
         "hónghuo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3104,7 +3383,8 @@
       "referencePinyin": [
         "hòudao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3115,7 +3395,8 @@
       "referencePinyin": [
         "hūyou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3124,7 +3405,8 @@
       "h": "狐狸",
       "p": "húli",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3135,7 +3417,8 @@
       "referencePinyin": [
         "hútu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3144,7 +3427,8 @@
       "h": "划不来",
       "p": "huábulái",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3155,7 +3439,8 @@
       "referencePinyin": [
         "huángshang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3166,7 +3451,8 @@
       "referencePinyin": [
         "huàngdang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3178,7 +3464,8 @@
         "huōchuqu",
         "huō∥chuqu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3189,7 +3476,8 @@
       "referencePinyin": [
         "huǒhou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3200,7 +3488,8 @@
       "referencePinyin": [
         "huòhai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3211,7 +3500,8 @@
       "referencePinyin": [
         "jīling"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3220,7 +3510,8 @@
       "h": "忌妒",
       "p": "jìdu",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3231,7 +3522,8 @@
       "referencePinyin": [
         "jìhao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3240,7 +3532,8 @@
       "h": "记性",
       "p": "jìxing",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3251,7 +3544,8 @@
       "referencePinyin": [
         "jiàshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3262,7 +3556,8 @@
       "referencePinyin": [
         "jiàzhuang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3273,7 +3568,8 @@
       "referencePinyin": [
         "jiànshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3282,7 +3578,8 @@
       "h": "将就",
       "p": "jiāngjiu",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3293,7 +3590,8 @@
       "referencePinyin": [
         "jiāoqing"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3302,7 +3600,8 @@
       "h": "街坊",
       "p": "jiēfang",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3313,7 +3612,8 @@
       "referencePinyin": [
         "jīnbuzhù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3325,7 +3625,8 @@
         "kěbùshi",
         "kěbú·shi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3336,7 +3637,8 @@
       "referencePinyin": [
         "kūlong"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3347,7 +3649,8 @@
       "referencePinyin": [
         "kuàihuo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3358,7 +3661,8 @@
       "referencePinyin": [
         "kuānchang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3369,7 +3673,8 @@
       "referencePinyin": [
         "láodao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3380,7 +3685,8 @@
       "referencePinyin": [
         "lǎorenjia"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3391,7 +3697,8 @@
       "referencePinyin": [
         "lǎozìhao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3400,7 +3707,8 @@
       "h": "累赘",
       "p": "léizhui",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3411,7 +3719,8 @@
       "referencePinyin": [
         "lìsuo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3422,7 +3731,8 @@
       "referencePinyin": [
         "liūda"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3431,7 +3741,8 @@
       "h": "啰唆",
       "p": "luōsuo",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3442,7 +3753,8 @@
       "referencePinyin": [
         "mánghuo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3453,7 +3765,8 @@
       "referencePinyin": [
         "ménlu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3464,7 +3777,8 @@
       "referencePinyin": [
         "miǎnbuliǎo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3475,7 +3789,8 @@
       "referencePinyin": [
         "miáotiao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3486,7 +3801,8 @@
       "referencePinyin": [
         "mógu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3497,7 +3813,8 @@
       "referencePinyin": [
         "mǔdan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3508,7 +3825,8 @@
       "referencePinyin": [
         "néngnai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3519,7 +3837,8 @@
       "referencePinyin": [
         "nǚxu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3530,7 +3849,8 @@
       "referencePinyin": [
         "pánsuan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3539,7 +3859,8 @@
       "h": "屁股",
       "p": "pìgu",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3550,7 +3871,8 @@
       "referencePinyin": [
         "qīfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3559,7 +3881,8 @@
       "h": "蹊跷",
       "p": "qīqiao",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3570,7 +3893,8 @@
       "referencePinyin": [
         "qínkuai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3579,7 +3903,8 @@
       "h": "扫帚",
       "p": "sàozhou",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3590,7 +3915,8 @@
       "referencePinyin": [
         "shàngsi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3601,7 +3927,8 @@
       "referencePinyin": [
         "shǎobuliǎo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3612,7 +3939,8 @@
       "referencePinyin": [
         "shǐhuan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3623,7 +3951,8 @@
       "referencePinyin": [
         "shìtan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3634,7 +3963,8 @@
       "referencePinyin": [
         "shūhu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3645,7 +3975,8 @@
       "referencePinyin": [
         "shuǎngkuai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3656,7 +3987,8 @@
       "referencePinyin": [
         "shuōbushàng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3667,7 +3999,8 @@
       "referencePinyin": [
         "tiāoti"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3678,7 +4011,8 @@
       "referencePinyin": [
         "wāku"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3689,7 +4023,8 @@
       "referencePinyin": [
         "xīhan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3700,7 +4035,8 @@
       "referencePinyin": [
         "xiàhu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3711,7 +4047,8 @@
       "referencePinyin": [
         "xiāngxia"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3722,7 +4059,8 @@
       "referencePinyin": [
         "xīnsi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3733,7 +4071,8 @@
       "referencePinyin": [
         "xīngxing"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3744,7 +4083,8 @@
       "referencePinyin": [
         "xùdao"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3755,7 +4095,8 @@
       "referencePinyin": [
         "Yánwang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3766,7 +4107,8 @@
       "referencePinyin": [
         "yāngge"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3777,7 +4119,8 @@
       "referencePinyin": [
         "yǎnghuo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3788,7 +4131,8 @@
       "referencePinyin": [
         "yìngchou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3799,7 +4143,8 @@
       "referencePinyin": [
         "yìngfu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3810,7 +4155,8 @@
       "referencePinyin": [
         "yìnglang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3821,7 +4167,8 @@
       "referencePinyin": [
         "yuānwang"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3832,7 +4179,8 @@
       "referencePinyin": [
         "zhāshi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3843,7 +4191,8 @@
       "referencePinyin": [
         "zhàngpeng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3854,7 +4203,8 @@
       "referencePinyin": [
         "zhāopai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3865,7 +4215,8 @@
       "referencePinyin": [
         "zhēteng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3874,7 +4225,8 @@
       "h": "真是",
       "p": "zhēnshi",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3883,7 +4235,8 @@
       "h": "正经",
       "p": "zhèngjing",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3894,7 +4247,8 @@
       "referencePinyin": [
         "zhīma"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3905,7 +4259,8 @@
       "referencePinyin": [
         "zhīshi fènzǐ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3916,7 +4271,8 @@
       "referencePinyin": [
         "zhǐjia"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3927,7 +4283,8 @@
       "referencePinyin": [
         "zhuànyou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3938,7 +4295,8 @@
       "referencePinyin": [
         "zhuàngyuan"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3949,7 +4307,8 @@
       "referencePinyin": [
         "zìzai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3960,7 +4319,8 @@
       "referencePinyin": [
         "zǔzong"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3971,7 +4331,8 @@
       "referencePinyin": [
         "zuómo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -3980,7 +4341,8 @@
       "h": "作料",
       "p": "zuòliao",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -3991,7 +4353,8 @@
       "referencePinyin": [
         "duìbuqǐ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -4000,7 +4363,8 @@
       "h": "哪个",
       "p": "nǎge",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "VARIANT",
@@ -4011,7 +4375,8 @@
       "referencePinyin": [
         "nánpéngyou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -4022,7 +4387,8 @@
       "referencePinyin": [
         "míngbai"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -4033,7 +4399,8 @@
       "referencePinyin": [
         "qīngchu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -4044,7 +4411,8 @@
       "referencePinyin": [
         "méi guānxi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "VARIANT",
@@ -4055,7 +4423,8 @@
       "referencePinyin": [
         "shàng"
       ],
-      "status": "different_review"
+      "status": "different_review",
+      "editorialDisposition": "Standalone 上 corrected to shàng in curriculum; neutral shang only in appropriate compounds such as 晚上."
     },
     {
       "queue": "CONTEXT",
@@ -4067,7 +4436,8 @@
         "yīxiē",
         "yìxiē"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4079,7 +4449,8 @@
         "bùcuò",
         "búcuò"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4090,7 +4461,8 @@
       "referencePinyin": [
         "qīzi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4102,7 +4474,8 @@
         "yīhuìr",
         "yíhuìr"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4114,7 +4487,8 @@
         "bùdàn",
         "búdàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4126,7 +4500,8 @@
         "bùyòng",
         "búyòng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4138,7 +4513,8 @@
         "yīgòng",
         "yígòng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4150,7 +4526,8 @@
         "yīhuìr",
         "yíhuìr"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4161,7 +4538,8 @@
       "referencePinyin": [
         "zhàopiàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4173,7 +4551,8 @@
         "bùbì",
         "búbì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4185,7 +4564,8 @@
         "bùbiàn",
         "búbiàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4197,7 +4577,8 @@
         "bùduàn",
         "búduàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4209,7 +4590,8 @@
         "bùgòu",
         "búgòu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4221,7 +4603,8 @@
         "bùguò",
         "búguò"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4233,7 +4616,8 @@
         "bùlùn",
         "búlùn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4244,7 +4628,8 @@
       "referencePinyin": [
         "dùzi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4255,7 +4640,8 @@
       "referencePinyin": [
         "qǔdé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4267,7 +4653,8 @@
         "yīqiè",
         "yíqiè"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4278,7 +4665,8 @@
       "referencePinyin": [
         "yíngdé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4290,7 +4678,8 @@
         "zhídé",
         "zhí∥·dé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4302,7 +4691,8 @@
         "bùlì",
         "búlì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4314,7 +4704,8 @@
         "bùxìng",
         "búxìng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4325,7 +4716,8 @@
       "referencePinyin": [
         "bùdéliǎo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4336,7 +4728,8 @@
       "referencePinyin": [
         "chāzi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4347,7 +4740,8 @@
       "referencePinyin": [
         "nándé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4358,7 +4752,8 @@
       "referencePinyin": [
         "shěde"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4367,7 +4762,8 @@
       "h": "时差",
       "p": "shíchā",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4379,7 +4775,8 @@
         "yīlù-shùnfēng",
         "yílù-shùnfēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4390,7 +4787,8 @@
       "referencePinyin": [
         "yǐngpiàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4402,7 +4800,8 @@
         "bù nàifán",
         "bú nàifán"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4414,7 +4813,8 @@
         "bùgù",
         "búgù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4426,7 +4826,8 @@
         "bùliào",
         "búliào"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4438,7 +4839,8 @@
         "bùshì",
         "búshì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4450,7 +4852,8 @@
         "bùzhìyú",
         "búzhìyú"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4461,7 +4864,8 @@
       "referencePinyin": [
         "chùchù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4473,7 +4877,8 @@
         "dàchī-yījīng",
         "dàchī-yìjīng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4487,7 +4892,8 @@
         "dàochē",
         "dào∥chē"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4498,7 +4904,8 @@
       "referencePinyin": [
         "dàoshì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4509,7 +4916,8 @@
       "referencePinyin": [
         "fēnsàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4520,7 +4928,8 @@
       "referencePinyin": [
         "gǔtou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4533,7 +4942,8 @@
         "jiēguǒ",
         "jiē∥guǒ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4544,7 +4954,8 @@
       "referencePinyin": [
         "rénjia"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4555,7 +4966,8 @@
       "referencePinyin": [
         "sànfā"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4566,7 +4978,8 @@
       "referencePinyin": [
         "yīliú"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4578,7 +4991,8 @@
         "yīxìliè",
         "yíxìliè"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4590,7 +5004,8 @@
         "yīfān-fēngshùn",
         "yìfān-fēngshùn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4602,7 +5017,8 @@
         "yīmú-yīyàng",
         "yìmú-yíyàng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4614,7 +5030,8 @@
         "yītóng",
         "yìtóng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4625,7 +5042,8 @@
       "referencePinyin": [
         "yòngchù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4636,7 +5054,8 @@
       "referencePinyin": [
         "zhǐdé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4648,7 +5067,8 @@
         "àibùshìshǒu",
         "àibúshìshǒu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4657,7 +5077,8 @@
       "h": "标识",
       "p": "biāoshí",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4666,7 +5087,8 @@
       "h": "冰山一角",
       "p": "bīngshān-yìjiǎo",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4678,7 +5100,8 @@
         "bù suàn",
         "bú suàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4687,7 +5110,8 @@
       "h": "不当",
       "p": "búdàng",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4699,7 +5123,8 @@
         "bùdìng",
         "búdìng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4708,7 +5133,8 @@
       "h": "不动产",
       "p": "búdòngchǎn",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4720,7 +5146,8 @@
         "bùjiàndé",
         "bújiàn·dé"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4729,7 +5156,8 @@
       "h": "不愧",
       "p": "búkuì",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4738,7 +5166,8 @@
       "h": "不力",
       "p": "búlì",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4747,7 +5176,8 @@
       "h": "不妙",
       "p": "búmiào",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4759,7 +5189,8 @@
         "bùshèn",
         "búshèn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4768,7 +5199,8 @@
       "h": "不下",
       "p": "búxià",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4780,7 +5212,8 @@
         "bùxiànghuà",
         "búxiànghuà"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4789,7 +5222,8 @@
       "h": "不肖",
       "p": "búxiào",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4801,7 +5235,8 @@
         "bùxiè",
         "búxiè"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4813,7 +5248,8 @@
         "bùxiè",
         "búxiè"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4822,7 +5258,8 @@
       "h": "不厌其烦",
       "p": "búyàn-qífán",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4834,7 +5271,8 @@
         "bùyì'érfēi",
         "búyì'érfēi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4846,7 +5284,8 @@
         "bùyìlèhū",
         "búyìlèhū"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4858,7 +5297,8 @@
         "bùzhèngzhīfēng",
         "búzhèngzhīfēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4867,7 +5307,8 @@
       "h": "不折不扣",
       "p": "bùzhé-búkòu",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4878,7 +5319,8 @@
       "referencePinyin": [
         "chuānzhuó"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4889,7 +5331,8 @@
       "referencePinyin": [
         "chúnpǔ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4901,7 +5344,8 @@
         "cóngróng-bùpò",
         "cóngróng-búpò"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4912,7 +5356,8 @@
       "referencePinyin": [
         "dūhuì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4923,7 +5368,8 @@
       "referencePinyin": [
         "fǎnchā"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4934,7 +5380,8 @@
       "referencePinyin": [
         "fǎntán"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4943,7 +5390,8 @@
       "h": "风土人情",
       "p": "fēngtǔ-rénqíng",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4952,7 +5400,8 @@
       "h": "疙瘩",
       "p": "gēda",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -4964,7 +5413,8 @@
         "gégé-bùrù",
         "gégé-búrù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4975,7 +5425,8 @@
       "referencePinyin": [
         "gètóur"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4987,7 +5438,8 @@
         "gōngbùyìngqiú",
         "gōngbúyìngqiú"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -4998,7 +5450,8 @@
       "referencePinyin": [
         "gōngnuǎn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5007,7 +5460,8 @@
       "h": "供养",
       "p": "gōngyǎng",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5018,7 +5472,8 @@
       "referencePinyin": [
         "gòuqiàng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5029,7 +5484,8 @@
       "referencePinyin": [
         "gǔpǔ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5041,7 +5497,8 @@
         "guòyìbùqù",
         "guòyìbúqù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5052,7 +5509,8 @@
       "referencePinyin": [
         "hángjia"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5063,7 +5521,8 @@
       "referencePinyin": [
         "hùnzhuó"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5072,7 +5531,8 @@
       "h": "脚踏实地",
       "p": "jiǎotāshídì",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Curriculum correction jiǎotàshídì; compound 踏实 is pronounced tāshi but idiom uses tà."
     },
     {
       "queue": "CONTEXT",
@@ -5081,7 +5541,8 @@
       "h": "居高不下",
       "p": "jūgāobúxià",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5090,7 +5551,8 @@
       "h": "举棋不定",
       "p": "jǔqí-búdìng",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5101,7 +5563,8 @@
       "referencePinyin": [
         "jūnzǐ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5110,7 +5573,8 @@
       "h": "来之不易",
       "p": "láizhī -búyì",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5121,7 +5585,8 @@
       "referencePinyin": [
         "liúxuè"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5132,7 +5597,8 @@
       "referencePinyin": [
         "luòchā"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5143,7 +5609,8 @@
       "referencePinyin": [
         "miáotou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5154,7 +5621,8 @@
       "referencePinyin": [
         "nánchù"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5166,7 +5634,8 @@
         "nándé yī jiàn",
         "nándé yí jiàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5178,7 +5647,8 @@
         "niànniàn-bùwàng",
         "niànniàn-búwàng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5189,7 +5659,8 @@
       "referencePinyin": [
         "pèng dīngzi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5201,7 +5672,8 @@
         "qiānjūn-yīfà",
         "qiānjūn-yífà"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5213,7 +5685,8 @@
         "qíngbùzìjīn",
         "qíngbúzìjīn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5225,7 +5698,8 @@
         "quántóu",
         "quán·tóu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5234,7 +5708,8 @@
       "h": "任性",
       "p": "rénxìng",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Curriculum correction rènxìng; 任 in this sense is fourth tone."
     },
     {
       "queue": "CONTEXT",
@@ -5245,7 +5720,8 @@
       "referencePinyin": [
         "shàngtiáo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5256,7 +5732,8 @@
       "referencePinyin": [
         "shìtou"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5267,7 +5744,8 @@
       "referencePinyin": [
         "tiězi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5278,7 +5756,8 @@
       "referencePinyin": [
         "tōnghóng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5290,7 +5769,8 @@
         "wànwú-yīshī",
         "wànwú-yìshī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5302,7 +5782,8 @@
         "wúwēi-bùzhì",
         "wúwēi-búzhì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5313,7 +5794,8 @@
       "referencePinyin": [
         "xiàtiáo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5322,7 +5804,8 @@
       "h": "卸载",
       "p": "xièzài",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5333,7 +5816,8 @@
       "referencePinyin": [
         "yàohǎo"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5342,7 +5826,8 @@
       "h": "一并",
       "p": "yíbìng",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5354,7 +5839,8 @@
         "yīdòng-bùdòng",
         "yídòng-búdòng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5366,7 +5852,8 @@
         "yīgài'érlùn",
         "yígài'érlùn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5378,7 +5865,8 @@
         "yīhuàng",
         "yíhuàng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5390,7 +5878,8 @@
         "yījìzhīcháng",
         "yíjìzhīcháng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5402,7 +5891,8 @@
         "yīmù-liǎorán",
         "yímù-liǎorán"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5414,7 +5904,8 @@
         "yīchéng-bùbiàn",
         "yìchéng-búbiàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5426,7 +5917,8 @@
         "yīchóu-mòzhǎn",
         "yìchóu-mòzhǎn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5438,7 +5930,8 @@
         "yīgān-èrjìng",
         "yìgān-èrjìng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5447,7 +5940,8 @@
       "h": "一举两得",
       "p": "yìjǔ-liǎngdé",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5459,7 +5953,8 @@
         "yīmáo-bùbá",
         "yìmáo-bùbá"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5471,7 +5966,8 @@
         "yīqí",
         "yìqí"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5483,7 +5979,8 @@
         "yīshēng-bùkēng",
         "yìshēng-bùkēng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5492,7 +5989,8 @@
       "h": "一丝不苟",
       "p": "yìsī -bùgǒu",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5504,7 +6002,8 @@
         "yītāhútú",
         "yìtāhútú"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5516,7 +6015,8 @@
         "yītǐ",
         "yìtǐ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5528,7 +6028,8 @@
         "yītóu",
         "yìtóu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5540,7 +6041,8 @@
         "yīwúsuǒyǒu",
         "yìwúsuǒyǒu"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5552,7 +6054,8 @@
         "yīwúsuǒzhī",
         "yìwúsuǒzhī"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5564,7 +6067,8 @@
         "yìxiǎng bù dào",
         "yìxiǎng bú dào"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5576,7 +6080,8 @@
         "yīxíng",
         "yìxíng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5588,7 +6093,8 @@
         "yīyán-bùfā",
         "yìyán-bùfā"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5600,7 +6106,8 @@
         "yīyán-yīxíng",
         "yìyán-yìxíng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5612,7 +6119,8 @@
         "yīyīng-jùquán",
         "yìyīng-jùquán"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5621,7 +6129,8 @@
       "h": "一针见血",
       "p": "yìzhēn-jiànxiě",
       "referencePinyin": [],
-      "status": "not_in_reference"
+      "status": "not_in_reference",
+      "editorialDisposition": "Read in editorial pass; form plausible, no justified replacement from this reference; preserve pending independent lexical/source certification."
     },
     {
       "queue": "CONTEXT",
@@ -5633,7 +6142,8 @@
         "yǒuzhāo-yīrì",
         "yǒuzhāo-yírì"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5645,7 +6155,8 @@
         "yuányuán-bùduàn",
         "yuányuán-búduàn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5656,7 +6167,8 @@
       "referencePinyin": [
         "yùnzhuǎn"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5667,7 +6179,8 @@
       "referencePinyin": [
         "zhèngdàng"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5678,7 +6191,8 @@
       "referencePinyin": [
         "zhìpǔ"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5689,7 +6203,8 @@
       "referencePinyin": [
         "zhuǎzi"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     },
     {
       "queue": "CONTEXT",
@@ -5700,7 +6215,16 @@
       "referencePinyin": [
         "nǎxiē"
       ],
-      "status": "reference_match"
+      "status": "reference_match",
+      "editorialDisposition": "Corroborated pronunciation spelling; preserve source, semantic/context certification remains separate."
     }
-  ]
+  ],
+  "editorialSummary": {
+    "referenceMatches": 460,
+    "differentRecordsReviewed": 6,
+    "absentRecords": 50,
+    "absentKnownCorrections": 2,
+    "absentStillLackingIndependentCrossReference": 48,
+    "warning": "No claim that remaining plausible forms are independently certified; reference match is not verification of Vietnamese glosses or every usage."
+  }
 }

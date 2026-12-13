@@ -43,7 +43,7 @@ function speakingId(d=draft){return d?"advanced:"+d.paper.number+":"+d.mode+":"+
 function speakingOpts(d=draft){return {code:"H79-"+String(d.paper.number).padStart(2,"0"),first:94,last:98,id:speakingId(d),onRecordingChange:n=>{if(draft===d&&!d.finished){d.speechRecorded=[...new Set([...(d.speechRecorded||[]),n])];persist();refreshGrid();}}};}
 function finishAdvanced(){
  if(!draft||draft.finished)return;
- if(speakingRecorder?.session.active){speakingRecorder.session.active.rec.stop();setTimeout(finishAdvanced,300);return;}
+ if(speakingRecorder?.session.active){const d=draft,rec=speakingRecorder.session.active.rec;if(rec.state==="recording")rec.stop();setTimeout(()=>{if(draft===d)finishAdvanced();},300);return;}
  const seconds=elapsed();draft.finished=true;draft.elapsedMs=seconds*1000;draft.runningSince=0;draft.finishedAt=Date.now();draft.resultReview=false;draft.paused=false;sourceReady=false;
  document.querySelectorAll(".exam-advanced-shell audio").forEach(a=>a.pause());
  persist();if(document.querySelector(".exam-advanced-shell"))refreshAnswers(false);

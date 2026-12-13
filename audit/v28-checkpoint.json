@@ -222,9 +222,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49099697502,
-    "lastVerifiedCommit": "394375f40fb9cca75c14dd7f7319fa41361c3aa9",
-    "lastVerifiedJob": 151034742873,
+    "lastVerifiedRun": 49102830488,
+    "lastVerifiedCommit": "53fe20d0db7ffd146403f179e39427ceef939b39",
+    "lastVerifiedJob": 151044629145,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -246,7 +246,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "c13ecfc58daef6dd7881303823cbfbfaaa050a4b"
+      "e8f3393b2f1dd78922d8534141ede531c9567dd1"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -312,7 +312,7 @@
     },
     "expandedCurriculumGate": {
       "status": "PASS structural and repeated-prompt checks; no candidates from current structural diagnostics",
-      "run": 49099697502,
+      "run": 49102830488,
       "lessons": 823,
       "levels": {
         "1": 36,
@@ -325,9 +325,9 @@
       },
       "stageQuestions": {
         "read": 1818,
-        "grammar": 1435,
+        "grammar": 1436,
         "cloze": 12014,
-        "assessment": 27298
+        "assessment": 27299
       },
       "listening": 3284,
       "issues": [],
@@ -363,6 +363,12 @@
         "note": "Identical prompt with distinct accepted answers replaced by a single paired-answer item, retaining vocabulary IDs and mastery. Only two lessons' outdated unsubmitted context/test drafts invalidated; reading/grammar drafts migrated.",
         "verifiedRun": 49099697502
       }
+    },
+    "sourceGapGate": {
+      "status": "PASS",
+      "run": 49100404446,
+      "sourceCommit": "4390f4cbd3905f93654c4efa17675100d9f5006f",
+      "testCommit": "c13ecfc58daef6dd7881303823cbfbfaaa050a4b"
     }
   },
   "classification": {
@@ -460,6 +466,61 @@
         "3:91"
       ],
       "remaining": "Manual variant and contextual review remains open."
+    },
+    "contextualLessonBatch": {
+      "status": "Applied, full structural gate passed, targeted assertions pending",
+      "sourceQueueJob": 151007123870,
+      "corrected": [
+        [
+          "79:2054",
+          "脚踏实地",
+          "jiǎotàshídì"
+        ],
+        [
+          "79:3415",
+          "任性",
+          "rènxìng"
+        ]
+      ],
+      "notes": [
+        [
+          "6:278",
+          "倒车"
+        ],
+        [
+          "6:682",
+          "结果"
+        ],
+        [
+          "79:621",
+          "穿着"
+        ],
+        [
+          "79:1403",
+          "供养"
+        ],
+        [
+          "79:4891",
+          "一行"
+        ]
+      ],
+      "scope": "Lesson-local supplemental word copies, not independent vocabulary data. Keep valid context readings; additional distinctions do not replace source sense.",
+      "sources": [
+        "https://www.guoxuedashi.com/hydcd/372737p.html",
+        "https://dict.cucldk.com/?w=%E5%80%92%E8%BD%A6",
+        "https://www.hanyuguoxue.com/cidian/ci-1d0c097c00",
+        "https://cd.hwxnet.com/view/khnijooddjaellal.html",
+        "https://dict.concised.moe.edu.tw/dictView.jsp?ID=40149&q=1",
+        "https://www.guoxuehu.com/cidian/jiaotashidi/",
+        "https://dict.revised.moe.edu.tw/dictView.jsp?ID=136205"
+      ],
+      "commits": [
+        "a70d513a0aba31434b6c6b54bf3dd77170a77052",
+        "53fe20d0db7ffd146403f179e39427ceef939b39",
+        "9eb742601c82ad22cfc99cc96ceaca7c361c5678",
+        "e8f3393b2f1dd78922d8534141ede531c9567dd1"
+      ],
+      "remaining": "Other 140 contextual records and 297 variant records require explicit disposition, plus full language review. Do not label all checked."
     }
   },
   "scopeCorrection": {

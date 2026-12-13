@@ -644,7 +644,23 @@ function duckExtraPlan(l,u){
  var meanings=validWords.map((w,i)=>q("Chọn nghĩa của "+w.h+" ("+w.p+")",w.v,validWords.filter(x=>x.id!==w.id&&x.h!==w.h).map(x=>x.v).concat(pool.slice(w.id%Math.max(1,pool.length),w.id%Math.max(1,pool.length)+20).map(x=>x.v),pool.slice(0,8).map(x=>x.v)),w.h+" · "+w.p+" · "+w.v,"vocab",i+l.n));
  var context=base.cloze.slice();
  for(var [i,w] of validWords.entries())if(!context.some(item=>item[1][item[2]]===w.h))context.push(q("Chọn chữ Hán ứng với nghĩa và âm đọc: "+w.v+" ("+w.p+")",w.h,validWords.filter(x=>x.id!==w.id&&x.v!==w.v).map(x=>x.h).concat(pool.filter(x=>x.v!==w.v).slice(i,i+8).map(x=>x.h)),w.h+" · "+w.p,"vocab",i));
- if(u.curated){const c=u.curated,other=(window.HSK_EXTRA_V27?.data||[]).filter(x=>x.level===l.level&&x.topic!==c.topic&&x.title!==c.title).map(x=>x.rule);base.grammar=[q("Chọn cách dùng đúng của "+c.title,c.rule,other,c.rule+" · "+c.examples[0][0]+" · "+c.examples[0][1],"grammar",l.n)];}var assessment=[...meanings,...context,...base.grammar,...base.read].filter((q,i,a)=>a.findIndex(x=>x[0]===q[0])===i);
+ if(u.curated){
+  const c=u.curated,other=(window.HSK_EXTRA_V27?.data||[]).filter(x=>x.level===l.level&&x.topic!==c.topic&&x.title!==c.title).map(x=>x.rule);
+  base.grammar=[q("Chọn cách dùng đúng của "+c.title,c.rule,other,c.rule+" · "+c.examples[0][0]+" · "+c.examples[0][1],"grammar",l.n)];
+  const rows=[...c.examples,...(c.reading||[])].map(([h,v])=>[h.replace(/^[ABＡＢ][：:]\s*/i,""),v.replace(/^[ABＡＢ][：:]\s*/i,"")]);
+  // If every word is marked for review, practice authored sentences rather than scoring uncertain vocabulary.
+  if(!context.length)for(const [i,[h,v]] of rows.entries()){
+   const distractors=rows.filter(x=>x[0]!==h&&x[1]!==v).map(x=>x[0]);
+   if(distractors.length)context.push(q("Chọn câu tiếng Trung ứng với: "+v,h,distractors,h+" · "+v,"read",l.n+i));
+  }
+  // Preserve existing listening items and their IDs; append the omitted speaker-labelled lines and second example.
+  const seen=new Set(base.listening.map(x=>window.DUCK_V8.norm(x.h)));
+  for(const [h,v] of rows){
+   const key=window.DUCK_V8.norm(h);
+   if(!key||seen.has(key)||!v.trim()||!/[\u3400-\u9fff]/.test(h)||/[a-zA-Z\u00c0-\u024f]/.test(h))continue;
+   seen.add(key);base.listening.push({id:"s"+base.listening.length,h,v});
+  }
+ }var assessment=[...meanings,...context,...base.grammar,...base.read].filter((q,i,a)=>a.findIndex(x=>x[0]===q[0])===i);
  return {...base,cloze:context,assessment};
 }
 window.HSKDuckAuditFullLessons=async function(){var result={count:0,empty:[],noExamples:[],examples:0,questions:0,listening:0};for(var l of duckExtraBooks.values()){duckExtraLoad(l,true);await duckExtraLoads.get(l.id);var u=duckLinked(l.id),p=duckV8Plan(l);result.count++;if(!u.ready||!p.read.length||!p.grammar.length||!p.cloze.length||!p.assessment.length||!p.listening.length||!u.words.length||p.assessment.some(q=>q[1].length<2||!q[1][q[2]]))result.empty.push(l.id);if(!u.exampleCount)result.noExamples.push(l.id);result.examples+=u.exampleCount||0;result.questions+=p.assessment.length;result.listening+=p.listening.length;}return result;};

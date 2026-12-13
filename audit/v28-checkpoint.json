@@ -253,7 +253,43 @@
       "targetPages": 134,
       "pagesWithNativeText": 0,
       "sourceVerified": true,
-      "status": "Exact Drive file fetched and SHA-256 confirmed against registered source. OCR is draft only; every page needs visual check. Three pages (9,10,15) manually transcribed first-pass; not independently certified. 77 JSONs in Drive HTML deploy folder; no H79 pack."
+      "status": "Verified exact source, OCR draft completed for every target page; independent line-by-line review pending. Five chart crops visually inspected; four pages manually first-pass transcribed, not independently certified.",
+      "ocrDraft": {
+        "status": "ALL_134_PAGES_OCR_EXTRACTED_NOT_FINAL",
+        "libraryFileId": "libfile_6025e6b90b788191ba2ff8b47ad3a3d3",
+        "filename": "HSK79_COMPLETE_OCR_DRAFT_NOT_FINAL.zip",
+        "sourcePagesExtracted": 134,
+        "visualFirstPassPages": [
+          9,
+          10,
+          15,
+          35
+        ],
+        "lowConfidenceWords": 4917,
+        "chartCrops": 5,
+        "chartSourcePages": [
+          27,
+          55,
+          82,
+          110,
+          138
+        ],
+        "orderDiagramPages": [
+          23,
+          51,
+          78,
+          106,
+          134
+        ],
+        "nativeTablePages": [
+          34,
+          62,
+          89,
+          117,
+          145
+        ],
+        "nextActions": "Materialize private Library checkpoint ZIP, read review-report.json, question-group-review.json and figure-review.json. Compare each draft page against exact authorized Drive scan, correct Chinese and English text, punctuation, question numbers, blanks, order and figures; rebuild table/grid in native HTML. Do not publish draft packs or put in approved.json until all source checks complete. Preserve existing production site and drafts."
+      }
     }
   },
   "contentCorrections": {
@@ -360,7 +396,7 @@
         "c621ce0cc62c5c0f265ce500ee51f03b11d405ac"
       ],
       "blockers": [
-        "Five H79 scanned sources lack approved native HTML transcription; no PDF fallback in V28. Preserve old attempts. Must verify every question and illustration against authorized scan before publication.",
+        "Five H79 scanned sources now have complete private OCR drafts for 134 pages and 5 chart crops. Review and correct all text, blanks, figures and ordering against exact Drive scan before approval; no PDF fallback in V28.",
         "Full end-to-end exam tests and online audio not yet verified.",
         "Check updated legacy deployment verifier; current v28 workflow uses actual dist."
       ],

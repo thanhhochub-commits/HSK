@@ -1,6 +1,6 @@
 {
   "status": "NOT_FINAL",
-  "revision": "V28 draft, advanced batch 1",
+  "revision": "V28 authored content complete; isolated code audit passed",
   "counts": {
     "1": {
       "total": 15,
@@ -46,11 +46,11 @@
   "examples": 1568,
   "questions": null,
   "errors": [],
-  "extraTotal": 663,
-  "extraAuthored": 446,
-  "uniqueExamples": 892,
-  "uniqueReading": 892,
-  "extraRemaining": 217,
+  "extraTotal": 653,
+  "extraAuthored": 653,
+  "uniqueExamples": 1306,
+  "uniqueReading": 1306,
+  "extraRemaining": 0,
   "sourcePatternHeadings": 199,
   "sourceGaps": [
     [
@@ -64,44 +64,148 @@
   "notVerified": [
     "HSK 5 lesson 18 is original supplement; source pages missing",
     "Capstone lesson 15 heading 4 unavailable",
-    "full original lesson texts and vocabulary, collocations, idioms, audio and exercises",
-    "204 HSK 7–9 packs still require original lessons; 13-pack legacy denominator discrepancy needs investigation",
-    "full integrated browser, mobile and grading tests pending",
-    "all translation, Pinyin and proficiency-level accuracy not yet independently reviewed"
+    "Full original lesson texts, vocabulary, collocations, idioms, audio and exercises not independently matched",
+    "Every translation, pronunciation, Pinyin and proficiency-level placement not independently reviewed",
+    "Full desktop/mobile browser integration, live media, grading, account/payment regressions pending"
   ],
-  "releaseGate": "Do not merge to main until source and content gaps and full browser testing are resolved.",
+  "releaseGate": "Production not released. Keep on draft branch pending source/linguistic and integrated browser checks.",
   "extraAuthoredByLevel": {
     "1": 21,
-    "2": 25,
-    "3": 36,
+    "2": 26,
+    "3": 37,
     "4": 62,
     "5": 91,
-    "6": 103,
-    "79": 108
+    "6": 104,
+    "79": 312
   },
   "supplementBatch": {
-    "revision": "HSK 1–6 and HSK 7–9 batches",
-    "commit": "fcc794b8b13d90ab31fc263da1d60e073af64e83",
+    "revision": "All levels",
+    "commit": "0a0ed88556014cce1bfdbcc1f80ee4da23cf2d25",
     "scope": "Original supplemental practice, not textbook transcription",
     "checks": [
-      "Parsed authored record data",
-      "Executed actual advanced vocabulary grouping",
-      "Unique IDs and unique Chinese example/reading lines checked on insertion",
-      "Syntax checked before advanced commits"
+      "All actual pack IDs matched authored records",
+      "Unique IDs and exact Chinese example and reading lines checked",
+      "Actual application plan generator exercised in per-level isolated JS harness",
+      "All generated options checked for distinctness, valid answer index and nonempty exercise types"
     ],
     "pending": [
-      "Remaining advanced packs",
-      "Full integration and linguistic verification"
+      "Full browser integration and independent linguistic verification"
     ]
   },
-  "extraTotalStatus": "Legacy denominator; HSK 7–9 grouping independently executed and confirmed 312; lower-level total not yet rerun together.",
+  "extraTotalStatus": "653 actual groups verified by level; replaces legacy estimate of 663",
   "advanced": {
     "total": 312,
-    "authored": 108,
-    "remaining": 204
+    "authored": 312,
+    "remaining": 0
   },
   "lessonsWithKnowledgeContent": 170,
   "authoredMissingSource": [
     "book-5-18"
+  ],
+  "contentStatus": "All 653 actual vocabulary packs have original supplemental lessons",
+  "planAudit": {
+    "scope": "Base authored plans in isolated JavaScript; not browser or fetched media test",
+    "columns": [
+      "level",
+      "lessons",
+      "reading",
+      "grammar",
+      "cloze",
+      "assessment",
+      "listening"
+    ],
+    "rows": [
+      [
+        1,
+        21,
+        42,
+        21,
+        146,
+        355,
+        84
+      ],
+      [
+        2,
+        26,
+        52,
+        26,
+        240,
+        554,
+        104
+      ],
+      [
+        3,
+        37,
+        74,
+        37,
+        423,
+        949,
+        148
+      ],
+      [
+        4,
+        62,
+        124,
+        62,
+        936,
+        2058,
+        248
+      ],
+      [
+        5,
+        91,
+        182,
+        91,
+        1500,
+        3273,
+        364
+      ],
+      [
+        6,
+        104,
+        208,
+        104,
+        1735,
+        3784,
+        416
+      ],
+      [
+        79,
+        312,
+        624,
+        312,
+        5533,
+        12004,
+        1248
+      ]
+    ],
+    "totals": {
+      "lessons": 653,
+      "reading": 1306,
+      "grammar": 653,
+      "cloze": 10513,
+      "assessment": 22977,
+      "listening": 2612
+    },
+    "structuralErrors": 0
+  },
+  "grammarAudit": {
+    "scope": "Independent catalog, examples, answer index and URL selection in isolated JS with URLSearchParams shim",
+    "byLevel": {
+      "1": 86,
+      "2": 74,
+      "3": 71,
+      "4": 110,
+      "5": 39,
+      "6": 46,
+      "79": 51
+    },
+    "total": 477,
+    "structuralErrors": 0
+  },
+  "appFixCommits": [
+    "222062dee6e33e6a286e364ec6a2ed3b5a5f2d76",
+    "5da1c181e733728d500c59d8357279b9a65398c5",
+    "c7e5bfe6499ebe3a3fe28d4a3444b5a94b9045e0"
   ]
 }

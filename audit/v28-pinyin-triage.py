@@ -48,15 +48,18 @@ def match_word(word, expected, spell_only=True, character_fallback=False, teachi
             if ch=="一" and i+1<len(word):choices[i]+= ["yí","yì"]
             if ch=="不" and i+1<len(word):choices[i]+= ["bú"]
     return match_choices(choices,expected,spell_only)
-spelling=[];tones=[];variants=[];contextual=[];skipped=0;reviewed=0
+spelling=[];tones=[];variants=[];contextual=[];skipped=0;reviewed=0;complex_rows=[];partial_alternatives=[]
 for x in rows:
     h,p=x.get("h",""),x.get("p","")
     if not han.fullmatch(h) or not p or not re.fullmatch(r"[\w\u00c0-\u024f\u0300-\u036f'’·\- /:]+",p):
-        skipped+=1;continue
+        skipped+=1;complex_rows.append({k:x.get(k) for k in ('level','n','h','p','v')});continue
     alternatives=[a.strip() for a in p.split("/") if a.strip()]
     if not alternatives:skipped+=1;continue
     reviewed+=1
     entry={k:x.get(k) for k in ("level","n","h","p","v")}
+    if len(alternatives)>1:
+        invalid=[a for a in alternatives if not match_word(h,a,True,True)]
+        if invalid:partial_alternatives.append(dict(entry,invalidAlternatives=invalid))
     if not any(match_word(h,a,True,True) for a in alternatives):
         spelling.append(entry)
     elif any(match_word(h,a,False) for a in alternatives):
@@ -72,3 +75,10 @@ Path("audit/v28-pinyin-candidates.json").write_text(json.dumps(report,ensure_asc
 print("PINYIN_TRIAGE",json.dumps({k:v for k,v in report.items() if k not in ("spelling","tone","teachingVariants","contextual")},ensure_ascii=False))
 for x in spelling:print("PINYIN_SPELLING",json.dumps(x,ensure_ascii=False))
 for x in tones:print("PINYIN_TONE_SAMPLE",json.dumps(x,ensure_ascii=False))
+
+# Expose review queues in CI logs so each candidate can be manually audited.
+for label, queue in (("COMPLEX",complex_rows),("VARIANT",variants),("CONTEXT",contextual),("PARTIAL_ALTERNATIVE",partial_alternatives)):
+    print("PINYIN_QUEUE_"+label, len(queue))
+    for entry in queue:print("PINYIN_REVIEW_"+label,json.dumps(entry,ensure_ascii=False))
+report.update(complexRows=complex_rows,partialAlternatives=partial_alternatives)
+Path("audit/v28-pinyin-candidates.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")

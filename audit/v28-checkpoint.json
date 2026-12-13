@@ -254,7 +254,9 @@
       "packsWithoutAdditionalExternalExamples": 608,
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
-    "newerRunsPending": []
+    "newerRunsPending": [
+      "175862f43d4f90816b1add0bac1e6a8c9afc67da"
+    ]
   },
   "classification": {
     "grammar": 194,
@@ -308,6 +310,25 @@
         "2:100"
       ],
       "interpretation": "No residual tone mismatch under permissive character/sandhi/neutral dictionary check. 444 variants/contextual readings still require manual review, not automatically certified."
+    },
+    "latestQueueRun": {
+      "commit": "c12e8fecb91f242efaf40a8b6b238ef7ae9c0f35",
+      "run": 49075128419,
+      "job": 150957266092,
+      "conclusion": "success",
+      "complex": 72,
+      "variants": 297,
+      "contextual": 147,
+      "partialAlternatives": 0
+    },
+    "complexEditorialReview": {
+      "scope": "72 logged complex rows read; 68 numbered senses or spacing and 4 optional/pattern forms; two visibly corrupt Vietnamese glosses repaired. No independent source certification.",
+      "edited": [
+        "2:177",
+        "2:221"
+      ],
+      "commit": "175862f43d4f90816b1add0bac1e6a8c9afc67da",
+      "remaining": "Independent source and contextual verification; preserve headword spelling for stable IDs."
     }
   }
 }

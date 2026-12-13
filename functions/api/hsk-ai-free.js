@@ -1,6 +1,6 @@
 /* HSK Duck free AI pilot. No paid fallback, no score from unverified prompts.
    Enable only after verifying Workers FREE plan and binding AI and AI_QUOTA. */
-const AUTH_URL=AUTHURL,AUTH_KEY=AUTHKEY;
+const AUTH_URL="https://ylljdozgrfjtukfobzml.supabase.co",AUTH_KEY="sb_publishable_XAz145FugoePGVqMqiZx8w_uxVsdeh8";
 const TEXT="@cf/qwen/qwen3-30b-a3b-fp8",SPEECH="@cf/openai/whisper-large-v3-turbo";
 const VERSION="free-feedback-v1",LIMIT=6000;
 const response=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});

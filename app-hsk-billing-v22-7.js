@@ -772,7 +772,7 @@ window.HSKDuckAuditCurriculumV28=async function(){
    const prompts=new Map();
    for(const [i,q] of qs.entries()){
     if(!String(q[0]||"").trim()||!Array.isArray(q[1])||q[1].length<2||!Number.isInteger(q[2])||!q[1][q[2]]||new Set(q[1]).size!==q[1].length||q[1].some(x=>!String(x).trim()))out.issues.push([l.id,key,i,"invalid-question"]);
-    else if(prompts.has(q[0]))out.reviewCandidates.push([l.id,key,i,"repeated-prompt",prompts.get(q[0])]);
+    else if(prompts.has(q[0])){const first=qs[prompts.get(q[0])];out.reviewCandidates.push([l.id,key,i,"repeated-prompt",prompts.get(q[0]),q[0],first[1][first[2]],q[1][q[2]],first[3],q[3]]);}
     else prompts.set(q[0],i);
    }
   }

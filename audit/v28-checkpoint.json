@@ -66,7 +66,8 @@
     "Full linguistic audit across all 11866 unique vocabulary records and all lesson sentences",
     "Four contradictory source vocabulary rows quarantined; not part of reported runtime missing=0",
     "608 packs lack additional vetted external example assets; all have original authored examples",
-    "Complete end-to-end tests of exams, flashcards, listening/audio fidelity, payments/account online behavior, physical devices and final browser regression after all future changes"
+    "Complete end-to-end exams, SRS beyond queue/undo, actual sound, payments/account online behavior, physical devices and final regression after future changes",
+    "Native HTML for five HSK 7–9 scans not available; advanced rooms intentionally fail closed in V28 until approved."
   ],
   "releaseGate": "Draft only. Must complete objective content and integration checks; preserve data; no claim of perfection or production deployment without evidence.",
   "extraAuthoredByLevel": {
@@ -231,9 +232,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49092925005,
-    "lastVerifiedCommit": "9a365aea5c8c89a899a8e46149783379258222e0",
-    "lastVerifiedJob": 151013320559,
+    "lastVerifiedRun": 49093300594,
+    "lastVerifiedCommit": "5a90ed360a1bd0f22370230f4dcc032a76a3aff4",
+    "lastVerifiedJob": 151014473083,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -255,7 +256,7 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "48fb6b1c1499367654b4385bc72aecf9dbfc9a3c"
+      "c621ce0cc62c5c0f265ce500ee51f03b11d405ac"
     ],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
@@ -280,7 +281,7 @@
       "verifiedJob": 151013320559
     },
     "dictationGate": {
-      "status": "Pending CI after fixing private-state access in test harness",
+      "status": "PASS on both Chromium viewports",
       "appFix": "008bd0b4ab9cc4ade12664b75e5d5ee84fcf16a9",
       "testCommits": [
         "c77da214e81a2bb7fc337a179030330d081c4dba",
@@ -296,15 +297,41 @@
           "48fb6b1c1499367654b4385bc72aecf9dbfc9a3c"
         ],
         "scope": "Read-only snapshots available only at hostname 127.0.0.1 with injected speech fixture. No production account or mutable state exposed."
-      }
+      },
+      "verifiedRun": 49093300594
     },
     "flashcardGate": {
-      "status": "Pending CI",
+      "status": "PASS on both Chromium viewports",
       "commits": [
         "fd95921950ab0e72e7927a659c9e4c5d73cffb45",
         "48fb6b1c1499367654b4385bc72aecf9dbfc9a3c"
       ],
-      "scope": "Real UI click actions: flip, retry to queue tail, remember, undo queue and XP, persistence after reload; both Chromium viewports. Not a comprehensive SRS audit."
+      "scope": "Real UI click actions: flip, retry to queue tail, remember, undo queue and XP, persistence after reload; both Chromium viewports. Not a comprehensive SRS audit.",
+      "verifiedRun": 49093300594
+    },
+    "nativeExamGate": {
+      "status": "Deployment build compiled successfully; end-to-end browser tests pending after JS syntax correction",
+      "approvedPacks": 77,
+      "advancedUnapprovedPacks": 5,
+      "compiledQuestions": 6232,
+      "uniqueIllustrations": 1294,
+      "largestQuestionPackBytes": 127682,
+      "buildEvidenceRun": 49093619211,
+      "changes": [
+        "52fcd0d41b6694a21ebda931eeb869888042a4d3",
+        "f30985fcc79556b6dd9437f5e00eafabf9d8f489",
+        "c3207ca2b80863f79d63568e6ccae6c512cae9dd",
+        "f8159fbe962acdedf919fa281b9fc52f7fe58e62",
+        "f1e449f33a864412a8f1ba7dce414e3cbdaa1d9c",
+        "02c260c6f51a8a8c4023309a843f5a1f8b5f5d22",
+        "c621ce0cc62c5c0f265ce500ee51f03b11d405ac"
+      ],
+      "blockers": [
+        "Five H79 scanned sources lack approved native HTML transcription; no PDF fallback in V28. Preserve old attempts. Must verify every question and illustration against authorized scan before publication.",
+        "Full end-to-end exam tests and online audio not yet verified.",
+        "Check updated legacy deployment verifier; current v28 workflow uses actual dist."
+      ],
+      "failure": "Run 49093619211 compiled all approved packs but browser boot failed because of malformed library label JS string. Corrected and syntax-checked entire app at 02c260c6."
     }
   },
   "classification": {

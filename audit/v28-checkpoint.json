@@ -255,8 +255,16 @@
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
     "newerRunsPending": [
-      "175862f43d4f90816b1add0bac1e6a8c9afc67da"
-    ]
+      "403098d4fb15a50db160b4d76ef702142237e293"
+    ],
+    "latestFailure": {
+      "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
+      "run": 49085469777,
+      "job": 150989789578,
+      "reason": "653 authored vs 654 runtime packs; six raw replacement rows duplicated existing post-group gloss fixes and omitted kind metadata",
+      "fixCommit": "403098d4fb15a50db160b4d76ef702142237e293",
+      "verification": "pending"
+    }
   },
   "classification": {
     "grammar": 194,
@@ -329,6 +337,18 @@
       ],
       "commit": "175862f43d4f90816b1add0bac1e6a8c9afc67da",
       "remaining": "Independent source and contextual verification; preserve headword spelling for stable IDs."
+    },
+    "variantReview": {
+      "scope": "Six previously reported gloss corrections already exist in post-group meaningFixes; redundant raw replacements removed. Prior reported 65 reviewed not independently verified in this run.",
+      "keys": [
+        "1:275",
+        "1:281",
+        "2:19",
+        "2:137",
+        "2:138",
+        "3:91"
+      ],
+      "remaining": "Manual variant and contextual review remains open."
     }
   }
 }

@@ -746,6 +746,47 @@ window.HSKDuckAuditTextbooksV28=function(){
  }
  return out;
 };
+// Comprehensive read-only curriculum diagnostics. Structural checks are not language certification.
+window.HSKDuckAuditCurriculumV28=async function(){
+ const out={lessons:0,levels:{},stageQuestions:{read:0,grammar:0,cloze:0,assessment:0},listening:0,issues:[],reviewCandidates:[]};
+ const ids=new Set();
+ for(const l of [...DUCK_TEXTBOOKS,...duckExtraBooks.values()]){
+  if(l.extra){duckExtraLoad(l,true);await duckExtraLoads.get(l.id);}
+  const u=duckLinked(l.id),p=duckV8Plan(l);
+  out.lessons++;out.levels[l.level]=(out.levels[l.level]||0)+1;
+  if(ids.has(l.id))out.issues.push([l.id,"duplicate-lesson-id"]);ids.add(l.id);
+  if(!u?.words?.length||!u?.dialogue?.length)out.issues.push([l.id,"missing-content"]);
+  if(u?.words?.length!==new Set(u?.words?.map(w=>w.id)).size)out.issues.push([l.id,"duplicate-word-id"]);
+  for(const [i,w] of (u?.words||[]).entries()){
+   if(!String(w.h||"").trim()||!String(w.p||"").trim()||!String(w.v||"").trim())out.issues.push([l.id,"word",i]);
+  }
+  for(const [i,row] of (u?.dialogue||[]).entries())if(!String(row[0]||"").trim()||!String(row[1]||"").trim())out.issues.push([l.id,"reading",i]);
+  const k=window.HSK_CURRICULUM_V26?.get(l)||(u?.curated?[u.curated]:[]);
+  for(const x of k){
+   if(!x.title||!x.rule||x.examples?.length!==2||x.examples.some(e=>e.length!==2||e.some(t=>!String(t).trim())))out.issues.push([l.id,"knowledge",x.title]);
+   else if(normalizeHan(x.examples[0][0])===normalizeHan(x.examples[1][0]))out.reviewCandidates.push([l.id,"repeated-example",x.title]);
+  }
+  for(const key of Object.keys(out.stageQuestions)){
+   const qs=p[key]||[];out.stageQuestions[key]+=qs.length;
+   if(!qs.length)out.issues.push([l.id,"missing-stage",key]);
+   const prompts=new Map();
+   for(const [i,q] of qs.entries()){
+    if(!String(q[0]||"").trim()||!Array.isArray(q[1])||q[1].length<2||!Number.isInteger(q[2])||!q[1][q[2]]||new Set(q[1]).size!==q[1].length||q[1].some(x=>!String(x).trim()))out.issues.push([l.id,key,i,"invalid-question"]);
+    else if(prompts.has(q[0]))out.reviewCandidates.push([l.id,key,i,"repeated-prompt",prompts.get(q[0])]);
+    else prompts.set(q[0],i);
+   }
+  }
+  const listening=p.listening||[],keys=new Set(),listenIds=new Set();out.listening+=listening.length;
+  if(!listening.length)out.issues.push([l.id,"missing-listening"]);
+  for(const [i,x] of listening.entries()){
+   const key=duckListenKey(x);
+   if(!key||!x.id||listenIds.has(x.id))out.issues.push([l.id,"invalid-listening",i]);listenIds.add(x.id);
+   if(keys.has(key))out.reviewCandidates.push([l.id,"duplicate-dictation-key",i]);keys.add(key);
+   if(!String(x.v||"").trim())out.reviewCandidates.push([l.id,"missing-listening-gloss",i]);
+  }
+ }
+ return out;
+};
 function duckStudyBooks(level){var n=hskVocabLevel(level);return duckBooks(level).concat([...duckExtraBooks.values()].filter(l=>l.level===n));}
 function duckExtraLoading(l){if(!l.extra)return "";var u=duckExtraUnits.get(l.id);if(u.ready)return "";duckExtraLoad(l);return '<section class="panel duck-book-detail"><h2>'+ (duckExtraErrors.has(l.id)?"Chưa tải được nội dung":"Đang mở bài học")+'</h2><p>Đang lấy câu mẫu theo đúng bộ từ của bài. '+(duckExtraErrors.has(l.id)?"Tải lại trang để thử lại.":"")+'</p></section>';}
 

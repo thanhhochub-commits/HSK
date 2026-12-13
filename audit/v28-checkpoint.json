@@ -59,7 +59,7 @@
     "Curriculum only: full lesson linguistic audit, actual speech output, physical-device verification, and final regression. Standalone exam/account/payment audits are outside scope.",
     "HSK5 lesson 18 source headings and Capstone numbering now visually verified; full lesson vocabulary, reading and collocations remain subject to linguistic review."
   ],
-  "releaseGate": "Draft only. Must complete objective content and integration checks; preserve data; no claim of perfection or production deployment without evidence.",
+  "releaseGate": "NOT_FINAL. Do not merge or deploy without explicit user approval; complete source/linguistic review. No ChatGPT scheduled tasks.",
   "extraAuthoredByLevel": {
     "1": 21,
     "2": 26,
@@ -222,9 +222,9 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "lastVerifiedRun": 49103697566,
-    "lastVerifiedCommit": "e28d7417693c0f97651bed8a695d70d068f14d5c",
-    "lastVerifiedJob": 151047360817,
+    "lastVerifiedRun": 49118670342,
+    "lastVerifiedCommit": "aa38b57386630573ab18c12061ec7361d9f480d3",
+    "lastVerifiedJob": 151094725145,
     "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
     "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
     "textbook": {
@@ -245,9 +245,7 @@
       "packsWithoutAdditionalExternalExamples": 608,
       "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
     },
-    "newerRunsPending": [
-      "63b97b77240ba277a453ecae69b1804f79cd4b2e"
-    ],
+    "newerRunsPending": [],
     "latestFailure": {
       "commit": "551526c6323f468a91963b4f098562557a1bf4ef",
       "run": 49085469777,
@@ -312,7 +310,7 @@
     },
     "expandedCurriculumGate": {
       "status": "PASS structural and repeated-prompt checks; no candidates from current structural diagnostics",
-      "run": 49103697566,
+      "run": 49118670342,
       "lessons": 823,
       "levels": {
         "1": 36,
@@ -468,7 +466,7 @@
       "remaining": "Manual variant and contextual review remains open."
     },
     "contextualLessonBatch": {
-      "status": "PASS runtime data audit for all five headwords, including 3 actual occurrences of 结果; full browser regression passed on desktop/mobile. Targeted visual interaction test separately pending.",
+      "status": "PASS: 12 distinct headwords with reading explanations, 17 actual lesson occurrences, 823 lesson structural checks; actual 结果 flashcard show/hide on both viewports.",
       "sourceQueueJob": 151007123870,
       "corrected": [
         [
@@ -505,22 +503,13 @@
         ]
       ],
       "scope": "Lesson-local supplemental word copies, not independent vocabulary data. Keep valid context readings; additional distinctions do not replace source sense.",
-      "sources": [
-        "https://www.guoxuedashi.com/hydcd/372737p.html",
-        "https://dict.cucldk.com/?w=%E5%80%92%E8%BD%A6",
-        "https://www.hanyuguoxue.com/cidian/ci-1d0c097c00",
-        "https://cd.hwxnet.com/view/khnijooddjaellal.html",
-        "https://dict.concised.moe.edu.tw/dictView.jsp?ID=40149&q=1",
-        "https://www.guoxuehu.com/cidian/jiaotashidi/",
-        "https://dict.revised.moe.edu.tw/dictView.jsp?ID=136205"
-      ],
       "commits": [
         "a70d513a0aba31434b6c6b54bf3dd77170a77052",
         "53fe20d0db7ffd146403f179e39427ceef939b39",
         "9eb742601c82ad22cfc99cc96ceaca7c361c5678",
         "e8f3393b2f1dd78922d8534141ede531c9567dd1"
       ],
-      "remaining": "Other 140 contextual records and 297 variant records require explicit disposition, plus full language review. Do not label all checked.",
+      "remaining": "136 other contextual candidates and 294 other variant candidates remain open under conservative queue accounting; original four contradictory rows quarantined. Full linguistic verification not complete.",
       "verifiedRun": 49103697566,
       "resultNoteRepair": {
         "commit": "fab52b531a556f44356a669df40d6bf8d49a0d33",
@@ -539,10 +528,78 @@
             "jiéguǒ"
           ]
         ],
-        "targetedUITest": "63b97b77240ba277a453ecae69b1804f79cd4b2e",
-        "targetedUIRun": 49104193462,
-        "status": "Data and full browser smoke PASS; awaiting actual flip interaction gate"
-      }
+        "targetedUITest": "aa38b57386630573ab18c12061ec7361d9f480d3",
+        "targetedUIRun": 49118670342,
+        "status": "PASS: fixed direct flip handler; note initially hidden, visible on back, hidden on return; three occurrences x two viewports.",
+        "flipFix": "bdca0b99d42415242b599d754c4a79f51ed68c85",
+        "previousFailure": {
+          "run": 49104193462,
+          "reason": "flipFlashcard changed CSS rotation only, without rendering or toggling note"
+        }
+      },
+      "sourcesPreviouslyUnverified": [
+        "https://www.guoxuedashi.com/hydcd/372737p.html",
+        "https://dict.cucldk.com/?w=%E5%80%92%E8%BD%A6",
+        "https://www.hanyuguoxue.com/cidian/ci-1d0c097c00",
+        "https://cd.hwxnet.com/view/khnijooddjaellal.html",
+        "https://dict.concised.moe.edu.tw/dictView.jsp?ID=40149&q=1",
+        "https://www.guoxuehu.com/cidian/jiaotashidi/",
+        "https://dict.revised.moe.edu.tw/dictView.jsp?ID=136205"
+      ]
+    },
+    "manualBatch20261213": {
+      "scope": "Curriculum-local notes only; no raw list changes, no pack renumbering. Preserve teaching-mode sandhi and neutral tones, no blanket normalization.",
+      "appCommit": "bd2b21e6b5eb54923f8c7cb6f39179f28f0f4a1c",
+      "testCommit": "aa38b57386630573ab18c12061ec7361d9f480d3",
+      "verifiedRun": 49118670342,
+      "verifiedJob": 151094725145,
+      "addedHeadwords": [
+        "都会",
+        "难处",
+        "正当",
+        "一晃",
+        "地道",
+        "琢磨",
+        "上"
+      ],
+      "contextQueueKeys": [
+        "79:962",
+        "79:2916",
+        "79:5262",
+        "79:4822"
+      ],
+      "variantQueueKeys": [
+        "6:291",
+        "79:5584",
+        "1:175"
+      ],
+      "correction": "Standalone 上 with neutral spelling shang is corrected to shàng on lesson-local copies; identityKeyV28 preserved. All 3 lesson occurrences of 上 now display shàng.",
+      "totalDistinctNotedHeadwords": 12,
+      "actualNoteOccurrences": 17,
+      "remainingContextCandidates": 136,
+      "remainingVariantCandidates": 294,
+      "sourceChecks": [
+        "https://zdic.net/hans/%E9%83%BD%E4%BC%9A",
+        "https://zdic.net/hans/%E9%83%BD",
+        "https://zdic.net/hans/%E9%9A%BE%E5%A4%84",
+        "https://zdic.net/hans/%E6%AD%A3%E5%BD%93",
+        "https://m.gushiju.net/zidian/%E4%B8%80%E6%99%83",
+        "https://www.ysedu.com/news/31/2502_2.html",
+        "https://zdic.net/hans/%E5%9C%B0%E9%81%93",
+        "https://zdic.net/hans/%E7%90%A2%E7%A3%A8",
+        "https://zdic.net/hans/%E4%B8%8A",
+        "https://tpjd.qhnu.edu.cn/info/1029/1092.htm"
+      ],
+      "quarantine": {
+        "status": "Unresolved; exact user-supplied PREP HSK2 vocabulary handout not recovered in current Drive/Library searches. Preserve quarantine rather than assume which mismatched headword/gloss was intended.",
+        "keys": [
+          "2:72",
+          "2:74",
+          "2:100",
+          "2:130"
+        ]
+      },
+      "mainShaObserved": "a6c5586cf9348f773bd37a7717d129cd63e3e0c0"
     }
   },
   "scopeCorrection": {

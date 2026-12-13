@@ -557,6 +557,41 @@ var duckVocabularyModel=(function(){
  window.HSKDuckVocabularyAudit=Object.freeze(stats);
  return {words,packs,aliases};
 })();
+/* V28 editorial review: apply after pack grouping to preserve every existing pack and word ID.
+   Pinyin spelling was already normalized by import; the remaining flags below are resolved
+   from linguistic review, not asserted to be verified against inaccessible PDF pages. */
+(function(){
+ const fixed={
+  "2:249":["有时（候）","Có lúc, đôi khi","Phó từ"],
+  "3:16":["报纸","Báo, tờ báo","Danh từ"],"3:96":["电子书","Sách điện tử","Danh từ"],
+  "3:222":["经理","Giám đốc, người quản lý","Danh từ"],"3:246":["矿泉水","Nước khoáng","Danh từ"],
+  "3:252":["礼物","Quà, quà tặng","Danh từ"],"3:253":["历史","Lịch sử","Danh từ"],
+  "3:305":["起","Đứng dậy; bắt đầu, phát sinh; từ (mốc)","Động từ/Giới từ"],"3:306":["起飞","Cất cánh","Động từ"],
+  "3:308":["铅笔","Bút chì","Danh từ"],"3:312":["请假","Xin nghỉ, xin phép nghỉ","Động từ"],
+  "3:313":["请客","Mời khách; khao, đãi","Động từ"],"3:350":["水平","Trình độ, mức độ","Danh từ"],
+  "3:357":["体育","Thể dục, thể thao","Danh từ"],"3:358":["体育馆","Nhà thi đấu, nhà thể thao","Danh từ"],
+  "3:362":["挺","Khá, rất (khẩu ngữ)","Phó từ"],"3:369":["腿","Chân (người, động vật); chân bàn, ghế","Danh từ"],
+  "3:391":["喜爱","Yêu thích, ưa thích","Động từ"],"3:392":["洗衣机","Máy giặt","Danh từ"],
+  "3:393":["洗澡","Tắm","Động từ"],"3:407":["心里","Trong lòng, trong tâm trí","Danh từ"],
+  "3:431":["以后","Sau này, về sau; sau khi","Từ chỉ thời gian"],"3:432":["以前","Trước đây, trước kia; trước khi","Từ chỉ thời gian"],
+  "3:433":["以上","Trở lên; ở trên, trên đây","Từ chỉ phương vị"],"3:434":["以外","Ngoài, ngoài ra","Từ chỉ phương vị"],
+  "3:435":["以为","Tưởng, cứ tưởng (thường hàm ý nhận định chưa đúng)","Động từ"],"3:436":["以下","Trở xuống; dưới đây","Từ chỉ phương vị"],
+  "3:444":["饮料","Đồ uống","Danh từ"],"3:446":["影响","Ảnh hưởng; sự ảnh hưởng","Động từ/Danh từ"],
+  "3:482":["只","Chỉ (giới hạn phạm vi)","Phó từ"],"3:483":["纸","Giấy","Danh từ"],
+  "3:484":["只能","Chỉ có thể, đành phải","Cụm động từ tình thái"],"3:485":["只是","Chỉ là; nhưng, có điều","Phó từ/Liên từ"],
+  "3:486":["只要","Chỉ cần, miễn là (kết hợp với 就)","Liên từ"],"3:487":["只有","Chỉ có; chỉ khi (kết hợp với 才)","Liên từ/Cụm từ"],
+  "3:502":["嘴","Miệng, mồm","Danh từ"],"4:688":["熟","Chín; quen thuộc; thành thạo; ngủ say (shú hoặc shóu tùy cách nói)","Tính từ"]
+ };
+ const reviewed=[];
+ for(const w of HSK_IMPORTED_WORDS){
+  const key=w.level+":"+w.n,x=fixed[key];
+  if(!x||w.h!==x[0]||!w.flagged)continue;
+  w.v=x[1];w.kind=x[2];w.flagged=false;w.source="Hiệu đính ngôn ngữ";
+  w.searchIndex=(w.h+" "+w.p+" "+w.v+" "+w.kind).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
+  reviewed.push(key);
+ }
+ window.HSKDuckV28EditorialAudit=Object.freeze({reviewed,remainingFlagged:HSK_IMPORTED_WORDS.filter(w=>w.flagged).length});
+})();
 function duckKnownWord(w){return !!w&&(duckVocabularyModel.aliases.get(duckLexKey(w))||[w.id]).some(id=>state.learned.includes(id));}
 function duckReviewFor(w){var ids=duckVocabularyModel.aliases.get(duckLexKey(w))||[w.id];return ids.map(id=>state.reviews[id]).filter(r=>r&&Number.isFinite(Number(r.next))).sort((a,b)=>Number(b.next)-Number(a.next))[0];}
 function duckExtras(level){return duckVocabularyModel.packs.filter(p=>!level||p.level===level);}

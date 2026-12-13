@@ -11,7 +11,7 @@ const TEXT="@cf/qwen/qwen3.8-27b",SPEECH="@cf/openai/whisper-large-v3-turbo";
 const VERSION="free-feedback-v3";
 const response=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const enabled=e=>e.HSK_AI_FREE_ONLY==="1"&&!!e.AI?.run;
-export function onRequestGet({env}){return response(200,{enabled:enabled(env),version:VERSION,maxSeconds:60,mode:"practice-grading"});}
+export function onRequestGet({env}){return response(200,{enabled:enabled(env),version:VERSION,maxSeconds:180,mode:"practice-grading"});}
 async function user(request){
  const token=request.headers.get("Authorization")||"";
  if(!/^Bearer [A-Za-z0-9._-]{20,8192}$/.test(token))return null;
@@ -35,7 +35,7 @@ function validText(x){
  if(chars>6000)return null;return {kind:x.kind,code:x.code,level:advanced?7:level,items:x.items.map(i=>({number:i.number,answer:i.answer.trim()}))};
 }
 function validateWav(bytes){
- if(bytes.length<44||bytes.length>1920044)return false;
+ if(bytes.length<44||bytes.length>5760044)return false;
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),tag=i=>String.fromCharCode(...bytes.subarray(i,i+4));
  if(tag(0)!=="RIFF"||tag(8)!=="WAVE"||tag(12)!=="fmt "||tag(36)!=="data")return false;
  return v.getUint32(4,true)===bytes.length-8&&v.getUint32(16,true)===16&&v.getUint16(20,true)===1&&v.getUint16(22,true)===1&&v.getUint32(24,true)===16000&&v.getUint32(28,true)===32000&&v.getUint16(32,true)===2&&v.getUint16(34,true)===16&&v.getUint32(40,true)===bytes.length-44&&(bytes.length-44)%2===0&&bytes.length>=16044;
@@ -94,14 +94,13 @@ export async function onRequestPost({request,env}){
  const ct=(request.headers.get("Content-Type")||"").split(";")[0];let payload,bytes,kind,meta;
  try{
   if(ct==="application/json"){bytes=await readBounded(request,32000);payload=validText(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)));if(!payload)throw Error("invalid");kind="text";}
-  else if(ct==="audio/wav"){bytes=await readBounded(request,1920044);if(!validateWav(bytes))throw Error("wav");kind="speech";meta=speechMeta(request);}
+  else if(ct==="audio/wav"){bytes=await readBounded(request,5760044);if(!validateWav(bytes))throw Error("wav");kind="speech";meta=speechMeta(request);if(!meta&&bytes.length>1920044)throw Error("segment");}
   else throw Error("type");
  }catch{return response(400,{error:"invalid_input"});}
  try{
   if(kind==="speech"){
-   const a=await env.AI.run(SPEECH,{audio:b64(bytes),task:"transcribe",language:"zh",vad_filter:true,condition_on_previous_text:false});
-   const transcript=typeof a?.text==="string"?a.text.trim().slice(0,3000):"";
-   if(!transcript||!/\p{Script=Han}/u.test(transcript))return response(422,{error:"no_chinese_detected"});
+   const parts=[];for(let off=44;off<bytes.length;off+=1920000){const len=Math.min(1920000,bytes.length-off);if(len<1600)break;const chunk=new Uint8Array(44+len);chunk.set(bytes.subarray(0,44));chunk.set(bytes.subarray(off,off+len),44);const view=new DataView(chunk.buffer);view.setUint32(4,chunk.length-8,true);view.setUint32(40,len,true);const a=await env.AI.run(SPEECH,{audio:b64(chunk),task:"transcribe",language:"zh",vad_filter:true,condition_on_previous_text:false});const t=typeof a?.text==="string"?a.text.trim():"";if(t&&/\p{Script=Han}/u.test(t))parts.push(t);}
+   const transcript=parts.join(" ").slice(0,6000);if(!transcript)return response(422,{error:"no_chinese_detected"});
    const grade=meta?await gradeSpeech(env,meta,transcript):null;return response(200,{version:VERSION,kind:"speech",transcript,model:SPEECH,grade,score:null});
   }
   const items=await gradeText(env,request,payload);return response(200,{version:VERSION,kind:"text",model:TEXT,items,score:null});

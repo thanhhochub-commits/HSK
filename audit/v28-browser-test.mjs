@@ -150,6 +150,12 @@ try {
   await listen.locator('[data-action=duckV8Dictation]').click();
   assert.equal(await readProgress(),initial+1);
   assert.equal(await page.evaluate(()=>state.xp),xp,'Repeat answer must not grant XP twice');
+  assert.match(await page.locator('#duckLinkedFeedback').innerText(),/Chính xác/,'Grading switched away from displayed sentence');
+  await play.click();
+  assert.equal(await page.evaluate(()=>window.__v28SpeechAudit.spoken.at(-1).text),answer,'Replay switched away from displayed sentence');
+  await listen.locator('[data-action=duckV812Reveal]').click();
+  assert.equal((await page.locator('#duckListenAnswer b').innerText()).trim(),answer,'Reveal switched away from displayed sentence');
+
   await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('main[data-view]').waitFor();
   assert.equal(await readProgress(),initial+1,'Dictation mastery not persisted');

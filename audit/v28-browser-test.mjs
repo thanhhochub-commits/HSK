@@ -31,7 +31,9 @@ try {
   }
   for(const level of [1,2,3,4,5,6,79]){
    const id=await page.evaluate(level=>window.HSK_EXTRA_V27.lessonOverrides.find(x=>x.level===level)?.id,level);
-   await open('textbook-lesson?id='+id+'&step=grammar');
+   await open('textbook-lesson?id='+id);
+   await page.locator('[data-action=duckLessonStage][data-value=grammar]').first().click();
+   console.log('LESSON_GRAMMAR',viewport.width,id,await page.evaluate(()=>location.hash));
    await page.locator('.duck-reviewed-knowledge').waitFor();
    assert.equal(await page.locator('.duck-reviewed-knowledge .duck-grammar-example').count(),2);
    assert(await page.locator('.duck-reviewed-knowledge [data-action=duckGrammarSpeak]').count()>0,'Missing speech button '+id);

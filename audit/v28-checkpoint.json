@@ -1,6 +1,6 @@
 {
   "status": "NOT_FINAL",
-  "revision": "V28 authored content complete; isolated code audit passed",
+  "revision": "V28 second pass: content corrections and browser gate added",
   "counts": {
     "1": {
       "total": 15,
@@ -206,6 +206,34 @@
   "appFixCommits": [
     "222062dee6e33e6a286e364ec6a2ed3b5a5f2d76",
     "5da1c181e733728d500c59d8357279b9a65398c5",
-    "c7e5bfe6499ebe3a3fe28d4a3444b5a94b9045e0"
-  ]
+    "c7e5bfe6499ebe3a3fe28d4a3444b5a94b9045e0",
+    "cd0b14fdeab847c5c695940342fe1b235278bb9e"
+  ],
+  "sourceRecheck": {
+    "hsk5": {
+      "file": "HSK 5  上.pdf",
+      "driveId": "1MLPrzqlL01N2J4liOamb06Ea6pec0o1t",
+      "result": "Drive returned no readable text; lesson 18 remains original supplementary content"
+    },
+    "capstone": {
+      "file": "顶石中文.pdf",
+      "driveId": "1bS1K63N3CGfN-LbC-pi-ri94rrtGOWnm",
+      "lesson": 15,
+      "result": "Reopened readable source section: printed/extracted numbering visibly skips 3 to 5. No missing heading inferred; image verification still required."
+    }
+  },
+  "contentCorrections": {
+    "commit": "fce8fbff138d71c4eded8f0587eb58dc4675610a",
+    "editedLessons": 7,
+    "checkedChineseSentencePairs": 2612,
+    "check": "Exact duplicate and mixed Hanzi in Vietnamese translation check; not full linguistic certification"
+  },
+  "browserGate": {
+    "script": "audit/v28-browser-test.mjs",
+    "workflow": ".github/workflows/v28-curriculum-audit.yml",
+    "firstRun": 49070829231,
+    "firstResult": "FAIL during dependency install; Ubuntu 26.04 incompatible with pinned Playwright; browser never started",
+    "runnerFixCommit": "9b4560a07972e5724c802a84b6b53e6e627589bc",
+    "latestStatus": "PENDING"
+  }
 }

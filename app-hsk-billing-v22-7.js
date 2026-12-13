@@ -656,7 +656,15 @@ for(var _lev of [1,2,3,4,5,6,79]){
   var t=duckExtraThemes[p.topic]||duckExtraThemes.phrase,j=p.level>=4?7:1,n=_offset+i+1,part=p.title.match(/Phần (\d+\/\d+)$/),curated=window.HSK_EXTRA_V27?.get(p.level,p.topic,p.key);
   var l={id:p.key,n,level:p.level,extra:true,topic:p.topic,title:t[0]+(part?" · "+part[1]:""),titleVI:p.title};
   var dialogue=curated?(curated.reading||curated.examples).map(e=>e.slice()):[[t[j+2],t[j+3]],[t[j+4],t[j+5]]];
-  duckExtraBooks.set(l.id,l);duckExtraUnits.set(l.id,{id:l.id,n,level:l.level,extra:true,sourceStatus:"authored-topic",words:p.words.map(w=>Object.assign({},w)),grammar:curated?[[curated.title,curated.rule,...curated.examples[0]]]:[[t[j],t[j+1],t[j+2],t[j+3]]],curated,dialogue,contextLines:dialogue.slice(),questions:[],ready:false});
+  duckExtraBooks.set(l.id,l);duckExtraUnits.set(l.id,{id:l.id,n,level:l.level,extra:true,sourceStatus:"authored-topic",words:p.words.map(w=>{
+   const copy=Object.assign({},w);
+   // Lesson-local editorial corrections. Do not mutate imported library words,
+   // aliases, group membership, IDs or independent flashcard data.
+   const fixes={"79:2054":["脚踏实地","jiǎotàshídì","Làm việc thiết thực, vững vàng, không viển vông"],"79:3415":["任性","rènxìng","Tùy ý làm theo ý mình; bướng bỉnh, ngang ngạnh"]};
+   const fix=fixes[w.level+":"+w.n];
+   if(fix&&w.h===fix[0]){copy.identityKeyV28=duckLexKey(w);copy.p=fix[1];copy.v=fix[2];copy.source="Hiệu đính trong Lộ trình";}
+   return copy;
+  }),grammar:curated?[[curated.title,curated.rule,...curated.examples[0]]]:[[t[j],t[j+1],t[j+2],t[j+3]]],curated,dialogue,contextLines:dialogue.slice(),questions:[],ready:false});
  });
 }
 function duckExtraLoadAsset(group){

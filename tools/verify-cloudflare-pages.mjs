@@ -198,17 +198,17 @@ assert.match(advancedRoomSource,/function paintPage\(/);
 assert.match(nativeCode,/function refreshAnswers\(/);
 assert.match(pageReaderSource,/HSKExamHTML/);
 assert.doesNotMatch(pageReaderSource,/<canvas|createElement\("canvas"\)|getDocument\(/);
-assert.match(duckApp,/paper\.replaceWith\(nextPaper\)/);assert.match(duckApp,/oldButtons\.forEach/);assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/sourcePage\s*=/);
+assert.match(duckApp,/paper\.replaceWith\(nextPaper\)/);assert.match(duckApp,/oldButtons\.forEach/);assert.doesNotMatch(advancedRoomSource.slice(advancedRoomSource.indexOf("function setQuestion("),advancedRoomSource.indexOf("function exit(")),/paintPage\(|sourcePage\s*=/);
 assert.match(advancedRoomSource,/function setQuestion\([^\n]+refreshAnswers\(\)/);
-assert.match(advancedRoomSource,/api\.renderGroup/);
-assert.doesNotMatch(advancedRoomSource,/HSKExamPDF\.mountFor/);
+assert.match(advancedRoomSource,/HSKExamPDF\.mountFor/);
+assert.doesNotMatch(advancedRoomSource,/api\.renderGroup/);
 assert.doesNotMatch(advancedRoomSource,/Xem đáp án trong PDF|HSKExamPages\.bind/);
-assert.match(nativeCode,/HSKExamPages\.bind/);
+assert.doesNotMatch(nativeCode,/HSKExamPages\.bind/);
 assert.doesNotMatch(duckApp,/HSKExamPages\.markup/);
-assert.match(nativeCode,/ready:webSlotReady/);
+assert.match(nativeCode,/HSKExamPDF\?\.isReady/);
 console.log("PASS: isolated answer updates and persistent document reader in both original exam rooms");
 
-assert.match(duckApp,/oldSlot&&newSlot&&paper\.dataset\.question===nextPaper\.dataset\.question/);assert.match(duckApp,/case "examLevel"/);
+assert.match(duckApp,/oldPdf&&newSlot/);assert.match(duckApp,/case "examLevel"/);
 const pdfReader=await fs.readFile(path.join(root,"hsk-exam-pdf-reader.js"),"utf8");
 assert.match(html,/hsk-exam-pdf-reader\.js/);
 assert.match(pdfReader,/pdf\.numPages/);
@@ -228,10 +228,10 @@ for(const [code,p] of Object.entries(separate)){
  assert.ok(!actualPaths.has(p.url));actualPaths.add(p.url);
 }
 for(const level of ["1","2","3","4","5","6","7-9"])await assert.rejects(fs.stat(path.join(root,"exam-pdf","HSK_"+level+"_Bai_Tap_Sach.pdf")),{code:"ENOENT"});
-assert.equal(JSON.parse(await fs.readFile(path.join(root,"exam-content","approved.json"),"utf8")).length,77);
-await fs.access(path.join(root,"exam-content","questions"));
+assert.deepEqual(JSON.parse(await fs.readFile(path.join(root,"exam-content","approved.json"),"utf8")),[]);
+await assert.rejects(fs.stat(path.join(root,"exam-content","questions")),{code:"ENOENT"});
 for(const file of ["vendor/pdfjs/pdf.min.mjs","vendor/pdfjs/pdf.worker.min.mjs","vendor/pdfjs/LICENSE"])await fs.access(path.join(root,file));
-console.log("PASS: source PDFs retained; 77 approved HTML packs and native question assets packaged");
+console.log("PASS: 82 individual PDF files, local viewer, no published HTML question packs");
 
 assert.equal(bookCatalog.filter(b=>b.titleVerified).length,170);assert.equal(bookCatalog.find(b=>b.id==="book-5-18").titleCN,"抽象艺术美不美？");assert.equal(bookCatalog.filter(b=>b.wbStart).length,146);for(const b of bookCatalog){assert.ok(b.pdfStart>=1&&b.pdfEnd>=b.pdfStart&&b.pdfEnd<=b.pdfPages,b.id);if(b.workbook)assert.ok(b.wbStart>=1&&b.wbEnd>=b.wbStart&&b.wbEnd<=b.wbPages,b.id);}const stages=duckApp.slice(duckApp.indexOf("function duckLinkedBody(l)"),duckApp.indexOf("function duckLinkedStep(id,step)"));assert.match(stages,/\["listen",/);assert.match(stages,/n\+'\/6 phần/);assert.doesNotMatch(stages,/duckSourceReader|data-reader-canvas|<iframe/);assert.doesNotMatch(duckApp,/HSKTextbookReader\?\.mount/);const l3=allChapters.find(l=>l.id==="book-1-3"),p3=lessonScope.window.DUCK_V8.plan(l3,allChapters);assert.equal(l3.words.length,12);assert.equal(l3.grammar.length,3);assert.equal(l3.dialogue.length,9);assert.equal(p3.cloze.length,18);assert.equal(new Set(p3.cloze.map(q=>q[5])).size,3);assert.match(duckApp,/function duckWritingPractice/);console.log("PASS V8.10 native lesson UI, expanded tests, and lesson 3 format coverage");
 
@@ -277,10 +277,10 @@ for(const [code,spec] of Object.entries(papers)){
 assert.match(html,/hsk-exam-html-v829\.js/);
 assert.doesNotMatch(html,/hsk-exam-pages-v825\.js|hsk-exam-web-v828\.js/);
 assert.match(nativeCode,/audio\.preload="none"/);
-assert.match(nativeCode,/api\.webQuestion\(code,n\)/);assert.doesNotMatch(nativeCode,/HSKExamPDF\.mountFor/);
+assert.doesNotMatch(nativeCode,/api\.webQuestion\(code,n\)/);assert.match(nativeCode,/HSKExamPDF\.mountFor/);
 assert.doesNotMatch(duckApp,/data-native-file="pdf"/);
 assert.doesNotMatch(advancedRoomSource,/data-advanced-file="pdf"/);
-console.log("PASS: active exam rooms require native HTML; advanced scanned sources remain blocked until approved");
+console.log("PASS: legacy question data validation retained; the active rooms read PDF only");
 
 {
  const code="H10901",spec=a4.papers[code];

@@ -1,6 +1,6 @@
 {
   "status": "NOT_FINAL",
-  "revision": "V28 second pass: content corrections and browser gate added",
+  "revision": "V28 browser validated, expanded curriculum and pronunciation audit in progress",
   "counts": {
     "1": {
       "total": 15,
@@ -62,13 +62,13 @@
   ],
   "mainRelease": "hsk-ui-release\" content=\"v27-source-aligned-20261213\"",
   "notVerified": [
-    "HSK 5 lesson 18 is original supplement; source pages missing",
-    "Capstone lesson 15 heading 4 unavailable",
-    "Full original lesson texts, vocabulary, collocations, idioms, audio and exercises not independently matched",
-    "Every translation, pronunciation, Pinyin and proficiency-level placement not independently reviewed",
-    "Full desktop/mobile browser integration, live media, grading, account/payment regressions pending"
+    "Exact HSK5 lesson 18 and Capstone lesson 15 numbering gap; original supplements allowed but must be labelled",
+    "Full linguistic audit across all 11866 unique vocabulary records and all lesson sentences",
+    "Four contradictory source vocabulary rows quarantined; not part of reported runtime missing=0",
+    "608 packs lack additional vetted external example assets; all have original authored examples",
+    "Complete end-to-end tests of exams, flashcards, listening/audio fidelity, payments/account online behavior, physical devices and final browser regression on current HEAD"
   ],
-  "releaseGate": "Production not released. Keep on draft branch pending source/linguistic and integrated browser checks.",
+  "releaseGate": "Draft only. Must complete objective content and integration checks; preserve data; no claim of perfection or production deployment without evidence.",
   "extraAuthoredByLevel": {
     "1": 21,
     "2": 26,
@@ -231,9 +231,69 @@
   "browserGate": {
     "script": "audit/v28-browser-test.mjs",
     "workflow": ".github/workflows/v28-curriculum-audit.yml",
-    "firstRun": 49070829231,
-    "firstResult": "FAIL during dependency install; Ubuntu 26.04 incompatible with pinned Playwright; browser never started",
-    "runnerFixCommit": "9b4560a07972e5724c802a84b6b53e6e627589bc",
-    "latestStatus": "PENDING"
+    "lastVerifiedRun": 49072752772,
+    "lastVerifiedCommit": "42bdaa5a8204164bf622a31830b57d1fb263f63b",
+    "lastVerifiedJob": 150949862758,
+    "status": "PASS for Chromium offline/local HTTP smoke and scoring persistence at 1440x900 and 390x844, all textbook and supplemental plan structure",
+    "scope": "No real account, payments, network-backed APIs, audio fidelity, Safari or physical device test",
+    "textbook": {
+      "lessons": 170,
+      "knowledge": 784,
+      "examples": 1568,
+      "questions": 4189,
+      "listening": 590,
+      "missing": [],
+      "invalid": []
+    },
+    "supplement": {
+      "lessons": 653,
+      "empty": [],
+      "questions": 23109,
+      "listening": 2694,
+      "additionalVettedExternalExampleSentences": 82,
+      "packsWithoutAdditionalExternalExamples": 608,
+      "note": "Each pack has four authored example/reading lines; no additional external examples does NOT mean no authored examples."
+    },
+    "newerRunsPending": [
+      49072990705,
+      49073044568
+    ]
+  },
+  "classification": {
+    "grammar": 194,
+    "usage": 457,
+    "communication": 2,
+    "commit": "54eb59f43bb018d25e72a29490420c0cb2fbe982",
+    "labelCommit": "a1d3660f571d65b7595d5ed36e20f39f4c0f4ded"
+  },
+  "vocabularyAudit": {
+    "runtimeCount": 11866,
+    "rawEntries": 11084,
+    "imported": 11080,
+    "missing": 0,
+    "overlap": 0,
+    "excludedContradictorySourceRows": [
+      "2:72",
+      "2:74",
+      "2:100",
+      "2:130"
+    ],
+    "reviewedFlagged": 37,
+    "remainingFlaggedImported": 0,
+    "additionalEditorialEdits": 14,
+    "editCommit": "c53fd1a970257bbb8f5009b9374fe135aadf6804",
+    "note": "Do not claim complete source coverage; four quarantined rows are excluded from runtime denominator. No renumbering old words/packs."
+  },
+  "pinyinAudit": {
+    "script": "audit/v28-pinyin-triage.py",
+    "firstRun": 49072815329,
+    "firstJob": 150950047547,
+    "total": 11084,
+    "checkedSimpleHanzi": 11012,
+    "complexSkipped": 72,
+    "spellingCandidates": 47,
+    "toneCandidates": 428,
+    "refinementCommit": "e1b9ce0cfeca979b80319d21aec413650ab06cb8",
+    "note": "Candidates not errors; standard GF 0025-2021 text and GB/T 16159-2012 consulted. Need review context, neutral tones, erhua and sandhi; screenshot unavailable."
   }
 }

@@ -598,7 +598,10 @@ var duckVocabularyModel=(function(){
   "3:40":["不用","Không cần, khỏi phải"],"3:91":["地方","Nơi, chỗ, địa phương; phương diện"],
   "3:260":["聊天儿","Trò chuyện, tán gẫu"],"3:439":["一会儿","Một lát, một lúc; lát nữa"],
   "4:70":["差点儿","Suýt nữa, gần như; hơi kém một chút (tùy ngữ cảnh)"],
-  "4:200":["费用","Chi phí, phí tổn","fèiyòng"]
+  "4:200":["费用","Chi phí, phí tổn","fèiyòng"],
+  // V28 dictionary-based gloss corrections; keep raw vocabulary and pack membership intact.
+  "5:1010":["时差","Chênh lệch thời gian giữa các múi giờ; không đồng nghĩa với triệu chứng lệch múi giờ (时差反应)"],
+  "79:303":["不肖","Không có phẩm hạnh, không xứng đáng; (nói về con cháu) không nối được đức hạnh của cha ông"]
  };
  const meaningReviewed=[];
  for(const w of HSK_IMPORTED_WORDS){

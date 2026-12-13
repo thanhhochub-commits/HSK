@@ -404,7 +404,7 @@ var DUCK_TEXTBOOKS=[{"id":"book-1-1","level":1,"volume":1,"n":1,"page":14,"title
 var DUCK_LINKED_LESSONS=(window.DUCK_LINKED_LESSONS_V727||[]).concat(window.DUCK_SUPPLEMENT_LESSONS_V729||[]);
 DUCK_LINKED_LESSONS.forEach(l=>{if(!Number.isFinite(l.level))l.level=Number(l.id.split("-")[1]);});
 function duckCurriculumReadingNote(w){
- const notes={"倒车":"dǎochē: đổi xe giữa đường; dàochē: lùi xe. Ví dụ: 中途需要倒车。 / 请慢慢倒车。","结果":"jiēguǒ: kết trái; jiéguǒ: kết quả. Ví dụ: 果树开始结果了。 / 考试结果出来了。","穿着":"chuānzhuó: trang phục, cách ăn mặc; chuānzhe: đang mặc (着 là trợ từ). Ví dụ: 她的穿着很朴素。 / 她穿着白衬衫。","供养":"gōngyǎng: nuôi dưỡng, phụng dưỡng; gòngyǎng: dâng cúng trong ngữ cảnh tôn giáo. Ví dụ: 他供养年迈的父母。 / 信徒供养佛像。","一行":"yìxíng: đoàn người cùng đi; yìháng: một hàng, một dòng. Ví dụ: 我们一行五人。 / 请写一行字。"};
+ const notes={"倒车":"dǎochē: đổi xe giữa đường; dàochē: lùi xe. Ví dụ: 中途需要倒车。 / 请慢慢倒车。","结果":"jiēguǒ: kết trái; jiéguǒ: kết quả. Ví dụ: 果树开始结果了。 (Cây ăn quả bắt đầu kết trái.) / 考试结果出来了。 (Kết quả thi đã có.)","穿着":"chuānzhuó: trang phục, cách ăn mặc; chuānzhe: đang mặc (着 là trợ từ). Ví dụ: 她的穿着很朴素。 / 她穿着白衬衫。","供养":"gōngyǎng: nuôi dưỡng, phụng dưỡng; gòngyǎng: dâng cúng trong ngữ cảnh tôn giáo. Ví dụ: 他供养年迈的父母。 / 信徒供养佛像。","一行":"yìxíng: đoàn người cùng đi; yìháng: một hàng, một dòng. Ví dụ: 我们一行五人。 / 请写一行字。"};
  if(Object.prototype.hasOwnProperty.call(notes,w.h))w.lessonReadingNoteV28=notes[w.h];
  return w;
 }
@@ -1385,7 +1385,7 @@ function duckLessonComplete(p,mode,d){
 }
 function duckLessonFlashPanel(p){
  const d=duckSession,w=duckPackWord(p,d.queue[0]);if(!w)return duckLessonComplete(p,"flash",d);
- return '<div class="flash-layout duck-focus-layout"><div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="Lật Flashcard">'+flashFacesV714(w,flipped)+'</div>'+(flipped&&w.lessonReadingNoteV28?'<p class="hint-text duck-reading-note-v28">'+esc(w.lessonReadingNoteV28)+'</p>':"")+'<div class="flash-swipe-actions duck-focus-ratings">'+button("↶","prevflash",(!d.history.length?"disabled ":"")+'aria-label="Hoàn tác"',"secondary flash-prev")+button("Chưa thuộc <kbd>←</kbd>","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Đã nhớ <kbd>→</kbd>","nextflash","","flash-next")+'</div><p class="flash-swipe-help">Space để lật · ← Chưa thuộc · → Đã nhớ · Backspace hoàn tác</p></div>';
+ return '<div class="flash-layout duck-focus-layout"><div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="Lật Flashcard">'+flashFacesV714(w,flipped)+'</div>'+(w.lessonReadingNoteV28?'<p class="hint-text duck-reading-note-v28"'+(flipped?'':' hidden style="display:none"')+'>'+esc(w.lessonReadingNoteV28)+'</p>':"")+'<div class="flash-swipe-actions duck-focus-ratings">'+button("↶","prevflash",(!d.history.length?"disabled ":"")+'aria-label="Hoàn tác"',"secondary flash-prev")+button("Chưa thuộc <kbd>←</kbd>","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Đã nhớ <kbd>→</kbd>","nextflash","","flash-next")+'</div><p class="flash-swipe-help">Space để lật · ← Chưa thuộc · → Đã nhớ · Backspace hoàn tác</p></div>';
 }
 function duckLessonPracticePanel(p,d){
  if(d.mode==="speed")return duckSpeedPanel(p,d);
@@ -1892,6 +1892,9 @@ function flipFlashcard(){
  card.setAttribute("aria-pressed",String(flipped));
  stage.querySelector(".flash-v714-front").setAttribute("aria-hidden",String(flipped));
  stage.querySelector(".flash-v714-back").setAttribute("aria-hidden",String(!flipped));
+ // Keep lesson-only reading explanations synchronized without re-rendering the rotating card.
+ var readingNote=card.parentElement.querySelector(".duck-reading-note-v28");
+ if(readingNote){readingNote.hidden=!flipped;readingNote.style.display=flipped?"":"none";}
  if(state.settings.flashMotion===false)return;
  // Explicit physical rotation, independent of CSS transition preferences.
  // The user may turn this optional effect off at any time.

@@ -21,8 +21,7 @@ def bare(s):
     return re.sub(r"[\s'’·\-1-5]", "", unicodedata.normalize("NFC",s))
 def normalize(s):
     return unicodedata.normalize("NFC",s.lower().replace("ı","i").replace("’","'").replace("u:","ü").replace("v","ü"))
-def match_word(word, expected, spell_only=True):
-    choices=pinyin(word,style=Style.NORMAL if spell_only else Style.TONE,heteronym=True)
+def match_choices(choices, expected, spell_only=True):
     clean=bare if spell_only else lambda x: re.sub(r"[\s'’·\-]", "",normalize(x))
     variants={0}
     target=clean(expected)
@@ -30,7 +29,26 @@ def match_word(word, expected, spell_only=True):
         variants={pos+len(z) for pos in variants for option in options if (z:=clean(option)) and target.startswith(z,pos)}
         if not variants:return False
     return len(target) in variants
-spelling=[];tones=[];skipped=0;reviewed=0
+def match_word(word, expected, spell_only=True, character_fallback=False, teaching_variants=False):
+    style=Style.NORMAL if spell_only else Style.TONE
+    choices=pinyin(word,style=style,heteronym=True)
+    if character_fallback:
+        # Phrase dictionaries may provide only one reading; individual character readings
+        # are a weaker spelling check and never certify contextual pronunciation.
+        single=[pinyin(ch,style=style,heteronym=True)[0] for ch in word]
+        if len(choices)==len(single):
+            choices=[list(dict.fromkeys(a+b)) for a,b in zip(choices,single)]
+    if word.endswith("儿") and expected.endswith("r"):
+        choices[-1]=list(dict.fromkeys(choices[-1]+["r"]))
+    if teaching_variants and not spell_only:
+        # Neutral tones and teaching-mode 一/不 sandhi require contextual review,
+        # but should not be mistaken for a different syllable spelling.
+        choices=[list(dict.fromkeys(opts+[bare(opt) for opt in opts])) for opts in choices]
+        for i,ch in enumerate(word):
+            if ch=="一" and i+1<len(word):choices[i]+= ["yí","yì"]
+            if ch=="不" and i+1<len(word):choices[i]+= ["bú"]
+    return match_choices(choices,expected,spell_only)
+spelling=[];tones=[];variants=[];contextual=[];skipped=0;reviewed=0
 for x in rows:
     h,p=x.get("h",""),x.get("p","")
     if not han.fullmatch(h) or not p or not re.fullmatch(r"[\w\u00c0-\u024f\u0300-\u036f'’·\- /:]+",p):
@@ -38,13 +56,19 @@ for x in rows:
     alternatives=[a.strip() for a in p.split("/") if a.strip()]
     if not alternatives:skipped+=1;continue
     reviewed+=1
-    if not any(match_word(h,a) for a in alternatives):
-        spelling.append({k:x.get(k) for k in ("level","n","h","p","v")})
-    elif not any(match_word(h,a,False) for a in alternatives):
-        # Sandhi, neutral tones, variant readings and dictionary omissions can be valid.
-        tones.append({k:x.get(k) for k in ("level","n","h","p","v")})
-report={"total":len(rows),"checkedSimpleHanzi":reviewed,"complexSkipped":skipped,"spellingCandidates":len(spelling),"toneCandidates":len(tones),"spelling":spelling,"tone":tones}
+    entry={k:x.get(k) for k in ("level","n","h","p","v")}
+    if not any(match_word(h,a,True,True) for a in alternatives):
+        spelling.append(entry)
+    elif any(match_word(h,a,False) for a in alternatives):
+        pass
+    elif any(match_word(h,a,False,True) for a in alternatives):
+        contextual.append(entry)
+    elif any(match_word(h,a,False,True,True) for a in alternatives):
+        variants.append(entry)
+    else:
+        tones.append(entry)
+report={"total":len(rows),"checkedSimpleHanzi":reviewed,"complexSkipped":skipped,"spellingCandidates":len(spelling),"toneCandidates":len(tones),"teachingVariantCandidates":len(variants),"contextualReadingCandidates":len(contextual),"spelling":spelling,"tone":tones,"teachingVariants":variants,"contextual":contextual}
 Path("audit/v28-pinyin-candidates.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
-print("PINYIN_TRIAGE",json.dumps({k:v for k,v in report.items() if k not in ("spelling","tone")},ensure_ascii=False))
+print("PINYIN_TRIAGE",json.dumps({k:v for k,v in report.items() if k not in ("spelling","tone","teachingVariants","contextual")},ensure_ascii=False))
 for x in spelling:print("PINYIN_SPELLING",json.dumps(x,ensure_ascii=False))
-for x in tones[:100]:print("PINYIN_TONE_SAMPLE",json.dumps(x,ensure_ascii=False))
+for x in tones:print("PINYIN_TONE_SAMPLE",json.dumps(x,ensure_ascii=False))

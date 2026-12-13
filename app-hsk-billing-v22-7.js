@@ -663,6 +663,14 @@ for(var _lev of [1,2,3,4,5,6,79]){
    const fixes={"79:2054":["脚踏实地","jiǎotàshídì","Làm việc thiết thực, vững vàng, không viển vông"],"79:3415":["任性","rènxìng","Tùy ý làm theo ý mình; bướng bỉnh, ngang ngạnh"]};
    const fix=fixes[w.level+":"+w.n];
    if(fix&&w.h===fix[0]){copy.identityKeyV28=duckLexKey(w);copy.p=fix[1];copy.v=fix[2];copy.source="Hiệu đính trong Lộ trình";}
+   const notes={
+    "6:278":["倒车","dǎochē: đổi xe giữa đường; dàochē: lùi xe. Ví dụ: 中途需要倒车。 / 请慢慢倒车。"],
+    "6:682":["结果","jiēguǒ: kết trái; jiéguǒ: kết quả. Ví dụ: 果树开始结果了。 / 考试结果出来了。"],
+    "79:621":["穿着","chuānzhuó: trang phục, cách ăn mặc; chuānzhe: đang mặc (着 là trợ từ). Ví dụ: 她的穿着很朴素。 / 她穿着白衬衫。"],
+    "79:1403":["供养","gōngyǎng: nuôi dưỡng, phụng dưỡng; gòngyǎng: dâng cúng trong ngữ cảnh tôn giáo. Ví dụ: 他供养年迈的父母。 / 信徒供养佛像。"],
+    "79:4891":["一行","yìxíng: đoàn người cùng đi; yìháng: một hàng, một dòng. Ví dụ: 我们一行五人。 / 请写一行字。"]
+   };
+   const note=notes[w.level+":"+w.n];if(note&&w.h===note[0])copy.lessonReadingNoteV28=note[1];
    return copy;
   }),grammar:curated?[[curated.title,curated.rule,...curated.examples[0]]]:[[t[j],t[j+1],t[j+2],t[j+3]]],curated,dialogue,contextLines:dialogue.slice(),questions:[],ready:false});
  });
@@ -945,7 +953,7 @@ function duckRoadmapGrammarHtml(l,u){
 }
 function duckLinkedStageContent(l,selected){var u=duckLinked(l.id),p=duckLinkedPack(l.id);
  var body="";
- if(selected==="flash"){body='<h2>Từ vựng bài '+l.n+'</h2><p class="hint-text">'+duckLinkedFlash(p).length+' / '+p.words.length+' thẻ đã nhớ · '+esc(duckLessonCoverageText(u))+'</p>'+button("Học Flashcard riêng bài này","duckStart",'data-pack="'+p.key+'"',"")+'<div class="duck-word-list">'+p.words.map(function(w){return '<article class="duck-word-row" data-chapter-word-id="'+w.id+'"><div><strong class="word-char" lang="zh-CN">'+esc(w.h)+'</strong><span class="word-pinyin">'+esc(w.p)+'</span></div><div><strong>'+esc(w.v)+'</strong>'+(w.pos?'<small class="duck-v8-word-source">'+esc(w.pos)+'</small>':"")+(w.lessonExample?.cn?'<div class="duck-v8-example"><b lang="zh-CN">'+esc(w.lessonExample.cn)+'</b><small>'+esc(w.lessonExample.vi||"")+'</small></div>':"")+'</div>'+button(ic("audio"),"duckLinkedSpeak",'data-book="'+l.id+'" data-id="'+w.id+'"',"secondary sm")+'<span class="study-pill">'+(duckLinkedFlash(p).includes(w.id)?"Đã nhớ":"Chưa nhớ")+'</span></article>';}).join("")+'</div>';}
+ if(selected==="flash"){body='<h2>Từ vựng bài '+l.n+'</h2><p class="hint-text">'+duckLinkedFlash(p).length+' / '+p.words.length+' thẻ đã nhớ · '+esc(duckLessonCoverageText(u))+'</p>'+button("Học Flashcard riêng bài này","duckStart",'data-pack="'+p.key+'"',"")+'<div class="duck-word-list">'+p.words.map(function(w){return '<article class="duck-word-row" data-chapter-word-id="'+w.id+'"><div><strong class="word-char" lang="zh-CN">'+esc(w.h)+'</strong><span class="word-pinyin">'+esc(w.p)+'</span></div><div><strong>'+esc(w.v)+'</strong>'+(w.pos?'<small class="duck-v8-word-source">'+esc(w.pos)+'</small>':"")+(w.lessonReadingNoteV28?'<p class="hint-text duck-reading-note-v28">'+esc(w.lessonReadingNoteV28)+'</p>':"")+(w.lessonExample?.cn?'<div class="duck-v8-example"><b lang="zh-CN">'+esc(w.lessonExample.cn)+'</b><small>'+esc(w.lessonExample.vi||"")+'</small></div>':"")+'</div>'+button(ic("audio"),"duckLinkedSpeak",'data-book="'+l.id+'" data-id="'+w.id+'"',"secondary sm")+'<span class="study-pill">'+(duckLinkedFlash(p).includes(w.id)?"Đã nhớ":"Chưa nhớ")+'</span></article>';}).join("")+'</div>';}
  if(selected==="read"){body=(l.extra&&u.curated?'<h2>Đọc theo chủ điểm</h2><p class="hint-text">Mẫu tình huống theo '+esc(hskVocabLabel(l.level))+'; các câu luyện từ bên dưới được trình bày riêng, không phải một đoạn hội thoại liên tục.</p>':'<h2>Luyện đọc bổ trợ</h2><p class="hint-text">Câu mẫu và câu hỏi dưới đây do HSK Duck bổ sung, không phải nội dung nguyên bản của sách bài tập.</p>')+u.dialogue.map(function(x,i){return (l.extra&&u.curated&&i===u.contextLines.length?'<h3 class="duck-extra-reading-heading">Câu luyện từ vựng trong ngữ cảnh</h3>':l.id==="book-1-3"&&i%3===0?'<h3>'+esc(["1. Hỏi tên","2. Hỏi nghề nghiệp","3. Hỏi quốc tịch"][i/3])+'</h3>':"")+'<div class="duck-linked-line"><b lang="zh-CN">'+esc(x[0])+'</b><p>'+esc(x[1])+'</p>'+button(ic("audio")+" Nghe","duckLinkedAudio",'data-book="'+l.id+'" data-id="'+i+'"',"secondary sm")+'</div>';}).join("")+duckV8QuizHtml(l,"read");}
  if(selected==="grammar"){body=duckRoadmapGrammarHtml(l,u)+duckV8QuizHtml(l,"grammar");}
  if(selected==="listen"){body=duckSharedListening(l);}
@@ -1375,7 +1383,7 @@ function duckLessonComplete(p,mode,d){
 }
 function duckLessonFlashPanel(p){
  const d=duckSession,w=duckPackWord(p,d.queue[0]);if(!w)return duckLessonComplete(p,"flash",d);
- return '<div class="flash-layout duck-focus-layout"><div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="Lật Flashcard">'+flashFacesV714(w,flipped)+'</div><div class="flash-swipe-actions duck-focus-ratings">'+button("↶","prevflash",(!d.history.length?"disabled ":"")+'aria-label="Hoàn tác"',"secondary flash-prev")+button("Chưa thuộc <kbd>←</kbd>","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Đã nhớ <kbd>→</kbd>","nextflash","","flash-next")+'</div><p class="flash-swipe-help">Space để lật · ← Chưa thuộc · → Đã nhớ · Backspace hoàn tác</p></div>';
+ return '<div class="flash-layout duck-focus-layout"><div class="flash-central" role="button" tabindex="0" data-action="flip" aria-pressed="'+flipped+'" aria-label="Lật Flashcard">'+flashFacesV714(w,flipped)+'</div>'+(flipped&&w.lessonReadingNoteV28?'<p class="hint-text duck-reading-note-v28">'+esc(w.lessonReadingNoteV28)+'</p>':"")+'<div class="flash-swipe-actions duck-focus-ratings">'+button("↶","prevflash",(!d.history.length?"disabled ":"")+'aria-label="Hoàn tác"',"secondary flash-prev")+button("Chưa thuộc <kbd>←</kbd>","flashAgain",'data-id="'+w.id+'"',"flash-again")+button("Đã nhớ <kbd>→</kbd>","nextflash","","flash-next")+'</div><p class="flash-swipe-help">Space để lật · ← Chưa thuộc · → Đã nhớ · Backspace hoàn tác</p></div>';
 }
 function duckLessonPracticePanel(p,d){
  if(d.mode==="speed")return duckSpeedPanel(p,d);

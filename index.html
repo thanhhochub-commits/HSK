@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="styles-hsk-exam-pdf.css?v=exam-ui-20261212">
   <link rel="stylesheet" href="styles-hsk-unslop-v1.css?v=20261220-home-restored">
   <link rel="stylesheet" href="styles-hsk-unslop-v3-nonhome.css?v=20261220-home-restored">
-  <link rel="stylesheet" href="styles-hsk-transparent-topbar-v1.css?v=20261220-white-glass">
+  <link rel="stylesheet" href="styles-hsk-transparent-topbar-v1.css?v=20261220-clear-sticky-v2">
   <meta name="hsk-ui-release" content="v27-source-aligned-20261213">
 </head>
 <body>
@@ -81,6 +81,37 @@
 <script src="hskk-room-v1.js?v=20261213-unified-v3-free-ai-v1-grade-v3" defer></script>
 <script src="app-hsk-billing-v22-7.js?v=exam-ui-20261212-practice-timing-v2-single-action-feedback-v3-focus-study-v9-mandarin-roadmap-fix-flash-scope-v2-unified-flash-v3-hanzi-v10-lesson-room-v11-six-modes-v13-study-room-v14-single-nav-v15-banner-align-v16-responsive-v17-apply-v18-unified79-v19-hide-answer-v191-grammar-roadmap-v20-real-rank-v21-grammar-library-v22-grammar-expanded-v23-roadmap-grammar-v24-compact-grammar-v25-curriculum-v27-exam-score-20261213-prep-rubric-v2-clean-result-v1-auto-score-readonly-v1-hskk-v1-free-ai-v1-grade-v3" defer></script>
   <script type="module" src="hsk-billing-v18-1.js?v=rank-v21-free-ai-v1"></script>
+  <script>
+    (() => {
+      const app = document.getElementById('app');
+      let pending = false;
+      const update = () => {
+        pending = false;
+        const shell = app.querySelector('.app-shell.duck-workspace');
+        const header = shell?.querySelector('.topbar');
+        const main = header?.parentElement;
+        if (!header || !main) return;
+        const bar = header.getBoundingClientRect();
+        const mainTop = main.getBoundingClientRect().top;
+        const offset = bar.top - mainTop;
+        const scrolled = offset > 1;
+        const wineEnd = matchMedia('(max-width: 700px)').matches ? 395 : 370;
+        const goals = shell.classList.contains('duck-home') && main.querySelector('.duck-goals');
+        const lightStart = goals ? Math.min(wineEnd, goals.getBoundingClientRect().top - mainTop) : wineEnd;
+        const dark = !shell.classList.contains('duck-home') || offset + bar.height / 2 >= lightStart;
+        header.dataset.topbarTone = dark ? 'dark' : 'light';
+        header.toggleAttribute('data-topbar-scrolled', scrolled);
+      };
+      const schedule = () => {
+        if (!pending) { pending = true; requestAnimationFrame(update); }
+      };
+      addEventListener('scroll', schedule, { passive: true, capture: true });
+      addEventListener('resize', schedule, { passive: true });
+      addEventListener('pageshow', schedule);
+      new MutationObserver(schedule).observe(app, { childList: true });
+      schedule();
+    })();
+  </script>
 </body>
 </html>
 

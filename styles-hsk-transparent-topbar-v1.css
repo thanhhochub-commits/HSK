@@ -1,0 +1,84 @@
+/* HSK Duck — unified transparent-glass topbar, December 2026.
+ * Applies to all routes and viewports. No scroll-state color switching.
+ * Dark translucent wine tint maintains readable white controls on bright papers. */
+.app-shell.duck-workspace .topbar,
+.app-shell.duck-home .topbar,
+.app-shell.duck-workspace:not(.duck-home) .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(69, 19, 41, .66);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  backdrop-filter: blur(14px) saturate(1.18);
+  border-bottom: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 3px 12px rgba(47,17,33,.10);
+  color: #fffaf4;
+}
+.app-shell.duck-workspace .topbar .topbar-location,
+.app-shell.duck-workspace .topbar .topbar-location-label,
+.app-shell.duck-workspace .topbar .topbar-location strong,
+.app-shell.duck-workspace .topbar .top-profile,
+.app-shell.duck-workspace .topbar .profile-meta,
+.app-shell.duck-workspace .topbar .profile-meta small,
+.app-shell.duck-workspace .topbar .top-profile > .icon,
+.app-shell.duck-workspace .topbar .topbar-search,
+.app-shell.duck-workspace .topbar .topbar-activity,
+.app-shell.duck-workspace .topbar .topbar-pro,
+.app-shell.duck-workspace .topbar .mobile-menu,
+.app-shell.duck-workspace .topbar .duck-top-xp {
+  color: #fffaf4;
+}
+.app-shell.duck-workspace .topbar .topbar-search,
+.app-shell.duck-workspace .topbar .topbar-activity,
+.app-shell.duck-workspace .topbar .topbar-pro,
+.app-shell.duck-workspace .topbar .mobile-menu {
+  background: rgba(255,255,255,.11);
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow: none;
+}
+.app-shell.duck-workspace .topbar .topbar-search:hover,
+.app-shell.duck-workspace .topbar .topbar-activity:hover,
+.app-shell.duck-workspace .topbar .topbar-pro:hover:not(:disabled),
+.app-shell.duck-workspace .topbar .mobile-menu:hover {
+  background: rgba(255,255,255,.20);
+  color: #fff;
+  border-color: rgba(255,255,255,.52);
+}
+.app-shell.duck-workspace .topbar .topbar-search kbd {
+  color: #fff8ef;
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.35);
+}
+.app-shell.duck-workspace .topbar .profile-avatar {
+  background: #f8e7d4;
+  color: #532238;
+  border-color: #f8e7d4;
+}
+.app-shell.duck-workspace .topbar .duck-profile-menu {
+  background: #fffefa;
+  color: #382d32;
+  border-color: #e8dcd7;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.app-shell.duck-workspace .topbar :is(.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu,.top-profile):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width:700px) {
+  .app-shell.duck-workspace .topbar,
+  .app-shell.duck-home .topbar,
+  .app-shell.duck-workspace:not(.duck-home) .topbar {
+    -webkit-backdrop-filter: blur(12px) saturate(1.14);
+    backdrop-filter: blur(12px) saturate(1.14);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app-shell.duck-workspace .topbar,
+  .app-shell.duck-home .topbar,
+  .app-shell.duck-workspace:not(.duck-home) .topbar {
+    background: #451329;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

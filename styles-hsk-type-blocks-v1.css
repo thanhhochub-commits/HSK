@@ -540,3 +540,258 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-room-redesign .duck-word-row>div:nth-child(2)>strong{font-size:16.5px}
 :is(#_,html) .kc-blocks{--s:clamp(70px,7.1vw,92px)}
 :is(#_,html) .kc-cloud>g:first-of-type{display:none}
+
+/* ---------- dictionary layout: lists are ruled entries on the page, not boxes; one flat button; Chinese names beside page titles ---------- */
+:is(#_,html) main .duck-page-heading{min-height:0;padding:0;margin:8px 0 22px}
+:is(#_,html) main .duck-page-heading::before{display:none}
+:is(#_,html) main .duck-page-heading h1::after{margin-left:.55em;font:500 .82em/1 var(--kc-hanzi);color:var(--kc-rose);letter-spacing:.04em;white-space:nowrap}
+:is(#_,html) main[data-view=roadmap] .duck-page-heading h1::after{content:"路线";content:"路线" / ""}
+:is(#_,html) main[data-view=vocab] .duck-page-heading h1::after{content:"词汇";content:"词汇" / ""}
+:is(#_,html) main[data-view=discover] .duck-page-heading h1::after{content:"探索";content:"探索" / ""}
+:is(#_,html) main[data-view=flashcards] .duck-page-heading h1::after{content:"闪卡";content:"闪卡" / ""}
+:is(#_,html) main[data-view=listening] .duck-page-heading h1::after{content:"听力";content:"听力" / ""}
+:is(#_,html) main[data-view=grammar] .duck-page-heading h1::after{content:"语法";content:"语法" / ""}
+:is(#_,html) main[data-view=exam] .duck-page-heading h1::after{content:"考试";content:"考试" / ""}
+:is(#_,html) main[data-view=games] .duck-page-heading h1::after{content:"游戏";content:"游戏" / ""}
+:is(#_,html) main[data-view=leaderboard] .duck-page-heading h1::after{content:"排行榜";content:"排行榜" / ""}
+:is(#_,html) main[data-view=progress] .duck-page-heading h1::after{content:"进度";content:"进度" / ""}
+:is(#_,html) main[data-view=account] .duck-page-heading h1::after{content:"账户";content:"账户" / ""}
+:is(#_,html) main[data-view=settings] .duck-page-heading h1::after{content:"设置";content:"设置" / ""}
+:is(#_,html) main[data-view=pro] .duck-page-heading h1::after{content:"会员";content:"会员" / ""}
+:is(#_,html) main[data-view=credits] .duck-page-heading h1::after{content:"版权";content:"版权" / ""}
+
+/* buttons */
+:is(#_,html) .btn,:is(#_,html) main .btn{border-radius:10px;box-shadow:none}
+:is(#_,html) main .btn:is(.secondary,.outline,.orange,.flash-again,.exam-open-setup),:is(#_,html) main .duck-vocab-row .btn,:is(#_,html) main .duck-roadmap-row .btn{box-shadow:none!important}
+:is(#_,html) main .btn:is(.secondary,.outline):not(:hover):not(.is-current){background:transparent}
+:is(#_,html) .btn:active:not(:disabled){transform:translateY(1px);box-shadow:none!important}
+:is(#_,html) main .duck-room-redesign .btn,:is(#_,html) main .duck-room-vocabulary>.btn,:is(#_,html) .duck-home .welcome-actions .btn,:is(#_,html) main .pro-plan.best .btn,:is(#_,html) main .duck-listen-player .duck-listen-play{box-shadow:none!important}
+:is(#_,html) .duck-home .welcome-actions .btn{border-radius:10px}
+:is(#_,html) main .duck-listen-player .duck-listen-play{border-radius:50%}
+:is(#_,html) main .btn.exam-open-setup .icon{display:none}
+:is(#_,html) main .duck-focus-browse-controls kbd{display:none}
+
+/* level switch: one ruled line of tabs */
+:is(#_,html) main :is(.duck-v730-levels,.study-level-tabs,.exam-levels:not(.hskk-exam-levels)){grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border-bottom:1px solid var(--kc-clay)}
+:is(#_,html) main :is(.duck-v730-levels .btn,.duck-v730-levels .duck-v730-level,.study-level-tab,.exam-levels:not(.hskk-exam-levels) .exam-level){min-height:46px;border:0!important;border-radius:0;background:transparent!important;color:var(--kc-muted);font-size:14.5px;font-weight:600;box-shadow:none!important;transform:none!important}
+:is(#_,html) main :is(.duck-v730-levels .btn,.duck-v730-levels .duck-v730-level,.study-level-tab,.exam-levels:not(.hskk-exam-levels) .exam-level):hover{color:var(--kc-lacquer)}
+:is(#_,html) main :is(.duck-v730-levels .btn:not(.secondary),.duck-v730-levels .duck-v730-level.is-active,.study-level-tab:is(.is-current,.active,[aria-pressed=true]),.exam-levels:not(.hskk-exam-levels) .exam-level.chosen){color:var(--kc-lacquer);font-weight:800;box-shadow:inset 0 -3px 0 var(--kc-lacquer)!important}
+:is(#_,html) main .hskk-kind-tabs{display:flex;gap:28px;margin-bottom:6px}
+:is(#_,html) main .hskk-kind-tabs a,:is(#_,html) main .hskk-kind-tabs a.selected{flex:none;display:flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}
+:is(#_,html) main .hskk-kind-tabs a b{font-size:19px;color:var(--kc-muted)}
+:is(#_,html) main .hskk-kind-tabs a.selected b{color:var(--kc-lacquer)}
+:is(#_,html) main .hskk-kind-tabs a :is(span,small),:is(#_,html) main .hskk-kind-tabs a.selected :is(span,small){color:var(--kc-muted)}
+
+/* shell */
+:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item:not(.active){background:transparent}
+:is(#_,html) .app-shell .topbar :is(.topbar-activity,.topbar-pro):not(:hover){border-color:transparent!important}
+:is(#_,html) main :is(.duck-skill-card,.duck-library-shortcut,.duck-goal-card,.exam-card,.duck-grammar-card,.pro-plan){transform:none!important;box-shadow:none!important}
+
+/* home: three blocks standing on the edge of the page */
+:is(#_,html) .duck-home .duck-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy stage" "score stage";align-items:end;gap:0 32px;padding-top:112px;padding-bottom:34px;overflow:visible;box-shadow:none;background:none;clip-path:inset(0 -100vmax -90px)}
+:is(#_,html) .duck-home .duck-hero::before{content:"";display:block;position:absolute;z-index:-1;inset:0 -100vmax;width:auto;height:auto;opacity:1;background:var(--kc-lacquer)!important;-webkit-mask:none;mask:none;transform:none}
+:is(#_,html) .app-shell.duck-home .main{overflow-x:clip}
+:is(#_,html) .duck-home .duck-hero{z-index:1;isolation:isolate}
+:is(#_,html) .duck-home .duck-goals{margin-top:64px}
+:is(#_,html) .duck-home .duck-hero-copy{max-width:520px}
+:is(#_,html) .duck-home .duck-hero h1{font-size:clamp(30px,3.3vw,44px)}
+:is(#_,html) .duck-home .duck-hero-achievement{margin:44px 0 0;padding:0;border:0}
+:is(#_,html) .duck-home .duck-hero-ring{display:none}
+:is(#_,html) .duck-home .duck-hero-score{align-items:center;gap:6px 26px}
+:is(#_,html) .duck-home .duck-hero-score strong{font-family:var(--kc-body);font-weight:700;font-size:14px}
+:is(#_,html) .duck-home .duck-hero-score :is(small,.duck-streak){font-size:14px}
+:is(#_,html) .kc-stage{height:clamp(250px,24vw,330px);align-self:end}
+:is(#_,html) .kc-blocks{--s:clamp(96px,9.6vw,146px);left:46%;bottom:-66px}
+:is(#_,html) .kc-face{border-radius:8px}
+:is(#_,html) .kc-front{box-shadow:none}
+:is(#_,html) .kc-cube-2 .kc-front{box-shadow:none}
+:is(#_,html) .kc-cube-1{left:calc(var(--s)*-1.78)}
+:is(#_,html) .kc-cube-3{left:calc(var(--s)*.76)}
+
+:is(#_,html) .duck-home .duck-goal-grid{display:block;margin-top:14px;border-top:1px solid var(--kc-clay)}
+:is(#_,html) main .duck-goal-card,:is(#_,html) main .duck-goal-card.is-current{display:grid;grid-template-columns:120px minmax(0,1fr) auto;grid-template-areas:"level title act" "level desc act";align-items:center;column-gap:24px;min-height:0;padding:16px 0;border:0;border-bottom:1px solid var(--kc-line);border-radius:0;background:transparent}
+:is(#_,html) main .duck-goal-card .duck-goal-top{grid-area:level;margin:0}
+:is(#_,html) main .duck-goal-card h3{grid-area:title;margin:0;font-size:16px}
+:is(#_,html) main .duck-goal-card p{grid-area:desc;margin:2px 0 0}
+:is(#_,html) main .duck-goal-card .duck-goal-bottom{grid-area:act;display:flex;align-items:center;gap:18px;margin:0;padding:0}
+:is(#_,html) main .duck-goal-card:not(.is-current) .duck-goal-bottom>span{display:none}
+:is(#_,html) main .duck-goal-card .duck-goal-bottom .btn{min-width:104px}
+:is(#_,html) main .duck-goal-card.is-current :is(h3,.study-pill){color:var(--kc-lacquer)}
+:is(#_,html) main .duck-goal-card.is-current :is(p,.duck-goal-bottom>span){color:var(--kc-muted)}
+:is(#_,html) main .duck-goal-card.is-current .btn{background:var(--kc-lacquer);border-color:var(--kc-lacquer);color:#fff6f7;box-shadow:none}
+
+:is(#_,html) main .duck-review-panel{padding:24px 26px;border:0;border-radius:14px;background:var(--kc-blush)}
+:is(#_,html) main .duck-review-panel:has(.is-empty){grid-template-columns:minmax(0,1fr)}
+:is(#_,html) main .duck-review-chart.is-empty{display:none}
+:is(#_,html) main .duck-review-panel:has(.is-empty) .duck-review-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px}
+:is(#_,html) main .duck-review-panel:has(.is-empty) .duck-review-copy>*{grid-column:1;margin-block:0 4px}
+:is(#_,html) main .duck-review-panel:has(.is-empty) .btn{grid-column:2;grid-row:1/4;margin:0}
+:is(#_,html) main .duck-review-track{background:#fff}
+:is(#_,html) main :is(.duck-current-course,.duck-daily){padding:0;border:0;border-radius:0;background:transparent}
+:is(#_,html) main .duck-dashboard-grid{margin-top:34px;column-gap:56px}
+:is(#_,html) main .duck-next-lesson{border:0;border-radius:12px;background:var(--kc-paper)}
+:is(#_,html) main .duck-next-lesson{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px}
+:is(#_,html) main .duck-next-lesson .duck-folder-symbol{display:none}
+:is(#_,html) main .duck-next-lesson .btn{flex:none;width:auto}
+:is(#_,html) main .duck-skill-grid{gap:0 32px;border-top:1px solid var(--kc-clay)}
+:is(#_,html) main .duck-skill-card{min-height:72px;padding:12px 0;border:0;border-bottom:1px solid var(--kc-line);border-radius:0;background:transparent}
+:is(#_,html) main .duck-skill-card:hover strong{color:var(--kc-rose)}
+:is(#_,html) main .duck-skill-card .duck-skill-icon{background:none;border-radius:0}
+:is(#_,html) main .duck-skill-card .duck-skill-icon .icon{display:none}
+:is(#_,html) main .duck-skill-card .duck-skill-icon::before{content:"学";font:700 27px/1 var(--kc-hanzi);color:var(--kc-lacquer)}
+:is(#_,html) main .duck-skill-card[data-to=vocab] .duck-skill-icon::before{content:"词"}
+:is(#_,html) main .duck-skill-card[data-to=discover] .duck-skill-icon::before{content:"寻"}
+:is(#_,html) main .duck-skill-card[data-to=flashcards] .duck-skill-icon::before{content:"卡"}
+:is(#_,html) main .duck-skill-card[data-to=listening] .duck-skill-icon::before{content:"听"}
+:is(#_,html) main .duck-skill-card[data-to=grammar] .duck-skill-icon::before{content:"语"}
+:is(#_,html) main .duck-skill-card[data-to=exam] .duck-skill-icon::before{content:"考"}
+:is(#_,html) main .duck-skill-card[data-to=games] .duck-skill-icon::before{content:"玩"}
+
+/* roadmap keeps its path */
+:is(#_,html) main .duck-v730-roadmap .duck-v730-overview{border-radius:14px;box-shadow:none}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro .duck-caption{display:none}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-row{border-radius:12px;box-shadow:none}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-resume .btn{border-radius:10px}
+
+/* vocabulary */
+:is(#_,html) main .duck-current-lesson-banner{border-radius:12px}
+:is(#_,html) main .duck-library-shortcuts{gap:0;border-block:1px solid var(--kc-clay)}
+:is(#_,html) main .duck-library-shortcut{padding:18px 24px 16px;border:0;border-radius:0;background:transparent;min-height:0}
+:is(#_,html) main .duck-library-shortcut:first-child{padding-left:0}
+:is(#_,html) main .duck-library-shortcut+.duck-library-shortcut{border-left:1px solid var(--kc-line)}
+:is(#_,html) main .duck-library-shortcut .duck-goal-icon{display:none}
+:is(#_,html) main .duck-library-shortcut strong{font-size:16px}
+:is(#_,html) main .duck-library-shortcut:hover strong{color:var(--kc-rose)}
+:is(#_,html) main .duck-vocab-tools{padding:0;border:0;border-radius:0;background:transparent}
+:is(#_,html) main .duck-vocab-list{border:0;border-top:1px solid var(--kc-clay);border-radius:0;background:transparent}
+:is(#_,html) main .duck-vocab-row{padding-inline:4px}
+:is(#_,html) main .duck-vocab-row .word-char{font-size:30px}
+
+/* grammar: dictionary entries */
+:is(#_,html) main .duck-grammar-summary{padding:0 0 20px;border:0;border-radius:0;background:transparent}
+:is(#_,html) main .duck-grammar-summary .duck-caption{display:none}
+:is(#_,html) main .duck-grammar-summary h2{font-family:var(--kc-body);font-weight:800;font-size:19px;color:var(--kc-ink)}
+:is(#_,html) main .duck-grammar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--kc-clay)}
+:is(#_,html) main .duck-grammar-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 20px;padding:18px 0;border:0;border-bottom:1px solid var(--kc-line);border-radius:0;background:transparent}
+:is(#_,html) main .duck-grammar-card .duck-grammar-card-top{grid-column:1/-1;margin:0}
+:is(#_,html) main .duck-grammar-card .duck-grammar-card-top .duck-caption{display:none}
+:is(#_,html) main .duck-grammar-card h2{margin:0;font-size:27px;line-height:1.35}
+:is(#_,html) main .duck-grammar-card p{grid-column:1;margin:0;font-size:14.5px}
+:is(#_,html) main .duck-grammar-card .duck-grammar-card-actions{grid-column:2;grid-row:2/4;margin:0;padding:0}
+
+/* exams: a list of papers */
+:is(#_,html) main .exam-library-intro{padding:4px 0 20px;border-radius:0;background:transparent}
+:is(#_,html) main .exam-library-intro h2{font-family:var(--kc-body);font-weight:800;font-size:19px;color:var(--kc-ink)}
+:is(#_,html) main .exam-library-intro :is(p,.exam-kicker){color:var(--kc-muted)}
+:is(#_,html) main .exam-library-intro .exam-kicker{display:none}
+:is(#_,html) main .exam-library-stats{background:transparent}
+:is(#_,html) main .exam-library-stats>div{padding-block:0}
+:is(#_,html) main .exam-library-stats>div+div{border-color:var(--kc-clay)}
+:is(#_,html) main .exam-library-stats strong{font-family:var(--kc-body);font-weight:800;font-size:19px;color:var(--kc-lacquer)}
+:is(#_,html) main .exam-library-stats small{color:var(--kc-muted)}
+:is(#_,html) main .exam-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--kc-clay)}
+:is(#_,html) main .exam-card{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:2px 16px;min-height:0;padding:14px 0;border:0;border-bottom:1px solid var(--kc-line);border-radius:0;background:transparent}
+:is(#_,html) main .exam-card .exam-card-top{grid-column:1/-1;margin:0}
+:is(#_,html) main .exam-card .exam-card-top .exam-paper-icon{display:none}
+:is(#_,html) main .exam-card h2{grid-column:1;grid-row:2/4;margin:0;font-family:var(--kc-body);font-weight:800;font-size:18px}
+:is(#_,html) main .exam-card .exam-card-meta{grid-column:2;grid-row:2;margin:0;color:var(--kc-text)}
+:is(#_,html) main .exam-card .exam-card-history{grid-column:2;grid-row:3;margin:0;padding:0;border:0;justify-content:flex-start;gap:12px}
+:is(#_,html) main .exam-card .exam-actions{grid-column:3;grid-row:2/4;margin:0;padding:0}
+:is(#_,html) main .exam-history{padding:26px 0 0;border:0;border-radius:0;background:transparent}
+
+/* listening, flashcard, game */
+:is(#_,html) main .duck-listen-room .duck-track-symbol,:is(#_,html) main .duck-game-room .section-head .lead>.icon{display:none}
+:is(#_,html) main .duck-room-top{grid-template-columns:minmax(0,1fr) auto}
+:is(#_,html) main .duck-help-card{border:0;border-radius:0;background:transparent;padding-block:0}
+:is(#_,html) main .flash-layout:not(.hsk-v39-host)>.flash-central{filter:none}
+:is(#_,html) main .flash-v714-face,:is(#_,html) main .flash-central{border-radius:16px}
+:is(#_,html) main .duck-game-room{padding:0;border:0;background:transparent}
+
+/* premium: one price table */
+:is(#_,html) main .notice{padding:0;border-radius:0;background:transparent}
+:is(#_,html) main .pro-hero{padding:26px 28px;border-radius:14px}
+:is(#_,html) main .pro-hero .pill{display:none}
+:is(#_,html) main .pro-subtitle{text-align:left}
+:is(#_,html) main .pro-grid{gap:0;border:1px solid var(--kc-clay);border-radius:14px;overflow:hidden;background:var(--kc-paper)}
+:is(#_,html) main .pro-plan,:is(#_,html) main .pro-plan.best{border:0;border-radius:0;background:transparent}
+:is(#_,html) main .pro-plan+.pro-plan{border-left:1px solid var(--kc-line)}
+:is(#_,html) main .pro-plan.best{background:var(--kc-blush)}
+:is(#_,html) main .pro-plan .pill{padding:0;background:none;color:var(--kc-rose)}
+:is(#_,html) main .pro-plan.best :is(h3,.pro-price){color:var(--kc-lacquer)}
+:is(#_,html) main .pro-plan.best :is(p,.pro-checks){color:var(--kc-text)}
+:is(#_,html) main .pro-plan.best .btn{background:var(--kc-lacquer);border-color:var(--kc-lacquer);color:#fff6f7}
+
+/* settings, rank */
+:is(#_,html) main .settings-section>.panel,:is(#_,html) main .duck-rank-empty{padding:26px 0;border:0;border-bottom:1px solid var(--kc-line);border-radius:0;background:transparent}
+:is(#_,html) main .settings-section>.panel:first-child,:is(#_,html) main .duck-rank-empty{padding-top:0}
+:is(#_,html) main .settings-section{display:block}
+:is(#_,html) main .duck-rank-empty{text-align:left}
+@media (min-width:900px){
+ :is(#_,html) main .settings-section>.panel{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:48px}
+ :is(#_,html) main .settings-section>.panel>*{grid-column:2;margin-top:0}
+ :is(#_,html) main .settings-section>.panel>h2{grid-column:1;grid-row:1/9;margin:0;font-size:17px}
+}
+
+@media (max-width:1000px){
+ :is(#_,html) main :is(.duck-grammar-grid,.exam-cards){grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+ :is(#_,html) main .duck-page-heading{padding:0;margin:4px 0 14px}
+ :is(#_,html) main :is(.duck-v730-levels .btn,.duck-v730-levels .duck-v730-level,.study-level-tab,.exam-levels:not(.hskk-exam-levels) .exam-level){font-size:12.5px!important;padding-inline:0!important;letter-spacing:-.01em}
+ :is(#_,html) .duck-home .duck-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "score" "stage";padding-top:84px;padding-bottom:20px}
+ :is(#_,html) .duck-home .duck-hero-achievement{margin-top:22px}
+ :is(#_,html) .kc-stage{height:150px}
+ :is(#_,html) .kc-blocks{--s:92px;bottom:-62px}
+ :is(#_,html) main .duck-goal-card,:is(#_,html) main .duck-goal-card.is-current{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"level act" "title act" "desc desc";column-gap:14px}
+ :is(#_,html) main .duck-goal-card .duck-goal-bottom>span{display:none}
+ :is(#_,html) main .duck-goal-card .duck-goal-bottom .btn{min-width:88px}
+ :is(#_,html) main .duck-review-panel:has(.is-empty) .duck-review-copy{display:block}
+ :is(#_,html) main .duck-review-panel:has(.is-empty) .btn{margin-top:12px}
+ :is(#_,html) main .duck-library-shortcut,:is(#_,html) main .duck-library-shortcut:first-child{padding:14px 0}
+ :is(#_,html) main .duck-library-shortcut+.duck-library-shortcut{border-left:0;border-top:1px solid var(--kc-line)}
+ :is(#_,html) main .exam-card{grid-template-columns:64px minmax(0,1fr) auto}
+ :is(#_,html) main .pro-plan+.pro-plan{border-left:0;border-top:1px solid var(--kc-line)}
+}
+:is(#_,html) main .settings-section>.panel>.btn{justify-self:start}
+:is(#_,html) main .settings-section>.panel :is(.exercise-control,.btn){margin-top:12px}
+:is(#_,html) main .settings-section>.panel .exercise-control .btn{margin-top:0}
+:is(#_,html) main .settings-section>.panel:last-child,:is(#_,html) main .duck-rank-empty{border-bottom:0}
+:is(#_,html) main .duck-room-top+.duck-meter{margin-top:12px}
+/* word-set folders: one row for each level */
+:is(#_,html) main .duck-pack-grid:has(.duck-folder-symbol){display:block;border-top:1px solid var(--kc-clay)}
+:is(#_,html) main .duck-pack-card:has(.duck-folder-symbol){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:4px 40px;min-height:0;padding:16px 0;border:0;border-bottom:1px solid var(--kc-line);border-radius:0;background:transparent;transform:none!important;box-shadow:none!important}
+:is(#_,html) main .duck-pack-card:has(.duck-folder-symbol) .duck-pack-top{display:none}
+:is(#_,html) main .duck-pack-card:has(.duck-folder-symbol) h3{grid-column:1;grid-row:1;margin:0;font-size:16px}
+:is(#_,html) main .duck-pack-card:has(.duck-folder-symbol) p{grid-column:1;grid-row:2;margin:0}
+:is(#_,html) main .duck-pack-card:has(.duck-folder-symbol) .duck-pack-meta{grid-column:2;grid-row:1;margin:0}
+:is(#_,html) main .duck-pack-card:has(.duck-folder-symbol) .duck-meter{grid-column:2;grid-row:2;margin:0;height:6px}
+:is(#_,html) main .duck-pack-card:has(.duck-folder-symbol) .duck-pack-actions{grid-column:3;grid-row:1/3;margin:0;padding:0}
+@media (max-width:760px){
+ :is(#_,html) main .duck-pack-card:has(.duck-folder-symbol){display:flex;flex-direction:column;align-items:stretch;gap:8px}
+}
+:is(#_,html) main .duck-pack-card:has(.duck-folder-symbol) .btn{white-space:nowrap}
+:is(#_,html) .kc-cube:not(.kc-cube-2) .kc-front{background:#f9dde0}
+:is(#_,html) main .btn{text-wrap:balance}
+@media (max-width:760px){
+ :is(#_,html) .kc-blocks{--s:84px;left:51%;bottom:-54px}
+ :is(#_,html) .duck-home .duck-goals{margin-top:78px}
+}
+/* lesson overview, HSKK, progress follow the same ruled lists */
+:is(#_,html) main .duck-v730-chapter-head{border-radius:14px}
+:is(#_,html) main .duck-summary-item{border:0;border-bottom:1px solid var(--kc-line);border-radius:0;background:transparent;box-shadow:none!important}
+:is(#_,html) main .duck-summary-item .duck-summary-icon,:is(#_,html) main .report-grid~* .section-head .lead>.icon,:is(#_,html) main[data-view=progress] .section-head .lead>.icon{display:none}
+:is(#_,html) main .duck-summary-item{grid-template-columns:minmax(0,1fr) auto}
+:is(#_,html) main .duck-summary-item:hover strong{color:var(--kc-rose)}
+:is(#_,html) main .exam-levels.hskk-exam-levels{gap:0;border-bottom:1px solid var(--kc-clay)}
+:is(#_,html) main .exam-levels.hskk-exam-levels .exam-level{min-height:46px;border:0!important;border-radius:0;background:transparent!important;color:var(--kc-muted);font-weight:600;box-shadow:none!important;transform:none!important}
+:is(#_,html) main .exam-levels.hskk-exam-levels .exam-level.chosen{color:var(--kc-lacquer);font-weight:800;box-shadow:inset 0 -3px 0 var(--kc-lacquer)!important}
+@media (max-width:760px){
+ :is(#_,html) main .duck-vocab-row{grid-template-columns:96px minmax(0,1fr) 44px;padding-inline:0}
+ :is(#_,html) main .duck-skill-card{padding-right:4px}
+}
+@media (max-width:480px){:is(#_,html) main :is(.duck-v730-levels,.study-level-tabs,.exam-levels:not(.hskk-exam-levels)){grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.3fr)}}
+@media (max-width:760px){
+ :is(#_,html) .kc-stage{height:112px}
+ :is(#_,html) main .exam-levels.hskk-exam-levels .exam-level{font-size:13px!important;white-space:nowrap!important}
+}
+@media (max-width:360px){:is(#_,html) main :is(.duck-v730-levels,.study-level-tabs,.exam-levels:not(.hskk-exam-levels))>*{font-size:11.5px!important}}

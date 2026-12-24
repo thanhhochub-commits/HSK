@@ -720,7 +720,7 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) .app-shell.duck-workspace .topbar{transition:transform .24s var(--kc-ease)}
 :is(#_,html) .app-shell.duck-workspace .topbar[data-topbar-away]:not(:focus-within){transform:translateY(-110%)}
 /* the gamepad is drawn low in its own box */
-:is(#_,html) svg.icon:has(path[d^="M7 10h10a5"]){transform:translateY(-15%)}
+:is(#_,html) svg.icon path[d^="M7 10h10a5"]{transform:translateY(-3px)}
 :is(#_,html) main .task-cta{display:inline-grid;place-items:center}
 :is(#_,html) main .hsk-vocab-toolbar :is(input,select,.btn){min-height:48px}
 :is(#_,html) main .hsk-vocab-card .btn{height:44px;min-height:44px}
@@ -736,3 +736,47 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) .duck-home .duck-hero-score{align-items:center}
 :is(#_,html) .duck-home .duck-hero-score>*{margin-block:0;align-self:center}
 :is(#_,html) main .duck-focus-word-line{padding-inline:56px}
+
+/* ---------- one grid for every panel (2026-12-25): same inner edge, same icon slot, same text column ---------- */
+:root{--kc-pad:24px;--kc-slot:60px;--kc-slot-gap:18px;--kc-stack:24px}
+:is(#_,html) main .duck-page-heading{padding:16px var(--kc-pad);grid-template-columns:var(--kc-slot) minmax(0,1fr);column-gap:var(--kc-slot-gap);margin-bottom:var(--kc-stack)}
+:is(#_,html) main .duck-library-intro{padding:16px var(--kc-pad);margin-bottom:var(--kc-stack)}
+:is(#_,html) main .duck-library-intro .duck-page-heading{padding:0;margin:0}
+:is(#_,html) main .duck-page-heading::before{width:var(--kc-slot);height:var(--kc-slot)}
+:is(#_,html) main .duck-current-lesson-banner{padding:12px var(--kc-pad);margin:0 0 var(--kc-stack)}
+:is(#_,html) main .duck-current-lesson-banner .duck-section-line{display:grid;grid-template-columns:var(--kc-slot) minmax(0,1fr) auto;column-gap:var(--kc-slot-gap);align-items:center}
+:is(#_,html) main .duck-current-lesson-banner .duck-section-line::before{content:"课";width:var(--kc-slot);height:var(--kc-slot);display:grid;place-items:center;border-radius:50%;background:var(--kc-lacquer);color:#fff1f2;font:900 30px/1 var(--kc-hanzi)}
+:is(#_,html) main .section-head .lead{display:flex;align-items:center;gap:var(--kc-slot-gap)}
+:is(#_,html) main .section-head .lead>.icon{width:var(--kc-slot);height:var(--kc-slot);padding:17px;border-radius:18px;margin:0}
+:is(#_,html) main :is(.exam-intro,.pro-hero,.notice){padding-inline:var(--kc-pad)}
+:is(#_,html) main :is(.duck-review-panel,.duck-vocab-tools,.exam-history,.duck-grammar-summary,.exercise-card,.panel-pad,.duck-current-course),:is(#_,html) main[data-view=settings] .panel{padding-inline:calc(var(--kc-pad) - 1px)}
+:is(#_,html) main :is(.duck-library-shortcut,.pro-plan,.duck-grammar-card,.exam-card,.duck-v730-intro,.duck-v730-resume,.report-grid>.panel){padding-inline:calc(var(--kc-pad) - 1px)}
+:is(#_,html) main :is(.hskk-kind-tabs>*,.duck-vocab-row){padding-inline:var(--kc-pad)}
+:is(#_,html) main :is(.duck-library-shortcuts,.pro-grid,.duck-grammar-grid,.exam-cards,.hskk-kind-tabs,.duck-learning-layout,.two-col){gap:16px}
+:is(#_,html) main :is(.notice,.pro-hero,.exam-intro,.panel-pad,.duck-review-panel)>:last-child{margin-bottom:0}
+:is(#_,html) main :is(.duck-v730-roadmap,.duck-grammar-library)>.duck-page-heading,:is(#_,html) main :is(.duck-v730-roadmap,.duck-grammar-library)>.duck-v730-levels{margin-bottom:calc(var(--kc-stack) - 18px)}
+:is(#_,html) main :is(.notice+.pro-hero,.exam-cards+.exam-history,.report-grid+.two-col,.page-head~.panel-pad+.panel-pad){margin-top:var(--kc-stack)}
+:is(#_,html) main[data-view=account] .panel-pad{margin:0 0 var(--kc-stack)!important}
+:is(#_,html) main :is(.panel-pad,.pro-hero>div,.exam-history,.report-grid>.panel)>:first-child{margin-top:0}
+:is(#_,html) main :is(.pro-hero>div,.exam-intro>div,.exam-history,.report-grid>.panel,.duck-listen-room)>:last-child{margin-bottom:0}
+:is(#_,html) main .duck-room-top>.duck-track-symbol{width:var(--kc-slot);height:var(--kc-slot);flex:none;border-radius:18px;margin:0}
+:is(#_,html) main .duck-room-top{grid-template-columns:var(--kc-slot) minmax(0,1fr) auto;column-gap:var(--kc-slot-gap);align-items:center}
+:is(#_,html) main .duck-listen-player-main{column-gap:var(--kc-slot-gap)!important}
+:is(#_,html) main .duck-learning-side .study-selector,:is(#_,html) main :is(.duck-daily,.duck-goal-card,.method-chip,.duck-help-card){padding-inline:calc(var(--kc-pad) - 1px)}
+:is(#_,html) main .exam-intro p{text-wrap:balance}
+:is(#_,html) main .duck-page-heading:not(:has(>p:not(:empty)))>h1{grid-row:1/span 2;align-self:center}
+:is(#_,html) main .duck-room-top~.duck-meter{margin-top:16px}
+:is(#_,html) main :is(.hskk-kind-tabs,.duck-focus-library){margin-bottom:var(--kc-stack)}
+:is(#_,html) main[data-view=account] .panel-pad{max-width:none!important}
+:is(#_,html) main[data-view=account] .panel-pad :is(input,.field){max-width:560px}
+@media (max-width:760px){
+ :root{--kc-pad:16px;--kc-slot:52px;--kc-slot-gap:14px;--kc-stack:18px}
+ :is(#_,html) main .duck-current-lesson-banner .duck-section-line{grid-template-columns:minmax(0,1fr) auto}
+ :is(#_,html) main .duck-current-lesson-banner .duck-section-line::before{display:none}
+ :is(#_,html) main .duck-room-top{grid-template-columns:var(--kc-slot) minmax(0,1fr)}
+ :is(#_,html) main .section-head .lead>.icon{padding:14px;border-radius:16px}
+}
+/* exam room follows the same inner edge */
+:is(#_,html) main .exam-native-shell :is(.exam-native-audio,.exam-native-paper,.exam-native-nav){padding-inline:calc(var(--kc-pad) - 1px)}
+:is(#_,html) main .exam-native-audio [data-audio-whole]:not([hidden]){margin-left:auto}
+:is(#_,html) main .exam-native-nav .exam-number-grid{grid-template-columns:repeat(auto-fill,44px);column-gap:4px;justify-content:space-between}

@@ -488,3 +488,6 @@ html{background:#fbf1e4;scrollbar-color:#b68c76 transparent;-webkit-tap-highligh
  :is(#_,html) main .duck-room-redesign .duck-lesson-heading>:nth-child(n+3){flex:1 0 100%;justify-content:flex-start}
 }
 @media (max-width:360px){:is(#_,html) main :is(.duck-v730-levels,.study-level-tabs,.exam-levels)>*{font-size:12.5px!important;padding-inline:0!important}}
+/* The bar stays see-through by design, so its page name steps aside once content scrolls under it. */
+:is(#_,html) .app-shell .topbar .topbar-location{transition:opacity .18s}
+:is(#_,html) .app-shell .topbar[data-topbar-scrolled] .topbar-location{opacity:0;visibility:hidden}

@@ -1,14 +1,14 @@
 /* Lesson room look, matching the roadmap path. CSS only: markup and actions are unchanged. */
-.app-shell main.container .duck-room-redesign{--lk-wine:#7b1732;--lk-deep:#470b1f;--lk-gold:#f0b84a;--lk-jade:#1f7a5c;--lk-paper:#fffdf8;--lk-ink:#2e151d;--lk-line:#ead9c2;--lk-hanzi:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
+.app-shell main.container .duck-room-redesign{--lk-wine:#6b1020;--lk-deep:#47121d;--lk-gold:#d96175;--lk-jade:#1f7a5c;--lk-paper:#ffffff;--lk-ink:#2e151a;--lk-line:#e7c5cb;--lk-hanzi:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 
 /* banner: lesson title and progress */
 .app-shell main.container .duck-room-redesign .duck-lesson-header{display:flex;flex-direction:column;align-items:stretch;gap:14px}
-.app-shell main.container .duck-room-redesign .duck-lesson-heading{position:relative;display:flex;align-items:flex-start;gap:18px;padding:26px 28px!important;border-radius:24px!important;background:var(--lk-deep)!important;box-shadow:0 18px 40px rgba(71,11,31,.22)!important;overflow:hidden;width:100%;box-sizing:border-box}
+.app-shell main.container .duck-room-redesign .duck-lesson-heading{position:relative;display:flex;align-items:flex-start;gap:18px;padding:26px 28px!important;border-radius:24px!important;background:var(--lk-deep)!important;box-shadow:0 18px 40px rgba(71,11,24,.22)!important;overflow:hidden;width:100%;box-sizing:border-box}
 .app-shell main.container .duck-room-redesign .duck-lesson-heading::after{content:"学";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:var(--lk-hanzi);font-size:150px;line-height:1;color:var(--lk-gold);opacity:.16;pointer-events:none}
 .app-shell main.container .duck-room-redesign .duck-focus-exit{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent!important;border:1.5px solid rgba(255,255,255,.45)!important;color:#fff!important}
 .app-shell main.container .duck-room-redesign .duck-focus-exit:hover{background:rgba(255,255,255,.14)!important}
 .app-shell main.container .duck-room-redesign .duck-focus-title{position:relative;z-index:1;min-width:0}
-.app-shell main.container .duck-room-redesign .duck-focus-title strong{display:block;font-size:clamp(23px,3.6vw,38px);line-height:1.35;color:#fff7ee!important}
+.app-shell main.container .duck-room-redesign .duck-focus-title strong{display:block;font-size:clamp(23px,3.6vw,38px);line-height:1.35;color:#fcf1f3!important}
 .app-shell main.container .duck-room-redesign .duck-focus-title small{display:table;margin-top:10px;padding:5px 14px;border-radius:99px;background:var(--lk-gold);color:var(--lk-deep)!important;font-weight:700;font-size:13px}
 
 /* four study modes */
@@ -18,38 +18,38 @@
 .app-shell main.container .duck-room-redesign .duck-main-study-tabs .btn.is-current{background:var(--lk-wine)!important;border-color:var(--lk-wine);color:#fff!important;box-shadow:0 4px 0 var(--lk-gold)}
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-progress{display:flex;align-items:center;gap:14px;margin-top:6px}
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-progress strong{font-size:14px;color:var(--lk-wine);white-space:nowrap}
-.app-shell main.container .duck-room-redesign .duck-lesson-stage-progress .duck-meter{flex:1;height:12px;border-radius:99px;background:#eadfce;overflow:hidden}
+.app-shell main.container .duck-room-redesign .duck-lesson-stage-progress .duck-meter{flex:1;height:12px;border-radius:99px;background:#e8d0d4;overflow:hidden}
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-progress .duck-meter i{display:block;height:100%;background:var(--lk-jade)}
-.app-shell main.container .duck-room-redesign .duck-room-subnav{display:flex;justify-content:center;gap:6px;align-self:center;max-width:100%;padding:5px;border:1px solid var(--lk-line);border-radius:99px;background:#f3e8da}
+.app-shell main.container .duck-room-redesign .duck-room-subnav{display:flex;justify-content:center;gap:6px;align-self:center;max-width:100%;padding:5px;border:1px solid var(--lk-line);border-radius:99px;background:#f1dcdf}
 .app-shell main.container .duck-room-redesign .duck-room-subnav button{border:0;border-radius:99px;padding:10px 22px;font-size:14px;color:var(--lk-ink)}
 .app-shell main.container .duck-room-redesign .duck-room-subnav button[aria-current=page]{background:var(--lk-wine);color:#fff}
 
 /* content panel */
-.app-shell main.container .duck-room-redesign .duck-lesson-stage-content{border-radius:24px;box-shadow:0 10px 30px rgba(71,11,31,.08)}
-.app-shell main.container .duck-room-redesign .duck-curriculum-source{border:0;border-left:5px solid var(--lk-gold);border-radius:12px;background:#fff3dc}
+.app-shell main.container .duck-room-redesign .duck-lesson-stage-content{border-radius:24px;box-shadow:0 10px 30px rgba(71,11,24,.08)}
+.app-shell main.container .duck-room-redesign .duck-curriculum-source{border:0;border-left:5px solid var(--lk-gold);border-radius:12px;background:#f8e3e6}
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-content>h2{font-size:28px;color:var(--lk-wine)}
 
 /* vocabulary cards, each word written on a 田字格 practice grid */
 .app-shell main.container .duck-room-vocabulary>.btn{min-height:56px;border-radius:99px;font-size:16px;box-shadow:0 4px 0 var(--lk-gold)}
 .app-shell main.container .duck-room-redesign .duck-room-vocabulary .duck-word-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;padding:0;max-height:none;overflow:visible;border:0;background:transparent}
-.app-shell main.container .duck-room-redesign .duck-room-vocabulary .duck-word-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"word sound" "mean mean" "state state";align-content:start;gap:12px;padding:20px;border:1.5px solid var(--lk-line);border-radius:20px;background:var(--lk-paper);box-shadow:0 6px 18px rgba(71,11,31,.06)}
+.app-shell main.container .duck-room-redesign .duck-room-vocabulary .duck-word-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"word sound" "mean mean" "state state";align-content:start;gap:12px;padding:20px;border:1.5px solid var(--lk-line);border-radius:20px;background:var(--lk-paper);box-shadow:0 6px 18px rgba(71,11,24,.06)}
 .app-shell main.container .duck-room-redesign .duck-room-vocabulary .duck-word-row:hover{border-color:var(--lk-wine)}
 .app-shell main.container .duck-room-redesign .duck-word-row>div:first-child{grid-area:word;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
 .app-shell main.container .duck-room-redesign .duck-word-row .word-char{
   display:inline-block;max-width:100%;font-family:var(--lk-hanzi);font-size:46px;line-height:1.35;color:var(--lk-ink);overflow-wrap:anywhere;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100H0Z' fill='none' stroke='%237b1732' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M50 0V100M0 50H100' fill='none' stroke='%237b1732' stroke-opacity='.22' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3C/svg%3E");background-size:1em 100%;background-repeat:repeat-x;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100H0Z' fill='none' stroke='%237b172d' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M50 0V100M0 50H100' fill='none' stroke='%237b172d' stroke-opacity='.22' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3C/svg%3E");background-size:1em 100%;background-repeat:repeat-x;
 }
 .app-shell main.container .duck-room-redesign .duck-word-row .word-pinyin{font-size:17px;font-weight:600;color:var(--lk-wine)}
 .app-shell main.container .duck-room-redesign .duck-word-row>div:nth-child(2){grid-area:mean;min-width:0}
 .app-shell main.container .duck-room-redesign .duck-word-row>div:nth-child(2)>strong{font-size:19px;color:var(--lk-ink)}
-.app-shell main.container .duck-room-redesign .duck-word-row .duck-v8-example{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f8efe2}
+.app-shell main.container .duck-room-redesign .duck-word-row .duck-v8-example{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f6e4e7}
 .app-shell main.container .duck-room-redesign .duck-word-row .duck-v8-example b{display:block;font-size:17px;line-height:1.6}
 .app-shell main.container .duck-room-redesign .duck-word-row>.btn{grid-area:sound;align-self:start;width:52px;height:52px;padding:0;border-radius:50%;background:var(--lk-wine)!important;border-color:var(--lk-wine);color:#fff!important}
 .app-shell main.container .duck-room-redesign .duck-word-row>.study-pill{grid-area:state;justify-self:start}
 
 /* practice activities and footer */
 .app-shell main.container .duck-room-redesign .duck-room-activity{border-width:1.5px;border-radius:20px;min-height:108px}
-.app-shell main.container .duck-room-redesign .duck-room-activity:hover{border-color:var(--lk-wine);box-shadow:0 10px 24px rgba(71,11,31,.12)}
+.app-shell main.container .duck-room-redesign .duck-room-activity:hover{border-color:var(--lk-wine);box-shadow:0 10px 24px rgba(71,11,24,.12)}
 .app-shell main.container .duck-room-redesign .duck-room-activity-icon{background:var(--lk-wine);color:#fff;border-radius:50%}
 .app-shell main.container .duck-room-redesign .duck-room-activity:nth-child(2n) .duck-room-activity-icon{background:var(--lk-gold);color:var(--lk-deep)}
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-footer .btn{min-height:52px;border-radius:99px}

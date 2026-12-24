@@ -1,0 +1,489 @@
+/* HSK Duck "movable type" look. Loaded last; restyles every screen from one set of tokens.
+   Idea: Chinese movable type. Characters sit on raised blocks, controls press down like keys.
+   Colors come from hsk-duck-logo.webp. The :is(#_,html) prefix only raises specificity above the older sheets. */
+:root{
+ --kc-lacquer:#6b1020;--kc-lacquer-deep:#4d0a16;--kc-ink:#1a0a0f;--kc-text:#2e141b;--kc-muted:#7a5560;
+ --kc-canvas:#fdf4f5;--kc-paper:#ffffff;--kc-blush:#f9dde0;--kc-clay:#e3b4bb;--kc-line:#f2d3d7;--kc-beak:#f0bbc0;--kc-rose:#a84456;--kc-jade:#1f7a5c;
+ --kc-display:"Dela Gothic One","Be Vietnam Pro",sans-serif;--kc-body:"Be Vietnam Pro","Noto Sans SC",system-ui,sans-serif;--kc-hanzi:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+ --kc-r:18px;--kc-ease:cubic-bezier(.2,.8,.2,1);
+}
+html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highlight-color:transparent}
+::selection{background:#6b1020;color:#fff}
+:is(#_,html) body{background:var(--kc-canvas);color:var(--kc-text);font-family:var(--kc-body);caret-color:var(--kc-lacquer)}
+:is(#_,html) .app-shell.duck-workspace{
+ --workspace-canvas:var(--kc-canvas);--workspace-surface:var(--kc-paper);--workspace-line:var(--kc-line);--workspace-ink:var(--kc-ink);--workspace-muted:var(--kc-muted);--workspace-wine:var(--kc-lacquer);--workspace-soft:var(--kc-blush);
+ --atelier-bg:var(--kc-canvas);--atelier-paper:var(--kc-paper);--atelier-ink:var(--kc-ink);--atelier-muted:var(--kc-muted);--atelier-line:var(--kc-line);--atelier-jade:var(--kc-lacquer);--atelier-jade-dark:var(--kc-lacquer-deep);--atelier-jade-pale:var(--kc-blush);
+ --rm-wine:var(--kc-lacquer);--rm-gold:var(--kc-rose);--rm-line:var(--kc-line);--rm-paper:var(--kc-paper);--rm-ink:var(--kc-ink);
+ background:var(--kc-canvas);color:var(--kc-text)}
+:is(#_,html) .app-shell .main{background:var(--kc-canvas)}
+:is(#_,html) .app-shell .container{max-width:1240px;padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px)}
+:is(#_,html) :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--kc-rose);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+:is(#_,html) :is([lang="zh-CN"],.word-char,.hanzi,.duck-focus-hanzi){font-family:var(--kc-hanzi)}
+:is(#_,html) main :is(h2,h3){color:var(--kc-ink);text-wrap:balance}
+:is(#_,html) main :is(.hint-text,.small-note,.page-head p,.duck-page-heading p){color:var(--kc-muted)}
+
+/* ---------- keys: every button ---------- */
+:is(#_,html) :is(.btn,.icon-btn,.answer,.duck-v730-level,.study-level-tab,.exam-level){-webkit-tap-highlight-color:transparent;transition:transform .12s var(--kc-ease),box-shadow .12s var(--kc-ease),background-color .16s,border-color .16s,color .16s}
+:is(#_,html) .btn{min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--kc-lacquer);background:var(--kc-lacquer);color:#fff6f7;font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;box-shadow:0 4px 0 #430812}
+:is(#_,html) .btn:hover:not(:disabled){background:#84172b;border-color:#84172b}
+:is(#_,html) .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #430812}
+:is(#_,html) .btn.sm{min-height:40px;padding:8px 14px;font-size:13px}
+:is(#_,html) .btn:is(.secondary,.outline){background:var(--kc-paper);border-color:var(--kc-clay);color:var(--kc-lacquer);box-shadow:0 4px 0 #efcfd4}
+:is(#_,html) .btn:is(.secondary,.outline):hover:not(:disabled){background:#fae9ec;border-color:var(--kc-lacquer)}
+:is(#_,html) .btn:is(.secondary,.outline):active:not(:disabled){box-shadow:0 1px 0 #efcfd4}
+:is(#_,html) .btn:disabled{opacity:1;background:#edd3d8;border-color:#edd3d8;color:#87646a;box-shadow:none;cursor:not-allowed}
+:is(#_,html) .icon-btn{border-radius:12px;min-width:44px;min-height:44px}
+
+/* ---------- surfaces ---------- */
+:is(#_,html) main .panel{background:var(--kc-paper);border:1px solid var(--kc-line);border-radius:var(--kc-r);box-shadow:none}
+:is(#_,html) main .field,:is(#_,html) dialog .field,:is(#_,html) main :is(select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])){background-color:#fff;border:1.5px solid var(--kc-clay);border-radius:12px;color:var(--kc-ink);min-height:46px;font-size:16px}
+:is(#_,html) main :is(.field,select,textarea,input):focus{border-color:var(--kc-lacquer);box-shadow:0 0 0 3px #6b102022}
+:is(#_,html) ::placeholder{color:#876067;opacity:1}
+:is(#_,html) :is(.study-pill,.pill){background:var(--kc-blush);color:var(--kc-lacquer-deep);border:0;border-radius:8px;font-weight:700;letter-spacing:0;text-transform:none}
+:is(#_,html) :is(.duck-caption,.exam-kicker,.eyebrow){letter-spacing:0;text-transform:none;font-weight:600;color:var(--kc-muted);font-size:13px}
+:is(#_,html) .duck-meter,:is(#_,html) .bar{height:10px;border-radius:99px;background:#edd1d5;overflow:hidden}
+:is(#_,html) .duck-meter i,:is(#_,html) .bar span{display:block;height:100%;border-radius:99px;background:var(--kc-rose)}
+:is(#_,html) .empty{color:var(--kc-muted)}
+
+/* page heading: each screen carries one block of type */
+:is(#_,html) main .duck-page-heading{position:relative;display:block;min-height:76px;padding:4px 0 4px 98px;margin:10px 0 28px;border:0}
+:is(#_,html) main .duck-page-heading::before{content:"学";position:absolute;left:0;top:2px;width:64px;height:64px;display:grid;place-items:center;border-radius:10px;font:900 38px/1 var(--kc-hanzi);color:#fff1f2;background:var(--kc-lacquer);
+ box-shadow:1px 1px 0 #430812,2px 2px 0 #430812,3px 3px 0 #430812,4px 4px 0 #430812,5px 5px 0 #430812,6px 6px 0 #430812,7px 7px 0 #430812,8px 8px 0 #430812,16px 20px 18px #4d0a1630;transform:perspective(400px) rotateX(8deg) rotateY(-10deg)}
+:is(#_,html) main .duck-page-heading h1{font-family:var(--kc-display);font-weight:400;font-size:clamp(27px,3.4vw,42px);line-height:1.2;letter-spacing:-.01em;color:var(--kc-ink);margin:0;text-wrap:balance}
+:is(#_,html) main .duck-page-heading p{margin:8px 0 0;font-size:15px;line-height:1.6;max-width:66ch}
+:is(#_,html) main .duck-page-heading p:empty{display:none}
+:is(#_,html) main[data-view=roadmap] .duck-page-heading::before{content:"路"}
+:is(#_,html) main[data-view=vocab] .duck-page-heading::before{content:"词"}
+:is(#_,html) main:is([data-view=discover],[data-view=word-set]) .duck-page-heading::before{content:"寻"}
+:is(#_,html) main[data-view=flashcards] .duck-page-heading::before{content:"记"}
+:is(#_,html) main[data-view=listening] .duck-page-heading::before{content:"听"}
+:is(#_,html) main:is([data-view=grammar],[data-view=grammar-quiz]) .duck-page-heading::before{content:"语"}
+:is(#_,html) main[data-view=exam] .duck-page-heading::before{content:"考"}
+:is(#_,html) main[data-view=games] .duck-page-heading::before{content:"玩"}
+:is(#_,html) main[data-view=leaderboard] .duck-page-heading::before{content:"榜"}
+:is(#_,html) main[data-view=progress] .duck-page-heading::before{content:"进"}
+:is(#_,html) main[data-view=account] .duck-page-heading::before{content:"我"}
+:is(#_,html) main[data-view=settings] .duck-page-heading::before{content:"设"}
+:is(#_,html) main:is([data-view=pro],[data-view=checkout],[data-view=payment-status]) .duck-page-heading::before{content:"升"}
+:is(#_,html) main[data-view=credits] .duck-page-heading::before{content:"权"}
+:is(#_,html) main .duck-section-title,:is(#_,html) main :is(.section-head,.duck-section-line,.exam-library-heading) h2{font-family:var(--kc-body);font-weight:800;font-size:21px;letter-spacing:-.015em;color:var(--kc-ink)}
+:is(#_,html) main .duck-section-title{margin:36px 0 16px}
+
+/* ---------- shell ---------- */
+:is(#_,html) .app-shell .sidebar{background:var(--kc-paper);border:0;border-right:1px solid var(--kc-line);box-shadow:none;color:var(--kc-text)}
+:is(#_,html) .app-shell .sidebar .brand{background:transparent;border:0;border-bottom:1px solid var(--kc-line);min-height:84px}
+:is(#_,html) .app-shell .sidebar .brand-logo{width:52px;height:52px;flex:0 0 52px;padding:3px;border:0;border-radius:14px;background:#fbe9eb}
+:is(#_,html) .app-shell .sidebar .brand b{font-family:var(--kc-display);font-weight:400;font-size:18px;letter-spacing:0;color:var(--kc-lacquer)}
+:is(#_,html) .app-shell .sidebar .brand small{color:var(--kc-muted);font-size:11px;font-weight:500;letter-spacing:0;line-height:1.35;text-transform:none}
+:is(#_,html) .app-shell .sidebar .nav{scrollbar-color:var(--kc-clay) transparent}
+:is(#_,html) .app-shell .sidebar .nav-label{color:var(--kc-muted);font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}
+:is(#_,html) .app-shell .sidebar .nav-item{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--kc-text);font-size:14px;font-weight:600;box-shadow:none;transition:background-color .16s,color .16s,transform .12s}
+:is(#_,html) .app-shell .sidebar .nav-item .icon{color:var(--kc-muted);opacity:1}
+:is(#_,html) .app-shell .sidebar .nav-item:hover:not(.active){background:var(--kc-canvas);color:var(--kc-lacquer)}
+:is(#_,html) .app-shell .sidebar .nav-item.active{background:var(--kc-blush);color:var(--kc-lacquer);box-shadow:none}
+:is(#_,html) .app-shell .sidebar .nav-item.active::before{display:none}
+:is(#_,html) .app-shell .sidebar .nav-item.active :is(.icon,small,b,span){color:var(--kc-lacquer)}
+:is(#_,html) .app-shell .duck-sidebar-bottom{background:transparent;border-top:1px solid var(--kc-line)}
+:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item:not(.active){background:var(--kc-canvas);border:0}
+:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item b{color:var(--kc-ink)}
+:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item small{color:var(--kc-muted)}
+:is(#_,html) .app-shell .sidebar .duck-nav-collapse{background:transparent;border:0;color:var(--kc-muted)}
+:is(#_,html) .app-shell .sidebar .duck-nav-collapse:hover{color:var(--kc-lacquer);background:var(--kc-canvas)}
+:is(#_,html) .app-shell .topbar{--topbar-ink:#2e141b;--topbar-border:#6b102040;--topbar-control:#ffffff;--topbar-hover:#f9dde0;--topbar-edge:#fdf4f5}
+:is(#_,html) .app-shell.duck-home .topbar:not([data-topbar-tone=dark]){--topbar-ink:#fff1f2;--topbar-border:#fff1f255;--topbar-control:#4d0a16;--topbar-hover:#84172b;--topbar-edge:#6b1020}
+:is(#_,html) .app-shell .topbar :is(.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu){min-height:44px;border-radius:12px;font-weight:600}
+:is(#_,html) .app-shell .topbar .topbar-pro{box-shadow:none}
+:is(#_,html) .app-shell .topbar .topbar-pro:active{transform:none}
+:is(#_,html) .app-shell .topbar .profile-avatar{background:var(--kc-beak);color:var(--kc-ink);border:0;font-weight:800}
+:is(#_,html) .duck-profile-menu{border:1px solid var(--kc-line);border-radius:16px;box-shadow:0 18px 44px #1a0a0f30;background:var(--kc-paper)}
+:is(#_,html) .duck-profile-menu button:hover{background:var(--kc-blush)}
+:is(#_,html) main .footer{margin-top:56px;border-top:1px solid var(--kc-line);color:var(--kc-muted)}
+:is(#_,html) main .footer .btn{background:transparent;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:4px;padding:8px}
+:is(#_,html) .mobilenav{background:#ffffff;border-top:1px solid var(--kc-line);box-shadow:0 -8px 24px #1a0a0f14}
+:is(#_,html) .mobilenav button{border-radius:14px;color:#7a5560;background:transparent}
+:is(#_,html) .mobilenav button.active{background:var(--kc-lacquer);color:#fff6f7}
+:is(#_,html) .mobilenav button.active :is(.icon,span){color:#fff6f7}
+
+/* ---------- home ---------- */
+:is(#_,html) .duck-home .duck-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"copy stage" "score score";align-items:center;gap:0 24px;width:auto;min-height:0;height:auto;padding:96px clamp(20px,3vw,40px) 26px;overflow:hidden;border-radius:0 0 28px 28px;
+ margin:-86px calc(-1*clamp(16px,3vw,40px)) 0;background:var(--kc-lacquer);color:#fff1f2}
+:is(#_,html) .duck-home .duck-hero::before,:is(#_,html) .duck-home .duck-hero::after{display:none}
+:is(#_,html) .duck-home .duck-hero-copy{grid-area:copy;position:relative;z-index:2;max-width:540px;padding:0}
+:is(#_,html) .duck-home .duck-hero h1{font-family:var(--kc-display);font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.16;letter-spacing:-.015em;color:#fff1f2;margin:0;text-wrap:balance}
+:is(#_,html) .duck-home .duck-hero-copy p{margin:20px 0 26px;font-size:17px;line-height:1.65;color:#f3ced4;max-width:44ch}
+:is(#_,html) .duck-home .duck-hero-copy p strong{color:#fff;font-weight:700;font-size:1.1em}
+:is(#_,html) .duck-home .welcome-actions{display:flex;flex-wrap:wrap;gap:12px}
+:is(#_,html) .duck-home .welcome-actions .btn{min-height:52px;padding:12px 24px;font-size:16px;border-radius:14px}
+:is(#_,html) .duck-home .welcome-actions .welcome-primary{background:var(--kc-beak);border-color:var(--kc-beak);color:var(--kc-ink);box-shadow:0 5px 0 #b9707b}
+:is(#_,html) .duck-home .welcome-actions .welcome-primary:hover{background:#db687b;border-color:#db687b}
+:is(#_,html) .duck-home .welcome-actions .welcome-primary:active{transform:translateY(4px);box-shadow:0 1px 0 #b9707b}
+:is(#_,html) .duck-home .welcome-actions .welcome-secondary{background:transparent;border:1.5px solid #fff1f280;color:#fff1f2;box-shadow:none}
+:is(#_,html) .duck-home .welcome-actions .welcome-secondary:hover{background:#ffffff1c;border-color:#fff1f2}
+:is(#_,html) .duck-home .duck-hero-achievement{grid-area:score;position:relative;z-index:2;display:flex;align-items:center;gap:18px;width:auto;max-width:none;margin:18px 0 0;padding:16px 0 0;border:0;border-top:1px solid #ffffff2b;border-radius:0;background:transparent;box-shadow:none}
+:is(#_,html) .duck-home .duck-hero-ring{width:74px;height:74px;flex:0 0 74px;background:conic-gradient(var(--kc-beak) var(--progress),#ffffff2e 0);box-shadow:none}
+:is(#_,html) .duck-home .duck-hero-ring::before,:is(#_,html) .duck-home .duck-hero-ring span{background:var(--kc-lacquer)}
+:is(#_,html) .duck-home .duck-hero-ring span{color:#fff1f2}
+:is(#_,html) .duck-home .duck-hero-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;color:#fff1f2}
+:is(#_,html) .duck-home .duck-hero-score strong{font-family:var(--kc-display);font-weight:400;font-size:24px;color:#fff1f2}
+:is(#_,html) .duck-home .duck-hero-score :is(small,.duck-streak){font-size:15px;color:#f3ced4;margin:0}
+
+/* the scene: a landscape from the logo with the lesson's characters set in type */
+.kc-stage{grid-area:stage;position:relative;height:clamp(300px,33vw,420px);perspective:1100px;--look-x:0deg;--look-y:-6deg}
+.kc-scene,.kc-blocks,.kc-cube,.kc-cube-body{position:absolute;transform-style:preserve-3d}
+.kc-scene{inset:0;transform:rotateX(var(--look-x)) rotateY(var(--look-y));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.kc-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.kc-disc{transform:translateZ(-70px)}.kc-branch{transform:translateZ(10px)}.kc-lantern{transform:translateZ(46px)}.kc-cloud{transform:translateZ(104px)}
+.kc-swing{transform-origin:446px 0;animation:kc-swing 5s ease-in-out infinite alternate}
+@keyframes kc-swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.kc-blocks{--s:clamp(76px,8.6vw,112px);left:50%;bottom:7%;width:0;height:var(--s)}
+.kc-cube{width:var(--s);height:var(--s);bottom:0}
+.kc-cube-1{left:calc(var(--s)*-1.72);transform:translateZ(60px) rotateX(-14deg) rotateY(24deg)}
+.kc-cube-2{left:calc(var(--s)*-.5);transform:translateZ(92px) rotateX(-14deg) rotateY(-14deg)}
+.kc-cube-3{left:calc(var(--s)*.72);transform:translateZ(50px) rotateX(-14deg) rotateY(-34deg)}
+.kc-cube-body{inset:0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.kc-cube:hover .kc-cube-body{transform:translateY(-14px) rotateY(18deg)}
+.kc-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:6px;font:900 calc(var(--s)*.64)/1 var(--kc-hanzi);backface-visibility:hidden}
+.kc-front{background:#fcf3f4;color:#6b1020;transform:translateZ(calc(var(--s)/2));box-shadow:inset 0 0 0 5px #fcf3f4,inset 0 0 0 7px #e3b4bb}
+.kc-right{background:#be858f;transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.kc-left{background:#ab727c;transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.kc-top{background:#edc9cf;transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.kc-cube-2 .kc-front{background:#f0bbc0;color:#1a0a0f;box-shadow:inset 0 0 0 5px #f0bbc0,inset 0 0 0 7px #9b253f}
+.kc-cube-2 .kc-right{background:#9b253f}.kc-cube-2 .kc-left{background:#ad2d49}.kc-cube-2 .kc-top{background:#e38b9a}
+.kc-arrive .kc-cube-body{animation:kc-set .75s cubic-bezier(.16,1,.3,1) both}
+.kc-arrive .kc-cube-2 .kc-cube-body{animation-delay:.14s}.kc-arrive .kc-cube-3 .kc-cube-body{animation-delay:.28s}
+@keyframes kc-set{from{transform:translateY(-190px) rotateX(70deg) rotateY(-50deg)}}
+
+:is(#_,html) .duck-home .duck-goals{margin:34px 0 0;padding:0;border:0;background:transparent;box-shadow:none}
+:is(#_,html) .duck-home .duck-goals-heading h2{font-family:var(--kc-body);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--kc-ink)}
+:is(#_,html) .duck-home .duck-goals-heading p{color:var(--kc-muted);font-size:15px}
+:is(#_,html) .duck-home .duck-goal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+:is(#_,html) main .duck-goal-card{display:flex;flex-direction:column;min-height:232px;padding:20px;border:1px solid var(--kc-line);border-radius:var(--kc-r);background:var(--kc-paper);box-shadow:none}
+:is(#_,html) main .duck-goal-card .duck-goal-icon{display:none}
+:is(#_,html) main .duck-goal-card .study-pill{padding:0;background:none;font-family:var(--kc-display);font-weight:400;font-size:25px;line-height:1.2;color:var(--kc-lacquer)}
+:is(#_,html) main .duck-goal-card h3{margin:14px 0 6px;font-size:17px;font-weight:800}
+:is(#_,html) main .duck-goal-card p{font-size:14px;line-height:1.6;color:var(--kc-muted)}
+:is(#_,html) main .duck-goal-bottom{margin-top:auto;padding-top:16px;border:0}
+:is(#_,html) main .duck-goal-bottom>span{font-size:13px;color:var(--kc-muted)}
+:is(#_,html) main .duck-goal-card.is-current{background:var(--kc-lacquer);border-color:var(--kc-lacquer)}
+:is(#_,html) main .duck-goal-card.is-current :is(h3,.study-pill){color:#fff1f2}
+:is(#_,html) main .duck-goal-card.is-current :is(p,.duck-goal-bottom>span){color:#e0b9c0}
+:is(#_,html) main .duck-goal-card.is-current .btn{background:var(--kc-beak);border-color:var(--kc-beak);color:var(--kc-ink);box-shadow:0 4px 0 #b9707b}
+:is(#_,html) main .duck-access-line{margin:20px 0;color:var(--kc-muted);font-size:14px}
+:is(#_,html) main .duck-access-line .icon{color:var(--kc-jade)}
+:is(#_,html) main .duck-review-panel{padding:26px 28px}
+:is(#_,html) main .duck-review-panel h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+:is(#_,html) main .duck-review-track{background:#f1d4d9;border:0;border-radius:8px}
+:is(#_,html) main .duck-review-track i{background:var(--kc-lacquer);border-radius:8px}
+:is(#_,html) main .duck-skill-card{min-height:84px;padding:16px;text-align:left}
+:is(#_,html) main :is(.duck-skill-icon,.duck-goal-icon,.duck-folder-symbol,.duck-track-symbol,.exam-paper-icon,.duck-summary-icon,.stat-icon,.duck-search-icon){background:var(--kc-blush);color:var(--kc-lacquer);border-radius:12px;border:0}
+:is(#_,html) main .duck-skill-card strong{font-size:16px;font-weight:800;color:var(--kc-ink)}
+:is(#_,html) main .duck-skill-card small{font-size:13px;color:var(--kc-muted)}
+:is(#_,html) main .home-task{border-radius:10px}
+:is(#_,html) main .home-task strong{color:var(--kc-ink);font-size:14px}
+:is(#_,html) main .home-task small{color:var(--kc-muted)}
+:is(#_,html) main .home-task:hover{background:#f8e3e6}
+:is(#_,html) main .task-check{border:2px solid var(--kc-clay);border-radius:7px;background:#fff}
+:is(#_,html) main .home-task.done .task-check{background:var(--kc-jade);border-color:var(--kc-jade);color:#fff}
+:is(#_,html) main .duck-mini-stats strong{font-family:var(--kc-display);font-weight:400;font-size:26px;color:var(--kc-lacquer)}
+:is(#_,html) main .duck-mini-stats small{color:var(--kc-muted);font-size:12px}
+
+/* raised cards: these lean toward the pointer */
+:is(#_,html) main :is(.duck-goal-card,.duck-pack-card,.duck-library-shortcut,.duck-track,.pro-plan){transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .25s var(--kc-ease),box-shadow .25s,border-color .2s}
+:is(#_,html) main :is(.skill,.duck-skill-card,.duck-pack-card,.duck-library-shortcut,.duck-track,.exam-card,.duck-grammar-card,.duck-summary-item,.duck-room-activity,.pro-plan){transition:transform .25s var(--kc-ease),box-shadow .25s,border-color .2s}
+@media (hover:hover){
+ :is(#_,html) main :is(.duck-goal-card,.duck-skill-card,.duck-pack-card,.duck-library-shortcut,.duck-track,.exam-card,.duck-grammar-card,.duck-summary-item,.duck-room-activity,.pro-plan):hover{border-color:#b47f88;box-shadow:0 16px 30px -12px #4d0a1638}
+}
+
+/* ---------- level keys (every screen) ---------- */
+:is(#_,html) main .duck-v730-levels,:is(#_,html) main .study-level-tabs,:is(#_,html) main .exam-levels{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:0 0 24px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+:is(#_,html) main :is(.duck-v730-levels .btn,.duck-v730-levels .duck-v730-level,.study-level-tab,.exam-levels .exam-level){width:100%;min-width:0;min-height:52px;margin:0;padding:8px 4px;border:1px solid var(--kc-clay);border-radius:12px;background:var(--kc-paper);color:var(--kc-text);font-size:15px;font-weight:800;white-space:nowrap;box-shadow:0 5px 0 #efcfd4}
+:is(#_,html) main :is(.duck-v730-levels .btn,.duck-v730-levels .duck-v730-level,.study-level-tab,.exam-levels .exam-level):hover{border-color:var(--kc-lacquer);color:var(--kc-lacquer)}
+:is(#_,html) main :is(.duck-v730-levels .btn[aria-pressed=true],.duck-v730-levels .duck-v730-level.is-active,.study-level-tab.is-current,.study-level-tab.active,.study-level-tab[aria-pressed=true],.exam-levels .exam-level.chosen){transform:translateY(4px);background:var(--kc-lacquer);border-color:var(--kc-lacquer);color:#fff6f7;box-shadow:0 1px 0 #430812}
+
+/* current-lesson strip */
+:is(#_,html) main .duck-current-lesson-banner{margin:6px 0 26px;padding:12px 14px 12px 20px;background:var(--kc-blush);border:0;border-radius:14px}
+:is(#_,html) main .duck-current-lesson-banner .duck-section-line{margin:0;align-items:center}
+:is(#_,html) main .duck-current-lesson-banner h2{font-size:16px;margin:2px 0 0}
+:is(#_,html) main .duck-current-lesson-banner :is(.hint-text){display:none}
+
+/* ---------- roadmap ---------- */
+
+/* ---------- lesson ---------- */
+:is(#_,html) main .duck-v730-breadcrumb span{color:var(--kc-muted);font-size:14px}
+:is(#_,html) main .duck-v730-chapter-head{position:relative;overflow:hidden;padding:34px clamp(22px,4vw,44px);border:0;border-radius:22px;background:var(--kc-lacquer)}
+:is(#_,html) main .duck-v730-chapter-head :is(p,.duck-caption){color:#f3ced4;font-size:16px}
+:is(#_,html) main .duck-v730-chapter-head h1{font-family:var(--kc-hanzi);font-weight:900;font-size:clamp(34px,6vw,64px);line-height:1.3;color:#fff1f2;margin:4px 0;letter-spacing:0;overflow-wrap:anywhere}
+:is(#_,html) main .duck-summary-top h2{font-size:24px;font-weight:800}
+:is(#_,html) main .duck-summary-item{min-height:88px;border:1px solid var(--kc-line);border-radius:16px;background:#fcf1f3}
+:is(#_,html) main .duck-summary-item strong{font-size:17px;font-weight:800;color:var(--kc-ink)}
+:is(#_,html) main .duck-summary-item small{font-size:13px;color:var(--kc-muted)}
+:is(#_,html) main .duck-room-redesign{--lk-wine:var(--kc-lacquer);--lk-deep:var(--kc-ink);--lk-gold:var(--kc-beak);--lk-line:var(--kc-line);--lk-paper:var(--kc-paper);--lk-ink:var(--kc-ink)}
+:is(#_,html) main .duck-room-redesign .duck-lesson-heading{background:var(--kc-lacquer)!important;box-shadow:none!important;border-radius:22px!important}
+:is(#_,html) main .duck-room-redesign .duck-lesson-heading::after{color:#fff1f2;opacity:.13;font-weight:900}
+:is(#_,html) main .duck-room-redesign .duck-focus-title strong{font-family:"Be Vietnam Pro",var(--kc-hanzi);font-weight:900}
+:is(#_,html) main .duck-room-redesign .duck-focus-title small{border-radius:8px;background:var(--kc-beak);color:var(--kc-ink)!important}
+:is(#_,html) main .duck-room-redesign .duck-focus-exit{border-radius:12px;box-shadow:none}
+:is(#_,html) main .duck-room-redesign .duck-main-study-tabs .btn{border:1px solid var(--kc-clay);border-radius:14px;box-shadow:0 5px 0 #efcfd4}
+:is(#_,html) main .duck-room-redesign .duck-main-study-tabs .btn.is-current{transform:translateY(4px);box-shadow:0 1px 0 #430812}
+:is(#_,html) main .duck-room-redesign .duck-room-subnav{border-radius:14px;background:var(--kc-blush);border:0}
+:is(#_,html) main .duck-room-redesign .duck-room-subnav button{border-radius:10px;min-height:44px;font-weight:700}
+:is(#_,html) main .duck-room-redesign .duck-lesson-stage-content{border-radius:22px;box-shadow:none}
+:is(#_,html) main .duck-room-redesign .duck-curriculum-source{border:0;background:var(--kc-blush)}
+:is(#_,html) main .duck-room-redesign .duck-lesson-stage-content>h2{color:var(--kc-ink);font-weight:800}
+:is(#_,html) main .duck-room-redesign .duck-lesson-stage-footer .btn,:is(#_,html) main .duck-room-vocabulary>.btn{border-radius:14px;box-shadow:0 5px 0 #430812}
+:is(#_,html) main .duck-room-redesign .duck-lesson-stage-footer .btn.secondary{box-shadow:0 5px 0 #efcfd4}
+:is(#_,html) main .duck-room-redesign .duck-room-vocabulary .duck-word-row{border:1px solid var(--kc-line);border-radius:18px;box-shadow:none}
+:is(#_,html) main .duck-room-redesign .duck-word-row .duck-v8-example{background:#f8e3e6}
+:is(#_,html) main .duck-room-redesign .duck-word-row>.btn{border-radius:14px;box-shadow:0 4px 0 #430812}
+:is(#_,html) main .duck-room-redesign .duck-room-activity{border:1px solid var(--kc-line);background:#fcf1f3}
+:is(#_,html) main .duck-room-redesign .duck-room-activity-icon{border-radius:12px}
+
+/* ---------- vocabulary, discover ---------- */
+:is(#_,html) main .duck-library-stats strong,:is(#_,html) main .exam-library-stats strong,:is(#_,html) main .report-grid .big{font-family:var(--kc-display);font-weight:400;letter-spacing:-.01em;color:var(--kc-lacquer)}
+:is(#_,html) main .duck-library-shortcut strong{font-size:18px;font-weight:800;color:var(--kc-ink)}
+:is(#_,html) main .duck-library-shortcut small{color:var(--kc-muted);font-size:14px}
+:is(#_,html) main .duck-vocab-list{gap:0;border:1px solid var(--kc-line);border-radius:var(--kc-r);background:var(--kc-paper);overflow:hidden}
+:is(#_,html) main .duck-vocab-row{border:0;border-radius:0;background:transparent}
+:is(#_,html) main .duck-vocab-row+.duck-vocab-row{border-top:1px solid var(--kc-line)}
+:is(#_,html) main .duck-vocab-row:hover{background:#fbecef}
+:is(#_,html) main .duck-vocab-row .word-char{font-size:32px;font-weight:700;color:var(--kc-ink)}
+:is(#_,html) main .duck-vocab-row .word-pinyin{font-size:15px;color:var(--kc-lacquer)}
+:is(#_,html) main .duck-vocab-row .word-mean{font-size:16px;color:var(--kc-ink)}
+:is(#_,html) main .duck-vocab-row small{font-size:13px;color:var(--kc-muted)}
+:is(#_,html) main .icon-btn{background:var(--kc-paper);border:1px solid var(--kc-clay);color:var(--kc-lacquer)}
+:is(#_,html) main .icon-btn:hover{background:var(--kc-blush)}
+:is(#_,html) main .icon-btn[aria-pressed=true]{background:var(--kc-beak);border-color:var(--kc-beak);color:var(--kc-ink)}
+:is(#_,html) main .duck-pack-card{display:flex;flex-direction:column;padding:20px}
+:is(#_,html) main .duck-pack-card h3{font-size:18px;font-weight:800;line-height:1.4}
+:is(#_,html) main .duck-pack-card p{font-size:14px;color:var(--kc-muted)}
+:is(#_,html) main .duck-pack-card .duck-pack-actions{margin-top:auto;padding-top:16px}
+:is(#_,html) main .duck-pack-preview{gap:8px}
+:is(#_,html) main .duck-pack-preview span{padding:6px 11px;border:1px solid var(--kc-clay);border-radius:8px;background:#fcf3f4;color:var(--kc-lacquer);font-weight:700;font-size:20px;box-shadow:0 3px 0 #efcfd4}
+:is(#_,html) main .duck-pack-meta{color:var(--kc-muted);font-size:13px}
+
+/* ---------- flashcard ---------- */
+:is(#_,html) main .flash-central{border-radius:26px}
+:is(#_,html) main .flash-v714-front,:is(#_,html) main .hsk-v39-card .flash-v714-front{background:var(--kc-lacquer)!important;background-image:none!important}
+:is(#_,html) main .flash-v714-face{border-radius:26px;border:0}
+:is(#_,html) main .flash-v714-front::before{content:"";position:absolute;left:50%;top:50%;width:min(330px,64%);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #fff1f22e;border-radius:12px;pointer-events:none;background:linear-gradient(#fff1f226 0 0) center/100% 2px no-repeat,linear-gradient(#fff1f226 0 0) center/2px 100% no-repeat}
+:is(#_,html) main .flash-v714-front :is(.duck-focus-hanzi,.hanzi){font-family:var(--kc-hanzi);font-weight:900;color:#fff1f2;position:relative}
+:is(#_,html) main .flash-layout:not(.hsk-v39-host)>.flash-central{filter:drop-shadow(0 8px 0 #430812) drop-shadow(0 26px 26px #4d0a1630)}
+:is(#_,html) main .flash-swipe-help{color:var(--kc-muted);font-size:13px}
+:is(#_,html) main .duck-focus-ratings .btn{min-height:56px;border-radius:14px;font-size:16px}
+:is(#_,html) main .flash-swipe-actions{margin-top:26px}
+
+/* ---------- listening ---------- */
+:is(#_,html) main .duck-listen-player{background:var(--kc-lacquer);border:0;border-radius:18px}
+:is(#_,html) main .duck-listen-player :is(strong,p,label,.hint-text){color:#f7dee2}
+:is(#_,html) main .duck-listen-player .duck-listen-play{border-radius:16px;background:var(--kc-beak);border-color:var(--kc-beak);color:var(--kc-ink);box-shadow:0 5px 0 #b9707b}
+:is(#_,html) main .duck-listen-player .duck-listen-play:active{box-shadow:0 1px 0 #b9707b}
+:is(#_,html) main .duck-v730-step{border-radius:12px}
+:is(#_,html) main .duck-v730-step.is-active{background:var(--kc-blush)}
+:is(#_,html) main .duck-v730-step strong{font-size:16px;color:var(--kc-ink)}
+:is(#_,html) main .duck-v730-step small{color:var(--kc-muted)}
+:is(#_,html) main .duck-v730-step-num{border-radius:9px;background:var(--kc-blush);color:var(--kc-lacquer);font-weight:800}
+:is(#_,html) main .duck-v730-step.is-active .duck-v730-step-num{background:var(--kc-lacquer);color:#fff}
+
+/* ---------- grammar ---------- */
+:is(#_,html) main .duck-grammar-summary h2{font-family:var(--kc-display);font-weight:400;font-size:36px;color:var(--kc-lacquer)}
+:is(#_,html) main .duck-grammar-card{display:flex;flex-direction:column;padding:20px}
+:is(#_,html) main .duck-grammar-card h2{font-family:var(--kc-hanzi);font-weight:900;font-size:28px;color:var(--kc-lacquer)}
+:is(#_,html) main .duck-grammar-card p{color:var(--kc-text);font-size:15px;line-height:1.6}
+:is(#_,html) main .duck-grammar-card-actions{margin-top:auto;padding-top:14px}
+:is(#_,html) main .duck-grammar-detail>h2{font-family:var(--kc-hanzi);font-weight:900;font-size:clamp(38px,6vw,60px);color:var(--kc-lacquer)}
+:is(#_,html) main .duck-grammar-example{background:#f8e3e6;border:0;border-radius:14px}
+:is(#_,html) main .duck-grammar-example strong{font-size:21px;color:var(--kc-ink)}
+:is(#_,html) main .duck-grammar-example-no{border-radius:9px;background:var(--kc-paper);color:var(--kc-lacquer)}
+:is(#_,html) main :is(.answer,.exam-native-option){min-height:54px;border:1.5px solid var(--kc-clay);border-radius:14px;background:var(--kc-paper);color:var(--kc-ink);font-size:15px;box-shadow:0 4px 0 #efcfd4}
+:is(#_,html) main :is(.answer,.exam-native-option):hover:not(:disabled){border-color:var(--kc-lacquer);background:#fbecef}
+:is(#_,html) main :is(.answer,.exam-native-option):active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #efcfd4}
+:is(#_,html) main :is(.answer,.exam-native-option).selected{background:var(--kc-lacquer);border-color:var(--kc-lacquer);color:#fff6f7;box-shadow:0 1px 0 #430812;transform:translateY(3px)}
+:is(#_,html) main :is(.answer,.exam-native-option).correct{background:#e3f1e9;border-color:var(--kc-jade);color:#12503b;box-shadow:0 4px 0 #a9d5b8}
+:is(#_,html) main :is(.answer,.exam-native-option).wrong{background:#f9e4e8;border-color:#b82a49;color:#8a1831;box-shadow:0 4px 0 #f0b4be}
+
+/* ---------- exams ---------- */
+:is(#_,html) main .hskk-kind-tabs a{border:1px solid var(--kc-clay);border-radius:16px;background:var(--kc-paper);box-shadow:0 5px 0 #efcfd4;transition:transform .12s,box-shadow .12s}
+:is(#_,html) main .hskk-kind-tabs a.selected{transform:translateY(4px);border-color:var(--kc-lacquer);background:var(--kc-lacquer);box-shadow:0 1px 0 #430812}
+:is(#_,html) main .hskk-kind-tabs a.selected :is(b,span,small){color:#fff6f7}
+:is(#_,html) main .exam-library-intro{border:0;border-radius:22px;background:var(--kc-lacquer)}
+:is(#_,html) main .exam-library-intro :is(h2){font-family:var(--kc-display);font-weight:400;color:#fff1f2;letter-spacing:0}
+:is(#_,html) main .exam-library-intro :is(p,.exam-kicker){color:#e0b9c0}
+:is(#_,html) main .exam-library-stats{border:0;border-radius:16px;background:#ffffff12}
+:is(#_,html) main .exam-library-stats>div+div{border-color:#ffffff22}
+:is(#_,html) main .exam-library-stats strong{color:var(--kc-beak)}
+:is(#_,html) main .exam-library-stats small{color:#e0b9c0;font-size:13px}
+:is(#_,html) main .exam-card{border-radius:var(--kc-r)}
+:is(#_,html) main .exam-card h2{font-family:var(--kc-display);font-weight:400;font-size:24px;color:var(--kc-ink)}
+:is(#_,html) main .exam-card .exam-card-top:has(.exam-paper-icon:only-child){display:none}
+:is(#_,html) main .exam-card-history{color:var(--kc-muted)}
+:is(#_,html) main .exam-number{border:1px solid var(--kc-clay);border-radius:10px;background:var(--kc-paper);color:var(--kc-text);font-weight:700}
+:is(#_,html) main .exam-number:is(.current,[aria-current=true]){background:var(--kc-lacquer);border-color:var(--kc-lacquer);color:#fff}
+:is(#_,html) main :is(.duck-pdf-reader,.duck-pdf-header,.duck-pdf-toolbar){border-color:var(--kc-line)}
+:is(#_,html) main .exam-native-audio,:is(#_,html) main .exam-native-room>*{border-color:var(--kc-line)}
+:is(#_,html) .duck-exam-setup,:is(#_,html) .duck-global-search{border:0;border-radius:24px;background:var(--kc-paper);box-shadow:0 40px 90px #1a0a0f66;color:var(--kc-text)}
+:is(#_,html) dialog::backdrop{background:#1a0a0fb8}
+:is(#_,html) .duck-exam-time-choice{border:1.5px solid var(--kc-line);border-radius:14px;background:var(--kc-paper)}
+:is(#_,html) .duck-exam-time-choice:has(input:checked){border-color:var(--kc-lacquer);background:var(--kc-blush)}
+:is(#_,html) .duck-exam-setup-note{border:0;border-radius:14px;background:#f8e3e6}
+:is(#_,html) .duck-search-result{border-radius:12px}
+:is(#_,html) .duck-search-result:hover{background:var(--kc-blush)}
+:is(#_,html) .duck-search-icon{background:var(--kc-blush);color:var(--kc-lacquer);border-radius:10px}
+:is(#_,html) input:is([type=radio],[type=checkbox],[type=range]){accent-color:var(--kc-lacquer)}
+
+/* ---------- game: tiles flip like turned type ---------- */
+:is(#_,html) main .game-grid{perspective:1200px}
+:is(#_,html) main .match-card{border:1px solid var(--kc-clay);border-radius:14px;background:var(--kc-paper);color:var(--kc-ink);font-family:var(--kc-hanzi),var(--kc-body);font-size:19px;font-weight:700;box-shadow:0 6px 0 #efcfd4;transition:transform .35s var(--kc-ease),box-shadow .2s,background-color .2s,color .2s}
+:is(#_,html) main .match-card:hover:not(:disabled){border-color:var(--kc-lacquer);transform:translateY(-3px);box-shadow:0 9px 0 #efcfd4}
+:is(#_,html) main .match-card.selected{background:var(--kc-beak);border-color:var(--kc-beak);color:var(--kc-ink);transform:translateY(4px) rotateX(-10deg);box-shadow:0 2px 0 #b9707b}
+:is(#_,html) main .match-card.matched{opacity:1;background:#e3f1e9;border-color:#a9d5b8;color:#12503b;transform:rotateX(360deg);box-shadow:none}
+
+/* ---------- progress, rank, account, settings, premium ---------- */
+:is(#_,html) main .report-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--kc-line);border-radius:var(--kc-r);background:var(--kc-paper);overflow:hidden}
+:is(#_,html) main .report-grid .panel{padding:22px 18px;border:0;border-radius:0;background:transparent;min-width:0}
+:is(#_,html) main .report-grid .panel+.panel{border-left:1px solid var(--kc-line)}
+:is(#_,html) main .report-grid .panel small{display:block;color:var(--kc-muted);font-size:13px;line-height:1.4;min-height:2.8em}
+:is(#_,html) main .report-grid .big{font-size:27px;line-height:1.25}
+:is(#_,html) main .section-head .lead>.icon{width:44px;height:44px;padding:11px;border-radius:12px;background:var(--kc-blush);color:var(--kc-lacquer);flex:none}
+:is(#_,html) main .notice{border:0;border-radius:16px;background:var(--kc-blush);color:var(--kc-text)}
+:is(#_,html) main .pro-hero{border:0;border-radius:22px;background:var(--kc-lacquer)}
+:is(#_,html) main .pro-hero h2{font-family:var(--kc-display);font-weight:400;color:#fff1f2;font-size:clamp(26px,3.4vw,40px);line-height:1.25}
+:is(#_,html) main .pro-hero p{color:#f3ced4;font-size:16px}
+:is(#_,html) main .pro-hero .pro-panda{background:#fbe9eb;border-radius:24px;padding:10px}
+:is(#_,html) main .pro-plan{border-radius:20px}
+:is(#_,html) main .pro-plan h3{font-size:18px;font-weight:800}
+:is(#_,html) main .pro-plan .pro-price{font-family:var(--kc-display);font-weight:400;color:var(--kc-lacquer);font-size:30px;letter-spacing:0}
+:is(#_,html) main .pro-plan :is(p,.pro-checks){color:var(--kc-text);font-size:14px}
+:is(#_,html) main .pro-plan .pill{align-self:flex-start;width:auto}
+:is(#_,html) main .pro-plan.best{background:var(--kc-lacquer);border-color:var(--kc-lacquer)}
+:is(#_,html) main .pro-plan.best :is(h3,.pro-price){color:#fff1f2}
+:is(#_,html) main .pro-plan.best :is(p,.pro-checks){color:#edc9cf}
+:is(#_,html) main .pro-plan.best .btn{background:var(--kc-beak);border-color:var(--kc-beak);color:var(--kc-ink);box-shadow:0 4px 0 #b9707b}
+:is(#_,html) main .duck-rank-row.is-me{background:var(--kc-blush)}
+:is(#_,html) main .duck-rank-number.is-top{background:var(--kc-beak);color:var(--kc-ink);border-radius:9px}
+
+/* ---------- tablet, phone ---------- */
+@media (max-width:1100px){
+ :is(#_,html) .duck-home .duck-goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#_,html) main .report-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ :is(#_,html) main .report-grid .panel:nth-child(4){border-left:0}
+ :is(#_,html) main .report-grid .panel:nth-child(n+4){border-top:1px solid var(--kc-line)}
+}
+@media (max-width:760px){
+ :is(#_,html) main :is(.duck-v730-levels,.study-level-tabs,.exam-levels){grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+ :is(#_,html) main .duck-page-heading{min-height:58px;padding-left:72px;margin:4px 0 22px}
+ :is(#_,html) main .duck-page-heading::before{width:48px;height:48px;font-size:28px;box-shadow:1px 1px 0 #430812,2px 2px 0 #430812,3px 3px 0 #430812,4px 4px 0 #430812,5px 5px 0 #430812,6px 6px 0 #430812}
+ :is(#_,html) .duck-home .duck-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "stage" "score";padding:84px 18px 20px;margin-top:-76px;border-radius:0 0 24px 24px}
+ .kc-stage{height:290px;margin-top:6px}
+ .kc-blocks{--s:84px}
+ :is(#_,html) .duck-home .welcome-actions .btn{flex:1 1 auto}
+ :is(#_,html) .duck-home .duck-goal-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ :is(#_,html) main .duck-goal-card{min-height:0}
+ :is(#_,html) main .report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#_,html) main .report-grid .panel{border-left:0}
+ :is(#_,html) main .report-grid .panel:nth-child(even){border-left:1px solid var(--kc-line)}
+ :is(#_,html) main .report-grid .panel:nth-child(n+3){border-top:1px solid var(--kc-line)}
+ :is(#_,html) main .match-card{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ .kc-swing,.kc-arrive .kc-cube-body{animation:none}
+ .kc-scene,.kc-cube-body,:is(#_,html) main *,:is(#_,html) .btn{transition-duration:.01ms!important}
+}
+
+/* ---------- details found while checking each screen ---------- */
+:is(#_,html) main :is(h1,h2,h3)[lang="zh-CN"],:is(#_,html) main :is(.word-char,.duck-focus-hanzi,.duck-focus-answer-word,.hanzi,.duck-pack-preview span){font-family:var(--kc-hanzi)!important}
+:is(#_,html) .app-shell .topbar .top-actions .topbar-pro:not(:hover){background:transparent;border:1px solid var(--topbar-border);color:var(--topbar-ink)}
+:is(#_,html) .app-shell .topbar[data-topbar-scrolled] .top-actions .topbar-pro:not(:hover){background:var(--topbar-control)}
+:is(#_,html) .app-shell .sidebar .brand{padding:16px 14px}
+:is(#_,html) .app-shell .sidebar .nav{padding:16px 12px;gap:4px}
+:is(#_,html) main .duck-daily .duck-section-line{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}
+:is(#_,html) main .duck-daily .duck-section-line h2{font-size:19px}
+:is(#_,html) main .duck-daily .duck-section-line>:last-child{flex:none;width:auto}
+:is(#_,html) main .duck-pack-card .duck-folder-symbol{display:none}
+:is(#_,html) main :is(.exam-card .exam-open-setup,.duck-vocab-row .btn){background:var(--kc-paper);border-color:var(--kc-clay);color:var(--kc-lacquer);box-shadow:0 4px 0 #efcfd4}
+:is(#_,html) main :is(.exam-card .exam-open-setup,.duck-vocab-row .btn):hover{background:var(--kc-lacquer);border-color:var(--kc-lacquer);color:#fff6f7;box-shadow:0 4px 0 #430812}
+:is(#_,html) main .match-card{font-family:"Be Vietnam Pro",var(--kc-hanzi)}
+:is(#_,html) main .pro-plan .pro-price{font-size:clamp(22px,2vw,27px);white-space:nowrap}
+:is(#_,html) main .study-level-tabs>*{grid-column:auto}
+/* the word stands alone on the card, no frame */
+:is(#_,html) main .flash-v714-front::before{display:none}
+:is(#_,html) main .flash-v714-front .duck-focus-hanzi{display:inline-block;max-width:100%;margin:0 0 14px;font-size:clamp(64px,min(17vw,24cqw),168px)!important;line-height:1.3!important;letter-spacing:0!important;font-weight:900!important;overflow-wrap:anywhere;background:none!important;border:0!important;outline:0;box-shadow:none!important}
+@media (hover:none){:is(#_,html) main .flash-swipe-help{display:none}}
+@media (max-width:760px){
+ :is(#_,html) main .duck-discover-summary{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+ :is(#_,html) main .duck-library-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}
+ :is(#_,html) main .duck-library-stats>div{min-width:0;padding:0;border:0}
+ :is(#_,html) main .duck-library-stats strong{font-size:24px}
+ :is(#_,html) main .duck-library-intro .duck-pack-actions{margin-bottom:22px}
+ :is(#_,html) main .duck-current-lesson-banner .duck-section-line{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:12px}
+ :is(#_,html) main .duck-current-lesson-banner .duck-pack-actions{width:auto;flex:none}
+}
+
+/* ---------- second pass ---------- */
+:is(#_,html) .boot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100vh;height:100dvh;background:var(--kc-canvas);color:var(--kc-lacquer);font-family:var(--kc-body);font-size:16px;font-weight:700}
+:is(#_,html) .boot img{width:96px;height:96px;object-fit:contain}
+:is(#_,html) .kc-emblem{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 22px;border-radius:16px;background:var(--kc-lacquer);color:#fff1f2;transform:perspective(300px) rotateX(10deg) rotateY(-14deg);box-shadow:1px 1px 0 #430812,2px 2px 0 #430812,3px 3px 0 #430812,4px 4px 0 #430812,5px 5px 0 #430812,6px 6px 0 #430812}
+:is(#_,html) .kc-emblem .icon{width:30px;height:30px}
+:is(#_,html) main :is(.duck-room-redesign,.duck-flash-room,.duck-lesson-stage,.duck-focus-session){background:transparent}
+:is(#_,html) .app-shell:has(.duck-room-redesign),:is(#_,html) .app-shell:has(.duck-room-redesign) :is(.main,main){background:var(--kc-canvas)}
+:is(#_,html) main .duck-focus-exit,:is(#_,html) :is(.duck-exam-setup-close,.duck-global-search .icon-btn){display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;font-size:26px;font-weight:500;line-height:1}
+:is(#_,html) :is(.duck-exam-setup-close,.duck-global-search .icon-btn){border:0;border-radius:12px;background:var(--kc-blush);color:var(--kc-lacquer);cursor:pointer}
+:is(#_,html) main .hsk-ai-question-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:10px 8px}
+:is(#_,html) main .hsk-ai-question-grid .btn{padding:0;min-width:0;min-height:44px;font-size:15px;font-variant-numeric:tabular-nums}
+:is(#_,html) main .hsk-ai-panel>.btn{margin:8px 10px 8px 0}
+:is(#_,html) main .hskk-exam-levels{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#_,html) main .duck-focus-ratings .flash-again:not(:hover){background:var(--kc-paper);border-color:var(--kc-clay);color:var(--kc-lacquer);box-shadow:0 4px 0 #efcfd4}
+:is(#_,html) main :is(.flash-v714-back .meaning,.flash-central .meaning){font-family:var(--kc-body)!important}
+:is(#_,html) main [lang="zh-CN"]{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}
+:is(#_,html) main .study-level-summary{border-radius:20px;margin-bottom:20px}
+:is(#_,html) main .pay-warning{border:0;border-radius:16px;background:#f8e3e6;color:var(--kc-text)}
+:is(#_,html) main .pay-feature{margin:20px 0 0;line-height:2;font-size:15px}
+:is(#_,html) main .pay-order>.kc-emblem{margin-top:6px}
+:is(#_,html) main :is(.duck-caption,.exam-kicker,.nav-label,.exam-native-label,.duck-focus-face-label){text-transform:none;letter-spacing:0}
+:is(#_,html) main .duck-track-grid{margin:22px 0}
+:is(#_,html) main .kc-back{margin-bottom:4px}
+:is(#_,html) main :is(.duck-focus-example-shell,.duck-lesson-placeholder,.duck-lesson-question){background:#f8e3e6}
+:is(#_,html) main :is(.duck-focus-face-label,.duck-focus-pos,.duck-apply-status,.duck-apply-count,.duck-focus-example-shell small,.duck-roadmap-grammar small),:is(#_,html) .topbar .topbar-location-label,:is(#_,html) main kbd{font-size:12px}
+:is(#_,html) main .duck-focus-exit,:is(#_,html) :is(.duck-exam-setup-close,.duck-global-search .icon-btn){font-size:32px!important;font-family:Arial,sans-serif}
+:is(#_,html) main .pro-plan .btn .icon{display:none}
+:is(#_,html) main .pro-plan .btn{white-space:nowrap}
+:is(#_,html) main .settings-section{max-width:none;margin-inline:0}
+:is(#_,html) main .btn.orange:not(:hover){background:var(--kc-paper);border-color:#c98691;color:#9c2740;box-shadow:0 4px 0 #e9c9ce}
+:is(#_,html) main[data-view=credits] .panel a{color:var(--kc-lacquer);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+:is(#_,html) main .duck-roadmap-row .btn:not(:hover){background:var(--kc-paper);border-color:var(--kc-clay);color:var(--kc-lacquer);box-shadow:0 4px 0 #efcfd4}
+:is(#_,html) main .duck-roadmap-row .study-step-top .study-pill:not(.completed):nth-child(2){display:none}
+:is(#_,html) main[data-view=account] .panel-pad{margin-inline:0!important;max-width:760px!important}
+:is(#_,html) main :is(.duck-v730-levels,.study-level-tabs,.exam-levels)>*{grid-column:auto;padding-inline:4px!important}
+:is(#_,html) main :is(.duck-roadmap-grammar-point-head .duck-caption,.duck-v8-quiz .duck-caption,.duck-caption,small,span){text-transform:none}
+:is(#_,html) main .duck-roadmap-grammar-point h3{font-size:25px;color:var(--kc-lacquer)}
+:is(#_,html) .topbar .top-profile{width:auto!important;min-width:44px!important;height:44px!important;min-height:44px!important}
+:is(#_,html) .topbar .top-profile{display:inline-flex;align-items:center;justify-content:center}
+:is(#_,html) main .duck-focus-sound{min-width:44px;min-height:44px}
+@media (max-width:760px){
+ :is(#_,html) main .hskk-exam-levels>*{justify-content:center;text-align:center;white-space:normal!important;font-size:14px!important;line-height:1.3}
+ :is(#_,html) .topbar .top-actions :is(.icon-btn,.btn){flex:none;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important}
+ :is(#_,html) main .duck-room-redesign .duck-lesson-heading{flex-wrap:wrap}
+ :is(#_,html) main .duck-room-redesign .duck-focus-title{flex:1 1 0;min-width:180px}
+ :is(#_,html) main .duck-room-redesign .duck-lesson-heading>:nth-child(n+3){flex:1 0 100%;justify-content:flex-start}
+}
+@media (max-width:360px){:is(#_,html) main :is(.duck-v730-levels,.study-level-tabs,.exam-levels)>*{font-size:12.5px!important;padding-inline:0!important}}
+/* The bar stays see-through by design, so its page name steps aside once content scrolls under it. */
+:is(#_,html) .app-shell .topbar .topbar-location{transition:opacity .18s}
+:is(#_,html) .app-shell .topbar[data-topbar-scrolled] .topbar-location{opacity:0;visibility:hidden}
+
+/* ---------- roadmap: styles-hsk-roadmap-path-v1.css owns the layout, this only sets its colours ---------- */
+:is(#_,html) main .duck-v730-roadmap{--rm-wine:var(--kc-lacquer);--rm-deep:var(--kc-lacquer);--rm-gold:var(--kc-rose);--rm-paper:var(--kc-paper);--rm-ink:var(--kc-ink);--rm-line:var(--kc-line)}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro h2 span{display:none}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-resume{background:var(--kc-beak)!important}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro .duck-meter i{background:var(--kc-beak)}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-row.is-current{border:1.5px solid var(--kc-rose);background:var(--kc-blush)!important}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-segments i:not(.done){background:var(--kc-clay)}
+:is(#_,html) main .btn{border-radius:99px}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-row>.btn{box-shadow:none}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro :is(h2,p,small,.duck-caption){color:#fff1f2!important;opacity:1}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro h2{font-family:var(--kc-display);font-weight:400}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-resume :is(h3,p,.duck-caption){color:var(--kc-ink)!important;opacity:1}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro .duck-meter{background:#ffffff26}
+:is(#_,html) main .duck-room-redesign .duck-word-row .word-char{background-image:none!important}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-list>h3{color:#fff6f7!important}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-overview{background:var(--kc-beak)!important}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro{background:var(--kc-lacquer)}

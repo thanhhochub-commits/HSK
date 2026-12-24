@@ -686,7 +686,7 @@ function activeQuestion(code,n){
  if(!Number.isInteger(n)||n<1||n>b.parts.reduce((a,v)=>a+v,0))return null;
  const part=n<=b.parts[0]?"Nghe":n<=b.parts[0]+b.parts[1]?"Đọc":"Viết";
  const grouped=code==="H51113"||b.level===3&&n<=10||b.level===6&&n>=71&&n<=80;
- return {prompt:[],choices:[],mapped:true,part,instruction:part==="Viết"?"Đọc yêu cầu và nhập bài viết của bạn.":part==="Nghe"?"Nghe audio của đúng mã đề rồi chọn đáp án.":"Đọc nội dung và chọn đáp án tương ứng.",note:grouped?"Một số câu dùng chung hình ảnh, đoạn văn hoặc nhóm trang. Làm theo số câu đang chọn.":""};
+ return {prompt:[],choices:[],mapped:true,part,instruction:part==="Viết"?"Đọc yêu cầu và nhập bài viết của bạn.":part==="Nghe"?"Nghe bài rồi chọn đáp án.":"Đọc nội dung và chọn đáp án tương ứng.",note:grouped?"Một số câu dùng chung hình ảnh, đoạn văn hoặc nhóm trang. Làm theo số câu đang chọn.":""};
 }
 async function mapping(code){
  const b=mappedBook(code);if(!b)throw Error("Mã đề không có bản đồ.");
@@ -724,7 +724,7 @@ function setStatus(s){
  if(status)status.textContent=documentReady?"Nội dung đề đã sẵn sàng.":Object.values(s.pending).some(Boolean)?"Đang tải bài thi…":Object.values(s.errors).filter(Boolean).join(" · ")||"Đang tải nội dung câu hỏi…";
  const details=el.querySelector(".exam-source-details");if(details){details.open=!documentReady||!!s.audioFailed;details.hidden=documentReady&&!s.audioFailed;}
  const audio=el.querySelector("#examNativeAudio");if(audio&&s.audio&&audio.getAttribute("src")!==s.audio)audio.src=s.audio;
- const p=el.querySelector(".exam-file-pdf");if(p)p.textContent=s.pageReady?"Tài liệu PDF: đã nạp":"Nội dung đề: chưa tải";
+ const p=el.querySelector(".exam-file-pdf");if(p)p.textContent=s.pageReady?"Nội dung đề: đã tải":"Nội dung đề: chưa tải";
  const a=el.querySelector(".exam-file-audio");if(a&&!s.audioFailed&&!a.textContent)a.textContent="Bấm phát để nghe.";
 }
 // Use the verified coordinate map only to associate source content with a question.
@@ -763,7 +763,7 @@ async function load(s,kind,file,onReady){
   if(s.requests[kind]!==token)return;
   if(kind==="pdf"){const next={...s,pages:new Map()};await accept(next,kind,bytes);if(s.requests[kind]!==token){await next.pdf.destroy();return;}const old=s.pdf;Object.assign(s,{pdf:next.pdf,a4Spec:next.a4Spec,prepared:next.prepared,map:next.map,pages:next.pages,pageReady:false});if(old)await old.destroy().catch(()=>{});}
   else await accept(s,kind,bytes);
- }catch(e){if(s.requests[kind]===token)s.errors[kind]=(kind==="pdf"?"PDF: ":"MP3: ")+(file?e.message:e.message+" Hãy thử lại hoặc nạp nội dung hợp lệ.");}
+ }catch(e){if(s.requests[kind]===token)s.errors[kind]=(kind==="pdf"?"PDF: ":"MP3: ")+(file?e.message:e.message+" Hãy thử lại.");}
  finally{if(s.requests[kind]===token){s.pending[kind]=false;setStatus(s);await paint(s.code,onReady);}}
 }
 function mount(code,onReady){

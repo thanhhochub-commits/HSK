@@ -13,7 +13,7 @@ function L(level,title,topic,grammar,rule,dialogue,vocab,question,options,answer
  lessons.push({id:"HSK-"+level+"-"+String(n).padStart(2,"0"),level,
   title,topic,grammar,rule,dialogue,vocab,question,options,answer,why,
   free:n===1,
-  band:level>=7?"HSK 7–9 · thực hành nâng cao":"HSK "+level+" · bài luyện tham khảo"});
+  band:level>=7?"HSK 7–9 · thực hành nâng cao":"HSK "+level+" · bài luyện"});
 }
 L(1,"Xin chào và giới thiệu","Giao tiếp","我叫 + tên","Dùng 我叫 để tự giới thiệu tên; câu hỏi 叫什么名字 dùng để hỏi tên.",
  [["你好！","Xin chào!"],["我叫小安。你叫什么名字？","Tôi tên Tiểu An. Bạn tên là gì?"]],
@@ -139,8 +139,6 @@ L(9,"Diễn thuyết và lập luận","HSK 7–9 · Khẩu ngữ","倘若…则
 const grouped={};for(const l of lessons){(grouped[l.level]||=[]).push(l);}
 window.HSK_STUDY_CONTENT=Object.freeze({
   version:"HSK-PANDA-ORIGINAL-2026-11-22",
-  copyright:"Bài học, hội thoại và câu hỏi tự biên soạn; không sao chép đề HSK hay nội dung sách trên Drive.",
-  note:"Nội dung tham khảo theo chủ đề từ các thư mục giáo trình HSK1–6, ngữ pháp, HSKK, thương mại và HSK7–9 trong Drive. Đây KHÔNG phải bộ từ vựng chính thức hoặc đề thi thật.",
   levels:[1,2,3,4,5,6,7,8,9],
   lessons,grouped
 });

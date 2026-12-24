@@ -12,7 +12,7 @@
    for(const [i,term] of terms.split(";").entries()){
     const [h,p,v]=term.split("~");if(l.words.some(w=>w.h===h))continue;
     const ex=examples.find(x=>x[0].includes(h));
-    l.words.push({id:4000000+Number(n)*100+i,level:79,bookId:l.id,h,p,v,source:"Capstone · từ đã đối chiếu",sourceV8:"capstone",lessonExample:ex?{cn:ex[0],vi:ex[1],src:"own"}:undefined});
+    l.words.push({id:4000000+Number(n)*100+i,level:79,bookId:l.id,h,p,v,source:"HSK 7–9 · từ trọng tâm",sourceV8:"capstone",lessonExample:ex?{cn:ex[0],vi:ex[1],src:"own"}:undefined});
    }
    l.capstoneSourceV8=true;
   }

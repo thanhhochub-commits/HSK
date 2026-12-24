@@ -1,12 +1,12 @@
 /* HSK Duck: restrained finish across the current learning workspace.
    Loaded last so earlier curriculum, exam and flashcard rules remain intact. */
 .app-shell.duck-workspace{
-  --workspace-canvas:#f8f5ef;
-  --workspace-surface:#fffdf9;
-  --workspace-line:#e4ddd3;
-  --workspace-ink:#382a2e;
-  --workspace-muted:#66595a;
-  --workspace-wine:#741b36;
+  --workspace-canvas:#f7f0f1;
+  --workspace-surface:#ffffff;
+  --workspace-line:#e3d4d7;
+  --workspace-ink:#382a2d;
+  --workspace-muted:#66595c;
+  --workspace-wine:#721d2f;
   --workspace-soft:#f6ebed;
   --workspace-radius:14px;
 }
@@ -29,19 +29,19 @@
 .app-shell.duck-workspace .container :is(.btn,.answer,.study-level-tab,.duck-track,.duck-goal-card,.exam-card){transition:background-color .16s ease,border-color .16s ease,color .16s ease}
 
 /* Home: keep the wine brand and the user's learning progress as the focal point. */
-.app-shell.duck-home .main{background:linear-gradient(to bottom,#65172f 0,#65172f 370px,var(--workspace-canvas) 370px)}
-.app-shell.duck-home .topbar{background:#65172f}
+.app-shell.duck-home .main{background:linear-gradient(to bottom,#661d2d 0,#661d2d 370px,var(--workspace-canvas) 370px)}
+.app-shell.duck-home .topbar{background:#661d2d}
 .app-shell.duck-home .container .duck-hero{min-height:224px;padding:16px 0 36px;gap:32px}
 .app-shell.duck-home .container .duck-hero:before{content:none}
 .app-shell.duck-home .container .duck-hero h1{font-weight:600;font-size:clamp(30px,3vw,42px);letter-spacing:-.03em;line-height:1.22}
 .app-shell.duck-home .container .duck-hero p{max-width:55ch;font-size:14px;line-height:1.65}
-.app-shell.duck-home .container .duck-hero-achievement{background:#76243c;border-color:#94566a;box-shadow:none;transform:none}
-.app-shell.duck-home .container .duck-hero-ring:before{background:#76243c}
+.app-shell.duck-home .container .duck-hero-achievement{background:#762436;border-color:#945660;box-shadow:none;transform:none}
+.app-shell.duck-home .container .duck-hero-ring:before{background:#762436}
 .app-shell.duck-home .container .duck-streak{border:0;background:transparent;padding:4px 0}
 .app-shell.duck-home .container .duck-goals{border:1px solid var(--workspace-line);box-shadow:none}
 .app-shell.duck-home .container .duck-goals-heading h2{font-weight:600;letter-spacing:-.01em}
 .app-shell.duck-home .container .duck-goal-card{min-height:164px;border-color:var(--workspace-line);box-shadow:none}
-.app-shell.duck-home .container .duck-goal-card:hover,.app-shell.duck-home .container .duck-goal-card.is-current{border-color:#a67683;box-shadow:none}
+.app-shell.duck-home .container .duck-goal-card:hover,.app-shell.duck-home .container .duck-goal-card.is-current{border-color:#a6767e;box-shadow:none}
 .app-shell.duck-home .container .duck-goal-card h3{font-weight:600}
 .app-shell.duck-home .container .duck-goal-card p{font-size:13px}
 
@@ -53,10 +53,10 @@
 .app-shell.duck-workspace .container .study-roadmap-grid .duck-roadmap-row{border-color:var(--workspace-line);box-shadow:none}
 .app-shell.duck-workspace .container .duck-roadmap-row h3{font-weight:600}
 .app-shell.duck-workspace .container :is(.duck-library-shortcut,.duck-pack-card,.duck-track,.grammar-card){box-shadow:none}
-.app-shell.duck-workspace .container :is(.duck-track,.duck-library-shortcut,.duck-pack-card,.grammar-card):hover{box-shadow:none;border-color:#a67683}
+.app-shell.duck-workspace .container :is(.duck-track,.duck-library-shortcut,.duck-pack-card,.grammar-card):hover{box-shadow:none;border-color:#a6767e}
 .app-shell.duck-workspace .container .duck-focus-session :is(.duck-focus-toolbar,.duck-lesson-stage-content){min-width:0}
 .app-shell.duck-workspace .container .duck-focus-face-label{letter-spacing:.02em;font-weight:600}
-.app-shell.duck-workspace .container .flash-layout .flash-v714-face{box-shadow:0 5px 20px #382a2e0d}
+.app-shell.duck-workspace .container .flash-layout .flash-v714-face{box-shadow:0 5px 20px #382a2d0d}
 .app-shell.duck-workspace .container .duck-focus-progress strong{font-variant-numeric:tabular-nums}
 .app-shell.duck-workspace .container .duck-lesson-stage-content{box-shadow:none}
 
@@ -72,7 +72,7 @@
 .app-shell.duck-workspace .container .exam-coverage-note{margin:10px 0 20px;color:var(--workspace-muted)}
 .app-shell.duck-workspace .container .exam-kicker{font-size:12px;letter-spacing:0;font-weight:600;color:var(--workspace-wine)}
 .app-shell.duck-workspace .container .exam-card{gap:8px;padding:18px}
-.app-shell.duck-workspace .container .exam-card:hover{border-color:#a67683;box-shadow:none}
+.app-shell.duck-workspace .container .exam-card:hover{border-color:#a6767e;box-shadow:none}
 .app-shell.duck-workspace .container .exam-card h2{font-weight:600;color:var(--workspace-ink);letter-spacing:0}
 .app-shell.duck-workspace .container .exam-paper-icon{border:0;background:var(--workspace-soft);color:var(--workspace-wine)}
 .app-shell.duck-workspace .container .exam-card .exam-status{background:var(--workspace-canvas);color:var(--workspace-muted);font-size:11px}
@@ -89,7 +89,7 @@
  .app-shell.duck-workspace .container .exam-library-stats{margin:0}
 }
 @media(max-width:700px){
- .app-shell.duck-home .main{background:linear-gradient(to bottom,#65172f 0,#65172f 395px,var(--workspace-canvas) 395px)}
+ .app-shell.duck-home .main{background:linear-gradient(to bottom,#661d2d 0,#661d2d 395px,var(--workspace-canvas) 395px)}
  .app-shell.duck-home .container .duck-hero{padding:10px 0 20px;gap:16px}
  .app-shell.duck-home .container .duck-hero h1{font-size:29px}
  .app-shell.duck-home .container .duck-hero p{font-size:13px}

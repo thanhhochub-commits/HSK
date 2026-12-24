@@ -4,10 +4,10 @@
 .app-shell.duck-workspace.duck-home .topbar,
 .app-shell.duck-workspace:not(.duck-home) .topbar {
   --topbar-ink: #342c31;
-  --topbar-edge: #fffdf9;
-  --topbar-border: rgba(92, 76, 80, .32);
-  --topbar-hover: #f6ebec;
-  --topbar-control: #fffdf9;
+  --topbar-edge: #ffffff;
+  --topbar-border: rgba(92,76,79, .32);
+  --topbar-hover: #f6ebed;
+  --topbar-control: #ffffff;
   position: sticky;
   top: 0;
   z-index: 30;
@@ -19,11 +19,11 @@
   color: var(--topbar-ink);
 }
 .app-shell.duck-workspace.duck-home .topbar:not([data-topbar-tone="dark"]) {
-  --topbar-ink: #fff9ed;
-  --topbar-edge: #661d26;
-  --topbar-border: rgba(255, 249, 237, .50);
-  --topbar-hover: #76242c;
-  --topbar-control: #661d26;
+  --topbar-ink: #ffffff;
+  --topbar-edge: #661d2d;
+  --topbar-border: rgba(255,255,255, .50);
+  --topbar-hover: #762436;
+  --topbar-control: #661d2d;
 }
 .app-shell.duck-workspace.duck-home .topbar :is(.topbar-location,.topbar-location-label,.topbar-location strong,.top-profile,.profile-meta,.profile-meta small,.top-profile > .icon,.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu,.duck-top-xp),
 .app-shell.duck-workspace:not(.duck-home) .topbar :is(.topbar-location,.topbar-location-label,.topbar-location strong,.top-profile,.profile-meta,.profile-meta small,.top-profile > .icon,.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu,.duck-top-xp) {
@@ -62,19 +62,19 @@
 }
 .app-shell.duck-workspace.duck-home .topbar .profile-avatar,
 .app-shell.duck-workspace:not(.duck-home) .topbar .profile-avatar {
-  background: #79252e;
+  background: #6b1020;
   color: #fff;
-  border-color: #79252e;
+  border-color: #6b1020;
 }
 .app-shell.duck-workspace.duck-home .topbar:not([data-topbar-tone="dark"]) .profile-avatar {
-  background: #f9e3b5;
-  color: #5a1820;
-  border-color: #f9e3b5;
+  background: #efbfc7;
+  color: #4d0a16;
+  border-color: #efbfc7;
 }
 .app-shell.duck-workspace .topbar .duck-profile-menu {
-  background: #fffcf7;
+  background: #ffffff;
   color: #342c31;
-  border-color: #e8dcd7;
+  border-color: #e7d8db;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

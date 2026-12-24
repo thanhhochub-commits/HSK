@@ -18,7 +18,7 @@
  box-shadow:0 5px 18px #0000000e;
 }
 .flash-layout .flash-swipe-tag-left{
- left:18px;color:#b46816;background:#fff8ef;border-color:#f2b967;
+ left:18px;color:#a32742;background:#fff6f7;border-color:#df7a8b;
  transform:translateY(-50%) rotate(-9deg);
  opacity:var(--flash-left-opacity,0)
 }
@@ -39,15 +39,15 @@
 }
 .flash-layout .flash-swipe-actions .btn:active{transform:scale(.97)}
 .flash-layout .flash-swipe-actions .flash-again{
- color:#a65b13;background:#fff5e9;border:1px solid #f1c58d
+ color:#95243c;background:#fbedf0;border:1px solid #e698a5
 }
 .flash-layout .flash-swipe-actions .flash-next{
- color:#fff;background:#8f2d37;border:1px solid #b88947
+ color:#fff;background:#8f2d42;border:1px solid #b04f5f
 }
-.flash-layout .flash-swipe-actions .flash-again:hover{background:#ffebd3}
-.flash-layout .flash-swipe-actions .flash-next:hover{background:#8f2d37}
+.flash-layout .flash-swipe-actions .flash-again:hover{background:#f6dce0}
+.flash-layout .flash-swipe-actions .flash-next:hover{background:#8f2d42}
 .flash-layout .flash-swipe-help{
- text-align:center;font-size:11px;color:#6f4e44;
+ text-align:center;font-size:11px;color:#6c474f;
  margin:0 auto 16px;line-height:1.6
 }
 @media(max-width:560px){

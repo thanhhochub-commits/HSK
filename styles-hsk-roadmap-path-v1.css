@@ -10,7 +10,7 @@
 .app-shell main .duck-v730-roadmap .duck-v730-levels{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:0;margin:0 0 18px;background:none;border:0;box-shadow:none}
 .app-shell main .duck-v730-roadmap .duck-v730-level{min-height:50px;border:1.5px solid var(--rm-line);border-radius:14px;background:var(--rm-paper);color:var(--rm-ink);font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
 .app-shell main .duck-v730-roadmap .duck-v730-level:hover{border-color:var(--rm-wine)}
-.app-shell main .duck-v730-roadmap .duck-v730-level.is-active{background:var(--rm-wine);border-color:var(--rm-wine);color:#fff;box-shadow:0 4px 0 var(--rm-gold)}
+.app-shell main .duck-v730-roadmap .duck-v730-level.is-active{background:var(--rm-wine);border-color:var(--rm-wine);color:#fff;box-shadow:none}
 
 /* hero */
 .app-shell main .duck-v730-roadmap .duck-v730-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;border:0;border-radius:24px;overflow:hidden;background:var(--rm-deep) !important;box-shadow:0 18px 40px rgba(71,11,24,.22);margin-bottom:34px}

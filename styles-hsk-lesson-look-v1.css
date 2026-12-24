@@ -15,7 +15,7 @@
 .app-shell main.container .duck-room-redesign .duck-main-study-tabs{gap:10px;padding:0;border:0;background:transparent}
 .app-shell main.container .duck-room-redesign .duck-main-study-tabs .btn{min-height:64px;border:1.5px solid var(--lk-line);border-radius:16px;background:var(--lk-paper);color:var(--lk-ink);font-size:16px;font-weight:800}
 .app-shell main.container .duck-room-redesign .duck-main-study-tabs .btn:hover{border-color:var(--lk-wine)}
-.app-shell main.container .duck-room-redesign .duck-main-study-tabs .btn.is-current{background:var(--lk-wine)!important;border-color:var(--lk-wine);color:#fff!important;box-shadow:0 4px 0 var(--lk-gold)}
+.app-shell main.container .duck-room-redesign .duck-main-study-tabs .btn.is-current{background:var(--lk-wine)!important;border-color:var(--lk-wine);color:#fff!important;box-shadow:none}
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-progress{display:flex;align-items:center;gap:14px;margin-top:6px}
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-progress strong{font-size:14px;color:var(--lk-wine);white-space:nowrap}
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-progress .duck-meter{flex:1;height:12px;border-radius:99px;background:#e8d0d4;overflow:hidden}
@@ -30,7 +30,7 @@
 .app-shell main.container .duck-room-redesign .duck-lesson-stage-content>h2{font-size:28px;color:var(--lk-wine)}
 
 /* vocabulary cards, each word written on a 田字格 practice grid */
-.app-shell main.container .duck-room-vocabulary>.btn{min-height:56px;border-radius:99px;font-size:16px;box-shadow:0 4px 0 var(--lk-gold)}
+.app-shell main.container .duck-room-vocabulary>.btn{min-height:56px;border-radius:99px;font-size:16px;box-shadow:none}
 .app-shell main.container .duck-room-redesign .duck-room-vocabulary .duck-word-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;padding:0;max-height:none;overflow:visible;border:0;background:transparent}
 .app-shell main.container .duck-room-redesign .duck-room-vocabulary .duck-word-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"word sound" "mean mean" "state state";align-content:start;gap:12px;padding:20px;border:1.5px solid var(--lk-line);border-radius:20px;background:var(--lk-paper);box-shadow:0 6px 18px rgba(71,11,24,.06)}
 .app-shell main.container .duck-room-redesign .duck-room-vocabulary .duck-word-row:hover{border-color:var(--lk-wine)}

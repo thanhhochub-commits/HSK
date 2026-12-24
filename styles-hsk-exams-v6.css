@@ -237,7 +237,7 @@
 .app-shell .exam-question-mode.exam-question-source-open .exam-independent-reader{display:grid;position:static;margin-bottom:16px}
 .app-shell .exam-question-mode .exam-independent-answers{grid-template-columns:minmax(0,1fr) minmax(230px,.38fr);align-items:start}
 .app-shell .exam-question-mode .exam-native-nav{position:sticky;top:76px;max-height:75vh}
-.app-shell .exam-question-content{min-width:0;font-family:"Noto Sans SC","Be Vietnam Pro",sans-serif;color:#452b31;font-size:16px;line-height:1.8}
+.app-shell .exam-question-content{min-width:0;font-family:"Noto Sans SC","Nunito",sans-serif;color:#452b31;font-size:16px;line-height:1.8}
 .app-shell .exam-question-content:empty{display:none}
 .app-shell .exam-question-region{min-width:0;margin:0 0 12px;padding:8px 4px;border-bottom:1px solid #e6d4d7;overflow-wrap:anywhere;user-select:text}
 .app-shell .exam-question-region .exam-flow-line{font-size:1em;color:#452b31}

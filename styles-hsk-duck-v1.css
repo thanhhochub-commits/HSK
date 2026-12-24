@@ -81,7 +81,7 @@
  --atelier-line:#ebcfd4;--atelier-gold:#9a253e;--ink:#2e141b;--muted:#6d4a54;--green:#6b1020;
  --dark:#4d0a16;--line:#ebcfd4;--bg:#f9ecee;--mint:#f9dde0
 }
-.app-shell{font-family:"Be Vietnam Pro",Arial,system-ui,sans-serif}
+.app-shell{font-family:"Nunito",Arial,system-ui,sans-serif}
 .app-shell .sidebar{
  display:flex;flex-direction:column;align-self:start;
  height:100vh;height:100dvh;min-height:0;overflow:hidden;
@@ -144,7 +144,7 @@
 .app-shell .welcome-kicker{display:inline-flex;gap:7px;padding:6px 10px;color:#842439;background:#f5d4da;border-radius:7px;font-size:10px;line-height:1.5;letter-spacing:.45px}
 .app-shell .welcome-kicker-dot{background:#af2d49;box-shadow:none;width:7px;height:7px;flex:0 0 7px}
 .app-shell .welcome h1{
- font-family:"Be Vietnam Pro",Arial,system-ui,sans-serif;
+ font-family:"Nunito",Arial,system-ui,sans-serif;
  font-size:clamp(30px,3.1vw,46px);font-weight:800;line-height:1.27;
  letter-spacing:0;word-spacing:normal;font-kerning:normal;font-feature-settings:normal;
  color:#721d2f;margin:12px 0 12px;overflow-wrap:normal
@@ -177,7 +177,7 @@
 .app-shell .trial-strip-dot{background:#b24658}
 .app-shell .home-section-caption{margin:0 0 11px}
 .app-shell .home-section-caption h2,.app-shell .home-learning .section-head h2,.app-shell .home-methods .section-head h2{
- font-family:"Be Vietnam Pro",Arial,system-ui,sans-serif;font-weight:800;letter-spacing:0;color:#6b1020
+ font-family:"Nunito",Arial,system-ui,sans-serif;font-weight:800;letter-spacing:0;color:#6b1020
 }
 .app-shell .home-section-caption h2{font-size:20px}
 .app-shell .home-caption-note{color:#6a4b52}

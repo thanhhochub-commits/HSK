@@ -1,8 +1,8 @@
 /* HSK Duck V7.8 | final typography and contrast layer, after all feature styles. */
 :root{
- --hsk-ui-font:"Be Vietnam Pro","Segoe UI",Arial,"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
- --hsk-han-font:"Noto Sans SC","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Be Vietnam Pro",sans-serif;
- --hsk-pinyin-font:"Be Vietnam Pro","Segoe UI",Arial,"Noto Sans SC",sans-serif;
+ --hsk-ui-font:"Nunito","Segoe UI",Arial,"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+ --hsk-han-font:"Noto Sans SC","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Nunito",sans-serif;
+ --hsk-pinyin-font:"Nunito","Segoe UI",Arial,"Noto Sans SC",sans-serif;
  --hsk-paper:#ffffff;--hsk-ink:#2e141b;--hsk-muted:#61454b;
  --hsk-wine:#6b1020;--hsk-gold:#782033;--hsk-focus:#8e253c;
 }
@@ -115,7 +115,7 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
  --hsk-radius-control:10px;--hsk-radius-card:18px;
  --hsk-line:#e1c0c5;--hsk-wash:#f8e8eb;--hsk-hover:#f9e5e8;
  --hsk-motion-fast:140ms;--hsk-motion-standard:200ms;--hsk-ease:cubic-bezier(.2,.65,.3,1);
- --hsk-pinyin-font:"Noto Sans","Be Vietnam Pro","Segoe UI",Arial,"Noto Sans SC",sans-serif;
+ --hsk-pinyin-font:"Noto Sans","Nunito","Segoe UI",Arial,"Noto Sans SC",sans-serif;
 }
 .app-shell .container :is(.panel,.study-step,.word-card,.grammar-card,.exam-card){border-radius:var(--hsk-radius-card)}
 .app-shell .container :is(.btn,.small-link,.answer,.study-level-tab,.exam-number,.method-chip){border-radius:var(--hsk-radius-control)}
@@ -1000,7 +1000,7 @@ body,.app-shell{font-size:var(--hsk-type-body);line-height:1.65}
 }
 
 /* Exam practice setup dialog */
-.duck-exam-setup{width:min(540px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #e5cdd1;border-radius:18px;background:#ffffff;color:#2e141b;box-shadow:0 24px 70px #2e141b33;overflow:auto;font-family:var(--hsk-ui-font,"Be Vietnam Pro",Arial,sans-serif)}
+.duck-exam-setup{width:min(540px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #e5cdd1;border-radius:18px;background:#ffffff;color:#2e141b;box-shadow:0 24px 70px #2e141b33;overflow:auto;font-family:var(--hsk-ui-font,"Nunito",Arial,sans-serif)}
 .duck-exam-setup::backdrop{background:#392529b3}
 .duck-exam-setup-form{display:grid;gap:20px;padding:24px;margin:0}
 .duck-exam-setup-head{display:grid;grid-template-columns:44px minmax(0,1fr) 30px;gap:12px;align-items:start}

@@ -695,17 +695,20 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .flash-v714-front .duck-focus-face-label{color:#f4d9df}
 :is(#_,html) main .flash-v714-back{background:#fffefa;color:#49252d}
 
-/* page title sits in the same soft red panel as "Bài học hiện tại" */
+/* page title sits in the burgundy panel (owner choice, 2026-12-25) */
 :is(#_,html) main :is(.duck-section-title,.section-head h2,.duck-section-line h2,.exam-library-heading h2){font-size:21px}
 :is(#_,html) main :is(.duck-review-panel h2,.duck-summary-top h2,.exam-card h2,.duck-game-room h2){font-size:20px}
 :is(#_,html) main .duck-page-heading{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:18px;align-items:center;align-content:center;padding:16px 22px;min-height:60px;margin:0 0 24px;border-radius:20px;background:var(--kc-title-bg)}
-:root{--kc-title-bg:#f9dde0;--kc-title-ink:#1a0a0f;--kc-title-sub:#6b3a46}
+:root{--kc-title-bg:var(--kc-wine);--kc-title-ink:#fff1f2;--kc-title-sub:#f7d3d8}
 :is(#_,html) main .duck-page-heading h1{color:var(--kc-title-ink)}
 :is(#_,html) main .duck-page-heading p{color:var(--kc-title-sub)}
 :is(#_,html) main .duck-library-intro{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 24px;padding:16px 22px;border-radius:20px;background:var(--kc-title-bg)}
 :is(#_,html) main .duck-library-intro .duck-page-heading{flex:1 1 auto;min-width:0;margin:0;padding:0;border-radius:0;background:none}
 :is(#_,html) main .duck-library-intro .duck-pack-actions{flex:none;margin:0}
-:is(#_,html) main .duck-page-heading::before{position:static;grid-column:1;grid-row:1/span 2;width:60px;height:60px;font-size:30px;font-weight:900;background:var(--kc-lacquer);color:#fff1f2}
+:is(#_,html) main .duck-page-heading::before{position:static;grid-column:1;grid-row:1/span 2;width:60px;height:60px;font-size:30px;font-weight:900;background:#fbdfe2;color:var(--kc-lacquer)}
+:is(#_,html) main .duck-library-intro .duck-pack-actions .btn{background:#f0bbc0;color:#4d0a16;border-color:#f0bbc0}
+:is(#_,html) main .duck-library-intro .duck-pack-actions .btn.secondary{background:transparent;color:#fff1f2;border-color:#fff1f288}
+:is(#_,html) main .duck-library-intro .duck-pack-actions .btn:hover:not(:disabled){background:#fff;color:#4d0a16;border-color:#fff}
 :is(#_,html) main .duck-page-heading>*{grid-column:2}
 :is(#_,html) main .duck-page-heading h1{font-size:clamp(26px,2.5vw,36px);line-height:1.15}
 

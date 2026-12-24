@@ -695,11 +695,16 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .flash-v714-front .duck-focus-face-label{color:#f4d9df}
 :is(#_,html) main .flash-v714-back{background:#fffefa;color:#49252d}
 
-/* headings: heavy ink, and the character sits on solid burgundy again */
-:is(#_,html) main :is(h1,h2,h3),:is(#_,html) main .duck-page-heading h1,:is(#_,html) .duck-home .duck-hero h1,:is(#_,html) .app-shell .sidebar .brand b,:is(#_,html) main :is(.duck-library-shortcut,.duck-skill-card,.duck-summary-item) strong{font-weight:1000!important}
+/* page title sits in the same soft red panel as "Bài học hiện tại" */
 :is(#_,html) main :is(.duck-section-title,.section-head h2,.duck-section-line h2,.exam-library-heading h2){font-size:21px}
 :is(#_,html) main :is(.duck-review-panel h2,.duck-summary-top h2,.exam-card h2,.duck-game-room h2){font-size:20px}
-:is(#_,html) main .duck-page-heading{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:18px;align-items:center;align-content:center;padding:0;min-height:60px;margin:0 0 24px}
+:is(#_,html) main .duck-page-heading{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:18px;align-items:center;align-content:center;padding:16px 22px;min-height:60px;margin:0 0 24px;border-radius:20px;background:var(--kc-title-bg)}
+:root{--kc-title-bg:#f9dde0;--kc-title-ink:#1a0a0f;--kc-title-sub:#6b3a46}
+:is(#_,html) main .duck-page-heading h1{color:var(--kc-title-ink)}
+:is(#_,html) main .duck-page-heading p{color:var(--kc-title-sub)}
+:is(#_,html) main .duck-library-intro{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 24px;padding:16px 22px;border-radius:20px;background:var(--kc-title-bg)}
+:is(#_,html) main .duck-library-intro .duck-page-heading{flex:1 1 auto;min-width:0;margin:0;padding:0;border-radius:0;background:none}
+:is(#_,html) main .duck-library-intro .duck-pack-actions{flex:none;margin:0}
 :is(#_,html) main .duck-page-heading::before{position:static;grid-column:1;grid-row:1/span 2;width:60px;height:60px;font-size:30px;font-weight:900;background:var(--kc-lacquer);color:#fff1f2}
 :is(#_,html) main .duck-page-heading>*{grid-column:2}
 :is(#_,html) main .duck-page-heading h1{font-size:clamp(26px,2.5vw,36px);line-height:1.15}
@@ -718,6 +723,8 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .hsk-vocab-card .btn{height:44px;min-height:44px}
 @media (max-width:760px){
  :is(#_,html) .topbar .top-profile{margin-right:-5px}
+ :is(#_,html) main :is(.duck-page-heading,.duck-library-intro){padding:14px 16px}
+ :is(#_,html) main .duck-library-intro .duck-page-heading{flex-basis:100%}
  :is(#_,html) main .duck-page-heading{grid-template-columns:52px minmax(0,1fr);column-gap:14px;min-height:52px}
  :is(#_,html) main .duck-page-heading::before{width:52px;height:52px;font-size:26px}
  :is(#_,html) main .duck-page-heading h1{font-size:26px}

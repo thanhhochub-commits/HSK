@@ -538,3 +538,4 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-room-redesign .duck-lesson-heading{padding-block:20px}
 :is(#_,html) main .duck-room-redesign h2{font-size:21px}
 :is(#_,html) main .duck-room-redesign .duck-word-row>div:nth-child(2)>strong{font-size:16.5px}
+:is(#_,html) .kc-blocks{--s:clamp(70px,7.1vw,92px)}

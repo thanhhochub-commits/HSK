@@ -1,16 +1,16 @@
 /* Same tokens as styles-hsk-type-blocks-v1.css. */
-:root{--lacquer:#6b1020;--edge:#430812;--ink:#1a0a0f;--text:#452f34;--muted:#735158;--canvas:#fdf4f5;--paper:#ffffff;--blush:#f9dde0;--clay:#e3b4bb;--line:#f2d3d7;--beak:#f0bbc0;font-family:"Be Vietnam Pro",Arial,sans-serif;color:var(--text);background:var(--canvas)}
+:root{--lacquer:#6b1020;--edge:#430812;--ink:#1a0a0f;--text:#452f34;--muted:#735158;--canvas:#fdf4f5;--paper:#ffffff;--blush:#f9dde0;--clay:#e3b4bb;--line:#f2d3d7;--beak:#f0bbc0;font-family:"Nunito",Arial,sans-serif;color:var(--text);background:var(--canvas)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:10px clamp(16px,4vw,48px);background:var(--lacquer)}
-.brand{display:flex;align-items:center;gap:12px;font-family:"Dela Gothic One","Be Vietnam Pro",sans-serif;font-size:19px;color:#fff1f2;text-decoration:none}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Nunito","Nunito",sans-serif;font-size:19px;color:#fff1f2;text-decoration:none}
 .brand img{width:46px;height:46px;object-fit:contain;border-radius:12px;background:#fbe9eb}
 .back{color:#fff1f2;font-weight:700;text-underline-offset:4px}
 main{max-width:1480px;padding:28px clamp(12px,3vw,36px) 56px;margin:auto}
 .intro{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
-h1{font-family:"Dela Gothic One","Be Vietnam Pro",sans-serif;font-weight:400;font-size:clamp(25px,3.4vw,38px);line-height:1.3;color:var(--ink);margin:0 0 6px;text-wrap:balance}
+h1{font-family:"Nunito","Nunito",sans-serif;font-weight:400;font-size:clamp(25px,3.4vw,38px);line-height:1.3;color:var(--ink);margin:0 0 6px;text-wrap:balance}
 p{line-height:1.6;margin:6px 0;color:var(--text)}
-#clock{font-family:"Dela Gothic One","Be Vietnam Pro",sans-serif;font-weight:400;font-size:24px;font-variant-numeric:tabular-nums;background:var(--beak);color:var(--ink);padding:12px 18px;border-radius:14px;box-shadow:0 5px 0 #b9707b}
+#clock{font-family:"Nunito","Nunito",sans-serif;font-weight:400;font-size:24px;font-variant-numeric:tabular-nums;background:var(--beak);color:var(--ink);padding:12px 18px;border-radius:14px;box-shadow:0 5px 0 #b9707b}
 .workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px;min-width:0}
 .reader{position:sticky;top:12px}

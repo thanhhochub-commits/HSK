@@ -1,25 +1,18 @@
 import {azureEnabled,assessPronunciation,aggregatePronunciation} from "../_lib/hsk-pronunciation-v4.js";
-import {loadWriting,writingSpec} from "../_lib/hsk-writing-source.js";
+import {loadWriting} from "../_lib/hsk-writing-source.js";
 import {references as a} from "../_lib/hskk-references-a.js";
 import {references as b} from "../_lib/hskk-references-b.js";
 import {references as c} from "../_lib/hskk-references-c.js";
 import {references as d} from "../_lib/hskk-references-d.js";
 const speakingRefs={...a,...b,...c,...d};
 /* HSK Duck free AI pilot. No paid fallback, no score from unverified prompts.
+   No sign-in: visitors share the free daily allowance.
    Enable only after verifying Workers FREE plan and binding AI. */
-const AUTH_URL="https://ylljdozgrfjtukfobzml.supabase.co",AUTH_KEY="sb_publishable_XAz145FugoePGVqMqiZx8w_uxVsdeh8";
 const TEXT="@cf/qwen/qwen3.8-27b",SPEECH="@cf/openai/whisper-large-v3-turbo";
 const VERSION="free-feedback-v4";
 const response=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const enabled=e=>e.HSK_AI_FREE_ONLY==="1"&&!!e.AI?.run;
 export function onRequestGet({env}){return response(200,{enabled:enabled(env),version:VERSION,maxSeconds:180,mode:"practice-grading",pronunciation:azureEnabled(env)});}
-async function user(request){
- const token=request.headers.get("Authorization")||"";
- if(!/^Bearer [A-Za-z0-9._-]{20,8192}$/.test(token))return null;
- const r=await fetch(AUTH_URL+"/auth/v1/user",{headers:{apikey:AUTH_KEY,Authorization:token},signal:AbortSignal.timeout(7000)});
- if(!r.ok)return null;const x=await r.json();
- return !x.is_anonymous&&typeof x.id==="string"&&/^[a-f0-9-]{36}$/i.test(x.id)?x.id:null;
-}
 async function readBounded(request,max){
  const n=request.headers.get("Content-Length");if(n!==null&&(!/^\d+$/.test(n)||Number(n)>max))throw Error("size");
  if(!request.body)throw Error("body");const reader=request.body.getReader(),parts=[];let size=0;
@@ -84,7 +77,7 @@ async function gradeOne(env,item,ref,kind){
  return {number:item.number,score,scope:ref?"source":"language_only",type,criteria,comment:x.comment.slice(0,600),suggestion:x.suggestion.slice(0,700),prompt:ref?.prompt??null,sourcePage:ref?.sourcePage??null,max:ref?.max??null,points:ref?.max!=null&&score!==null?round(ref.max*score/100):null};
 }
 async function gradeText(env,request,payload){
- const refs=payload.kind==="hsk"?await loadWriting(env,request,payload.code,payload.level):{};
+ const refs=payload.kind==="hsk"?await loadWriting(env,request,payload.code,payload.level,payload.items.map(i=>i.number)):{};
  const items=[];
  for(const item of payload.items){const ref=refs[item.number];items.push(await gradeOne(env,item,ref,payload.kind));}
  return items;
@@ -105,8 +98,6 @@ async function gradeSpeech(env,meta,transcript){
 export async function onRequestPost({request,env}){
  if(!enabled(env))return response(503,{error:"disabled"});
  if(request.headers.get("Origin")!==new URL(request.url).origin)return response(403,{error:"origin"});
- let uid;try{uid=await user(request);}catch{return response(503,{error:"auth_unavailable"});}
- if(!uid)return response(401,{error:"login"});
  const ct=(request.headers.get("Content-Type")||"").split(";")[0];let payload,bytes,kind,meta;
  try{
   if(ct==="application/json"){bytes=await readBounded(request,32000);payload=validText(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)));if(!payload)throw Error("invalid");kind="text";}

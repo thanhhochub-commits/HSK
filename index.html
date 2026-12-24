@@ -9,7 +9,7 @@
   <title>HSK Duck | Học tiếng Trung vững vàng mỗi ngày</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900;1000&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="icon" href="hsk-duck-logo.webp?v=duck2" type="image/webp">
   <link rel="stylesheet" href="styles-hsk-billing-v14.css?v=duck51-20261202-remove713-type2-n8">
   <link rel="stylesheet" href="styles-hsk-study-v20.css?v=roadmap77-20261202-type2">
@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="styles-hsk-lesson-room-v28.css?v=20261224-room-v1-type2">
 <link rel="stylesheet" href="styles-hsk-roadmap-path-v1.css?v=20261224-path-type2-n8">
 <link rel="stylesheet" href="styles-hsk-lesson-look-v1.css?v=20261225-look-type2-n8">
-<link rel="stylesheet" href="styles-hsk-type-blocks-v1.css?v=n9">
+<link rel="stylesheet" href="styles-hsk-type-blocks-v1.css?v=n10">
 </head>
 <body>
   <div id="app"><div class="boot"><img src="hsk-duck-logo.webp?v=duck2" width="96" height="96" alt=""><span>Đang mở HSK Duck…</span></div></div>
@@ -89,7 +89,7 @@
   <script>
     (() => {
       const app = document.getElementById('app');
-      let pending = false;
+      let pending = false, away = false, lastOffset = 0;
       const update = () => {
         pending = false;
         const shell = app.querySelector('.app-shell.duck-workspace');
@@ -98,13 +98,18 @@
         if (!header || !main) return;
         const bar = header.getBoundingClientRect();
         const mainTop = main.getBoundingClientRect().top;
-        const offset = bar.top - mainTop;
+        const offset = Math.max(0, -mainTop); // the bar's own top moves while it steps aside
         const scrolled = offset > 1;
         const hero = shell.classList.contains('duck-home') && main.querySelector('.duck-hero');
         const lightStart = hero ? hero.getBoundingClientRect().bottom - mainTop : 0;
         const dark = !shell.classList.contains('duck-home') || offset + bar.height / 2 >= lightStart;
         header.dataset.topbarTone = dark ? 'dark' : 'light';
         header.toggleAttribute('data-topbar-scrolled', scrolled);
+        if (Math.abs(offset - lastOffset) > 6 || offset < 80) {
+          away = offset > 80 && offset > lastOffset;
+          lastOffset = offset;
+        }
+        header.toggleAttribute('data-topbar-away', away);
       };
       const schedule = () => {
         if (!pending) { pending = true; requestAnimationFrame(update); }

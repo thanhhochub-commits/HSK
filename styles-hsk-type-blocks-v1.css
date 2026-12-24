@@ -252,12 +252,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-pack-meta{color:var(--kc-muted);font-size:13px}
 
 /* ---------- flashcard ---------- */
-:is(#_,html) main .flash-central{border-radius:26px}
-:is(#_,html) main .flash-v714-front,:is(#_,html) main .hsk-v39-card .flash-v714-front{background:var(--kc-lacquer)!important;background-image:none!important}
-:is(#_,html) main .flash-v714-face{border-radius:26px;border:0}
-:is(#_,html) main .flash-v714-front::before{content:"";position:absolute;left:50%;top:50%;width:min(330px,64%);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #fff1f22e;border-radius:12px;pointer-events:none;background:linear-gradient(#fff1f226 0 0) center/100% 2px no-repeat,linear-gradient(#fff1f226 0 0) center/2px 100% no-repeat}
-:is(#_,html) main .flash-v714-front :is(.duck-focus-hanzi,.hanzi){font-family:var(--kc-hanzi);font-weight:900;color:#fff1f2;position:relative}
-:is(#_,html) main .flash-layout:not(.hsk-v39-host)>.flash-central{filter:drop-shadow(0 8px 0 #430812) drop-shadow(0 26px 26px #4d0a1630)}
 :is(#_,html) main .flash-swipe-help{color:var(--kc-muted);font-size:13px}
 :is(#_,html) main .duck-focus-ratings .btn{min-height:56px;border-radius:14px;font-size:16px}
 :is(#_,html) main .flash-swipe-actions{margin-top:26px}
@@ -394,8 +388,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .pro-plan .pro-price{font-size:clamp(22px,2vw,27px);white-space:nowrap}
 :is(#_,html) main .study-level-tabs>*{grid-column:auto}
 /* the word stands alone on the card, no frame */
-:is(#_,html) main .flash-v714-front::before{display:none}
-:is(#_,html) main .flash-v714-front .duck-focus-hanzi{display:inline-block;max-width:100%;margin:0 0 14px;font-size:clamp(64px,min(17vw,24cqw),168px)!important;line-height:1.3!important;letter-spacing:0!important;font-weight:900!important;overflow-wrap:anywhere;background:none!important;border:0!important;outline:0;box-shadow:none!important}
 @media (hover:none){:is(#_,html) main .flash-swipe-help{display:none}}
 @media (max-width:760px){
  :is(#_,html) main .duck-discover-summary{display:flex;flex-direction:column;align-items:stretch;gap:16px}
@@ -446,7 +438,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-roadmap-grammar-point h3{font-size:25px;color:var(--kc-lacquer)}
 :is(#_,html) .topbar .top-profile{width:auto!important;min-width:44px!important;height:44px!important;min-height:44px!important}
 :is(#_,html) .topbar .top-profile{display:inline-flex;align-items:center;justify-content:center}
-:is(#_,html) main .duck-focus-sound{min-width:44px;min-height:44px}
 @media (max-width:760px){
  :is(#_,html) main .hskk-exam-levels>*{justify-content:center;text-align:center;white-space:normal!important;font-size:14px!important;line-height:1.3}
  :is(#_,html) .topbar .top-actions :is(.icon-btn,.btn){flex:none;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important}
@@ -518,7 +509,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .pro-hero h2{font-size:clamp(22px,2.3vw,29px)}
 :is(#_,html) main .pro-hero p{font-size:14.5px}
 :is(#_,html) main .pro-plan .pro-price{font-size:23px}
-:is(#_,html) main .flash-v714-front .duck-focus-hanzi{font-size:clamp(64px,min(13vw,18cqw),116px)!important}
 @media (max-width:760px){:is(#_,html) .duck-home .duck-hero{border-radius:0}:is(#_,html) .duck-home .duck-hero h1{font-size:30px}}
 :is(#_,html) main.container{margin-inline:auto!important}
 :is(#_,html) .kc-stage{height:clamp(280px,27vw,350px)}
@@ -637,17 +627,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-v8-options label:has(input:checked){border-color:var(--kc-lacquer);background:var(--kc-blush)}
 :is(#_,html) main .duck-room-redesign .duck-lesson-stage-footer{border:0}
 
-/* flashcard: a light card, the character in front of the same moon */
-:is(#_,html) main .flash-layout:not(.hsk-v39-host)>.flash-central{filter:none}
-:is(#_,html) main .flash-v714-face{border-radius:28px;box-shadow:var(--kc-shade)}
-:is(#_,html) main .flash-v714-front,:is(#_,html) main .hsk-v39-card .flash-v714-front{background:radial-gradient(circle at 50% 44%,#fbdfe3 0 min(150px,33%),transparent calc(min(150px,33%) + 1px)),#fff!important}
-:is(#_,html) main .flash-v714-front :is(.duck-focus-hanzi,.hanzi){color:var(--kc-lacquer)!important;font-weight:700!important}
-:is(#_,html) main .flash-v714-front :is(.duck-focus-pinyin,.duck-focus-word-meta){color:var(--kc-ink)!important}
-:is(#_,html) main .flash-v714-front :is(.duck-focus-face-label,.duck-focus-hint){color:var(--kc-muted)!important}
-:is(#_,html) main .flash-v714-front .duck-focus-pos{background:var(--kc-blush)!important;color:var(--kc-lacquer)!important}
-:is(#_,html) main .duck-focus-sound{border:0!important;border-radius:50%;background:var(--kc-blush)!important;color:var(--kc-lacquer)!important}
-:is(#_,html) main .duck-focus-sound:hover{background:var(--kc-lacquer)!important;color:#fff!important}
-:is(#_,html) main .duck-focus-example-shell{border:0;border-radius:18px;background:var(--kc-canvas)}
 :is(#_,html) main .flash-swipe-actions{margin-top:18px}
 :is(#_,html) main .duck-focus-ratings .btn{border-radius:99px}
 :is(#_,html) main .duck-focus-ratings kbd{display:none}
@@ -691,7 +670,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
  :is(#_,html) main .duck-room-redesign .duck-room-subnav{gap:16px}
  :is(#_,html) main .duck-room-redesign .duck-room-subnav button{font-size:14px}
 }
-:is(#_,html) main .flash-v714-front .duck-focus-sound{background:#fff!important}
 :is(#_,html) main .duck-vocab-row{box-shadow:none}
 :is(#_,html) main .match-card{background:var(--kc-canvas);box-shadow:none}
 :is(#_,html) main .match-card:hover:not(:disabled){background:#fff}
@@ -700,15 +678,51 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) .btn:is(.secondary,.outline),:is(#_,html) main .btn:is(.secondary,.outline):not(:hover){border-color:#ecc9cf}
 :is(#_,html) .duck-home .duck-hero-ring{width:68px;height:68px;flex-basis:68px}
 :is(#_,html) .duck-home .duck-hero-ring span{background:transparent}
-:is(#_,html) main .flash-v714-front,:is(#_,html) main .hsk-v39-card .flash-v714-front{background:radial-gradient(circle at 50% 37%,#fbdfe3 0 min(150px,33%),transparent calc(min(150px,33%) + 1px)),#fff!important}
 :is(#_,html) main .duck-room-redesign .duck-word-row>.btn:not(:hover){background:var(--kc-blush)!important;color:var(--kc-lacquer)!important}
 :is(#_,html) main .duck-room-redesign .duck-lesson-stage-footer .btn,:is(#_,html) main .duck-room-vocabulary>.btn{border-radius:99px!important}
-:is(#_,html) main .flash-v714-front .duck-focus-sound{background:var(--kc-canvas)!important}
 :is(#_,html) main .duck-lesson-options .btn{display:flex;align-items:center;gap:14px;padding-inline:16px}
 :is(#_,html) main .duck-choice-letter{position:static;margin:0}
-:is(#_,html) main .flash-v714-back .duck-focus-word-line{display:flex;align-items:center;justify-content:center;gap:14px}
-:is(#_,html) main .flash-v714-back .duck-focus-word-line .duck-focus-sound{position:static;flex:none;margin:0;transform:none}
 @media (max-width:760px){
  :is(#_,html) main .duck-room-redesign .duck-main-study-tabs .btn{font-size:13.5px;white-space:nowrap;padding-inline:2px;gap:4px}
  :is(#_,html) .duck-exam-setup .duck-exam-setup-close{margin-right:18px}
 }
+
+/* ---------- fixes (2026-12-25, second pass) ---------- */
+/* flashcard: the card of the first version of the site */
+:is(#_,html) main .flash-v714-face{border:1px solid #e7d9cb;border-radius:22px;box-shadow:0 5px 20px #382a2e0d}
+:is(#_,html) main .flash-v714-front,:is(#_,html) main .hsk-v39-card .flash-v714-front{background:linear-gradient(145deg,#8b2b44,#49232f)!important;color:#fffefa}
+:is(#_,html) main .flash-v714-front :is(.duck-focus-hanzi,.hanzi,.duck-focus-pinyin,.duck-focus-word-meta,.duck-focus-hint){color:#fffefa}
+:is(#_,html) main .flash-v714-front .duck-focus-face-label{color:#f4d9df}
+:is(#_,html) main .flash-v714-back{background:#fffefa;color:#49252d}
+
+/* headings: heavy ink, and the character sits on solid burgundy again */
+:is(#_,html) main :is(h1,h2,h3),:is(#_,html) main .duck-page-heading h1,:is(#_,html) .duck-home .duck-hero h1,:is(#_,html) .app-shell .sidebar .brand b,:is(#_,html) main :is(.duck-library-shortcut,.duck-skill-card,.duck-summary-item) strong{font-weight:1000!important}
+:is(#_,html) main :is(.duck-section-title,.section-head h2,.duck-section-line h2,.exam-library-heading h2){font-size:21px}
+:is(#_,html) main :is(.duck-review-panel h2,.duck-summary-top h2,.exam-card h2,.duck-game-room h2){font-size:20px}
+:is(#_,html) main .duck-page-heading{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:18px;align-items:center;align-content:center;padding:0;min-height:60px;margin:0 0 24px}
+:is(#_,html) main .duck-page-heading::before{position:static;grid-column:1;grid-row:1/span 2;width:60px;height:60px;font-size:30px;font-weight:900;background:var(--kc-lacquer);color:#fff1f2}
+:is(#_,html) main .duck-page-heading>*{grid-column:2}
+:is(#_,html) main .duck-page-heading h1{font-size:clamp(26px,2.5vw,36px);line-height:1.15}
+
+/* one left and right edge on every page */
+:is(#_,html) main .duck-focus-session[data-flash-browse=true],:is(#_,html) main .duck-focus-session[data-flash-browse=true] .duck-focus-layout{width:100%;max-width:none}
+:is(#_,html) main .duck-focus-sound{min-width:44px;min-height:44px}
+:is(#_,html) .topbar .top-profile{margin-right:-3px}
+/* the bar steps aside while reading down and returns on scroll up, so it never covers tabs or answers */
+:is(#_,html) .app-shell.duck-workspace .topbar{transition:transform .24s var(--kc-ease)}
+:is(#_,html) .app-shell.duck-workspace .topbar[data-topbar-away]:not(:focus-within){transform:translateY(-110%)}
+/* the gamepad is drawn low in its own box */
+:is(#_,html) svg.icon:has(path[d^="M7 10h10a5"]){transform:translateY(-15%)}
+:is(#_,html) main .task-cta{display:inline-grid;place-items:center}
+:is(#_,html) main .hsk-vocab-toolbar :is(input,select,.btn){min-height:48px}
+:is(#_,html) main .hsk-vocab-card .btn{height:44px;min-height:44px}
+@media (max-width:760px){
+ :is(#_,html) .topbar .top-profile{margin-right:-5px}
+ :is(#_,html) main .duck-page-heading{grid-template-columns:52px minmax(0,1fr);column-gap:14px;min-height:52px}
+ :is(#_,html) main .duck-page-heading::before{width:52px;height:52px;font-size:26px}
+ :is(#_,html) main .duck-page-heading h1{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){:is(#_,html) .app-shell.duck-workspace .topbar{transition:none}}
+:is(#_,html) .duck-home .duck-hero-score{align-items:center}
+:is(#_,html) .duck-home .duck-hero-score>*{margin-block:0;align-self:center}
+:is(#_,html) main .duck-focus-word-line{padding-inline:56px}

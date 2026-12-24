@@ -1,5 +1,5 @@
 import {azureEnabled,assessPronunciation,aggregatePronunciation} from "../_lib/hsk-pronunciation-v4.js";
-import {loadWriting,writingSpec} from "../_lib/hsk-writing-source.js";
+import {loadWriting} from "../_lib/hsk-writing-source.js";
 import {references as a} from "../_lib/hskk-references-a.js";
 import {references as b} from "../_lib/hskk-references-b.js";
 import {references as c} from "../_lib/hskk-references-c.js";
@@ -84,7 +84,7 @@ async function gradeOne(env,item,ref,kind){
  return {number:item.number,score,scope:ref?"source":"language_only",type,criteria,comment:x.comment.slice(0,600),suggestion:x.suggestion.slice(0,700),prompt:ref?.prompt??null,sourcePage:ref?.sourcePage??null,max:ref?.max??null,points:ref?.max!=null&&score!==null?round(ref.max*score/100):null};
 }
 async function gradeText(env,request,payload){
- const refs=payload.kind==="hsk"?await loadWriting(env,request,payload.code,payload.level):{};
+ const refs=payload.kind==="hsk"?await loadWriting(env,request,payload.code,payload.level,payload.items.map(i=>i.number)):{};
  const items=[];
  for(const item of payload.items){const ref=refs[item.number];items.push(await gradeOne(env,item,ref,payload.kind));}
  return items;

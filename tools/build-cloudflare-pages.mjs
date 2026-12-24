@@ -8,6 +8,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { buildWritingData, dataFile } from "./build-writing-data.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
@@ -118,6 +119,12 @@ if(html.includes("app-hsk-billing-v22-8.js"))throw Error("Refusing to publish V4
 // The legacy HTML question packs are no longer published in the PDF library.
 await fs.mkdir(path.join(output,"exam-content"),{recursive:true});
 await fs.writeFile(path.join(output,"exam-content","approved.json"),JSON.stringify([]));
+// Server-side writing grading: only the pictures are static files, under content-hashed names.
+const writing=await buildWritingData();
+if(await fs.readFile(dataFile,"utf8")!==writing.source)throw Error("Stale writing data: run node tools/build-writing-data.mjs and commit the result");
+await fs.mkdir(path.join(output,"writing-media"),{recursive:true});
+for(const [name,bytes] of writing.media)await fs.writeFile(path.join(output,"writing-media",name),bytes);
+console.log("Writing grading data:",writing.codes,"papers,",writing.media.size,"pictures");
 await fs.writeFile(path.join(output,"_headers"),[
  "/*",
  "  X-Content-Type-Options: nosniff",

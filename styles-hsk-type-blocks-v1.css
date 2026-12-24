@@ -486,4 +486,4 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-room-redesign .duck-word-row .word-char{background-image:none!important}
 :is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-list>h3{color:#fff6f7!important}
 :is(#_,html) main .duck-v730-roadmap .duck-v730-overview{background:var(--kc-beak)!important}
-:is(#_,html) main .duck-v730-roadmap .duck-v730-intro{background:var(--kc-lacquer)}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:var(--kc-lacquer)}

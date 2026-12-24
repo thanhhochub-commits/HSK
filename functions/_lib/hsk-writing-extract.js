@@ -30,13 +30,15 @@ export function extractWriting(pack,code,level){
   }
   for(let j=0;j<anchors.length;j++){
    const a=anchors[j],spec=writingSpec(level,a.num),slice=items.slice(a.end,anchors[j+1]?.j??items.length),txt=[a.rest,...slice.filter(i=>i.kind==="text").map(i=>clean(i.text))].filter(Boolean).join(" / "),images=slice.filter(i=>i.kind==="image");
-   if(!spec||out[a.num]||!txt||txt.length>1800||!/\p{Script=Han}/u.test(txt))continue;
-   if(spec.type==="hanzi"&&!/[（(]/.test(txt))continue;
+   /* A part heading that follows the last question of a part is not part of the question. */
+   const own=txt.replace(/[\s\/]*第\s*[一二三四]\s*部\s*分.*$/s,"");
+   if(!spec||out[a.num]||!own||own.length>1800||!/\p{Script=Han}/u.test(own))continue;
+   if(spec.type==="hanzi"&&!/[（(]/.test(own))continue;
    if(spec.type==="sentence"&&images.length)continue;
    if(["picture","essay_picture"].includes(spec.type)){
     if(images.length!==1||!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(images[0].src||"")||images[0].src.length>1200000)continue;
-    out[a.num]={...spec,prompt:txt,image:images[0].src,sourcePage:pg.page};
-   }else if(!images.length)out[a.num]={...spec,prompt:txt,sourcePage:pg.page};
+    out[a.num]={...spec,prompt:own,image:images[0].src,sourcePage:pg.page};
+   }else if(!images.length)out[a.num]={...spec,prompt:own,sourcePage:pg.page};
   }
  }
  // No guessed numbering: require a complete contiguous writing section before awarding any score.

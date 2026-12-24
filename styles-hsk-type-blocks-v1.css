@@ -487,3 +487,56 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-list>h3{color:#fff6f7!important}
 :is(#_,html) main .duck-v730-roadmap .duck-v730-overview{background:var(--kc-beak)!important}
 :is(#_,html) main .duck-v730-roadmap .duck-v730-intro{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:var(--kc-lacquer)}
+/* ---------- calmer type scale, and one content column shared by the top bar, the hero and the page ---------- */
+:is(#_,html) .app-shell .topbar{padding-inline:max(16px,calc((100% - 1160px)/2))}
+:is(#_,html) .app-shell .container{max-width:1240px}
+:is(#_,html) .duck-home .duck-hero{border-radius:0;background:var(--kc-lacquer);box-shadow:0 0 0 100vmax var(--kc-lacquer);clip-path:inset(0 -100vmax)}
+:is(#_,html) main .duck-page-heading{min-height:52px;padding-left:72px;margin:4px 0 22px}
+:is(#_,html) main .duck-page-heading::before{width:48px;height:48px;font-size:27px;border-radius:9px;box-shadow:1px 1px 0 #430812,2px 2px 0 #430812,3px 3px 0 #430812,4px 4px 0 #430812,5px 5px 0 #430812,10px 14px 14px #4d0a1626}
+:is(#_,html) main .duck-page-heading h1{font-size:clamp(22px,2.1vw,28px)}
+:is(#_,html) main .duck-page-heading p{margin-top:5px;font-size:14px}
+:is(#_,html) .duck-home .duck-hero h1{font-size:clamp(28px,3vw,40px);line-height:1.22}
+:is(#_,html) .duck-home .duck-hero-copy{max-width:460px}
+:is(#_,html) .duck-home .duck-hero-copy p{margin:14px 0 20px;font-size:15px}
+:is(#_,html) .duck-home .welcome-actions .btn{min-height:46px;padding:10px 20px;font-size:14px;border-radius:12px}
+:is(#_,html) .duck-home .duck-hero-score strong{font-size:19px}
+:is(#_,html) .duck-home .duck-hero-score :is(small,.duck-streak){font-size:13.5px}
+:is(#_,html) .duck-home .duck-goals-heading h2{font-size:20px}
+:is(#_,html) .duck-home .duck-goals-heading p{font-size:14px}
+:is(#_,html) main .duck-goal-card .study-pill{font-size:19px}
+:is(#_,html) main :is(.duck-section-title,.section-head h2,.duck-section-line h2,.exam-library-heading h2){font-size:18px}
+:is(#_,html) main :is(.duck-review-panel h2,.duck-summary-top h2){font-size:19px}
+:is(#_,html) main .duck-mini-stats strong,:is(#_,html) main .report-grid .big,:is(#_,html) main .duck-library-stats strong{font-size:21px}
+:is(#_,html) main :is(.duck-v730-levels .btn,.duck-v730-levels .duck-v730-level,.study-level-tab,.exam-levels .exam-level){min-height:44px;font-size:13.5px}
+:is(#_,html) main .duck-v730-chapter-head{padding-block:24px}
+:is(#_,html) main .duck-v730-chapter-head h1{font-size:clamp(26px,3.2vw,40px)}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro,:is(#_,html) main .duck-v730-roadmap .duck-v730-resume{padding:22px 26px}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro h2{font-size:clamp(28px,3vw,38px)}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-resume h3{font-size:clamp(25px,2.6vw,32px)}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-resume p{font-size:14px;margin-bottom:12px}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-resume .btn{padding:9px 20px;font-size:14px}
+:is(#_,html) main .duck-v730-roadmap .duck-book-band h2{font-size:19px}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-info h3{font-size:22px}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-info p{font-size:14px}
+:is(#_,html) main .duck-vocab-row .word-char{font-size:26px}
+:is(#_,html) main .duck-room-redesign .duck-word-row .word-char{font-size:34px}
+:is(#_,html) main .duck-grammar-summary h2{font-size:27px}
+:is(#_,html) main .duck-grammar-card h2{font-size:22px}
+:is(#_,html) main .duck-grammar-detail>h2{font-size:clamp(28px,3.4vw,40px)}
+:is(#_,html) main .duck-grammar-example strong{font-size:18px}
+:is(#_,html) main .duck-roadmap-grammar-point h3{font-size:21px}
+:is(#_,html) main .exam-card h2{font-size:19px}
+:is(#_,html) main .pro-hero h2{font-size:clamp(22px,2.3vw,29px)}
+:is(#_,html) main .pro-hero p{font-size:14.5px}
+:is(#_,html) main .pro-plan .pro-price{font-size:23px}
+:is(#_,html) main .flash-v714-front .duck-focus-hanzi{font-size:clamp(64px,min(13vw,18cqw),116px)!important}
+@media (max-width:760px){:is(#_,html) .duck-home .duck-hero{border-radius:0}:is(#_,html) .duck-home .duck-hero h1{font-size:30px}}
+:is(#_,html) main.container{margin-inline:auto!important}
+:is(#_,html) .kc-stage{height:clamp(280px,27vw,350px)}
+@media (max-width:760px){:is(#_,html) .kc-stage{height:280px}}
+:is(#_,html) main .duck-room-redesign .duck-focus-title strong{font-size:clamp(19px,2vw,26px)!important}
+:is(#_,html) main .duck-room-redesign .duck-lesson-heading{padding-block:20px}
+:is(#_,html) main .duck-room-redesign h2{font-size:21px}
+:is(#_,html) main .duck-room-redesign .duck-word-row>div:nth-child(2)>strong{font-size:16.5px}
+:is(#_,html) .kc-blocks{--s:clamp(70px,7.1vw,92px)}
+@media (max-width:760px){:is(#_,html) .kc-cloud>g:first-of-type{display:none}}

@@ -20,3 +20,7 @@
 .app-shell .hsk-ai-panel [hidden]{display:none!important}
 .app-shell .hsk-ai-panel .exam-actions{flex-wrap:wrap}
 @media(max-width:480px){.app-shell .hsk-ai-grade-head{gap:8px}.app-shell .hsk-ai-question-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.hsk-ai-errors{margin:6px 0 10px;padding-left:20px;line-height:1.65}
+.hsk-ai-errors li{margin:6px 0}
+.hsk-ai-panel [hidden]{display:none!important}

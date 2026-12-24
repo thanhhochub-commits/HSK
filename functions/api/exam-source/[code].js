@@ -1,3 +1,4 @@
+import {cues} from "../../_lib/hsk-exam-cues.js";
 // Anonymous source adapter: never uses owner credentials or changes Drive sharing.
 const assets={
   "H10901": {
@@ -163,9 +164,19 @@ function audioByteRange(value,length){
  }
  return [start,end];
 }
+// Cuts the MP3 at question n. Browsers seek VBR MP3s up to 12 s off, so the cut is made by byte offset.
+function fromQuestion(bytes,cue,n){
+ const at=cue.q[n-1];if(!cue.h)return bytes.subarray(at);
+ // A VBR stream needs its header frame, with the new length, for the player to show the right duration.
+ const [start,end,tag]=cue.h,head=bytes.slice(start,tag+4),from=at-(end-start),view=new DataView(bytes.buffer);
+ bytes.fill(0,from,at);bytes.set(head,from);
+ const fields=from+head.length;view.setUint32(fields,3);view.setUint32(fields+4,cue.n[n-1]);view.setUint32(fields+8,bytes.length-from);
+ return bytes.subarray(from);
+}
 export async function onRequestGet({request,params}){
- const kind=new URL(request.url).searchParams.get("kind"),code=String(params.code);
+ const query=new URL(request.url).searchParams,kind=query.get("kind"),question=query.get("q"),code=String(params.code);
  if(!Object.prototype.hasOwnProperty.call(assets,code)||!["pdf","audio"].includes(kind))return fail(404);
+ if(question!==null&&(kind!=="audio"||!/^[1-9]\d?$/.test(question)||!cues[code]?.q[question-1]))return fail(404);
  const [id,size,hash]=assets[code][kind];
  try{
   const r=await fetch("https://drive.google.com/uc?export=download&id="+id,{redirect:"follow",headers:{"Accept":kind==="pdf"?"application/pdf":"audio/mpeg,application/octet-stream"},signal:AbortSignal.timeout(15000)});
@@ -177,11 +188,12 @@ export async function onRequestGet({request,params}){
   const reader=r.body.getReader(),chunks=[];let length=0;
   for(;;){const {value,done}=await reader.read();if(done)break;length+=value.byteLength;if(length>size){await reader.cancel();return fail(503);}chunks.push(value);}
   if(hash&&length!==size)return fail(503);
-  const bytes=new Uint8Array(length);let at=0;for(const c of chunks){bytes.set(c,at);at+=c.byteLength;}
+  let bytes=new Uint8Array(length),at=0;for(const c of chunks){bytes.set(c,at);at+=c.byteLength;}
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
   if(hash&&digest!==hash)return fail(503);
   if(kind==='pdf'&&String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')return fail(503);
   if(kind==='audio'&&!(String.fromCharCode(...bytes.slice(0,3))==='ID3'||bytes[0]===255&&(bytes[1]&224)===224))return fail(503);
+  if(question!==null){if(cues[code].s!==length)return fail(503);bytes=fromQuestion(bytes,cues[code],Number(question));length=bytes.length;}
   const headers={"Content-Type":kind==="pdf"?"application/pdf":"audio/mpeg","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
   // Only exam listening audio supports seek; preserve the existing PDF path.
   if(kind==="audio"){

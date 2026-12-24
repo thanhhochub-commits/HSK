@@ -770,18 +770,30 @@ function mount(code,onReady){
  const el=visible(code);if(!el||!has(code))return;
  const s=current(code),audio=el.querySelector("#examNativeAudio");
  if(audio){
-  s.audio="/api/exam-source/"+code+"?kind=audio";s.audioFailed=false;
+  s.audio="/api/exam-source/"+code+"?kind=audio";s.audioFailed=false;s.audioFrom=0;
   audio.preload="none";audio.src=s.audio;
   const status=el.querySelector(".exam-file-audio");
   const setAudioStatus=message=>{if(status)status.textContent=message;};
   setAudioStatus("Bấm phát để nghe.");
-  audio.addEventListener("playing",()=>{s.audioFailed=false;setAudioStatus("Đang phát bài nghe.");setStatus(s);});
+  audio.addEventListener("playing",()=>{s.audioFailed=false;setAudioStatus("Đang phát bài nghe.");audioTitle(el,s);setStatus(s);});
   audio.addEventListener("error",()=>{s.audioFailed=true;setAudioStatus("Chưa tải được bài nghe. Bấm Tải lại âm thanh.");setStatus(s);});
   const retry=el.querySelector("[data-audio-retry]");
   if(retry)retry.onclick=()=>{s.audioFailed=false;audio.load();setAudioStatus("Đang tải lại bài nghe…");setStatus(s);audio.play().catch(()=>{});};
  }
  paint(code,onReady);
 }
+function audioTitle(el,s,opening){
+ const title=el.querySelector(".exam-native-audio-title small"),whole=el.querySelector("[data-audio-whole]");
+ if(title)title.textContent=!s.audioFrom?"Phát bài nghe của đề":(opening?"Đang mở câu ":"Nghe từ câu ")+s.audioFrom;
+ if(whole)whole.hidden=!s.audioFrom;
+}
+// Plays the listening audio from question n; n=0 is the whole recording.
+function listen(code,n){
+ const el=visible(code),audio=el&&el.querySelector("#examNativeAudio");if(!audio)return;
+ const s=current(code);s.audioFrom=n;s.audioFailed=false;
+ s.audio="/api/exam-source/"+code+"?kind=audio"+(n?"&q="+n:"");audio.src=s.audio;
+ audioTitle(el,s,true);setStatus(s);audio.play().catch(()=>{});
+}
 
-window.HSKExamNative={has,question:activeQuestion,ready:code=>{const s=states.get(code);return !!(s&&window.HSKExamPDF?.isReady(code));},mount,paint,refreshAnswers};
+window.HSKExamNative={has,listen,question:activeQuestion,ready:code=>{const s=states.get(code);return !!(s&&window.HSKExamPDF?.isReady(code));},mount,paint,refreshAnswers};
 })();

@@ -40,7 +40,7 @@ function mount(root,onReady){if(active?.root===root)return;dispose();if(!root)re
  document.addEventListener("fullscreenchange",()=>{if(live(x)){syncFull(x);resize(x);}}, {signal:x.listeners.signal});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&x.root.classList.contains("duck-pdf-expanded"))setExpanded(x,false);},{signal:x.listeners.signal});syncFull(x);x.input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();position(x,Math.max(1,Math.min(book.pages,Math.trunc(Number(x.input.value)||1))));}},{signal:x.listeners.signal});x.input.addEventListener("change",()=>position(x,Math.max(1,Math.min(book.pages,Math.trunc(Number(x.input.value)||1)))),{signal:x.listeners.signal});load(x);
 }
 function mountFor(code,slot,onReady){
- if(!papers[code]){slot.textContent="Chưa tìm thấy vị trí đề trong PDF.";return;}
+ if(!papers[code]){slot.textContent="Chưa mở được trang của câu này.";return;}
  const old=slot.querySelector(".duck-pdf-reader");
  if(old?.dataset.pdfCode===code){if(active?.root===old){if(active.ready)onReady?.();return;}mount(old,onReady);return;}
  slot.innerHTML=markup(code);mount(slot.querySelector(".duck-pdf-reader"),onReady);

@@ -10,7 +10,7 @@
   if(examples.length!==10||examples.some(e=>e.length!==2||!e[0]||!e[1])||new Set(examples.map(e=>e[0])).size!==10)throw Error("V24 invalid examples "+id+" "+title);
   special.set(id+":"+key(title),{title,rule,examples,kind});
  }
- add("book-1-1","你好 / 您好","Lời chào; 你 dùng thông thường, 您 dùng khi muốn thể hiện sự kính trọng. Đây là mẫu giao tiếp bổ trợ.",`你好，小明！~Chào Tiểu Minh!
+ add("book-1-1","你好 / 您好","Lời chào; 你 dùng thông thường, 您 dùng khi muốn thể hiện sự kính trọng.",`你好，小明！~Chào Tiểu Minh!
 你好，小红！~Chào Tiểu Hồng!
 你好，新同学！~Chào bạn học mới!
 你好，朋友！~Chào bạn!

@@ -1,12 +1,12 @@
 /* HSK Duck · lesson room, scoped to roadmap lesson sessions */
-.app-shell .container .duck-room-redesign{--room-wine:#79243b;--room-ink:#3d2930;--room-muted:#75605c;--room-line:#eadbd0;--room-paper:#fffdfa;width:100%;max-width:1040px;margin-inline:auto;min-width:0}
+.app-shell .container .duck-room-redesign{--room-wine:#79242d;--room-ink:#3d292b;--room-muted:#75605c;--room-line:#eadbd0;--room-paper:#fffcf7;width:100%;max-width:1040px;margin-inline:auto;min-width:0}
 .app-shell .container .duck-room-redesign .duck-lesson-header{gap:16px;margin-bottom:18px}
 .app-shell .container .duck-room-redesign .duck-lesson-heading{border:0;background:transparent;box-shadow:none;padding:0;min-width:0}
 .app-shell .container .duck-room-redesign .duck-focus-title strong{font-size:clamp(19px,2.5vw,27px);line-height:1.35;color:var(--room-ink);overflow-wrap:anywhere;white-space:normal}
 .app-shell .container .duck-room-redesign .duck-focus-title small{color:var(--room-muted);font-size:13px}
 .app-shell .container .duck-room-redesign .duck-main-study-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border:1px solid var(--room-line);background:#f4ece5;border-radius:16px;overflow:visible}
 .app-shell .container .duck-room-redesign .duck-main-study-tabs .btn{min-width:0;min-height:54px;padding:9px 6px;gap:7px;border:0;border-radius:11px;font-size:14px;white-space:normal;flex:unset;line-height:1.25;color:var(--room-muted);background:transparent}
-.app-shell .container .duck-room-redesign .duck-main-study-tabs .btn.is-current{background:var(--room-wine);color:#fff;box-shadow:0 3px 9px #79243b22}
+.app-shell .container .duck-room-redesign .duck-main-study-tabs .btn.is-current{background:var(--room-wine);color:#fff;box-shadow:0 3px 9px #79242d22}
 .app-shell .container .duck-room-redesign .duck-main-study-tabs .btn.is-current .duck-stage-done{color:#f4ffec}
 .app-shell .container .duck-room-redesign .duck-main-study-tabs .btn>.icon{width:18px;height:18px}
 .app-shell .container .duck-room-redesign .duck-lesson-stage-progress{padding:0 3px;color:var(--room-muted);gap:10px}
@@ -17,26 +17,26 @@
 .duck-room-section-title h2{margin:0 0 5px;font-size:clamp(19px,2.5vw,25px);color:var(--room-ink)}
 .duck-room-section-title p{margin:0;color:var(--room-muted);font-size:13px;line-height:1.55}
 .duck-room-activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.duck-room-activity{min-width:0;display:grid;grid-template-columns:48px minmax(0,1fr) 16px;gap:12px;text-align:left;align-items:center;min-height:90px;padding:15px;border:1px solid var(--room-line);border-radius:14px;background:#fffdfa;color:var(--room-ink);cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s;font:inherit}
-.duck-room-activity:hover,.duck-room-activity:focus-visible{border-color:#a96076;background:#fff6f4;box-shadow:0 4px 12px #79243b10}
+.duck-room-activity{min-width:0;display:grid;grid-template-columns:48px minmax(0,1fr) 16px;gap:12px;text-align:left;align-items:center;min-height:90px;padding:15px;border:1px solid var(--room-line);border-radius:14px;background:#fffcf7;color:var(--room-ink);cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s;font:inherit}
+.duck-room-activity:hover,.duck-room-activity:focus-visible{border-color:#a96067;background:#fff6f4;box-shadow:0 4px 12px #79242d10}
 .duck-room-activity-icon{height:48px;width:48px;display:grid;place-items:center;background:#f6e7e9;color:var(--room-wine);border-radius:13px}
 .duck-room-activity-icon .icon{width:22px;height:22px}
 .duck-room-activity:nth-child(2n) .duck-room-activity-icon{background:#efe7d8;color:#8a6339}
 .duck-room-activity-text{min-width:0;display:grid;gap:5px}
 .duck-room-activity-text strong{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
 .duck-room-activity-text small{font-size:12px;color:var(--room-muted);line-height:1.4;overflow-wrap:anywhere}
-.duck-room-arrow{font-size:24px;color:#9c6574}
+.duck-room-arrow{font-size:24px;color:#9c656a}
 .duck-room-activity-return{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--room-wine)}
 .duck-room-activity-return .btn{min-height:44px}
 .app-shell .container .duck-room-redesign .duck-lesson-stage-content{padding:clamp(16px,3vw,28px);background:var(--room-paper);border:1px solid var(--room-line);border-radius:18px;box-shadow:0 5px 22px #5d2d3109}
 .duck-room-redesign .duck-lesson-stage-caption{margin-bottom:12px}
 .duck-room-redesign .duck-room-vocabulary .duck-word-list{display:grid;gap:8px;margin-top:16px}
-.duck-room-redesign .duck-room-vocabulary .duck-word-row{border:1px solid var(--room-line);border-radius:12px;background:#fffdfa;padding:13px;min-width:0}
+.duck-room-redesign .duck-room-vocabulary .duck-word-row{border:1px solid var(--room-line);border-radius:12px;background:#fffcf7;padding:13px;min-width:0}
 .duck-room-redesign .duck-room-vocabulary .word-char{color:var(--room-wine)}
 .duck-room-redesign .duck-room-vocabulary .duck-word-row .btn{min-height:44px;min-width:44px}
 .duck-room-redesign .duck-lesson-stage-footer .btn{min-height:44px}
 .duck-room-summary .duck-summary-item{min-height:90px;border-radius:14px}
-.duck-room-summary .duck-summary-item strong{font-size:16px;color:#79243b}
+.duck-room-summary .duck-summary-item strong{font-size:16px;color:#79242d}
 @media(max-width:740px){
  .app-shell .container .duck-room-redesign .duck-main-study-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px;border-radius:12px}
  .app-shell .container .duck-room-redesign .duck-main-study-tabs .btn{min-width:0;min-height:58px;flex-direction:column;gap:4px;font-size:11px;padding:7px 2px;white-space:normal}

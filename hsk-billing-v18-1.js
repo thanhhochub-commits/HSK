@@ -25,7 +25,7 @@ const billing={
   async signOut(){},
   async createPlanCheckout(){throw Error("Chưa kết nối thanh toán")},
   async checkPayment(){throw Error("Chưa kết nối kiểm tra giao dịch")},
-  async restoreRecoveryCode(){throw Error("Chưa kết nối máy chủ")},
+  async restoreRecoveryCode(){throw Error("Chưa kết nối được máy chủ")},
   getRecoveryCode(){return null},
 };
 window.HSKPayment=billing;
@@ -88,7 +88,7 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
     const token=localStorage.getItem("hsk-panda-guest-token");
     const code=Number(localStorage.getItem("hsk-panda-guest-order"));
     if(!recognized(token)||!Number.isSafeInteger(code))
-      throw Error("Không có phiên dùng thử cũ");
+      throw Error("Không có phiên dùng thử trước đó");
     const {data,error}=await db.functions.invoke("hsk-guest-status",{
       body:{guestToken:token,orderCode:code},
     });
@@ -133,10 +133,10 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
     if(error||!data||!data.orderCode||!data.checkoutUrl||
       !recognized(data.guestToken)||data.planCode!==planCode||
       Number(data.amountVnd)!==plan.amount||Number(data.days)!==plan.days)
-      throw Error(data?.error||error?.message||"Chưa tạo được QR thanh toán payOS");
+      throw Error(data?.error||error?.message||"Chưa tạo được mã QR thanh toán");
     const destination=new URL(data.checkoutUrl);
     if(destination.protocol!=="https:"||!destination.hostname.endsWith(".payos.vn"))
-      throw Error("Địa chỉ thanh toán không thuộc payOS");
+      throw Error("Địa chỉ thanh toán không hợp lệ");
     // Persist BEFORE navigating to payOS so the returning customer can be identified.
     localStorage.setItem("hsk-panda-plan-token",data.guestToken);
     localStorage.setItem("hsk-panda-plan-order",String(data.orderCode));

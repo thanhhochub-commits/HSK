@@ -95,7 +95,7 @@ window.DUCK_LINKED_LESSONS_V727=[
     "grammar": [
       [
         "你好 / 您好",
-        "Chọn 你 với người quen; 您 khi cần lịch sự. Đây là mẫu giao tiếp bổ trợ, bài gốc tập trung vào pinyin.",
+        "Chọn 你 với người quen; 您 khi cần lịch sự. Đây là mẫu câu giao tiếp thường gặp.",
         "您好，王老师！",
         "Em chào thầy/cô Vương!"
       ],
@@ -245,7 +245,7 @@ window.DUCK_LINKED_LESSONS_V727=[
     "grammar": [
       [
         "谢谢 / 不客气",
-        "Mẫu cảm ơn và đáp lại. Bài gốc tiếp tục luyện pinyin, đây là cách dùng giao tiếp bổ trợ.",
+        "Mẫu câu cảm ơn và đáp lại trong giao tiếp hằng ngày.",
         "谢谢你的帮助！不客气。",
         "Cảm ơn bạn đã giúp đỡ! Đừng khách sáo."
       ],
@@ -345,7 +345,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "động từ",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -362,7 +362,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "đại từ nghi vấn",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -379,7 +379,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "danh từ",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -396,7 +396,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "đại từ",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -413,7 +413,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "động từ",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -430,7 +430,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "danh từ",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -447,7 +447,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "trợ từ nghi vấn",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -464,7 +464,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "danh từ",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -481,7 +481,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "danh từ",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -498,7 +498,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "danh từ riêng",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -515,7 +515,7 @@ window.DUCK_LINKED_LESSONS_V727=[
           "src": "own"
         },
         "pos": "danh từ riêng",
-        "source": "Từ mới đối chiếu · giáo trình bài 3",
+        "source": "Từ mới bài 3",
         "sourceV8": "textbook-topic"
       },
       {
@@ -647,7 +647,7 @@ window.DUCK_LINKED_LESSONS_V727=[
       ]
     ],
     "coverageV810": {
-      "source": "Giáo trình PDF 26–33; sách bài tập PDF 15–22",
+      "source": "HSK 1 · Bài 3",
       "vocab": true,
       "grammar": true,
       "originalExercises": false,

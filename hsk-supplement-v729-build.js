@@ -22,7 +22,7 @@
   const example=fix?fix.slice(1):dialogue.find(d=>segments.every(t=>d[0].includes(t)))||dialogue[1];
   const grammar=[[title,explanations[key]||hint.join(":").trim()||"Quan sát cấu trúc trong ví dụ.",example[0],example[1]]];
   words.forEach(w=>{const d=dialogue.find(d=>d[0].includes(w.h));if(d)w.lessonExample={cn:d[0],vi:d[1],src:"own"};});
-  return {id:"book-"+key,n,level,sourceStatus:"supplement",pages:"Chủ đề bổ trợ",audioRef:"Không dùng audio sách",words,grammar,dialogue,listen:dialogue[1][0]};
+  return {id:"book-"+key,n,level,sourceStatus:"supplement",pages:"Chủ đề mở rộng",audioRef:"",words,grammar,dialogue,listen:dialogue[1][0]};
  });
  function question(q,answer,wrong,slot){const options=[...new Set(wrong.filter(x=>x!==answer))].slice(0,3),a=slot%(options.length+1);options.splice(a,0,answer);return [q,options,a];}
  parsed.forEach((l,index)=>{

@@ -6,7 +6,7 @@
   --topbar-ink: #342c31;
   --topbar-edge: #fffdf9;
   --topbar-border: rgba(92, 76, 80, .32);
-  --topbar-hover: #f6ebed;
+  --topbar-hover: #f6ebec;
   --topbar-control: #fffdf9;
   position: sticky;
   top: 0;
@@ -20,10 +20,10 @@
 }
 .app-shell.duck-workspace.duck-home .topbar:not([data-topbar-tone="dark"]) {
   --topbar-ink: #fff9ed;
-  --topbar-edge: #65172f;
+  --topbar-edge: #661d26;
   --topbar-border: rgba(255, 249, 237, .50);
-  --topbar-hover: #76243c;
-  --topbar-control: #65172f;
+  --topbar-hover: #76242c;
+  --topbar-control: #661d26;
 }
 .app-shell.duck-workspace.duck-home .topbar :is(.topbar-location,.topbar-location-label,.topbar-location strong,.top-profile,.profile-meta,.profile-meta small,.top-profile > .icon,.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu,.duck-top-xp),
 .app-shell.duck-workspace:not(.duck-home) .topbar :is(.topbar-location,.topbar-location-label,.topbar-location strong,.top-profile,.profile-meta,.profile-meta small,.top-profile > .icon,.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu,.duck-top-xp) {
@@ -62,17 +62,17 @@
 }
 .app-shell.duck-workspace.duck-home .topbar .profile-avatar,
 .app-shell.duck-workspace:not(.duck-home) .topbar .profile-avatar {
-  background: #7b1732;
+  background: #79252e;
   color: #fff;
-  border-color: #7b1732;
+  border-color: #79252e;
 }
 .app-shell.duck-workspace.duck-home .topbar:not([data-topbar-tone="dark"]) .profile-avatar {
   background: #f9e3b5;
-  color: #581027;
+  color: #5a1820;
   border-color: #f9e3b5;
 }
 .app-shell.duck-workspace .topbar .duck-profile-menu {
-  background: #fffdfa;
+  background: #fffcf7;
   color: #342c31;
   border-color: #e8dcd7;
   -webkit-backdrop-filter: none;

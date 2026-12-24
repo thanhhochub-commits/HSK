@@ -22,7 +22,7 @@ function build(pool,existing){
    return {question:"“"+v[0]+"” có nghĩa nào theo bảng từ vựng?",options,answer,why:v[0]+" ("+v[1]+"): "+v[2]};
   });
   quiz.push(grammarQ);
-  result.push({id,level,title,topic,grammar,rule,dialogue,vocab,wordIds:records.map(w=>w.id),quiz,expanded:true,free:false,question:grammarQ.question,options:grammarQ.options,answer:grammarQ.answer,why:grammarQ.why,band:level>=7?"HSK 7–9 · phân bổ luyện tập nội bộ":"HSK "+level+" · theo từ vựng nguồn"});
+  result.push({id,level,title,topic,grammar,rule,dialogue,vocab,wordIds:records.map(w=>w.id),quiz,expanded:true,free:false,question:grammarQ.question,options:grammarQ.options,answer:grammarQ.answer,why:grammarQ.why,band:level>=7?"HSK 7–9 · phân bổ luyện tập nội bộ":"HSK "+level+" · từ vựng theo chủ đề"});
  });
  return result;
 }

@@ -1,5 +1,5 @@
 /* Lesson room look, matching the roadmap path. CSS only: markup and actions are unchanged. */
-.app-shell main.container .duck-room-redesign{--lk-wine:#7b1732;--lk-deep:#470b1f;--lk-gold:#f0b84a;--lk-jade:#1f7a5c;--lk-paper:#fffdf8;--lk-ink:#2e151d;--lk-line:#ead9c2;--lk-hanzi:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
+.app-shell main.container .duck-room-redesign{--lk-wine:#79252e;--lk-deep:#47121a;--lk-gold:#f0b84a;--lk-jade:#1f7a5c;--lk-paper:#fffdf8;--lk-ink:#2e1518;--lk-line:#ead9c2;--lk-hanzi:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
 
 /* banner: lesson title and progress */
 .app-shell main.container .duck-room-redesign .duck-lesson-header{display:flex;flex-direction:column;align-items:stretch;gap:14px}

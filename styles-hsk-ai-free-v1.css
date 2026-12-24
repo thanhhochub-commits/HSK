@@ -1,6 +1,6 @@
 /* HSK Duck free AI feedback: same exam palette, responsive. */
 .app-shell .hsk-ai-panel{padding:20px;margin:16px 0;min-width:0}
-.app-shell .hsk-ai-panel h2{font-size:20px;color:#7b1732;margin:0 0 8px}
+.app-shell .hsk-ai-panel h2{font-size:20px;color:#79252e;margin:0 0 8px}
 .app-shell .hsk-ai-consent{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.6;margin:12px 0;cursor:pointer}
 .app-shell .hsk-ai-consent input{margin-top:5px;flex:none;width:16px;height:16px}
 .app-shell .hsk-ai-segment{display:flex;align-items:center;gap:10px;margin:12px 0}
@@ -12,7 +12,7 @@
 @media(max-width:480px){.app-shell .hsk-ai-panel{padding:14px}.app-shell .hsk-ai-panel .btn{width:100%;justify-content:center}}
 
 .app-shell .hsk-ai-grade-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0}
-.app-shell .hsk-ai-score{font-size:20px;color:#7b1732;white-space:nowrap}
+.app-shell .hsk-ai-score{font-size:20px;color:#79252e;white-space:nowrap}
 .app-shell .hsk-ai-question-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:6px;margin:12px 0}
 .app-shell .hsk-ai-question-grid .btn{padding:6px;min-width:0;width:100%;min-height:38px;justify-content:center}
 .app-shell .hsk-ai-question-grid .hsk-ai-recorded{box-shadow:inset 0 -3px 0 #36815e}

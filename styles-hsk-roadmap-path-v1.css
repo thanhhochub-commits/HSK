@@ -1,7 +1,7 @@
 /* Roadmap as a path: lessons are stations along one line, alternating sides on wide screens.
    Markup and actions are unchanged; this file only restyles .duck-v730-roadmap. */
 .app-shell main .duck-v730-roadmap{
-  --rm-wine:#7b1732;--rm-deep:#470b1f;--rm-gold:#f0b84a;--rm-jade:#1f7a5c;--rm-paper:#fffdf8;--rm-ink:#2e151d;--rm-line:#ead9c2;
+  --rm-wine:#79252e;--rm-deep:#47121a;--rm-gold:#f0b84a;--rm-jade:#1f7a5c;--rm-paper:#fffdf8;--rm-ink:#2e1518;--rm-line:#ead9c2;
   --rm-hanzi:"Noto Serif SC","Songti SC",STSong,SimSun,serif;
 }
 .app-shell main .duck-v730-roadmap .duck-page-heading{border:0;margin-bottom:14px;padding-bottom:0}

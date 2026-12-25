@@ -1,6 +1,6 @@
-/* HSK Duck "movable type" look. Loaded last; restyles every screen from one set of tokens.
+/* HSK Buffalo "movable type" look. Loaded last; restyles every screen from one set of tokens.
    Idea: Chinese movable type. Characters sit on raised blocks, controls press down like keys.
-   Colors come from hsk-duck-logo.webp. The :is(#_,html) prefix only raises specificity above the older sheets. */
+   Colors come from hsk-buffalo-logo.webp. The :is(#_,html) prefix only raises specificity above the older sheets. */
 :root{
  --kc-lacquer:#6b1020;--kc-lacquer-deep:#4d0a16;--kc-ink:#1a0a0f;--kc-text:#2e141b;--kc-muted:#7a5560;
  --kc-canvas:#fdf4f5;--kc-paper:#ffffff;--kc-blush:#f9dde0;--kc-clay:#e3b4bb;--kc-line:#f2d3d7;--kc-beak:#f0bbc0;--kc-rose:#a84456;--kc-jade:#1f7a5c;
@@ -126,21 +126,17 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) .duck-home .duck-hero-score strong{font-family:var(--kc-display);font-weight:400;font-size:24px;color:#fff1f2}
 :is(#_,html) .duck-home .duck-hero-score :is(small,.duck-streak){font-size:15px;color:#f3ced4;margin:0}
 
-/* the scene: a dragon in front of the moon, chasing a pearl that shows the current lesson */
+/* the scene: a buffalo in front of the moon, chasing a pearl that shows the current lesson */
 .kc-stage{grid-area:stage;position:relative;--look-x:0px;--look-y:0px}
 .kc-stage svg{display:block;width:100%;height:100%;overflow:visible}
 .kc-stage :is(.kc-back,.kc-front,.kc-mid,.kc-pearl-at){transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .kc-stage .kc-mid{transform:translate(var(--look-x),var(--look-y))}
 .kc-stage .kc-front{transform:translate(calc(var(--look-x)*2),var(--look-y))}
 .kc-stage .kc-back{transform:translate(calc(var(--look-x)*-1),0)}
-.kc-dragon{animation:kc-float 6s ease-in-out infinite alternate}
-.kc-head{transform-origin:236px 250px;animation:kc-nod 6s ease-in-out infinite alternate}
+.kc-buffalo{animation:kc-float 6s ease-in-out infinite alternate}
 .kc-pearl{animation:kc-float 4s ease-in-out infinite alternate-reverse}
-.kc-lid{opacity:0;animation:kc-blink 5.5s linear infinite}
 .kc-pearl text{font-family:var(--kc-hanzi)}
 @keyframes kc-float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
-@keyframes kc-nod{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
-@keyframes kc-blink{0%,33%,40%,87%{opacity:0}30%,37%,83.5%{opacity:1}}
 
 :is(#_,html) .duck-home .duck-goals{margin:34px 0 0;padding:0;border:0;background:transparent;box-shadow:none}
 :is(#_,html) .duck-home .duck-goals-heading h2{font-family:var(--kc-body);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--kc-ink)}
@@ -517,7 +513,7 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-room-redesign h2{font-size:21px}
 :is(#_,html) main .duck-room-redesign .duck-word-row>div:nth-child(2)>strong{font-size:16.5px}
 
-/* ---------- soft layer (2026-12-25): Nunito, flat controls, rounded light surfaces, dragon home, calmer study rooms ---------- */
+/* ---------- soft layer (2026-12-25): Nunito, flat controls, rounded light surfaces, buffalo home, calmer study rooms ---------- */
 :root{--kc-shade:0 1px 2px #6b10200d,0 10px 28px -12px #6b102026;--kc-wine:linear-gradient(120deg,#6b1020 0%,#7e1a2d 55%,#a5354c 100%);--kc-gold:#f6bd77;--kc-cream:#fff3e2;--kc-mint:#e4f3ec}
 :is(#_,html) body{font-weight:500}
 :is(#_,html) main :is(h1,h2,h3),:is(#_,html) main .duck-page-heading h1,:is(#_,html) .duck-home .duck-hero h1,:is(#_,html) .app-shell .sidebar .brand b{font-family:var(--kc-body);font-weight:800;letter-spacing:-.01em}
@@ -561,7 +557,7 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 /* ---------- inside a lesson ---------- */
 :is(#_,html) main .duck-v730-chapter-head,:is(#_,html) main .duck-room-redesign .duck-lesson-heading{position:relative;padding-right:190px!important}
 :is(#_,html) main .duck-room-redesign .duck-lesson-heading{background:var(--kc-wine)!important;border-radius:26px!important;align-items:center;min-height:112px}
-:is(#_,html) main .duck-room-redesign .duck-lesson-heading::after,:is(#_,html) main .duck-v730-chapter-head::after{content:"";position:absolute;right:26px;top:auto;bottom:-22px;width:136px;height:114px;opacity:1;transform:none;background:url(hsk-dragon-wave.svg?v=7) center/contain no-repeat;pointer-events:none}
+:is(#_,html) main .duck-room-redesign .duck-lesson-heading::after,:is(#_,html) main .duck-v730-chapter-head::after{content:"";position:absolute;right:26px;top:auto;bottom:0;width:136px;height:114px;opacity:1;transform:none;background:url(hsk-buffalo-wave.svg?v=1) center bottom/contain no-repeat;pointer-events:none}
 :is(#_,html) main .duck-room-redesign .duck-focus-title strong{font-family:Nunito,var(--kc-hanzi);font-weight:800}
 :is(#_,html) main .duck-room-redesign .duck-focus-title small{border-radius:99px;background:#ffffff2b;color:#fff1f2!important;font-weight:600}
 :is(#_,html) main .duck-room-redesign .duck-focus-exit{border:0!important;border-radius:50%;background:#ffffff26!important}
@@ -646,7 +642,7 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
  :is(#_,html) main .exam-levels.hskk-exam-levels{border-radius:24px}
  :is(#_,html) main .duck-v730-chapter-head{padding-right:112px!important}
  :is(#_,html) main .duck-room-redesign .duck-lesson-heading{padding-right:18px!important;padding-bottom:20px!important}
- :is(#_,html) main .duck-v730-chapter-head::after{right:10px;bottom:-12px;width:98px;height:82px}
+ :is(#_,html) main .duck-v730-chapter-head::after{right:10px;bottom:0;width:98px;height:82px}
  :is(#_,html) main .duck-room-redesign .duck-lesson-heading::after{display:none}
  :is(#_,html) main .duck-room-redesign .duck-main-study-tabs{border-radius:22px}
  :is(#_,html) main .duck-room-redesign .duck-main-study-tabs .btn{border-radius:18px}
@@ -760,7 +756,7 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .exam-native-audio [data-audio-whole]:not([hidden]){margin-left:auto}
 :is(#_,html) main .exam-native-nav .exam-number-grid{grid-template-columns:repeat(auto-fill,44px);column-gap:4px;justify-content:space-between}
 
-/* ---------- home: one rounded card holds the copy, the progress and the whole dragon ---------- */
+/* ---------- home: one rounded card holds the copy, the progress and the whole buffalo ---------- */
 :is(#_,html) .duck-home .duck-hero{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);grid-template-areas:"copy stage" "score stage";align-items:center;gap:0 28px;min-height:0;margin:0;padding:36px 32px 36px 44px;overflow:hidden;clip-path:none;border-radius:40px;box-shadow:0 26px 50px -30px #6b1020a6;isolation:isolate;
  background:radial-gradient(46% 90% at 80% 46%,#d5566f 0%,#d5566f00 74%),radial-gradient(44% 80% at 0% 108%,#c4405a 0%,#c4405a00 72%),linear-gradient(120deg,#4a0915,#7c1529)}
 :is(#_,html) .duck-home .duck-hero::before{content:"";display:block;position:absolute;z-index:-1;inset:0;width:auto;height:auto;margin:0;opacity:1;border:0;transform:none;-webkit-mask:none;mask:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='44' fill='none' stroke='%23fff' stroke-opacity='.06' stroke-width='1.5'%3E%3Ccircle cx='44' cy='44' r='42'/%3E%3Ccircle cx='44' cy='44' r='30'/%3E%3Ccircle cx='44' cy='44' r='18'/%3E%3Ccircle cx='0' cy='66' r='42'/%3E%3Ccircle cx='88' cy='66' r='42'/%3E%3C/svg%3E")!important}
@@ -784,10 +780,29 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
  :is(#_,html) .duck-home .duck-hero-score>:is(strong,small,.duck-streak){font-size:15px}
 }
 
-/* the dragon blinks and waves; its drawing is unchanged */
-.kc-lid{animation:kc-blink 4.6s step-end infinite}
-.kc-wave{transform-origin:266px 309px;animation:kc-wave 7s ease-in-out infinite}
-@keyframes kc-wave{0%,8%,50%,100%{transform:none}15%,23%,31%,39%{transform:translate(-30px,-12px) rotate(98deg)}19%,27%,35%{transform:translate(-30px,-12px) rotate(56deg)}43%{transform:translate(-30px,-12px) rotate(78deg)}}
+/* the buffalo tilts its head, blinks, winks once, then waves; the flag keeps flying */
+.kc-stage .bf-head{transform-origin:200px 274px;animation:bf-nod 6s ease-in-out infinite alternate}
+.kc-stage .bf-eye{transform-box:fill-box;transform-origin:center;animation:bf-blink 8s linear infinite}
+.kc-stage .bf-eo{animation-name:bf-wink}
+.kc-stage .bf-ec{animation:bf-lid 8s step-end infinite}
+.kc-stage .bf-arm{transform-origin:96px 306px;animation:bf-wave 8s ease-in-out infinite}
+.kc-stage .bf-flagarm{transform-origin:232px 290px;animation:bf-sway 3s ease-in-out infinite alternate}
+.kc-stage .bf-cloth{animation:bf-cloth 1.8s ease-in-out infinite alternate}
+.kc-stage .bf-star{transform-box:fill-box;transform-origin:center;animation:bf-star 1.8s ease-in-out infinite alternate}
+.kc-stage .bf-tail{transform-origin:256px 350px;animation:bf-tail 2.6s ease-in-out infinite alternate}
+.kc-stage :is(.bf-earL,.bf-earR){transform-box:fill-box;animation:bf-ear 8s ease-in-out infinite}
+.kc-stage .bf-earL{transform-origin:right center}
+.kc-stage .bf-earR{transform-origin:left center;animation-direction:reverse}
+@keyframes bf-nod{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes bf-blink{0%,61%,64%,100%{transform:none}62.5%{transform:scaleY(.08)}}
+@keyframes bf-wink{0%,11%{transform:none;opacity:1}12.4%{transform:scaleY(.1);opacity:1}12.5%,19%{transform:scaleY(.1);opacity:0}19.1%{transform:scaleY(.1);opacity:1}20.5%,61%,64%,100%{transform:none;opacity:1}62.5%{transform:scaleY(.08)}}
+@keyframes bf-lid{0%{opacity:0}12.4%{opacity:1}19.1%{opacity:0}}
+@keyframes bf-wave{0%,22%,58%,100%{transform:rotate(-8deg)}28%,38%,48%{transform:rotate(9deg)}33%,43%,53%{transform:rotate(-15deg)}}
+@keyframes bf-sway{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes bf-cloth{from{d:path("M392 58C422 40 450 76 488 58V122C450 140 422 104 392 122Z")}to{d:path("M392 58C422 76 450 40 488 58V122C450 104 422 140 392 122Z")}}
+@keyframes bf-star{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes bf-tail{from{transform:rotate(-6deg)}to{transform:rotate(9deg)}}
+@keyframes bf-ear{0%,20%,26%,32%,70%,100%{transform:none}23%,29%{transform:rotate(8deg)}}
 .kc-stage .kc-back{animation:kc-drift 9s ease-in-out infinite alternate}
 @keyframes kc-drift{from{translate:-7px 0}to{translate:9px 0}}
 @media (prefers-reduced-motion:reduce){.kc-stage *{animation:none!important}}
@@ -795,16 +810,16 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 /* page shells follow the container, so collapsing the sidebar widens every screen */
 :is(#_,html) .container :is(.duck-v730-roadmap,.duck-v730-chapter,.exam-native-shell){max-width:none}
 
-/* the waving dragon sits at the right end of every red title panel */
+/* the waving buffalo sits at the right end of every red title panel */
 :is(#_,html) main .duck-room-redesign .duck-lesson-heading::after,:is(#_,html) main .duck-v730-chapter-head::after{width:170px}
 :is(#_,html) main :is(.duck-page-heading,.duck-library-intro){position:relative;overflow:hidden;padding-right:200px!important}
-:is(#_,html) main :is(.duck-page-heading,.duck-library-intro)::after{content:"";position:absolute;right:22px;bottom:-14px;width:160px;height:105px;background:url(hsk-dragon-wave.svg?v=7) center/contain no-repeat;pointer-events:none}
+:is(#_,html) main :is(.duck-page-heading,.duck-library-intro)::after{content:"";position:absolute;right:22px;bottom:0;width:152px;height:101px;background:url(hsk-buffalo-wave.svg?v=1) center bottom/contain no-repeat;pointer-events:none}
 :is(#_,html) main .duck-library-intro .duck-page-heading{padding-right:0!important}
 :is(#_,html) main .duck-library-intro .duck-page-heading::after{display:none}
 @media (max-width:760px){
  :is(#_,html) main .duck-v730-chapter-head::after{width:104px}
- /* phones: the dragon peeks from the bottom edge, under the description */
+ /* phones: the buffalo peeks from the bottom edge, under the description */
  :is(#_,html) main :is(.duck-page-heading,.duck-library-intro){padding-right:16px!important;padding-bottom:58px!important}
- :is(#_,html) main :is(.duck-page-heading,.duck-library-intro)::after{right:8px;bottom:-9px;width:92px;height:67px}
+ :is(#_,html) main :is(.duck-page-heading,.duck-library-intro)::after{right:8px;bottom:0;width:92px;height:61px}
  :is(#_,html) main .duck-library-intro .duck-page-heading{padding:0!important}
 }

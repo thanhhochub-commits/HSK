@@ -41,15 +41,15 @@ console.log("PASS: V46 redesign absent; billing remains disabled; server source 
 console.log("NOTE: Supabase CORS and Auth redirect URLs must be updated once real *.pages.dev hostname is known");
 
 
-/* HSK Duck branding checks: keep the V45b release contract and legacy learning keys. */
+/* HSK Buffalo branding checks: keep the V45b release contract and legacy learning keys. */
 assert.match(html,/hsk-duck-v1-20261202/);
-assert.match(html,/<title>HSK Duck/);
+assert.match(html,/<title>HSK Buffalo/);
 assert.ok(!/HSK Panda|🐼/.test(html),"Old public branding in HTML");
 const duckCss=await fs.readFile(path.join(root,"styles-hsk-duck-v1.css"),"utf8");
 assert.match(duckCss,/--atelier-bg:#faf7f0/);
 const duckHero=await fs.readFile(path.join(root,"hsk-atelier-hero-v44.svg"),"utf8");
 assert.match(duckHero,/<title[^>]*>Vịt học giả HSK Duck/);
-assert.match(await fs.readFile(path.join(root,"favicon.svg"),"utf8"),/aria-label="HSK Duck"/);
+assert.match(await fs.readFile(path.join(root,"favicon.svg"),"utf8"),/aria-label="HSK Buffalo"/);
 const duckApp=await fs.readFile(path.join(root,"app-hsk-billing-v22-7.js"),"utf8");
 for(const source of [duckApp]){
   assert.ok(!/HSK Panda|HSK PANDA|Panda AI Tutor|🐼|gấu trúc/.test(source),"Old visible brand remains");
@@ -58,9 +58,9 @@ for(const source of [duckApp]){
 assert.ok(duckApp.includes('localStorage.getItem("hsk-panda-v1")'),"Preserve stored progress");
 assert.ok(duckApp.includes('localStorage.setItem("hsk-panda-v1"'),"Preserve progress persistence");
 assert.doesNotMatch(duckApp,/HSKPandaTutor|Duck AI Tutor|tutorPage/);assert.doesNotMatch(html,/hsk-panda-tutor-v45\.js|styles-hsk-panda-ai-v45\.css/);
-console.log("PASS: HSK Duck branding, JavaScript syntax and existing progress keys");
+console.log("PASS: HSK Buffalo branding, JavaScript syntax and existing progress keys");
 
-const approvedLogo=await fs.readFile(path.join(root,"hsk-duck-logo.webp"));assert.equal(approvedLogo.toString("ascii",0,4),"RIFF");assert.equal(approvedLogo.toString("ascii",8,12),"WEBP");assert.match(html,/hsk-duck-logo\.webp/);assert.match(duckApp,/hsk-duck-logo\.webp/);console.log("PASS: approved HSK Duck logo asset");
+const approvedLogo=await fs.readFile(path.join(root,"hsk-buffalo-logo.webp"));assert.equal(approvedLogo.toString("ascii",0,4),"RIFF");assert.equal(approvedLogo.toString("ascii",8,12),"WEBP");assert.match(html,/hsk-buffalo-logo\.webp/);assert.match(duckApp,/hsk-buffalo-logo\.webp/);console.log("PASS: approved HSK Buffalo logo asset");
 
 
 assert.match(html,/duck-refined-v4-20261202/);

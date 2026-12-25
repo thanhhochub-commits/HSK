@@ -1145,3 +1145,8 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 :is(#_,html) dialog[open]>:is(.modal,.dialog,div,form,section):first-child{border-color:var(--hz-gold)}
 :is(#_,html) :is(dialog,.modal-card,.duck-command-dialog){border-color:var(--hz-gold)}
 :is(#_,html) .app-shell .duck-sidebar-bottom .nav-item.active::after{content:none!important}
+@media (min-width:761px) and (max-width:1240px){
+ :is(#_,html) main :is(.duck-page-heading,.duck-library-intro,.duck-v730-chapter-head,.duck-room-redesign .duck-lesson-heading){background-size:auto 72%,512px,auto!important}
+ :is(#_,html) main .duck-page-heading p{max-width:calc(100% - 395px)}
+ :is(#_,html) main .duck-library-intro .duck-page-heading{background-size:0 0!important}
+}

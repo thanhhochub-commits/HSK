@@ -1,4 +1,4 @@
-/* HSK Hạc games: Song Hạc Tranh Tài (1v1 on the server), Thả Diều (typing pinyin), Bắt Thanh (tones), and the older matching game. */
+/* HSK HeZi games: Song Hạc Tranh Tài (1v1 on the server), Thả Hạc (typing pinyin), Bắt Thanh (tones), and the older matching game. */
 (function(){
 "use strict";
 const HP=window.HSKPlus,{$,btn,link,pages,acts,mounts,titles,bar,gloss,shuffle}=HP,S=HP.S,esc=x=>HP.A.esc(x),ic=k=>HP.A.ic(k);
@@ -6,16 +6,16 @@ const play=()=>HP.param("play")||"";
 const lang='lang="zh-CN"',now=()=>Date.now()+D.off,clock=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
 const D={v:null,off:0,phase:"lobby",timer:0,since:0,err:"",rank:null,paid:"",sent:-1,seen:"",code:""};
 
-titles.games=()=>({duel:["Song Hạc Tranh Tài","Hai hạc, một dải lụa đỏ. Trả lời đúng và nhanh để kéo lụa về phía mình."],kite:["Thả Diều","Gõ pinyin của chữ trên diều để diều bay cao trở lại."],tone:["Bắt Thanh 60 Giây","Chọn đúng thanh điệu của từ, càng nhiều càng tốt."],match:["Ghép Cặp","Ghép chữ Hán với nghĩa đúng, theo từng cấp HSK."]}[play()]||["Game học tập","Đấu với người khác hoặc chơi một mình, từ vựng theo đúng cấp HSK của bạn."]);
+titles.games=()=>({duel:["Song Hạc Tranh Tài","Hai hạc, một dải lụa đỏ. Trả lời đúng và nhanh để kéo lụa về phía mình."],kite:["Thả Hạc","Gõ pinyin của chữ hạc đang mang để hạc bay cao trở lại."],tone:["Bắt Thanh 60 Giây","Chọn đúng thanh điệu của từ, càng nhiều càng tốt."],match:["Ghép Cặp","Ghép chữ Hán với nghĩa đúng, theo từng cấp HSK."]}[play()]||["Game học tập","Đấu với người khác hoặc chơi một mình, từ vựng theo đúng cấp HSK của bạn."]);
 const back=()=>'<div class="hp-tools hp-back">'+link("← Tất cả game","games","secondary sm")+'</div>';
 pages.games=()=>{const k=play();if(k){(S().tried||(S().tried={}))[k]=1;}return ({duel:duelPage,kite:kitePage,tone:tonePage,match:()=>back()+HP.A.matchBody()}[k]||hub)();};
 
-const cranes=()=>'<div class="hp-field" aria-hidden="true"><i class="hp-mark"></i><div class="hp-pull"><img src="hsk-hac-dung.webp" width="300" height="735" alt=""><i class="hp-rope"><b></b></i><img src="hsk-hac-dung.webp" width="300" height="735" alt=""></div></div>',seal=()=>'<img class="hp-seal" src="hsk-hac-trien.webp" width="560" height="560" alt="">';
-const KITE='<svg viewBox="0 0 150 120" aria-hidden="true"><path class="t" d="M58 60Q46 84 58 104M92 60Q104 84 92 104"/><path class="k" d="M4 34Q75-24 146 34Q118 46 100 46Q90 66 75 66T50 46Q32 46 4 34Z"/><path class="s" d="M4 34Q75 22 146 34M75 2V66"/><rect class="f" x="60" y="-1" width="30" height="7" rx="3.5"/></svg>';
+const cranes=()=>'<div class="hp-field" aria-hidden="true"><i class="hp-mark"></i><div class="hp-pull"><img src="hz-hac-trai.webp" width="369" height="414" alt=""><i class="hp-rope"><b></b></i><img src="hz-hac-phai.webp" width="367" height="413" alt=""></div></div>',versus=()=>'<div class="hp-versus" aria-hidden="true"><img src="hz-hac-trai.webp" width="369" height="414" alt=""><img src="hz-hac-phai.webp" width="367" height="413" alt=""></div>';
+const CRANE='<img src="hz-hac-bay.webp" width="420" height="318" alt=""><i class="hp-cord"></i>';
 function hub(){
  const best=S().best,card=(h,t,d,to,extra)=>'<button type="button" class="ink-card" data-action="nav" data-to="'+to+'" data-h="'+h+'"><b '+lang+' aria-hidden="true">'+h+'</b><strong>'+t+'</strong><small>'+d+'</small><em>'+extra+'</em></button>',mist=S().mist.filter(x=>x.t!=="exam").length;
- return HP.A.levelsBar()+'<div class="hp-feature"><section class="hp-f1"><div class="hp-f-copy"><h2>Song Hạc Tranh Tài</h2><p>Đấu từ vựng 1 với 1. Mười câu, trả lời đúng và nhanh để thắng.</p><div class="hp-tools">'+link("Vào sân đấu","games?play=duel")+'</div></div>'+seal()+'</section>'
-  +'<section class="hp-f2"><div class="hp-f-copy"><h2>Thả Diều</h2><p>Gõ đúng pinyin để diều bay lên.</p><div class="hp-tools">'+link("Thả diều","games?play=kite")+'</div></div><div class="hp-kites" aria-hidden="true">'+[["风","k1"],["学习","k2"]].map(x=>'<div class="hp-kite '+x[1]+'">'+KITE+'<b '+lang+'>'+x[0]+'</b></div>').join("")+'</div></section></div>'
+ return HP.A.levelsBar()+'<div class="hp-feature"><section class="hp-f1"><div class="hp-f-copy"><h2>Song Hạc Tranh Tài</h2><p>Đấu từ vựng 1 với 1. Mười câu, trả lời đúng và nhanh để thắng.</p><div class="hp-tools">'+link("Vào sân đấu","games?play=duel")+'</div></div>'+versus()+'</section>'
+  +'<section class="hp-f2"><div class="hp-f-copy"><h2>Thả Hạc</h2><p>Gõ đúng pinyin để hạc bay lên.</p><div class="hp-tools">'+link("Thả hạc","games?play=kite")+'</div></div><div class="hp-kites" aria-hidden="true">'+[["风","k1"],["学习","k2"]].map(x=>'<div class="hp-kite '+x[1]+'">'+CRANE+'<b '+lang+'>'+x[0]+'</b></div>').join("")+'</div></section></div>'
   +'<div class="hp-more">'+card("听","Bắt Thanh 60 Giây","Chọn đúng thanh điệu","games?play=tone",best.tone?"Kỷ lục: "+best.tone+" điểm":"Chưa có kỷ lục")+card("词","Ghép Cặp","Ghép chữ Hán với nghĩa","games?play=match","Theo cấp HSK của bạn")+card("复","Sửa Lỗi Sai","Ôn lại từ trả lời sai","mistakes",mist?mist+" từ cần ôn":"Chưa có từ sai")+'</div>'
   +'<div id="hpRank"></div>';
 }
@@ -121,20 +121,20 @@ function dropWait(){if(D.phase==="wait"&&D.v){try{navigator.sendBeacon("/api/due
 window.addEventListener("pagehide",()=>{if(D.v?.kind==="quick")dropWait();});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D.v&&D.phase!=="end"){clearTimeout(D.timer);void poll();}});
 
-/* ---------- kites ---------- */
+/* ---------- flying cranes ---------- */
 let K=null;
 const plain=p=>p.toLowerCase().replace(/ü|ǖ|ǘ|ǚ|ǜ/g,"v").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");HP.plain=plain;
 const typed=s=>s.toLowerCase().replace(/ü/g,"v").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");
 function kitePage(){
  const best=S().best;
- if(!K)return back()+HP.A.levelsBar()+'<section class="hp-sky is-intro">'+hills()+'<div class="hp-sky-card"><h2>Diều đang rơi xuống hồ</h2><p>Gõ pinyin không cần dấu thanh. Ví dụ <b '+lang+'>学习</b> gõ <kbd>xuexi</kbd>, <b '+lang+'>女</b> gõ <kbd>nv</kbd>.</p><div class="hp-tools">'+btn("Chơi với 3 tim","kiStart",'data-m="3"')+btn("Thả thong thả, không tính tim","kiStart",'data-m="0"',"secondary")+'</div>'+(best.kite?'<p class="hp-dim">Kỷ lục 3 tim: '+best.kite+' điểm</p>':"")+'</div></section>';
+ if(!K)return back()+HP.A.levelsBar()+'<section class="hp-sky is-intro">'+hills()+'<div class="hp-sky-card"><h2>Hạc đang sà xuống hồ</h2><p>Gõ pinyin không cần dấu thanh. Ví dụ <b '+lang+'>学习</b> gõ <kbd>xuexi</kbd>, <b '+lang+'>女</b> gõ <kbd>nv</kbd>.</p><div class="hp-tools">'+btn("Chơi với 3 tim","kiStart",'data-m="3"')+btn("Thả thong thả, không tính tim","kiStart",'data-m="0"',"secondary")+'</div>'+(best.kite?'<p class="hp-dim">Kỷ lục 3 tim: '+best.kite+' điểm</p>':"")+'</div></section>';
  if(K.over){
-  return back()+'<section class="panel hp-done"><p class="hp-dim">'+(K.record?"Kỷ lục mới":"Kỷ lục: "+(best.kite||0)+" điểm")+'</p><h2 class="hp-big">'+K.score+' điểm</h2><p>'+K.right+' diều bay lên, chuỗi dài nhất '+K.top+'.'+(K.xp?" +"+K.xp+" XP.":"")+'</p><div class="hp-tools">'+btn("Chơi lại","kiStart",'data-m="'+K.mode+'"')+btn("Đổi cách chơi","kiHome","","secondary")+'</div>'+(K.lost.length?'<h3>Diều đã rơi</h3><ul class="hp-words">'+K.lost.map(w=>'<li><button type="button" class="hp-say" data-hp="say" data-t="'+esc(w.h)+'" aria-label="Nghe '+esc(w.h)+'">'+ic("audio")+'</button><b '+lang+'>'+esc(w.h)+'</b><i>'+esc(w.p)+'</i><span>'+esc(w.v)+'</span></li>').join("")+'</ul><p class="small-note">Các từ này đã vào Sổ lỗi sai.</p>':"")+'</section>';
+  return back()+'<section class="panel hp-done"><p class="hp-dim">'+(K.record?"Kỷ lục mới":"Kỷ lục: "+(best.kite||0)+" điểm")+'</p><h2 class="hp-big">'+K.score+' điểm</h2><p>'+K.right+' hạc bay lên, chuỗi dài nhất '+K.top+'.'+(K.xp?" +"+K.xp+" XP.":"")+'</p><div class="hp-tools">'+btn("Chơi lại","kiStart",'data-m="'+K.mode+'"')+btn("Đổi cách chơi","kiHome","","secondary")+'</div>'+(K.lost.length?'<h3>Từ bạn để lỡ</h3><ul class="hp-words">'+K.lost.map(w=>'<li><button type="button" class="hp-say" data-hp="say" data-t="'+esc(w.h)+'" aria-label="Nghe '+esc(w.h)+'">'+ic("audio")+'</button><b '+lang+'>'+esc(w.h)+'</b><i>'+esc(w.p)+'</i><span>'+esc(w.v)+'</span></li>').join("")+'</ul><p class="small-note">Các từ này đã vào Sổ lỗi sai.</p>':"")+'</section>';
  }
- return '<section class="hp-sky hp-live" id="hpSky">'+hills()+'<div class="hp-hud"><b id="hpKs">0 điểm</b><span id="hpKc"></span><span id="hpKh" class="hp-hearts"></span>'+btn("Dừng","kiStop","","secondary sm")+'</div><div id="hpAir" aria-hidden="true"></div><p id="hpFall" class="hp-fall" aria-live="polite"></p><div class="hp-type"><input id="hpType" class="field" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ pinyin ở đây" aria-label="Gõ pinyin của chữ trên diều"></div></section>';
+ return '<section class="hp-sky hp-live" id="hpSky">'+hills()+'<div class="hp-hud"><b id="hpKs">0 điểm</b><span id="hpKc"></span><span id="hpKh" class="hp-hearts"></span>'+btn("Dừng","kiStop","","secondary sm")+'</div><div id="hpAir" aria-hidden="true"></div><p id="hpFall" class="hp-fall" aria-live="polite"></p><div class="hp-type"><input id="hpType" class="field" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ pinyin ở đây" aria-label="Gõ pinyin của chữ hạc đang mang"></div></section>';
 }
 window.visualViewport?.addEventListener("resize",()=>{const y=$("#hpSky");if(!y)return;y.style.setProperty("--vh",visualViewport.height+"px");window.scrollTo(0,0);});
-const hills=()=>'<i class="hp-hills"></i><img class="hp-herd" src="hsk-hac-dung.webp" alt="">';
+const hills=()=>'<i class="hp-hills"></i>';
 acts.kiStart=el=>{
  const pool=HP.pool(HP.A.state.level||1).map(w=>({h:w.h,p:w.p,v:gloss(w.v),level:w.level,k:plain(w.p)})).filter(w=>w.k.length>=1);
  K={mode:+el.dataset.m,pool,bag:[],up:[],score:0,right:0,run:0,top:0,hearts:3,lost:[],t:0,wait:0,last:0,n:0};HP.paint();
@@ -144,15 +144,15 @@ acts.kiStop=()=>endKite();acts.kiHome=()=>{K=null;HP.paint();};
 function hud(){$("#hpKs").textContent=K.score+" điểm";$("#hpKc").textContent=K.run>=3?"Chuỗi "+K.run:"";$("#hpKh").innerHTML=K.mode?Array.from({length:3},(_,i)=>'<i class="'+(i<K.hearts?"on":"")+'"></i>').join("")+'<span class="hp-sr">Còn '+K.hearts+' tim</span>':"Không tính tim";}
 function spawn(H){
  if(!K.bag.length)K.bag=shuffle(K.pool.slice());
- // Two kites in the air never share a spelling prefix, so typing is never ambiguous.
+ // Two cranes in the air never share a spelling prefix, so typing is never ambiguous.
  const i=K.bag.findIndex(w=>!K.up.some(u=>u.w.k.startsWith(w.k)||w.k.startsWith(u.w.k)));if(i<0)return;
- const w=K.bag.splice(i,1)[0],el=document.createElement("div");el.className="hp-kite c"+(K.n++%4);el.innerHTML=KITE+'<b '+lang+' class="n'+w.h.length+'">'+w.h+'</b><em></em>';
- $("#hpAir").appendChild(el);const lane=[18,50,82,34,66][K.n%5];K.up.push({w,el,x:lane,y:-20,ph:Math.random()*6,v:H/(K.mode?Math.max(7,16-K.right*.18):22)});
+ const w=K.bag.splice(i,1)[0],el=document.createElement("div");el.className="hp-kite c"+(K.n++%4);el.innerHTML=CRANE+'<b '+lang+' class="n'+w.h.length+'">'+w.h+'</b><em></em>';
+ $("#hpAir").appendChild(el);const lane=[18,50,82,34,66][K.n%5];K.up.push({w,el,x:lane,y:-60,ph:Math.random()*6,v:H/(K.mode?Math.max(7,16-K.right*.18):22)});
 }
 function fly(ts){
  const sky=$("#hpSky");if(!K||K.over||K.stop)return;if(!sky){K=null;return;}
  const dt=K.last?Math.min(.05,(ts-K.last)/1000):0;K.last=ts;K.t+=dt;K.wait-=dt;
- const H=sky.clientHeight,floor=H-150,width=sky.clientWidth;
+ const H=sky.clientHeight,floor=H-190,width=sky.clientWidth;
  if(K.wait<=0&&K.up.length<(width<600?3:5)||!K.up.length){spawn(H);K.wait=K.mode?Math.max(1.7,3.6-K.right*.05):4.5;}
  for(const u of K.up.slice()){
   u.y+=u.v*dt;const x=Math.max(78,Math.min(width-78,width*u.x/100))+Math.sin(K.t*1.3+u.ph)*14;
@@ -162,7 +162,7 @@ function fly(ts){
  requestAnimationFrame(fly);
 }
 function drop(u){
- K.up.splice(K.up.indexOf(u),1);u.el.classList.add("is-lost");setTimeout(()=>u.el.remove(),500);K.run=0;K.lost.push(u.w);HP.missWord(u.w,"Thả Diều");
+ K.up.splice(K.up.indexOf(u),1);u.el.classList.add("is-lost");setTimeout(()=>u.el.remove(),500);K.run=0;K.lost.push(u.w);HP.missWord(u.w,"Thả Hạc");
  $("#hpFall").innerHTML='<b '+lang+'>'+esc(u.w.h)+'</b> '+esc(u.w.p)+' · '+esc(u.w.v);
  if(K.mode&&--K.hearts<=0){K.stop=true;setTimeout(endKite,900);}hud();mark();
 }
@@ -170,7 +170,7 @@ function mark(){const v=typed($("#hpType")?.value||"");let any=false;for(const u
 document.addEventListener("input",e=>{
  if(e.target.id!=="hpType"||!K||K.over||K.stop)return;const v=typed(e.target.value),u=K.up.find(x=>x.w.k===v);
  if(u){
-  K.up.splice(K.up.indexOf(u),1);u.el.classList.add("is-up");u.el.style.transform=u.el.style.transform.replace(/,\s*[-\d.]+px\)/,",-160px)");setTimeout(()=>u.el.remove(),900);
+  K.up.splice(K.up.indexOf(u),1);u.el.classList.add("is-up");u.el.style.transform=u.el.style.transform.replace(/,\s*[-\d.]+px\)/,",-190px)");setTimeout(()=>u.el.remove(),900);
   K.right++;K.run++;K.top=Math.max(K.top,K.run);K.score+=10+Math.min(20,Math.floor(K.run/3)*5)+Math.min(10,u.w.k.length);e.target.value="";HP.quiet(u.w.h);hud();if(K.up.length<2)K.wait=Math.min(K.wait,.4);
  }
  mark();
@@ -209,5 +209,5 @@ mounts.games=()=>{
 };
 mounts.leaderboard=()=>{if($("#hpRank"))void HP.rankLoad();};
 HP.left=()=>{dropWait();K=null;N=null;lastPlay="";};
-HP.homeArena=()=>'<section class="hp-home-arena hp"><div class="hp-f-copy"><h2>Song Hạc Tranh Tài</h2><p>Đấu từ vựng 1 với 1, có điểm và bảng hạng.</p><div class="hp-tools">'+link("Vào sân đấu","games?play=duel")+link("Tất cả game","games","secondary")+'</div></div>'+seal()+'</section>';
+HP.homeArena=()=>'<section class="hp-home-arena hp"><div class="hp-f-copy"><h2>Song Hạc Tranh Tài</h2><p>Đấu từ vựng 1 với 1, có điểm và bảng hạng.</p><div class="hp-tools">'+link("Vào sân đấu","games?play=duel")+link("Tất cả game","games","secondary")+'</div></div>'+versus()+'</section>';
 })();

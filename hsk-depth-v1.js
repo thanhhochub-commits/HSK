@@ -1,9 +1,9 @@
-/* HSK Hạc home scene (the crane in front of the sun) and the short fade between screens.
+/* HSK HeZi home scene (the first crane flies above the painted mountains) and the short fade between screens.
    Decoration only: the scene is aria-hidden and the page works the same without this file. */
 (function(){
  "use strict";
  var still=window.matchMedia("(prefers-reduced-motion: reduce)"),fine=window.matchMedia("(hover: hover) and (pointer: fine)");
- function scene(){return '<div class="kc-stage" aria-hidden="true"><img src="hsk-hac-bay.webp" width="720" height="643" alt=""></div>';}
+ function scene(){return '<div class="kc-stage" aria-hidden="true"><img src="hz-hac-bay.webp" width="420" height="318" alt=""></div>';}
  window.HSKDepth={scene:scene};
  if(still.matches)return;
  // Each screen change fades in once; answers and filters on the same screen do not replay it.

@@ -57,7 +57,7 @@ function setReady(ready){
 function updateAvailability(){if(!draft)return;const allow=sourceReady||draft.externalConfirmed;document.querySelectorAll("[data-advanced-choice],#advancedResponse").forEach(el=>{if(!draft.finished&&!el.dataset.locked)el.disabled=!allow;});const submit=document.querySelector("[data-advanced-finish]");if(submit)submit.disabled=!allow&&!draft.finished;speakingRecorder?.sync();}
 let speakingRecorder=null;
 function speakingId(d=draft){return d?"advanced:"+d.paper.number+":"+d.mode+":"+d.started:"";}
-function speakingOpts(d=draft){return {code:"H79-"+String(d.paper.number).padStart(2,"0"),first:94,last:98,id:speakingId(d),onRecordingChange:n=>{if(draft===d&&!d.finished){d.speechRecorded=[...new Set([...(d.speechRecorded||[]),n])];persist();refreshGrid();}}};}
+function speakingOpts(d=draft){return {code:"H79-"+String(d.paper.number).padStart(2,"0"),first:94,last:98,id:speakingId(d),onRecordingChange:(n,removed)=>{if(draft===d&&!d.finished){d.speechRecorded=[...new Set([...(d.speechRecorded||[]),n])].filter(x=>!removed||x!==n);persist();refreshGrid();}}};}
 function finishAdvanced(){
  if(!draft||draft.finished)return;
  if(speakingRecorder?.session.active){const d=draft,rec=speakingRecorder.session.active.rec;if(rec.state==="recording")rec.stop();setTimeout(()=>{if(draft===d)finishAdvanced();},300);return;}

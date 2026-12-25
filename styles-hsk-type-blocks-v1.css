@@ -1032,7 +1032,6 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 :is(#_,html) .app-shell .sidebar .nav-item:hover:not(.active){background:#e9dcc073}
 :is(#_,html) .app-shell .sidebar .nav-item.active{background:none;border-color:transparent;color:#fffaf0;isolation:isolate}
 :is(#_,html) .app-shell .sidebar .nav-item.active::before{content:"";display:block;width:auto;height:auto;border-radius:0;position:absolute;z-index:-1;inset:-4px -8px -4px -5px;background:url("hz-net-do.webp") center/100% 100% no-repeat}
-:is(#_,html) .app-shell .sidebar:not(.duck-compact) .nav-item.active::after{content:"";position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;background:url("hz-trien-vang.webp") center/contain no-repeat;opacity:.8}
 :is(#_,html) .app-shell .sidebar.duck-compact .nav{background-size:58px auto,0 0,512px,auto}
 :is(#_,html) .app-shell .sidebar.duck-compact .nav-item.active::before{inset:0;background:var(--hz-red);border:1.5px solid #cfa65c;border-radius:12px}
 :is(#_,html) .app-shell .sidebar .nav-item.active :is(.icon,small,b,span){color:#fffaf0}
@@ -1067,7 +1066,6 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 /* home */
 :is(#_,html) .duck-home .duck-hero{--hh:clamp(376px,28vw,540px);--aw:calc(var(--hh)*1.988);border:1.5px solid var(--hz-gold);border-radius:20px;background:var(--hz-paper),#faf3e3;box-shadow:var(--hz-lift);padding:24px 38px}
 :is(#_,html) .duck-home .duck-hero::before{aspect-ratio:auto;width:var(--aw);background:url("hz-son-thuy.webp") right bottom/100% 100% no-repeat!important;mix-blend-mode:multiply;-webkit-mask:none;mask:none}
-:is(#_,html) .duck-home .duck-hero::after{content:"";display:block;position:absolute;z-index:1;right:20px;top:20px;left:auto;bottom:auto;width:34px;height:34px;margin:0;border:0;transform:none;opacity:.75;background:url("hz-trien.webp") top/34px no-repeat;filter:none}
 :is(#_,html) .duck-home .duck-hero h1{font-size:clamp(34px,3.1vw,54px)}
 :is(#_,html) .duck-home .duck-hero .kc-stage::after{content:none}
 :is(#_,html) .kc-stage{top:calc(var(--hh)*.2255);right:calc(var(--aw)*.5311);width:calc(var(--aw)*.1435)}
@@ -1075,8 +1073,6 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 @keyframes hz-glide{0%{transform:translate(-14px,9px) rotate(2deg)}50%{transform:translate(4px,-7px) rotate(-1.5deg)}100%{transform:translate(16px,2px) rotate(1deg)}}
 :is(#_,html) .ink-stats{gap:10px;margin-top:clamp(20px,2.2vw,36px)}
 :is(#_,html) .ink-stats span{position:relative;min-width:104px;padding:7px 16px 9px 14px;border:1px solid var(--hz-gold-2);border-radius:12px;background:#f8eed9ed}
-:is(#_,html) .ink-stats span:is(:first-child,:last-child){padding-right:36px}
-:is(#_,html) .ink-stats span:is(:first-child,:last-child)::after{content:"";position:absolute;right:9px;bottom:10px;width:18px;height:18px;background:url("hz-trien.webp") center/contain no-repeat;opacity:.6}
 :is(#_,html) main .ink-card{border:1.5px solid var(--hz-gold);border-radius:18px;box-shadow:var(--hz-lift);background:var(--hz-paper),#fdf7ea;background-blend-mode:normal}
 :is(#_,html) main .ink-card::after{content:none}
 :is(#_,html) main .ink-card[data-h]{background:var(--art,none) right top/var(--as,auto 74%) no-repeat,var(--hz-paper),#fdf7ea;background-blend-mode:multiply,normal,normal}
@@ -1129,13 +1125,11 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
  :is(#_,html) main .duck-page-heading::before{width:56px;height:56px;margin:-2px;font-size:26px}
  :is(#_,html) .duck-home .duck-hero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;background:none;border:0;border-radius:0;box-shadow:none;padding:8px 20px 0}
  :is(#_,html) .duck-home .duck-hero::before{order:1;position:static;width:auto;height:auto;aspect-ratio:1100/691;margin:14px -20px 0;background:url("hz-dien-thoai.webp") center/100% 100% no-repeat!important}
- :is(#_,html) .duck-home .duck-hero::after,:is(#_,html) .kc-stage{display:none}
+ :is(#_,html) .kc-stage{display:none}
  :is(#_,html) .ink-stats{order:2;margin:-8px 0 0;padding:0;background:none;justify-content:space-between}
- :is(#_,html) .ink-stats span,:is(#_,html) .ink-stats span:is(:first-child,:last-child){min-width:0;padding:0;border:0;background:none}
- :is(#_,html) .ink-stats span::after{display:none}
+ :is(#_,html) .ink-stats span{min-width:0;padding:0;border:0!important;border-image:none!important;background:none}
  :is(#_,html) main .ink-card[data-h]{--as:auto 50%}
  :is(#_,html) main .ink-card{position:relative;isolation:isolate;border-color:transparent;box-shadow:none;border-radius:22px;padding:20px 17px 18px}
- :is(#_,html) main .ink-card::before{content:"";position:absolute;z-index:1;inset:-2px;border:22px solid transparent;border-image:url("hz-vien-the.webp") 58/29px stretch;pointer-events:none}
  :is(#_,html) main .duck-v730-roadmap .duck-v730-intro{border-radius:18px 18px 0 0}
  :is(#_,html) main .duck-v730-roadmap .duck-v730-resume{border-radius:0 0 18px 18px;background-size:auto 80%,512px,auto!important}
 }
@@ -1144,9 +1138,25 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 /* dialogs share the paper and the gold line */
 :is(#_,html) dialog[open]>:is(.modal,.dialog,div,form,section):first-child{border-color:var(--hz-gold)}
 :is(#_,html) :is(dialog,.modal-card,.duck-command-dialog){border-color:var(--hz-gold)}
-:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item.active::after{content:none!important}
 @media (min-width:761px) and (max-width:1240px){
  :is(#_,html) main :is(.duck-page-heading,.duck-library-intro,.duck-v730-chapter-head,.duck-room-redesign .duck-lesson-heading){background-size:auto 72%,512px,auto!important}
  :is(#_,html) main .duck-page-heading p{max-width:calc(100% - 395px)}
  :is(#_,html) main .duck-library-intro .duck-page-heading{background-size:0 0!important}
 }
+
+/* frames: one dry brush line on every sheet, a gold one inside lacquer panels; the same on phone and desktop */
+:root{--hz-vien:url("hz-vien-rong.webp") 58/29px/2px stretch;--hz-vien-vang:url("hz-vien-vang.webp") 68/34px stretch}
+:is(#_,html) .duck-home .duck-hero::after{content:none}
+:is(#_,html) :is(main .panel:not(.duck-vocab-row,.duck-goals,.duck-room-vocabulary),.duck-library-intro,main .duck-page-heading,main :is(.exam-card,.duck-goal-card,.duck-v730-chapter-head,.duck-room-redesign .duck-lesson-heading,.duck-main-study-tabs,.duck-curriculum-source,.duck-word-row,.duck-room-activity-panel,.duck-lesson-challenge:not(.duck-room-vocabulary),.exam-native-audio,.duck-vocab-list,.duck-v730-levels,.study-level-tabs,.exam-levels,.ink-card,.stat-card,.flash-v714-face,.hp-f2,.hp-sky,.hp-sky-card),main .hskk-kind-tabs a:not(.selected),dialog,#_ #_){border:1.5px solid transparent!important;border-image:var(--hz-vien)!important;border-radius:22px!important;box-shadow:none!important}
+:is(#_,html) main :is(.ink-card,#_ #_ #_){border-image:url("hz-vien-the.webp") 58/29px/2px stretch!important}
+:is(#_,html) :is(.ink-stats span,main :is(.study-word-card,.study-pattern,.duck-focus-example-shell)){border:1px solid transparent;border-image:url("hz-vien-the.webp") 58/16px/1px stretch;border-radius:12px}
+:is(#_,html) main .hskk-kind-tabs a.selected{border:1.5px solid transparent!important;border-image:var(--hz-vien-vang)!important;border-radius:22px!important;box-shadow:none!important}
+@media (min-width:761px){:is(#_,html) .duck-home .duck-hero{border:1.5px solid transparent;border-image:var(--hz-vien);border-radius:22px;box-shadow:none}}
+:is(#_,html) main :is(.duck-goal-card.is-current,.pro-plan.best,.hp-hero-row,.exam-library-intro,.pro-hero,.duck-listen-player,.hp-f1,.hp-home-arena,#_ #_ #_){border:1.5px solid transparent!important;border-image:var(--hz-vien-vang)!important;border-radius:22px!important;box-shadow:var(--hz-lift)!important}
+:is(#_,html) main .duck-library-intro :is(.duck-page-heading,#_ #_ #_){border-image:none!important}
+:is(#_,html) main .report-grid{gap:12px}
+:is(#_,html) main .duck-vocab-list{position:relative}
+:is(#_,html) main .duck-v730-roadmap :is(.duck-v730-overview,#_ #_ #_){position:relative;overflow:hidden;border-image:none!important}
+:is(#_,html) main :is(.duck-v730-roadmap .duck-v730-overview,.duck-vocab-list)::after{content:"";position:absolute;z-index:2;inset:0;border:1.5px solid transparent;border-image:var(--hz-vien);pointer-events:none}
+:is(#_,html) main .duck-v730-roadmap :is(.duck-v730-intro,.duck-v730-resume){box-shadow:none}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro{border:1.5px solid transparent;border-image:var(--hz-vien-vang)}

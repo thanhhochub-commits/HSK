@@ -1027,11 +1027,11 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 
 /* sidebar */
 :is(#_,html) .app-shell .sidebar{background:var(--hz-paper),#fbf6ea;border-right:1px solid var(--hz-gold-2)}
-:is(#_,html) .app-shell .sidebar .nav{background:url("hz-truc.webp") right 4px bottom/auto min(91%,780px) no-repeat,url("hz-nui-mo.webp") left -46px bottom 0/210px auto no-repeat,var(--hz-paper),#fbf6ea;background-blend-mode:multiply,multiply,normal,normal;scrollbar-color:#c4b48f transparent}
+:is(#_,html) .app-shell .sidebar .nav{background:url("hz-truc.webp") right 0 bottom/auto min(91%,570px) no-repeat,url("hz-nui-mo.webp") left 0 bottom 0/188px auto no-repeat,var(--hz-paper),#fbf6ea;background-blend-mode:multiply,multiply,normal,normal;scrollbar-color:#c4b48f transparent}
 :is(#_,html) .app-shell .sidebar .nav-item{position:relative}
 :is(#_,html) .app-shell .sidebar .nav-item:hover:not(.active){background:#e9dcc073}
 :is(#_,html) .app-shell .sidebar .nav-item.active{background:none;border-color:transparent;color:#fffaf0;isolation:isolate}
-:is(#_,html) .app-shell .sidebar .nav-item.active::before{content:"";display:block;width:auto;height:auto;border-radius:0;position:absolute;z-index:-1;inset:-4px -8px -4px -5px;background:url("hz-net-do.webp") center/100% 100% no-repeat}
+:is(#_,html) .app-shell .sidebar .nav-item.active::before{content:"";display:block;width:auto;height:auto;border-radius:0;position:absolute;z-index:-1;inset:-3px -8px -3px -6px;background:url("hz-net-do.webp") center/100% 100% no-repeat,url("hz-net-do.webp") center/100% 100% no-repeat}
 :is(#_,html) .app-shell .sidebar.duck-compact .nav{background-size:0 0,0 0,512px,auto}
 :is(#_,html) .app-shell .sidebar.duck-compact .nav-item.active::before{inset:0;background:var(--hz-red);border:1.5px solid #cfa65c;border-radius:12px}
 :is(#_,html) .app-shell .sidebar .nav-item.active :is(.icon,small,b,span){color:#fffaf0}
@@ -1160,3 +1160,19 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 :is(#_,html) main :is(.duck-v730-roadmap .duck-v730-overview,.duck-vocab-list)::after{content:"";position:absolute;z-index:2;inset:0;border:1.5px solid transparent;border-image:var(--hz-vien);pointer-events:none}
 :is(#_,html) main .duck-v730-roadmap :is(.duck-v730-intro,.duck-v730-resume){box-shadow:none}
 :is(#_,html) main .duck-v730-roadmap .duck-v730-intro{border:1.5px solid transparent;border-image:none}
+
+/* sidebar after Vũ's picture: serif words, small ink icons, brush dividers, two gold-edged cards */
+:is(#_,html) .app-shell .sidebar .side-ink{width:17px;height:17px;flex:none;fill:none;stroke:#2c3338;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.side-ink .f{fill:#ead9b4}.side-ink .k{fill:#2c3338}
+:is(#_,html) .app-shell .sidebar:not(.duck-compact) .nav .nav-item{padding-inline:0 8px;gap:8px;font:400 16.5px/1.3 "Lora","Noto Serif",serif;color:#1f2629}
+:is(#_,html) .app-shell .sidebar:not(.duck-compact) .nav .nav-item>.icon{display:block}
+:is(#_,html) .app-shell .sidebar:not(.duck-compact) .nav .nav-item.active{padding-left:25px;font-weight:500}
+:is(#_,html) .app-shell .sidebar:not(.duck-compact) .nav .nav-item.active>.icon{display:none}
+:is(#_,html) .app-shell .sidebar:not(.duck-compact) .nav .nav-label{display:flex;align-items:center;gap:8px;margin:0;padding:22px 0 6px;font-size:14px;background:url("hz-vach.webp") left 8px/154px auto no-repeat;mix-blend-mode:multiply}
+:is(#_,html) .app-shell .sidebar.duck-compact .side-ink{width:21px;height:21px}
+:is(#_,html) .app-shell .sidebar .active>.side-ink{stroke:#fffaf0}:is(#_,html) .app-shell .sidebar .active>.side-ink .f{fill:#ffffff2e}:is(#_,html) .app-shell .sidebar .active>.side-ink .k{fill:#fffaf0}
+:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item:not(.active){background:#fefbf2;border:1.5px solid #cdae75;box-shadow:0 3px 7px -3px #6b4d1a59}
+:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item:hover:not(.active){background:#f6ecd6}
+:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item:not(.active)>.icon:first-child{width:30px;height:32px;flex:none;margin-inline:-4px 0;background:var(--side-art) center/contain no-repeat;mix-blend-mode:multiply}
+:is(#_,html) .app-shell .duck-sidebar-bottom .nav-item:not(.active)>.icon:first-child *{display:none}
+.duck-side-achieve{--side-art:url("hz-dinh.webp")}.duck-side-profile{--side-art:url("hz-hocgia.webp")}

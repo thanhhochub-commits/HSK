@@ -73,3 +73,5 @@ button.selected,button.selected:hover:not(:disabled){background:#161b1e;border-c
 #numbers .done:not(.selected){background:#efe2c5}
 #clock{background:#fdf8ec;border:1.5px solid var(--gold)}
 @media(max-width:760px){.intro{padding:16px 16px 100px;background-size:auto 96px,512px,auto}}
+section,.panel,.intro{border:1.5px solid transparent;border-image:url("hz-vien-rong.webp") 58/29px/2px stretch;border-radius:22px;box-shadow:none}
+@media(min-width:761px) and (max-width:1240px){.intro{background-size:auto 60%,512px,auto}}

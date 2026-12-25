@@ -18,12 +18,12 @@
  box-shadow:0 5px 18px #0000000e;
 }
 .flash-layout .flash-swipe-tag-left{
- left:18px;color:#a32742;background:#fff6f7;border-color:#df7a8b;
+ left:18px;color:#b82c21;background:#fcf8ef;border-color:#d98b7f;
  transform:translateY(-50%) rotate(-9deg);
  opacity:var(--flash-left-opacity,0)
 }
 .flash-layout .flash-swipe-tag-right{
- right:18px;color:#087c59;background:#edfdf4;border-color:#57c69a;
+ right:18px;color:#335147;background:#f3f7f6;border-color:#76a798;
  transform:translateY(-50%) rotate(9deg);
  opacity:var(--flash-right-opacity,0)
 }
@@ -39,15 +39,15 @@
 }
 .flash-layout .flash-swipe-actions .btn:active{transform:scale(.97)}
 .flash-layout .flash-swipe-actions .flash-again{
- color:#95243c;background:#fbedf0;border:1px solid #e698a5
+ color:#b82c21;background:#fcf8ef;border:1px solid #d98b7f
 }
 .flash-layout .flash-swipe-actions .flash-next{
- color:#fff;background:#8f2d42;border:1px solid #b04f5f
+ color:#ffffff;background:#b82c21;border:1px solid #b82c21
 }
-.flash-layout .flash-swipe-actions .flash-again:hover{background:#f6dce0}
-.flash-layout .flash-swipe-actions .flash-next:hover{background:#8f2d42}
+.flash-layout .flash-swipe-actions .flash-again:hover{background:#f5efe2}
+.flash-layout .flash-swipe-actions .flash-next:hover{background:#b82c21}
 .flash-layout .flash-swipe-help{
- text-align:center;font-size:11px;color:#6c474f;
+ text-align:center;font-size:11px;color:#5b666b;
  margin:0 auto 16px;line-height:1.6
 }
 @media(max-width:560px){

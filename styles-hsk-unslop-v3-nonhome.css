@@ -1,25 +1,25 @@
 /* HSK Duck Unslop V3: homepage uses previous design; all V2 updates restricted to non-home pages. */
 .app-shell.duck-workspace:not(.duck-home){
  --workspace-canvas:#f6f1f2;
- --workspace-surface:#ffffff;
+ --workspace-surface:#fcf8ef;
  --workspace-line:#e3ddde;
- --workspace-ink:#2b1e21;
- --workspace-muted:#756064;
- --workspace-wine:#69303c;
- --workspace-soft:#f3e9eb;
- --duck-shell-paper:#fff;
- --duck-shell-ink:#2b1e21;
- --duck-shell-wine:#69303c;
- --duck-shell-soft:#f3e9eb;
+ --workspace-ink:#1b1f22;
+ --workspace-muted:#5b666b;
+ --workspace-wine:#1b1f22;
+ --workspace-soft:#f5efe2;
+ --duck-shell-paper:#fcf8ef;
+ --duck-shell-ink:#1b1f22;
+ --duck-shell-wine:#1b1f22;
+ --duck-shell-soft:#f5efe2;
  --duck-shell-line:#e3ddde;
 }
 .app-shell.duck-workspace:not(.duck-home) .main{
  background:#f6f1f2;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar{
- background:#fff;
+ background:#fcf8ef;
  border-color:#e9e2e3;
- box-shadow:2px 0 16px #1f2b2306;
+ box-shadow:2px 0 16px #1f2b2706;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .brand{
  min-height:86px;
@@ -28,45 +28,45 @@
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .brand-logo{
  width:44px;height:44px; flex:0 0 44px;
- border:0;background:#f0dee1;
+ border:0;background:#f5efe2;
  border-radius:13px;padding:4px;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .brand b{
- color:#3c272c;font-size:18px;letter-spacing:-.5px;
+ color:#1b1f22;font-size:18px;letter-spacing:-.5px;
  font-weight:750;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .brand small{
- color:#978084;font-weight:550;font-size:9px;
+ color:#5b666b;font-weight:550;font-size:9px;
  letter-spacing:.045em;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .nav{padding:20px 12px 14px;gap:3px}
 .app-shell.duck-workspace:not(.duck-home) .sidebar .nav-label{
  padding:13px 12px 8px;margin:10px 0 2px;
  font-size:10px;letter-spacing:.095em;text-transform:uppercase;
- font-weight:750;color:#a28d90;
+ font-weight:750;color:#5b666b;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .nav-item{
  position:relative;min-height:42px;
  padding:10px 13px;gap:12px;
  border:1px solid transparent;border-radius:9px;
- font-size:13px;font-weight:550;color:#625154;
+ font-size:13px;font-weight:550;color:#5b666b;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .nav-item .icon{
- color:#8c7176;opacity:1;
+ color:#5b666b;opacity:1;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .nav-item:hover:not(.active){
- background:#f7f2f3;color:#38262a;
+ background:#f7f2f3;color:#1b1f22;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .nav-item.active,
 .app-shell.duck-workspace:not(.duck-home) .sidebar .nav-item[data-to="pro"].active{
- background:#f3e9eb;color:#69303c;
+ background:#f5efe2;color:#1b1f22;
  border-color:transparent;font-weight:750;
 }
 .app-shell.duck-workspace:not(.duck-home) .sidebar .nav-item.active:before{
  content:"";position:absolute;left:0;top:10px;bottom:10px;
- width:3px;border-radius:0 2px 2px 0;background:#69303c;
+ width:3px;border-radius:0 2px 2px 0;background:#1b1f22;
 }
-.app-shell.duck-workspace:not(.duck-home) .sidebar .nav-item.active .icon{color:#69303c}
+.app-shell.duck-workspace:not(.duck-home) .sidebar .nav-item.active .icon{color:#1b1f22}
 .app-shell.duck-workspace:not(.duck-home) .duck-sidebar-bottom{
  border-color:#eae4e5;padding:14px 12px;
 }
@@ -74,7 +74,7 @@
  background:#f7f2f3;border-color:#e7e1e2;
 }
 .app-shell.duck-workspace:not(.duck-home) .topbar{
- min-height:67px;background:#fff;color:#2b1e21;
+ min-height:67px;background:#fcf8ef;color:#1b1f22;
  border-bottom:1px solid #e7e0e1;box-shadow:none;
 }
 .app-shell.duck-workspace:not(.duck-home) .container{
@@ -82,46 +82,46 @@
 }
 .app-shell.duck-workspace:not(.duck-home) .container .duck-page-heading{
  padding:0 0 29px;
- border-bottom:1px solid #e9e1e2;
+ border-bottom:1px solid #ece4d3;
  margin-bottom:27px;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .duck-page-heading h1{
  font-size:clamp(28px,2.8vw,38px);
  font-weight:720;letter-spacing:-.042em;
- line-height:1.25;color:#2b1e21;
+ line-height:1.25;color:#1b1f22;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .duck-page-heading p{
  margin-top:7px;max-width:66ch;
- color:#7a6469;font-size:14px;line-height:1.7;
+ color:#5b666b;font-size:14px;line-height:1.7;
 }
 .app-shell.duck-workspace:not(.duck-home) .container :is(.section-head h2,.study-section-heading h2,.exam-library-heading h2){
- color:#362528;font-weight:720;letter-spacing:-.025em;
+ color:#1b1f22;font-weight:720;letter-spacing:-.025em;
 }
 .app-shell.duck-workspace:not(.duck-home) .container :is(.panel,.grammar-card,.exam-card,.word-card,.study-level-summary){
- border:1px solid #e6dedf;
- background:#fff;box-shadow:none;border-radius:14px;
+ border:1px solid #ece4d3;
+ background:#fcf8ef;box-shadow:none;border-radius:14px;
 }
 .app-shell.duck-workspace:not(.duck-home) .container :is(.btn,.answer,.nav-item,.study-level-tab,.duck-goal-card,.exam-card):focus-visible,
 .app-shell.duck-workspace:not(.duck-home) :is(.nav-item,.mobile-menu):focus-visible{
- outline:2px solid #69303c;outline-offset:3px;
+ outline:2px solid #1b1f22;outline-offset:3px;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-intro{
  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(245px,.8fr);
  align-items:center;gap:30px;
  padding:30px 32px;margin-bottom:16px;
  border:1px solid #e5dedf;border-radius:16px;
- background:#fff;box-shadow:none;
+ background:#fcf8ef;box-shadow:none;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-intro h2{
  font-size:clamp(24px,2.6vw,32px);
- font-weight:740;letter-spacing:-.04em;color:#222f26;
+ font-weight:740;letter-spacing:-.04em;color:#222f2b;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-intro p{
- max-width:58ch;color:#796267;font-size:14px;line-height:1.7;
+ max-width:58ch;color:#5b666b;font-size:14px;line-height:1.7;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-stats{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- border:1px solid #e8e0e1;border-radius:12px;
+ border:1px solid #ece4d3;border-radius:12px;
  overflow:hidden;background:#f8f9f6;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-stats>div{
@@ -129,39 +129,39 @@
  border:0;border-radius:0;background:transparent;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-stats>div+div{
- border-left:1px solid #e8e0e1;
+ border-left:1px solid #ece4d3;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-stats strong{
- color:#69303c;font-size:27px;font-weight:750;
+ color:#1b1f22;font-size:27px;font-weight:750;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-stats small{
- color:#866d71;font-size:11px;
+ color:#5b666b;font-size:11px;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-card{
- padding:22px;border:1px solid #e6dedf;
- border-radius:13px;background:#fff;
+ padding:22px;border:1px solid #ece4d3;
+ border-radius:13px;background:#fcf8ef;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-card:hover{
- border-color:#895b65;box-shadow:0 7px 18px #3322250a;
+ border-color:#5b666b;box-shadow:0 7px 18px #1b1f220a;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-card h2{
- font-size:19px;font-weight:720;color:#322225;
+ font-size:19px;font-weight:720;color:#1b1f22;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .exam-paper-icon{
- background:#f3e9eb;color:#69303c;
+ background:#f5efe2;color:#1b1f22;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .hskk-kind-tabs a.selected{
- border-color:#69303c;background:#f3e9eb;
+ border-color:#1b1f22;background:#f5efe2;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .hskk-kind-tabs b{
  font-weight:720;
 }
 .app-shell.duck-workspace:not(.duck-home) .container :is(.duck-track,.duck-library-shortcut,.duck-pack-card,.grammar-card){
- box-shadow:none;border-color:#e6dedf;
+ box-shadow:none;border-color:#ece4d3;
 }
 .app-shell.duck-workspace:not(.duck-home) .container :is(.duck-track,.duck-library-shortcut,.duck-pack-card,.grammar-card):hover{
- box-shadow:0 6px 16px #32232609;
- border-color:#a48d91;
+ box-shadow:0 6px 16px #1b1f2209;
+ border-color:#5b666b;
 }
 .app-shell.duck-workspace:not(.duck-home) .container .game-grid .match-card{
  border-radius:10px;box-shadow:none;
@@ -174,7 +174,7 @@
 }
 @media(max-width:700px){
 .app-shell.duck-workspace:not(.duck-home) .topbar{
-  min-height:58px;background:#fff;
+  min-height:58px;background:#fcf8ef;
  }
 .app-shell.duck-workspace:not(.duck-home) .container .duck-page-heading{
   padding-bottom:18px;margin-bottom:19px;
@@ -188,10 +188,10 @@
 .app-shell.duck-workspace:not(.duck-home) .container .exam-library-stats strong{font-size:23px}
 .app-shell.duck-workspace:not(.duck-home) .container .exam-card{padding:17px}
 .app-shell.duck-workspace:not(.duck-home) .mobilenav{
-  background:#fff;border-top:1px solid #e9e1e2;
+  background:#fcf8ef;border-top:1px solid #ece4d3;
  }
 .app-shell.duck-workspace:not(.duck-home) .mobilenav button.active{
-  color:#69303c;background:#f3e9eb;
+  color:#1b1f22;background:#f5efe2;
  }
 }
 @media(max-width:350px){

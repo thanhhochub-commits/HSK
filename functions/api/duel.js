@@ -1,4 +1,4 @@
-/* "Kéo Co Từ Vựng": 1v1 vocabulary tug of war. The server owns questions, clock, score and rating. */
+/* "Song Hạc Tranh Tài": 1v1 vocabulary tug of war. The server owns questions, clock, score and rating. */
 import {start,answer,advance,elo,ROUNDS,TIME,PULL} from "../_lib/duel-core.js";
 const json=(body,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const LEVELS=[1,2,3,4,5,6,7],WAIT=9000;
@@ -77,7 +77,7 @@ export async function onRequestPost({request,env}){
    if(m.p1===uid)return json(view(m,0,now));if(m.p2===uid)return json(view(m,1,now));
    const got=m.state==="wait"?await pair(m):null;return got?json(view(got,1,now)):json({error:"full"},409);
   }
-  if(x.a==="bot")return json(view(await fresh("bot","play",{p2:"bot",n2:"Trâu Máy",d:JSON.stringify(start(level,now,true))}),0,now));
+  if(x.a==="bot")return json(view(await fresh("bot","play",{p2:"bot",n2:"Hạc Máy",d:JSON.stringify(start(level,now,true))}),0,now));
   if(x.a==="leave"){
    await db.prepare("UPDATE duel SET state='gone' WHERE id=? AND p1=? AND state='wait'").bind(String(x.m),uid).run();
    const got=await change(db,String(x.m),uid,now,(d,me)=>{d.end={win:1-me,why:"left"};return true;});return json(got?view(...got,now):{state:"gone"});

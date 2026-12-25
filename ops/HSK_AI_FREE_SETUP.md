@@ -1,4 +1,4 @@
-# HSK Duck — Free AI V4
+# HSK Buffalo — Free AI V4
 ## Human account setup (one time)
 1. Cloudflare: verify Workers Free. Do not enable paid AI Gateway credits or Workers Paid. The provider allowance is shared across the account (10,000 neurons/day, reset 07:00 Vietnam time). No app-side daily cap; no automatic paid fallback.
 2. Pages project hsk > Settings > Bindings > Production: add Workers AI binding named AI. In Variables and Secrets set HSK_AI_FREE_ONLY=1. Redeploy. No D1 or OpenAI API key needed.

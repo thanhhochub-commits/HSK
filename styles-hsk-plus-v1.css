@@ -160,7 +160,7 @@
 /* games: hub */
 :is(#_,html) .hp-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
 :is(#_,html) :is(.hp-f1,.hp-f2,.hp-home-arena){position:relative;overflow:hidden;border-radius:26px;min-height:320px;display:flex;align-items:center;isolation:isolate}
-:is(#_,html) .hp-f1,:is(#_,html) .hp-home-arena{background:var(--hz-lacquer),var(--hz-ink);border:1.5px solid var(--hz-gold);box-shadow:var(--hz-ring-ink),var(--hz-lift)}
+:is(#_,html) .hp-f1,:is(#_,html) .hp-home-arena{background:var(--hz-lacquer),var(--hz-ink);border:0;box-shadow:var(--hz-lift)}
 :is(#_,html) .hp-f2{align-items:flex-start;border:1.5px solid var(--hz-gold);box-shadow:var(--hz-ring),var(--hz-lift);background:url("hz-bai.webp") right bottom/100% auto no-repeat,var(--hz-paper),#fdf8ec;background-blend-mode:multiply,normal,normal}
 :is(#_,html) .hp-f-copy{position:relative;z-index:2;display:grid;gap:10px;padding:30px 34px;justify-items:start;max-width:440px}
 :is(#_,html) main .hp .hp-f-copy h2{font-size:clamp(25px,2.2vw,32px);line-height:1.25}
@@ -184,7 +184,7 @@
 :is(#_,html) main .hp-home-arena{min-height:230px;margin:0 0 var(--kc-stack)!important}
 :is(#_,html) main .hp-f1 .hp-f-copy{max-width:45%;padding-right:0}
 :is(#_,html) main .hp-home-arena .hp-f-copy{max-width:min(54%,560px)}
-:is(#_,html) main .hp-home-arena .btn.secondary:not(:hover){background:#ffffff0d;border:1.5px solid #d8c391;box-shadow:none}
+:is(#_,html) main .hp-home-arena .btn.secondary:not(:hover){background:#ffffff0d;border:1.5px solid #fdf8ec66;box-shadow:none}
 :is(#_,html) .hp-home-arena .hp-versus{--v:min(42%,320px)}
 :is(#_,html) .hp-field{position:relative;height:190px;margin-top:14px;overflow:hidden;isolation:isolate}
 :is(#_,html) .hp-field::before{content:"";position:absolute;z-index:-1;inset:0;background:url("hz-dau-trang.webp") right bottom/cover no-repeat,#f8f0df;background-blend-mode:multiply;opacity:.5}

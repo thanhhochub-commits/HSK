@@ -982,7 +982,7 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 
 /* ==================== HSK HeZi: silk, gold line and mountains (2026-12-25, after the owner's four pictures) ====================
    Paintings (hz-*.webp) sit on pure white and are multiplied onto the paper of each panel. */
-:root{--hz-gold:#c9ab6b;--hz-gold-2:#e2cf9f;--hz-red:linear-gradient(#c62f1f,#a51d12);--hz-ink:#161b1e;--hz-lift:0 8px 18px -12px #6b4d1a80;--hz-paper:url("hz-giay.webp") 0 0/512px;--hz-lacquer:url("hz-son.webp") 0 0/512px;--hz-ring:inset 0 0 0 4px var(--kc-paper),inset 0 0 0 5px var(--hz-gold-2);--hz-ring-ink:inset 0 0 0 5px var(--hz-ink),inset 0 0 0 6px #c9ab6bb3;--kc-canvas:#f6eee0;--kc-line:#e4d6b8}
+:root{--hz-gold:#c9ab6b;--hz-gold-2:#e2cf9f;--hz-red:linear-gradient(#c62f1f,#a51d12);--hz-ink:#161b1e;--hz-lift:0 8px 18px -12px #6b4d1a80;--hz-paper:url("hz-giay.webp") 0 0/512px;--hz-lacquer:url("hz-son.webp") 0 0/512px;--hz-ring:inset 0 0 0 4px var(--kc-paper),inset 0 0 0 5px var(--hz-gold-2);--kc-canvas:#f6eee0;--kc-line:#e4d6b8}
 :is(#_,html) .app-shell,:is(#_,html) .app-shell :is(.main,main.container){background:var(--hz-paper),var(--kc-canvas)!important}
 :is(#_,html) .app-shell main.container{background:none!important}
 
@@ -991,18 +991,18 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 :is(#_,html) main :is(.exam-card,.duck-pack-card,.duck-library-shortcut,.duck-track,.duck-grammar-card,.pro-plan,.duck-goal-card,.duck-skill-card,.duck-room-activity){box-shadow:var(--hz-lift)}
 @media (hover:hover){:is(#_,html) main :is(.duck-goal-card,.duck-skill-card,.duck-pack-card,.duck-library-shortcut,.duck-track,.exam-card,.duck-grammar-card,.duck-room-activity,.pro-plan,.ink-card):hover{border-color:var(--hz-gold);box-shadow:0 18px 28px -18px #6b4d1a99}}
 :is(#_,html) main .duck-goals{background:none;border:0;box-shadow:none}
-:is(#_,html) main :is(.exam-library-intro,.pro-hero,.duck-listen-player,.duck-goal-card.is-current,.pro-plan.best,.hp-home .hp-hero-row,.hp-plan-strip){background:var(--hz-lacquer),var(--hz-ink);border:1.5px solid var(--hz-gold);box-shadow:var(--hz-ring-ink),var(--hz-lift)}
+:is(#_,html) main :is(.exam-library-intro,.pro-hero,.duck-listen-player,.duck-goal-card.is-current,.pro-plan.best,.hp-home .hp-hero-row,.hp-plan-strip){background:var(--hz-lacquer),var(--hz-ink);border:1.5px solid var(--hz-gold);box-shadow:var(--hz-lift)}
 
 /* buttons: red lacquer with a gold rim; paper with an ink rim */
 :is(#_,html) .btn:not(.secondary,.outline,.orange,.topbar-pro),:is(#_,html) main .btn:not(.secondary,.outline,.orange):not(:disabled){background:var(--hz-red);border:1.5px solid #cfa65c;color:#fffaf0;box-shadow:inset 0 0 0 2px #ab2115,inset 0 0 0 3px #e9b98d8c,0 5px 10px -6px #8f1c10b3}
 :is(#_,html) .btn:not(.secondary,.outline,.orange,.topbar-pro):hover:not(:disabled),:is(#_,html) main .btn:not(.secondary,.outline,.orange):hover:not(:disabled){background:linear-gradient(#ad2417,#8a150c);border-color:#e2bd74;color:#fffaf0}
 :is(#_,html) .btn:is(.secondary,.outline),:is(#_,html) main .btn:is(.secondary,.outline):not(:hover){background:#fdf8ec;border:1.5px solid #6a5f49;color:var(--kc-ink);box-shadow:inset 0 0 0 2px #fdf8ec,inset 0 0 0 3px #b9a67d80}
-:is(#_,html) .btn:is(.secondary,.outline):hover:not(:disabled),:is(#_,html) main .btn:is(.secondary,.outline):hover:not(:disabled){background:var(--hz-ink);border-color:var(--hz-gold);color:#fdf8ec;box-shadow:inset 0 0 0 2px var(--hz-ink),inset 0 0 0 3px #c9ab6b99}
+:is(#_,html) .btn:is(.secondary,.outline):hover:not(:disabled),:is(#_,html) main .btn:is(.secondary,.outline):hover:not(:disabled){background:var(--hz-ink);border-color:var(--hz-ink);color:#fdf8ec;box-shadow:inset 0 0 0 2px var(--hz-ink)}
 :is(#_,html) main .btn.sm:is(.secondary,.outline):not(:hover),:is(#_,html) main .duck-vocab-row .btn:not(:hover),:is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-row>.btn.secondary:not(:hover){border:1px solid #6a5f4999;box-shadow:none}
 :is(#_,html) .btn:disabled,:is(#_,html) main .btn:disabled{background:#eadfc8;border:1.5px solid #dccba4;color:#6b6656;box-shadow:none}
 :is(#_,html) main .btn.orange:not(:hover){box-shadow:none}
 /* dark plaque: a chosen filter, the quiet game */
-:is(#_,html) main :is(.duck-library-tabs,.duck-segments,.duck-listen-question-grid,.hsk-ai-question-grid,.exam-library-tools,.exam-library-heading,.exam-filters) .btn:not(.secondary),:is(#_,html) main .hp .hp-f2 .btn,:is(#_,html) main .duck-focus-ratings .btn:not(.flash-again,:first-child),:is(#_,html) :is(.hp-tabs,.hp-chips) button[aria-pressed=true],:is(#_,html) main .hskk-kind-tabs a.selected{background:var(--hz-lacquer),var(--hz-ink)!important;border:1.5px solid #5b5340!important;color:#fdf8ec!important;box-shadow:inset 0 0 0 2px var(--hz-ink),inset 0 0 0 3px #c9ab6bb3!important}
+:is(#_,html) main :is(.duck-library-tabs,.duck-segments,.duck-listen-question-grid,.hsk-ai-question-grid,.exam-library-tools,.exam-library-heading,.exam-filters) .btn:not(.secondary),:is(#_,html) main .hp .hp-f2 .btn,:is(#_,html) main .duck-focus-ratings .btn:not(.flash-again,:first-child),:is(#_,html) :is(.hp-tabs,.hp-chips) button[aria-pressed=true],:is(#_,html) main .hskk-kind-tabs a.selected{background:var(--hz-lacquer),var(--hz-ink)!important;border:1.5px solid var(--hz-ink)!important;color:#fdf8ec!important;box-shadow:inset 0 0 0 2px var(--hz-ink)!important}
 :is(#_,html) main .hp .hp-f2 .btn:hover{border-color:var(--hz-gold)!important}
 /* scalloped plaques */
 :is(#_,html) .duck-home .welcome-actions .btn,:is(#_,html) .app-shell .topbar .topbar-pro,:is(#_,html) .app-shell.duck-workspace .topbar .top-actions .topbar-pro:not(:hover){position:relative;isolation:isolate;background:none;border-color:transparent;box-shadow:none}
@@ -1059,7 +1059,7 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 :is(#_,html) main .duck-page-heading::before{width:74px;height:74px;margin:-3px;background:url("hz-an-tron.webp") center/100% 100% no-repeat;color:#fdf3df;font-size:35px;padding:0}
 :is(#_,html) main .duck-page-heading p{color:#3b4449;font-weight:400;max-width:min(62ch,calc(100% - 545px))}
 :is(#_,html) main .duck-library-intro .duck-page-heading p{max-width:38ch}
-:is(#_,html) main .duck-library-intro .duck-pack-actions .btn{background:var(--hz-lacquer),var(--hz-ink);border:1.5px solid #5b5340;color:#fdf8ec;box-shadow:inset 0 0 0 2px var(--hz-ink),inset 0 0 0 3px #c9ab6bb3}
+:is(#_,html) main .duck-library-intro .duck-pack-actions .btn{background:var(--hz-lacquer),var(--hz-ink);border:1.5px solid var(--hz-ink);color:#fdf8ec;box-shadow:inset 0 0 0 2px var(--hz-ink)}
 :is(#_,html) main .duck-library-intro .duck-pack-actions .btn.secondary{background:#fdf8ec;border:1.5px solid #6a5f49;color:var(--kc-ink);box-shadow:inset 0 0 0 2px #fdf8ec,inset 0 0 0 3px #b9a67d80}
 :is(#_,html) main .duck-current-lesson-banner .duck-section-line::before{background:radial-gradient(circle,#fdf8ec 58%,#efe2c5 60%,#fdf8ec 66%,#e2cf9f 68%);color:#c9ab6b;border-radius:50%;box-shadow:0 1px 3px #6b4d1a40}
 
@@ -1084,10 +1084,10 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 :is(#_,html) main .ink-card>small{max-width:100%}
 :is(#_,html) main .ink-card>b{background:linear-gradient(#c8301f,#8d160d);-webkit-background-clip:text;background-clip:text;color:transparent}
 :is(#_,html) main .ink-card .duck-meter{height:7px}
-:is(#_,html) main .duck-goal-card.is-current :is(.btn.secondary,.btn.outline):not(:hover),:is(#_,html) main :is(.hp-hero-row,.hp-plan-strip,.exam-library-intro,.pro-hero,.pro-plan.best,.duck-listen-player) .btn:is(.secondary,.outline):not(:hover){background:#ffffff0d;border:1.5px solid #d8c391;color:#fdf8ec;box-shadow:inset 0 0 0 2px var(--hz-ink),inset 0 0 0 3px #c9ab6b80}
+:is(#_,html) main .duck-goal-card.is-current :is(.btn.secondary,.btn.outline):not(:hover),:is(#_,html) main :is(.hp-hero-row,.hp-plan-strip,.exam-library-intro,.pro-hero,.pro-plan.best,.duck-listen-player) .btn:is(.secondary,.outline):not(:hover){background:#ffffff0d;border:1.5px solid #fdf8ec66;color:#fdf8ec;box-shadow:inset 0 0 0 2px var(--hz-ink)}
 :is(#_,html) main :is(.duck-goal-card.is-current,.hp-hero-row,.hp-plan-strip,.exam-library-intro,.pro-hero,.pro-plan.best,.duck-listen-player) .btn:is(.secondary,.outline):hover:not(:disabled){background:#fdf8ec;border-color:#e2bd74;color:var(--kc-ink);box-shadow:none}
 :is(#_,html) main :is(.hp-hero-row,.hp-plan-strip) .btn:not(.secondary,.outline){background:var(--hz-red)!important;color:#fffaf0!important;border-color:#cfa65c!important}
-:is(#_,html) main .duck-goal-card.is-current{box-shadow:var(--hz-ring-ink),var(--hz-lift)}
+:is(#_,html) main .duck-goal-card.is-current{box-shadow:var(--hz-lift)}
 
 /* flashcard */
 :is(#_,html) main .flash-v714-face{border:1.5px solid var(--hz-gold);box-shadow:var(--hz-lift)}
@@ -1096,7 +1096,7 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 
 /* roadmap */
 :is(#_,html) main .duck-v730-roadmap .duck-v730-overview{border:1.5px solid var(--hz-gold);border-radius:20px;box-shadow:var(--hz-lift)}
-:is(#_,html) main .duck-v730-roadmap .duck-v730-intro{background:var(--hz-lacquer),var(--hz-ink);box-shadow:var(--hz-ring-ink);border-radius:18px 0 0 18px}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro{background:var(--hz-lacquer),var(--hz-ink);border-radius:18px 0 0 18px}
 :is(#_,html) main .duck-v730-roadmap .duck-v730-resume{box-shadow:var(--hz-ring);border-radius:0 18px 18px 0;background:url("hz-bai.webp") right bottom/auto 100% no-repeat,var(--hz-paper),#fdf8ec!important;background-blend-mode:multiply,normal,normal!important}
 :is(#_,html) main .duck-v730-roadmap .duck-v730-resume::before{content:none}
 :is(#_,html) main .duck-v730-roadmap .duck-v730-lesson-row{border:1.5px solid var(--hz-gold-2)}
@@ -1144,19 +1144,19 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
  :is(#_,html) main .duck-library-intro .duck-page-heading{background-size:0 0!important}
 }
 
-/* frames: one dry brush line on every sheet, a gold one inside lacquer panels; the same on phone and desktop */
-:root{--hz-vien:url("hz-vien-rong.webp") 58/29px/2px stretch;--hz-vien-vang:url("hz-vien-vang.webp") 68/34px stretch}
+/* frames: one dry brush line on every sheet, none on lacquer panels; the same on phone and desktop */
+:root{--hz-vien:url("hz-vien-rong.webp") 58/29px/2px stretch}
 :is(#_,html) .duck-home .duck-hero::after{content:none}
 :is(#_,html) :is(main .panel:not(.duck-vocab-row,.duck-goals,.duck-room-vocabulary),.duck-library-intro,main .duck-page-heading,main :is(.exam-card,.duck-goal-card,.duck-v730-chapter-head,.duck-room-redesign .duck-lesson-heading,.duck-main-study-tabs,.duck-curriculum-source,.duck-word-row,.duck-room-activity-panel,.duck-lesson-challenge:not(.duck-room-vocabulary),.exam-native-audio,.duck-vocab-list,.duck-v730-levels,.study-level-tabs,.exam-levels,.ink-card,.stat-card,.flash-v714-face,.hp-f2,.hp-sky,.hp-sky-card),main .hskk-kind-tabs a:not(.selected),dialog,#_ #_){border:1.5px solid transparent!important;border-image:var(--hz-vien)!important;border-radius:22px!important;box-shadow:none!important}
 :is(#_,html) main :is(.ink-card,#_ #_ #_){border-image:url("hz-vien-the.webp") 58/29px/2px stretch!important}
 :is(#_,html) :is(.ink-stats span,main :is(.study-word-card,.study-pattern,.duck-focus-example-shell)){border:1px solid transparent;border-image:url("hz-vien-the.webp") 58/16px/1px stretch;border-radius:12px}
-:is(#_,html) main .hskk-kind-tabs a.selected{border:1.5px solid transparent!important;border-image:var(--hz-vien-vang)!important;border-radius:22px!important;box-shadow:none!important}
+:is(#_,html) main .hskk-kind-tabs a.selected{border:1.5px solid transparent!important;border-image:none!important;border-radius:22px!important;box-shadow:none!important}
 @media (min-width:761px){:is(#_,html) .duck-home .duck-hero{border:1.5px solid transparent;border-image:var(--hz-vien);border-radius:22px;box-shadow:none}}
-:is(#_,html) main :is(.duck-goal-card.is-current,.pro-plan.best,.hp-hero-row,.exam-library-intro,.pro-hero,.duck-listen-player,.hp-f1,.hp-home-arena,#_ #_ #_){border:1.5px solid transparent!important;border-image:var(--hz-vien-vang)!important;border-radius:22px!important;box-shadow:var(--hz-lift)!important}
+:is(#_,html) main :is(.duck-goal-card.is-current,.pro-plan.best,.hp-hero-row,.exam-library-intro,.pro-hero,.duck-listen-player,.hp-f1,.hp-home-arena,#_ #_ #_){border:1.5px solid transparent!important;border-image:none!important;border-radius:22px!important;box-shadow:var(--hz-lift)!important}
 :is(#_,html) main .duck-library-intro :is(.duck-page-heading,#_ #_ #_){border-image:none!important}
 :is(#_,html) main .report-grid{gap:12px}
 :is(#_,html) main .duck-vocab-list{position:relative}
 :is(#_,html) main .duck-v730-roadmap :is(.duck-v730-overview,#_ #_ #_){position:relative;overflow:hidden;border-image:none!important}
 :is(#_,html) main :is(.duck-v730-roadmap .duck-v730-overview,.duck-vocab-list)::after{content:"";position:absolute;z-index:2;inset:0;border:1.5px solid transparent;border-image:var(--hz-vien);pointer-events:none}
 :is(#_,html) main .duck-v730-roadmap :is(.duck-v730-intro,.duck-v730-resume){box-shadow:none}
-:is(#_,html) main .duck-v730-roadmap .duck-v730-intro{border:1.5px solid transparent;border-image:var(--hz-vien-vang)}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-intro{border:1.5px solid transparent;border-image:none}

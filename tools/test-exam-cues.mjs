@@ -21,4 +21,14 @@ for(const [paper,{listening,speaking}] of Object.entries(advanced)){
  assert.equal(listening.length,40,paper);assert.equal(speaking.length,7,paper);
  for(const list of [listening,speaking])assert.ok(list.every((at,i)=>at>=(list[i-1]??0)),paper);
 }
+const hskk={window:{}};
+new vm.Script(await fs.readFile(new URL("../hskk-source-catalog-v1.js",import.meta.url),"utf8")).runInNewContext(hskk);
+const spoken=hskk.window.HSKKSourceCatalog.filter(p=>p.ready);
+assert.equal(spoken.length,Object.keys(hskk.window.HSKKCues).length);
+for(const {code,level} of spoken){
+ const {q,e}=hskk.window.HSKKCues[code];
+ assert.equal(q.length,{basic:27,intermediate:14,advanced:6}[level],code);assert.equal(e.length,q.length,code);
+ assert.ok(q.every((at,i)=>at>(e[i-1]??60)&&e[i]>at+3),code);
+}
+console.log("PASS: "+spoken.length+" HSKK papers have a start and a prompt end for every question");
 console.log("PASS: "+books.length+" exams have a start for every listening question");

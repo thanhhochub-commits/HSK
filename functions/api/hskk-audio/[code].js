@@ -20,7 +20,7 @@ async function readExact(r,n){
 }
 function mp3(bytes){return bytes.length>=3&&((bytes[0]===73&&bytes[1]===68&&bytes[2]===51)||(bytes[0]===255&&(bytes[1]&224)===224));}
 function output(body,size,range){
- const n=range?range[1]-range[0]+1:size,headers={"Content-Type":"audio/mpeg","Content-Length":String(n),"Accept-Ranges":"bytes","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
+ const n=range?range[1]-range[0]+1:size,headers={"Content-Type":"audio/mpeg","Content-Length":String(n),"Accept-Ranges":"bytes","Cache-Control":"private, max-age=86400","X-Content-Type-Options":"nosniff"};
  if(range)headers["Content-Range"]="bytes "+range[0]+"-"+range[1]+"/"+size;
  return new Response(body,{status:range?206:200,headers});
 }

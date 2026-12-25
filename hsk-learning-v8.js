@@ -1,4 +1,4 @@
-/* HSK Buffalo V8: independently authored contextual exercises, preserving existing chapter IDs.
+/* HSK Hạc V8: independently authored contextual exercises, preserving existing chapter IDs.
  * Capstone terms are individually checked against Drive vocabulary sections; other extra words
  * are exact occurrences from the existing vocabulary catalog, not a claim of textbook coverage. */
 (function(){
@@ -24,7 +24,7 @@
    for(const w of candidates){
     if(used.has(w.h)||[...used].some(h=>h.includes(w.h)||w.h.includes(h)))continue;
     const ex=l.dialogue.find(x=>x[0].includes(w.h));
-    l.words.push({id:100000000+l.level*10000000+l.n*100000+w.id,level:l.level,bookId:l.id,h:w.h,p:w.p,v:w.v,source:"Kho từ vựng HSK Buffalo · từ gặp trong câu",sourceV8:"context",lessonExample:{cn:ex[0],vi:ex[1],src:"own"}});
+    l.words.push({id:100000000+l.level*10000000+l.n*100000+w.id,level:l.level,bookId:l.id,h:w.h,p:w.p,v:w.v,source:"Kho từ vựng HSK Hạc · từ gặp trong câu",sourceV8:"context",lessonExample:{cn:ex[0],vi:ex[1],src:"own"}});
     used.add(w.h);added.push(w.h);if(added.length===6)break;
    }
   }

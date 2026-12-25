@@ -1,4 +1,4 @@
-/* HSK Buffalo learning tools: translator, mistake notebook, placement test, study plan, stroke order, pinyin chart.
+/* HSK Hạc learning tools: translator, mistake notebook, placement test, study plan, stroke order, pinyin chart.
    The app hands over its helpers through HSKPlus.init(); games live in hsk-games-v1.js and use the same object. */
 (function(){
 "use strict";
@@ -241,7 +241,7 @@ mounts.strokes=async()=>{
  try{
   await HP.load("vendor-hanzi-writer-3.7.3.js");if(n!==W.n||!el.isConnected)return;
   const size=Math.min(320,Math.max(220,el.clientWidth));
-  W.writer=window.HanziWriter.create(el,c,{width:size,height:size,padding:12,strokeColor:"#6b1020",radicalColor:"#a84456",outlineColor:"#efc9ce",drawingColor:"#3d2a40",highlightColor:"#e08a96",drawingWidth:26,strokeAnimationSpeed:1.1,delayBetweenStrokes:180,showOutline:W.outline,showCharacter:W.outline,
+  W.writer=window.HanziWriter.create(el,c,{width:size,height:size,padding:12,strokeColor:"#1b1f22",radicalColor:"#b82c21",outlineColor:"#ddd2bd",drawingColor:"#1b1f22",highlightColor:"#b82c21",drawingWidth:26,strokeAnimationSpeed:1.1,delayBetweenStrokes:180,showOutline:W.outline,showCharacter:W.outline,
    charDataLoader:(ch,ok,no)=>fetch("https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/"+encodeURIComponent(ch)+".json").then(r=>{if(!r.ok)throw Error("data");return r.json();}).then(d=>{const m=$("#hpStN");if(m&&n===W.n)m.textContent=d.strokes.length+" nét";ok(d);}).catch(no),
    onLoadCharDataError:()=>{if(n===W.n)stMsg("Chưa tải được nét của chữ này. Kiểm tra mạng rồi chọn lại chữ.");}});
   if(W.mode==="write")quiz();

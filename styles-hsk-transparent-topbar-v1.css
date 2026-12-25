@@ -3,11 +3,11 @@
    Only foreground controls adapt to the surface behind them. */
 .app-shell.duck-workspace.duck-home .topbar,
 .app-shell.duck-workspace:not(.duck-home) .topbar {
-  --topbar-ink: #342c31;
+  --topbar-ink: #2c3134;
   --topbar-edge: #ffffff;
-  --topbar-border: rgba(92,76,79, .32);
-  --topbar-hover: #f6ebed;
-  --topbar-control: #ffffff;
+  --topbar-border: rgba(91,102,107, .32);
+  --topbar-hover: #f5efe2;
+  --topbar-control: #fcf8ef;
   position: sticky;
   top: 0;
   z-index: 30;
@@ -20,10 +20,10 @@
 }
 .app-shell.duck-workspace.duck-home .topbar:not([data-topbar-tone="dark"]) {
   --topbar-ink: #ffffff;
-  --topbar-edge: #661d2d;
+  --topbar-edge: #b82c21;
   --topbar-border: rgba(255,255,255, .50);
-  --topbar-hover: #762436;
-  --topbar-control: #661d2d;
+  --topbar-hover: #b82c21;
+  --topbar-control: #b82c21;
 }
 .app-shell.duck-workspace.duck-home .topbar :is(.topbar-location,.topbar-location-label,.topbar-location strong,.top-profile,.profile-meta,.profile-meta small,.top-profile > .icon,.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu,.duck-top-xp),
 .app-shell.duck-workspace:not(.duck-home) .topbar :is(.topbar-location,.topbar-location-label,.topbar-location strong,.top-profile,.profile-meta,.profile-meta small,.top-profile > .icon,.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu,.duck-top-xp) {
@@ -62,19 +62,19 @@
 }
 .app-shell.duck-workspace.duck-home .topbar .profile-avatar,
 .app-shell.duck-workspace:not(.duck-home) .topbar .profile-avatar {
-  background: #6b1020;
-  color: #fff;
-  border-color: #6b1020;
+  background: #b82c21;
+  color: #ffffff;
+  border-color: #b82c21;
 }
 .app-shell.duck-workspace.duck-home .topbar:not([data-topbar-tone="dark"]) .profile-avatar {
-  background: #efbfc7;
-  color: #4d0a16;
-  border-color: #efbfc7;
+  background: #ece4d3;
+  color: #1b1f22;
+  border-color: #ece4d3;
 }
 .app-shell.duck-workspace .topbar .duck-profile-menu {
-  background: #ffffff;
-  color: #342c31;
-  border-color: #e7d8db;
+  background: #fcf8ef;
+  color: #2c3134;
+  border-color: #ece4d3;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

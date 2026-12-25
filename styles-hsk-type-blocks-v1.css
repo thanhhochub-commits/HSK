@@ -90,7 +90,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) .app-shell .sidebar .duck-nav-collapse{background:transparent;border:0;color:var(--kc-muted)}
 :is(#_,html) .app-shell .sidebar .duck-nav-collapse:hover{color:var(--kc-lacquer);background:var(--kc-canvas)}
 :is(#_,html) .app-shell .topbar{--topbar-ink:#2e141b;--topbar-border:#6b102040;--topbar-control:#ffffff;--topbar-hover:#f9dde0;--topbar-edge:#fdf4f5}
-:is(#_,html) .app-shell.duck-home .topbar:not([data-topbar-tone=dark]){--topbar-ink:#fff1f2;--topbar-border:#fff1f255;--topbar-control:#4d0a16;--topbar-hover:#84172b;--topbar-edge:#6b1020}
 :is(#_,html) .app-shell .topbar :is(.topbar-search,.topbar-activity,.topbar-pro,.mobile-menu){min-height:44px;border-radius:12px;font-weight:600}
 :is(#_,html) .app-shell .topbar .topbar-pro{box-shadow:none}
 :is(#_,html) .app-shell .topbar .topbar-pro:active{transform:none}
@@ -141,7 +140,7 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 .kc-pearl text{font-family:var(--kc-hanzi)}
 @keyframes kc-float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
 @keyframes kc-nod{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
-@keyframes kc-blink{0%,94%,100%{opacity:0}95.5%,98%{opacity:1}}
+@keyframes kc-blink{0%,33%,40%,87%{opacity:0}30%,37%,83.5%{opacity:1}}
 
 :is(#_,html) .duck-home .duck-goals{margin:34px 0 0;padding:0;border:0;background:transparent;box-shadow:none}
 :is(#_,html) .duck-home .duck-goals-heading h2{font-family:var(--kc-body);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--kc-ink)}
@@ -552,24 +551,12 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 
 /* home */
 :is(#_,html) .app-shell.duck-home .main{overflow-x:clip}
-:is(#_,html) .duck-home .duck-hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0 20px;padding-top:88px;padding-bottom:112px;overflow:visible;background:none;box-shadow:none;clip-path:none;isolation:isolate}
-:is(#_,html) .duck-home .duck-hero::before{content:"";display:block;position:absolute;z-index:-2;inset:0 auto 0 50%;width:100vw;height:auto;margin-left:-50vw;opacity:1;border:0;transform:none;-webkit-mask:none;mask:none;background:radial-gradient(60% 90% at 72% 40%,#a5354c 0%,#7e1a2d 45%,#6b1020 100%)!important}
-:is(#_,html) .duck-home .duck-hero::after{content:"";display:block;position:absolute;z-index:-1;inset:auto auto -1px 50%;width:100vw;height:clamp(64px,8vw,120px);margin-left:-50vw;opacity:1;border:0;transform:none;border-radius:0;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 62C180 8 330 4 520 40S900 96 1090 46 1350 10 1440 34V120H0Z' fill='%23f0bbc0' fill-opacity='.28'/%3E%3Cpath d='M0 86C160 40 340 34 540 66S930 112 1130 70 1370 44 1440 60V120H0Z' fill='%23f0bbc0' fill-opacity='.55'/%3E%3Cpath d='M0 104C190 66 360 62 560 88S960 124 1150 96 1380 80 1440 88V120H0Z' fill='%23fdf4f5'/%3E%3C/svg%3E") center/100% 100% no-repeat!important}
 :is(#_,html) .duck-home .duck-hero-copy{max-width:500px}
 :is(#_,html) .duck-home .duck-hero h1{font-weight:900;font-size:clamp(32px,3.7vw,50px);line-height:1.18}
 :is(#_,html) .duck-home .duck-hero-copy p{font-size:16.5px}
 :is(#_,html) .duck-home .welcome-actions .btn{border-radius:99px;padding:12px 24px;font-size:15px;min-height:48px}
 :is(#_,html) .duck-home .welcome-actions .welcome-primary:hover{background:#fff;border-color:#fff}
-:is(#_,html) .kc-stage{height:auto;aspect-ratio:600/440;margin:-6px -14px -30px 0}
-:is(#_,html) .duck-home .duck-hero-achievement{margin:0;padding:0;border:0}
-:is(#_,html) .duck-home .duck-hero{grid-template-areas:"copy stage" "score stage"}
-:is(#_,html) .duck-home .duck-hero-copy{align-self:end}
-:is(#_,html) .duck-home .duck-hero-achievement{align-self:start;margin-top:26px}
-:is(#_,html) .duck-home .duck-hero-ring{width:60px;height:60px;flex-basis:60px}
-:is(#_,html) .duck-home .duck-hero-ring::before,:is(#_,html) .duck-home .duck-hero-ring span{background:#7b182b}
-:is(#_,html) .duck-home .duck-hero-score strong{font-size:16px}
-:is(#_,html) .duck-home .duck-goals{margin-top:10px}
 
 /* ---------- inside a lesson ---------- */
 :is(#_,html) main .duck-v730-chapter-head,:is(#_,html) main .duck-room-redesign .duck-lesson-heading{position:relative;padding-right:190px!important}
@@ -657,10 +644,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
  :is(#_,html) main .duck-page-heading::before{width:46px;height:46px;font-size:23px}
  :is(#_,html) main :is(.duck-v730-levels,.study-level-tabs,.exam-levels:not(.hskk-exam-levels)){grid-template-columns:repeat(4,minmax(0,1fr));border-radius:24px}
  :is(#_,html) main .exam-levels.hskk-exam-levels{border-radius:24px}
- :is(#_,html) .duck-home .duck-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "stage" "score";padding-top:84px;padding-bottom:74px}
- :is(#_,html) .duck-home .duck-hero h1{font-size:33px}
- :is(#_,html) .kc-stage{height:auto;margin:10px 0 0}
- :is(#_,html) .duck-home .duck-hero-achievement{margin-top:14px}
  :is(#_,html) main .duck-v730-chapter-head{padding-right:112px!important}
  :is(#_,html) main .duck-room-redesign .duck-lesson-heading{padding-right:18px!important;padding-bottom:20px!important}
  :is(#_,html) main .duck-v730-chapter-head::after{right:10px;bottom:-12px;width:98px;height:82px}
@@ -676,8 +659,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .match-card.selected{background:var(--kc-blush)}
 :is(#_,html) main .match-card.matched{background:#e3f1e9}
 :is(#_,html) .btn:is(.secondary,.outline),:is(#_,html) main .btn:is(.secondary,.outline):not(:hover){border-color:#ecc9cf}
-:is(#_,html) .duck-home .duck-hero-ring{width:68px;height:68px;flex-basis:68px}
-:is(#_,html) .duck-home .duck-hero-ring span{background:transparent}
 :is(#_,html) main .duck-room-redesign .duck-word-row>.btn:not(:hover){background:var(--kc-blush)!important;color:var(--kc-lacquer)!important}
 :is(#_,html) main .duck-room-redesign .duck-lesson-stage-footer .btn,:is(#_,html) main .duck-room-vocabulary>.btn{border-radius:99px!important}
 :is(#_,html) main .duck-lesson-options .btn{display:flex;align-items:center;gap:14px;padding-inline:16px}
@@ -778,3 +759,35 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 :is(#_,html) main .exam-native-shell :is(.exam-native-audio,.exam-native-paper,.exam-native-nav){padding-inline:calc(var(--kc-pad) - 1px)}
 :is(#_,html) main .exam-native-audio [data-audio-whole]:not([hidden]){margin-left:auto}
 :is(#_,html) main .exam-native-nav .exam-number-grid{grid-template-columns:repeat(auto-fill,44px);column-gap:4px;justify-content:space-between}
+
+/* ---------- home: one rounded card holds the copy, the progress and the whole dragon ---------- */
+:is(#_,html) .duck-home .duck-hero{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);grid-template-areas:"copy stage" "score stage";align-items:center;gap:0 28px;min-height:0;margin:0;padding:36px 32px 36px 44px;overflow:hidden;clip-path:none;border-radius:40px;box-shadow:0 26px 50px -30px #6b1020a6;isolation:isolate;
+ background:radial-gradient(46% 90% at 80% 46%,#d5566f 0%,#d5566f00 74%),radial-gradient(44% 80% at 0% 108%,#c4405a 0%,#c4405a00 72%),linear-gradient(120deg,#4a0915,#7c1529)}
+:is(#_,html) .duck-home .duck-hero::before{content:"";display:block;position:absolute;z-index:-1;inset:0;width:auto;height:auto;margin:0;opacity:1;border:0;transform:none;-webkit-mask:none;mask:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='44' fill='none' stroke='%23fff' stroke-opacity='.06' stroke-width='1.5'%3E%3Ccircle cx='44' cy='44' r='42'/%3E%3Ccircle cx='44' cy='44' r='30'/%3E%3Ccircle cx='44' cy='44' r='18'/%3E%3Ccircle cx='0' cy='66' r='42'/%3E%3Ccircle cx='88' cy='66' r='42'/%3E%3C/svg%3E")!important}
+:is(#_,html) .duck-home .duck-hero::after{display:none}
+:is(#_,html) .duck-home .duck-hero-copy{align-self:end}
+:is(#_,html) .duck-home .duck-hero h1{font-size:clamp(32px,3.7vw,54px);line-height:1.12;letter-spacing:-.025em}
+:is(#_,html) .duck-home .duck-hero-achievement{align-self:start;justify-self:start;gap:18px;margin:28px 0 0;padding:0;border:0;background:none}
+:is(#_,html) .duck-home .duck-hero-ring{width:66px;height:66px;flex-basis:66px}
+:is(#_,html) .duck-home .duck-hero-ring::before{background:#4a0b18}
+:is(#_,html) .duck-home .duck-hero-ring span{background:none}
+:is(#_,html) .duck-home .duck-hero-score{gap:4px 28px}
+:is(#_,html) .duck-home .duck-hero-score>:is(strong,small,.duck-streak){display:inline-flex;align-items:center;gap:6px;color:#fff1f2;font-size:16px;font-weight:700;line-height:24px}
+:is(#_,html) .kc-stage{height:auto;aspect-ratio:600/440;margin:0}
+:is(#_,html) .duck-home .duck-goals{margin-top:30px}
+@media (max-width:760px){
+ :is(#_,html) .duck-home .duck-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "stage" "score";margin:0;padding:26px 18px 18px;border-radius:30px}
+ :is(#_,html) .duck-home .duck-hero h1{font-size:31px}
+ :is(#_,html) .kc-stage{margin:14px 6px 0}
+ :is(#_,html) .duck-home .duck-hero-achievement{justify-self:stretch;margin-top:16px;gap:16px}
+ :is(#_,html) .duck-home .duck-hero-score{column-gap:22px}
+ :is(#_,html) .duck-home .duck-hero-score>:is(strong,small,.duck-streak){font-size:15px}
+}
+
+/* the dragon blinks and waves; its drawing is unchanged */
+.kc-lid{animation:kc-blink 4.6s step-end infinite}
+.kc-wave{transform-origin:266px 309px;animation:kc-wave 7s ease-in-out infinite}
+@keyframes kc-wave{0%,8%,50%,100%{transform:none}15%,23%,31%,39%{transform:translate(-30px,-12px) rotate(98deg)}19%,27%,35%{transform:translate(-30px,-12px) rotate(56deg)}43%{transform:translate(-30px,-12px) rotate(78deg)}}
+.kc-stage .kc-back{animation:kc-drift 9s ease-in-out infinite alternate}
+@keyframes kc-drift{from{translate:-7px 0}to{translate:9px 0}}
+@media (prefers-reduced-motion:reduce){.kc-stage *{animation:none!important}}

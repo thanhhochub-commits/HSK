@@ -561,7 +561,7 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 /* ---------- inside a lesson ---------- */
 :is(#_,html) main .duck-v730-chapter-head,:is(#_,html) main .duck-room-redesign .duck-lesson-heading{position:relative;padding-right:190px!important}
 :is(#_,html) main .duck-room-redesign .duck-lesson-heading{background:var(--kc-wine)!important;border-radius:26px!important;align-items:center;min-height:112px}
-:is(#_,html) main .duck-room-redesign .duck-lesson-heading::after,:is(#_,html) main .duck-v730-chapter-head::after{content:"";position:absolute;right:26px;top:auto;bottom:-22px;width:136px;height:114px;opacity:1;transform:none;background:url(hsk-dragon-wave.svg?v=5) center/contain no-repeat;pointer-events:none}
+:is(#_,html) main .duck-room-redesign .duck-lesson-heading::after,:is(#_,html) main .duck-v730-chapter-head::after{content:"";position:absolute;right:26px;top:auto;bottom:-22px;width:136px;height:114px;opacity:1;transform:none;background:url(hsk-dragon-wave.svg?v=6) center/contain no-repeat;pointer-events:none}
 :is(#_,html) main .duck-room-redesign .duck-focus-title strong{font-family:Nunito,var(--kc-hanzi);font-weight:800}
 :is(#_,html) main .duck-room-redesign .duck-focus-title small{border-radius:99px;background:#ffffff2b;color:#fff1f2!important;font-weight:600}
 :is(#_,html) main .duck-room-redesign .duck-focus-exit{border:0!important;border-radius:50%;background:#ffffff26!important}
@@ -798,7 +798,7 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 /* the waving dragon sits at the right end of every red title panel */
 :is(#_,html) main .duck-room-redesign .duck-lesson-heading::after,:is(#_,html) main .duck-v730-chapter-head::after{width:170px}
 :is(#_,html) main :is(.duck-page-heading,.duck-library-intro){position:relative;overflow:hidden;padding-right:200px!important}
-:is(#_,html) main :is(.duck-page-heading,.duck-library-intro)::after{content:"";position:absolute;right:22px;bottom:-14px;width:160px;height:105px;background:url(hsk-dragon-wave.svg?v=5) center/contain no-repeat;pointer-events:none}
+:is(#_,html) main :is(.duck-page-heading,.duck-library-intro)::after{content:"";position:absolute;right:22px;bottom:-14px;width:160px;height:105px;background:url(hsk-dragon-wave.svg?v=6) center/contain no-repeat;pointer-events:none}
 :is(#_,html) main .duck-library-intro .duck-page-heading{padding-right:0!important}
 :is(#_,html) main .duck-library-intro .duck-page-heading::after{display:none}
 @media (max-width:760px){

@@ -20,6 +20,7 @@ function texture(gl,img,mip){
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(mip)gl.generateMipmap(gl.TEXTURE_2D);
+ var af=mip&&gl.getExtension("EXT_texture_filter_anisotropic");if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); // wings seen at a slant stay crisp
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);return t;
 }
 function Batch(gl){
@@ -43,9 +44,13 @@ var O=[700,800],REST=-24*PI/180;               // the drawn body climbs 24 degre
 var SH=[772,672],HIP=[716,915],NECK=[925,742]; // shoulder, hip, base of the neck
 // two-bone leg: length of thigh+tibia and of the lower leg, in drawing units
 var L1=325,L2=300;
-var FLY={pitch:0,flap:1,lift:.14,hand:0,fold:0,nx:415,ny:-22,nb:.06,ne:-.06,head:-.03,leg:1,squash:.8,dang:0,sink:0},
- STAND={pitch:.36,flap:0,lift:.1,hand:0,fold:1,nx:120,ny:352,nb:.5,ne:1.45,head:-.08,leg:0,squash:1,dang:1.4,sink:0};
-function pose(a,b,t){var o={};for(var k in a)o[k]=mix(a[k],b[k],t);return o;}
+var FLY={pitch:.24,flap:1,lift:.20,hand:0,fold:0,nx:388,ny:150,nb:.10,ne:.44,head:-.05,leg:1,squash:.8,dang:0,sink:0,nw:.76},
+ STAND={pitch:.36,flap:0,lift:.1,hand:0,fold:1,nx:120,ny:352,nb:.5,ne:1.45,head:-.08,leg:0,squash:1,dang:1.4,sink:0,nw:1};
+function pose(a,b,t){
+ var o={};for(var k in a)o[k]=mix(a[k],b[k],t);
+ // the head swings round on an arc; a straight line would squash the neck halfway
+ var ga=Math.atan2(a.ny,a.nx),gb=Math.atan2(b.ny,b.nx),g=mix(ga,gb,t),l=mix(Math.hypot(a.nx,a.ny),Math.hypot(b.nx,b.ny),t)+60*Math.abs(gb-ga)*t*(1-t);o.nx=l*cos(g);o.ny=l*sin(g);return o;
+}
 
 /* c: x,y centre in px; k px per drawing unit; dir 1 right, -1 left; yaw, elev, roll; ph wing phase; amp; p pose; feet [[x,y],[x,y]] on the ground; tone */
 function drawCrane(B,c){
@@ -54,10 +59,13 @@ function drawCrane(B,c){
  var pitch=p.pitch+(c.pitch||0),cp=cos(pitch),sp=sin(pitch),cR=cos(REST),sR=sin(REST);
  // world (forward, up, side) to screen
  function put(f,u,s){return [c.x+dir*k*(f*cy-s*sy),c.y-k*(u*ce-(f*sy+s*cy)*se)];}
+ // raised wings open towards the viewer like a V, lowered wings close in under the body
+ var wy=yaw+mix(.34,mix(-.22,.34,.5+.5*cos(c.ph-.35)),c.amp*Math.min(1,p.flap))*(1-p.fold),wc=cos(wy),ws=sin(wy),we=el+.06,wu=cos(we),wv=sin(we);
+ function putWing(f,u,s,r0){var q=put(r0[0],r0[1],r0[2]);f-=r0[0];u-=r0[1];s-=r0[2];return [q[0]+dir*k*(f*wc-s*ws),q[1]-k*(u*wu-(f*ws+s*wc)*wv)];}
  // body frame (forward, up, side) to world, with pitch and roll
  function body(f,u,s){var u2=u*cr-s*sr,s2=u*sr+s*cr;return [f*cp-u2*sp,f*sp+u2*cp,s2];}
  // drawing coordinates to body frame
- function local(X,Y){var x=X-O[0],y=-(Y-O[1]);return [x*cR-y*sR,(x*sR+y*cR)*p.squash];}
+ function local(X,Y){var x=X-O[0],y=-(Y-O[1]),v=x*sR+y*cR;return [x*cR-y*sR,v*(v>0?2*p.squash-1:p.squash)];} // in flight the back is flatter than the belly
  function piece(name,map,cols,rows,o,b){
   var r=AT.r[name],x0=r[4],y0=r[5],w=r[2]/r[6],h=r[3]/r[6],g=[];
   for(var j=0;j<=rows;j++)for(var i=0;i<=cols;i++){var X=x0+w*i/cols,Y=y0+h*j/rows,q=map(X,Y),t=uv(name,X,Y);g.push([q[0],q[1],t[0],t[1]]);}
@@ -66,7 +74,8 @@ function drawCrane(B,c){
  function onBody(X,Y){var l=local(X,Y),b=body(l[0],l[1],0);return put(b[0],b[1],b[2]);}
  function wing(side,o){
   var l=local(SH[0],SH[1]),o2=ink(o);o2.s*=1-.10*Math.max(0,sin(p.lift+c.amp*p.flap*cos(c.ph)))*(side>0?1:.4);
-  wingMesh(B,function(f,u,s){var b=body(f,u,s);return put(b[0],b[1],b[2]);},[l[0],l[1]-6,side*34],side,{ph:c.ph,amp:c.amp*p.flap,lift:p.lift,hand:p.hand,fold:p.fold,len:SPAN*1.16},AT.r.wing,AT,o2);
+  var root=[l[0]-10,l[1]-6-46*(1-p.fold),side*34],r0=body(root[0],root[1],root[2]);
+  wingMesh(B,function(f,u,s){var b=body(f,u,s);return putWing(b[0],b[1],b[2],r0);},root,side,{ph:c.ph,amp:c.amp*p.flap,lift:p.lift,hand:p.hand,fold:p.fold,set:.34,px:k,len:SPAN*1.16},AT.r.wing,AT,o2);
  }
  // a bone piece: drawing points a,b go to screen points A,Bb
  function bone(name,a,b,A,E,wide,o,rot){
@@ -75,32 +84,34 @@ function drawCrane(B,c){
  }
  function leg(side,i,o){
   var h=local(HIP[0],HIP[1]),w=body(h[0],h[1],side*16),H=put(w[0],w[1],w[2]),g=1-p.leg,foot,ank,toe;
-  // flying: the legs trail behind the tail
-  var a1=PI+pitch+.10+p.dang*(1+.12*i),a2=PI+pitch+.03+p.dang*(1.25-.1*i),A1=[H[0]+dir*k*L1*cos(a1),H[1]-k*L1*sin(a1)],F1=[A1[0]+dir*k*L2*cos(a2),A1[1]-k*L2*sin(a2)];
+  // both leg bones as angles from straight down, forward positive; flying, they trail behind the tail
+  var f1=pitch-PI/2+.06+.07*i+p.dang*(1+.12*i),f2=pitch-PI/2+.01+.05*i+p.dang*(1.25-.1*i);
   if(g>0&&c.feet){
-   var F=c.feet[i],dx=(F[0]-H[0])*dir,dy=F[1]-H[1],D=clamp(Math.hypot(dx,dy),1,k*(L1+L2)*.998),a=Math.atan2(dy,dx),b=Math.acos(clamp((k*k*(L1*L1-L2*L2)+D*D)/(2*D*k*L1),-1,1)),q=a+b,A2=[H[0]+dir*cos(q)*k*L1,H[1]+sin(q)*k*L1],F2=[H[0]+dir*cos(a)*D,H[1]+sin(a)*D];
-   A1=[mix(A1[0],A2[0],g),mix(A1[1],A2[1],g)];F1=[mix(F1[0],F2[0],g),mix(F1[1],F2[1],g)];
+   // the foot stays on its spot; once that spot is out of reach the straight leg keeps pointing back at it
+   var F=c.feet[i],dx=(F[0]-H[0])*dir,dy=F[1]-H[1],D=clamp(Math.hypot(dx,dy),1,k*(L1+L2)*.998),a=Math.atan2(dy,dx),q=a+Math.acos(clamp((k*k*(L1*L1-L2*L2)+D*D)/(2*D*k*L1),-1,1));
+   f1=mix(f1,PI/2-q,g);f2=mix(f2,Math.atan2(cos(a)*D-cos(q)*k*L1,sin(a)*D-sin(q)*k*L1),g);
   }
+  var A1=[H[0]+dir*k*L1*sin(f1),H[1]+k*L1*cos(f1)],F1=[A1[0]+dir*k*L2*sin(f2),A1[1]+k*L2*cos(f2)];
   ank=A1;foot=F1;
   var K=[mix(H[0],ank[0],.56),mix(H[1],ank[1],.56)];
-  var ta=mix(a2-.15,-.05,g);toe=[foot[0]+dir*k*150*cos(ta),foot[1]-k*150*sin(ta)];
+  var ft=mix(f2-.15,PI/2+.05,smooth(.55,1,g));toe=[foot[0]+dir*k*150*sin(ft),foot[1]+k*150*cos(ft)]; // toes turn through straight down, never up
   bone("foot",[902,1334],[1040,1412],foot,toe,.95,o);
   bone("tarsus",[768,1176],[902,1338],ank,foot,.95,o);
   bone("tibia",[741,1062],[766,1172],K,ank,1.05,o);
   bone("thigh",[712,900],[742,1066],H,[mix(H[0],ank[0],.6),mix(H[1],ank[1],.6)],1,o);
  }
  function neck(o){
-  var a=local(NECK[0],NECK[1]),w=body(a[0]-26,a[1],0),x0=w[0],y0=w[1],x3=x0+p.nx,y3=y0+p.ny,b0=p.nb,b1=p.ne,LEN=455,D=Math.hypot(p.nx,p.ny),m,lo=.5*D,hi=2.6*D,pts,i,j;
+  var a=local(NECK[0],NECK[1]),w=body(a[0]-26,a[1]+100*(1-p.nw),0),e=(c.pitch||0)*.8,x0=w[0],y0=w[1],x3=x0+p.nx*cos(e)-p.ny*sin(e),y3=y0+p.nx*sin(e)+p.ny*cos(e),b0=p.nb+e,b1=p.ne+e,LEN=455,D=Math.hypot(p.nx,p.ny),m,lo=.5*D,hi=2.6*D,pts,i,j;
   function curve(m){var q=[],px=x0,py=y0,L=0;for(var i=0;i<=22;i++){var t=i/22,u=1-t,h0=u*u*(1+2*t),h1=t*u*u,h2=t*t*(3-2*t),h3=-t*t*u,x=h0*x0+h1*m*cos(b0)+h2*x3+h3*m*cos(b1),y=h0*y0+h1*m*sin(b0)+h2*y3+h3*m*sin(b1);L+=Math.hypot(x-px,y-py);px=x;py=y;q.push([x,y]);}q.L=L;return q;}
   for(i=0;i<9;i++){m=(lo+hi)/2;pts=curve(m);if(pts.L<LEN)lo=m;else hi=m;}
   var g=[],r=AT.r.neck;
   for(i=0;i<=22;i++){
-   var A=pts[Math.max(0,i-1)],E=pts[Math.min(22,i+1)],dx=E[0]-A[0],dy=E[1]-A[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,ww=60;
+   var A=pts[Math.max(0,i-1)],E=pts[Math.min(22,i+1)],dx=E[0]-A[0],dy=E[1]-A[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,ww=60*mix(p.nw,1,smooth(0,14,i));
    for(j=0;j<=1;j++){var v=j?-ww:ww,z=put(pts[i][0]+nx*v,pts[i][1]+ny*v,0);g.push([z[0],z[1],(r[0]+.5+(r[2]-1)*i/22)/AT.w,(r[1]+r[3]*j)/AT.h]);}
   }
   B.grid(g,2,o);
   // head: turns about the back of the skull; the drawn beak points 21 degrees down
-  var hx=x3,hy=y3,ha=p.head+.37,ch=cos(ha),sh=sin(ha),n=cos(b1),m2=sin(b1);
+  var hx=x3,hy=y3,ha=p.head+.37+e*.5,ch=cos(ha),sh=sin(ha),n=cos(b1),m2=sin(b1);
   piece("head",function(X,Y){var x=X-948,y=-(Y-509);return put(hx+x*ch-y*sh,hy+x*sh+y*ch,0);},1,1,o);
   return put(hx+(1184-948)*ch+(562-509)*sh,hy+(1184-948)*sh-(562-509)*ch,0);
  }
@@ -108,23 +119,30 @@ function drawCrane(B,c){
  var tip=neck(tone);
  piece("body",onBody,5,3,tone);
  leg(1,0,tone);
- if(p.fold>.4){var fo=ink(tone);fo.a*=smooth(.5,.95,p.fold);piece("fold",function(X,Y){var l=local(X,Y),b=body(l[0],l[1],0);return put(b[0],b[1],0);},2,2,fo);}
+ if(p.fold>.7){var fo=ink(tone);fo.a*=smooth(.70,.82,p.fold);piece("fold",function(X,Y){var l=local(X,Y),b=body(l[0],l[1],0);return put(b[0],b[1],0);},2,2,fo);}
  wing(1,tone);
  return tip;
 }
 /* one wing as a surface: s along the arm, chord backwards; the hand trails the arm by a quarter beat */
 function wingMesh(B,to,pos,side,w,r,at,o){
  var fold=w.fold||0;if(fold>.985)return;
- var ph=w.ph,A=w.amp,up=Math.max(0,-sin(ph)),live=1-fold,arm=w.lift+A*(.14+.70*cos(ph))*live+fold*.5,hand=(A*.60*sin(ph)+(w.hand||0))*live,flex=A*.5*up*live,
+ var ph=w.ph,A=w.amp,up=Math.max(0,-sin(ph)),live=1-fold,arm=w.lift+A*(.08+.70*cos(ph))*live+fold*.06,hand=(A*.55*sin(ph)+(w.hand||0))*live,flex=A*.5*up*live,
   twist=-A*.34*sin(ph)-.10,g=[],N=16,M=6,len=w.len*(1-.12*up*A)*(1-.72*fold),k=w.len/(SPAN*1.16),x0=r[0]-6,x1=r[0]+r[2]+6,y0=r[1]-6,y1=r[1]+r[3]+6;
- o.a*=1-smooth(.62,.97,fold);
+ o.a*=1-smooth(.80,.97,fold);
  for(var i=0;i<=N;i++){
-  var s=i/N,q=smooth(.18,.85,s),fl=arm+hand*q,sw=-.12*(1-q)+(.10+flex)*q+fold*1.25,cf=cos(fl),sf=sin(fl),cs=cos(sw),ss=sin(sw),th=twist*(.25+.75*s),ct=cos(th),st=sin(th),
-   span=[-ss,cs*sf,side*cs*cf],chord=[-cs*ct,-ss*sf*ct+cf*st,-side*ss*cf*ct-side*sf*st];
+  var s=i/N,q=smooth(.18,.85,s),fl=arm+hand*q,sw=-.12*(1-q)+(.10+flex)*q+fold*1.42,cf=cos(fl),sf=sin(fl),cs=cos(sw),ss=sin(sw),th=twist*(.25+.75*s)-(w.set||0)*(1-s)*(1-s)*live,ct=cos(th),st=sin(th),
+   span=[-ss,cs*sf-.42*fold*fold,side*cs*cf],chord=[-cs*ct,-ss*sf*ct+cf*st,-side*ss*cf*ct-side*sf*st];
   if(i)pos=[pos[0]+span[0]*len/N,pos[1]+span[1]*len/N,pos[2]+span[2]*len/N];
+  // seen edge-on a real wing is a bare line; here the feathers roll over quickly instead of thinning out
+  var add=[0,0];
+  if(w.px){
+   var o0=to(pos[0],pos[1],pos[2]),d1=to(pos[0]+span[0],pos[1]+span[1],pos[2]+span[2]),q1=to(pos[0]+chord[0],pos[1]+chord[1],pos[2]+chord[2]),dx=d1[0]-o0[0],dy=d1[1]-o0[1],dl=Math.hypot(dx,dy)||1e-6,
+    face=(dx*(q1[1]-o0[1])-dy*(q1[0]-o0[0]))/dl/w.px,more=(face*Math.sqrt((face*face+.15)/(face*face+.075))-face)*smooth(.10,.45,dl/w.px)*live*w.px*k;
+   add=[-dy/dl*more,dx/dl*more];
+  }
   for(var j=0;j<=M;j++){
    var cc=mix(-.24,.50,j/M)*SPAN,ds=(s*1.12-.06)*SPAN,X=768-.823*ds-.569*cc,Y=664-.569*ds+.823*cc,z=to(pos[0]+chord[0]*cc*k,pos[1]+chord[1]*cc*k,pos[2]+chord[2]*cc*k);
-   g.push([z[0],z[1],clamp(r[0]+(X-r[4])*r[6],x0,x1)/at.w,clamp(r[1]+(Y-r[5])*r[6],y0,y1)/at.h]);
+   g.push([z[0]+add[0]*cc,z[1]+add[1]*cc,clamp(r[0]+(X-r[4])*r[6],x0,x1)/at.w,clamp(r[1]+(Y-r[5])*r[6],y0,y1)/at.h]);
   }
  }
  B.grid(g,M+1,o);
@@ -171,18 +189,18 @@ function track(k,t){
 }
 function poses(k,t){for(var i=0;i<k.length-1&&t>k[i+1][0];i++);var a=k[i],b=k[i+1]||a;return pose(a[1],b[1],b===a?0:smooth(a[0],b[0],t));}
 function P(base,o){var r={};for(var k in base)r[k]=base[k];for(k in o)r[k]=o[k];return r;}
-var GLIDE=P(FLY,{lift:.42,flap:.16,dang:.12,hand:-.10}),
- DROP=P(FLY,{lift:.60,flap:.14,dang:.75,hand:-.16,pitch:.16,nx:395,ny:40,nb:.18,ne:0}),
- FLARE=P(FLY,{lift:.36,flap:1.12,dang:1.15,pitch:.60,nx:300,ny:170,nb:.5,ne:.35,head:-.12,squash:.92}),
- TOUCH=P(STAND,{fold:0,lift:.55,flap:.75,pitch:.42,nx:210,ny:275,nb:.5,ne:1,sink:90}),
+var GLIDE=P(FLY,{lift:.42,flap:.16,dang:.10,hand:-.10}),
+ DROP=P(FLY,{lift:.60,flap:.14,dang:.50,hand:-.16,pitch:.32,nx:378,ny:168}),
+ FLARE=P(FLY,{lift:.36,flap:1.12,dang:.88,pitch:.62,nx:318,ny:222,nb:.42,ne:.62,head:-.10,squash:.92,nw:.88}),
+ TOUCH=P(STAND,{fold:0,lift:.55,flap:.75,pitch:.42,nx:235,ny:300,nb:.5,ne:1,sink:90}),
  OPEN=P(STAND,{fold:0,lift:.78,flap:0,sink:40}),
  TALL=P(STAND,{nx:95,ny:392,ne:1.52,nb:.62,pitch:.42}),
- LOOK=P(STAND,{nx:150,ny:318,ne:1.2,head:-.22}),
+ LOOK=P(STAND,{nx:158,ny:336,ne:1.2,head:-.22}),
  DIP=P(STAND,{pitch:-.17,nx:262,ny:-352,nb:-.06,ne:-1.72,head:-1.30,sink:70}),
  NIB=P(DIP,{nx:276,ny:-334,ne:-1.66,head:-1.22,sink:78}),
  GULP=P(STAND,{nx:140,ny:366,ne:1.15,head:.42,pitch:.40}),
- CROUCH=P(STAND,{fold:0,lift:.98,flap:0,pitch:.34,sink:150,nx:260,ny:235,ne:.8,head:-.05}),
- LEAP=P(FLY,{pitch:.42,lift:.16,flap:1.15,dang:1.25,nx:330,ny:140,nb:.4,ne:.3,squash:.9});
+ CROUCH=P(STAND,{fold:0,lift:.98,flap:0,pitch:.34,sink:150,nx:288,ny:260,ne:.8,head:-.05}),
+ LEAP=P(FLY,{pitch:.42,lift:.20,flap:1.12,dang:.15,nx:352,ny:208,nb:.24,ne:.52,squash:.86});
 var REACH=735;
 
 /* ---------- the landscape: who flies when (units of the painting) ---------- */
@@ -192,21 +210,22 @@ var WIDE={img:"hz-son-dong.webp",mask:"hz-son-mat.webp",w:1150,h:578,ground:553,
   // the crane that sets out from the red sun
   {dir:-1,k:.100,f:1.2,seed:0,keys:[[0,707,172],[3,592,108],[6,455,56],[9,325,-12],[11,245,-80]],back:[[49,1240,70],[53,1070,122],[56.5,895,166],[60,707,172]]},
   // the crane on the left, nearer
-  {dir:1,k:.126,f:1.1,seed:2,keys:[[0,395,182],[3,522,254],[5.8,668,284],[8.5,835,222],[11,975,100],[13,1075,-10],[14.5,1140,-100]],back:[[50.5,60,262],[54,165,236],[57,275,205],[60,395,182]],mist:[52,55.5]},
+  {dir:1,k:.126,f:1.1,seed:2,keys:[[0,395,182],[3,522,240],[5.8,662,258],[8.5,822,206],[11,968,96],[13,1075,-10],[14.5,1140,-100]],back:[[50.5,60,262],[54,165,236],[57,275,205],[60,395,182]],mist:[52,55.5]},
   // a far crane crosses the sun while the other one stands in the river
   {dir:-1,k:.058,f:1.4,seed:4,haze:.22,keys:[[21,1215,92],[27,980,120],[33,730,112],[39,480,84],[45,240,18],[48,120,-50]]}],
  far:[[822,73,.036],[983,38,.038],[915,103,.043]],gulls:[[443,77],[500,80],[466,102]],
  guest:{dir:-1,k:.132,x:618,down:22.6,up:43.4,
   inn:[[11.2,1275,140],[14,1115,182],[17,945,262],[19.4,800,356],[21.2,702,432]],
-  out:[[45.2,540,372],[48,424,262],[51,305,130],[53.5,205,10],[55.5,130,-95]]}};
+  out:[[45.2,540,398],[48,424,262],[51,305,130],[53.5,205,10],[55.5,130,-95]]}};
 var TALLP={img:"hz-dien-thoai-dong.webp",mask:"hz-dien-thoai-mat.webp",w:1100,h:691,ground:604,
  fliers:[
-  {dir:-1,k:.215,f:1.05,seed:0,keys:[[0,850,222],[3,690,190],[6,500,118],[9,290,10],[11,140,-120]],back:[[49,1330,120],[53,1160,190],[56.5,1010,222],[60,850,222]]},
-  {dir:1,k:.095,f:1.3,seed:2,keys:[[0,395,408],[5,560,372],[10,740,300],[15,930,190],[20,1190,60]],back:[[50,40,470],[53,140,452],[57,280,428],[60,395,408]],mist:[51,54]}],
+  // on phones the painting has no frame, so every crane leaves by the sides and never by the top edge
+  {dir:-1,k:.215,f:1.05,seed:0,keys:[[0,850,222],[3,690,206],[6,500,200],[9,290,204],[11.5,110,202],[14.5,-120,200]],back:[[49,1330,196],[53,1160,214],[56.5,1010,226],[60,850,222]]},
+  {dir:1,k:.095,f:1.3,seed:2,keys:[[0,395,408],[4.5,580,356],[9,800,232],[12,975,128],[14.5,1190,100]],back:[[50,40,470],[53,140,452],[57,280,428],[60,395,408]],mist:[51,54]}],
  far:[[528,110,.062]],gulls:[[300,60],[352,72],[322,92]],
  guest:{dir:-1,k:.185,x:640,down:22.6,up:43.4,
-  inn:[[10,1290,30],[13,1130,110],[16,980,214],[19,820,350],[21.2,712,428]],
-  out:[[45.2,540,330],[48,410,200],[51,270,50],[53.5,130,-110]]}};
+  inn:[[10,1320,168],[13,1150,186],[16,985,242],[19,820,350],[21.2,712,428]],
+  out:[[45.2,540,389],[48,405,262],[51,260,192],[53.5,110,176],[56.6,-110,170]]}};
 
 function ring(B,x,y,r,w,a){var g=[],R=AT.r.line,u=(R[0]+4)/AT.w;for(var i=0;i<=36;i++){var q=i/36*2*PI,c=cos(q),s=sin(q)*.24;g.push([x+c*(r-w),y+s*(r-w),u,(R[1]+1)/AT.h],[x+c*(r+w),y+s*(r+w),u,(R[1]+R[3]-1)/AT.h]);}B.grid(g,2,ink({r:.22,g:.30,b:.34,m:1,a:a}));}
 function dot(B,x,y,r,o){var R=AT.r.dot,a=R[0]/AT.w,b=(R[0]+R[2])/AT.w,c=R[1]/AT.h,d=(R[1]+R[3])/AT.h;B.grid([[x-r,y-r,a,c],[x+r,y-r,b,c],[x-r,y+r,a,d],[x+r,y+r,b,d]],2,o);}
@@ -231,26 +250,26 @@ function landscape(B,S,t,ox,z){
   // one curve through both ends of the day keeps the speed steady at midnight
   var all=q.back?q.back.concat(q.keys.map(function(a){return [a[0]+DAY,a[1],a[2]];}).slice(1)):q.keys,at=function(v){return track(all,v);},v=q.back&&d<q.back[0][0]?d+DAY:d,c=at(v),ph=2*PI*q.f*d,amp=breath(q.f,q.seed),up=heading(at,v,.25);
   var a=q.mist&&k===q.back?smooth(q.mist[0],q.mist[1],d):1;
-  drawCrane(B,{x:X(c[0]),y:Y(c[1])-q.k*z*30*sin(ph-.7)*amp,k:q.k*z,dir:q.dir,yaw:.40+.05*sin(d*.5+q.seed),elev:.30,roll:.05*sin(d*.9+q.seed),ph:ph,amp:amp,pitch:clamp(up*.55,-.35,.45)+.03*sin(ph-1.2)*amp,p:pose(GLIDE,FLY,amp),tone:ink({r:.80,g:.79,b:.76,m:q.haze||0,a:a})});
+  drawCrane(B,{x:X(c[0]),y:Y(c[1])-q.k*z*30*sin(ph-.7)*amp,k:q.k*z,dir:q.dir,yaw:.40+.05*sin(d*.5+q.seed),elev:.30,roll:.05*sin(d*.9+q.seed),ph:ph,amp:amp,pitch:clamp(up*.5,-.16,.26)+.03*sin(ph-1.2)*amp,p:pose(GLIDE,FLY,amp),tone:ink({r:.80,g:.79,b:.76,m:q.haze||0,a:a})});
  });
  guest(B,S,S.guest,d,X,Y,z);
  // gold leaf drifting down
  for(i=0;i<14;i++){var s0=i*.618%1,sp=.016+.010*((i*.37)%1),yy=(s0+d*Math.round(sp*DAY)/DAY)%1,xx=(.16+.80*((i*.7548)%1))*S.w+18*sin(2*PI*d*(2+i%3)/DAY+i),tw=.55+.45*sin(2*PI*d*(9+i%5)/DAY+i*2);dot(B,X(xx),Y(yy*S.h),(1.1+.9*((i*.29)%1))*z*(S.w<1120?1.5:1),ink({r:.80,g:.62,b:.26,m:1,a:tw*smooth(0,.1,yy)*(1-smooth(.86,1,yy))}));}
 }
 /* the second big crane: glides down, brakes, stands in the river, drinks three times and leaves */
-var ACT=[[9,FLY],[15.5,FLY],[17.6,GLIDE],[20.2,DROP],[21.5,FLARE],[22.55,FLARE],[23.0,TOUCH],[23.7,OPEN],[24.9,STAND],[26.2,TALL],[27.6,TALL],[28.6,LOOK],[29.9,DIP],[30.5,NIB],[31.0,DIP],[31.5,NIB],[32.7,GULP],[33.7,GULP],[34.6,LOOK],[35.6,DIP],[36.2,NIB],[36.7,DIP],[37.2,NIB],[38.4,GULP],[39.3,GULP],[40.3,STAND],[41.4,TALL],[42.4,OPEN],[43.0,CROUCH],[43.38,CROUCH],[43.75,LEAP],[45.4,LEAP],[47.6,FLY],[57,FLY]];
+var ACT=[[9,FLY],[15.5,FLY],[17.6,GLIDE],[20.2,DROP],[21.5,FLARE],[22.55,FLARE],[23.0,TOUCH],[23.7,OPEN],[24.9,STAND],[26.2,TALL],[27.6,TALL],[28.6,LOOK],[29.9,DIP],[30.5,NIB],[31.0,DIP],[31.5,NIB],[32.7,GULP],[33.7,GULP],[34.6,LOOK],[35.6,DIP],[36.2,NIB],[36.7,DIP],[37.2,NIB],[38.4,GULP],[39.3,GULP],[40.3,STAND],[41.4,TALL],[42.4,OPEN],[43.08,CROUCH],[43.32,CROUCH],[43.75,LEAP],[45.4,LEAP],[47.6,FLY],[57,FLY]];
 var SIPS=[30.4,31.4,36.1,37.1];
 function guest(B,S,q,d,X,Y,z){
- var k=q.k,G=S.ground,p=poses(ACT,d),up=REACH*k,stand=[q.x,G-up],rise=[[q.up,q.x,G-up*.80],[q.up+.7,q.x+q.dir*150*k,G-up*1.22]].concat(q.out),fall=q.inn.concat([[q.down,q.x-q.dir*60*k,G-up*1.02],[q.down+.45,q.x,G-up*.90]]);
+ var k=q.k,G=S.ground,p=poses(ACT,d),up=REACH*k,stand=[q.x,G-up],rise=[[q.up,q.x+q.dir*30*k,G-up*.80],[q.up+.35,q.x+q.dir*130*k,G-up],[q.up+.9,q.x+q.dir*310*k,G-up*1.22]].concat(q.out),fall=q.inn.concat([[q.down,q.x-q.dir*60*k,G-up*1.02],[q.down+.45,q.x,G-up*.90]]);
  if(d<fall[0][0]||d>rise[rise.length-1][0])return;
  var on=smooth(q.down-.25,q.down+.1,d)*(1-smooth(q.up,q.up+.28,d)),land=d>q.down+.45&&d<q.up,at=function(v){return track(d<30?fall:rise,v);},c=land?stand:at(d),pitch=0,i;
  if(land)c=[q.x+(p.nx-120)*.10*k*-q.dir,G-(REACH-p.sink)*k+1.2*k*sin(d*2.1)*4];
- else pitch=clamp(heading(at,d,.25)*.45,-.30,.35)*(1-on)*(d>30?1:mix(1,.3,smooth(17,20.5,d)));
+ else pitch=clamp(heading(at,d,.25)*.45,-.20,.20)*(1-on)*(d>30?1:mix(1,.3,smooth(17,20.5,d)));
  // the hand-over between flight and standing is blended so the body never jumps
  if(d>q.down+.2&&d<q.down+.9){var w=smooth(q.down+.2,q.down+.9,d),l=[q.x+(p.nx-120)*.10*k*-q.dir,G-(REACH-p.sink)*k],f=track(fall,d);c=[mix(f[0],l[0],w),mix(f[1],l[1],w)];}
  if(d>q.up-.35&&d<q.up+.35){var w2=smooth(q.up-.35,q.up+.35,d),l2=[q.x+(p.nx-120)*.10*k*-q.dir,G-(REACH-p.sink)*k],f2=track(rise,Math.max(d,q.up));c=[mix(l2[0],f2[0],w2),mix(l2[1],f2[1],w2)];}
- p.leg=1-on;
- var ph=d<30?2*PI*(d<20.6?1.2*d:1.2*20.6+1.9*(d-20.6)):2*PI*(d<47?1.65*(d-q.up-.12):1.65*(46.88-q.up)+1.2*(d-47)),amp=mix(.35+.65*smooth(-.5,.3,sin(d*1.1)),1,smooth(15,17.5,d)),
+ p.leg=d<30?1-on:smooth(q.up+.12,q.up+1.3,d); // at take-off the feet push first, then swing back and up behind the tail
+ var ph=d<30?2*PI*(d<20.6?1.2*d:1.2*20.6+1.9*(d-20.6)):2*PI*(d<47?1.65*(d-q.up-.02):1.65*(46.98-q.up)+1.2*(d-47)),amp=mix(.35+.65*smooth(-.5,.3,sin(d*1.1)),1,smooth(15,17.5,d)),
   bob=k*30*sin(ph-.7)*amp*p.flap*(1-on),feet=[[X(q.x+q.dir*34*k),Y(G+4)],[X(q.x-q.dir*42*k),Y(G-2)]],o={x:X(c[0]),y:Y(c[1]-bob),k:k*z,dir:q.dir,yaw:mix(.40,.22,on),elev:mix(.30,.14,on),ph:ph,amp:amp,pitch:pitch,p:p,feet:feet,tone:ink()};
  // rings on the water: landing, each sip, and slow ones around the legs
  var rings=[[q.down+.12,q.x,1.5],[q.down+.42,q.x-q.dir*3,1.25],[q.down+.85,q.x,1],[q.up+.1,q.x,1.5],[q.up+.4,q.x,1.1]];

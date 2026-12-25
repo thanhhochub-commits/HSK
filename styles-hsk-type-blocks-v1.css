@@ -1176,3 +1176,15 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 :is(#_,html) .app-shell .duck-sidebar-bottom .nav-item:not(.active)>.icon:first-child{width:30px;height:32px;flex:none;margin-inline:-4px 0;background:var(--side-art) center/contain no-repeat;mix-blend-mode:multiply}
 :is(#_,html) .app-shell .duck-sidebar-bottom .nav-item:not(.active)>.icon:first-child *{display:none}
 .duck-side-achieve{--side-art:url("hz-dinh.webp")}.duck-side-profile{--side-art:url("hz-hocgia.webp")}
+
+/* living paintings (hsk-canh-dong-v1.js): the canvas takes the place of the still picture only once it runs */
+.hz-song{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+:is(#_,html) .duck-home .duck-hero.is-song::before{background:none!important}
+:is(#_,html) .duck-hero.is-song .kc-stage{display:none}
+:is(#_,html) .app-shell .sidebar.is-song{isolation:isolate}
+:is(#_,html) .app-shell .sidebar.is-song .nav{background:none}
+.duck-compact>.hz-song{display:none}
+@media (max-width:760px){
+ :is(#_,html) .duck-home .duck-hero.is-song::before{display:none}
+ .hz-song-hero{order:1;position:static;z-index:0;align-self:auto;width:calc(100% + 40px);height:auto;aspect-ratio:1100/691;margin:14px -20px 0}
+}

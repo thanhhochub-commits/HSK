@@ -76,7 +76,7 @@ function enqueue(value,required=false){
 function scan(file,text){
   if(file.endsWith(".html"))for(const m of text.matchAll(htmlRefs))enqueue(m[1],true);
   if(file.endsWith(".css"))for(const m of text.matchAll(cssRefs))enqueue(m[1]);
-  if(/\.(?:js|css)$/.test(file))for(const m of text.matchAll(fileRefs))enqueue(m[1]);
+  if(/\.(?:js|css)$/.test(file)&&!file.startsWith("vendor-"))for(const m of text.matchAll(fileRefs))enqueue(m[1]);
 }
 await fs.rm(output,{recursive:true,force:true});
 await fs.mkdir(output,{recursive:true});

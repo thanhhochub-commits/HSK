@@ -1027,12 +1027,12 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 
 /* sidebar */
 :is(#_,html) .app-shell .sidebar{background:var(--hz-paper),#fbf6ea;border-right:1px solid var(--hz-gold-2)}
-:is(#_,html) .app-shell .sidebar .nav{background:url("hz-truc.webp") right -6px bottom/104px auto no-repeat,url("hz-nui-mo.webp") left -46px bottom 0/210px auto no-repeat,var(--hz-paper),#fbf6ea;background-blend-mode:multiply,multiply,normal,normal;scrollbar-color:#c4b48f transparent}
+:is(#_,html) .app-shell .sidebar .nav{background:url("hz-truc.webp") right 4px bottom/auto min(91%,780px) no-repeat,url("hz-nui-mo.webp") left -46px bottom 0/210px auto no-repeat,var(--hz-paper),#fbf6ea;background-blend-mode:multiply,multiply,normal,normal;scrollbar-color:#c4b48f transparent}
 :is(#_,html) .app-shell .sidebar .nav-item{position:relative}
 :is(#_,html) .app-shell .sidebar .nav-item:hover:not(.active){background:#e9dcc073}
 :is(#_,html) .app-shell .sidebar .nav-item.active{background:none;border-color:transparent;color:#fffaf0;isolation:isolate}
 :is(#_,html) .app-shell .sidebar .nav-item.active::before{content:"";display:block;width:auto;height:auto;border-radius:0;position:absolute;z-index:-1;inset:-4px -8px -4px -5px;background:url("hz-net-do.webp") center/100% 100% no-repeat}
-:is(#_,html) .app-shell .sidebar.duck-compact .nav{background-size:58px auto,0 0,512px,auto}
+:is(#_,html) .app-shell .sidebar.duck-compact .nav{background-size:0 0,0 0,512px,auto}
 :is(#_,html) .app-shell .sidebar.duck-compact .nav-item.active::before{inset:0;background:var(--hz-red);border:1.5px solid #cfa65c;border-radius:12px}
 :is(#_,html) .app-shell .sidebar .nav-item.active :is(.icon,small,b,span){color:#fffaf0}
 :is(#_,html) .app-shell .sidebar .side-foot,:is(#_,html) .app-shell .sidebar :is(.duck-sidebar-foot,.duck-side-foot){border-color:var(--hz-gold-2)}

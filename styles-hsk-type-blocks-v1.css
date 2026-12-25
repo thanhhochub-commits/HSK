@@ -719,8 +719,6 @@ html{background:#fdf4f5;scrollbar-color:#b17b84 transparent;-webkit-tap-highligh
 /* the bar steps aside while reading down and returns on scroll up, so it never covers tabs or answers */
 :is(#_,html) .app-shell.duck-workspace .topbar{transition:transform .24s var(--kc-ease)}
 :is(#_,html) .app-shell.duck-workspace .topbar[data-topbar-away]:not(:focus-within){transform:translateY(-110%)}
-/* the gamepad is drawn low in its own box */
-:is(#_,html) svg.icon path[d^="M7 10h10a5"]{transform:translateY(-3px)}
 :is(#_,html) main .task-cta{display:inline-grid;place-items:center}
 :is(#_,html) main .hsk-vocab-toolbar :is(input,select,.btn){min-height:48px}
 :is(#_,html) main .hsk-vocab-card .btn{height:44px;min-height:44px}

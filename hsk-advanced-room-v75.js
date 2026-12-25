@@ -16,6 +16,23 @@ async function cachePut(k,v){const db=await cacheDB();return new Promise((res,re
 async function cacheClear(){const db=await cacheDB();return new Promise((res,rej)=>{const tx=db.transaction("assets","readwrite");tx.objectStore("assets").clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 const pdfKey="pdf:"+hash;
 const expectedAudioSizes={1:[49651042,39336645],2:[51139395,39835688],3:[50059179,39511561],4:[50790817,39828165],5:[51589537,39496515]};
+// Seconds where questions 1-40 (listening) and 92-98 (speaking) start in each paper's MP3, measured from its pauses.
+// Questions that share one passage and have no spoken question of their own start at the passage.
+const cues={1:{listening:[56.9,56.9,56.9,56.9,56.9,264.3,264.3,264.3,264.3,264.3,437.2,646.4,666.4,686.9,705.3,724.3,747.2,979.7,1000.2,1021.4,1042.9,1064,1095.1,1294.8,1315.2,1333.4,1354.5,1373.8,1397.6,1654,1673.1,1691.2,1714,1733.1,1755.7,1958.9,1980.2,1999.9,2031,2051.2],speaking:[57.7,269.2,471.8,866.7,998.1,1034.4,1171.9]},
+ 2:{listening:[87.5,87.5,87.5,87.5,87.5,288.8,288.8,288.8,288.8,288.8,471.6,696.2,717.2,737.6,757.4,777.2,800.9,1031.4,1051.7,1073.2,1093.7,1112.2,1145.8,1356.5,1376.5,1397.4,1417.5,1436.8,1461,1717.2,1735.3,1756,1777.5,1799.5,1822.8,2029.4,2050.6,2069.3,2089.9,2111.3],speaking:[57.7,269.2,471.8,866.7,1010.8,1046.9,1185]},
+ 3:{listening:[56.8,56.8,56.8,56.8,56.8,253.7,253.7,253.7,253.7,253.7,426.6,675.3,694.2,713.2,732.2,753.9,778.6,991.1,1011.6,1032.6,1052.2,1072,1104.9,1321.5,1340.9,1359.8,1379.7,1397.7,1421,1669.2,1688.7,1710.5,1728.4,1750.8,1775.7,1984.2,2004.8,2024.1,2044.2,2066],speaking:[57.7,269.2,471.8,866.7,1002.9,1038,1174.8]},
+ 4:{listening:[56.9,56.9,56.9,56.9,56.9,270.8,270.8,270.8,270.8,270.8,450.2,669.7,692.8,713.4,733.9,752.6,777.8,1000.2,1025.1,1046,1065,1085,1118.8,1333.2,1351.4,1370.7,1390.5,1409,1433.7,1696,1715.9,1736.9,1754.5,1772.1,1797.4,2014.7,2034.9,2056.9,2076.9,2097],speaking:[57.7,269.2,471.8,866.7,1004.2,1042.8,1180.5]},
+ 5:{listening:[56.7,56.7,56.7,56.7,56.7,243.9,243.9,243.9,243.9,243.9,429.7,671.1,690.9,708.4,728.4,747.7,772.4,1048.5,1068.6,1087.5,1109.5,1130.8,1165,1372.5,1392.8,1414.2,1438.3,1457.5,1485,1725.4,1746.1,1768.3,1789.5,1810,1835.4,2052.5,2072.2,2095,2113.5,2131.3],speaking:[57.7,269.2,471.8,866.7,1000.1,1038.2,1172.9]}};
+function playFrom(root,q){
+ const k=q<=40?"listening":"speaking",at=cues[draft.paper.number]?.[k][q<=40?q-1:q-92],au=root.querySelector('[data-advanced-audio="'+k+'"]');
+ if(at===undefined||!au||speakingRecorder?.session.active?.rec.state==="recording")return;
+ root.querySelectorAll("audio").forEach(a=>{if(a!==au)a.pause();});
+ const go=()=>{au.currentTime=at;};
+ au.onloadedmetadata=au.readyState?null:()=>{au.onloadedmetadata=null;go();};
+ if(au.readyState)go();
+ au.closest("[data-advanced-track]").querySelector(".exam-native-audio-title small").textContent="Nghe từ câu "+q;
+ au.play().catch(()=>{});
+}
 function audioKey(p,k){return "audio:"+p.number+":"+k;}
 function audioStatus(k,msg){const n=document.querySelector('[data-advanced-status="'+k+'"]'),box=document.querySelector('[data-advanced-audio-error="'+k+'"]');if(n)n.textContent=msg;if(box)box.hidden=!/Chưa tải|Không tải|Kích thước khác/.test(msg);}
 function attachAudio(root,p,k,file){if(!draft||draft.paper.number!==p.number||!root.isConnected)return;const id=p.number+":"+k,old=audios.get(id);if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(file);audios.set(id,url);const au=root.querySelector('[data-advanced-audio="'+k+'"]');if(au){au.src=url;audioStatus(k,"Đã nạp âm thanh. Bấm phát để nghe.");}}
@@ -175,7 +192,7 @@ function mount(){const root=document.querySelector(".exam-advanced-shell");if(!r
   if(b.dataset.advancedAudioRetry){const au=root.querySelector('[data-advanced-audio="'+b.dataset.advancedAudioRetry+'"]');if(au){au.load();audioStatus(b.dataset.advancedAudioRetry,"Đang tải lại âm thanh.");au.play().catch(()=>{});}return;}if(b.dataset.advancedRetry){paint();return;}
   if(b.dataset.advancedClear){if(confirm("Xóa tệp bài nghe đã lưu? Bài làm vẫn được giữ."))cacheClear().then(()=>status("Đã xóa tệp lưu trên thiết bị.")).catch(()=>status("Không xóa được kho tệp."));return;}
   if(b.dataset.advancedChoice!==undefined&&!draft.finished&&(sourceReady||draft.externalConfirmed)){const v=b.dataset.advancedChoice;if(options(draft.paper,draft.q).includes(v)&&!(draft.mode==="practice"&&draft.answers[draft.q-1])){draft.answers[draft.q-1]=v;persist();refreshGrid();renderAnswer();}return;}
-  if(b.dataset.advancedQuestion!==undefined){if(draft.finished)draft.resultReview=true;setQuestion(Number(b.dataset.advancedQuestion));return;}
+  if(b.dataset.advancedQuestion!==undefined){if(draft.finished)draft.resultReview=true;setQuestion(Number(b.dataset.advancedQuestion));playFrom(root,draft.q);return;}
   if(b.dataset.advancedQnav!==undefined){setQuestion(draft.q+Number(b.dataset.advancedQnav));return;}
   
   if(b.dataset.advancedPause){if(draft.mode!=="practice"||!draft.limitMinutes||draft.finished||!sourceReady)return;if(draft.paused){draft.paused=false;draft.runningSince=Date.now();}else{stopPracticeClock();draft.paused=true;}persist();updateElapsed();return;}

@@ -14,7 +14,7 @@ mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14
 pen:'<path d="m14 6 4 4M4 20l5-.8L20 8a2.8 2.8 0 0 0-4-4L5 15z"/>',
 layers:'<path d="m12 2 10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6"/>',
 clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-5"/>',
-game:'<path d="M7 10h10a5 5 0 0 1 4.8 4l1.1 5a2 2 0 0 1-3.1 2l-3.3-2H7.5l-3.3 2a2 2 0 0 1-3.1-2l1.1-5A5 5 0 0 1 7 10z"/><path d="M7 13v5m-2.5-2.5h5M16 14h.01M19 16h.01"/>',
+game:'<path d="M7.5 6h9a5 5 0 0 1 4.9 4l1 5.2a2.6 2.6 0 0 1-4.5 2.2L16 15H8l-1.9 2.4a2.6 2.6 0 0 1-4.5-2.2l1-5.2A5 5 0 0 1 7.5 6z"/><path d="M8 8.5v4M6 10.5h4M14.8 11.8h.01M17.4 9.4h.01"/>',
 trophy:'<path d="M7 3h10v8a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 16v4M8 21h8"/>',
 chart:'<path d="M4 20v-6m5 6V8m5 12V4m5 16v-9"/>',
 settings:'<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',

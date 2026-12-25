@@ -57,3 +57,19 @@ progress::-moz-progress-bar{background:#4c7266}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
 h1,h2,h3,.brand{font-family:"Noto Serif","Noto Serif SC",serif!important;font-weight:700;letter-spacing:0}
+
+/* HSK HeZi look, same materials as the main site */
+:root{--canvas:#f6eee0;--line:#e2cf9f;--gold:#c9ab6b;--giay:url("hz-giay.webp") 0 0/512px}
+body{background:var(--giay),var(--canvas)}
+header{background:var(--giay),#fbf6ea}
+section,.panel{border-width:1.5px;background:var(--giay),var(--paper);box-shadow:0 8px 18px -12px #6b4d1a80}
+.intro{display:flex;min-height:150px;padding:24px 32px;border:1.5px solid var(--gold);border-radius:20px;background:url("hz-dau-trang.webp") right bottom/auto 100% no-repeat,var(--giay),#fbf5e8;background-blend-mode:multiply,normal,normal;box-shadow:0 8px 18px -12px #6b4d1a80}
+button{border:1.5px solid #6a5f49;background:#fdf8ec}
+button:hover:not(:disabled){background:#161b1e;border-color:var(--gold);color:#fdf8ec}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#b98f41,#dcbd77)}
+progress::-moz-progress-bar{background:#c9a65c}
+.primary,.primary:hover:not(:disabled){background:linear-gradient(#c62f1f,#a51d12);border:1.5px solid #cfa65c;color:#fffaf0;box-shadow:inset 0 0 0 2px #ab2115,inset 0 0 0 3px #e9b98d8c}
+button.selected,button.selected:hover:not(:disabled){background:#161b1e;border-color:#5b5340;color:#fdf8ec;box-shadow:inset 0 0 0 2px #161b1e,inset 0 0 0 3px #c9ab6bb3}
+#numbers .done:not(.selected){background:#efe2c5}
+#clock{background:#fdf8ec;border:1.5px solid var(--gold)}
+@media(max-width:760px){.intro{padding:16px 16px 100px;background-size:auto 96px,512px,auto}}

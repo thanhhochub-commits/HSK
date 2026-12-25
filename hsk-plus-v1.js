@@ -1,4 +1,4 @@
-/* HSK Hạc learning tools: translator, mistake notebook, placement test, study plan, stroke order, pinyin chart.
+/* HSK HeZi learning tools: translator, mistake notebook, placement test, study plan, stroke order, pinyin chart.
    The app hands over its helpers through HSKPlus.init(); games live in hsk-games-v1.js and use the same object. */
 (function(){
 "use strict";

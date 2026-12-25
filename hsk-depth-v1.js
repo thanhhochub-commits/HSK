@@ -10,6 +10,22 @@
   return '<div class="kc-stage" aria-hidden="true"><svg viewBox="0 0 600 440" focusable="false">'+ART.disc+'<g class="kc-back">'+ART.back+'</g><g class="kc-mid">'+ART.buffalo+'</g><g class="kc-front">'+ART.pearl.replace("@@",ch)+ART.front+'</g></svg></div>';
  }
  window.HSKDepth={scene:scene};
+ // The panel buffalo starts from the beginning on every new page: browsers share one SVG timeline per URL,
+ // so each page gets its own blob URL.
+ fetch("hsk-buffalo-wave.svg?v=2").then(function(r){return r.ok?r.blob():Promise.reject();}).then(function(svg){
+  var key=null,url=null;
+  function restart(){
+   var main=document.querySelector("main"),head=main&&main.querySelector(".duck-page-heading,.duck-library-intro,.duck-lesson-heading,.duck-v730-chapter-head");
+   var next=head&&main.dataset.view+"|"+(head.querySelector("h1,h2,strong")||head).textContent;
+   if(next===key)return;
+   key=next;if(!next)return;
+   if(url)URL.revokeObjectURL(url);
+   url=URL.createObjectURL(svg);
+   document.documentElement.style.setProperty("--bf-wave",'url("'+url+'")');
+  }
+  restart();
+  new MutationObserver(restart).observe(document.getElementById("app")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-view"]});
+ }).catch(function(){});
  if(still.matches)return;
  // Each screen change fades in once; answers and filters on the same screen do not replay it.
  var view=null;

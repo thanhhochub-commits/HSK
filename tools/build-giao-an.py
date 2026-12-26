@@ -195,7 +195,7 @@ def word(spec, level, warn, where):
     h = plain(h)
     old, cat = OLD.get(h), sorted(CAT.get(h, []), key=lambda x: abs(x[3] - level))
     src = old or (cat[0][:3] if cat else ("", "", ""))
-    if not v and not old:
+    if not v and not old and level <= 4:
         warn.append(f"{where} {h}: nghĩa từ kho -> {src[0]} | {src[1]}")
     p, v, k = p or src[0].split("/")[0].strip().replace("’", "'"), v or src[1], tidy_kind(k or src[2] or (cat[0][2] if cat else ""))
     p = p or ("".join(syllables(h)) if v else "")

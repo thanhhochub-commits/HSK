@@ -31,7 +31,7 @@
 :is(#_,html) main .ga-new{margin:14px 0 0;padding:14px 0 0;border-top:1px dashed var(--kc-clay)}
 :is(#_,html) main .ga-new h4{margin:0 0 6px;font:600 15px/1.4 var(--kc-display);color:var(--kc-jade)}
 :is(#_,html) main .ga-new ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 24px;margin:0;padding:0;list-style:none}
-:is(#_,html) main .ga-new li{display:grid;grid-template-columns:minmax(52px,auto) minmax(0,1fr);gap:0 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--kc-line)}
+:is(#_,html) main .ga-new li{display:grid;grid-template-columns:minmax(52px,auto) minmax(0,1fr);gap:0 10px;align-items:baseline;align-content:start;padding:6px 0;border-bottom:1px solid var(--kc-line)}
 :is(#_,html) main .ga-new li b{grid-row:1/3;font:600 19px/1.4 var(--kc-hanzi);color:var(--kc-ink);white-space:nowrap}
 :is(#_,html) main .ga-new li i{font:400 14px/1.4 "Noto Sans",var(--kc-body);color:var(--kc-lacquer)}
 :is(#_,html) main .ga-new li span{grid-column:2;font-size:14px;line-height:1.5;color:var(--kc-text)}
@@ -40,10 +40,11 @@
 :is(#_,html) main .ga-hint{display:block;margin-top:4px;font:400 14.5px/1.5 var(--kc-body);color:var(--kc-muted)}
 :is(#_,html) main .duck-word-list>.ga-group{grid-column:1/-1;margin:10px 0 -4px;font:600 17px/1.4 var(--kc-display);color:var(--kc-ink)}
 :is(#_,html) main .duck-word-list>.ga-group:first-child{margin-top:0}
+/* Ten new words or more run longer than the text beside them, so they go under it in columns. */
 @media(min-width:1100px){
- :is(#_,html) main .ga-text:has(.ga-new){grid-template-columns:minmax(0,1fr) 290px}
- :is(#_,html) main .ga-new{margin:0;padding:0 0 0 24px;border-top:0;border-left:1px dashed var(--kc-clay)}
- :is(#_,html) main .ga-new ul{grid-template-columns:minmax(0,1fr)}
+ :is(#_,html) main .ga-text:has(.ga-new):not(:has(.ga-new li:nth-child(10))){grid-template-columns:minmax(0,1fr) 290px}
+ :is(#_,html) main .ga-text:not(:has(.ga-new li:nth-child(10))) .ga-new{margin:0;padding:0 0 0 24px;border-top:0;border-left:1px dashed var(--kc-clay)}
+ :is(#_,html) main .ga-text:not(:has(.ga-new li:nth-child(10))) .ga-new ul{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
  :is(#_,html) main .ga-ask p{font-size:18px}

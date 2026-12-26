@@ -284,7 +284,7 @@ var HSK_IMPORTED_WORDS=[];
  var labels={1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4",5:"HSK 5",6:"HSK 6",79:"HSK 7–9"};
  for(var item of ordered){
    var record={
-     id:W.length,h:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:item.v,level:item.level,
+     id:W.length,h:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:window.HSK_GIAO_AN_MEANINGS?.[item.level]?.[item.h]||item.v,level:item.level,
      group:labels[item.level]||"HSK",kind:item.kind||"",n:item.n,
      topic:"Từ vựng theo cấp",ex:"",fromPDF:true,free:item.n<=15,
      source:"HSK HeZi",
@@ -415,9 +415,10 @@ var DUCK_TEXTBOOKS=[{"id":"book-1-1","level":1,"volume":1,"n":1,"page":14,"title
 var DUCK_LINKED_LESSONS=(window.DUCK_LINKED_LESSONS_V727||[]).concat(window.DUCK_SUPPLEMENT_LESSONS_V729||[]);
 DUCK_LINKED_LESSONS.forEach(l=>{if(!Number.isFinite(l.level))l.level=Number(l.id.split("-")[1]);});
 if(window.DUCK_V8)window.DUCK_V8.enrich(DUCK_LINKED_LESSONS,HSK_IMPORTED_WORDS);
+var duckGiaoAn=window.HSK_GIAO_AN,duckReplacedWords=duckGiaoAn?duckGiaoAn.apply(DUCK_LINKED_LESSONS):[];
 var duckV8Plans=new Map();
-function duckV26Fixed(l){return !!(l.extra||window.HSK_CURRICULUM_V26?.get(l)||window.HSK_CURRICULUM_V26?.supplementExamples[l.id]);}
-function duckV26Revision(l){return l.extra||l.level===4&&l.n<=10||l.level===5&&l.n>=19||l.level===6?"v27":duckV26Fixed(l)?"v26":"v810";}
+function duckV26Fixed(l){return !!(l.extra||duckGiaoAn?.get(l)||window.HSK_CURRICULUM_V26?.get(l)||window.HSK_CURRICULUM_V26?.supplementExamples[l.id]);}
+function duckV26Revision(l){return duckGiaoAn?.get(l)?"book1":l.extra||l.level===4&&l.n<=10||l.level===5&&l.n>=19||l.level===6?"v27":duckV26Fixed(l)?"v26":"v810";}
 function duckV26MasteryPassed(m){return !!m&&Number(m.total)>0&&Number(m.best)>=Math.ceil(Number(m.total)*.8);}
 function duckV26Questions(l,u){
  const api=window.HSK_CURRICULUM_V26;
@@ -433,6 +434,7 @@ function duckV8Plan(l){
  var u=duckLinked(l.id);
  if(l.extra&&u){if(!duckV8Plans.has(l.id))duckV8Plans.set(l.id,duckExtraPlan(l,u));return duckV8Plans.get(l.id);}
  if(!u)return {read:[],grammar:[],cloze:[],assessment:[],listening:[]};
+ if(!duckV8Plans.has(l.id)&&duckGiaoAn?.get(l))duckV8Plans.set(l.id,duckGiaoAn.plan(u,duckV26Questions(l,u)||[]));
  if(!duckV8Plans.has(l.id)){
   const p=window.DUCK_V8?window.DUCK_V8.plan(u,DUCK_LINKED_LESSONS):{read:[],grammar:[],cloze:[],assessment:u.questions,listening:[{id:"s0",h:u.listen,v:u.dialogue.find(d=>d[0]===u.listen)?.[1]||""}]};
   const q=duckV26Questions(l,u);
@@ -479,13 +481,13 @@ function duckListenRefresh(l){
 function duckV8QuizHtml(l,step){
  var qs=duckV8StageQuestions(l,step);
  if(!qs.length)return '<p class="hint-text">Chưa có câu hỏi đủ dữ liệu cho phần này.</p>';
- return '<div class="duck-v8-exercises"><div class="duck-v8-exercise-heading"><span class="duck-caption">'+qs.length+' câu hỏi</span><h3>'+(step==="grammar"?"Kiểm tra kiến thức":step==="read"?"Hiểu nội dung":step==="context"?"Điền từ theo ngữ cảnh":"Kiểm tra tổng hợp")+'</h3><p>Chọn phương án khớp với kiến thức và câu mẫu đã học.</p></div><form id="duckV8Quiz">'+qs.map((q,i)=>(q[5]&&q[5]!==qs[i-1]?.[5]?'<h3 class="duck-v810-group">'+esc(q[5])+'</h3>':"")+'<fieldset class="duck-linked-question duck-v8-question"><legend><span class="duck-v8-qnumber">'+String(i+1).padStart(2,"0")+'</span> '+esc(q[0])+'</legend><div class="duck-v8-options">'+q[1].map((a,j)=>'<label><input type="radio" name="v8q'+i+'" value="'+j+'"><span>'+esc(a)+'</span></label>').join("")+'</div><div class="duck-v8-explain" id="duckV8Explain'+i+'" hidden></div></fieldset>').join("")+'</form>'+button(step==="test"?"Nộp bài kiểm tra":"Kiểm tra đáp án","duckV8Submit",'data-book="'+l.id+'" data-value="'+step+'"',"")+'<div id="duckV8Feedback" role="status"></div></div>';
+ return '<div class="duck-v8-exercises"><div class="duck-v8-exercise-heading"><span class="duck-caption">'+qs.length+' câu hỏi</span><h3>'+(step==="grammar"?"Kiểm tra kiến thức":step==="read"?"Hiểu nội dung":step==="context"?(duckGiaoAn?.get(l)?"Bài tập của bài":"Điền từ theo ngữ cảnh"):"Kiểm tra tổng hợp")+'</h3><p>'+(duckGiaoAn?.get(l)?"Làm xong, bấm nút cuối trang để xem đáp án và lời giải từng câu.":"Chọn phương án khớp với kiến thức và câu mẫu đã học.")+'</p></div><form id="duckV8Quiz">'+qs.map((q,i)=>(q[5]&&q[5]!==qs[i-1]?.[5]?'<h3 class="duck-v810-group">'+esc(q[5])+'</h3>':"")+'<fieldset class="duck-linked-question duck-v8-question"><legend><span class="duck-v8-qnumber">'+String(i+1).padStart(2,"0")+'</span> '+esc(q[0])+(q[6]?'<small class="ga-hint">'+esc(q[6])+'</small>':"")+'</legend><div class="duck-v8-options">'+q[1].map((a,j)=>'<label><input type="radio" name="v8q'+i+'" value="'+j+'"><span>'+esc(a)+'</span></label>').join("")+'</div><div class="duck-v8-explain" id="duckV8Explain'+i+'" hidden></div></fieldset>').join("")+'</form>'+button(step==="test"?"Nộp bài kiểm tra":"Kiểm tra đáp án","duckV8Submit",'data-book="'+l.id+'" data-value="'+step+'"',"")+'<div id="duckV8Feedback" role="status"></div></div>';
 }
 function duckV8Submit(l,step){
  var qs=duckV8StageQuestions(l,step),f=document.getElementById("duckV8Quiz"),out=document.getElementById("duckV8Feedback");if(!qs.length||!f||!out)return;
  var answers=qs.map((q,i)=>f.querySelector('input[name="v8q'+i+'"]:checked'));if(answers.some(x=>!x)){out.textContent="Vui lòng trả lời đủ "+qs.length+" câu.";return;}
  var wrong=[],score=0,skills={};
- qs.forEach((q,i)=>{var ok=Number(answers[i].value)===q[2],kind=q[4]||"vocab";if(!skills[kind])skills[kind]={correct:0,total:0};skills[kind].total++;if(ok){score++;skills[kind].correct++;}else{wrong.push(i);window.HSKPlus.missQ(q[0],q[1],q[2],q[3],hskVocabLabel(l.level)+" · Bài "+l.n);}var e=document.getElementById("duckV8Explain"+i);if(e){e.hidden=false;e.className="duck-v8-explain "+(ok?"is-correct":"is-wrong");e.textContent=(ok?"Đúng. ":"Chưa khớp. ")+(q[3]||"Đáp án tham chiếu: "+q[1][q[2]]);}});
+ qs.forEach((q,i)=>{var ok=Number(answers[i].value)===q[2],kind=q[4]||"vocab";if(!skills[kind])skills[kind]={correct:0,total:0};skills[kind].total++;if(ok){score++;skills[kind].correct++;}else{wrong.push(i);window.HSKPlus.missQ(q[0],q[1],q[2],q[3],hskVocabLabel(l.level)+" · Bài "+l.n);}var e=document.getElementById("duckV8Explain"+i);if(e){e.hidden=false;e.className="duck-v8-explain "+(ok?"is-correct":"is-wrong");e.textContent=(ok?"Đúng. ":"Chưa đúng. Đáp án: "+q[1][q[2]]+" · ")+(q[3]||"");}});
  var d=duckLinkedProgress(l.id),pass=step==="test"?score>=Math.ceil(qs.length*.8):score===qs.length,patch={};
  if(step==="test"){const rev=duckV26Revision(l);if(d.masteryV8&&d.masteryV8.revision!==rev)patch.previousMasteryV8=d.masteryV8;patch.masteryV8={revision:rev,best:Math.max(d.masteryV8?.revision===rev?Number(d.masteryV8?.best)||0:0,score),last:score,total:qs.length,wrong,skills,at:Date.now()};if(pass&&!duckV8Pass(l))earn(12,"quizzes");}
  else{patch[step+"V8"]=pass||d[step+"V8"]===true;if(pass&&!d[step+"V8"])earn(10);}
@@ -502,7 +504,7 @@ function duckV8Summary(l){
  var names={vocab:"Từ vựng",grammar:"Ngữ pháp",knowledge:"Kiến thức ngôn ngữ",read:"Đọc hiểu"};
  return '<div class="duck-v8-summary"><span class="duck-caption">KẾT QUẢ HỌC TẬP</span><h3>'+(st.every(Boolean)?"Đã hoàn thành bài học":"Tiến độ củng cố")+'</h3><p>'+st.filter(Boolean).length+'/6 phần · Lần gần nhất: '+m.last+'/'+m.total+'</p>'+(m.skills?Object.entries(m.skills).map(([k,v])=>'<div class="duck-v8-skill"><span>'+esc(names[k]||k)+'</span>'+duckMeter(v.correct,v.total)+'<small>'+v.correct+'/'+v.total+'</small></div>').join(""):"")+(m.wrong?.length?'<details><summary>Câu cần ôn ('+m.wrong.length+')</summary>'+m.wrong.filter(i=>q.assessment[i]).map(i=>'<p>'+esc(q.assessment[i][3]||q.assessment[i][0])+'</p>').join("")+'</details>':"")+'</div>';
 }
-var duckChapterWords=new Map(DUCK_LINKED_LESSONS.flatMap(l=>l.words.map(w=>[w.id,w])));
+var duckChapterWords=new Map(duckReplacedWords.map(w=>[w.id,w]).concat(DUCK_LINKED_LESSONS.flatMap(l=>l.words.map(w=>[w.id,w]))));
 function duckWord(id){return duckChapterWords.get(id)||W[id];}
 /* V8.19: reconcile the existing source lists without changing chapter contents or historical IDs.
    Exact headword + tone-preserving reading, within the same level; no inferred textbook membership. */
@@ -528,7 +530,14 @@ var duckTopicDefinitions=[
  ["emotion","Cảm xúc, giao tiếp và thái độ",/cảm xúc|tình cảm|tâm trạng|vui vẻ|buồn bã|tức giận|lo lắng|hạnh phúc|xấu hổ|sợ hãi|yêu mến|cảm ơn|xin lỗi|chào hỏi|khen ngợi|phê bình|giao tiếp|thái độ|tôn trọng|tin tưởng/]
 ];
 var duckTopicNames=new Map(duckTopicDefinitions.map(x=>[x[0],x[1]]).concat([["function","Từ chức năng và liên kết câu"],["verb","Động từ và hành động"],["adjective","Tính chất và trạng thái"],["noun","Danh từ và khái niệm"],["phrase","Cụm từ và cách diễn đạt"],["review","Phân biệt từ và cách đọc"]]));
+var duckTopicByHand=new Map(Object.entries(window.HSK_GIAO_AN_TOPICS||{}).flatMap(([level,topics])=>Object.entries(topics).flatMap(([id,list])=>list.split(" ").map(h=>[level+"|"+h,id]))));
+// 学生 xuéshēng / xuésheng is one word; 只 zhī / zhǐ is two.
+function duckSameReading(a,b){
+ const parts=p=>String(p||"").toLowerCase().normalize("NFD").replace(/[\s'’-]/g,"").split("/"),bare=p=>p.replace(/[\u0300\u0301\u0304\u030c]/g,"");
+ return parts(a.p).some(x=>parts(b.p).some(y=>x===y||bare(x)===bare(y)&&(a.h.length>1||x===bare(x)||y===bare(y))));
+}
 function duckTopicFor(w,conflict){
+ var hand=duckTopicByHand.get(w.level+"|"+w.h);if(hand)return hand;
  if(w.flagged||conflict)return "review";
  var k=String(w.kind||"").toLowerCase(),v=String(w.v||"").toLowerCase().normalize("NFC");
  if(/^(trợ từ|liên từ|giới từ|phó từ|đại từ|thán từ|trợ động từ|tiền tố|hậu tố)$/.test(k))return "function";
@@ -539,19 +548,26 @@ function duckTopicFor(w,conflict){
  return "phrase";
 }
 var duckVocabularyModel=(function(){
- var byKey=new Map(),byHanzi=new Set(),aliases=new Map(),groups=new Map(),matched=0,duplicate=0;
- function register(w){var k=duckLexKey(w);if(!aliases.has(k))aliases.set(k,[]);aliases.get(k).push(w.id);return k;}
- for(var l of DUCK_LINKED_LESSONS)for(var w of l.words){var k=register(w);if(!byKey.has(k))byKey.set(k,w);byHanzi.add(w.level+"|"+String(w.h).normalize("NFC").replace(/\s+/g,""));}
+ var byKey=new Map(),byHanzi=new Map(),aliases=new Map(),groups=new Map(),elsewhere=new Set(),matched=0,duplicate=0;
+ function register(w){var k=duckLexKey(w);if(!aliases.has(k))aliases.set(k,[]);if(!aliases.get(k).includes(w.id))aliases.get(k).push(w.id);return k;}
+ var taught=new Set(DUCK_LINKED_LESSONS.flatMap(l=>l.words.map(w=>duckLexKey(w).replace(/^\d+\|/,""))));
+ duckReplacedWords.forEach(register);
+ for(var l of DUCK_LINKED_LESSONS)for(var w of l.words){var k=register(w);if(!byKey.has(k))byKey.set(k,w);byHanzi.set(w.level+"|"+String(w.h).normalize("NFC").replace(/\s+/g,""),w);}
  var chapterUnique=byKey.size;
- for(var w of HSK_IMPORTED_WORDS){
+ for(var w of HSK_IMPORTED_WORDS.concat(duckReplacedWords)){
   var k=register(w);
   if(byKey.has(k)){if(byKey.get(k).bookId)matched++;else duplicate++;continue;}
+  if(taught.has(k.replace(/^\d+\|/,""))){byKey.set(k,w);elsewhere.add(k);continue;} // taught in the main lessons of another level: listed here, no extra lesson
+  var conflict=byHanzi.get(w.level+"|"+String(w.h).normalize("NFC").replace(/\s+/g,""));
+  if(conflict&&duckSameReading(conflict,w)){var same=duckLexKey(conflict);aliases.get(k).push(...aliases.get(same));aliases.set(same,aliases.get(k));elsewhere.add(k);matched++;continue;}
   byKey.set(k,w);
-  var conflict=byHanzi.has(w.level+"|"+String(w.h).normalize("NFC").replace(/\s+/g,""));
   var topic=duckTopicFor(w,conflict),g=w.level+"|"+topic;
   if(!groups.has(g))groups.set(g,{level:w.level,topic,words:[]});
   groups.get(g).words.push(w);
  }
+ // A theme with fewer than four words at a level is too thin for a lesson: its words go to the group of their word class.
+ var plainTopics=["function","verb","adjective","noun","phrase","review"];
+ for(var [gk,g] of [...groups])if(!plainTopics.includes(g.topic)&&g.words.length<4){groups.delete(gk);for(var w of g.words){var kd=String(w.kind||"").toLowerCase(),to=kd.includes("động từ")?"verb":kd.includes("tính từ")?"adjective":kd.includes("danh từ")?"noun":"phrase",tk=g.level+"|"+to;if(!groups.has(tk))groups.set(tk,{level:g.level,topic:to,words:[]});groups.get(tk).words.push(w);}}
  var packs=[];
  for(var level of [1,2,3,4,5,6,79])for(var [topic,title] of duckTopicNames){
   var g=groups.get(level+"|"+topic);if(!g)continue;
@@ -562,7 +578,7 @@ var duckVocabularyModel=(function(){
  var prepUnique=new Set(HSK_IMPORTED_WORDS.map(duckLexKey));
  var chapterKeys=new Set(DUCK_LINKED_LESSONS.flatMap(l=>l.words.map(duckLexKey)));
  var extraKeys=new Set(extraWords.map(duckLexKey));
- var missing=[...prepUnique].filter(k=>!chapterKeys.has(k)&&!extraKeys.has(k)).length;
+ var missing=[...prepUnique].filter(k=>!chapterKeys.has(k)&&!extraKeys.has(k)&&!elsewhere.has(k)).length;
  var overlap=[...extraKeys].filter(k=>chapterKeys.has(k)).length;
  var stats={chapterUnique,prepRecords:HSK_IMPORTED_WORDS.length,prepUnique:prepUnique.size,matched,duplicate,extraWords:extraWords.length,extraPacks:packs.length,missing,overlap,unique:words.length,levels:[1,2,3,4,5,6,79].map(level=>({level,chapterWords:words.filter(w=>w.level===level&&w.bookId).length,extraWords:extraWords.filter(w=>w.level===level).length,extraPacks:packs.filter(p=>p.level===level).length,review:extraWords.filter(w=>w.level===level&&packs.some(p=>p.level===level&&p.topic==="review"&&p.words.includes(w))).length}))};
  window.HSKDuckVocabularyAudit=Object.freeze(stats);
@@ -796,18 +812,19 @@ function duckRoadmapGrammarHtml(l,u){
 }
 function duckLinkedStageContent(l,selected){var u=duckLinked(l.id),p=duckLinkedPack(l.id);
  var body="";
- if(selected==="flash"){body='<h2>Từ vựng bài '+l.n+'</h2><p class="hint-text">'+duckLinkedFlash(p).length+' / '+p.words.length+' thẻ đã nhớ · '+esc(duckLessonCoverageText(u))+'</p>'+button("Học Flashcard riêng bài này","duckStart",'data-pack="'+p.key+'"',"")+'<div class="duck-word-list">'+p.words.map(function(w){return '<article class="duck-word-row" data-chapter-word-id="'+w.id+'"><div><strong class="word-char" lang="zh-CN">'+esc(w.h)+'</strong><span class="word-pinyin">'+esc(w.p)+'</span></div><div><strong>'+esc(w.v)+'</strong>'+(w.pos?'<small class="duck-v8-word-source">'+esc(w.pos)+'</small>':"")+(w.lessonExample?.cn?'<div class="duck-v8-example"><b lang="zh-CN">'+esc(w.lessonExample.cn)+'</b><small>'+esc(w.lessonExample.vi||"")+'</small></div>':"")+'</div>'+button(ic("audio"),"duckLinkedSpeak",'data-book="'+l.id+'" data-id="'+w.id+'"',"secondary sm")+'<span class="study-pill">'+(duckLinkedFlash(p).includes(w.id)?"Đã nhớ":"Chưa nhớ")+'</span></article>';}).join("")+'</div>';}
- if(selected==="read"){body=(l.extra&&u.curated?'<h2>Đọc theo chủ điểm</h2><p class="hint-text">Mẫu tình huống theo '+esc(hskVocabLabel(l.level))+'. Mỗi câu bên dưới đứng độc lập, giúp bạn gặp từ mới trong ngữ cảnh.</p>':'<h2>Luyện đọc</h2><p class="hint-text">Đọc từng câu, nghe phát âm rồi trả lời câu hỏi bên dưới.</p>')+u.dialogue.map(function(x,i){return (l.extra&&u.curated&&i===u.contextLines.length?'<h3 class="duck-extra-reading-heading">Câu luyện từ vựng trong ngữ cảnh</h3>':l.id==="book-1-3"&&i%3===0?'<h3>'+esc(["1. Hỏi tên","2. Hỏi nghề nghiệp","3. Hỏi quốc tịch"][i/3])+'</h3>':"")+'<div class="duck-linked-line"><b lang="zh-CN">'+esc(x[0])+'</b><p>'+esc(x[1])+'</p>'+button(ic("audio")+" Nghe","duckLinkedAudio",'data-book="'+l.id+'" data-id="'+i+'"',"secondary sm")+'</div>';}).join("")+duckV8QuizHtml(l,"read");}
+ if(selected==="flash"){body='<h2>Từ vựng bài '+l.n+'</h2><p class="hint-text">'+duckLinkedFlash(p).length+' / '+p.words.length+' thẻ đã nhớ · '+esc(duckLessonCoverageText(u))+'</p>'+button("Học Flashcard riêng bài này","duckStart",'data-pack="'+p.key+'"',"")+'<div class="duck-word-list">'+p.words.map(function(w,i){var gt=w.group!==undefined&&w.group!==p.words[i-1]?.group&&duckGiaoAn?.groupTitle(l,w.group);return (gt?'<h3 class="ga-group">'+esc(gt)+'</h3>':"")+'<article class="duck-word-row" data-chapter-word-id="'+w.id+'"><div><strong class="word-char" lang="zh-CN">'+esc(w.h)+'</strong><span class="word-pinyin">'+esc(w.p)+'</span></div><div><strong>'+esc(w.v)+'</strong>'+(w.pos?'<small class="duck-v8-word-source">'+esc(w.pos)+'</small>':"")+(w.lessonExample?.cn?'<div class="duck-v8-example"><b lang="zh-CN">'+esc(w.lessonExample.cn)+'</b><small>'+esc(w.lessonExample.vi||"")+'</small></div>':"")+'</div>'+button(ic("audio"),"duckLinkedSpeak",'data-book="'+l.id+'" data-id="'+w.id+'"',"secondary sm")+'<span class="study-pill">'+(duckLinkedFlash(p).includes(w.id)?"Đã nhớ":"Chưa nhớ")+'</span></article>';}).join("")+'</div>';}
+ if(selected==="read"&&duckGiaoAn?.get(l))body=duckGiaoAn.textsHtml(l)+duckV8QuizHtml(l,"read");
+ else if(selected==="read"){body=(l.extra&&u.curated?'<h2>Đọc theo chủ điểm</h2><p class="hint-text">Mẫu tình huống theo '+esc(hskVocabLabel(l.level))+'. Mỗi câu bên dưới đứng độc lập, giúp bạn gặp từ mới trong ngữ cảnh.</p>':'<h2>Luyện đọc</h2><p class="hint-text">Đọc từng câu, nghe phát âm rồi trả lời câu hỏi bên dưới.</p>')+u.dialogue.map(function(x,i){return (l.extra&&u.curated&&i===u.contextLines.length?'<h3 class="duck-extra-reading-heading">Câu luyện từ vựng trong ngữ cảnh</h3>':l.id==="book-1-3"&&i%3===0?'<h3>'+esc(["1. Hỏi tên","2. Hỏi nghề nghiệp","3. Hỏi quốc tịch"][i/3])+'</h3>':"")+'<div class="duck-linked-line"><b lang="zh-CN">'+esc(x[0])+'</b><p>'+esc(x[1])+'</p>'+button(ic("audio")+" Nghe","duckLinkedAudio",'data-book="'+l.id+'" data-id="'+i+'"',"secondary sm")+'</div>';}).join("")+duckV8QuizHtml(l,"read");}
  if(selected==="grammar"){body=duckRoadmapGrammarHtml(l,u)+duckV8QuizHtml(l,"grammar");}
  if(selected==="listen"){body=duckSharedListening(l);}
  if(selected==="practice"){body='<h2>Luyện tập và vận dụng</h2><p>Làm bài trắc nghiệm, đặt câu và ghép cặp để dùng được từ mới.</p>'+duckPracticeCards(p,true)+(duckLessonRoom?.key===l.id&&urlPage()==="flashcards"?duckLessonMatchPanel(p):button("Ghép cặp từ của bài","nav",'data-to="games"',"secondary"))+duckV8QuizHtml(l,"context");}
  if(selected==="test"){body='<h2>Kiểm tra năng lực cuối bài</h2><p class="hint-text">Đạt ít nhất 80% để hoàn thành bài. Ôn tập từ vựng, mẫu câu và đọc hiểu.</p>'+duckV8Summary(l)+duckV8QuizHtml(l,"test");}
- body=duckLessonCoverage(l,u)+body+(selected==="practice"?duckWritingPractice(l):"");
+ body=(duckGiaoAn?.get(l)?"":duckLessonCoverage(l,u))+body+(selected==="practice"?duckWritingPractice(l):"");
  return body;
 }
 function duckLessonResumeTarget(l){
  const saved=state.settings.lessonResumeV17?.[l.id];
- return duckLessonStageList().some(x=>x[0]===saved)&&saved!=="speed"?saved:duckResumeStep(l)==="flash"?"learn":duckResumeStep(l);
+ return duckLessonStageList().some(x=>x[0]===saved)&&saved!=="speed"&&(saved!=="warm"||duckGiaoAn?.get(l))?saved:duckResumeStep(l)==="flash"?(duckGiaoAn?.get(l)?"warm":"learn"):duckResumeStep(l);
 }
 function duckLessonRememberStage(p,stage){
  if(!p?.bookId||stage==="speed")return;
@@ -842,7 +859,8 @@ function roadmapPage(){
  return '<div class="duck-v730-roadmap">'+head("Lộ trình học tập","Học từng bài theo thứ tự, đủ từ vựng, ngữ pháp và các kỹ năng.")
  +'<nav class="duck-v730-levels" aria-label="Chọn cấp độ">'+tabs+'</nav><section class="panel duck-v730-overview"><div class="duck-v730-intro"><span class="duck-caption">Bài học hiện tại</span><h2>'+hskVocabLabel(level)+' <span>· HSK HeZi</span></h2><p>'+done+' / '+totalLessons+' bài học hoàn thành</p>'+duckMeter(done,totalLessons)+'<small>'+totalLessons+' bài · 6 kỹ năng học tập</small></div><div class="duck-v730-resume"><span class="duck-caption">Học tiếp</span><h3 lang="zh-CN">'+esc(active?.title||"Chọn bài")+'</h3><p>'+esc(active?.titleVI||"")+'</p>'+button("Mở bài đang học","duckResume",'data-book="'+esc(active?.id||"")+'"',"")+'</div></section>'
 
- +bands.map(v=>{var rows=items.filter(x=>(level===79?x.unit:x.volume)===v),first=rows[0],prevUnit=null;return '<section class="duck-v730-band"><div class="duck-book-band"><div><span class="duck-caption">'+(level===79?"Chương "+v:"Chương trình "+hskVocabLabel(level))+'</span><h2 class="duck-section-title">'+(level===79?esc(first.unitCN+" · "+first.unitTitle):level>=4?"Tập "+v:"Danh sách bài học")+'</h2><p class="hint-text">'+(rows.length+(v===bands[bands.length-1]?additional.length:0))+' bài</p></div></div><div class="duck-v730-lesson-list">'+rows.map(l=>{var checks=duckLinkedStages(l),current=active?.id===l.id,complete=duckBookDone(l),heading="";if(level!==79&&l.unit&&prevUnit!==l.unit){prevUnit=l.unit;heading='<h3 class="duck-section-title">Chủ đề '+l.unit+' · '+esc(l.unitCN||"")+' · '+esc(l.unitTitle||"")+'</h3>';}return heading+'<article class="panel duck-v730-lesson-row '+(current?"is-current":"")+'" data-roadmap-pack="'+l.id+'" data-word-count="'+(duckLinkedPack(l.id)?.words.length||0)+'"><div class="duck-v730-number">'+(complete?ic("check"):String(l.n).padStart(2,"0"))+'</div><div class="duck-v730-lesson-info"><div class="duck-v730-lesson-meta"><span>Bài '+l.n+'</span><span>'+esc(duckBookReference(l))+'</span></div><h3 lang="zh-CN">'+esc(l.title)+'</h3><p>'+esc(l.titleVI||"")+'</p></div><div class="duck-v730-row-progress"><div class="duck-v730-segments" style="grid-template-columns:repeat(6,minmax(0,1fr))" aria-label="'+checks.filter(Boolean).length+' trên 6 phần">'+Array.from({length:6},(_,i)=>'<i class="'+(checks[i]?"done":"")+'"></i>').join("")+'</div><small>'+(complete?"Hoàn thành":checks.filter(Boolean).length+"/6 phần")+'</small></div>'+button(complete?"Ôn lại":current||checks.some(Boolean)?"Học tiếp":"Mở bài","duckResume",'data-book="'+l.id+'"',current?"sm":"secondary sm")+'</article>';}).join("")+(v===bands[bands.length-1]?additional.map(duckExtraLessonRow).join(""):"")+'</div></section>';}).join("")
+ +bands.map(v=>{var rows=items.filter(x=>(level===79?x.unit:x.volume)===v),first=rows[0],prevUnit=null;return '<section class="duck-v730-band"><div class="duck-book-band"><div><span class="duck-caption">'+(level===79?"Chương "+v:"Chương trình "+hskVocabLabel(level))+'</span><h2 class="duck-section-title">'+(level===79?esc(first.unitCN+" · "+first.unitTitle):level>=4?"Tập "+v:"Danh sách bài học")+'</h2><p class="hint-text">'+rows.length+' bài</p></div></div><div class="duck-v730-lesson-list">'+rows.map(l=>{var checks=duckLinkedStages(l),current=active?.id===l.id,complete=duckBookDone(l),heading="";if(level!==79&&l.unit&&prevUnit!==l.unit){prevUnit=l.unit;heading='<h3 class="duck-section-title">Chủ đề '+l.unit+' · '+esc(l.unitCN||"")+' · '+esc(l.unitTitle||"")+'</h3>';}return heading+'<article class="panel duck-v730-lesson-row '+(current?"is-current":"")+'" data-roadmap-pack="'+l.id+'" data-word-count="'+(duckLinkedPack(l.id)?.words.length||0)+'"><div class="duck-v730-number">'+(complete?ic("check"):String(l.n).padStart(2,"0"))+'</div><div class="duck-v730-lesson-info"><div class="duck-v730-lesson-meta"><span>Bài '+l.n+'</span><span>'+esc(duckBookReference(l))+'</span></div><h3 lang="zh-CN">'+esc(l.title)+'</h3><p>'+esc(l.titleVI||"")+'</p></div><div class="duck-v730-row-progress"><div class="duck-v730-segments" style="grid-template-columns:repeat(6,minmax(0,1fr))" aria-label="'+checks.filter(Boolean).length+' trên 6 phần">'+Array.from({length:6},(_,i)=>'<i class="'+(checks[i]?"done":"")+'"></i>').join("")+'</div><small>'+(complete?"Hoàn thành":checks.filter(Boolean).length+"/6 phần")+'</small></div>'+button(complete?"Ôn lại":current||checks.some(Boolean)?"Học tiếp":"Mở bài","duckResume",'data-book="'+l.id+'"',current?"sm":"secondary sm")+'</article>';}).join("")+'</div></section>';}).join("")
+ +(additional.length?'<section class="duck-v730-band"><div class="duck-book-band"><div><span class="duck-caption">Phần mở rộng '+hskVocabLabel(level)+'</span><h2 class="duck-section-title">Từ vựng bổ sung</h2><p class="hint-text">'+additional.length+' bài · '+additional.reduce((n,p)=>n+p.words.length,0)+' từ chưa có trong các bài chính, gom theo chủ đề</p></div></div><div class="duck-v730-lesson-list">'+additional.map(duckExtraLessonRow).join("")+'</div></section>':"")
  +'</div>';
 }
 function duckExtraDone(p){return duckBookDone(duckBook(p.key));}
@@ -1278,13 +1296,13 @@ function duckLessonMatchPanel(p){
  return '<section class="duck-lesson-match"><div class="duck-lesson-match-head"><div><h3>Ghép cặp từ của bài</h3><p>'+m.matched.length+' / '+m.cards.length/2+' cặp · '+m.moves+' lượt chọn</p></div>'+button("Chơi lại","duckLessonMatchReset","","secondary sm")+'</div><div class="game-grid">'+m.cards.map((c,i)=>'<button type="button" class="match-card '+(m.matched.includes(c.id)?"matched":m.selected.includes(i)?"selected":"")+'" data-action="duckLessonMatch" data-id="'+i+'" '+(m.matched.includes(c.id)?"disabled":"")+' '+(c.side==="h"?'lang="zh-CN"':"")+'>'+esc(c.text)+'</button>').join("")+'</div><p role="status" class="hint-text">'+esc(m.message)+'</p><small>Ghép cặp để nhớ từ; kết quả không tính vào điều kiện hoàn thành bài.</small></section>';
 }
 function duckLessonMatchPick(i){
- const room=duckLessonRoom,m=room?.match;if(!m||room.stage!=="practice"||!m.cards[i]||m.matched.includes(m.cards[i].id))return;
+ const room=duckLessonRoom,m=room?.match;if(!m||!["practice","warm"].includes(room.stage)||!m.cards[i]||m.matched.includes(m.cards[i].id))return;
  if(m.selected.length===2)m.selected=[];if(m.selected.includes(i))return;
  m.selected.push(i);if(m.selected.length===2){m.moves++;const [a,b]=m.selected.map(j=>m.cards[j]);if(a.id===b.id&&a.side!==b.side){m.matched.push(a.id);m.selected=[];m.message=m.matched.length===m.cards.length/2?"Đã ghép đúng tất cả các cặp.":"Ghép đúng!";}else m.message="Chưa khớp, hãy chọn lại.";}else m.message="Chọn thẻ tương ứng.";
  duckLessonCapture();render();
 }
-function duckLessonStageList(l){return [["flash","Từ vựng","cards"],["read","Bài khóa","book"],["grammar",window.HSK_CURRICULUM_V26?.stage(l)||"Ngữ pháp","layers"],["listen","Luyện nghe","headphones"],["practice","Vận dụng","pen"],["test","Kiểm tra","clipboard"],["speed","Phản xạ 60s","clock"],["learn","Từ vựng","cards"],["activities","Luyện tập","target"]];}
-function duckLessonReadDraft(key){try{const x=JSON.parse(sessionStorage.getItem("hsk-lesson-draft-v17:"+key)||"{}");if(!x||typeof x!=="object"||Array.isArray(x))return {};const l=duckBook(key);if(l&&duckV26Fixed(l)){const rev=duckV26Revision(l),stages=rev==="v27"&&l.extra?["read","grammar","practice","test"]:["grammar","test"];for(const st of stages)if(x[st]?.revision!==rev)delete x[st];}return x;}catch(e){return {};}}
+function duckLessonStageList(l){return [["flash","Từ vựng","cards"],["read","Bài khóa","book"],["grammar",window.HSK_CURRICULUM_V26?.stage(l)||"Ngữ pháp","layers"],["listen","Luyện nghe","headphones"],["practice","Vận dụng","pen"],["test","Kiểm tra","clipboard"],["speed","Phản xạ 60s","clock"],["learn","Từ vựng","cards"],["activities","Luyện tập","target"],["warm","Khởi động","sparkles"]];}
+function duckLessonReadDraft(key){try{const x=JSON.parse(sessionStorage.getItem("hsk-lesson-draft-v17:"+key)||"{}");if(!x||typeof x!=="object"||Array.isArray(x))return {};const l=duckBook(key);if(l&&duckV26Fixed(l)){const rev=duckV26Revision(l),stages=rev==="book1"||rev==="v27"&&l.extra?["read","grammar","practice","test"]:["grammar","test"];for(const st of stages)if(x[st]?.revision!==rev)delete x[st];}return x;}catch(e){return {};}}
 function duckLessonPersistDraft(){try{if(duckLessonRoom)sessionStorage.setItem("hsk-lesson-draft-v17:"+duckLessonRoom.key,JSON.stringify(duckLessonRoom.stageDrafts));}catch(e){}}
 function duckLessonCapture(){
  const room=duckLessonRoom;if(!room||room.stage==="flash")return;
@@ -1307,7 +1325,7 @@ function duckLessonStageOpen(p,stage){
  if(stage==="flash")duckLessonActivate(p,room.mode);else duckPractice=stage==="speed"?(room.practices.speed||(room.practices.speed=duckLessonPractice(p,"speed"))):null;
  render();window.scrollTo(0,0);
 }
-function duckRoomGroup(stage){return ["learn","read","grammar"].includes(stage)?"learn":["activities","flash","listen","practice"].includes(stage)?"activities":stage;}
+function duckRoomGroup(stage){return ["warm","learn","read","grammar"].includes(stage)?"learn":["activities","flash","listen","practice"].includes(stage)?"activities":stage;}
 function duckRoomActivities(){return [
  ["flash","flash","Flashcard","cards","Lật thẻ, ghi nhớ từ"],
  ["listen","","Luyện nghe","headphones","Nghe câu và chép chính tả"],
@@ -1336,7 +1354,7 @@ function duckLessonStageNav(l){
  const st=duckLinkedStages(l),room=duckLessonRoom,group=duckRoomGroup(room.stage);
  const groups=[["learn","Bài học","book",st[1]&&st[2]],["activities","Luyện tập","cards",st[0]&&st[3]&&st[4]],["test","Kiểm tra","clipboard",st[5]],["speed","Phản xạ","clock",false]];
  const tabs=groups.map(([k,label,icon,done])=>'<button type="button" class="btn '+(group===k?"is-current":"secondary")+'" data-action="duckLessonStage" data-value="'+k+'" aria-current="'+(group===k?"step":"false")+'">'+ic(icon)+'<span>'+label+'</span>'+(done?'<span class="duck-stage-done" aria-label="Đã hoàn thành">'+ic("check")+'</span>':"")+'</button>').join("");
- const sub=group==="learn"?'<nav class="duck-room-subnav" aria-label="Nội dung bài học">'+[["learn","Từ vựng"],["read","Bài khóa · đọc hiểu"],["grammar",window.HSK_CURRICULUM_V26?.stage(l)||"Ngữ pháp"]].map(([k,label])=>'<button type="button" data-action="duckLessonStage" data-value="'+k+'" aria-current="'+(room.stage===k?"page":"false")+'">'+esc(label)+'</button>').join("")+'</nav>':group==="activities"&&room.stage!=="activities"?'<div class="duck-room-activity-return">'+button("← Tất cả hoạt động","duckLessonStage",'data-value="activities"',"secondary sm")+'<strong>'+esc(duckRoomActivities().find(x=>x[0]===room.stage&&(room.stage==="flash"?x[1]===room.mode:room.stage==="practice"?x[1]===(room.applyMode||"quiz"):true))?.[2]||"Luyện tập")+'</strong></div>':"";
+ const sub=group==="learn"?'<nav class="duck-room-subnav" aria-label="Nội dung bài học">'+[...(duckGiaoAn?.get(l)?[["warm","Khởi động"]]:[]),["learn","Từ vựng"],["read","Bài khóa · đọc hiểu"],["grammar",window.HSK_CURRICULUM_V26?.stage(l)||"Ngữ pháp"]].map(([k,label])=>'<button type="button" data-action="duckLessonStage" data-value="'+k+'" aria-current="'+(room.stage===k?"page":"false")+'">'+esc(label)+'</button>').join("")+'</nav>':group==="activities"&&room.stage!=="activities"?'<div class="duck-room-activity-return">'+button("← Tất cả hoạt động","duckLessonStage",'data-value="activities"',"secondary sm")+'<strong>'+esc(duckRoomActivities().find(x=>x[0]===room.stage&&(room.stage==="flash"?x[1]===room.mode:room.stage==="practice"?x[1]===(room.applyMode||"quiz"):true))?.[2]||"Luyện tập")+'</strong></div>':"";
  return '<div class="duck-lesson-stage-overview"><nav class="duck-focus-modes duck-main-study-tabs" aria-label="Các phần học">'+tabs+'</nav><div class="duck-lesson-stage-progress"><strong>'+st.filter(Boolean).length+' / 6 phần hoàn thành</strong>'+duckMeter(st.filter(Boolean).length,6)+'</div>'+sub+'</div>';
 }
 function duckLessonRevealActive(){const nav=document.querySelector(".duck-main-study-tabs"),active=nav?.querySelector("[aria-current=step]");if(!nav||!active||nav.scrollWidth<=nav.clientWidth)return;const n=nav.getBoundingClientRect(),a=active.getBoundingClientRect();if(a.left<n.left)nav.scrollLeft-=n.left-a.left+6;else if(a.right>n.right)nav.scrollLeft+=a.right-n.right+6;}
@@ -1349,11 +1367,12 @@ function duckLessonWorkspace(p){
  let v;
  if(stage==="learn")v={tools:"",content:'<section class="duck-lesson-challenge duck-lesson-stage-content duck-room-vocabulary">'+(duckExtraLoading(l)||duckLinkedStageContent(l,"flash"))+'</section>'};
  else if(stage==="activities")v={tools:"",content:duckRoomActivitiesHtml(p)};
+ else if(stage==="warm"&&duckGiaoAn?.get(l))v={tools:"",content:'<section class="duck-lesson-challenge duck-lesson-stage-content">'+duckGiaoAn.warmHtml(l,p,duckLessonMatchPanel(p),(window.HSK_CURRICULUM_V26?.get(l)||[]).map(g=>g.title))+'</section>'};
  else if(stage==="flash")v=duckLessonVocabulary(p);
  else if(stage==="practice"){v={tools:"",content:duckExtraLoading(l)||duckApplyPanel(l,p)};}
  else if(stage==="speed"){duckPractice=room.practices.speed||(room.practices.speed=duckLessonPractice(p,"speed"));v={tools:"",content:duckSpeedPanel(p,duckPractice)};}
  else v={tools:"",content:'<section class="duck-lesson-challenge duck-lesson-stage-content"><div class="duck-lesson-stage-caption"><h2>'+esc(steps[i][1])+'</h2></div>'+(duckExtraLoading(l)||duckLinkedStageContent(l,stage))+'</section>'};
- const nextMap={learn:["read","Bài khóa"],read:["grammar","Kiến thức"],grammar:["activities","Luyện tập"],activities:["test","Kiểm tra"],flash:["activities","Hoạt động khác"],listen:["activities","Hoạt động khác"],practice:["activities","Hoạt động khác"],test:["speed","Phản xạ"]};
+ const nextMap={warm:["learn","Từ vựng"],learn:["read","Bài khóa"],read:["grammar","Kiến thức"],grammar:["activities","Luyện tập"],activities:["test","Kiểm tra"],flash:["activities","Hoạt động khác"],listen:["activities","Hoạt động khác"],practice:["activities","Hoạt động khác"],test:["speed","Phản xạ"]};
  const next=nextMap[stage],footer=next?'<div class="duck-lesson-stage-footer">'+button("← Về bài học","duckLessonExit",'data-book="'+esc(p.bookId)+'"',"secondary")+(stage==="test"&&duckLinkedStages(l).every(Boolean)?button("Hoàn thành · về lộ trình","duckResume",'data-book="'+esc(p.bookId)+'"',""):button(next[1]+" →","duckLessonStage",'data-value="'+next[0]+'"',""))+'</div>':"";
 
  return '<div class="duck-focus-session duck-lesson-workspace duck-six-stage-room duck-room-redesign" data-focus-active="true" data-study-mode="'+(stage==="flash"?room.mode:stage)+'"><header class="duck-lesson-header"><div class="duck-lesson-heading">'+button("×","duckLessonExit",'data-book="'+esc(p.bookId)+'" aria-label="'+(duckGrammarOrigin()?"Về danh sách ngữ pháp":"Về bài học")+'"',"duck-focus-exit")+'<div class="duck-focus-title"><strong>'+esc(duckTitle(p))+'</strong><small>'+p.words.length+' từ · '+duckMastered(p).length+' đã thuộc</small></div>'+v.tools+'</div>'+duckLessonStageNav(l)+'</header>'+v.content+footer+'</div>';
@@ -2098,6 +2117,7 @@ setInterval(()=>{void duckRankFlush();},30000);
 duckRankSession();
 duckMigrateChapterReviews();
 setInterval(updateClock,1000);setInterval(duckSpeedTick,200);
+duckGiaoAn?.init({get state(){return state;},save,esc,ic,button,say,duckSpeechSupported,duckMandarinVoice,duckChineseUtterance});
 window.HSKPlus.init({get state(){return state;},save,earn,esc,ic,head,go,say,day,urlPage,matchBody,examHistory,words:()=>HSK_IMPORTED_WORDS,known:duckKnownWord,due:()=>duckDueWords().length,norm:hskSearchNormalize,vlevel:hskVocabLevel,levelLabel:hskVocabLabel,levelsBar:studyLevelsBar,examName:code=>examTitle(examBook(code)),setLevel:l=>{state.level=hskUILevel(l);vocabLevel=hskVocabLevel(l);matching=null;vocabPageIndex=0;flashIndex=0;flipped=false;save();}});
 render();
 })();

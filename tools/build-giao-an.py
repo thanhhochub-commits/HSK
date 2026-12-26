@@ -1,0 +1,287 @@
+"""Build hsk-giao-an-<level>-v1.js from the lesson sources in tools/giao-an/.
+
+Usage: python3 tools/build-giao-an.py [level ...]      (needs: pip install pypinyin, node)
+Source format, one item per line:
+  # 2-5                     lesson key (level-number)
+  w 词 词~pinyin~nghĩa~loại | 词     words of the lesson, grouped by text with |
+  ? câu hỏi khởi động
+  @ tên bài khóa            then lines "人：中文 = tiếng Việt" (dialogue), or for a passage
+                            "- 中文 = tiếng Việt" (new paragraph) and "+ 中文 = tiếng Việt" (next sentence)
+  T câu = Đ|S | giải thích            R câu hỏi = *đúng / sai / sai | giải thích
+  D câu nói = câu đáp [/ sai / sai] | giải thích
+  C câu có [từ] hoặc [từ/sai/sai] = tiếng Việt | giải thích
+  O từ / từ / từ = tiếng Việt | giải thích
+  G mẫu | cách dùng | câu = nghĩa | câu = nghĩa      grammar (U: word usage), only where hsk-curriculum-review-v26 has none
+字{pinyin} anywhere in Chinese text forces a reading.
+"""
+import json, pathlib, re, subprocess, sys, zlib
+from pypinyin import Style, pinyin
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "tools" / "giao-an"
+HAN = re.compile(r"[\u3400-\u9fff]")
+NAMES = {"王安": "Wáng Ān", "陈明": "Chén Míng", "李月": "Lǐ Yuè", "大明": "Dàmíng", "李文": "Lǐ Wén", "王方": "Wáng Fāng",
+         "谢文": "Xiè Wén", "小月": "Xiǎo Yuè", "小雨": "Xiǎo Yǔ", "李老师": "Lǐ lǎoshī", "王老师": "Wáng lǎoshī",
+         "张先生": "Zhāng xiānsheng", "王小姐": "Wáng xiǎojiě", "美国": "Měiguó", "中国": "Zhōngguó", "北京": "Běijīng",
+         "上海": "Shànghǎi", "中国人": "Zhōngguó rén", "美国人": "Měiguó rén", "越南": "Yuènán"}
+# Readings that the word list or pypinyin gets wrong in running text.
+FIX = {"我们": "wǒmen", "上": "shàng", "学生": "xuésheng", "回来": "huílai", "谁": "shéi", "什么样": "shénmeyàng", "这个": "zhège", "那个": "nàge",
+       "哪个": "nǎge", "几个": "jǐ gè", "一个": "yí gè", "两个": "liǎng gè", "没有": "méiyǒu", "吃饭": "chī fàn", "睡觉": "shuì jiào",
+       "下雨": "xià yǔ", "打电话": "dǎ diànhuà", "女儿": "nǚ'ér", "不客气": "bú kèqi", "里": "li", "了": "le", "着": "zhe", "过": "guo",
+       "地": "de", "得": "de", "的": "de", "吗": "ma", "呢": "ne", "吧": "ba", "啊": "a", "还": "hái", "都": "dōu", "为": "wèi",
+       "只": "zhǐ", "长": "cháng", "种": "zhǒng", "行": "xíng", "教": "jiāo", "好": "hǎo", "看": "kàn", "一": "yī", "不": "bù",
+       "汉语书": "Hànyǔ shū", "看书": "kàn shū", "喂": "wèi", "那": "nà", "点": "diǎn", "分": "fēn", "两": "liǎng", "大": "dà",
+       "家": "jiā", "数": "shù", "中": "zhōng", "空": "kōng", "便": "biàn", "少": "shǎo", "号": "hào", "差": "chà", "当": "dāng",
+       "看看": "kànkan", "说说": "shuōshuo", "想想": "xiǎngxiang", "试试": "shìshi", "听听": "tīngting", "问问": "wènwen",
+       "你好": "nǐ hǎo", "您好": "nín hǎo", "一个人": "yí gè rén", "一起来": "yìqǐ lái", "一起去": "yìqǐ qù", "那天": "nà tiān", "分钟": "fēnzhōng",
+       "谢谢": "xièxie", "回家": "huí jiā", "学汉语": "xué Hànyǔ", "说汉语": "shuō Hànyǔ"}
+
+
+def catalog():
+    js = r"""
+const vm=require('vm'),fs=require('fs'),w={};w.window=w;vm.createContext(w);
+for(const m of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"?]+)/g))
+ if(/^hsk-(vocab-list|vocab-corr|linked|supplement|capstone|learning|study-content|curriculum)/.test(m[1]))vm.runInContext(fs.readFileSync(m[1],'utf8'),w);
+const map=new Map(),bad=["2:72","2:74","2:100","2:130"];
+for(const i of [...w.HSK_VOCAB_IMPORTED,...w.HSK_VOCAB_CORRECTIONS])map.set(i.level+':'+i.n,i);
+const cat=[...map.values()].filter(i=>!bad.includes(i.level+':'+i.n)&&i.h&&i.p&&i.v).map(i=>[i.h,i.p.replace(/ı\u030c/g,'ǐ'),i.v,i.kind||'',i.level]);
+const old=w.DUCK_LINKED_LESSONS_V727.concat(w.DUCK_SUPPLEMENT_LESSONS_V729).flatMap(l=>l.words.map(x=>[x.h,x.p,x.v,x.pos||'',l.id]));
+process.stdout.write(JSON.stringify({cat,old,grammar:Object.keys(w.HSK_CURRICULUM_V26.lessons)}));"""
+    return json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, check=True).stdout)
+
+
+DATA = catalog()
+OLD, CAT = {}, {}
+for h, p, v, k, _ in DATA["old"]:
+    OLD.setdefault(h, (p, v, k))
+for h, p, v, k, lv in DATA["cat"]:
+    CAT.setdefault(re.sub(r"[（(].*?[)）]|\d+$", "", h).strip(), []).append((p, v, k, lv))
+READ = {h: v[0][0].split("/")[0].strip() for h, v in CAT.items() if len(h) > 1}  # headword -> pinyin for running text
+
+
+NUM = dict(zip("零〇一二三四五六七八九十百千万亿两", "líng líng yī èr sān sì wǔ liù qī bā jiǔ shí bǎi qiān wàn yì liǎng".split()))
+TONE4 = re.compile(r"^[^aeiouüāáǎēéěīíǐōóǒūúǔǖǘǚ]*[aeiouü]*[àèìòùǜ]", re.I)
+TONE0 = re.compile(r"^[a-zü']+$", re.I)
+
+
+def syllables(text):
+    return [x[0] for x in pinyin(text, style=Style.TONE, neutral_tone_with_five=False)]
+
+
+def segment(text, extra):
+    """Fewest-token split; ties go to the longer first word."""
+    m = re.match(r"^(.*?)([%s]{2,})(.*)$" % "".join(NUM), text)
+    if m:  # 二十六 stays one word; digits read one by one stay separate
+        return (segment(m[1], extra) if m[1] else []) + [m[2]] + (segment(m[3], extra) if m[3] else [])
+    n = len(text)
+    best = [(0, None)] * (n + 1)
+    for i in range(n - 1, -1, -1):
+        cand = None
+        for j in range(min(n, i + 7), i, -1):
+            w = text[i:j]
+            if j - i > 1 and not (w in NAMES or w in FIX or w in extra or w in READ):
+                continue
+            c = best[j][0] + 1 + (0.3 if j - i == 1 and w not in extra and w not in FIX else 0)
+            if cand is None or c < cand[0]:
+                cand = (c, j)
+        best[i] = cand
+    out, i = [], 0
+    while i < n:
+        out.append(text[i:best[i][1]])
+        i = best[i][1]
+    return out
+
+
+def to_pinyin(text, extra):
+    """Word-joined pinyin for a sentence; `extra` maps lesson words to their reading."""
+    out, hans = [], []
+    for forced, run, other in _runs(text):
+        if forced:
+            out.append(run)
+            hans.append(forced)
+        elif HAN.match(other):
+            for w in segment(other, extra):
+                if len(w) > 1 and all(c in NUM for c in w):
+                    r = ("" if re.search("[十百千万]", w) else " ").join(NUM[c] for c in w).replace("shíèr", "shí'èr")
+                elif w in NAMES: r = NAMES[w]
+                elif w in extra: r = extra[w]
+                elif w in FIX: r = FIX[w]
+                elif w in READ: r = READ[w]
+                else: r = "".join(syllables(w))
+                out.append(r)
+                hans.append(w)
+        else:
+            out.append(other)
+            hans.append(other)
+    for i, w in enumerate(hans[:-1]):  # 不 and 一 are written with the tone they are read with, as in the books
+        if w == "不" and TONE4.match(out[i + 1]):
+            out[i] = "bú"
+        elif w == "一" and HAN.match(hans[i + 1]) and hans[i + 1] not in ("月", "号", "日") and not (i and hans[i - 1] in ("星期", "第", "初", "周")):
+            out[i] = "yí" if TONE4.match(out[i + 1]) or hans[i + 1] == "个" else "yì" if not TONE0.match(out[i + 1]) else "yī"
+    s = " ".join(x for x in out if x.strip())
+    s = re.sub(r"\s*([，。！？、：；…—,.!?])\s*", lambda m: {"，": ", ", "。": ". ", "！": "! ", "？": "? ", "、": ", ", "：": ": ", "；": "; "}.get(m[1], m[1] + " "), s)
+    s = re.sub(r"\s*“\s*", " “", s); s = re.sub(r"\s*”\s*", "” ", s); s = re.sub(r"\s*《\s*", " “", s); s = re.sub(r"\s*》\s*", "” ", s)
+    s = re.sub(r"\s+", " ", re.sub(r"” ([,.!?;:])", r"”\1", s)).strip()
+    return re.sub(r"(^[“\s]*|[.!?] [“]?)([a-zàáǎāèéěēìíǐīòóǒōùúǔūǜ])", lambda m: m[1] + m[2].upper(), s)
+
+
+def _runs(text):
+    """(forced?, pinyin, plain) pieces: 长{zhǎng} forces a reading for the character before the brace."""
+    pieces, pos = [], 0
+    for m in re.finditer(r"([\u3400-\u9fff])\{([^}]+)\}", text):
+        pieces += [("", "", x) for x in re.findall(r"[\u3400-\u9fff]+|[^\u3400-\u9fff]+", text[pos:m.start()])]
+        pieces.append((m[1], m[2], ""))
+        pos = m.end()
+    return pieces + [("", "", x) for x in re.findall(r"[\u3400-\u9fff]+|[^\u3400-\u9fff]+", text[pos:])]
+
+
+def plain(text):
+    return re.sub(r"\{[^}]+\}", "", text).strip()
+
+
+def mcq(q, right, wrong, why, kind, group, hint=""):
+    opts = []
+    for x in wrong:
+        if x and x != right and x not in opts:
+            opts.append(x)
+    opts = opts[:3]
+    i = zlib.crc32((q + right).encode()) % (len(opts) + 1)
+    opts.insert(i, right)
+    return [q, opts, i, why, kind, group] + ([hint] if hint else [])
+
+
+def tidy_kind(k):
+    k = (k or "").strip()
+    k = {"(Lượng)": "lượng từ"}.get(k, k)
+    return "" if len(k) > 26 or not re.match(r"^[A-Za-zÀ-ỹĐđ /]+$", k) or k.endswith(" t") else (k[0].lower() + k[1:] if k else "")
+
+
+def word(spec, level, warn, where):
+    f = spec.split("~")
+    h, p, v, k = (f + ["", "", ""])[:4]
+    old, cat = OLD.get(h), sorted(CAT.get(h, []), key=lambda x: abs(x[3] - level))
+    src = old or (cat[0][:3] if cat else ("", "", ""))
+    if not v and not old:
+        warn.append(f"{where} {h}: nghĩa từ kho -> {src[0]} | {src[1]}")
+    p, v, k = p or src[0].split("/")[0].strip(), v or src[1], tidy_kind(k or src[2] or (cat[0][2] if cat else ""))
+    if not p or not v:
+        raise SystemExit(f"{where}: thiếu pinyin/nghĩa cho {h}")
+    return [h, p, v, k]
+
+
+def parse(level):
+    lessons, cur = [], None
+    for no, raw in enumerate((SRC / f"hsk{level}.txt").read_text(encoding="utf8").split("\n"), 1):
+        line = raw.strip()
+        if not line:
+            continue
+        if line[0] == "#":
+            cur = {"key": line[1:].strip(), "w": [], "q": "", "t": [], "x": [], "g": []}
+            lessons.append(cur)
+        elif line[:2] == "w ":
+            cur["w"] = [g.split() if "~" not in g else [x.strip() for x in re.split(r"\s{2,}|;", g) if x.strip()] for g in line[2:].split("|")]
+        elif line[0] == "?":
+            cur["q"] = line[1:].strip()
+        elif line[0] == "@":
+            cur["t"].append([line[1:].strip(), []])
+        elif line[:2] in ("T ", "R ", "D ", "C ", "O ", "G ", "U "):
+            cur["x"].append((line[0], line[2:].strip(), no))
+        else:
+            m = re.match(r"^(?:([-+])\s*|([^：=]{1,8})：)(.+?)\s=\s(.+)$", line)
+            if not m:
+                raise SystemExit(f"hsk{level}.txt:{no}: không đọc được: {line}")
+            cur["t"][-1][1].append([m[2] or m[1].strip("-"), m[3].strip(), m[4].strip()])
+    return lessons
+
+
+def exercises(les, words):
+    read, ex, grammar = [], [], []
+    hs = [w[0] for w in words]
+    kinds = {w[0]: w[3] for w in words}
+    answers = [plain(b.split("|")[0].split("=")[1].split("/")[0]) for t, b, _ in les["x"] if t == "D"]
+    for t, body, no in les["x"]:
+        if t in "GU":
+            title, rule, *exs = [x.strip() for x in body.split("|")]
+            grammar.append({"kind": "grammar" if t == "G" else "usage", "title": title, "rule": rule, "examples": [[y.strip() for y in e.split(" = ")] for e in exs]})
+            continue
+        body, _, why = body.partition(" | ")
+        q, _, a = body.partition(" = ")
+        if not a or not why:
+            raise SystemExit(f"{les['key']} dòng {no}: thiếu đáp án hoặc lời giải")
+        a = a.strip()
+        if t == "T":
+            read.append([q, ["Đúng", "Sai"], 0 if a == "Đ" else 1, why, "read", "Đúng hay sai"])
+        elif t == "R":
+            opts = [x.strip() for x in a.split(" / ")]
+            right = next(x for x in opts if x[0] == "*")[1:]
+            read.append(mcq(q, right, [x for x in opts if x[0] != "*"], why, "read", "Chọn đáp án đúng"))
+        elif t == "D":
+            right, *wrong = [x.strip() for x in a.split(" / ")]
+            ex.append(mcq(q, right, wrong or [x for x in answers if x != right], why, "read", "Chọn câu đáp phù hợp"))
+        elif t == "C":
+            m = re.search(r"\[([^\]]+)\]", q)
+            right, *wrong = m[1].split("/")
+            near = sorted([h for h in hs if h != right and h not in q], key=lambda h: (kinds.get(h) != kinds.get(right), abs(len(h) - len(right)), zlib.crc32((h + q).encode())))
+            ex.append(mcq(q.replace(m[0], "____"), right, wrong or near, why, "vocab", "Chọn từ điền vào chỗ trống", a))
+        else:
+            tok = [x.strip() for x in q.split(" / ")]
+            end = {"?": "？", "!": "！"}.get(a[-1], "。")
+            orders = [tok[::-1], tok[1:] + tok[:1], tok[-1:] + tok[:-1]]
+            shown = sorted(tok, key=lambda x: zlib.crc32((x + q).encode()))
+            if shown == tok:
+                shown = shown[1:] + shown[:1]
+            ex.append(mcq(" / ".join(shown), "".join(tok) + end, ["".join(o) + end for o in orders], why, "grammar", "Sắp xếp thành câu đúng", a))
+    order = ["Chọn từ điền vào chỗ trống", "Chọn câu đáp phù hợp", "Sắp xếp thành câu đúng"]
+    return read, sorted(ex, key=lambda q: order.index(q[5])), grammar
+
+
+def build(level):
+    out, warn, known, reads = {}, [], set(), {}
+    for lv in [1, 2, 3, 4]:  # words of the lower books count as learned
+        if lv < level and (SRC / f"hsk{lv}.txt").exists():
+            for l in parse(lv):
+                for g in l["w"]:
+                    for s in g:
+                        known.add(s.split("~")[0])
+    for les in parse(level):
+        key = les["key"]
+        groups = [[word(s, level, warn, key) for s in g] for g in les["w"]]
+        words = [w for g in groups for w in g]
+        hs = [w[0] for w in words]
+        if len(set(hs)) != len(hs):
+            raise SystemExit(f"{key}: từ lặp {[h for h in hs if hs.count(h) > 1]}")
+        known |= set(hs)
+        reads.update({w[0]: w[1] for w in words if len(w[0]) > 1})
+        full = level <= 4
+        texts = [[title, [[sp, plain(cn), to_pinyin(cn, reads) if full else "", vi] for sp, cn, vi in lines]] for title, lines in les["t"]]
+        read, ex, grammar = exercises(les, words)
+        blob = " ".join(l[1] for t in texts for l in t[1]) + " ".join(b for _, b, _ in les["x"])
+        miss = [h for h in hs if h not in blob and not all(part in blob for part in re.split(r"…+", h) if part)]
+        if miss:
+            warn.append(f"{key} từ chưa xuất hiện trong bài: {miss}")
+        if full:
+            seen = set()
+            for t in texts:
+                for l in t[1]:
+                    for run in re.findall(r"[\u3400-\u9fff]+", l[1]):
+                        for w in segment(run, {**reads, **{k: "" for k in known}}):
+                            if w not in known and w not in NAMES and not all(c in known or c in "一二三四五六七八九十零百两第日天" for c in w):
+                                seen.add(w)
+            if seen:
+                warn.append(f"{key} từ chưa học trong bài khóa: {sorted(seen)}")
+        for q in read + ex:
+            if len(q[1]) < 2 or len(set(q[1])) != len(q[1]):
+                raise SystemExit(f"{key}: câu hỏi thiếu phương án: {q[0]}")
+        out[key] = {"w": groups, "q": les["q"], "t": texts, "r": read, "e": ex}
+        if grammar:
+            out[key]["g"] = grammar
+        elif f"book-{key}" not in DATA["grammar"]:
+            warn.append(f"{key} chưa có ngữ pháp")
+    body = ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in out.items())
+    (ROOT / f"hsk-giao-an-{level}-v1.js").write_text(f"// Generated by tools/build-giao-an.py from tools/giao-an/hsk{level}.txt\nwindow.HSK_GIAO_AN_DATA=Object.assign(window.HSK_GIAO_AN_DATA||{{}},{{\n{body}\n}});\n", encoding="utf8")
+    print(f"HSK {level}: {len(out)} bài, {sum(len(g) for v in out.values() for g in v['w'])} từ, {sum(len(v['r']) + len(v['e']) for v in out.values())} câu hỏi")
+    print("\n".join(warn))
+
+
+for arg in sys.argv[1:] or [p.stem[3:] for p in sorted(SRC.glob("hsk*.txt"))]:
+    build(int(arg))

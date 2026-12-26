@@ -1,0 +1,28 @@
+/* HSK Duck free AI feedback: same exam palette, responsive. */
+.app-shell .hsk-ai-panel{padding:20px;margin:16px 0;min-width:0}
+.app-shell .hsk-ai-panel h2{font-size:20px;color:#b82c21;margin:0 0 8px}
+.app-shell .hsk-ai-consent{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.6;margin:12px 0;cursor:pointer}
+.app-shell .hsk-ai-consent input{margin-top:5px;flex:none;width:16px;height:16px}
+.app-shell .hsk-ai-segment{display:flex;align-items:center;gap:10px;margin:12px 0}
+.app-shell .hsk-ai-segment input{max-width:110px;min-height:38px;padding:6px 10px;border:1px solid #ddd2bd;border-radius:8px;background:#fcf8ef}
+.app-shell .hsk-ai-output{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.app-shell .hsk-ai-feedback,.app-shell .hsk-ai-transcript{padding:12px;border:1px solid #ddd2bd;border-radius:10px;background:#fcf8ef;overflow-wrap:anywhere;white-space:pre-wrap}
+.app-shell .hsk-ai-feedback p{margin:6px 0;line-height:1.65}
+.app-shell .hsk-ai-suggestion{color:#5b666b}
+@media(max-width:480px){.app-shell .hsk-ai-panel{padding:14px}.app-shell .hsk-ai-panel .btn{width:100%;justify-content:center}}
+
+.app-shell .hsk-ai-grade-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0}
+.app-shell .hsk-ai-score{font-size:20px;color:#b82c21;white-space:nowrap}
+.app-shell .hsk-ai-question-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:6px;margin:12px 0}
+.app-shell .hsk-ai-question-grid .btn{padding:6px;min-width:0;width:100%;min-height:38px;justify-content:center}
+:is(#_,html) .app-shell .hsk-ai-question-grid .btn.secondary.hsk-ai-recorded{background:#d5e3da;border-color:#4c7266;color:#24463b}
+.app-shell .hsk-ai-audio{width:100%;max-width:100%;display:block;margin:8px 0}
+.app-shell .hsk-ai-panel [hidden]{display:none!important}
+.app-shell .hsk-ai-panel .exam-actions{flex-wrap:wrap}
+@media(max-width:480px){.app-shell .hsk-ai-grade-head{gap:8px}.app-shell .hsk-ai-question-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.hsk-ai-errors{margin:6px 0 10px;padding-left:20px;line-height:1.65}
+.hsk-ai-errors li{margin:6px 0}
+.hsk-ai-panel [hidden]{display:none!important}
+.app-shell .hsk-ai-feedback>p.hsk-ai-score{white-space:normal}
+.app-shell .hsk-ai-feedback>small{display:block}

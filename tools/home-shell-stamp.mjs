@@ -4,6 +4,6 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 export async function shellStamp(root){
  const h=createHash("sha256");
- for(const f of ["app-hsk-billing-v22-7.js","hsk-plus-v1.js","hsk-games-v1.js","hsk-depth-v1.js"])h.update(await fs.readFile(path.join(root,f)));
+ for(const f of ["app-hsk-billing-v22-7.js","hsk-plus-v1.js","hsk-games-v1.js","hsk-depth-v1.js","hsk-motion-v1.js"])h.update(await fs.readFile(path.join(root,f)));
  return "home "+h.digest("hex").slice(0,16);
 }

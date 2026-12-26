@@ -205,7 +205,12 @@
  :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-example-shell{width:100%;max-height:100%;overflow:auto;padding:clamp(16px,2vw,36px)}
 }
 @media(min-width:1500px){
- :is(#_,html) main .ls-words{grid-template-columns:repeat(3,minmax(0,1fr))}
+ :is(#_,html) main .ls-word{gap:2px 24px;padding:18px 20px 18px 26px}
+ :is(#_,html) main .ls-han{font-size:44px}
+ :is(#_,html) main .ls-mean>strong{font-size:19px}
+ :is(#_,html) main .ls-py{font-size:18px}
+ :is(#_,html) main .ls-ex{font-size:16.5px}
+ :is(#_,html) main .ls-ex b{font-size:19px}
 }
 @media(max-width:760px){
  :is(#_,html) main .ls-room[data-study-mode=flash] .ls-part p{display:none}

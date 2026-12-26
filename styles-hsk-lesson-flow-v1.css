@@ -1,7 +1,7 @@
 /* The lesson room: one head with the way out, the title and six steps; then one part at a time; one button that leads on.
    Markup: duckLessonWorkspace() in app-hsk-billing-v22-7.js. */
-:is(#_,html) .app-shell.duck-workspace:has(.ls-room) .container[data-view="flashcards"]{padding:20px 24px 0!important}
-:is(#_,html) main .ls-room{--ls-red:#b82c21;--ls-ink:#1b1f22;--ls-jade:#4c7266;display:block;width:100%;max-width:1120px;margin:0 auto;padding:0;background:none}
+:is(#_,html) .app-shell.duck-workspace:has(.ls-room) .container[data-view="flashcards"]{padding:16px clamp(24px,2.1vw,40px) 0!important}
+:is(#_,html) main .ls-room{--ls-red:#b82c21;--ls-ink:#1b1f22;--ls-jade:#4c7266;display:block;width:100%;max-width:none;margin:0 auto;padding:0;background:none}
 :is(#_,html) main .ls-room .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* head */
@@ -149,4 +149,72 @@
  :is(#_,html) main .ls-room[data-study-mode=flash] .flash-swipe-actions{position:sticky;z-index:5;bottom:0;padding:8px 0 10px;margin-top:4px;background:linear-gradient(rgba(243,234,216,0),#f3e9d8 30%)}
  :is(#_,html) :is(#_,main) .ls-room .duck-room-top{grid-template-columns:auto}
  :is(#_,html) :is(#_,main) .ls-room .study-pill{grid-column:1}
+}
+
+/* wide screens: the lesson fills the window. Exit, title and steps share one row; part name and tools share the next, so the study area gets the height. */
+:is(#_,html) .app-shell .container :is(.duck-focus-session,.duck-focus-session .duck-focus-layout){width:100%!important;max-width:none!important}
+@media(min-width:1100px){
+ :is(#_,html) main .ls-room{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:start;column-gap:24px}
+ :is(#_,html) main .ls-room>*{grid-column:1/-1;min-width:0}
+ :is(#_,html) main .ls-room>.ls-part{grid-column:1;margin:16px 4px 0}
+ :is(#_,html) main .ls-room>.ls-part:has(+.ls-bar:not(:has(button))){grid-column:1/-1}
+ :is(#_,html) main .ls-room>.ls-bar{grid-column:2;margin:16px 4px 0}
+ :is(#_,html) main .ls-part p{max-width:none;margin-top:2px}
+ :is(#_,html) main .ls-head{display:grid;grid-template-columns:minmax(240px,1fr) minmax(560px,1.3fr);align-items:center;gap:0 28px;padding:8px 22px;background:var(--kc-paper);background-clip:padding-box}
+ :is(#_,html) main .ls-title{max-width:none}
+ :is(#_,html) main .ls-title p{font-size:14.5px;line-height:1.4}
+ :is(#_,html) main .ls-steps{margin:4px 0 0}
+ :is(#_,html) main .ls-room .btn.ls-step{min-height:64px;padding-top:0;gap:4px}
+ :is(#_,html) main .ls-steps li+li::before{top:18px}
+}
+@media(min-width:1400px){
+ :is(#_,html) main .ls-head{grid-template-columns:minmax(300px,1fr) minmax(560px,1.3fr);padding-right:396px;background:url("hz-dau-trang.webp") right 6px center/auto 84px no-repeat,var(--kc-paper);background-blend-mode:multiply,normal;background-clip:padding-box}
+}
+@media(min-width:761px){
+ :is(#_,html) main .ls-room[data-study-mode=flash] .duck-focus-progress{margin-top:10px}
+ :is(#_,html) main .ls-room[data-study-mode=flash] .flash-layout{margin-top:10px}
+ :is(#_,html) :is(#_,main) .ls-room[data-study-mode=flash] .duck-focus-layout .flash-v714-stage{height:clamp(280px,calc(100svh - 316px),860px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .duck-focus-layout{--fc:min(100svh,52vw)}
+ :is(#_,html) :is(#_,main) .duck-focus-session:not(.ls-room) .duck-focus-layout .flash-v714-stage{height:clamp(380px,62svh,760px)!important;min-height:0!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-hanzi{font-size:clamp(76px,calc(var(--fc)*.225),240px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-hanzi.is-medium{font-size:clamp(56px,calc(var(--fc)*.16),170px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-hanzi.is-long{font-size:clamp(38px,calc(var(--fc)*.1),104px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-word-meta{font-size:clamp(22px,calc(var(--fc)*.04),40px)}
+ :is(#_,html) :is(#_,main) .duck-focus-session :is(.flash-v714-front,.flash-v714-back) .duck-focus-pos{font-size:clamp(14px,calc(var(--fc)*.018),18px)}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-sound{width:56px;height:56px;flex-basis:56px}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-sound .icon{width:26px;height:26px}
+ :is(#_,html) :is(#_,main) .duck-focus-session .duck-focus-face-label{font-size:14px}
+ :is(#_,html) :is(#_,main) .duck-focus-session .duck-focus-hint{font-size:14.5px}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-example small{font-size:14px}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-hanzi{font-size:clamp(50px,calc(var(--fc)*.15),160px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-hanzi.is-medium{font-size:clamp(40px,calc(var(--fc)*.11),112px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-hanzi.is-long{font-size:clamp(28px,calc(var(--fc)*.07),72px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-word-meta{font-size:clamp(19px,calc(var(--fc)*.034),34px)}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .meaning{font-size:clamp(21px,calc(var(--fc)*.042),42px)}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-example .example-line{font-size:clamp(21px,calc(var(--fc)*.042),42px)}
+ :is(#_,html) :is(#_,main) .duck-focus-session :is(.flash-v714-example-pinyin,.flash-v714-example-vi){font-size:clamp(15.5px,calc(var(--fc)*.024),23px)}
+ :is(#_,html) :is(#_,main) .duck-focus-session .duck-focus-ratings{grid-template-columns:58px repeat(2,minmax(0,1fr));margin-top:12px}
+ :is(#_,html) :is(#_,main) .duck-focus-session .duck-focus-browse-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#_,html) :is(#_,main) .duck-focus-session .duck-focus-ratings .btn{min-height:58px;font-size:18px}
+}
+/* a wide card opens like a book: the word on the left, its sentence on the right */
+@media(min-width:1000px){
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-answer{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 clamp(24px,3vw,64px);height:100%;padding:18px clamp(28px,3.4vw,72px)}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-answer>:is(.duck-focus-face-label,.duck-focus-hint){grid-column:1/-1}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-answer:not(:has(.duck-focus-example-shell)) .duck-focus-answer-word{grid-column:1/-1}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-example-shell{width:100%;max-height:100%;overflow:auto;padding:clamp(16px,2vw,36px)}
+}
+@media(min-width:1500px){
+ :is(#_,html) main .ls-words{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ :is(#_,html) main .ls-room[data-study-mode=flash] .ls-part p{display:none}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-hanzi{font-size:clamp(84px,26vw,120px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-hanzi.is-medium{font-size:clamp(52px,16vw,76px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-hanzi.is-long{font-size:clamp(34px,10vw,48px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-hanzi{font-size:clamp(56px,17vw,80px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-hanzi.is-medium{font-size:clamp(38px,11vw,54px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-hanzi.is-long{font-size:clamp(26px,7.4vw,36px)!important}
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-front .duck-focus-word-meta{font-size:24px}
+ :is(#_,html) :is(#_,main) .ls-room[data-study-mode=flash] .duck-focus-layout .flash-v714-stage{height:clamp(372px,calc(100svh - 386px),600px)!important}
 }

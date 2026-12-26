@@ -65,46 +65,15 @@
  const prefs=()=>A.state.settings.giaoAn||(A.state.settings.giaoAn={py:true,vi:true});
  const speak=(text,label)=>A.button(A.ic("audio"),"duckGrammarSpeak",'data-sentence="'+A.esc(text)+'" aria-label="'+A.esc(label)+'"',"secondary sm ga-speak");
  const wordRow=w=>'<li><b lang="zh-CN">'+A.esc(w[0])+'</b><span class="ga-read"><i>'+A.esc(w[1])+'</i>'+(w[3]?'<em>'+A.esc(w[3])+'</em>':"")+'</span><span>'+A.esc(w[2])+'</span></li>';
- // "Đọc thử": the browser's own speech recognition (free, no key). It checks the words only, never the tones.
- const Recognizer=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
- const mic=label=>Recognizer()?'<button type="button" class="btn secondary sm ga-speak" data-ga-mic aria-pressed="false" aria-label="'+label+'" title="'+label+'">'+A.ic("mic")+'</button>':"";
- const num=n=>{const d="零一二三四五六七八九";n=Number(n);return n<10?d[n]:n<100?(n<20?"":d[n/10|0])+"十"+(n%10?d[n%10]:""):String(n).replace(/\d/g,c=>d[c]);};
- // Characters the recogniser cannot tell apart by ear count as the same.
- const same=c=>({"她":"他","它":"他","地":"的","得":"的","两":"二","〇":"零"})[c]||c;
- const chars=t=>[...String(t).replace(/\d+/g,num).replace(/[^\p{Script=Han}A-Za-z]/gu,"")];
- function compare(want,heard){
-  const a=chars(want),b=chars(heard),t=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
-  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)t[i][j]=same(a[i])===same(b[j])?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
-  const ok=a.map(()=>false);for(let i=0,j=0;i<a.length&&j<b.length;){if(same(a[i])===same(b[j])){ok[i]=true;i++;j++;}else if(t[i+1][j]>=t[i][j+1])i++;else j++;}
-  return {a,ok,hit:t[0][0]};
- }
- const why={"not-allowed":"Trình duyệt chưa được phép dùng micro.","service-not-allowed":"Trình duyệt này không cho dùng nhận giọng.","audio-capture":"Không tìm thấy micro.","no-speech":"Chưa nghe thấy gì. Hãy đọc to hơn.","network":"Cần có mạng để nhận giọng.","language-not-supported":"Trình duyệt này chưa nhận được tiếng Trung."};
- let hearing=null;
- function deafen(){const h=hearing;hearing=null;if(!h)return;h.btn.setAttribute("aria-pressed","false");h.rec.abort();}
- function listen(btn){
-  const again=hearing?.btn===btn;deafen();if(again){btn.parentNode.parentNode.querySelector(".ga-heard").textContent="";return;}
-  stop();
-  const row=btn.parentNode.parentNode,want=(row.querySelector("b,.ga-cn")||row).textContent;
-  let out=row.querySelector(".ga-heard");if(!out){out=document.createElement("div");out.className="ga-heard";out.setAttribute("role","status");row.append(out);}
-  const rec=new (Recognizer())();rec.lang="zh-CN";rec.interimResults=false;rec.maxAlternatives=3;
-  const done=html=>{if(hearing?.rec!==rec)return;hearing=null;btn.setAttribute("aria-pressed","false");out.innerHTML=html;};
-  rec.onresult=e=>{let best=null;for(const alt of e.results[0]){const r=compare(want,alt.transcript);if(!best||r.hit>best.hit)best={...r,text:alt.transcript};}
-   done('<p lang="zh-CN">'+best.a.map((c,i)=>'<span class="'+(best.ok[i]?"is-ok":"is-miss")+'">'+A.esc(c)+'</span>').join("")+'</p><p><strong>Máy nghe đúng '+best.hit+'/'+best.a.length+' chữ.</strong> Nghe được: <span lang="zh-CN">'+A.esc(best.text)+'</span></p>');};
-  rec.onerror=e=>done('<p>'+(why[e.error]||"Chưa nhận được giọng đọc. Hãy thử lại.")+'</p>');
-  rec.onend=()=>done('<p>'+why["no-speech"]+'</p>');
-  hearing={rec,btn};btn.setAttribute("aria-pressed","true");out.innerHTML="<p>Đang nghe, hãy đọc câu này…</p>";
-  try{rec.start();}catch(e){done("<p>Chưa mở được nhận giọng. Hãy thử lại.</p>");}
- }
- addEventListener("hashchange",deafen);
  function textsHtml(l){
   const d=get(l),p=prefs(),py=d.t.some(t=>t[1].some(x=>x[2]));
   const toggle=(k,label)=>'<button type="button" class="btn secondary sm" data-ga-toggle="'+k+'" aria-pressed="'+!!p[k]+'">'+label+'</button>';
   let line=0;
-  return '<div class="ga-texts'+(p.py?" is-py":"")+(p.vi?" is-vi":"")+'"><div class="ga-tools" role="group" aria-label="Cách hiển thị bài khóa">'+(py?toggle("py","Pinyin"):"")+toggle("vi","Nghĩa tiếng Việt")+'</div>'+(Recognizer()?'<p class="small-note">Bấm micro để đọc thử. Máy chỉ kiểm tra đọc đúng chữ, không chấm thanh điệu. Giọng của bạn được gửi tới dịch vụ nhận giọng của trình duyệt.</p>':"")
+  return '<div class="ga-texts'+(p.py?" is-py":"")+(p.vi?" is-vi":"")+'"><div class="ga-tools" role="group" aria-label="Cách hiển thị bài khóa">'+(py?toggle("py","Pinyin"):"")+toggle("vi","Nghĩa tiếng Việt")+'</div>'
   +d.t.map(([title,rows],i)=>{
    const talk=rows.some(x=>x[0]&&x[0]!=="+");
-   const body=talk||py?rows.map(x=>'<div class="ga-line'+(talk?"":" is-solo")+'" data-ga-line="'+line+++'">'+(talk?'<span class="ga-who" lang="zh-CN">'+A.esc(x[0]==="+"?"":x[0])+'</span>':"")+'<div class="ga-say">'+(x[2]?'<small class="ga-py">'+A.esc(x[2])+'</small>':"")+'<b lang="zh-CN">'+A.esc(x[1])+'</b><p class="ga-vi">'+A.esc(x[3])+'</p></div><div class="ga-acts">'+speak(x[1],"Nghe câu này")+mic("Đọc thử câu này")+'</div></div>').join("")
-    :rows.reduce((ps,x)=>{if(x[0]!=="+"||!ps.length)ps.push([]);ps[ps.length-1].push(x);return ps;},[]).map(ps=>'<div class="ga-para"><p class="ga-cn" lang="zh-CN">'+ps.map(x=>'<span data-ga-line="'+line+++'">'+A.esc(x[1])+'</span>').join("")+'</p><p class="ga-vi">'+A.esc(ps.map(x=>x[3]).join(" "))+'</p>'+(Recognizer()?'<div class="ga-acts">'+mic("Đọc thử đoạn này")+'</div>':"")+'</div>').join("");
+   const body=talk||py?rows.map(x=>'<div class="ga-line'+(talk?"":" is-solo")+'" data-ga-line="'+line+++'">'+(talk?'<span class="ga-who" lang="zh-CN">'+A.esc(x[0]==="+"?"":x[0])+'</span>':"")+'<div class="ga-say">'+(x[2]?'<small class="ga-py">'+A.esc(x[2])+'</small>':"")+'<b lang="zh-CN">'+A.esc(x[1])+'</b><p class="ga-vi">'+A.esc(x[3])+'</p></div>'+speak(x[1],"Nghe câu này")+'</div>').join("")
+    :rows.reduce((ps,x)=>{if(x[0]!=="+"||!ps.length)ps.push([]);ps[ps.length-1].push(x);return ps;},[]).map(ps=>'<div class="ga-para"><p class="ga-cn" lang="zh-CN">'+ps.map(x=>'<span data-ga-line="'+line+++'">'+A.esc(x[1])+'</span>').join("")+'</p><p class="ga-vi">'+A.esc(ps.map(x=>x[3]).join(" "))+'</p></div>').join("");
    const words=d.w[i]||[];
    return '<section class="ga-text"><header><span class="ga-no">Bài khóa'+(d.t.length>1?" "+(i+1):"")+'</span><h3>'+A.esc(title)+'</h3><button type="button" class="btn secondary sm" data-ga-play="'+i+'" data-ga-book="'+l.id+'" aria-pressed="false">'+A.ic("headphones")+'<span>Nghe cả bài</span></button></header><div class="ga-body">'+body+'</div>'+(words.length?'<aside class="ga-new"><h4>Từ mới</h4><ul>'+words.map(wordRow).join("")+'</ul></aside>':"")+'</section>';
   }).join("")+'</div>';
@@ -118,7 +87,7 @@
  let playing=0;
  function stop(){playing++;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".is-reading").forEach(x=>x.classList.remove("is-reading"));document.querySelectorAll("[data-ga-play]").forEach(b=>{b.setAttribute("aria-pressed","false");b.querySelector("span").textContent="Nghe cả bài";});}
  function play(btn){
-  const on=btn.getAttribute("aria-pressed")==="true";deafen();stop();if(on)return;
+  const on=btn.getAttribute("aria-pressed")==="true";stop();if(on)return;
   if(!A.duckSpeechSupported()||!A.duckMandarinVoice(speechSynthesis.getVoices())){A.say("");return;}
   const run=playing,box=btn.closest(".ga-text"),rows=[...box.querySelectorAll("[data-ga-line]")];
   btn.setAttribute("aria-pressed","true");btn.querySelector("span").textContent="Dừng nghe";
@@ -128,9 +97,6 @@
  }
  document.addEventListener("click",e=>{
   const t=e.target.closest?.("[data-ga-toggle]"),b=e.target.closest?.("[data-ga-play]");
-  const m=e.target.closest?.("[data-ga-mic]");
-  if(m){listen(m);return;}
-  if(e.target.closest?.("[data-action]"))deafen();
   if(t){const k=t.dataset.gaToggle,p=prefs();p[k]=!p[k];A.save();t.setAttribute("aria-pressed",String(p[k]));t.closest(".ga-texts").classList.toggle("is-"+k,p[k]);}
   else if(b)play(b);
   else if(e.target.closest?.("[data-action]"))stop();

@@ -78,10 +78,10 @@
    return '<section class="ga-text"><header><span class="ga-no">Bài khóa'+(d.t.length>1?" "+(i+1):"")+'</span><h3>'+A.esc(title)+'</h3><button type="button" class="btn secondary sm" data-ga-play="'+i+'" data-ga-book="'+l.id+'" aria-pressed="false">'+A.ic("headphones")+'<span>Nghe cả bài</span></button></header><div class="ga-body">'+body+'</div>'+(words.length?'<aside class="ga-new"><h4>Từ mới</h4><ul>'+words.map(wordRow).join("")+'</ul></aside>':"")+'</section>';
   }).join("")+'</div>';
  }
- function warmHtml(l,p,match,grammarTitles){
+ function warmHtml(l,p,grammarTitles){
   const d=get(l);
   return '<div class="ga-warm"><div class="ga-ask"><span class="ga-no">Câu hỏi dẫn vào bài</span><p>'+A.esc(d.q)+'</p></div>'
-  +'<div class="ga-goals"><h3>Học xong bài này bạn sẽ</h3><ul><li>Nhớ và dùng được <b>'+p.words.length+' từ mới</b> của bài.</li><li>Hiểu '+(d.t.length>1?d.t.length+" bài khóa":"bài khóa")+': '+A.esc(d.t.map(t=>t[0]).join("; "))+'.</li>'+(grammarTitles.length?'<li>Dùng được: '+A.esc(grammarTitles.join("; "))+'.</li>':"")+'</ul></div>'+match+'</div>';
+  +'<details class="ga-goals"><summary>Học xong bài này bạn sẽ làm được gì?</summary><ul><li>Nhớ và dùng được <b>'+p.words.length+' từ mới</b> của bài.</li><li>Hiểu '+(d.t.length>1?d.t.length+" bài khóa":"bài khóa")+': '+A.esc(d.t.map(t=>t[0]).join("; "))+'.</li>'+(grammarTitles.length?'<li>Dùng được: '+A.esc(grammarTitles.join("; "))+'.</li>':"")+'</ul></details></div>';
  }
  const groupTitle=(l,i)=>{const d=get(l);return d&&d.w.length>1?"Từ mới bài khóa "+(i+1)+(d.t[i]?" · "+d.t[i][0]:""):"";};
  let playing=0;

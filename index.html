@@ -59,6 +59,7 @@
 <link rel="stylesheet" href="styles-hsk-lesson-flow-v1.css?v=1">
 <link rel="stylesheet" href="styles-hsk-account-v1.css?v=1">
 <link rel="stylesheet" href="styles-hsk-theme-v1.css?v=1">
+  <link rel="stylesheet" href="styles-hezi-ink.css">
 </head>
 <body>
   <div id="app"><div class="boot"><img src="hsk-hac-logo.webp" width="96" height="96" alt=""><span>Đang mở HSK HeZi…</span></div></div>
@@ -121,6 +122,7 @@
 <script src="hsk-depth-v1.js?v=hezi8" defer></script>
 <script src="hsk-plus-v1.js?v=hezi8" defer></script>
 <script src="hsk-games-v1.js?v=hezi8" defer></script>
+<script src="hsk-placement.js" defer></script>
 <script src="app-hsk-billing-v22-7.js?v=exam-ui-20261212-practice-timing-v2-single-action-feedback-v3-focus-study-v9-mandarin-roadmap-fix-flash-scope-v2-unified-flash-v3-hanzi-v10-lesson-room-v11-six-modes-v13-study-room-v14-single-nav-v15-banner-align-v16-responsive-v17-apply-v18-unified79-v19-hide-answer-v191-grammar-roadmap-v20-real-rank-v21-grammar-library-v22-grammar-expanded-v23-roadmap-grammar-v24-compact-grammar-v25-curriculum-v27-exam-score-20261213-prep-rubric-v2-clean-result-v1-auto-score-readonly-v1-hskk-v1-free-ai-v1-grade-v3-room-v28-20261224-type2-t5-listen2-buffalo1-plus1-hezi8-book7" defer></script>
   <script type="module" src="hsk-billing-v18-1.js?v=rank-v21-free-ai-v1-type2"></script>
   <script>
@@ -154,7 +156,9 @@
       addEventListener('scroll', schedule, { passive: true, capture: true });
       addEventListener('resize', schedule, { passive: true });
       addEventListener('pageshow', schedule);
-      new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
+      new MutationObserver(changes => {
+        if (changes.some(c => c.target === app || c.target.matches?.(".main,main,.app-shell"))) schedule();
+      }).observe(app, { childList: true, subtree: true });
       schedule();
     })();
     // Keeps the site on the device, so that the next visit opens at once and works on a weak or lost connection.

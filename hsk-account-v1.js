@@ -31,6 +31,7 @@ function merge(base,mine,theirs,guest,path){
  if(mine===undefined)return theirs;if(theirs===undefined)return mine;
  if(plain(mine)&&plain(theirs)){
   if(/^reviews\./.test(path))return Number(mine.next)>Number(theirs.next)?mine:theirs;
+  if(path==="plus.diagnostic")return mine.updated>=theirs.updated?mine:theirs;
   var out={},b=plain(base)?base:{};
   Object.keys(theirs).concat(Object.keys(mine)).forEach(function(k){if(k in out||k==="__proto__")return;var v=merge(b[k],mine[k],theirs[k],guest,path?path+"."+k:k);if(v!==undefined)out[k]=v;});
   if(!path&&("streak" in out)){ // the run of days belongs to the side that studied last

@@ -368,17 +368,25 @@ function Stage(host,cls,files,measure,back,birds){
   if(me.begun)return;me.begun=true;
   gl=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl){noSong();return;}
   cv.addEventListener("webglcontextlost",function(){me.ok=false;me.mark(false);noSong();});
-  me.load=function(names){return Promise.all(names.filter(function(n){return !T[n];}).map(function(n){return image(n).then(function(i){T[n]=texture(gl,i,true);});}));};
+  var loading=new Map();
+  me.load=function(names){
+   return Promise.all(names.filter(function(n){return !T[n];}).map(function(n){
+    if(!loading.has(n))loading.set(n,image(n).then(function(i){
+     try{T[n]=texture(gl,i,true);}finally{if(i.close)i.close();}
+    }).finally(function(){loading.delete(n);}));
+    return loading.get(n);
+   }));
+  };
   B=new Batch(gl);if(back){Pn=new Painter(gl);Bd=new Backdrop(gl);}me.load(files()).then(function(){me.ok=true;me.attach();run();}).catch(function(e){console.warn("song",e);noSong();});
  };
  me.mark=function(on){var h=document.querySelector(host);if(h)h.classList.toggle("is-song",on);};
  me.attach=function(){
-  var h=document.querySelector(host);if(!h){me.seen=false;return;}
+  var h=document.querySelector(host);if(!h){if(!me.at)return;if(eye)eye.disconnect();rule.disconnect();me.at=null;me.seen=false;me.box=null;cv.remove();return;}
   // nothing is loaded or painted before the place for it comes into view
   if(me.at!==h){me.at=h;me.seen=false;if(eye)eye.disconnect();eye=new IntersectionObserver(function(e){me.seen=e[e.length-1].isIntersecting;if(me.seen){me.start();run();}});eye.observe(h);}
   if(!me.ok)return;
-  if(cv.parentNode!==h){h.appendChild(cv);rule.disconnect();rule.observe(cv);var nav=h.querySelector(".nav");if(nav)rule.observe(nav);}
-  if(!h.classList.contains("is-song")){h.classList.add("is-song");me.measure();me.draw(clock);}
+  if(cv.parentNode!==h){h.appendChild(cv);me.measure();rule.disconnect();rule.observe(cv);var nav=h.querySelector(".nav");if(nav)rule.observe(nav);}
+  if(!h.classList.contains("is-song")){h.classList.add("is-song");me.measure();if(me.seen)me.draw(clock);}
  };
  me.draw=function(t){
   if(!me.ok||!me.box)return;
@@ -408,25 +416,40 @@ function free(B,q){
  var c=cos(q.way),dir=c>=0?1:-1,yaw=dir>0?q.way:PI-q.way;
  drawCrane(B,{x:q.x,y:q.y-q.k*30*sin(q.ph-.7)*q.amp,k:q.k,dir:dir,yaw:Math.max(.34,yaw),elev:.30,roll:(q.roll||0)*dir,ph:q.ph,amp:q.amp,pitch:(q.pitch||0)+.03*sin(q.ph-1.2)*q.amp,free:true,p:pose(GLIDE,FLY,q.amp),tone:ink({r:.80,g:.79,b:.76,m:q.far||0,a:q.a==null?1:q.a})});
 }
-var ahead=0;
+// Positions use elapsed time, so overtaking takes the same time on every display.
+var ahead=0, lastRace=null, raceTime=0;
 Stage(".hp-versus,.hp-field","hz-song-race",function(){return [HAC];},plain,null,function(B,T,o,t){
  var race=o.host.classList.contains("hp-field"),W=o.w,H=o.h,card=o.host.closest(".hp-duel"),want=!race||!card?0:card.classList.contains("is-win")?1:card.classList.contains("is-lose")?-1:+o.host.dataset.pull||0;
- ahead+=(want-ahead)*.035;
- [[1,2.1,1.12],[0,0,1.24]].forEach(function(n){
-  var i=n[0],me=i?-1:1,ph=2*PI*n[2]*t+n[1],amp=.45+.55*smooth(-.6,.2,sin(t*.9+n[1])),sway=sin(t*.43+n[1])*.6+sin(t*.71+n[1]*2)*.4,lift=sin(t*.57+n[1]*1.7),k,x,y;
-  if(race){ // the leader closes in on the sun, the other falls back
-   var lead=me*ahead,far=lead>0?lead*.95:-lead*.75,x0=W*.40+me*Math.min(W*.12,H*.45),y0=H*(i?.75:.32);k=Math.min(H*.00070,W*.00028);
-   x=x0+((lead>0?W*(W<600?.80:.74):W*.17)-x0)*far+sway*W*.03;y=y0+(lead>0?H*.44-y0:0)*far+lift*H*.03;}
-  else{k=Math.min(H*(i?.00068:.00094),W*(i?.00026:.00036));x=W*(i?.32:.70)-sway*W*.025;y=H*(i?.36:.58)+lift*H*.03;}
-  free(B,{x:x,y:y,k:k,way:race?.36:PI-.40+.08*sin(t*.5+n[1]),ph:ph,amp:amp,roll:.06*sin(t*.6+n[1]),pitch:.12-.05*cos(t*.57+n[1]*1.7)});
+ if(lastRace!==o.host){lastRace=o.host;ahead=0;raceTime=t;}
+ var target=Math.sign(want)*Math.sqrt(Math.abs(want));
+ ahead+=(target-ahead)*(1-Math.exp(-4*(t-raceTime)));
+ raceTime=t;
+ var width=Math.min(H*.53,W*.29),centre=race?.46:W<500?.52:.62;
+ var finish=card&&card.matches(".is-win,.is-lose");
+ [1,0].forEach(function(i){
+  var side=i?-1:1,seed=i*2.1,ph=2*PI*(i?1.12:1.24)*t+seed;
+  var amp=.5+.5*smooth(-.65,.24,sin(t*1.27+seed));
+  var stride=sin(t*1.58)+.26*sin(t*3.16);
+  var gap=card?ahead*W*(finish?.275:.19)+stride*width*.047*(1-Math.abs(ahead)):stride*width*.29;
+  var x=centre*W+side*gap+width*.045*sin(t*.91);
+  var y=H*.50-side*width*.31+width*.046*sin(t*1.53+seed);
+  free(B,{x:x,y:y,k:width/1040,way:race?.36:PI-.40+.07*sin(t*.5+seed),ph:ph,amp:amp,roll:.06*sin(t*.9+seed),pitch:.035-.045*cos(t*1.53+seed)});
  });
  B.flush(T[HAC],W,H);
+});
+// A single small surface follows the visible side of the flashcard.
+Stage(".flash-v714-face[aria-hidden=false] .ink-flight,.duck-v730-resume .ink-flight","hz-song-study",function(){return [HAC];},plain,null,function(B,T,o,t){
+ var w=o.w,h=o.h,size=Math.min(w*.32,h*.87);
+ var phase=t*.38;
+ free(B,{x:w*(.50+.28*cos(phase)),y:h*(.5+.12*sin(phase*2)),k:size/1120,
+  way:PI/2+1.16*sin(phase),ph:t*6.5,amp:.45+.48*smooth(-.4,.6,sin(t*1.9)),roll:.09*cos(phase),pitch:.04*cos(phase*2)});
+ B.flush(T[HAC],w,h);
 });
 Stage("#hpAir","hz-song-air",function(){return [HAC];},plain,null,function(B,T,o){
  (window.HSKHac||[]).forEach(function(q,i){free(B,q);if(i%8===7)B.flush(T[HAC],o.w,o.h);});B.flush(T[HAC],o.w,o.h);
 });
 function frame(now){
- loop=0;if(still.matches)return;
+ loop=0;if(still.matches||document.hidden){last=0;return;}
  var live=stages.filter(function(s){return s.ok&&s.seen&&s.box&&s.canvas.isConnected;});if(!live.length){last=0;return;}
  var dt=last?(now-last)/1000:0;last=now;clock+=Math.min(dt,.05); // a pause or a busy moment never makes the birds jump
  if(dt>.004)beat=Math.max(1/75,Math.min(beat,dt)); // the screen's own rhythm: 60 or 120 a second, 30 in power saving
@@ -435,6 +458,9 @@ function frame(now){
 }
 function run(){if(!loop)loop=requestAnimationFrame(frame);}
 function look(){stages.forEach(function(s){s.attach();});run();}
-if(!still.matches){new MutationObserver(look).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});window.addEventListener("hsk-theme",function(){stages.forEach(function(s){if(s.ok&&s.canvas.isConnected)s.draw(clock);});}); // pale ink on a dark night (hsk-motion-v1.js)
+if(!still.matches){document.addEventListener("visibilitychange",run);
+ new MutationObserver(function(changes){
+  if(changes.some(function(c){return c.type==="attributes"||c.addedNodes.length&&c.addedNodes[0].nodeType===1||c.removedNodes.length&&c.removedNodes[0].nodeType===1;}))look();
+ }).observe(document.getElementById("app")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-hidden"]});window.addEventListener("hsk-theme",function(){stages.forEach(function(s){if(s.ok&&s.canvas.isConnected)s.draw(clock);});}); // pale ink on a dark night (hsk-motion-v1.js)
 window.addEventListener("resize",function(){stages.forEach(function(s){s.measure();});run();},{passive:true});look();}
 })();

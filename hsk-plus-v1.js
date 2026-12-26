@@ -143,31 +143,11 @@ acts.miPick=el=>{
 acts.miNext=()=>{if(M.run){M.run.i++;M.run.pick=null;HP.paint();}};
 
 /* ---------- placement test ---------- */
-let P=null;const PER=4;
-titles.placement=()=>["Kiểm tra đầu vào","Vài phút để biết nên bắt đầu từ cấp HSK nào."];
-function placeLevel(l){const pool=HP.pool(l),types=shuffle(["hv","vh","hp","hv"]);return shuffle(pool.slice()).slice(0,PER).map((w,i)=>({...HP.ask(w,types[i],pool),l}));}
-pages.placement=()=>{
- const old=S().place;
- if(!P)return '<section class="panel hp-done"><h2>Bạn đang ở cấp nào?</h2><p>Mỗi cấp có '+PER+' câu từ vựng, đi từ HSK 1 lên HSK 7–9. Bài tự dừng khi gặp cấp quá khó, nên người mới chỉ làm khoảng 8 câu, nhiều nhất là '+PER*7+' câu.</p><p>Gặp từ chưa biết, hãy bấm “Chưa biết” thay vì đoán để kết quả sát hơn.</p><div class="hp-tools">'+btn("Bắt đầu kiểm tra","plStart")+'</div>'+(old?'<p class="hp-dim">Lần gần nhất ('+esc(old.at)+'): nên học '+A.levelLabel(old.level)+'.</p>':"")+'</section>';
- if(P.done){
-  const l=P.level;
-  return '<section class="panel hp-done"><p class="hp-dim">Cấp nên học</p><h2 class="hp-big">'+A.levelLabel(l)+'</h2><p>'+(l===1&&P.score[1]<3?"Bắt đầu từ những từ đầu tiên là hợp lý nhất.":P.score[l]>=3?"Bạn làm tốt cả cấp cao nhất. Hãy luyện đề để giữ phong độ.":"Bạn đã nắm phần lớn từ của các cấp thấp hơn và bắt đầu hụt từ "+A.levelLabel(l)+".")+'</p><div class="hp-levels">'+[1,2,3,4,5,6,7].filter(x=>P.score[x]!=null).map(x=>'<div><span>'+A.levelLabel(x)+'</span>'+bar(P.score[x],PER)+'<b>'+P.score[x]+'/'+PER+'</b></div>').join("")+'</div><div class="hp-tools">'+btn("Học "+A.levelLabel(l)+" và lập kế hoạch","plUse")+btn("Làm lại","plStart","","secondary")+'</div><p class="small-note">Bài này chỉ ước lượng vốn từ. Kỹ năng nghe, nói và viết cần làm đề để đánh giá.</p></section>';
- }
- const q=P.qs[P.i];
- return '<section class="panel hp-quiz">'+bar((q.l-1)*PER+P.i,PER*7)+'<p class="hp-dim">'+A.levelLabel(q.l)+' · Câu '+(P.i+1)+'/'+PER+' · '+q.label+'</p><h2 class="hp-ask'+(q.type==="vh"?"":" is-han")+'" '+(q.type==="vh"?"":'lang="zh-CN"')+'>'+esc(q.ask)+'</h2>'+HP.optsHtml(q,"plPick",null)+btn("Chưa biết","plPick",'data-i="-1"',"secondary")+'</section>';
+HP.planFor = level => {
+  A.setLevel(level);
+  plan.edit={level,minutes:S().plan?.minutes||20,date:S().plan?.date||""};
+  A.go("plan");
 };
-acts.plStart=()=>{P={qs:placeLevel(1),i:0,score:{1:0},l:1};HP.paint();window.scrollTo(0,0);};
-acts.plPick=el=>{
- if(!P||P.done)return;const q=P.qs[P.i];if(+el.dataset.i===q.a)P.score[q.l]++;
- if(++P.i>=PER){
-  const l=P.l,weak=x=>P.score[x]!=null&&P.score[x]<3;
-  if(l===7||weak(l)&&(l===1&&P.score[1]<2||weak(l-1))){
-   P.level=[1,2,3,4,5,6,7].find(weak)||7;P.done=true;S().place={level:P.level,score:P.score,at:new Date().toLocaleDateString("vi-VN")};A.save();
-  }else{P.l=l+1;P.score[P.l]=0;P.qs=placeLevel(P.l);P.i=0;}
- }
- HP.paint();
-};
-acts.plUse=()=>{const l=P.level;P=null;A.setLevel(l);plan.edit={level:Math.min(7,l),minutes:S().plan?.minutes||20,date:S().plan?.date||""};A.go("plan");};
 
 /* ---------- study plan ---------- */
 const plan={edit:null};
@@ -200,7 +180,7 @@ pages.plan=()=>{
  }
  const c=pace(p),t=planTasks(p),done=t.filter(x=>x.done>=x.target).length,days=Array.from({length:7},(_,i)=>{const d=new Date(Date.now()-(6-i)*86400000),k=d.toLocaleDateString("sv-SE",{timeZone:"Asia/Ho_Chi_Minh"}),a=A.state.activity[k];return {k,on:a&&Object.values(a).some(v=>v>0),n:d.toLocaleDateString("vi-VN",{weekday:"short",timeZone:"Asia/Ho_Chi_Minh"})};});
  return '<div class="hp-two"><section class="panel"><div class="hp-line"><h2>Việc hôm nay</h2><b>'+done+'/'+t.length+'</b></div>'+bar(done,t.length)+(t.length?taskHtml(t):'<p>Bạn đã học hết từ của mục tiêu này. Hãy chọn mục tiêu cao hơn.</p>')+(t.length&&done===t.length?'<p class="hp-note">Bạn đã xong kế hoạch hôm nay.</p>':"")+'</section>'
-  +'<section class="panel"><div class="hp-line"><h2>'+A.levelLabel(p.level)+' · '+p.minutes+' phút/ngày</h2>'+btn("Sửa","paEdit","","secondary sm")+'</div><p class="hp-note">'+paceText(p,c)+'</p><h3>7 ngày gần đây</h3><div class="hp-week">'+days.map(d=>'<div class="'+(d.on?"on":"")+'"><i>'+(d.on?ic("check"):"")+'</i><small>'+d.n+'</small></div>').join("")+'</div><p class="hp-dim">Chuỗi học hiện tại: '+A.state.streak+' ngày.</p></section></div>';
+  +'<section class="panel"><div class="hp-line"><h2>'+A.levelLabel(p.level)+' · '+p.minutes+' phút/ngày</h2>'+btn("Sửa","paEdit","","secondary sm")+'</div><p class="hp-note">'+paceText(p,c)+'</p><h3>7 ngày gần đây</h3><div class="hp-week">'+days.map(d=>'<div class="'+(d.on?"on":"")+'"><i>'+(d.on?ic("check"):"")+'</i><small>'+d.n+'</small></div>').join("")+'</div><p class="hp-dim">Chuỗi học hiện tại: '+A.state.streak+' ngày.</p>'+link("Kiểm tra đầu vào","placement","secondary")+'</section></div>';
 };
 function paceText(p,c){
  if(!c.rest)return "Bạn đã học hết từ của "+A.levelLabel(p.level)+" trong kho.";

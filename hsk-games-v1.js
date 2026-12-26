@@ -40,7 +40,7 @@ function duelPage(){
  const v=D.v;
  if(D.phase==="wait"&&v)return '<section class="panel hp-wait">'+cranes()+(v.kind==="room"?'<h2>Mã phòng</h2><p class="hp-code">'+v.code+'</p><p>Gửi mã hoặc đường dẫn cho bạn của bạn. Trận bắt đầu khi cả hai đã vào.</p><div class="hp-tools">'+btn("Sao chép đường dẫn","duCopy")+btn("Hủy phòng","duQuit","","secondary")+'</div>':'<h2>Đang tìm đối thủ</h2><p>Đã chờ <b id="hpSince">0:00</b>. Hệ thống ưu tiên người cùng cấp HSK với bạn.</p><p id="hpLonely" hidden>Lúc này chưa có ai đang tìm trận. Bạn có thể chờ thêm, mời bạn bè, hoặc luyện với máy.</p><div class="hp-tools">'+btn("Luyện với Hạc Máy","duBot","","secondary")+btn("Dừng tìm","duQuit","","secondary")+'</div>')+'</section>';
  if((D.phase==="play"||D.phase==="end")&&v){
-  const o=1-v.me,side=i=>'<div class="hp-side '+(i===v.me?"me":"op")+'"><strong>'+esc(v.names[i])+(i===v.me?" (bạn)":"")+'</strong><b data-sc="'+i+'">0</b><small data-st="'+i+'"></small></div>';
+  const o=1-v.me,side=i=>'<div class="hp-side '+(i===v.me?"me":"op")+'"><span>'+(i===v.me?"Hạc trên · Bạn":"Hạc dưới · Đối thủ")+'</span><strong>'+esc(v.names[i])+'</strong><b data-sc="'+i+'">0</b><small data-st="'+i+'"></small></div>';
   return '<section class="panel hp-duel'+(D.phase==="play"?" hp-live":"")+'" id="hpDuel"><div class="hp-score">'+side(v.me)+'<div class="hp-round"><b id="hpRound"></b><small id="hpSec"></small></div>'+side(o)+'</div>'+cranes()+'<div class="hp-time"><i id="hpTime"></i></div><div id="hpBox" aria-live="polite"></div></section>'+(D.phase==="play"?'<div class="hp-tools hp-pager">'+btn("Bỏ cuộc","duQuit","","secondary sm")+'</div>':"");
  }
  const code=HP.param("room")||"";
@@ -83,17 +83,22 @@ function tick(){
  if(D.phase==="wait"){const n=Math.floor((Date.now()-D.since)/1000),el=$("#hpSince");if(el){el.textContent=clock(n);if(n>=15)$("#hpLonely").hidden=false;}return;}
  const box=$("#hpBox");if(!box)return;
  const diff=(v.sc[v.me]-v.sc[1-v.me])/v.pull,f=$("#hpDuel .hp-field");
- f.style.setProperty("--pull",f.dataset.pull=Math.max(-1,Math.min(1,diff)));
- for(const i of [0,1]){$('[data-sc="'+i+'"]').textContent=v.sc[i];$('[data-st="'+i+'"]').textContent=D.phase==="end"?"":(i===v.me?v.mine:v.oppDone)?"Đã trả lời":v.run[i]>=2?"Đúng "+v.run[i]+" câu liền":"";}
+ const pull=v.end?(v.end.win<0?0:v.end.win===v.me?1:-1):Math.max(-1,Math.min(1,diff));
+ if(Number(f.dataset.pull)!==pull){f.dataset.pull=pull;f.style.setProperty("--pull",pull);}
+ function label(el,value){if(el.textContent!==String(value))el.textContent=value;}
+ for(const i of [0,1]){
+  label($('[data-sc="'+i+'"]'),v.sc[i]);
+  label($('[data-st="'+i+'"]'),D.phase==="end"?"":(i===v.me?v.mine:v.oppDone)?"Đã trả lời":v.run[i]>=2?"Đúng "+v.run[i]+" câu liền":"");
+ }
  if(D.phase==="end")return;
- $("#hpRound").textContent="Câu "+(v.r+1)+"/"+v.rounds;
+ label($("#hpRound"),"Câu "+(v.r+1)+"/"+v.rounds);
  const open=t>=v.start,left=Math.max(0,v.start+v.time-t);
- $("#hpTime").style.transform="scaleX("+(open?left/v.time:1)+")";$("#hpSec").textContent=open?Math.ceil(left/1000)+" giây":"";
+ $("#hpTime").style.transform="scaleX("+(open?left/v.time:1)+")";label($("#hpSec"),open?Math.ceil(left/1000)+" giây":"");
  let key,html;
  if(v.hold){key="hold";html='<p class="hp-count">Đang chờ chủ phòng quay lại trang</p>';}
  else if(!open&&v.last){key="r"+v.last.r;html=reveal(v.last,v);}
  else if(!open){const n=Math.ceil((v.start-t)/1000);key="c"+n;html='<p class="hp-count">Bắt đầu sau <b>'+n+'</b></p>';}
- else if(v.q){const m=v.mine;key="q"+v.r+(m?"m":D.sent===v.r?"s":"");const q={type:v.q.t,opts:v.q.opts,a:m?m.a:-1};
+ else if(v.q){const m=v.mine;key="q"+v.r+(m?"m":D.sent===v.r?"s":"")+(v.oppDone?"d":"");if(key===D.seen&&box.firstChild)return;const q={type:v.q.t,opts:v.q.opts,a:m?m.a:-1};
   html='<p class="hp-dim">'+{hv:"Từ này nghĩa là gì?",vh:"Từ nào có nghĩa này?",hp:"Phiên âm nào đúng?"}[v.q.t]+'</p><h2 class="hp-ask'+(v.q.t==="vh"?"":" is-han")+'" '+(v.q.t==="vh"?"":lang)+'>'+esc(v.q.ask)+'</h2>'+(m?HP.optsHtml(q,"duPick",m.c)+'<p class="hp-why">'+(m.pts?"Đúng, +"+m.pts+" điểm. ":"Chưa đúng. ")+'<b '+lang+'>'+esc(m.w[0])+'</b> '+esc(m.w[1])+' · '+esc(m.w[2])+(v.oppDone?"":". Đang chờ đối thủ.")+'</p>':HP.optsHtml(q,"duPick",null).replace(/class="hp-opt"/g,D.sent===v.r?'class="hp-opt" disabled':'class="hp-opt"'));}
  else{key="w";html='<p class="hp-count">Đang tải câu hỏi…</p>';}
  if(key!==D.seen||!box.firstChild){D.seen=key;box.innerHTML=html;}

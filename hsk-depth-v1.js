@@ -3,12 +3,16 @@
 (function(){
  "use strict";
  var still=window.matchMedia("(prefers-reduced-motion: reduce)"),fine=window.matchMedia("(hover: hover) and (pointer: fine)");
- function scene(){return '<div class="kc-stage" aria-hidden="true"><img src="hz-hac-bay.webp" width="420" height="318" alt=""></div>';}
+ function scene(){return '<div class="kc-stage" aria-hidden="true"><img src="hz-hac-bay.webp" width="420" height="318" loading="lazy" alt=""></div>';}
  window.HSKDepth={scene:scene};
  if(still.matches)return;
+ // Loops rest while their picture is outside the window.
+ var eye=new IntersectionObserver(function(list){list.forEach(function(e){e.target.classList.toggle("is-off",!e.isIntersecting);});});
+ function watch(){document.querySelectorAll(":is(.hp-versus,.hp-pull,.hp-kites,.kc-stage):not([data-eye])").forEach(function(el){el.dataset.eye="";eye.observe(el);});}
  // Each screen change fades in once; answers and filters on the same screen do not replay it.
  var view=null;
  new MutationObserver(function(){
+  watch();
   var main=document.querySelector("main"),next=main&&main.dataset.view;
   if(!next||next===view)return;
   var first=view===null;view=next;

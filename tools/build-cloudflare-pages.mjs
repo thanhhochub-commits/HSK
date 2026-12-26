@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { buildWritingData, dataFile } from "./build-writing-data.mjs";
+import { shellStamp } from "./home-shell-stamp.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
@@ -76,7 +77,7 @@ function enqueue(value,required=false){
 function scan(file,text){
   if(file.endsWith(".html"))for(const m of text.matchAll(htmlRefs))enqueue(m[1],true);
   if(file.endsWith(".css"))for(const m of text.matchAll(cssRefs))enqueue(m[1]);
-  if(/\.(?:js|css)$/.test(file)&&!file.startsWith("vendor-"))for(const m of text.matchAll(fileRefs))enqueue(m[1]);
+  if(/\.(?:js|css|html)$/.test(file)&&!file.startsWith("vendor-"))for(const m of text.matchAll(fileRefs))enqueue(m[1]);
 }
 await fs.rm(output,{recursive:true,force:true});
 await fs.mkdir(output,{recursive:true});
@@ -99,6 +100,35 @@ if(missing.size)throw Error("Missing site assets: "+[...missing].join(", "));
 for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","hsk-billing-v18-1.js","hsk-atelier-hero-v44.svg"]){
   if(!seen.has(file))throw Error("Essential V45b asset missing: "+file);
 }
+// Weak connections: one style sheet, the prepared home screen for a first visit, and a content hash on every address (see sw.js).
+{
+ let page=await fs.readFile(path.join(output,"index.html"),"utf8");
+ const sheet=/[ \t]*<link rel="stylesheet" href="(styles-[\w-]+\.css)(?:\?[^"]*)?">\r?\n/g,names=[...page.matchAll(sheet)].map(m=>m[1]);
+ if(names.length<20)throw Error("Style sheets not found in index.html");
+ await fs.writeFile(path.join(output,"hsk-site.css"),(await Promise.all(names.map(n=>fs.readFile(path.join(output,n),"utf8")))).join("\n"));
+ published.push("hsk-site.css");let first=true;
+ page=page.replace(sheet,()=>first?(first=false,'  <link rel="stylesheet" href="hsk-site.css">\n'):"");
+ const shell=await fs.readFile(path.join(root,"hsk-home-shell.html"),"utf8").catch(()=>""),stamp=await shellStamp(root);
+ if(shell.startsWith("<!-- "+stamp+" -->"))page=page.replace("<!-- hz-shell -->",()=>shell.slice(shell.indexOf("\n")+1));
+ else console.warn("Home shell is out of date, skipped: run node tools/build-home-shell.mjs and commit the result");
+ await fs.writeFile(path.join(output,"index.html"),page);
+ const known=new Set(published),done=new Map();
+ const ref=/(["'`(])((?:\.\/)?[\w./-]+\.(?:webp|png|jpe?g|svg|ico|woff2|css|js|mjs))(\?[\w.=-]*)?(?=["'`)])/g;
+ async function hashed(file){
+  if(done.has(file))return done.get(file);
+  done.set(file,"");
+  const target=path.join(output,file);let bytes=await fs.readFile(target);
+  if(/\.(?:html|css|js)$/.test(file)&&!file.startsWith("vendor")){
+   const text=bytes.toString("utf8"),found=new Map();
+   for(const m of text.matchAll(ref)){const name=path.posix.normalize(m[2]);if(known.has(name)&&name!==file)found.set(name,await hashed(name));}
+   const next=text.replace(ref,(all,open,name)=>{const h=found.get(path.posix.normalize(name));return h?open+name+"?h="+h:all;});
+   if(next!==text){bytes=Buffer.from(next);await fs.writeFile(target,bytes);}
+  }
+  const h=createHash("sha256").update(bytes).digest("hex").slice(0,10);done.set(file,h);return h;
+ }
+ await hashed("index.html");
+}
+await fs.copyFile(path.join(root,"sw.js"),path.join(output,"sw.js"));
 const exampleCounts={};
 for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"]){
  const data=JSON.parse(await fs.readFile(path.join(output,"flash-examples-v717-"+band+".json"),"utf8"));

@@ -10,22 +10,42 @@
   for(const q of d.e)if(q[6])out.push({cn:q[0].includes("____")?q[0].replace("____",q[1][q[2]]):q[1][q[2]],py:"",vi:q[6]});
   return out;
  }
- // Replaces words and texts of every lesson that has new content; returns the words that left the lessons.
+ // Long texts and exercises: one file per level, fetched when a screen needs that level, the rest once the page is idle.
+ const FILES=window.HSK_BAI||{}; // level -> file, listed in index.html
+ const LINKED={},asked={},full=new Set();
+ const ready=level=>!FILES[level]||full.has(String(level));
+ function need(level){
+  if(ready(level))return Promise.resolve();
+  return asked[level]||(asked[level]=new Promise((ok,no)=>{
+   const s=document.createElement("script");s.src=FILES[level];s.onload=()=>{full.add(String(level));ok();};s.onerror=()=>{delete asked[level];s.remove();no(new Error("bai "+level));};document.head.append(s);
+  }));
+ }
+ // Joins the texts to their lessons and gives every word its example sentence from them.
+ function fill(part){
+  for(const [key,x] of Object.entries(part)){
+   const d=Object.assign(DATA[key],x),l=LINKED[key];if(!l)continue;
+   const all=pairs(d).sort((a,b)=>Math.abs(han(a.cn)-9)-Math.abs(han(b.cn)-9)),used=new Set();
+   for(const w of l.words){
+    const parts=w.h.split("…").filter(Boolean),fits=all.filter(x=>x.cn!==w.h&&parts.every(y=>x.cn.includes(y))&&han(x.cn)>han(w.h)),ex=fits.find(x=>!used.has(x))||fits[0];
+    used.add(ex);
+    if(ex)w.lessonExample={cn:ex.cn,...(ex.py?{py:ex.py}:{}),vi:ex.vi,src:"own"};
+   }
+   l.dialogue=d.t.flatMap(t=>t[1].map(x=>[x[1],x[3]]));
+   l.texts=d.t;l.warm=d.q;
+  }
+ }
+ // Replaces the words of every lesson that has new content; returns the words that left the lessons.
  function apply(lessons){
   const removed=[];
   for(const l of lessons){
    const d=get(l);if(!d)continue;
-   const old=new Map(l.words.map(w=>[w.h,w])),all=pairs(d).sort((a,b)=>Math.abs(han(a.cn)-9)-Math.abs(han(b.cn)-9));
-   const used=new Set();let i=0;
+   const old=new Map(l.words.map(w=>[w.h,w]));LINKED[l.id.replace("book-","")]=l;let i=0;
    l.words=d.w.flatMap((g,group)=>g.map(([h,p,v,pos])=>{
-    const n=i++,parts=h.split("…").filter(Boolean),fits=all.filter(x=>x.cn!==h&&parts.every(y=>x.cn.includes(y))&&han(x.cn)>han(h)),ex=fits.find(x=>!used.has(x))||fits[0];
-    used.add(ex);
-    return {id:old.get(h)?.id??5000000+l.level*10000+l.n*100+n,level:l.level,bookId:l.id,h,p,v,...(pos?{pos}:{}),group,source:"HSK HeZi",...(ex?{lessonExample:{cn:ex.cn,...(ex.py?{py:ex.py}:{}),vi:ex.vi,src:"own"}}:{})};
+    const n=i++;
+    return {id:old.get(h)?.id??5000000+l.level*10000+l.n*100+n,level:l.level,bookId:l.id,h,p,v,...(pos?{pos}:{}),group,source:"HSK HeZi"};
    }));
    const kept=new Set(l.words.map(w=>w.id));
    removed.push(...[...old.values()].filter(w=>!kept.has(w.id)).map(({bookId,...w})=>w));
-   l.dialogue=d.t.flatMap(t=>t[1].map(x=>[x[1],x[3]]));
-   l.texts=d.t;l.warm=d.q;
    if(d.g&&window.HSK_CURRICULUM_V26&&!window.HSK_CURRICULUM_V26.lessons[l.id])window.HSK_CURRICULUM_V26.lessons[l.id]=d.g;
   }
   return removed;
@@ -81,5 +101,5 @@
   else if(b)play(b);
   else if(e.target.closest?.("[data-action]"))stop();
  },true);
- window.HSK_GIAO_AN={init(api){A=api;},get,apply,plan,textsHtml,warmHtml,groupTitle};
+ window.HSK_GIAO_AN={init(api){A=api;},ready,need,fill,levels:Object.keys(FILES),get,apply,plan,textsHtml,warmHtml,groupTitle};
 })();

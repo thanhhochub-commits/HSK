@@ -139,12 +139,11 @@
 :is(#_,html) .hp-py-now{display:grid;gap:4px;text-align:center}
 :is(#_,html) .hp-py-now b{font-size:46px;line-height:1.1;color:var(--kc-lacquer)}
 :is(#_,html) .hp-py-tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-:is(#_,html) .hp-py-tones>*{display:grid;gap:3px;align-content:start;padding:14px;border:0;border-radius:16px;background:var(--kc-blush);color:var(--kc-text);font:500 14px/1.4 var(--kc-body);text-align:left}
+:is(#_,html) .hp-py-tones>*{display:grid;gap:3px;align-content:start;padding:14px;border:0;border-radius:16px;background:var(--kc-blush);color:var(--kc-text);font:500 14px/1.4 var(--kc-body);text-align:center}
 :is(#_,html) .hp-py-tones>button{cursor:pointer;transition:background-color .15s}
 :is(#_,html) .hp-py-tones>button:hover{background:var(--kc-beak)}
 :is(#_,html) .hp-py-tones>.is-none{background:var(--kc-canvas);color:var(--kc-muted)}
 :is(#_,html) .hp-py-tones b{font-size:27px;line-height:1.2;color:var(--kc-ink)}
-:is(#_,html) .hp-py-tones i{font:700 19px/1.3 var(--kc-hanzi)}
 :is(#_,html) main .hp-py-wrap{overflow:auto;padding:0!important;max-height:min(74vh,760px)}
 :is(#_,html) .hp-py{border-collapse:separate;border-spacing:0;width:100%}
 :is(#_,html) .hp-py th{position:sticky;background:var(--kc-lacquer);color:#fcf8ef;font:700 15px/1.2 var(--kc-body);padding:12px 8px;text-align:center;z-index:1}
@@ -173,27 +172,24 @@
 :is(#_,html) main .hp-home-arena .btn.secondary:not(:hover){border-color:#fcf8ef99;color:var(--kc-paper)}
 :is(#_,html) main .hp-home-arena .btn.secondary:hover{background:#fcf8ef1f;color:var(--kc-paper)}
 /* two cranes fight in front of a vermilion sun: wings up, claws out, sparks where they clash */
-:is(#_,html) .hp-versus{--v:min(51%,424px);position:absolute;right:max(20px,3%);top:50%;width:var(--v);aspect-ratio:1.6;translate:0 -50%;pointer-events:none}
-:is(#_,html) .hp-versus::before{content:"";position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1;translate:-50% -50%;background:url("hz-an-tron.webp") center/100% 100% no-repeat}
-:is(#_,html) .hp-versus::after{content:"";position:absolute;z-index:3;left:51%;top:72%;width:20%;aspect-ratio:1;translate:-50% -50%;background:url("hz-tia-lua.webp") center/contain no-repeat;animation:hz-spark 1.9s ease-out infinite}
-:is(#_,html) .hp-versus img{position:absolute;z-index:2;width:50.5%;height:auto;filter:drop-shadow(0 0 .7px #f3e6c8)}
-:is(#_,html) .hp-versus img:first-child{left:-.5%;top:-3%;transform-origin:62% 60%;animation:hz-strike 1.9s cubic-bezier(.5,0,.2,1) infinite}
-:is(#_,html) .hp-versus img:last-child{right:-.5%;top:6%;--s:-1;transform-origin:38% 60%;animation:hz-strike 1.9s cubic-bezier(.5,0,.2,1) infinite}
-@keyframes hz-strike{0%,100%{transform:translateX(calc(var(--s,1)*1.5%)) rotate(calc(var(--s,1)*-9deg))}45%{transform:translateX(calc(var(--s,1)*-4%)) rotate(calc(var(--s,1)*-3deg))}}
-@keyframes hz-spark{0%{opacity:1;scale:1}45%{opacity:0;scale:1.25}80%{opacity:0;scale:.3}100%{opacity:1;scale:1}}
+/* the race: a night painting on the dark banners, the day painting in the lobby and the match; the cranes are painted by hsk-canh-dong-v1.js */
+:is(#_,html) .hp-versus{position:absolute;inset:0 0 0 auto;width:72%;pointer-events:none}
+:is(#_,html) .hp-versus::before{content:"";position:absolute;inset:0;background:url("hz-san-dau.webp") 50% 22%/cover no-repeat;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+:is(#_,html) .hp-field{--pull:0;position:relative;height:190px;margin-top:14px;overflow:hidden;isolation:isolate;border-radius:16px}
+:is(#_,html) .hp-field::before{content:"";position:absolute;z-index:-1;inset:0;background:url("hz-son-dong.webp") 30% 5%/auto 330px no-repeat,#f8f0df;background-blend-mode:multiply}
+:is(#_,html) :is(.hp-versus,.hp-field) .hz-song{z-index:1}
+/* plain flapping strip for browsers without WebGL */
+.hp-hac{position:absolute;width:150px;aspect-ratio:240/204;overflow:hidden;background:url("hz-vao-hac.webp") 0 0/100% auto no-repeat;animation:hp-dap .92s steps(24) infinite}
+@keyframes hp-dap{to{background-position:0 104.35%}}
+.hz-gl :is(.hp-versus,.hp-field,#hpAir) .hp-hac{display:none}
+:is(#_,html) .hp-versus .hp-hac{left:16%;top:8%;scale:-1 1}
+:is(#_,html) .hp-versus .hp-hac+.hp-hac{left:52%;top:32%}
+:is(#_,html) .hp-field .hp-hac{left:calc(26% + var(--pull)*24%);top:2%;transition:left .7s}
+:is(#_,html) .hp-field .hp-hac+.hp-hac{left:calc(22% - var(--pull)*24%);top:32%}
 :is(#_,html) main .hp-home-arena{min-height:230px;margin:0 0 var(--kc-stack)!important}
 :is(#_,html) main .hp-f1 .hp-f-copy{max-width:45%;padding-right:0}
 :is(#_,html) main .hp-home-arena .hp-f-copy{max-width:min(54%,560px)}
 :is(#_,html) main .hp-home-arena .btn.secondary:not(:hover){background:#ffffff0d;border:1.5px solid #fdf8ec66;box-shadow:none}
-:is(#_,html) .hp-home-arena .hp-versus{--v:min(42%,320px)}
-:is(#_,html) .hp-field{position:relative;height:190px;margin-top:14px;overflow:hidden;isolation:isolate}
-:is(#_,html) .hp-field::before{content:"";position:absolute;z-index:-1;inset:0;background:url("hz-dau-trang.webp") right bottom/cover no-repeat,#f8f0df;background-blend-mode:multiply;opacity:.5}
-:is(#_,html) .hp-field::after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:30px;background:linear-gradient(#f5efe200,#f5efe2d9)}
-:is(#_,html) .hp-mark{position:absolute;left:50%;top:14%;bottom:0;width:2px;margin-left:-1px;background:repeating-linear-gradient(#1b1f2266 0 6px,transparent 6px 12px)}
-:is(#_,html) .hp-pull{--pull:0;--cw:148px;position:absolute;z-index:2;left:50%;bottom:6px;width:calc(var(--cw)*1.98);display:flex;align-items:flex-end;justify-content:space-between;transform:translateX(calc(-50% + var(--pull)*70px));transition:transform .7s var(--kc-ease)}
-:is(#_,html) .hp-pull img{width:var(--cw);height:auto;position:relative;z-index:2;transform-origin:62% 60%;animation:hz-strike 1.9s cubic-bezier(.5,0,.2,1) infinite}
-:is(#_,html) .hp-pull img:last-child{--s:-1;transform-origin:38% 60%}
-:is(#_,html) .hp-spark{position:absolute;z-index:3;left:50%;top:72%;width:calc(var(--cw)*.42);aspect-ratio:1;translate:-50% -50%;background:url("hz-tia-lua.webp") center/contain no-repeat;animation:hz-spark 1.9s ease-out infinite}
 :is(#_,html) .hp-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 
 /* ranking */
@@ -248,9 +244,6 @@
 :is(#_,html) main .hp .hp-gain{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:baseline}
 :is(#_,html) .hp-gain b{font-size:21px;color:var(--kc-lacquer)}
 :is(#_,html) .hp-end .hp-words{width:100%;max-width:680px;text-align:left}
-:is(#_,html) .is-win .hp-pull{--pull:1}
-:is(#_,html) .is-win .hp-pull img:first-child{animation:hp-hop .7s ease-in-out infinite}
-:is(#_,html) .is-lose .hp-pull img:last-child{animation:hp-hop .7s ease-in-out infinite}
 @keyframes hp-hop{0%,100%{transform:scaleX(var(--f,1))}50%{transform:scaleX(var(--f,1)) translateY(-12%)}}
 
 /* kites */
@@ -259,16 +252,16 @@
 :is(#_,html) :is(.hp-kite.c1,.hp-kite.k2){--k:linear-gradient(#578172,#3c6153)}
 :is(#_,html) .hp-kite.c2{--k:linear-gradient(#b98f41,#94702c)}
 :is(#_,html) .hp-kite.c3{--k:linear-gradient(#3b464d,#1d2428)}
-:is(#_,html) .hp-kite img{position:absolute;left:6px;top:0;width:138px;height:auto}
-:is(#_,html) :is(.hp-kite.c1,.hp-kite.c3,.hp-kite.k2) img{transform:scaleX(-1)}
+:is(#_,html) .hp-kite .hp-hac{left:0;top:-14px}
+:is(#_,html) :is(.hp-kite.is-left,.hp-kite.k2) .hp-hac{scale:-1 1}
+#hpAir{position:absolute;inset:0;z-index:1;pointer-events:none}
 :is(#_,html) .hp-cord{position:absolute;left:50%;top:78px;width:2px;height:22px;margin-left:-1px;background:#8f1c10}
-:is(#_,html) .hp-kite b{position:absolute;left:50%;top:98px;translate:-50% 0;min-width:62px;height:44px;padding:0 13px;display:grid;place-items:center;white-space:nowrap;color:#fffaf0;font:700 27px/1 var(--kc-hanzi);background:var(--k);border:1.5px solid #d8b46c;border-radius:10px;box-shadow:inset 0 0 0 2px #0000001f,inset 0 0 0 3px #f3d9a066,0 5px 9px -5px #1b1f2299}
+:is(#_,html) .hp-kite b{position:absolute;left:50%;top:98px;translate:-50% 0;min-width:62px;height:44px;padding:0 13px;display:grid;place-items:center;white-space:nowrap;color:#fffaf0;font:700 27px/1 var(--kc-hanzi);background:var(--k);border:0;border-radius:10px;box-shadow:0 5px 9px -5px #1b1f2299}
 :is(#_,html) .hp-kite b.n3{font-size:24px}
 :is(#_,html) .hp-kite b.n4{font-size:21px}
 :is(#_,html) .hp-kite em{position:absolute;top:146px;left:50%;transform:translateX(-50%);font:700 14px/1 var(--kc-body);color:#fff;background:#2e373c;border-radius:9px;padding:0 8px;line-height:22px}
 :is(#_,html) .hp-kite em:empty{display:none}
 :is(#_,html) .hp-kite.is-aim b{outline:3px solid #fffaf0;box-shadow:0 0 0 5px #b82c21}
-:is(#_,html) .hp-kite.is-up{transition:transform .85s cubic-bezier(.4,0,.8,.4)}
 :is(#_,html) .hp-kite.is-lost{opacity:0;transition:opacity .5s}
 :is(#_,html) .hp-kites{position:absolute;z-index:1;inset:0;pointer-events:none}
 :is(#_,html) .hp-kites .hp-kite{left:auto;animation:hp-sway 5s ease-in-out infinite}
@@ -276,11 +269,12 @@
 :is(#_,html) .hp-kites .k2{right:27%;top:132px;scale:.78;animation-delay:-1.6s}
 @keyframes hp-sway{0%,100%{transform:rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
 :is(#_,html) .hp-sky{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;border:1.5px solid var(--hz-gold);height:min(720px,calc(100dvh - 116px));min-height:430px;background:var(--hz-paper),#faf3e3}
-:is(#_,html) .hp-sky.is-intro{height:auto;min-height:520px;display:grid;place-items:center;padding:24px 20px 150px}
-:is(#_,html) .hp-sky-card{position:relative;z-index:2;display:grid;gap:14px;justify-items:center;text-align:center;background:var(--kc-paper);border:1px solid var(--kc-line);border-radius:20px;padding:28px;max-width:560px}
-:is(#_,html) .hp-sky-card .hp-tools{justify-content:center}
+:is(#_,html) .hp-sky.is-intro{height:auto;min-height:520px;display:grid;align-items:center;padding:24px clamp(20px,5%,72px) 60px}
+/* see-through: the words stand on the painting itself, a paper-coloured glow keeps them readable */
+:is(#_,html) .hp-sky-card{position:relative;z-index:2;display:grid;gap:14px;justify-items:start;max-width:470px;text-shadow:var(--hz-halo)}
 :is(#_,html) .hp-sky-card kbd{background:var(--kc-blush);color:var(--kc-lacquer);border:0;border-radius:7px;padding:2px 8px;font:700 15px/1.4 var(--kc-body);box-shadow:none}
-:is(#_,html) .hp-hills{position:absolute;z-index:-1;inset:0;background:url("hz-son-thuy.webp") right bottom/auto min(100%,620px) no-repeat;mix-blend-mode:multiply;opacity:.62}
+:is(#_,html) .hp-hills{position:absolute;z-index:-1;inset:0;background:url("hz-son-dong.webp") right bottom/auto min(100%,720px) no-repeat;mix-blend-mode:multiply;opacity:.72}
+:is(#_,html) .is-intro .hp-hills{opacity:.95}
 :is(#_,html):has(:is(.hp-live,#hpDuel)) :is(.duck-current-lesson-banner,.page-head,.footer){display:none!important}
 :is(#_,html) .hp-hud{position:absolute;z-index:4;inset:14px 14px auto;display:flex;gap:14px;align-items:center;color:#1b1f22;font-weight:700}
 :is(#_,html) .hp-hud>b{font-size:20px}
@@ -294,7 +288,7 @@
 :is(#_,html) main .hp #hpType.is-off{border-color:#b82c21;color:#b82c21}
 
 :is(#_,html) .hp-round{align-content:center}
-@media(min-width:681px){:is(#_,html) main .hp-duel{gap:12px;padding-block:16px!important}:is(#_,html) .hp-duel .hp-field{height:min(190px,22dvh)}:is(#_,html) .hp-duel .hp-pull{--cw:min(148px,17dvh)}}
+@media(min-width:681px){:is(#_,html) .hp-duel .hp-field::before{background-position:100% 5%,0 0}:is(#_,html) main .hp-duel{gap:12px;padding-block:16px!important}:is(#_,html) .hp-duel .hp-field{height:min(190px,22dvh)}}
 @media(max-width:1100px){:is(#_,html) .hp-two,:is(#_,html) .hp-feature,:is(#_,html) .hp-more{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){
  :is(#_,html) .hp-tr-cols{grid-template-columns:minmax(0,1fr)}
@@ -310,18 +304,16 @@
  :is(#_,html) .hp-py-tones{grid-template-columns:repeat(2,minmax(0,1fr))}
  :is(#_,html) .hp-py tbody th,:is(#_,html) .hp-py thead th:first-child{min-width:62px}
  :is(#_,html) .hp-f-copy{padding:24px 20px}
- :is(#_,html) .hp-field{height:150px}
- :is(#_,html) .hp-pull{--cw:118px}
  :is(#_,html) :is(.hp-f1,.hp-f2){min-height:300px}
  :is(#_,html) main :is(.hp-f1,.hp-home-arena) .hp-f-copy{max-width:none}
  :is(#_,html) main .hp-f1{align-items:flex-start;min-height:400px}
- :is(#_,html) .hp-f1 .hp-versus{--v:min(290px,84vw);right:50%;top:auto;bottom:18px;translate:50% 0}
- :is(#_,html) main .hp-home-arena{padding-bottom:182px}
- :is(#_,html) .hp-home-arena .hp-versus{--v:260px;right:50%;top:auto;bottom:18px;translate:50% 0}
+ :is(#_,html) main .hp-home-arena{align-items:flex-start;min-height:430px}
  :is(#_,html) main .hp-duel{gap:12px;padding:14px!important}
+ :is(#_,html) .hp-field{height:150px}
  :is(#_,html) .hp-duel .hp-field{height:112px}
- :is(#_,html) .hp-pull{transform:translateX(calc(-50% + var(--pull)*40px))}
- :is(#_,html) .hp-duel .hp-pull{--cw:88px}
+ :is(#_,html) .hp-versus{inset:auto 0 0;width:auto;height:58%}
+ :is(#_,html) .hp-versus::before{-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+ :is(#_,html) .hp-sky.is-intro{align-items:start;padding:26px 20px}
  :is(#_,html) .hp-side b{font-size:25px}
  :is(#_,html) .hp-round{min-width:84px;padding:8px 10px}
  :is(#_,html) main .hp .hp-ask.is-han{font-size:46px}
@@ -335,6 +327,10 @@
  :is(#_,html) .hp-hero-row .hp-tools{width:100%}
  :is(#_,html) .hp-hero-row .hp-tools .btn{flex:1 1 auto}
 }
-@media(prefers-reduced-motion:reduce){:is(#_,html) :is(.hp-pull,.hp-versus) img,:is(#_,html) .hp-spark,:is(#_,html) .hp-versus::after,:is(#_,html) .hp-kites .hp-kite{animation:none!important}}
+@media(prefers-reduced-motion:reduce){:is(#_,html) .hp-kites .hp-kite,.hp-hac{animation:none!important}}
 :is(#_,html) main .hp :is(.hp-big,.hp-code,.hp-count b,.hp-side b,.hp-gain b,.hp-rank em,.hp-py-now b){font-family:var(--kc-display)}
 :is(#_,html) .hp-side b,:is(#_,html) .hp-rank em{font-family:var(--kc-display)}
+/* below the first screen: not painted, and its picture not fetched, until it comes near */
+:is(#_,html) main .hp-home-arena{content-visibility:auto;contain-intrinsic-size:auto 230px}
+@media(max-width:760px){:is(#_,html) main .hp-home-arena{contain-intrinsic-size:auto 430px}}
+@media(min-width:1100px){:is(#_,html) main .hp-f1 .hp-f-copy{max-width:min(37%,360px)}}

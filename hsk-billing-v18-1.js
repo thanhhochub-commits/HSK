@@ -61,6 +61,11 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
       if(error)throw error;
       return data;
     },
+    async rev(){
+      const {data,error}=await db.from("hsk_learning").select("rev").eq("user_id",billing.user.id).maybeSingle();
+      if(error)throw error;
+      return data?.rev;
+    },
     async write(value,rev){
       const id=billing.user.id;
       const {data,error}=rev

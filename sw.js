@@ -21,6 +21,19 @@ async function asset(e,fixed){
  if(!kept)return net;
  e.waitUntil(net.catch(()=>{}));return kept;
 }
+// First visit: what loaded before this worker took over is copied from the browser's own cache, not downloaded again.
+self.addEventListener("message",e=>{
+ const list=e.data&&e.data.keep;if(!Array.isArray(list))return;
+ e.waitUntil((async()=>{
+  const box=await caches.open(BOX);
+  for(const u of list){
+   const url=new URL(u,location.origin),own=url.origin===location.origin;
+   if(!(own?url.pathname==="/"||KEEP.test(url.pathname)&&!url.pathname.startsWith("/api/")&&url.pathname!=="/sw.js":FONTS.includes(url.hostname))||await box.match(url.href))continue;
+   const r=await fetch(url.href,{cache:"force-cache"}).catch(()=>null);
+   if(good(r))await box.put(url.href,r).catch(()=>{});
+  }
+ })());
+});
 self.addEventListener("fetch",e=>{
  const req=e.request,url=new URL(req.url);
  if(req.method!=="GET"||req.headers.has("range"))return;

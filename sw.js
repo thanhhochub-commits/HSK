@@ -1,0 +1,32 @@
+/* HSK HeZi offline copy. Files whose address carries a content hash (?h=…) never change, so the stored copy is used at once.
+   Pages come from the network first and fall back to the stored copy when the connection is slow or gone. */
+const BOX="hz-1",KEEP=/\.(?:js|mjs|css|webp|png|jpe?g|svg|ico|woff2|json|txt)$/,FONTS=["fonts.googleapis.com","fonts.gstatic.com"],WAIT=4000;
+self.addEventListener("install",()=>self.skipWaiting());
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(all=>Promise.all(all.filter(k=>k!==BOX).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+const good=r=>r&&(r.ok&&r.status===200||r.type==="opaque");
+async function store(req,res){
+ const box=await caches.open(BOX),url=new URL(req.url);
+ if(url.searchParams.has("h"))for(const old of await box.keys(req,{ignoreSearch:true}))if(old.url!==req.url)await box.delete(old);
+ await box.put(req,res);
+}
+async function page(e){
+ const req=e.request,key=new URL(req.url);key.search="";key.hash="";
+ const net=fetch(req).then(r=>{if(good(r)&&!r.redirected){const copy=r.clone();e.waitUntil(caches.open(BOX).then(b=>b.put(key.href,copy)));}return r;});
+ const kept=await caches.match(key.href);if(!kept)return net;net.catch(()=>{});
+ return Promise.race([net,new Promise(ok=>setTimeout(ok,WAIT,kept))]).catch(()=>kept);
+}
+async function asset(e,fixed){
+ const kept=await caches.match(e.request);if(kept&&fixed)return kept;
+ const net=fetch(e.request).then(r=>{if(good(r)){const copy=r.clone();e.waitUntil(store(e.request,copy).catch(()=>{}));}return r;});
+ if(!kept)return net;
+ e.waitUntil(net.catch(()=>{}));return kept;
+}
+self.addEventListener("fetch",e=>{
+ const req=e.request,url=new URL(req.url);
+ if(req.method!=="GET"||req.headers.has("range"))return;
+ if(url.origin===location.origin){
+  if(req.mode==="navigate"){if(url.pathname==="/"||url.pathname.endsWith(".html"))e.respondWith(page(e));return;}
+  if(url.pathname.startsWith("/api/")||url.pathname==="/sw.js"||!KEEP.test(url.pathname))return;
+  e.respondWith(asset(e,url.searchParams.has("h")));
+ }else if(FONTS.includes(url.hostname))e.respondWith(asset(e,url.hostname==="fonts.gstatic.com"));
+});

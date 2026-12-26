@@ -14,7 +14,9 @@ function program(gl,v,f){
  var p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(function(x){var s=gl.createShader(x[0]);gl.shaderSource(s,x[1]);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);});
  gl.linkProgram(p);return p;
 }
-function image(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src=src;});}
+function image(src){ // decoded away from the main thread, so the page does not stutter when a painting arrives
+ var i=new Image();i.src=src;return i.decode().then(function(){return window.createImageBitmap?createImageBitmap(i,{premultiplyAlpha:"premultiply"}).catch(function(){return i;}):i;});
+}
 function texture(gl,img,mip){
  var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
@@ -159,8 +161,8 @@ var BG="precision highp float;uniform sampler2D s,m;uniform float t,z,g;uniform 
 +"p+=k.r*vec2(sin(u.y*330.+t*1.9)*.0016+sin(u.y*150.-t*1.1)*.0013,sin(u.x*70.+u.y*120.+t*1.5)*.0016);"
 +"c=texture2D(s,p).rgb;"
 +"if(k.g>.02){float a=fract(t*.42),b=fract(a+.5);vec3 x=texture2D(s,p-vec2(0,.05*(a-.5)*k.g)).rgb,y=texture2D(s,p-vec2(0,.05*(b-.5)*k.g)).rgb;vec3 w=mix(y,x,1.-abs(2.*a-1.));float l=n(vec2(u.x*260.,u.y*26.-t*3.4));w+=smoothstep(.45,.95,l)*.30-smoothstep(.55,.1,l)*.10;c=mix(c,clamp(w,0.,1.),smoothstep(.02,.5,k.g));}"
-+"float sp=n(vec2(u.x*150.+sin(t*.6)*2.,u.y*420.+t*1.2))*n(vec2(u.x*60.-t*.9,u.y*230.));c=mix(c,vec3(1.,.985,.94),k.r*smoothstep(.34,.62,sp)*.85);"
-+"float fog=smoothstep(.50,.74,u.y)*(1.-smoothstep(.80,.97,u.y))+.35*smoothstep(.30,.42,u.y)*(1.-smoothstep(.45,.6,u.y));c=mix(c,vec3(1.),fog*smoothstep(.42,.80,cloud(vec2(u.x*5.-t*.045,u.y*7.+t*.012)))*.62);"
++"if(k.r>.002){float sp=n(vec2(u.x*150.+sin(t*.6)*2.,u.y*420.+t*1.2))*n(vec2(u.x*60.-t*.9,u.y*230.));c=mix(c,vec3(1.,.985,.94),k.r*smoothstep(.34,.62,sp)*.85);}"
++"float fog=smoothstep(.50,.74,u.y)*(1.-smoothstep(.80,.97,u.y))+.35*smoothstep(.30,.42,u.y)*(1.-smoothstep(.45,.6,u.y));if(fog>.002)c=mix(c,vec3(1.),fog*smoothstep(.42,.80,cloud(vec2(u.x*5.-t*.045,u.y*7.+t*.012)))*.62);"
 +"}else if(q==1){float e=1.-u.y,a=u.y<.5?.773-1.33*(.5-u.y)*(.5-u.y):.773-.12*(u.y-.5),d=smoothstep(.03,.30,abs(u.x-a));"
 +"vec2 o=vec2(e*e*(6.5*g*sin(t*.9)+2.*sin(t*1.9+e*2.5)+3.*(g-.5))+d*(.4+.6*g)*(2.*sin(t*2.3+9.*u.x+30.*u.y)+1.2*sin(t*3.7+17.*u.x-40.*u.y)),d*(.4+.6*g)*(2.4*sin(t*1.9+8.*u.x+26.*u.y)+sin(t*4.1+15.*u.x+44.*u.y)));"
 +"c=texture2D(s,p-o/vec2(120.,570.)).rgb;"
@@ -323,52 +325,87 @@ function sparrow(B,q,i,t,ox,oy,z){
 }
 
 /* ---------- stages: one canvas each for the home painting and the sidebar; they survive every screen change ---------- */
-var stages=[],still=window.matchMedia("(prefers-reduced-motion: reduce)"),clock=0,last=0,loop=0,scaleDown=1,slow=0;
-function Stage(host,cls,files,paint){
+/* The painted background (water, mist, leaves) costs by far the most and moves slowly. It is painted at full size into a spare
+   texture, one strip per frame, and shown when complete; the birds are drawn over it on every frame. A slow device gets
+   more, thinner strips, never fewer pixels. */
+var stages=[],still=window.matchMedia("(prefers-reduced-motion: reduce)"),clock=0,last=0,loop=0,strips=2,beat=1/30,slow=0;
+var CV="attribute vec2 p;varying vec2 u;void main(){u=p;gl_Position=vec4(p*2.-1.,0.,1.);}",CF="precision mediump float;uniform sampler2D s;varying vec2 u;void main(){gl_FragColor=texture2D(s,u);}";
+function Backdrop(gl){
+ var pr=program(gl,CV,CF),buf=gl.createBuffer(),a=gl.getAttribLocation(pr,"p"),pair=[0,1].map(function(){return {tex:gl.createTexture(),fb:gl.createFramebuffer()};}),W=0,H=0,t0=-1,done=1,of=1;
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,0,1,1,0,1,1]),gl.STATIC_DRAW);
+ function size(w,h){
+  pair.forEach(function(x){
+   gl.bindTexture(gl.TEXTURE_2D,x.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+   [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]);});
+   gl.bindFramebuffer(gl.FRAMEBUFFER,x.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,x.tex,0);
+  });W=w;H=h;
+ }
+ this.draw=function(w,h,t,paint){
+  var fresh=w!==W||h!==H;gl.activeTexture(gl.TEXTURE0);gl.viewport(0,0,w,h);if(fresh)size(w,h);
+  if(fresh||done>=of&&(t-t0>=.030||t<t0)){t0=t;done=0;of=fresh?1:strips;}
+  if(done<of){
+   var y=Math.round(h*done/of),y2=Math.round(h*(done+1)/of);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,pair[1].fb);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,y,w,y2-y);
+   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+   var ok=paint(t0)!==false;gl.disable(gl.SCISSOR_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+   if(!ok){W=0;return false;}
+   if(++done===of)pair.reverse();
+  }
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.BLEND);gl.useProgram(pr);gl.bindTexture(gl.TEXTURE_2D,pair[0].tex);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.BLEND);
+  return true;
+ };
+}
+function noSong(){document.documentElement.classList.remove("hz-gl");} // the still paintings take over
+function Stage(host,cls,files,measure,back,birds){
  var cv=document.createElement("canvas");cv.className="hz-song "+cls;cv.setAttribute("aria-hidden","true");
- var me={canvas:cv,ok:false,seen:true,host:host},gl,B,Pn,T={};
+ var me={canvas:cv,ok:false,seen:true,host:host,box:null},gl,B,Pn,Bd,T={},eye=null,rule=new ResizeObserver(function(){me.measure();if(me.box)run();});
+ // sizes are read only when the layout changed, never in the middle of a frame
+ me.measure=function(){var w=cv.clientWidth,h=cv.clientHeight;me.box=cv.isConnected&&w>=40&&h>=40?measure(w,h,cv.parentNode):null;};
  me.start=function(){
   if(me.begun)return;me.begun=true;
-  gl=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl)return;
-  cv.addEventListener("webglcontextlost",function(){me.ok=false;me.mark(false);});
+  gl=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl){noSong();return;}
+  cv.addEventListener("webglcontextlost",function(){me.ok=false;me.mark(false);noSong();});
   me.load=function(names){return Promise.all(names.filter(function(n){return !T[n];}).map(function(n){return image(n).then(function(i){T[n]=texture(gl,i,true);});}));};
-  B=new Batch(gl);Pn=new Painter(gl);me.load(files()).then(function(){me.ok=true;me.attach();run();}).catch(function(e){console.warn("song",e);});
+  B=new Batch(gl);Pn=new Painter(gl);Bd=new Backdrop(gl);me.load(files()).then(function(){me.ok=true;me.attach();run();}).catch(function(e){console.warn("song",e);noSong();});
  };
  me.mark=function(on){var h=document.querySelector(host);if(h)h.classList.toggle("is-song",on);};
  me.attach=function(){
   var h=document.querySelector(host);if(!h)return;me.start();if(!me.ok)return;
-  if(cv.parentNode!==h){h.appendChild(cv);if(me.eye)me.eye.disconnect();me.eye=new IntersectionObserver(function(e){me.seen=e[e.length-1].isIntersecting;if(me.seen)run();});me.eye.observe(cv);}
-  if(!h.classList.contains("is-song")){h.classList.add("is-song");me.draw(clock);}
+  if(cv.parentNode!==h){
+   h.appendChild(cv);if(eye)eye.disconnect();eye=new IntersectionObserver(function(e){me.seen=e[e.length-1].isIntersecting;if(me.seen)run();});eye.observe(cv);
+   rule.disconnect();rule.observe(cv);var nav=h.querySelector(".nav");if(nav)rule.observe(nav);
+  }
+  if(!h.classList.contains("is-song")){h.classList.add("is-song");me.measure();me.draw(clock);}
  };
  me.draw=function(t){
-  var w=cv.clientWidth,h=cv.clientHeight;if(!me.ok||!cv.isConnected||w<40||h<40)return;
-  var r=Math.min(window.devicePixelRatio||1,2)*scaleDown,W=Math.round(w*r),H=Math.round(h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);paint(B,Pn,T,w,h,t,me);
+  if(!me.ok||!me.box)return;
+  var o=me.box,r=Math.min(window.devicePixelRatio||1,2),W=Math.round(o.w*r),H=Math.round(o.h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  if(Bd.draw(W,H,t,function(when){return back(Pn,T,o,when,me);}))birds(B,T,o,t);
  };
  stages.push(me);return me;
 }
 function phone(){return window.innerWidth<=760;}
-Stage(".duck-home .duck-hero","hz-song-hero",function(){var S=phone()?TALLP:WIDE;return [S.img,S.mask,"hz-hac-manh.webp"];},function(B,Pn,T,w,h,t,me){
- var S=phone()?TALLP:WIDE;if(!T[S.img]||!T[S.mask]){me.load([S.img,S.mask]);return;}
- var z=h/S.h,aw=S.w*z,ox=w-aw,mid=!phone()&&window.innerWidth<=1240;
- Pn.draw(T[S.img],T[S.mask],0,ox,0,aw,h,w,h,t,0,mid?[.2,.6]:null);
- landscape(B,S,t,ox,z);B.flush(T["hz-hac-manh.webp"],w,h);
-});
-Stage(".app-shell .sidebar","hz-song-side",function(){return ["hz-truc-dong.webp","hz-nui-mo.webp","hz-se.webp"];},function(B,Pn,T,w,H,t,me){
- var h=H,nav=me.canvas.parentNode.querySelector(".nav"),nh=nav?nav.offsetHeight:h;h=nav?nav.offsetTop+nh:h;
- var bh=Math.min(nh*.91,570),bw=bh*223/1058,ox=w-bw,oy=h-bh,g=gust(t);
- Pn.draw(T["hz-nui-mo.webp"],null,2,0,h-188*235/405,188,188*235/405,w,H,t,0);
- Pn.draw(T["hz-truc-dong.webp"],null,1,ox,oy,bw,bh,w,H,t,g);
- BIRDS.forEach(function(q,i){sparrow(B,q,i,t,ox,oy,bh/1058);});B.flush(T["hz-se.webp"],w,H);
-});
+Stage(".duck-home .duck-hero","hz-song-hero",function(){var S=phone()?TALLP:WIDE;return [S.img,S.mask,"hz-hac-manh.webp"];},function(w,h){
+ var S=phone()?TALLP:WIDE,z=h/S.h,aw=S.w*z;return {w:w,h:h,S:S,z:z,aw:aw,ox:w-aw,fade:!phone()&&window.innerWidth<=1240?[.2,.6]:null};
+},function(Pn,T,o,t,me){
+ if(!T[o.S.img]||!T[o.S.mask]){me.load([o.S.img,o.S.mask]);return false;}
+ Pn.draw(T[o.S.img],T[o.S.mask],0,o.ox,0,o.aw,o.h,o.w,o.h,t,0,o.fade);
+},function(B,T,o,t){landscape(B,o.S,t,o.ox,o.z);B.flush(T["hz-hac-manh.webp"],o.w,o.h);});
+Stage(".app-shell .sidebar","hz-song-side",function(){return ["hz-truc-dong.webp","hz-nui-mo.webp","hz-se.webp"];},function(w,H,host){
+ var nav=host.querySelector(".nav"),nh=nav?nav.offsetHeight:H,h=nav?nav.offsetTop+nh:H,bh=Math.min(nh*.91,570),bw=bh*223/1058;return {w:w,h:H,foot:h,bh:bh,bw:bw,ox:w-bw,oy:h-bh};
+},function(Pn,T,o,t){
+ Pn.draw(T["hz-nui-mo.webp"],null,2,0,o.foot-188*235/405,188,188*235/405,o.w,o.h,t,0);
+ Pn.draw(T["hz-truc-dong.webp"],null,1,o.ox,o.oy,o.bw,o.bh,o.w,o.h,t,gust(t));
+},function(B,T,o,t){BIRDS.forEach(function(q,i){sparrow(B,q,i,t,o.ox,o.oy,o.bh/1058);});B.flush(T["hz-se.webp"],o.w,o.h);});
 function frame(now){
  loop=0;if(still.matches)return;
- var live=stages.filter(function(s){return s.ok&&s.seen&&s.canvas.isConnected&&s.canvas.clientWidth>0;});if(!live.length){last=0;return;}
+ var live=stages.filter(function(s){return s.ok&&s.seen&&s.box&&s.canvas.isConnected;});if(!live.length){last=0;return;}
  var dt=last?(now-last)/1000:0;last=now;clock+=Math.min(dt,.05); // a pause or a busy moment never makes the birds jump
- slow=dt>.026?slow+1:Math.max(0,slow-.5);if(slow>50&&scaleDown>.6){scaleDown-=.2;slow=0;}
+ if(dt>.004)beat=Math.max(1/75,Math.min(beat,dt)); // the screen's own rhythm: 60 or 120 a second, 30 in power saving
+ slow=dt>beat*1.6?slow+1:Math.max(0,slow-.5);if(slow>20&&strips<8){strips*=2;slow=0;}
  live.forEach(function(s){s.draw(clock);});loop=requestAnimationFrame(frame);
 }
 function run(){if(!loop)loop=requestAnimationFrame(frame);}
 function look(){stages.forEach(function(s){s.attach();});run();}
-if(!still.matches){new MutationObserver(look).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});window.addEventListener("resize",run,{passive:true});look();}
+if(!still.matches){new MutationObserver(look).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});window.addEventListener("resize",function(){stages.forEach(function(s){s.measure();});run();},{passive:true});look();}
 })();

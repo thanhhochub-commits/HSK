@@ -10,7 +10,7 @@ titles.games=()=>({duel:["Song Hạc Tranh Tài","Hai hạc giao chiến. Trả 
 const back=()=>'<div class="hp-tools hp-back">'+link("← Tất cả game","games","secondary sm")+'</div>';
 pages.games=()=>{const k=play();if(k){(S().tried||(S().tried={}))[k]=1;}return ({duel:duelPage,kite:kitePage,tone:tonePage,match:()=>back()+HP.A.matchBody()}[k]||hub)();};
 
-const cranes=()=>'<div class="hp-field" aria-hidden="true"><i class="hp-mark"></i><div class="hp-pull"><img src="hz-chien-trai.webp" width="600" height="721" alt=""><i class="hp-spark"></i><img src="hz-chien-phai.webp" width="600" height="684" alt=""></div></div>',versus=()=>'<div class="hp-versus" aria-hidden="true"><img src="hz-chien-trai.webp" width="600" height="721" alt=""><img src="hz-chien-phai.webp" width="600" height="684" alt=""></div>';
+const cranes=()=>'<div class="hp-field" aria-hidden="true"><i class="hp-mark"></i><div class="hp-pull"><img src="hz-chien-trai.webp" width="600" height="721" alt=""><i class="hp-spark"></i><img src="hz-chien-phai.webp" width="600" height="684" alt=""></div></div>',versus=()=>'<div class="hp-versus" aria-hidden="true"><img loading="lazy" decoding="async" src="hz-chien-trai.webp" width="600" height="721" alt=""><img loading="lazy" decoding="async" src="hz-chien-phai.webp" width="600" height="684" alt=""></div>';
 const CRANE='<img src="hz-hac-bay.webp" width="420" height="318" alt=""><i class="hp-cord"></i>';
 function hub(){
  const best=S().best,card=(h,t,d,to,extra)=>'<button type="button" class="ink-card" data-action="nav" data-to="'+to+'" data-h="'+h+'"><b '+lang+' aria-hidden="true">'+h+'</b><strong>'+t+'</strong><small>'+d+'</small><em>'+extra+'</em></button>',mist=S().mist.filter(x=>x.t!=="exam").length;

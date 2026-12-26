@@ -272,6 +272,7 @@ function studyLessonPage(){
 // the original authored interactive lessons and practice features.
 var HSK_IMPORTED_WORDS=[];
 (function hskImportSevenLists(){
+ function fixedMeaning(x){var m=window.HSK_GIAO_AN_MEANINGS?.[x.level],h=x.h.replace(/\s+/g,"");return m&&(m[h+"/"+x.p]||m[h]);}
  var data=window.HSK_VOCAB_IMPORTED||[],repaired=window.HSK_VOCAB_CORRECTIONS||[];
  var map=new Map(),risky=new Set(["2:72","2:74","2:100","2:130"]);
  for(var item of data){map.set(item.level+":"+item.n,Object.assign({},item));}
@@ -284,7 +285,7 @@ var HSK_IMPORTED_WORDS=[];
  var labels={1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4",5:"HSK 5",6:"HSK 6",79:"HSK 7–9"};
  for(var item of ordered){
    var record={
-     id:W.length,h:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:window.HSK_GIAO_AN_MEANINGS?.[item.level]?.[item.h.replace(/\s+/g,"")]||item.v,level:item.level,
+     id:W.length,h:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:fixedMeaning(item)||item.v,level:item.level,
      group:labels[item.level]||"HSK",kind:item.kind||"",n:item.n,
      topic:"Từ vựng theo cấp",ex:"",fromPDF:true,free:item.n<=15,
      source:"HSK HeZi",
@@ -548,7 +549,7 @@ function duckTopicFor(w,conflict){
  return "phrase";
 }
 var duckVocabularyModel=(function(){
- var byKey=new Map(),byHanzi=new Map(),aliases=new Map(),groups=new Map(),elsewhere=new Set(),matched=0,duplicate=0;
+ var byKey=new Map(),byHanzi=new Map(),aliases=new Map(),groups=new Map(),elsewhere=new Set(),inLists=new Map(),matched=0,duplicate=0;
  function register(w){var k=duckLexKey(w);if(!aliases.has(k))aliases.set(k,[]);if(!aliases.get(k).includes(w.id))aliases.get(k).push(w.id);return k;}
  var taught=new Set(DUCK_LINKED_LESSONS.flatMap(l=>l.words.map(w=>duckLexKey(w).replace(/^\d+\|/,""))));
  duckReplacedWords.forEach(register);
@@ -559,8 +560,10 @@ var duckVocabularyModel=(function(){
   if(byKey.has(k)){if(byKey.get(k).bookId)matched++;else duplicate++;continue;}
   if(taught.has(k.replace(/^\d+\|/,""))){byKey.set(k,w);elsewhere.add(k);continue;} // taught in the main lessons of another level: listed here, no extra lesson
   var conflict=byHanzi.get(w.level+"|"+String(w.h).normalize("NFC").replace(/\s+/g,""));
+  var home=inLists.get(k.replace(/^\d+\|/,""));
+  if(home&&home!==k){aliases.get(home).push(...aliases.get(k));aliases.set(k,aliases.get(home));elsewhere.add(k);continue;} // an old lesson word that the list of another level already holds
   if(conflict&&duckSameReading(conflict,w)){var same=duckLexKey(conflict);aliases.get(k).push(...aliases.get(same));aliases.set(same,aliases.get(k));elsewhere.add(k);matched++;continue;}
-  byKey.set(k,w);
+  byKey.set(k,w);if(!w.bookId&&w.id<1e8)inLists.set(k.replace(/^\d+\|/,""),k);
   var topic=duckTopicFor(w,conflict),g=w.level+"|"+topic;
   if(!groups.has(g))groups.set(g,{level:w.level,topic,words:[]});
   groups.get(g).words.push(w);

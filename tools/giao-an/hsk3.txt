@@ -1,0 +1,801 @@
+# 3-1
+w 周末 打算 啊 跟 | 一直 游戏 作业 着急 复习 | 南方 北方 | 面包 带 地图 搬
+? Cuối tuần này bạn có dự định gì? Bạn thích lên kế hoạch trước hay để đến đâu tính đến đó?
+@ Cuối tuần làm gì
+王安：周末你有什么打算？ = Cuối tuần bạn có dự định gì?
+李月：我早就想好了，我要跟王方一起去看电影。你呢？ = Mình nghĩ xong từ lâu rồi, mình đi xem phim với Vương Phương. Còn bạn?
+王安：我还没想好呢，可能在家休息吧。 = Mình vẫn chưa nghĩ ra, chắc ở nhà nghỉ thôi.
+李月：天气这么好，在家多没意思啊！跟我们一起去吧。 = Trời đẹp thế này, ở nhà chán lắm! Đi cùng bọn mình đi.
+王安：好啊，看完电影我请你们吃饭。 = Được đấy, xem phim xong mình mời các bạn ăn cơm.
+@ Mai thi rồi mà vẫn chơi game
+妈妈：小雨，你怎么一直在玩儿电脑游戏？作业写完了吗？ = Tiểu Vũ, sao con cứ chơi game máy tính suốt thế? Làm bài tập xong chưa?
+小雨：都写完了，一个字都没少。 = Xong hết rồi ạ, không thiếu một chữ nào.
+妈妈：明天不是有数学{shùxué}考试吗？你怎么一点儿也不着急？ = Mai chẳng phải thi toán à? Sao con chẳng sốt ruột chút nào?
+小雨：我早就复习好了，您别着急。 = Con ôn xong từ lâu rồi, mẹ đừng lo.
+妈妈：那也不能一直玩儿啊，早点儿休息吧。 = Thế cũng không được chơi mãi, đi nghỉ sớm đi.
+@ Miền Nam hay miền Bắc
+大明：下个月我想去旅游，你能跟我一起去吗？ = Tháng sau mình muốn đi du lịch, bạn đi cùng mình được không?
+陈明：可以啊，你想好去哪儿了吗？ = Được chứ, bạn nghĩ ra đi đâu chưa?
+大明：南方怎么样？这个月北方太冷了。 = Miền Nam thì sao? Tháng này miền Bắc lạnh quá.
+陈明：好，南方的水果也好吃。这几天我没事，我们早点儿买票吧。 = Được, hoa quả miền Nam cũng ngon. Mấy hôm nay mình rảnh, mình mua vé sớm đi.
+@ Chuẩn bị hành lý
+妈妈：明天就要走了，水果、面包、茶都准备好了吗？ = Mai đi rồi, hoa quả, bánh mì, trà chuẩn bị xong hết chưa?
+爸爸：都准备好了，在包里呢。 = Xong hết rồi, ở trong túi đấy.
+妈妈：手机和地图呢？别忘了带。 = Điện thoại và bản đồ đâu? Đừng quên mang nhé.
+爸爸：手机里有地图，不用带地图了。衣服也一件都没少。 = Trong điện thoại có bản đồ, không cần mang bản đồ giấy. Quần áo cũng không thiếu chiếc nào.
+妈妈：那我们把东西搬到车上去吧。 = Vậy mình chuyển đồ lên xe thôi.
+T 小雨还没复习好考试。 = S | 我早就复习好了.
+T 大明想去南方旅游。 = Đ | 南方怎么样？这个月北方太冷了.
+R Cuối tuần Lý Nguyệt làm gì? = *跟王方去看电影 / 在家休息 / 去南方旅游 | 我要跟王方一起去看电影.
+R Vì sao bố không mang bản đồ? = *手机里有地图 / 地图太贵了 / 他忘了 | 手机里有地图，不用带地图了.
+D 周末你有什么打算？ = 我还没想好呢。 | 想好: nghĩ kỹ, quyết định xong; phủ định dùng 没.
+D 你怎么一点儿也不着急？ = 因为我早就准备好了。 | 一点儿也不…: chẳng … chút nào.
+C 他一个汉字[都/就/再]不会写。 = Anh ấy không biết viết chữ Hán nào. | 一 + lượng từ + danh từ + 也/都 + 不/没.
+C 我[跟]姐姐一起去买衣服。 = Tôi đi mua quần áo cùng chị gái. | 跟…一起: cùng với ai.
+C 明天有考试，今天晚上我要[复习]。 = Mai thi, tối nay tôi phải ôn bài. | 复习: ôn tập.
+C 别[着急]，时间还早呢。 = Đừng sốt ruột, còn sớm mà. | 着急: sốt ruột, lo.
+C 去旅游的时候要[带]手机。 = Khi đi du lịch phải mang điện thoại. | 带: mang theo người.
+C 我们下个月要[搬]家了。 = Tháng sau chúng tôi chuyển nhà. | 搬家: chuyển nhà.
+C 从早上到晚上，他[一直]在看书。 = Từ sáng đến tối anh ấy đọc sách suốt. | 一直: suốt, không ngừng.
+O 我 / 一点儿 / 也 / 不 / 累 = Tôi chẳng mệt chút nào. | 一点儿 + 也 + 不 + tính từ.
+O 你 / 想好 / 吃 / 什么 / 了 / 吗 = Bạn nghĩ ra ăn gì chưa? | 好 đứng ngay sau động từ 想.
+# 3-2
+w 腿 疼 脚 | 树 容易 难 | 太太 秘书 经理 办公室 辆 楼 | 拿 把 伞 | 胖 其实 瘦
+? Sau một ngày làm việc hoặc học tập mệt mỏi, việc đầu tiên bạn làm khi về đến nhà là gì?
+@ Leo xuống dễ hơn leo lên
+李文：休息一下吧，我的腿和脚都疼。 = Nghỉ một chút đi, chân tôi đau hết cả rồi.
+王老师：好，那边有一棵大树，我们过去坐坐。 = Được, đằng kia có cây to, mình qua đó ngồi một lát.
+李文：我们快到上边了吧？上来真难！ = Mình sắp lên đến nơi chưa? Leo lên khó thật!
+王老师：别着急，一会儿下去就容易了。 = Đừng sốt ruột, lát nữa đi xuống sẽ dễ thôi.
+李文：下去的时候我的脚一定更疼！ = Lúc đi xuống chắc chân tôi còn đau hơn!
+@ Gọi đến văn phòng
+张太太：喂，您好，请问张经理在吗？ = A lô, xin hỏi giám đốc Trương có ở đó không ạ?
+秘书：张经理不在办公室，他出去了。 = Giám đốc Trương không ở văn phòng, anh ấy ra ngoài rồi ạ.
+张太太：我是他太太。他什么时候回来？ = Tôi là vợ anh ấy. Bao giờ anh ấy về?
+秘书：他下了班就回家。您看，楼下那辆车就是他的，他很快会上来拿东西。 = Tan làm là anh ấy về nhà ạ. Dưới lầu kia là xe anh ấy, lát nữa anh ấy sẽ lên lấy đồ.
+张太太：好，他回来了请让他给我打个电话。 = Được, anh ấy về thì nhờ em bảo gọi điện cho tôi.
+@ Trời sắp mưa
+李月：天阴了，你带伞了没有？ = Trời âm u rồi, bạn mang ô chưa?
+陈明：没有。没关系，雨不大，我跑回去就行。 = Chưa. Không sao, mưa không to, mình chạy về là được.
+李月：你等一下，我上楼去给你拿一把。 = Bạn đợi chút, mình lên lầu lấy cho bạn một chiếc.
+陈明：谢谢！我到了家就给你打电话。 = Cảm ơn! Về đến nhà là mình gọi cho bạn.
+@ Ăn xong là ngủ
+小雨：姐姐，你看我是不是胖了？ = Chị ơi, chị xem có phải em béo lên không?
+李月：你每天吃了饭就睡觉，能不胖吗？ = Ngày nào em cũng ăn xong là ngủ, không béo sao được?
+小雨：其实我也想瘦一点儿，但是太难了。 = Thật ra em cũng muốn gầy đi một chút, nhưng khó quá.
+李月：不难。明天早上起了床就跟我去跑步吧。 = Không khó. Sáng mai dậy là đi chạy bộ với chị nhé.
+T 李文觉得上来很容易。 = S | 上来真难！
+T 秘书说张经理下了班就回家。 = Đ | 他下了班就回家.
+R Lý Nguyệt lên lầu làm gì? = *给陈明拿伞 / 打电话 / 找张经理 | 我上楼去给你拿一把 (伞).
+R Lý Nguyệt khuyên Tiểu Vũ làm gì? = *早上跟她去跑步 / 吃了饭就睡觉 / 少喝水 | 明天早上起了床就跟我去跑步吧.
+D 你什么时候给我打电话？ = 我到了公司就给你打。 | Việc một + 了 + 就 + việc hai.
+D 你怎么不高兴了？ = 你忘了我的生日，我能高兴吗？ | 能…吗: hỏi vặn, ý là "không thể".
+C 他下[了]课就去踢足球。 = Tan học là cậu ấy đi đá bóng ngay. | V1 + 了 + 就 + V2.
+C 我在楼上，你上[来/去/过]吧。 = Mình ở trên lầu, bạn lên đi. | Người nói ở trên nên hướng về mình là 来.
+C 他看着瘦，[其实]有八十公斤。 = Trông anh ấy gầy, thật ra nặng tám mươi cân. | 其实: thật ra.
+C 外面下雨了，拿[把/辆/件]伞吧。 = Ngoài trời mưa rồi, cầm chiếc ô đi. | Lượng từ của 伞 là 把.
+C 今天的作业很[容易]，我十分钟就写完了。 = Bài tập hôm nay dễ, mình làm mười phút là xong. | Mười phút là xong nên là 容易.
+C 我走了一天，腿和[脚]都很疼。 = Tôi đi bộ cả ngày, chân đau hết cả. | 腿: cẳng chân; 脚: bàn chân.
+C 张经理的[办公室]在三楼。 = Văn phòng giám đốc Trương ở tầng ba. | Nơi làm việc: 办公室.
+O 我 / 吃了饭 / 就 / 去 / 找你 = Mình ăn cơm xong là đi tìm bạn ngay. | 了 đứng ngay sau động từ thứ nhất.
+O 他 / 回 / 家 / 去 / 了 = Anh ấy về nhà rồi. | Tân ngữ nơi chốn đứng giữa động từ và 来/去.
+# 3-3
+w 还是 爬山 小心 | 条 裤子 记得 衬衫 元 | 新鲜 甜 只 放 | 饮料 或者 舒服 花 绿
+? Khi mời bạn đến nhà chơi, bạn chuẩn bị đồ uống gì? Bạn trang trí bàn ăn ra sao?
+@ Leo núi hay xem phim
+李月：明天是周末，我们去爬山还是去看电影？ = Mai là cuối tuần, mình đi leo núi hay đi xem phim?
+陈明：爬山吧，在外面运动运动，身体舒服。 = Leo núi đi, ra ngoài vận động cho người khoan khoái.
+李月：明天天气好吗？会不会下雨？ = Mai thời tiết đẹp không? Có mưa không nhỉ?
+陈明：不会，明天是晴天。但是山路不好走，你要小心一点儿。 = Không đâu, mai trời nắng. Nhưng đường núi khó đi, bạn phải cẩn thận một chút.
+@ Mặc quần nào
+张先生：明天去朋友家，我穿这条黑裤子还是那条蓝{lán}裤子？ = Mai đến nhà bạn, anh mặc quần đen này hay quần xanh kia?
+李文：黑的吧。上面穿那件白衬衫，很好看。 = Quần đen đi. Trên mặc sơ mi trắng kia, đẹp lắm.
+张先生：哪件白衬衫？我不记得了。 = Sơ mi trắng nào? Anh không nhớ.
+李文：你怎么忘了？是我去年给你买的，四百元呢！ = Sao anh lại quên? Em mua cho anh năm ngoái, bốn trăm tệ đấy!
+@ Hoa quả tươi
+李文：桌子上放着什么？ = Trên bàn để gì thế?
+张先生：放着两个西瓜和几个苹果，是我刚去买的。 = Hai quả dưa hấu với mấy quả táo, anh vừa đi mua.
+李文：西瓜甜不甜？ = Dưa có ngọt không?
+张先生：很甜，也很新鲜，一公斤只{zhǐ}要两块钱。 = Ngọt lắm, tươi nữa, một cân chỉ hai tệ.
+李文：真便宜！晚上客人会喜欢的。 = Rẻ thật! Tối nay khách sẽ thích đấy.
+@ Phòng khách của Lý Văn
+- 今天晚上有几个朋友来李文家。 = Tối nay có mấy người bạn đến nhà Lý Văn.
++ 桌子上放着很多饮料，有茶，有牛奶，还有果汁{guǒzhī}。 = Trên bàn bày rất nhiều đồ uống, có trà, có sữa, có cả nước hoa quả.
++ 天冷的时候，喝杯热茶或者热牛奶，会很舒服。 = Khi trời lạnh, uống một cốc trà nóng hoặc sữa nóng sẽ rất dễ chịu.
+- 饮料旁边放着一些花，花是红的，下面是绿的，真漂亮。 = Bên cạnh đồ uống có mấy bông hoa, hoa đỏ lá xanh, đẹp thật.
++ 门开着，灯{dēng}也开着，李文在等朋友们。 = Cửa mở, đèn bật, Lý Văn đang đợi các bạn.
+T 明天李月和陈明去看电影。 = S | 爬山吧: họ chọn leo núi.
+T 李文家的桌子上放着饮料和花。 = Đ | 桌子上放着很多饮料，旁边放着一些花.
+R Chiếc sơ mi trắng của ông Trương là ai mua? = *李文 / 张先生自己{zìjǐ} / 客人 | 是我去年给你买的.
+R Dưa hấu hôm nay thế nào? = *又甜又新鲜 / 不甜 / 很贵 | 很甜，也很新鲜.
+D 你喝茶还是喝咖啡？ = 喝茶吧，咖啡我晚上不喝。 | 还是 dùng trong câu hỏi lựa chọn.
+D 我们星期几去爬山？ = 星期六或者星期天都可以。 | 或者 dùng trong câu trần thuật.
+C 你坐飞机去[还是/或者/还有]坐火车去？ = Bạn đi máy bay hay đi tàu? | Câu hỏi lựa chọn: 还是.
+C 周末我在家看书[或者/还是/和]听音乐{yīnyuè}。 = Cuối tuần tôi ở nhà đọc sách hoặc nghe nhạc. | Câu kể: 或者.
+C 桌子上[放着]一本书。 = Trên bàn để một quyển sách. | Nơi chốn + động từ + 着 + số lượng + danh từ.
+C 这[条/件/本]裤子有点儿长。 = Chiếc quần này hơi dài. | Lượng từ của 裤子 là 条.
+C 雪天路不好走，开车要[小心]。 = Trời tuyết đường khó đi, lái xe phải cẩn thận. | 小心: cẩn thận.
+C 你还[记得]我的电话号码{hàomǎ}吗？ = Bạn còn nhớ số điện thoại của mình không? | 记得: nhớ, trái với 忘.
+C 你吃了药，明天就[会]好的。 = Bạn uống thuốc rồi, mai sẽ khỏi thôi. | 会…的: phỏng đoán chắc chắn.
+O 椅子上 / 坐着 / 两个 / 小朋友 = Trên ghế có hai em nhỏ đang ngồi. | Nơi chốn đứng đầu, người đứng sau 着.
+O 你 / 想 / 吃 / 米饭 / 还是 / 面条 = Bạn muốn ăn cơm hay mì? | A 还是 B.
+# 3-4
+w 比赛 照片 年级 | 聪明 热情 努力 总是 回答 站 | 饿 超市 蛋糕 | 年轻 认真 客人
+? Một nhân viên phục vụ tốt cần có những điểm gì? Kể một lần bạn được phục vụ rất tốt.
+@ Tấm ảnh cuộc thi
+大明：这是我们去年踢足球比赛的照片。 = Đây là ảnh trận đá bóng năm ngoái của bọn mình.
+小雨：站在中间{zhōngjiān}的这个人是谁？他真高！ = Người đứng giữa này là ai? Cao thật!
+大明：他是三年级的学生，他踢得又快又好。 = Anh ấy là sinh viên năm ba, đá vừa nhanh vừa giỏi.
+小雨：你呢？你在哪儿？ = Còn anh? Anh ở đâu?
+大明：我在旁边坐着，那天我脚疼。 = Anh ngồi bên cạnh, hôm đó anh đau chân.
+@ Học sinh giỏi của lớp
+王老师：你们班的王安怎么样？ = Vương An lớp chị thế nào?
+李文：他又聪明又努力，上课总是站起来回答问题。 = Em ấy vừa thông minh vừa chăm, giờ học lúc nào cũng đứng lên trả lời câu hỏi.
+王老师：是啊，他对同学也很热情，总是笑着帮助别人{biéren}。 = Đúng vậy, với bạn bè em ấy cũng nhiệt tình, luôn vui vẻ giúp người khác.
+李文：我们都很喜欢他。 = Chúng tôi đều quý em ấy.
+@ Chiếc bánh kem
+李月：你饿不饿？桌子上有蛋糕，快来吃吧。 = Bạn đói không? Trên bàn có bánh kem, mau ra ăn đi.
+陈明：这个蛋糕真漂亮，是你做的吗？ = Bánh đẹp thật, bạn làm à?
+李月：不是，是我去超市买的。又新鲜又便宜。 = Không, mình mua ở siêu thị đấy. Vừa tươi vừa rẻ.
+陈明：太好吃了！我们坐着看电视，吃蛋糕，真舒服。 = Ngon quá! Mình vừa ngồi xem tivi vừa ăn bánh, sướng thật.
+@ Cô phục vụ ở quán gần nhà
+- 我家旁边有一个小饭馆，里面有一个服务员，姓王，很年轻。 = Cạnh nhà tôi có một quán ăn nhỏ, trong quán có một cô phục vụ họ Vương, còn rất trẻ.
++ 她工作又认真又热情，总是笑着跟客人说话。 = Cô ấy làm việc vừa chăm chú vừa niềm nở, lúc nào cũng cười nói với khách.
++ 客人问她什么，她都会笑着回答。 = Khách hỏi gì cô cũng tươi cười trả lời.
+- 所以那儿的客人越{yuè}来越多。 = Vì thế khách ở đó ngày càng đông.
++ 我也很喜欢去，因为那儿的菜又好吃又便宜。 = Tôi cũng rất thích đến, vì món ở đó vừa ngon vừa rẻ.
+T 那天大明也踢比赛了。 = S | 我在旁边坐着，那天我脚疼.
+T 蛋糕是李月在超市买的。 = Đ | 是我去超市买的.
+R Vì sao mọi người quý Vương An? = *他又努力又热情 / 他踢足球踢得好 / 他很年轻 | 他又聪明又努力…对同学也很热情.
+R Cô Vương ở quán ăn thường nói chuyện với khách thế nào? = *笑着说话 / 站着吃饭 / 不说话 | 总是笑着跟客人说话.
+D 你为什么喜欢这个饭馆？ = 那儿的菜又好吃又便宜。 | 又…又…: vừa… vừa….
+D 你饿了吗？ = 有点儿，我们去超市买个面包吧。 | Đói thì đi mua đồ ăn.
+C 她[笑]着回答老师的问题。 = Cô ấy cười trả lời câu hỏi của cô giáo. | V1 + 着 + V2: V1 là cách thức.
+C 那个孩子又[聪明]又可爱{kě'ài}。 = Đứa bé đó vừa thông minh vừa đáng yêu. | 又 + tính từ + 又 + tính từ.
+C 他[总是]第一个到教室。 = Lúc nào cậu ấy cũng đến lớp đầu tiên. | 总是: luôn luôn.
+C 他学习很[努力]，每天都看书到十点。 = Cậu ấy học rất chăm, ngày nào cũng đọc sách đến mười giờ. | 努力: chăm chỉ, cố gắng.
+C 我弟弟上小学三[年级]。 = Em trai tôi học lớp ba tiểu học. | 年级: khối lớp.
+C 我们班的足球[比赛]是星期五。 = Trận bóng đá của lớp tôi là thứ Sáu. | 比赛: trận đấu, cuộc thi.
+C 我没吃早饭，现在很[饿]。 = Tôi chưa ăn sáng, giờ đói lắm. | 饿: đói.
+O 他 / 喜欢 / 听着 / 音乐 / 写 / 作业 = Cậu ấy thích vừa nghe nhạc vừa làm bài tập. | V1 + 着 đứng trước V2.
+O 今天的 / 水果 / 又 / 大 / 又 / 甜 = Hoa quả hôm nay vừa to vừa ngọt. | Hai tính từ cùng chiều khen.
+# 3-5
+w 发烧 为 照顾 用 感冒 | 季节 当然 春天 草 夏天 | 裙子 最近 | 越
+? Dạo này bạn béo lên hay gầy đi? Bạn làm gì để giữ sức khỏe khi giao mùa?
+@ Bị cảm rồi
+李月：你怎么了？身体不舒服吗？ = Bạn sao thế? Người khó chịu à?
+陈明：我感冒了，还有点儿发烧。 = Mình bị cảm, còn hơi sốt nữa.
+李月：去医院了没有？吃药了吗？ = Đi bệnh viện chưa? Uống thuốc chưa?
+陈明：去过了，医生给了我一些药。不用担心{dānxīn}，我姐姐在照顾我。 = Đi rồi, bác sĩ cho mình ít thuốc. Không cần lo, chị gái đang chăm sóc mình.
+李月：那好，你好好儿休息，别为工作着急。 = Vậy tốt, bạn nghỉ ngơi cho khỏe, đừng sốt ruột vì công việc.
+@ Mùa nào đẹp nhất
+王安：一年有四个季节，你最喜欢哪个季节？ = Một năm có bốn mùa, bạn thích mùa nào nhất?
+小雨：当然是春天。春天来了，天气不冷了，草和树都绿了。 = Tất nhiên là mùa xuân. Xuân về, trời hết lạnh, cỏ cây đều xanh.
+王安：我喜欢夏天，夏天能吃西瓜，能去游泳。 = Mình thích mùa hè, mùa hè được ăn dưa hấu, được đi bơi.
+小雨：可是{kěshì}夏天越来越热了，我最怕{pà}热。 = Nhưng mùa hè ngày càng nóng, em sợ nóng nhất.
+@ Chiếc váy mặc không vừa
+李文：你看，这条裙子去年还能穿，今年就不能穿了。 = Anh xem, cái váy này năm ngoái còn mặc được, năm nay không mặc nổi nữa.
+张先生：是啊，你最近是不是胖了？ = Ừ, dạo này em béo lên phải không?
+李文：对，最近越来越胖了。我不能再吃甜的了。 = Vâng, dạo này càng ngày càng béo. Em không ăn đồ ngọt nữa đâu.
+张先生：没关系，胖一点儿也漂亮。 = Không sao, béo một chút vẫn đẹp.
+李文：谢谢，但是以后我每天晚上都不吃米饭了！ = Cảm ơn anh, nhưng từ giờ tối nào em cũng không ăn cơm nữa!
+@ Mùa hè đến rồi
+- 夏天到了，天气越来越热。 = Mùa hè đến rồi, trời ngày càng nóng.
++ 大家都不想吃米饭，只想吃西瓜，喝冷饮料。 = Ai cũng không muốn ăn cơm, chỉ muốn ăn dưa hấu, uống đồ lạnh.
++ 医生说，冷的东西吃多了，对身体不好。 = Bác sĩ nói ăn nhiều đồ lạnh không tốt cho sức khỏe.
+- 小雨昨天喝了三瓶{píng}冷水，今天就感冒了，还发烧。 = Hôm qua Tiểu Vũ uống ba chai nước lạnh, hôm nay bị cảm, lại còn sốt.
++ 妈妈给她请了假{jià}，在家照顾她。 = Mẹ xin nghỉ cho em, ở nhà chăm em.
+T 陈明感冒了，但是没发烧。 = S | 我感冒了，还有点儿发烧.
+T 小雨最喜欢春天。 = Đ | 当然是春天.
+R Vì sao Lý Văn không mặc được chiếc váy? = *她胖了 / 裙子太长了 / 天气冷了 | 最近越来越胖了.
+R Vì sao hôm nay Tiểu Vũ bị cảm? = *喝了很多冷水 / 穿得太少 / 去游泳了 | 昨天喝了三瓶冷水.
+D 你最近怎么越来越瘦了？ = 我每天都去跑步。 | 越来越 + tính từ: ngày càng.
+D 你怎么没来上课？ = 我感冒了，有点儿发烧。 | Nêu lý do nghỉ học.
+C 春天来[了]，天气不冷了。 = Xuân về rồi, trời hết lạnh rồi. | 了 cuối câu: tình hình thay đổi.
+C 妈妈病了，我要在家[照顾]她。 = Mẹ ốm, tôi phải ở nhà chăm mẹ. | 照顾: chăm sóc.
+C 你的汉语[越来越]好了。 = Tiếng Hán của bạn ngày càng giỏi. | 越来越 không đi với 很.
+C 她[最近]很忙，没时间跟我们见面{jiànmiàn}。 = Dạo này cô ấy bận, không có thời gian gặp bọn mình. | 最近: dạo này.
+C 我能[用]一下你的电脑吗？ = Mình dùng máy tính của bạn một chút được không? | 用: dùng.
+C 这么好的电影，我[当然]要去看。 = Phim hay thế này, tất nhiên mình phải đi xem. | 当然: đương nhiên.
+C 他[发烧]了，三十九度。 = Anh ấy sốt rồi, ba mươi chín độ. | 39 độ: 发烧.
+O 天气 / 越来越 / 热 / 了 = Trời ngày càng nóng. | 越来越 + tính từ + 了.
+O 我 / 现在 / 不 / 想 / 去 / 了 = Giờ tôi không muốn đi nữa. | 不…了: không… nữa, đã đổi ý.
+# 3-6
+w 眼镜 突然 离开 清楚 | 刚才 帮忙 特别 讲 明白 | 锻炼 音乐 公园 聊天儿 | 睡着{zháo} 更
+? Khi mất ngủ bạn thường làm gì? Cách nào hiệu quả nhất với bạn?
+@ Kính của tôi đâu
+张先生：我的眼镜呢？怎么突然找不到了？ = Kính của anh đâu nhỉ? Sao tự dưng không tìm thấy nữa?
+李文：你离开办公室的时候带了吗？ = Lúc rời văn phòng anh có mang không?
+张先生：带了，我记得很清楚。你帮我找找，没有眼镜我看不见。 = Có, anh nhớ rất rõ. Em tìm giúp anh với, không có kính anh không nhìn thấy gì.
+李文：我看见了，眼镜在你手里拿着呢！ = Em thấy rồi, kính anh đang cầm trên tay kìa!
+@ Bài tập khó
+小雨：哥哥，你现在有时间吗？我想请你帮忙。 = Anh ơi, giờ anh có rảnh không? Em muốn nhờ anh giúp.
+大明：什么事？你说吧。 = Việc gì? Em nói đi.
+小雨：刚才老师讲的题特别难，我没听明白。 = Bài thầy vừa giảng khó quá, em nghe không hiểu.
+大明：让我看看。这个题不难，你看得懂汉字，就做得对。 = Để anh xem. Bài này không khó, em đọc hiểu chữ Hán là làm đúng được.
+小雨：你再讲一次吧，我想听清楚。 = Anh giảng lại lần nữa đi, em muốn nghe cho rõ.
+@ Tìm Tiểu Vũ ở đâu
+李月：小雨呢？我刚才还看见她了。 = Tiểu Vũ đâu? Mình vừa thấy nó xong mà.
+陈明：她去公园锻炼了，听着音乐出去的。 = Nó ra công viên tập thể dục rồi, vừa nghe nhạc vừa đi.
+李月：外面下着雨呢，她怎么去公园？ = Ngoài trời đang mưa, sao nó lại ra công viên?
+陈明：没关系，她可能在公园旁边的咖啡馆跟朋友聊天儿呢。 = Không sao, chắc nó đang nói chuyện với bạn ở quán cà phê cạnh công viên.
+@ Đêm mất ngủ
+- 昨天晚上我喝了咖啡，十二点了还睡不着{zháo}。 = Tối qua tôi uống cà phê, mười hai giờ rồi vẫn không ngủ được.
++ 我起来看书，看了一会儿，更睡不着{zháo}了。 = Tôi dậy đọc sách, đọc một lúc lại càng không ngủ được.
++ 后来{hòulái}我听着音乐，慢慢地睡着{zháo}了。 = Sau đó tôi nghe nhạc rồi dần dần ngủ thiếp đi.
+- 今天早上，我差{chà}一点儿就迟到{chídào}了。 = Sáng nay suýt nữa thì tôi đi muộn.
++ 以后，晚上我再也不喝咖啡了。 = Từ giờ buổi tối tôi không bao giờ uống cà phê nữa.
+T 张先生的眼镜在办公室。 = S | 眼镜在你手里拿着呢.
+T 小雨没听懂老师讲的题。 = Đ | 我没听明白.
+R Vì sao "tôi" không ngủ được? = *喝了咖啡 / 听了音乐 / 工作太忙 | 昨天晚上我喝了咖啡.
+R Cuối cùng "tôi" ngủ được nhờ gì? = *听音乐 / 看书 / 喝牛奶 | 我听着音乐，慢慢地睡着了.
+D 你听得清楚吗？ = 听不清楚，你能再说一次吗？ | V + 得/不 + bổ ngữ: có thể / không thể.
+D 我的手机呢？ = 刚才我看见了，在桌子上。 | Danh từ + 呢: hỏi ở đâu.
+C 汉字太小了，我看[不]清楚。 = Chữ nhỏ quá, tôi nhìn không rõ. | Khả năng phủ định: V + 不 + bổ ngữ.
+C 我[刚/刚才/以前]到家，还没吃饭呢。 = Tôi vừa về đến nhà, chưa ăn cơm. | 刚 là phó từ, đứng sát trước động từ.
+C [刚才]谁给你打电话了？ = Lúc nãy ai gọi cho bạn thế? | 刚才 là danh từ chỉ thời gian, đứng đầu câu được.
+C 他每天早上去公园[锻炼]身体。 = Sáng nào ông ấy cũng ra công viên rèn luyện sức khỏe. | 锻炼身体: rèn luyện sức khỏe.
+C 天气很好，怎么[突然]下雨了？ = Trời đang đẹp sao tự dưng lại mưa? | 突然: đột nhiên.
+C 老师又[讲]了一次，我们都明白了。 = Thầy giảng lại lần nữa, chúng tôi hiểu hết rồi. | 讲: giảng, nói.
+C 今天比昨天[更]冷。 = Hôm nay còn lạnh hơn hôm qua. | 更: càng, còn … hơn.
+O 这么多 / 菜， / 我们 / 吃 / 不 / 完 = Nhiều món thế này, chúng ta ăn không hết. | V + 不 + 完.
+O 他 / 刚 / 离开 / 办公室 = Anh ấy vừa rời văn phòng. | 刚 + động từ.
+# 3-7
+w 同事 以前 银行 | 久 感兴趣 | 结婚 欢迎 | 迟到 半 接 刻 差
+? Người bạn thân nhất của bạn, hai người quen nhau bao lâu rồi? Quen nhau như thế nào?
+@ Đồng nghiệp mới
+李月：你现在在哪儿工作？ = Giờ bạn làm ở đâu?
+王方：在银行。我在那儿工作了三年了。 = Ở ngân hàng. Mình làm ở đó ba năm rồi.
+李月：我也有一个同事，以前在银行工作过。 = Mình cũng có một đồng nghiệp trước đây từng làm ngân hàng.
+王方：他叫什么名字？可能我认识他。 = Anh ấy tên gì? Có khi mình quen đấy.
+李月：他叫谢文，在银行工作了五年。 = Anh ấy tên Tạ Văn, làm ngân hàng năm năm.
+@ Đợi bao lâu rồi
+陈明：对不起，我来晚了，你等了多久了？ = Xin lỗi, mình đến muộn, bạn đợi bao lâu rồi?
+李月：没关系，我也刚到，看了一会儿书。 = Không sao, mình cũng vừa đến, đọc sách một lát.
+陈明：你看的是什么书？ = Bạn đọc sách gì thế?
+李月：是讲音乐的。我最近对音乐很感兴趣。 = Sách về âm nhạc. Dạo này mình rất có hứng thú với âm nhạc.
+陈明：是吗？我听音乐听了十多年了，以后我们可以一起聊聊。 = Thế à? Mình nghe nhạc hơn mười năm rồi, sau này mình có thể cùng nói chuyện.
+@ Sắp cưới
+谢文：小方，我下个月就要结婚了，欢迎你来！ = Phương này, tháng sau mình cưới, mời bạn đến nhé!
+王方：太好了！你们是怎么认识的？ = Tuyệt quá! Hai người quen nhau thế nào?
+谢文：她是我大学同学，我们都认识五年了。 = Cô ấy là bạn đại học của mình, bọn mình quen nhau năm năm rồi.
+王方：时间过{guò}得真快！那天我一定{yídìng}去。 = Thời gian trôi nhanh thật! Hôm đó mình nhất định đến.
+@ Lại đi muộn
+王老师：现在几点了？你怎么又{yòu}迟到了？ = Mấy giờ rồi? Sao em lại đi muộn thế?
+大明：对不起，老师。我差一刻七点就起床了…… = Em xin lỗi cô. Bảy giờ kém mười lăm em đã dậy rồi ạ…
+王老师：那怎么八点半才{cái}到？ = Thế sao tám rưỡi mới đến?
+大明：路上车太多，我坐公共汽车坐了一个半小时。 = Đường đông xe quá, em ngồi xe buýt mất một tiếng rưỡi.
+王老师：以后让你哥哥开车接送你吧。 = Từ giờ bảo anh trai đưa đón em đi.
+T 谢文以前在银行工作。 = Đ | 以前在银行工作过…工作了五年.
+T 大明是走路来学校的。 = S | 我坐公共汽车坐了一个半小时.
+R Lý Nguyệt dạo này có hứng thú với điều gì? = *音乐 / 比赛 / 旅游 | 我最近对音乐很感兴趣.
+R Đại Minh ngủ dậy lúc mấy giờ? = *六点四十五分 / 七点十五分 / 八点半 | 差一刻七点: 7 giờ kém 15.
+D 你学汉语学了多久了？ = 学了两年半了。 | V + 了 + thời lượng + 了: đến nay vẫn tiếp tục.
+D 你对什么感兴趣？ = 我对中国电影感兴趣。 | 对 + danh từ + 感兴趣.
+C 我每天晚上看一个[半]小时书。 = Tối nào tôi cũng đọc sách một tiếng rưỡi. | 一个半小时: một tiếng rưỡi; 半个小时: nửa tiếng.
+C 我[对]踢足球很感兴趣。 = Tôi rất thích đá bóng. | 对…感兴趣.
+C 现在[差]五分九点，快上课了。 = Bây giờ là chín giờ kém năm, sắp vào học rồi. | 差 + số phút + giờ.
+C 快走吧，我们要[迟到]了！ = Đi nhanh lên, mình sắp muộn rồi! | 迟到: đến muộn.
+C 他[以前]是老师，现在是经理。 = Trước đây anh ấy là giáo viên, giờ là giám đốc. | Trái với 现在: 以前.
+C 他们认识了三年，去年[结婚]了。 = Họ quen nhau ba năm, năm ngoái đã cưới. | 结婚 không mang tân ngữ: 跟他结婚.
+C 八点一[刻]，就是八点十五分。 = Tám giờ một khắc tức là tám giờ mười lăm. | 一刻: mười lăm phút.
+O 我们 / 坐了 / 三个小时 / 的 / 火车 = Chúng tôi đi tàu ba tiếng. | V + 了 + thời lượng + 的 + tân ngữ.
+O 他 / 跟 / 我姐姐 / 结婚 / 五年 / 了 = Anh ấy cưới chị tôi được năm năm rồi. | Động từ không kéo dài: thời lượng đứng cuối.
+# 3-8
+w 又 满意 | 电梯 层 害怕 熊猫 | 见面 安静 可乐 一会儿 马上 洗手间 老 | 几乎 变化 健康 重要
+? Có nơi nào bạn đã đến rồi mà vẫn muốn đến lần nữa? Vì sao?
+@ Lại đi xem nhà
+李文：我们昨天看的那个房子，你觉得怎么样？ = Căn nhà hôm qua mình xem, anh thấy thế nào?
+张先生：昨天我又去看了一次，还是不太满意。 = Hôm qua anh lại đi xem lần nữa, vẫn chưa ưng lắm.
+李文：为什么？房间不大吗？ = Sao thế? Phòng không rộng à?
+张先生：大是大，但是离公司太远。明天我们再去看看别的吧。 = Rộng thì rộng, nhưng xa công ty quá. Mai mình đi xem thêm chỗ khác nhé.
+李文：好，你去哪儿我就去哪儿。 = Vâng, anh đi đâu em đi đó.
+@ Đi thang máy
+小雨：你的新办公室在几层？ = Văn phòng mới của anh ở tầng mấy?
+谢文：二十三层，坐电梯很快就到。 = Tầng hai mươi ba, đi thang máy nhanh lắm.
+小雨：二十三层？我害怕坐电梯。 = Tầng hai mươi ba á? Em sợ đi thang máy.
+谢文：别害怕，上去以后，你能看见动物园{dòngwùyuán}的大熊猫。 = Đừng sợ, lên đến nơi em sẽ nhìn thấy gấu trúc ở sở thú.
+小雨：真的吗？那我们马上上去吧！ = Thật ạ? Thế mình lên ngay đi!
+@ Hẹn nhau ở đâu
+李月：我们在哪儿见面？喝点儿什么？ = Mình gặp nhau ở đâu? Uống gì nhỉ?
+陈明：哪儿安静就去哪儿吧。你想喝什么就喝什么，我请客。 = Chỗ nào yên tĩnh thì đến chỗ đó. Bạn muốn uống gì thì uống, mình mời.
+李月：那去老地方吧。我想喝可乐。 = Thế ra chỗ cũ đi. Mình muốn uống coca.
+陈明：好，你先去，我去一下洗手间，一会儿见。 = Được, bạn ra trước đi, mình vào nhà vệ sinh chút, lát gặp.
+@ Gặp lại bạn cũ
+- 上个周末，我又跟大学同学见面了。 = Cuối tuần trước tôi lại gặp bạn đại học.
++ 我们几乎每年都见一次面。 = Hầu như năm nào chúng tôi cũng gặp nhau một lần.
++ 大家的变化都很大，有的胖了，有的瘦了，有的已经有孩子了。 = Ai cũng thay đổi nhiều, người béo lên, người gầy đi, người đã có con.
+- 以前我们总是聊工作，现在聊得最多的是健康。 = Trước đây chúng tôi toàn nói chuyện công việc, giờ nói nhiều nhất là sức khỏe.
++ 是啊，什么都没有健康重要。 = Đúng vậy, chẳng có gì quan trọng bằng sức khỏe.
+T 张先生对那个房子很满意。 = S | 还是不太满意.
+T 小雨害怕坐电梯。 = Đ | 我害怕坐电梯.
+R Vì sao ông Trương không ưng căn nhà? = *离公司太远 / 房间太小 / 太贵了 | 离公司太远.
+R Bây giờ các bạn cũ nói nhiều nhất về chuyện gì? = *健康 / 工作 / 孩子 | 现在聊得最多的是健康.
+D 晚上我们吃什么？ = 你想吃什么我们就吃什么。 | Hai 什么 cùng chỉ một thứ: bạn muốn ăn gì thì ăn nấy.
+D 你怎么又迟到了？ = 对不起，我明天不会再迟到了。 | 又: việc lặp lại đã xảy ra; 再: việc chưa xảy ra.
+C 这个电影真好，我想[再/又/还是]看一次。 = Phim này hay thật, mình muốn xem lần nữa. | Việc chưa xảy ra: 再.
+C 他昨天[又/再/就]忘了带书。 = Hôm qua cậu ấy lại quên mang sách. | Việc đã lặp lại: 又.
+C 哪儿好玩儿，我们就去[哪儿]。 = Chỗ nào vui thì mình đến chỗ đó. | Lặp lại đại từ nghi vấn ở vế sau.
+C 图书馆{túshūguǎn}里要[安静]。 = Trong thư viện phải giữ yên lặng. | 安静: yên tĩnh.
+C 请等一下，我[马上]就到。 = Đợi chút, mình đến ngay. | 马上: ngay lập tức.
+C 十年没回来，这儿的[变化]真大。 = Mười năm không về, nơi này thay đổi nhiều thật. | 变化: sự thay đổi.
+C 他[几乎]每天都去锻炼。 = Hầu như ngày nào anh ấy cũng đi tập. | 几乎: hầu như.
+O 谁 / 想去， / 谁 / 就 / 去 = Ai muốn đi thì người đó đi. | Hai 谁 cùng chỉ một người.
+O 我 / 对 / 这件衣服 / 很 / 满意 = Tôi rất ưng bộ quần áo này. | 对…满意.
+# 3-9
+w 中文 班 一样 | 最后 放心 一定 | 担心 比较 了解 | 先 中间 参加 影响
+? Trong gia đình, ai ảnh hưởng đến bạn nhiều nhất? Bạn giống người đó ở điểm nào?
+@ Nói tiếng Trung như người Trung Quốc
+王老师：你们班谁的中文说得最好？ = Lớp em ai nói tiếng Trung giỏi nhất?
+大明：当然是李月，她说得跟中国人一样好。 = Tất nhiên là Lý Nguyệt, chị ấy nói giỏi như người Trung Quốc.
+王老师：她是怎么学的？ = Em ấy học thế nào?
+大明：她每天都看中文电影，越看越喜欢，越喜欢学得越快。 = Ngày nào chị ấy cũng xem phim tiếng Trung, càng xem càng thích, càng thích học càng nhanh.
+@ Yên tâm đi
+妈妈：小雨，你怎么最后一个出来？考得不好吗？ = Tiểu Vũ, sao con ra cuối cùng thế? Làm bài không tốt à?
+小雨：不是，我想多看几次再出来。您放心，题我都会做。 = Không ạ, con muốn xem lại vài lần rồi mới ra. Mẹ yên tâm, câu nào con cũng làm được.
+妈妈：那就好。你一定饿了，我们去吃饭。 = Thế thì tốt. Chắc con đói rồi, mình đi ăn thôi.
+小雨：好啊，我越想越饿了！ = Vâng, con càng nghĩ càng đói!
+@ Leo núi có mệt không
+李文：这座{zuò}山真高，越往上走越冷。 = Ngọn núi này cao thật, càng lên cao càng lạnh.
+张先生：你别担心，上面有个小饭馆，我们可以在那儿休息。 = Em đừng lo, trên kia có quán ăn nhỏ, mình nghỉ ở đó được.
+李文：你怎么这么了解这儿？ = Sao anh rành chỗ này thế?
+张先生：我以前跟同事来过，那次爬得比较慢，用了三个小时。 = Trước đây anh đi với đồng nghiệp rồi, lần đó leo khá chậm, mất ba tiếng.
+@ Hai chị em
+- 我姐姐跟我长{zhǎng}得几乎一样，但是我们的爱好{àihào}不一样。 = Chị tôi và tôi trông gần như giống hệt nhau, nhưng sở thích thì khác.
++ 她喜欢安静，爱看书；我喜欢运动，经常参加比赛。 = Chị thích yên tĩnh, mê đọc sách; tôi thích thể thao, hay tham gia thi đấu.
+- 上个月我参加了一次跑步比赛，跑到中间，脚突然很疼。 = Tháng trước tôi tham gia một cuộc thi chạy, chạy đến giữa chừng thì chân đau nhói.
++ 我想先休息一下，但是看见姐姐站在路边，我又跑了起来。 = Tôi định nghỉ một chút, nhưng thấy chị đứng bên đường, tôi lại chạy tiếp.
++ 姐姐对我的影响真的很大。 = Chị ảnh hưởng đến tôi rất nhiều.
+T 小雨考试的时候很多题不会做。 = S | 题我都会做.
+T 张先生以前爬过这座山。 = Đ | 我以前跟同事来过.
+R Vì sao Lý Nguyệt nói tiếng Trung giỏi? = *每天看中文电影 / 她是中国人 / 她去过中国 | 她每天都看中文电影，越看越喜欢.
+R Hai chị em khác nhau ở điểm nào? = *爱好 / 眼睛 / 学校 | 我们的爱好不一样.
+D 你跟你姐姐一样高吗？ = 不一样，她比我高一点儿。 | A 跟 B 一样 + tính từ.
+D 你一个人去旅游，我很担心。 = 放心吧，我到了就给你打电话。 | Trấn an: 放心吧.
+C 雨[越]下[越]大，我们别走了。 = Mưa càng lúc càng to, mình đừng đi nữa. | 越 A 越 B: càng… càng….
+C 这两件衣服颜色[一样]，但是大小不一样。 = Hai bộ này cùng màu nhưng khác cỡ. | 一样: giống nhau.
+C 他今天没来，[一定]是生病了。 = Hôm nay cậu ấy không đến, chắc chắn là ốm rồi. | 一定: nhất định, chắc chắn.
+C 我想[参加]学校的唱歌比赛。 = Mình muốn tham gia cuộc thi hát của trường. | 参加 + hoạt động.
+C 我住在你家和学校[中间]。 = Mình ở giữa nhà bạn và trường. | 中间: ở giữa.
+C 天气会[影响]比赛。 = Thời tiết sẽ ảnh hưởng đến trận đấu. | 影响 ở đây là động từ.
+C 我们认识很久了，我很[了解]他。 = Chúng tôi quen nhau lâu rồi, tôi rất hiểu anh ấy. | 了解: hiểu rõ (người, tình hình).
+O 他 / 的 / 汉语 / 跟 / 中国人 / 一样 / 好 = Tiếng Hán của anh ấy giỏi như người Trung Quốc. | A 跟 B 一样 + tính từ.
+O 孩子 / 越 / 长{zhǎng} / 越 / 高 = Đứa bé càng lớn càng cao. | Cùng một chủ ngữ: 越 + V + 越 + tính từ.
+# 3-10
+w 个子 矮 历史 体育 | 数学 方便 自行车 | 骑 旧 换 | 地方 中介 主要 环境 附近
+? Bạn muốn sống ở trung tâm thành phố hay ở nơi yên tĩnh xa trung tâm? Vì sao?
+@ Môn nào khó hơn
+王安：你个子真高，喜欢体育吧？ = Cậu cao thật, chắc thích thể thao lắm nhỉ?
+大明：对，我比以前高多了，小时候我是班里最矮的。 = Ừ, mình cao hơn trước nhiều, hồi nhỏ mình lùn nhất lớp.
+王安：别的课呢？历史怎么样？ = Còn môn khác? Lịch sử thế nào?
+大明：历史比体育难多了，我总是记不住{zhù}。 = Lịch sử khó hơn thể dục nhiều, mình toàn không nhớ được.
+@ Đi xe đạp nhanh hơn
+陈明：你怎么天天骑自行车上班？ = Sao ngày nào bạn cũng đạp xe đi làm?
+李月：骑车比开车快一些，也方便得多。 = Đạp xe nhanh hơn lái xe một chút, cũng tiện hơn nhiều.
+陈明：快多少？ = Nhanh hơn bao nhiêu?
+李月：开车要四十分钟，骑车二十五分钟，我数学不好，你算{suàn}吧！ = Lái xe mất bốn mươi phút, đạp xe hai mươi lăm phút, mình kém toán, bạn tự tính đi!
+陈明：早十五分钟，还能锻炼身体，真不错。 = Sớm hơn mười lăm phút, lại còn rèn luyện sức khỏe, hay thật.
+@ Chiếc xe cũ
+小雨：爸爸，我的自行车太旧了，骑着不舒服。 = Bố ơi, xe đạp của con cũ quá, đi không thoải mái.
+爸爸：你骑了几年了？ = Con đi mấy năm rồi?
+小雨：四五年了。您看，它比我的个子矮多了！ = Bốn năm năm rồi ạ. Bố xem, nó thấp hơn con nhiều!
+爸爸：好，这个星期天我们去换一辆新的。 = Được, Chủ nhật này bố con mình đi đổi chiếc mới.
+@ Thuê nhà qua môi giới
+- 为了{wèile}离公司近一点儿，陈明想换一个住的地方。 = Để gần công ty hơn, Trần Minh muốn đổi chỗ ở.
++ 中介带他看了三四个房子。 = Môi giới dẫn anh đi xem ba bốn căn nhà.
++ 第一个房子很大，但是比较旧，附近也没有地铁{dìtiě}。 = Căn thứ nhất rộng nhưng hơi cũ, gần đó cũng không có tàu điện ngầm.
+- 最后一个小一点儿，但是环境很好，非常安静，买东西也方便。 = Căn cuối nhỏ hơn một chút nhưng môi trường xung quanh rất tốt, yên tĩnh, mua sắm cũng tiện.
++ 陈明说：“房子大小没关系，主要是上班方便。” = Trần Minh nói: "Nhà to nhỏ không sao, chủ yếu là đi làm cho tiện."
+T 大明小时候个子很高。 = S | 小时候我是班里最矮的.
+T 李月骑自行车上班比开车快。 = Đ | 骑车比开车快一些: 25 phút so với 40 phút.
+R Đạp xe nhanh hơn lái xe bao nhiêu phút? = *十五分钟 / 二十五分钟 / 四十分钟 | 40 − 25 = 15.
+R Trần Minh chọn nhà, quan trọng nhất là gì? = *上班方便 / 房子大 / 房子新 | 主要是上班方便.
+D 历史和数学哪个难？ = 我觉得数学难得多。 | Tính từ + 得多: hơn nhiều.
+D 你家附近方便吗？ = 很方便，走两三分钟就有超市。 | Hai số liền nhau: ước lượng.
+C 今天比昨天冷[多了]。 = Hôm nay lạnh hơn hôm qua nhiều. | A 比 B + tính từ + 多了.
+C 他有七八[十/个/岁]本书。 = Anh ấy có bảy tám mươi quyển sách. | 七八十: khoảng 70–80.
+C 这个手机太[旧]了，我想换一个新的。 = Điện thoại này cũ quá, mình muốn đổi cái mới. | 旧 trái với 新.
+C 我每天[骑]自行车去学校。 = Ngày nào mình cũng đạp xe đến trường. | 骑 + xe đạp, xe máy, ngựa.
+C 学校[附近]有很多饭馆。 = Gần trường có nhiều quán ăn. | 附近: vùng lân cận.
+C 这儿的[环境]很好，树很多，也很安静。 = Môi trường ở đây rất tốt, nhiều cây, lại yên tĩnh. | 环境: môi trường.
+C 我个子比较[矮]，你帮我拿一下上面的书吧。 = Mình hơi thấp, bạn lấy giúp mình quyển sách ở trên với. | Không với tới vì 矮.
+O 西瓜 / 比 / 苹果 / 便宜 / 一些 = Dưa hấu rẻ hơn táo một chút. | Tính từ + 一些/一点儿: hơn một chút.
+O 他 / 比 / 我 / 大 / 两三 / 岁 = Anh ấy hơn tôi hai ba tuổi. | Hai số liền nhau đứng trước lượng từ.
+# 3-11
+w 图书馆 借 词典 还{huán} 灯 | 会议 结束 忘记 空调 关 | 地铁 双 筷子 啤酒 口 瓶子 | 笔记本电脑 电子邮件 习惯
+? Trước khi rời phòng, bạn thường kiểm tra những gì? Bạn có hay quên tắt đèn, tắt điều hòa không?
+@ Trả sách thư viện
+李月：我要去图书馆借书，你去不去？ = Mình ra thư viện mượn sách, bạn đi không?
+王安：你等我一下，我把这本词典看完，跟你一起去还{huán}。 = Đợi mình chút, mình xem nốt quyển từ điển này rồi đi trả cùng bạn.
+李月：图书馆九点就关门了，快点儿吧。 = Chín giờ là thư viện đóng cửa đấy, nhanh lên.
+王安：好了，走吧。 = Xong rồi, đi thôi.
+李月：你又忘了一件事：把灯关了！ = Bạn lại quên một việc rồi: tắt đèn đi!
+@ Trước khi rời phòng họp
+张先生：会议结束了吗？ = Họp xong chưa?
+李月：结束了，大家都走了，只有我在这儿。 = Xong rồi ạ, mọi người về hết rồi, còn mình em ở đây.
+张先生：那你离开的时候别忘记把空调关了，把门也关好。 = Vậy lúc về em đừng quên tắt điều hòa, đóng cửa cẩn thận nhé.
+李月：您放心，我会把这些事都做好的。 = Anh yên tâm, em sẽ làm xong hết ạ.
+@ Bữa cơm ở nhà
+陈明：我坐地铁用了一个小时左右，快饿死{sǐ}了。 = Mình đi tàu điện ngầm mất khoảng một tiếng, đói chết đi được.
+王方：饭做好了，你把那双筷子给我。 = Cơm xong rồi, bạn đưa mình đôi đũa kia.
+陈明：好。有啤酒吗？我想喝一口。 = Đây. Có bia không? Mình muốn uống một ngụm.
+王方：有，瓶子在冰箱{bīngxiāng}旁边，你自己{zìjǐ}去拿吧。 = Có, chai ở cạnh tủ lạnh ấy, bạn tự ra lấy đi.
+@ Thói quen buổi sáng của Tạ Văn
+- 谢文每天早上七点左右起床。 = Ngày nào Tạ Văn cũng dậy khoảng bảy giờ sáng.
++ 他有一个习惯：起床以后先喝一杯水，再把笔记本电脑打开，看看有没有新的电子邮件。 = Anh có một thói quen: dậy xong uống một cốc nước trước, rồi mở máy tính xách tay xem có thư điện tử mới không.
++ 把邮件都看完，他才{cái}去吃早饭。 = Đọc hết thư anh mới đi ăn sáng.
+- 他说，这个习惯能让他很快知道今天要做什么。 = Anh nói thói quen này giúp anh nhanh chóng biết hôm nay phải làm gì.
+T 会议结束以后，李月是最后一个走的。 = Đ | 大家都走了，只有我在这儿.
+T 谢文先吃早饭，再看电子邮件。 = S | 把邮件都看完，他才去吃早饭.
+R Vương An quên việc gì? = *关灯 / 还书 / 关空调 | 你又忘了一件事：把灯关了.
+R Trần Minh đi tàu điện ngầm mất bao lâu? = *一个小时左右 / 半个小时 / 七个小时 | 用了一个小时左右.
+D 房间里真冷！ = 那你把空调关了吧。 | 把 + đồ vật + động từ + 了: xử lý đồ vật.
+D 这本词典你什么时候还{huán}？ = 我看完就去还{huán}。 | 还 huán: trả lại.
+C 请[把]你的名字写在这儿。 = Mời bạn viết tên vào đây. | Câu chữ 把: 把 + tân ngữ + động từ + phần kết quả.
+C 他三十岁[左右]。 = Anh ấy khoảng ba mươi tuổi. | Số lượng + 左右: khoảng.
+C 我去图书馆[借]了两本书。 = Tôi ra thư viện mượn hai quyển sách. | 借: mượn; 还 huán: trả.
+C 中国人吃饭用[筷子]。 = Người Trung Quốc ăn cơm bằng đũa. | Đồ dùng khi ăn: 筷子.
+C 我还不[习惯]这儿的天气。 = Tôi vẫn chưa quen thời tiết ở đây. | 习惯 ở đây là động từ: quen với.
+C 八点到了，[会议]开始吧。 = Tám giờ rồi, bắt đầu họp thôi. | 会议: cuộc họp.
+C 我一[口/双/瓶]水都没喝。 = Tôi chưa uống ngụm nước nào. | 一口水: một ngụm nước.
+O 你 / 别 / 忘记 / 把 / 灯 / 关了 = Bạn đừng quên tắt đèn. | 把 + 灯 + 关了.
+O 我 / 没 / 把 / 作业 / 写完 = Tôi chưa làm xong bài tập. | Từ phủ định 没 đứng trước 把.
+# 3-12
+w 太阳 西 生气 | 行李箱 自己 包 发现 护照 | 起飞 司机 | 教 画 需要 黑板
+? Trước khi ra sân bay, bạn chuẩn bị giấy tờ ra sao? Bạn đã bao giờ quên đồ quan trọng chưa?
+@ Mặt trời mọc đằng tây
+李文：今天太阳从西边出来了吗？你怎么六点就起床了？ = Hôm nay mặt trời mọc đằng tây à? Sao sáu giờ em đã dậy rồi?
+小雨：昨天我八点半才到学校，老师生气了。 = Hôm qua tám rưỡi em mới đến trường, cô giáo giận rồi ạ.
+李文：那你今天打算几点到？ = Thế hôm nay em định mấy giờ đến?
+小雨：七点就到，我要第一个进教室！ = Bảy giờ là đến, em muốn vào lớp đầu tiên!
+@ Hộ chiếu để đâu
+张先生：我的行李箱太小了，这些衣服放不下。 = Va li của anh nhỏ quá, không để vừa chỗ quần áo này.
+李文：把你的衣服放在我这儿吧，我的箱子大。 = Để quần áo của anh ở chỗ em đi, va li em to.
+张先生：好，但是护照和手机我要放在自己的包里。 = Được, nhưng hộ chiếu với điện thoại anh phải để trong túi của mình.
+李文：对，重要的东西要自己拿着。咦{yí}，你的护照呢？ = Đúng rồi, đồ quan trọng phải tự cầm. Ơ, hộ chiếu của anh đâu?
+张先生：我刚发现，还在办公室呢！ = Anh vừa phát hiện ra, vẫn để ở văn phòng!
+@ Kịp giờ bay
+李月：司机，请您开快一点儿，飞机十一点就起飞了。 = Bác tài ơi, bác chạy nhanh giúp cháu, mười một giờ máy bay cất cánh rồi.
+司机：别着急，现在才九点，十点以前一定把您送到机场。 = Đừng lo, giờ mới chín giờ, trước mười giờ nhất định tôi đưa cô đến sân bay.
+李月：谢谢您。昨天我十二点才睡，今天起晚了。 = Cháu cảm ơn bác. Hôm qua mười hai giờ cháu mới ngủ nên hôm nay dậy muộn.
+司机：到了，我帮您把行李箱拿下来。 = Đến rồi, để tôi lấy va li xuống giúp cô.
+@ Cô giáo dạy vẽ
+- 王老师是教画画儿的。 = Cô Vương dạy vẽ.
++ 上课的时候，她先把画挂{guà}在黑板上，让我们看清楚。 = Khi lên lớp, cô treo tranh lên bảng trước để chúng tôi nhìn cho rõ.
++ 她说：“学画画儿不需要很聪明，需要的是多看，多画。” = Cô nói: "Học vẽ không cần thông minh lắm, điều cần là xem nhiều, vẽ nhiều."
+- 我以前画得不好，现在我把自己的画送给了好朋友。 = Trước đây tôi vẽ không đẹp, giờ tôi đã tặng bạn thân bức tranh của chính mình.
++ 她把它放在房间里，每天都能看见。 = Bạn ấy đặt nó trong phòng, ngày nào cũng nhìn thấy.
+T 小雨昨天到学校很早。 = S | 昨天我八点半才到学校.
+T 张先生把护照忘在办公室了。 = Đ | 还在办公室呢.
+R Máy bay của Lý Nguyệt mấy giờ cất cánh? = *十一点 / 十点 / 九点 | 飞机十一点就起飞了.
+R Theo cô Vương, học vẽ cần gì? = *多看多画 / 很聪明 / 好的黑板 | 需要的是多看，多画.
+D 我把护照放在哪儿？ = 放在你自己的包里吧。 | 把 + tân ngữ + 放在 + nơi chốn.
+D 你怎么现在才来？ = 对不起，路上车太多了。 | 才: muộn hơn mong đợi.
+C 电影七点开始，他七点半[才/就/再]到。 = Phim bảy giờ bắt đầu mà bảy rưỡi anh ấy mới đến. | 才 nhấn mạnh muộn.
+C 他五点[就/才/还]起床了，真早！ = Năm giờ anh ấy đã dậy rồi, sớm thật! | 就 nhấn mạnh sớm.
+C 我把车停{tíng}[在]学校门口。 = Tôi đỗ xe ở cổng trường. | V + 在 + nơi chốn trong câu chữ 把.
+C 请把这本书送[给]李老师。 = Nhờ bạn đưa quyển sách này cho cô Lý. | V + 给 + người nhận.
+C 去国外旅游要带[护照]。 = Đi du lịch nước ngoài phải mang hộ chiếu. | Giấy tờ xuất cảnh: 护照.
+C 你别[生气]了，我以后不会再迟到了。 = Bạn đừng giận nữa, lần sau mình không đến muộn nữa đâu. | 生气: giận.
+C 他病了，[需要]休息。 = Anh ấy ốm rồi, cần nghỉ ngơi. | 需要: cần.
+O 你 / 把 / 词典 / 放在 / 桌子上 / 吧 = Bạn để từ điển lên bàn đi. | 把 + tân ngữ + 放在 + nơi chốn.
+O 我 / 把 / 朋友 / 送到 / 机场 / 了 = Tôi đưa bạn ra sân bay rồi. | V + 到 + điểm đến.
+# 3-13
+w 终于 爷爷 礼物 奶奶 | 遇到 一边 过去{guòqù} | 一般 愿意 起来 | 应该 生活 校长 坏 经常
+? Ông bà bạn quen nhau như thế nào? Thói quen chung của ông bà là gì?
+@ Quà cho ông bà
+小雨：爸爸，您终于回来了！我和妈妈等了您一个晚上。 = Bố ơi, cuối cùng bố cũng về! Con với mẹ đợi bố cả buổi tối.
+爸爸：路上车太多。快过来，看看我给你们买的礼物。 = Đường đông xe quá. Lại đây, xem quà bố mua cho hai mẹ con này.
+小雨：这个红包是谁的？ = Cái túi đỏ này của ai ạ?
+爸爸：是奶奶的，那本历史书是给爷爷的。你帮我拿上楼去吧。 = Của bà, còn quyển sách lịch sử kia là cho ông. Con mang lên lầu giúp bố nhé.
+@ Gặp lại trên đường
+王方：我刚才在路上遇到谢文了。 = Lúc nãy mình gặp Tạ Văn trên đường.
+陈明：是吗？他最近怎么样？ = Thế à? Dạo này anh ấy thế nào?
+王方：很好，他一边走一边跟太太聊天儿，从咖啡馆走出来。 = Tốt lắm, anh ấy vừa đi vừa nói chuyện với vợ, từ quán cà phê đi ra.
+陈明：过去他总是一个人，现在有人跟他一起喝咖啡了。 = Trước đây anh ấy toàn một mình, giờ có người cùng uống cà phê rồi.
+@ Cuối tuần anh thường làm gì
+李月：周末你一般做什么？ = Cuối tuần bạn thường làm gì?
+陈明：一般在家，一边听音乐，一边打扫{dǎsǎo}房间。 = Thường ở nhà, vừa nghe nhạc vừa dọn phòng.
+李月：你愿意跟我们一起去爬山吗？ = Bạn có muốn đi leo núi với bọn mình không?
+陈明：当然愿意，但是早上六点我起不来{lái}！ = Tất nhiên là muốn, nhưng sáu giờ sáng thì mình không dậy nổi!
+@ Ông bà nội
+- 我爷爷以前是小学校长，奶奶是他的同事。 = Ông tôi trước đây là hiệu trưởng trường tiểu học, bà là đồng nghiệp của ông.
++ 他们经常一边吃饭一边聊学生的事。 = Ông bà hay vừa ăn cơm vừa kể chuyện học sinh.
+- 现在他们老了，生活很简单{jiǎndān}：早上去公园走走，下午看看书。 = Giờ ông bà già rồi, cuộc sống giản dị: sáng ra công viên đi dạo, chiều đọc sách.
++ 有一次电视坏了，奶奶说：“应该买新的。” = Có lần tivi hỏng, bà bảo: "Phải mua cái mới thôi."
++ 爷爷笑着说：“坏了好，坏了我们就可以多说说话。” = Ông cười bảo: "Hỏng càng tốt, hỏng thì mình nói chuyện với nhau được nhiều hơn."
+T 历史书是送给奶奶的。 = S | 那本历史书是给爷爷的.
+T 谢文是和太太一起从咖啡馆出来的。 = Đ | 跟太太聊天儿，从咖啡馆走出来.
+R Vì sao Trần Minh khó đi leo núi? = *早上起不来 / 不愿意去 / 要打扫房间 | 早上六点我起不来.
+R Ông nội từng làm nghề gì? = *校长 / 经理 / 医生 | 我爷爷以前是小学校长.
+D 你爸爸回来了吗？ = 回来了，他买回来很多水果。 | V + 回来: mang về phía người nói.
+D 你一边走路一边看手机吗？ = 不，走路的时候我不看手机。 | 一边…一边…: hai việc cùng lúc.
+C 他[一边]喝茶[一边]看报纸。 = Ông ấy vừa uống trà vừa đọc báo. | Hai hành động cùng lúc.
+C 他从楼上走[下来/上去/起来]了。 = Anh ấy đi từ trên lầu xuống rồi. | Từ trên xuống, về phía người nói: 下来.
+C 等了一个小时，车[终于]来了。 = Đợi một tiếng, cuối cùng xe cũng đến. | 终于: cuối cùng (điều mong đợi).
+C 你感冒了，[应该]多喝水。 = Bạn bị cảm, nên uống nhiều nước. | 应该: nên.
+C 我在超市[遇到]了以前的同学。 = Tôi tình cờ gặp bạn học cũ ở siêu thị. | 遇到: gặp tình cờ; 见面: gặp có hẹn.
+C 我的手机[坏]了，不能打电话。 = Điện thoại mình hỏng rồi, không gọi được. | 坏: hỏng.
+C 我[愿意]帮助你。 = Mình sẵn lòng giúp bạn. | 愿意: bằng lòng, sẵn lòng.
+O 她 / 买 / 回来 / 一些 / 新鲜的 / 鱼 = Cô ấy mua về một ít cá tươi. | V + 回来 + tân ngữ là đồ vật.
+O 弟弟 / 跑 / 回 / 房间 / 去 / 了 = Em trai chạy về phòng rồi. | Tân ngữ nơi chốn đứng giữa 回 và 去.
+# 3-14
+w 打扫 干净 然后 冰箱 洗澡 | 节目 月亮 像 | 盘子 刮风 叔叔 阿姨 | 故事 声音 菜单 简单 香蕉
+? Khách sắp đến nhà, bạn chuẩn bị những gì, theo thứ tự nào?
+@ Khách sắp đến
+李文：客人快到了，你把房间打扫干净了吗？ = Khách sắp đến rồi, anh dọn phòng sạch chưa?
+张先生：打扫干净了，我把茶也准备好了。 = Sạch rồi, trà anh cũng chuẩn bị xong rồi.
+李文：先把西瓜拿出来，然后把啤酒放到冰箱里去。 = Lấy dưa hấu ra trước, rồi cho bia vào tủ lạnh.
+张先生：好。你先去洗澡，然后换件漂亮的衣服吧。 = Được. Em đi tắm trước đi, rồi thay bộ quần áo đẹp.
+@ Đêm trăng
+小雨：别看电视节目了，快出来看月亮！ = Đừng xem tivi nữa, mau ra ngắm trăng đi!
+大明：今天的月亮真大，真圆{yuán}，像一个盘子！ = Trăng hôm nay to thật, tròn thật, như cái đĩa ấy!
+小雨：我觉得更像一个蛋糕。 = Em thấy giống cái bánh kem hơn.
+大明：你是饿了吧？ = Em đói rồi phải không?
+@ Trời nổi gió
+妈妈：外面刮风了，快把门关好。 = Ngoài trời nổi gió rồi, mau đóng cửa lại.
+小雨：叔叔和阿姨什么时候到？ = Bao giờ chú với cô đến ạ?
+妈妈：他们先坐地铁，然后走过来，快了。你去把水果洗一下，再把盘子拿过来。 = Chú cô đi tàu điện ngầm trước rồi đi bộ đến, sắp tới rồi. Con đi rửa hoa quả rồi mang đĩa lại đây.
+小雨：好，我把香蕉也放上去吧。 = Vâng, con để cả chuối lên nhé.
+@ Quán ăn có tiếng kể chuyện
+- 公园旁边有一家小饭馆，菜单很简单，只有七八个菜。 = Cạnh công viên có một quán ăn nhỏ, thực đơn đơn giản, chỉ có bảy tám món.
++ 但是每天晚上客人都很多，因为老板{lǎobǎn}会讲故事。 = Nhưng tối nào cũng đông khách, vì ông chủ biết kể chuyện.
+- 他先把菜做好，然后坐下来，慢慢地讲。 = Ông nấu xong món rồi ngồi xuống, thong thả kể.
++ 他的声音不大，但是大家都听得很认真。 = Giọng ông không to, nhưng ai cũng nghe rất chăm chú.
++ 有一次我把菜都吃凉{liáng}了，故事还没听完。 = Có lần thức ăn của tôi nguội hết mà chuyện vẫn chưa nghe xong.
+T 小雨觉得月亮像蛋糕。 = Đ | 我觉得更像一个蛋糕.
+T 小饭馆的菜单上有很多菜。 = S | 菜单很简单，只有七八个菜.
+R Ông Trương phải làm gì trước? = *把西瓜拿出来 / 把啤酒放进冰箱 / 换衣服 | 先把西瓜拿出来，然后….
+R Vì sao quán ăn đông khách? = *老板会讲故事 / 菜单很长 / 离地铁近 | 因为老板会讲故事.
+D 作业写完了吗？ = 写完了，我把作业都放在桌子上了。 | 把 + tân ngữ + V + bổ ngữ.
+D 今天我们先做什么？ = 先打扫房间，然后去买菜。 | 先…然后…: trước… sau đó….
+C 妈妈把衣服洗[干净]了。 = Mẹ giặt sạch quần áo rồi. | Bổ ngữ kết quả: 干净.
+C 他[先]洗澡，[再/就/才]看电视。 = Cậu ấy tắm trước rồi mới xem tivi. | 先…再…: thứ tự hai việc.
+C 你把椅子搬[过来/过去/起来]，坐我旁边。 = Bạn chuyển ghế lại đây, ngồi cạnh mình. | Hướng về phía người nói: 过来.
+C 服务员，请给我看一下[菜单]。 = Cô ơi, cho tôi xem thực đơn. | Ở quán ăn, xem 菜单 để gọi món.
+C 她唱歌的[声音]很好听。 = Giọng hát của cô ấy rất hay. | 声音: âm thanh, giọng.
+C 他长{zhǎng}得很[像]他爸爸。 = Cậu ấy trông rất giống bố. | 像: giống như.
+C 昨天晚上[刮风]了，树叶{shùyè}都掉{diào}了。 = Tối qua gió to, lá cây rụng hết. | 刮风: nổi gió.
+O 请 / 你 / 把 / 护照 / 拿出来 = Mời bạn lấy hộ chiếu ra. | 把 + tân ngữ + V + bổ ngữ phương hướng.
+O 我 / 先 / 吃饭， / 然后 / 去 / 锻炼 = Tôi ăn cơm trước, sau đó đi tập. | 先 đứng sau chủ ngữ.
+# 3-15
+w 留学 水平 提高 练习 完成 句子 | 其他 发 要求 注意 | 上网 除了 新闻 花 极了 | 节日 举行 世界 街道 各 文化
+? Ngoài học trên lớp, bạn còn học tiếng Trung bằng cách nào? Cách nào hiệu quả nhất?
+@ Trước khi đi du học
+王老师：你明年要去中国留学，汉语准备得怎么样了？ = Sang năm em đi du học Trung Quốc, tiếng Hán chuẩn bị thế nào rồi?
+王安：我的水平提高了一些，但是说得还不好。 = Trình độ của em khá lên một chút nhưng nói vẫn chưa tốt.
+王老师：除了上课以外，你还要多练习。 = Ngoài giờ học ra, em còn phải luyện nhiều.
+王安：好，我每天用新词写十个句子，还跟中国朋友聊天儿。 = Vâng, mỗi ngày em viết mười câu với từ mới, còn nói chuyện với bạn Trung Quốc nữa.
+王老师：这个练习你都能完成，水平一定会更高。 = Em làm được đều như thế, trình độ nhất định sẽ lên nữa.
+@ Bài kiểm tra
+李文：考试的要求大家都看清楚了吗？ = Yêu cầu bài thi mọi người đọc rõ chưa?
+学生：老师，除了词典，其他东西能带吗？ = Thưa cô, ngoài từ điển ra, những thứ khác có mang được không ạ?
+李文：不能，除了铅笔以外，什么都不能带。 = Không được, trừ bút chì ra, không được mang gì cả.
+学生：考完以后，您会把答案{dá'àn}发给我们吗？ = Thi xong cô có gửi đáp án cho chúng em không ạ?
+李文：会的，用电子邮件发，请大家注意看。 = Có, cô gửi qua thư điện tử, mọi người chú ý xem nhé.
+@ Lên mạng cả ngày
+妈妈：你怎么又在上网？ = Sao con lại lên mạng rồi?
+小雨：我在看新闻呢，今天的新闻有意思极了！ = Con đang đọc tin tức, tin hôm nay hay cực!
+妈妈：上网花了多长时间了？除了看新闻，你还做什么了？ = Con lên mạng bao lâu rồi? Ngoài đọc tin ra con còn làm gì nữa?
+小雨：还跟朋友聊了一会儿。好吧，我现在就去写作业。 = Con nói chuyện với bạn một lát nữa ạ. Vâng, giờ con đi làm bài tập ngay.
+@ Lễ hội trên phố
+- 每年四月，我们的城市{chéngshì}都会举行一个文化节。 = Tháng tư hằng năm, thành phố chúng tôi đều tổ chức một lễ hội văn hóa.
++ 除了本地人，世界各国的人也都来参加这个节日。 = Ngoài người địa phương, người từ các nước trên thế giới cũng đến dự.
+- 街道上热闹{rènao}极了：有的人唱歌，有的人跳舞，有的人画画儿。 = Trên phố nhộn nhịp vô cùng: người hát, người múa, người vẽ tranh.
++ 你想了解别的国家{guójiā}的文化，来这儿看看就行，不用花很多钱。 = Muốn tìm hiểu văn hóa nước khác, chỉ cần đến đây xem, không phải tốn nhiều tiền.
+T 考试的时候可以带词典。 = S | 除了铅笔以外，什么都不能带.
+T 文化节每年四月举行。 = Đ | 每年四月…都会举行一个文化节.
+R Vương An luyện tiếng Hán bằng cách nào? = *写句子和聊天儿 / 看新闻 / 参加比赛 | 每天用新词写十个句子，还跟中国朋友聊天儿.
+R Cô Lý gửi đáp án bằng cách nào? = *用电子邮件 / 写在黑板上 / 打电话 | 用电子邮件发.
+D 除了汉语，你还会说什么？ = 我还会说英语{Yīngyǔ}。 | 除了…以外，还…: ngoài … còn….
+D 那个节目怎么样？ = 有意思极了！ | Tính từ + 极了: vô cùng.
+C [除了]小雨，大家都来了。 = Trừ Tiểu Vũ ra, mọi người đều đến. | 除了…，都…: trừ ra.
+C 他除了爱踢足球，[还/都/就]爱游泳。 = Ngoài thích đá bóng, anh ấy còn thích bơi. | 除了…，还…: thêm vào.
+C 今天的菜好吃[极了]！ = Món hôm nay ngon cực! | 极了 đứng cuối, sau tính từ.
+C 多看书能[提高]汉语水平。 = Đọc nhiều sách nâng cao được trình độ tiếng Hán. | 提高…水平.
+C 我把照片[发]给你了，你看看。 = Mình gửi ảnh cho bạn rồi, bạn xem đi. | 发: gửi (tin, thư, ảnh).
+C 路上车多，过马路{mǎlù}要[注意]。 = Đường đông xe, sang đường phải chú ý. | 注意: chú ý.
+C 我想去中国[留学]，学两年汉语。 = Tôi muốn đi du học Trung Quốc, học tiếng Hán hai năm. | 留学: du học.
+O 除了 / 他 / 以外， / 我们 / 都 / 去过 / 北京 = Trừ anh ấy ra, chúng tôi đều đã đến Bắc Kinh. | 除了…以外，都….
+O 你 / 什么时候 / 有时间， / 什么时候 / 来 = Bạn rảnh lúc nào thì đến lúc ấy. | Lặp 什么时候 ở hai vế.
+# 3-16
+w 城市 如果 认为 | 皮鞋 帽子 | 可爱 长{zhǎng}~zhǎng~lớn_lên;_mọc,_trông~động_từ 米 公斤 鼻子 头发 | 检查 刷牙 关系 别人 词语
+? Sau một ngày làm việc mệt nhất, bạn làm gì đầu tiên khi về nhà?
+@ Thành phố lớn
+王方：我累得下了班就想睡觉，大城市的生活真忙。 = Mình mệt đến mức tan làm là chỉ muốn ngủ, sống ở thành phố lớn bận thật.
+李月：如果你不喜欢，就换一个小城市吧。 = Nếu bạn không thích thì chuyển sang thành phố nhỏ đi.
+王方：我认为在哪儿都一样，工作总是很忙。 = Mình cho rằng ở đâu cũng thế, việc lúc nào cũng bận.
+李月：那这个周末好好儿休息吧，别想工作的事。 = Vậy cuối tuần này nghỉ ngơi cho đã, đừng nghĩ đến công việc.
+@ Mặc gì đi phỏng vấn
+陈明：你看我穿这件衣服怎么样？ = Bạn xem mình mặc bộ này thế nào?
+李月：衣服不错，但是帽子别戴{dài}了，再换一双黑皮鞋吧。 = Quần áo được đấy, nhưng đừng đội mũ, đổi đôi giày da đen đi.
+陈明：裤子长不长？ = Quần có dài không?
+李月：有点儿长。如果有时间的话，去换一条短{duǎn}一点儿的。 = Hơi dài. Nếu có thời gian thì đi đổi chiếc ngắn hơn một chút.
+陈明：时间来不及{láibují}了，我紧张{jǐnzhāng}得{de}手都冷了！ = Không kịp nữa rồi, mình hồi hộp đến mức tay lạnh cả rồi!
+@ Em bé mới sinh
+李文：听说你姐姐有孩子了？ = Nghe nói chị em sinh em bé rồi à?
+大明：是啊，三个月了，可爱极了！长{zhǎng}得真快，快有六公斤了，零点六米高。 = Vâng, ba tháng rồi, đáng yêu cực! Lớn nhanh lắm, gần sáu cân rồi, cao 0,6 mét.
+李文：长{zhǎng}得像妈妈还是像爸爸？ = Giống mẹ hay giống bố?
+大明：小鼻子、大眼睛像妈妈，黑黑的头发像爸爸。 = Mũi nhỏ, mắt to thì giống mẹ, tóc đen nhánh giống bố.
+李文：看你高兴得，都不会说别的了！ = Xem em kìa, vui đến mức chẳng nói được chuyện gì khác!
+@ Răng của Tiểu Vũ
+- 小雨最近牙疼得吃不下饭，妈妈带她去医院检查。 = Dạo này Tiểu Vũ đau răng đến mức không ăn được cơm, mẹ đưa em đi viện khám.
++ 医生问：“你每天刷几次牙？” = Bác sĩ hỏi: "Mỗi ngày cháu đánh răng mấy lần?"
++ 小雨说：“如果忙，就刷一次。” = Tiểu Vũ đáp: "Nếu bận thì đánh một lần ạ."
++ 医生笑了：“牙疼跟这个习惯有很大的关系。早晚都要刷，每次三分钟。” = Bác sĩ cười: "Đau răng liên quan nhiều đến thói quen này. Sáng tối đều phải đánh, mỗi lần ba phút."
+- 小雨今天学会了两个词语：“刷牙”和“后悔{hòuhuǐ}”。 = Hôm nay Tiểu Vũ học được hai từ: "đánh răng" và "hối hận".
+T 李月觉得陈明应该戴帽子。 = S | 帽子别戴了.
+T 小雨牙疼跟刷牙的习惯有关系。 = Đ | 牙疼跟这个习惯有很大的关系.
+R Em bé giống bố ở điểm nào? = *头发 / 鼻子 / 眼睛 | 黑黑的头发像爸爸.
+R Vương Phương mệt đến mức nào? = *下了班就想睡觉 / 不想吃饭 / 生病了 | 累得下了班就想睡觉.
+D 如果明天下雨怎么办{bàn}？ = 如果下雨，我们就在家看电影。 | 如果…就…: nếu… thì….
+D 他今天怎么这么高兴？ = 他考了第一，高兴得跳{tiào}了起来。 | Tính từ + 得 + cụm từ nêu mức độ.
+C [如果]你有时间，就来我家玩儿吧。 = Nếu bạn rảnh thì đến nhà mình chơi nhé. | Câu điều kiện: 如果…就….
+C 她笑[得/的/地]眼睛都没有了。 = Cô ấy cười đến tít cả mắt. | Bổ ngữ trạng thái: 得.
+C 我[认为]他说得对。 = Tôi cho rằng anh ấy nói đúng. | 认为: cho rằng (nêu quan điểm).
+C 他的[头发]太长了，应该去剪{jiǎn}一剪。 = Tóc anh ấy dài quá, nên đi cắt. | Dài, đi cắt: 头发.
+C 他跟同事的[关系]很好。 = Quan hệ của anh ấy với đồng nghiệp rất tốt. | 跟…的关系.
+C 你应该先想想自己，再说[别人]。 = Bạn nên nghĩ về mình trước rồi hãy nói người khác. | 别人: người khác.
+C 每天睡觉以前都要[刷牙]。 = Trước khi đi ngủ phải đánh răng. | 刷牙: đánh răng.
+O 我 / 累得 / 不 / 想 / 说话 = Tôi mệt đến mức không muốn nói chuyện. | Tính từ + 得 + cụm động từ.
+O 他 / 有 / 一双 / 大大的 / 眼睛 = Cậu ấy có đôi mắt to tròn. | Tính từ đơn âm lặp lại + 的 + danh từ.
+# 3-17
+w 请假 一共 邻居 | 后来 爱好 | 办法 饱 为了 | 决定 选择 冬天 必须 根据 情况 渴
+? Bạn có thói quen xấu nào muốn bỏ? Bạn đã thử cách nào?
+@ Xin nghỉ phép
+李月：经理，我想请两天假。 = Thưa giám đốc, em muốn xin nghỉ hai ngày.
+张先生：有什么事吗？你今年一共请了几次假了？ = Có việc gì thế? Năm nay em xin nghỉ tổng cộng mấy lần rồi?
+李月：这是第一次。邻居家的奶奶病了，她的孩子都不在，我想照顾照顾她。 = Đây là lần đầu ạ. Bà cụ nhà hàng xóm bị ốm, con cái đều không ở đây, em muốn chăm bà một chút.
+张先生：好，去吧，有什么需要帮忙的就告诉我。 = Được, em đi đi, cần giúp gì cứ nói với anh.
+@ Từ ghét thành thích
+陈明：我以前不喜欢爬山，后来跟王方去了几次，就喜欢上了。 = Trước đây mình không thích leo núi, sau đi với Vương Phương vài lần thì thích.
+李月：你们有一样的爱好，真好。 = Hai người có chung sở thích, hay thật.
+陈明：是啊，谁都有自己的爱好，你也可以来试试。 = Ừ, ai cũng có sở thích riêng, bạn cũng thử đến xem.
+李月：好，让我考虑考虑{kǎolü kǎolü}。 = Được, để mình suy nghĩ đã.
+@ Cách bỏ đồ ngọt
+小雨：为了能瘦一点儿，我决定不吃甜的了。 = Để gầy đi một chút, em quyết định không ăn đồ ngọt nữa.
+大明：真的吗？那这块蛋糕我吃了。 = Thật không? Thế miếng bánh này anh ăn nhé.
+小雨：等等！我现在很饿，有什么办法吗？ = Khoan đã! Giờ em đói lắm, có cách nào không?
+大明：吃饱了饭，就不想吃蛋糕了。我们先去吃饭吧。 = Ăn cơm no rồi thì không muốn ăn bánh nữa. Mình đi ăn cơm trước đi.
+@ Lời khuyên mùa đông
+- 冬天到了，天气又干{gān}又冷，医生让大家多注意身体。 = Mùa đông đến, trời vừa khô vừa lạnh, bác sĩ khuyên mọi người chú ý sức khỏe.
++ 第一，每天必须多喝水，别等到渴了才喝。 = Thứ nhất, mỗi ngày phải uống nhiều nước, đừng đợi khát mới uống.
++ 第二，根据自己的情况选择运动：年轻人可以跑步，老人可以散散步{sànsan bù}。 = Thứ hai, chọn cách vận động theo tình hình của mình: người trẻ có thể chạy, người già có thể đi dạo.
++ 第三，早点儿睡觉，晚上少看手机。 = Thứ ba, ngủ sớm, buổi tối ít xem điện thoại.
+- 这些办法谁都知道，但是能做到的人不多。 = Những cách này ai cũng biết, nhưng người làm được thì không nhiều.
+T 李月今年请了很多次假。 = S | 这是第一次.
+T 陈明现在喜欢爬山。 = Đ | 后来…就喜欢上了.
+R Lý Nguyệt xin nghỉ để làm gì? = *照顾邻居奶奶 / 去爬山 / 去旅游 | 邻居家的奶奶病了…我想照顾照顾她.
+R Theo bác sĩ, khi nào nên uống nước? = *渴以前就喝 / 渴了才喝 / 吃饱以后 | 别等到渴了才喝.
+D 你为什么每天跑步？ = 为了身体健康。 | 为了 + mục đích.
+D 你去哪儿玩儿？ = 哪儿都不去，在家休息休息。 | Đại từ nghi vấn + 都/也: tất cả, không trừ cái nào.
+C [谁/什么/哪儿]都喜欢这个孩子。 = Ai cũng thích đứa bé này. | 谁都: ai cũng.
+C 我太忙了，今天[什么]也没吃。 = Mình bận quá, hôm nay chưa ăn gì cả. | 什么也没…: không … gì.
+C 我们班[一共]有二十五个人。 = Lớp tôi có tổng cộng hai mươi lăm người. | 一共 + số lượng.
+C [为了]学好汉语，他去了中国。 = Để học giỏi tiếng Hán, anh ấy sang Trung Quốc. | Mục đích đứng đầu câu: 为了.
+C 开车的时候[必须]注意安全{ānquán}。 = Khi lái xe phải chú ý an toàn. | 必须: bắt buộc phải.
+C 我吃[饱]了，不能再吃了。 = Tôi ăn no rồi, không ăn thêm được nữa. | 吃饱: ăn no.
+C 我感冒了，想[请假]一天。 = Tôi bị cảm, muốn xin nghỉ một ngày. | 请假: xin nghỉ; cũng nói 请一天假.
+C 他先是我的同事，[后来]成了我的丈夫。 = Ban đầu anh ấy là đồng nghiệp, về sau thành chồng tôi. | 后来 chỉ dùng cho việc đã qua.
+O 我们 / 去 / 公园 / 锻炼锻炼 / 吧 = Mình ra công viên tập một chút đi. | Động từ hai âm tiết lặp theo kiểu ABAB.
+O 哪个 / 手机 / 都 / 很 / 贵 = Chiếc điện thoại nào cũng đắt. | 哪 + lượng từ + danh từ + 都.
+# 3-18
+w 向 只{zhī} 嘴 动物 段 | 不但…而且… 有名 | 同意 相信 万 关于 机会 国家 | 种 奇怪 地 特点
+? Bạn đã xem bài báo hay phim nào về động vật chưa? Điều gì làm bạn ngạc nhiên nhất?
+@ Ở vườn thú
+小雨：叔叔，熊猫在哪边？ = Chú ơi, gấu trúc ở phía nào ạ?
+司机：从这儿向前走，看见一只大鸟{niǎo}的时候向左走，就到了。 = Đi thẳng từ đây, thấy con chim to thì rẽ trái là đến.
+小雨：您看，那只小熊猫嘴里吃着什么？ = Chú xem, con gấu trúc nhỏ kia miệng đang ăn gì thế?
+司机：吃竹子{zhúzi}呢。这种动物每天要吃十几个小时。 = Ăn trúc đấy. Loài này mỗi ngày phải ăn hơn mười tiếng.
+小雨：那只要有竹子，它就很高兴吧？ = Thế thì chỉ cần có trúc là nó vui rồi nhỉ?
+@ Một ca sĩ
+王方：这段音乐真好听，是谁的？ = Đoạn nhạc này hay thật, của ai thế?
+陈明：是一个年轻人写的。他不但会唱歌，而且会写歌。 = Của một bạn trẻ sáng tác. Anh ấy không những biết hát mà còn biết viết nhạc.
+王方：他有名吗？ = Anh ấy có nổi tiếng không?
+陈明：在他的国家很有名。只要他唱歌，票很快就卖{mài}完。 = Ở nước anh ấy thì rất nổi. Chỉ cần anh ấy hát là vé bán hết ngay.
+@ Xin bố mẹ đi du học
+王安：爸妈，关于留学的事，你们同意吗？ = Bố mẹ ơi, về chuyện du học, bố mẹ có đồng ý không ạ?
+妈妈：我们同意，这是一个很好的机会。 = Bố mẹ đồng ý, đây là cơ hội rất tốt.
+爸爸：一年要花几万块吧？只要你努力，钱不是问题。 = Một năm chắc tốn mấy vạn tệ nhỉ? Chỉ cần con cố gắng, tiền không thành vấn đề.
+王安：你们相信我，我一定会好好儿学习的。 = Bố mẹ tin con, con nhất định sẽ học hành tử tế.
+@ Loài vật kỳ lạ
+- 我最近看了一个关于动物的节目，很有意思。 = Gần đây tôi xem một chương trình về động vật, rất hay.
++ 世界上有一种奇怪的鸟，它不会飞{fēi}，但是会游泳。 = Trên thế giới có một loài chim kỳ lạ, không biết bay nhưng biết bơi.
++ 它走路的时候慢慢地走，像一个穿着黑衣服的老人。 = Nó đi chậm rãi, trông như một ông cụ mặc áo đen.
+- 这种鸟还有一个特点：爸爸妈妈会一起照顾孩子。 = Loài chim này còn một đặc điểm: bố mẹ cùng chăm con.
++ 看完以后，我高兴地告诉了弟弟，他不相信，说：“鸟怎么能不会飞呢？” = Xem xong tôi hớn hở kể cho em trai, nó không tin, bảo: "Chim sao lại không biết bay được?"
+T 写歌的年轻人不会唱歌。 = S | 他不但会唱歌，而且会写歌.
+T 王安的爸爸妈妈同意他去留学。 = Đ | 我们同意，这是一个很好的机会.
+R Đi xem gấu trúc, thấy con chim to thì rẽ hướng nào? = *向左 / 向右 / 向前 | 看见一只大鸟的时候向左走.
+R Loài chim trong chương trình có đặc điểm gì? = *不会飞，会游泳 / 会飞，不会游泳 / 走得很快 | 它不会飞，但是会游泳.
+D 我能学好汉语吗？ = 只要你努力，就一定能学好。 | 只要…就…: chỉ cần… là….
+D 这本书是关于什么的？ = 是关于中国历史的。 | 关于 + đề tài.
+C [只要]不下雨，我们就去爬山。 = Chỉ cần không mưa là chúng ta đi leo núi. | Điều kiện đủ: 只要…就….
+C 他买了一本[关于/为了/根据]动物的书。 = Anh ấy mua một quyển sách về động vật. | 关于: về (nội dung).
+C 她[不但]漂亮，[而且]很聪明。 = Cô ấy không những xinh mà còn thông minh. | 不但…而且…: tăng tiến.
+C 我家有两[只/条/个]猫。 = Nhà tôi có hai con mèo. | Lượng từ của 猫 là 只.
+C 他高兴[地/的/得]笑了。 = Anh ấy vui vẻ cười. | Trạng ngữ + 地 + động từ.
+C 妈妈不[同意]我一个人去旅游。 = Mẹ không đồng ý cho tôi đi du lịch một mình. | 同意: đồng ý.
+C 这是一个好[机会]，你应该试{shì}试。 = Đây là cơ hội tốt, bạn nên thử. | 机会: cơ hội.
+O 只要 / 你 / 来， / 我 / 就 / 高兴 = Chỉ cần bạn đến là mình vui. | 只要 ở vế điều kiện, 就 ở vế kết quả.
+O 他 / 一步{bù}一步 / 地 / 向 / 我 / 走来 = Anh ấy bước từng bước về phía tôi. | Trạng ngữ + 地; 向 + hướng + động từ.
+# 3-19
+w 耳朵 短 脸 | 马 张 位 | 蓝 秋天 过{guò} | 鸟 哭 黄河 船 经过
+? Bạn nhìn ảnh hồi nhỏ của mình có nhận ra không? Bạn đã thay đổi thế nào?
+@ Không nhận ra
+李月：你没看出来吗？这是我小时候。 = Bạn không nhận ra à? Đây là mình hồi nhỏ.
+陈明：真没看出来！头发这么短，脸圆圆{yuányuán}的，像个男孩子。 = Không nhận ra thật! Tóc ngắn thế này, mặt tròn xoe, trông như con trai.
+李月：那时候妈妈忙，短头发洗起来方便，她让我留{liú}短头发。 = Hồi đó mẹ bận, tóc ngắn gội cho tiện nên mẹ cho mình để tóc ngắn.
+陈明：耳朵倒{dào}是一点儿没变{biàn}，还是那么大！ = Riêng đôi tai thì chẳng đổi chút nào, vẫn to thế!
+@ Bức tranh ngựa
+客人：这张画上的马画得真好，像要从画上跑下来！ = Con ngựa trong tranh vẽ đẹp quá, như sắp chạy từ trong tranh ra!
+张先生：这是一位老先生送给我的。 = Đây là bức một cụ ông tặng tôi.
+客人：看得出来，他一定画了很多年。 = Nhìn là biết, chắc cụ vẽ nhiều năm rồi.
+张先生：是啊，六十多年了。他的画总是让人觉得很有力{lì}。 = Vâng, hơn sáu mươi năm. Tranh của cụ luôn khiến người ta thấy đầy sức sống.
+@ Đợi chị qua đường
+妈妈：秋天的天真{zhēn}蓝，我们走着去奶奶家吧。 = Trời thu xanh thật, mình đi bộ đến nhà bà đi.
+小雨：好。妈，过了这条马路{mǎlù}就到了吧？ = Vâng. Mẹ ơi, qua con đường này là đến phải không ạ?
+妈妈：对，记起来了？你三岁的时候来过。 = Đúng rồi, con nhớ ra rồi à? Con đến đây hồi ba tuổi.
+小雨：我想起来了，那棵{kē}大树下面有一只小狗！ = Con nhớ ra rồi, dưới cái cây to kia có một con chó nhỏ!
+@ Con thuyền trên sông Hoàng Hà
+- 很多年以前，一位老人每天在黄河边叫{jiào}船。 = Nhiều năm trước, ngày nào cũng có một cụ già gọi thuyền bên bờ Hoàng Hà.
++ 他的儿子坐船去了很远的地方，一直没回来。 = Con trai cụ đi thuyền đến nơi rất xa, mãi không về.
++ 每次有船经过，他都站起来看。 = Mỗi lần có thuyền đi qua, cụ đều đứng dậy nhìn.
+- 有一天，一只小鸟飞{fēi}过来，站在他的手上。 = Một hôm, có con chim nhỏ bay đến đậu trên tay cụ.
++ 老人笑了，然后又哭了：“你也是来告诉我，他快回来了吗？” = Cụ cười rồi lại khóc: "Cháu cũng đến báo cho ta rằng nó sắp về phải không?"
++ 这个故事让很多人哭了。 = Câu chuyện này khiến nhiều người bật khóc.
+T 陈明马上看出来照片上的人是李月。 = S | 真没看出来.
+T 小雨三岁的时候去过奶奶家。 = Đ | 你三岁的时候来过.
+R Vì sao hồi nhỏ Lý Nguyệt để tóc ngắn? = *洗起来方便 / 她是男孩子 / 她喜欢短的 | 短头发洗起来方便.
+R Cụ già đợi ai? = *他的儿子 / 一只小鸟 / 朋友 | 他的儿子坐船去了很远的地方.
+D 你想起来他叫什么了吗？ = 想起来了，他姓周{Zhōu}。 | 想起来: nhớ ra.
+D 是什么让你这么难过{nánguò}？ = 刚才看的电影让我很难过。 | 让/使 + người + trạng thái.
+C 你看[出来/起来/下来]了吗？这是我姐姐。 = Bạn nhận ra chưa? Đây là chị mình. | 看出来: nhìn ra, nhận ra.
+C 这件事[让/把/被]我很高兴。 = Chuyện này khiến tôi rất vui. | 让 + người + trạng thái.
+C 我想[起来]了，我的手机在车上。 = Mình nhớ ra rồi, điện thoại ở trên xe. | 想起来: nhớ lại được điều đã quên.
+C 老师，那[位]先生找您。 = Thưa cô, có vị kia tìm cô ạ. | 位: lượng từ lịch sự chỉ người.
+C 请给我一[张]纸{zhǐ}。 = Cho tôi một tờ giấy. | Lượng từ của 纸, 画, 票 là 张.
+C 我每天上班都[经过]这个公园。 = Ngày nào đi làm tôi cũng đi qua công viên này. | 经过: đi ngang qua.
+C 小孩子饿了就会[哭]。 = Trẻ con đói là sẽ khóc. | 哭: khóc.
+O 这个 / 办法 / 使 / 问题 / 更 / 简单 / 了 = Cách này khiến vấn đề đơn giản hơn. | 使 + đối tượng + kết quả.
+O 我 / 看不出来 / 他 / 有 / 五十岁 = Tôi không nhìn ra là ông ấy đã năm mươi tuổi. | V + 不出来: không nhận ra được.
+# 3-20
+w 照相机 被 难过 | 东 关心 | 只有…才… 成绩 碗 分{fēn} | 解决 试 真正 多么 信用卡
+? Người nào hoặc cuốn sách nào đã làm thay đổi thói quen của bạn? Thay đổi ra sao?
+@ Máy ảnh bị mượn mất
+李月：你的照相机呢？我想借用一下。 = Máy ảnh của bạn đâu? Mình muốn mượn một chút.
+陈明：被我弟弟借走了，他去旅游了。 = Bị em trai mình mượn mất rồi, nó đi du lịch.
+李月：你那辆自行车呢？也被他骑走了？ = Còn xe đạp của bạn? Cũng bị nó lấy đi rồi à?
+陈明：自行车上个星期坏了，我难过了好几天。 = Xe đạp hỏng tuần trước rồi, mình buồn mất mấy hôm.
+@ Chuyển đi phía đông
+王方：听说你要去东边的城市工作了？ = Nghe nói anh sắp đến thành phố phía đông làm việc à?
+谢文：是啊，公司让我去那儿的新办公室。 = Ừ, công ty cử tôi đến văn phòng mới ở đó.
+王方：你太太呢？她一起去吗？ = Còn vợ anh? Chị ấy đi cùng không?
+谢文：她很关心我的工作，说我去哪儿她就去哪儿。 = Cô ấy rất quan tâm công việc của tôi, bảo tôi đi đâu cô ấy đi đó.
+@ Bát đĩa ai rửa
+妈妈：你怎么才考了六十分？ = Sao con chỉ được có sáu mươi điểm?
+小雨：题太难了。妈，只有我一个人是六十分，别的同学更低{dī}！ = Đề khó quá ạ. Mẹ ơi, có mỗi con được sáu mươi, các bạn khác còn thấp hơn!
+妈妈：不能总跟别人比。只有自己努力，成绩才会提高。 = Không nên cứ so với người khác. Chỉ có tự mình cố gắng thì thành tích mới lên.
+小雨：我知道了。今天的碗我来洗，洗完我就去复习。 = Con biết rồi ạ. Hôm nay để con rửa bát, rửa xong con đi ôn bài ngay.
+@ Người thay đổi tôi
+- 我以前买东西从来{cónglái}不看钱，信用卡一个月就花完了。 = Trước đây tôi mua đồ chẳng bao giờ nhìn giá, thẻ tín dụng một tháng là tiêu hết.
++ 有一次想给妈妈买生日礼物，才发现没钱了，我难过极了。 = Có lần muốn mua quà sinh nhật cho mẹ, tôi mới phát hiện hết tiền, buồn vô cùng.
+- 后来，我被一个朋友影响了。 = Về sau tôi chịu ảnh hưởng của một người bạn.
++ 她说：“买以前先问问自己：这是真正需要的东西吗？” = Cô ấy nói: "Trước khi mua hãy tự hỏi: đây có phải thứ mình thực sự cần không?"
++ 我试了一个月，问题就解决了。 = Tôi thử một tháng, vấn đề được giải quyết.
++ 有一个这样的朋友，是多么好的事啊！ = Có một người bạn như thế, tốt biết bao!
+T 陈明的自行车被弟弟骑走了。 = S | 自行车上个星期坏了.
+T 谢文的太太会跟他一起去东边的城市。 = Đ | 我去哪儿她就去哪儿.
+R Theo mẹ, làm sao để thành tích tốt lên? = *自己努力 / 跟别人比 / 洗碗 | 只有自己努力，成绩才会提高.
+R Trước khi mua đồ, người bạn khuyên tự hỏi điều gì? = *是不是真正需要 / 贵不贵 / 漂亮不漂亮 | 这是真正需要的东西吗.
+D 我的蛋糕呢？ = 被妹妹吃了。 | A 被 B + động từ + phần khác: bị động.
+D 怎么才能学好汉语？ = 只有多听多说才能学好。 | 只有…才…: điều kiện duy nhất.
+C 我的词典[被/把/让人]王安借走了。 = Từ điển của tôi bị Vương An mượn mất rồi. | Chủ ngữ là vật chịu tác động: 被.
+C [只有]多练习，才能写好汉字。 = Chỉ có luyện nhiều mới viết đẹp chữ Hán. | 只有 đi với 才; 只要 đi với 就.
+C 大家都很[关心]他的健康。 = Mọi người đều quan tâm đến sức khỏe của ông ấy. | 关心: quan tâm.
+C 这双鞋{xié}你先[试]一下，看看大小。 = Bạn thử đôi giày này trước xem cỡ thế nào. | 试: thử.
+C 他这次考试的[成绩]很好。 = Kết quả thi lần này của cậu ấy rất tốt. | 成绩: thành tích, điểm.
+C 这个问题不难[解决]。 = Vấn đề này không khó giải quyết. | 解决问题: giải quyết vấn đề.
+C 这儿的山[多么]漂亮啊！ = Núi ở đây đẹp biết bao! | 多么 + tính từ + 啊: cảm thán.
+O 他 / 没 / 被 / 老师 / 发现 = Cậu ấy không bị thầy phát hiện. | 没 đứng trước 被.
+O 只有 / 你 / 去 / 才 / 能 / 解决 / 问题 = Chỉ có bạn đi mới giải quyết được vấn đề. | 只有…才….

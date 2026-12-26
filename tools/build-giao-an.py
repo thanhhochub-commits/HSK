@@ -20,7 +20,7 @@ from pypinyin import Style, pinyin
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "giao-an"
 HAN = re.compile(r"[\u3400-\u9fff]")
-NAMES = {"王安": "Wáng Ān", "陈明": "Chén Míng", "李月": "Lǐ Yuè", "大明": "Dàmíng", "李文": "Lǐ Wén", "王方": "Wáng Fāng",
+NAMES = {"小方": "Xiǎo Fāng", "张经理": "Zhāng jīnglǐ", "张太太": "Zhāng tàitai", "王安": "Wáng Ān", "陈明": "Chén Míng", "李月": "Lǐ Yuè", "大明": "Dàmíng", "李文": "Lǐ Wén", "王方": "Wáng Fāng",
          "谢文": "Xiè Wén", "小月": "Xiǎo Yuè", "小雨": "Xiǎo Yǔ", "李老师": "Lǐ lǎoshī", "王老师": "Wáng lǎoshī",
          "张先生": "Zhāng xiānsheng", "王小姐": "Wáng xiǎojiě", "美国": "Měiguó", "中国": "Zhōngguó", "北京": "Běijīng",
          "上海": "Shànghǎi", "中国人": "Zhōngguó rén", "美国人": "Měiguó rén", "越南": "Yuènán"}
@@ -34,7 +34,9 @@ FIX = {"我们": "wǒmen", "上": "shàng", "学生": "xuésheng", "回来": "hu
        "家": "jiā", "数": "shù", "中": "zhōng", "空": "kōng", "便": "biàn", "少": "shǎo", "号": "hào", "差": "chà", "当": "dāng",
        "看看": "kànkan", "说说": "shuōshuo", "想想": "xiǎngxiang", "试试": "shìshi", "听听": "tīngting", "问问": "wènwen",
        "你好": "nǐ hǎo", "您好": "nín hǎo", "一个人": "yí gè rén", "一起来": "yìqǐ lái", "一起去": "yìqǐ qù", "那天": "nà tiān", "分钟": "fēnzhōng",
-       "谢谢": "xièxie", "那个人": "nàge rén", "这个人": "zhège rén", "哪个人": "nǎge rén", "几个人": "jǐ gè rén", "两个人": "liǎng gè rén", "三个人": "sān gè rén", "每个人": "měi gè rén",
+       "谢谢": "xièxie", "因为": "yīnwèi", "所以": "suǒyǐ", "虽然": "suīrán", "但是": "dànshì", "有时间": "yǒu shíjiān", "别看": "bié kàn", "都会": "dōu huì", "写作业": "xiě zuòyè", "也好吃": "yě hǎochī",
+       "第一": "dì yī", "画画儿": "huà huàr", "踢足球": "tī zúqiú", "朋友们": "péngyoumen", "看看书": "kànkan shū", "走走": "zǒuzou", "聊聊": "liáoliao", "找找": "zhǎozhao", "坐坐": "zuòzuo", "写写": "xiěxie", "等等": "děngdeng", "尝尝": "chángchang",
+       "咖啡馆": "kāfēiguǎn", "这样": "zhèyàng", "那样": "nàyàng", "今年": "jīnnián", "上边": "shàngbian", "西边": "xībian", "东边": "dōngbian", "上面": "shàngmiàn", "可爱": "kě'ài", "大学生": "dàxuéshēng", "那个人": "nàge rén", "这个人": "zhège rén", "哪个人": "nǎge rén", "几个人": "jǐ gè rén", "两个人": "liǎng gè rén", "三个人": "sān gè rén", "每个人": "měi gè rén",
        "姓谢": "xìng Xiè", "姓王": "xìng Wáng", "姓张": "xìng Zhāng", "姓李": "xìng Lǐ", "穿着": "chuān zhe", "进去": "jìnqu", "先进去": "xiān jìnqu", "这个星期": "zhège xīngqī", "天天": "tiāntiān", "第一天": "dì yī tiān", "最好吃": "zuì hǎochī", "过生日": "guò shēngrì", "过新年": "guò xīnnián", "帮帮": "bāngbang", "好好儿": "hǎohāor", "点儿": "diǎnr",
        "早点儿": "zǎo diǎnr", "近点儿": "jìn diǎnr", "同事": "tóngshì", "大家": "dàjiā", "一会儿": "yíhuìr", "玩儿": "wánr", "房子": "fángzi", "年轻": "niánqīng", "明年": "míngnián", "有点儿": "yǒudiǎnr", "不要": "bú yào", "是不是": "shì bu shì", "去不去": "qù bu qù", "要不要": "yào bu yào", "好不好": "hǎo bu hǎo", "能不能": "néng bu néng", "对不对": "duì bu duì", "有没有": "yǒu méiyǒu", "来不来": "lái bu lái",
        "会不会": "huì bu huì", "大不大": "dà bu dà", "想不想": "xiǎng bu xiǎng", "回家": "huí jiā", "学汉语": "xué Hànyǔ", "说汉语": "shuō Hànyǔ"}
@@ -59,12 +61,16 @@ for h, p, v, k, _ in DATA["old"]:
     OLD.setdefault(h, (p, v, k))
 for h, p, v, k, lv in DATA["cat"]:
     CAT.setdefault(re.sub(r"[（(].*?[)）]|\d+$", "", h).strip(), []).append((p, v, k, lv))
-READ = {h: v[0][0].split("/")[0].strip() for h, v in CAT.items() if len(h) > 1}  # headword -> pinyin for running text
+READ = {h: v[0][0].split("/")[0].strip().replace("’", "'") for h, v in CAT.items() if len(h) > 1 and "(" not in v[0][0]}  # headword -> pinyin for running text
 
 
 NUM = dict(zip("零〇一二三四五六七八九十百千万亿两", "líng líng yī èr sān sì wǔ liù qī bā jiǔ shí bǎi qiān wàn yì liǎng".split()))
 TONE4 = re.compile(r"^[^aeiouüāáǎēéěīíǐōóǒūúǔǖǘǚ]*[aeiouü]*[àèìòùǜ]", re.I)
 TONE0 = re.compile(r"^[a-zü']+$", re.I)
+
+
+VERBS = set("看听找睡起放吃来记说买学做写走想坐住拿用受离忘分谈聊打搬回猜数认")
+RESULTS = {"见", "到", "着", "来", "下", "及", "住", "完", "清楚", "懂", "起", "了", "出来", "出去", "动", "上", "清", "开", "进", "去", "起来", "下来", "下去", "明白", "出"}
 
 
 def syllables(text):
@@ -116,8 +122,13 @@ def to_pinyin(text, extra):
         else:
             out.append(other)
             hans.append(other)
+    for i, w in enumerate(hans[:-1]):
+        if len(w) == 1 and w == hans[i + 1] and HAN.match(w):  # 慢慢
+            out[i], out[i + 1] = out[i] + out[i + 1], ""
     for i, w in enumerate(hans[:-1]):  # 不 and 一 are written with the tone they are read with, as in the books
-        if w == "不" and TONE4.match(out[i + 1]):
+        if w == "不" and i and (hans[i - 1] == hans[i + 1] or hans[i - 1] in VERBS and hans[i + 1] in RESULTS):
+            out[i] = "bu"  # 甜不甜, 看不清楚
+        elif w == "不" and TONE4.match(out[i + 1]):
             out[i] = "bú"
         elif w == "一" and HAN.match(hans[i + 1]) and hans[i + 1] not in ("月", "号", "日") and not (i and hans[i - 1] in ("星期", "第", "初", "周")):
             out[i] = "yí" if TONE4.match(out[i + 1]) or hans[i + 1] == "个" else "yì" if not TONE0.match(out[i + 1]) else "yī"
@@ -125,17 +136,18 @@ def to_pinyin(text, extra):
     s = re.sub(r"\s*([，。！？、：；…—,.!?])\s*", lambda m: {"，": ", ", "。": ". ", "！": "! ", "？": "? ", "、": ", ", "：": ": ", "；": "; "}.get(m[1], m[1] + " "), s)
     s = re.sub(r"\s*“\s*", " “", s); s = re.sub(r"\s*”\s*", "” ", s); s = re.sub(r"\s*《\s*", " “", s); s = re.sub(r"\s*》\s*", "” ", s)
     s = re.sub(r"\s+", " ", re.sub(r"” ([,.!?;:])", r"”\1", s)).strip()
-    return re.sub(r"(^[“\s]*|[.!?] [“]?)([a-zàáǎāèéěēìíǐīòóǒōùúǔūǜ])", lambda m: m[1] + m[2].upper(), s)
+    return re.sub(r"(^[“\s]*|: “|[.!?] [“]?)([a-zàáǎāèéěēìíǐīòóǒōùúǔūǜ])", lambda m: m[1] + m[2].upper(), s)
 
 
 def _runs(text):
-    """(forced?, pinyin, plain) pieces: 长{zhǎng} forces a reading for the character before the brace."""
+    """(forced?, pinyin, plain) pieces: 长{zhǎng} forces the reading of as many characters before the brace as it has syllables."""
+    split = lambda t: [("", "", x) for x in re.findall(r"[\u3400-\u9fff]+|[^\u3400-\u9fff]+", t)]
     pieces, pos = [], 0
-    for m in re.finditer(r"([\u3400-\u9fff])\{([^}]+)\}", text):
-        pieces += [("", "", x) for x in re.findall(r"[\u3400-\u9fff]+|[^\u3400-\u9fff]+", text[pos:m.start()])]
-        pieces.append((m[1], m[2], ""))
+    for m in re.finditer(r"\{([^}]+)\}", text):
+        n = len(re.findall(r"[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+", m[1])) + (text[m.start() - 1] == "儿" and m[1][-1] == "r")
+        pieces += split(text[pos:m.start() - n]) + [(text[m.start() - n:m.start()], m[1], "")]
         pos = m.end()
-    return pieces + [("", "", x) for x in re.findall(r"[\u3400-\u9fff]+|[^\u3400-\u9fff]+", text[pos:])]
+    return pieces + split(text[pos:])
 
 
 def plain(text):
@@ -168,7 +180,7 @@ for row in (SRC / "nghia.txt").read_text(encoding="utf8").splitlines():
 
 
 def word(spec, level, warn, where):
-    f = spec.split("~")
+    f = spec.replace("_", " ").split("~")  # 词~pinyin~nghĩa~loại overrides everything; _ stands for a space
     h, p, v, k = (f + ["", "", ""])[:4]
     if h in MINE:
         v, k, p = v or MINE[h][0], k or MINE[h][1], p or MINE[h][2]
@@ -177,7 +189,7 @@ def word(spec, level, warn, where):
     src = old or (cat[0][:3] if cat else ("", "", ""))
     if not v and not old:
         warn.append(f"{where} {h}: nghĩa từ kho -> {src[0]} | {src[1]}")
-    p, v, k = p or src[0].split("/")[0].strip(), v or src[1], tidy_kind(k or src[2] or (cat[0][2] if cat else ""))
+    p, v, k = p or src[0].split("/")[0].strip().replace("’", "'"), v or src[1], tidy_kind(k or src[2] or (cat[0][2] if cat else ""))
     p = p or ("".join(syllables(h)) if v else "")
     if not p or not v:
         raise SystemExit(f"{where}: thiếu pinyin/nghĩa cho {h}")
@@ -194,7 +206,7 @@ def parse(level):
             cur = {"key": line[1:].strip(), "w": [], "q": "", "t": [], "x": [], "g": []}
             lessons.append(cur)
         elif line[:2] == "w ":
-            cur["w"] = [g.split() if "~" not in g else [x.strip() for x in re.split(r"\s{2,}|;", g) if x.strip()] for g in line[2:].split("|")]
+            cur["w"] = [g.split() for g in line[2:].split("|")]
         elif line[0] == "?":
             cur["q"] = line[1:].strip()
         elif line[0] == "@":

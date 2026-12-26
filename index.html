@@ -151,7 +151,10 @@
       schedule();
     })();
     // Keeps the site on the device, so that the next visit opens at once and works on a weak or lost connection.
-    if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => {
+      const first = !navigator.serviceWorker.controller;
+      navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).then(reg => { if (first) reg.active.postMessage({ keep: ['/', ...performance.getEntriesByType('resource').map(r => r.name)] }); }).catch(() => {});
+    });
   </script>
 </body>
 </html>

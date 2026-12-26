@@ -20,7 +20,7 @@ from pypinyin import Style, pinyin
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "giao-an"
 HAN = re.compile(r"[\u3400-\u9fff]")
-NAMES = {"小方": "Xiǎo Fāng", "张经理": "Zhāng jīnglǐ", "张太太": "Zhāng tàitai", "王安": "Wáng Ān", "陈明": "Chén Míng", "李月": "Lǐ Yuè", "大明": "Dàmíng", "李文": "Lǐ Wén", "王方": "Wáng Fāng",
+NAMES = {"小马": "Xiǎo Mǎ", "小谢": "Xiǎo Xiè", "小张": "Xiǎo Zhāng", "小王": "Xiǎo Wáng", "大卫": "Dàwèi", "法国": "Fǎguó", "香山": "Xiāngshān", "云南": "Yúnnán", "小方": "Xiǎo Fāng", "张经理": "Zhāng jīnglǐ", "张太太": "Zhāng tàitai", "王安": "Wáng Ān", "陈明": "Chén Míng", "李月": "Lǐ Yuè", "大明": "Dàmíng", "李文": "Lǐ Wén", "王方": "Wáng Fāng",
          "谢文": "Xiè Wén", "小月": "Xiǎo Yuè", "小雨": "Xiǎo Yǔ", "李老师": "Lǐ lǎoshī", "王老师": "Wáng lǎoshī",
          "张先生": "Zhāng xiānsheng", "王小姐": "Wáng xiǎojiě", "美国": "Měiguó", "中国": "Zhōngguó", "北京": "Běijīng",
          "上海": "Shànghǎi", "中国人": "Zhōngguó rén", "美国人": "Měiguó rén", "越南": "Yuènán"}
@@ -39,17 +39,18 @@ FIX = {"我们": "wǒmen", "上": "shàng", "学生": "xuésheng", "回来": "hu
        "咖啡馆": "kāfēiguǎn", "这样": "zhèyàng", "那样": "nàyàng", "今年": "jīnnián", "上边": "shàngbian", "西边": "xībian", "东边": "dōngbian", "上面": "shàngmiàn", "可爱": "kě'ài", "大学生": "dàxuéshēng", "那个人": "nàge rén", "这个人": "zhège rén", "哪个人": "nǎge rén", "几个人": "jǐ gè rén", "两个人": "liǎng gè rén", "三个人": "sān gè rén", "每个人": "měi gè rén",
        "姓谢": "xìng Xiè", "姓王": "xìng Wáng", "姓张": "xìng Zhāng", "姓李": "xìng Lǐ", "穿着": "chuān zhe", "进去": "jìnqu", "先进去": "xiān jìnqu", "这个星期": "zhège xīngqī", "天天": "tiāntiān", "第一天": "dì yī tiān", "最好吃": "zuì hǎochī", "过生日": "guò shēngrì", "过新年": "guò xīnnián", "帮帮": "bāngbang", "好好儿": "hǎohāor", "点儿": "diǎnr",
        "早点儿": "zǎo diǎnr", "近点儿": "jìn diǎnr", "同事": "tóngshì", "大家": "dàjiā", "一会儿": "yíhuìr", "玩儿": "wánr", "房子": "fángzi", "年轻": "niánqīng", "明年": "míngnián", "有点儿": "yǒudiǎnr", "不要": "bú yào", "是不是": "shì bu shì", "去不去": "qù bu qù", "要不要": "yào bu yào", "好不好": "hǎo bu hǎo", "能不能": "néng bu néng", "对不对": "duì bu duì", "有没有": "yǒu méiyǒu", "来不来": "lái bu lái",
-       "会不会": "huì bu huì", "大不大": "dà bu dà", "想不想": "xiǎng bu xiǎng", "回家": "huí jiā", "学汉语": "xué Hànyǔ", "说汉语": "shuō Hànyǔ"}
+       "多个人": "duō gè rén", "真是": "zhēn shì", "好听的话": "hǎotīng de huà", "说的话": "shuō de huà", "放下": "fàngxià", "面对面": "miànduìmiàn", "陪同学": "péi tóngxué", "别说": "bié shuō", "假话": "jiǎhuà", "人们": "rénmen", "孩子们": "háizimen", "音乐会": "yīnyuèhuì", "不满": "bù mǎn", "散散步": "sànsan bù", "擦擦": "cāca", "洗洗": "xǐxi", "爬爬山": "pápa shān", "醒醒": "xǐngxing", "一天天": "yì tiāntiān", "赢得": "yíng de", "得了第一": "dé le dì yī", "从小事": "cóng xiǎoshì", "小事": "xiǎoshì", "十分钟": "shí fēnzhōng", "有意见": "yǒu yìjiàn", "电子邮件": "diànzǐ yóujiàn", "水龙头": "shuǐlóngtóu", "一地": "yí dì", "过分": "guòfèn", "地上": "dìshang", "离开车": "lí kāichē", "从不": "cóng bù", "纸杯": "zhǐbēi", "睡觉前": "shuìjiào qián", "国外": "guówài", "把手上": "bǎ shǒu shang", "从小鸟": "cóng xiǎoniǎo", "只好在": "zhǐhǎo zài", "最好听": "zuì hǎotīng", "最好的": "zuì hǎo de", "校车": "xiàochē", "海边": "hǎibiān", "北京人": "Běijīngrén", "心情": "xīnqíng", "一只": "yì zhī", "两只": "liǎng zhī", "这只": "zhè zhī", "那只": "nà zhī", "几只": "jǐ zhī", "体重": "tǐzhòng", "坚持": "jiānchí", "暖和": "nuǎnhuo", "作品": "zuòpǐn", "根本": "gēnběn", "忍不住": "rěnbuzhù", "长大": "zhǎngdà", "祝贺": "zhùhè", "钥匙": "yàoshi", "机会": "jīhuì", "美丽": "měilì", "口袋": "kǒudai", "笑话": "xiàohua", "会不会": "huì bu huì", "大不大": "dà bu dà", "想不想": "xiǎng bu xiǎng", "回家": "huí jiā", "学汉语": "xué Hànyǔ", "说汉语": "shuō Hànyǔ"}
 
 
 def catalog():
     js = r"""
 const vm=require('vm'),fs=require('fs'),w={};w.window=w;vm.createContext(w);
+vm.runInContext(fs.readFileSync('hsk-giao-an-chu-de-v1.js','utf8'),w);
 for(const m of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"?]+)/g))
  if(/^hsk-(vocab-list|vocab-corr|linked|supplement|capstone|learning|study-content|curriculum)/.test(m[1]))vm.runInContext(fs.readFileSync(m[1],'utf8'),w);
 const map=new Map(),bad=["2:72","2:74","2:100","2:130"];
 for(const i of [...w.HSK_VOCAB_IMPORTED,...w.HSK_VOCAB_CORRECTIONS])map.set(i.level+':'+i.n,i);
-const cat=[...map.values()].filter(i=>!bad.includes(i.level+':'+i.n)&&i.h&&i.p&&i.v).map(i=>[i.h,i.p.replace(/ı\u030c/g,'ǐ'),i.v,i.kind||'',i.level]);
+const cat=[...map.values()].filter(i=>!bad.includes(i.level+':'+i.n)&&i.h&&i.p&&i.v).map(i=>[i.h,i.p.replace(/ı\u030c/g,'ǐ'),w.HSK_GIAO_AN_MEANINGS[i.level]?.[i.h+'/'+i.p]||w.HSK_GIAO_AN_MEANINGS[i.level]?.[i.h]||i.v,i.kind||'',i.level]);
 const old=w.DUCK_LINKED_LESSONS_V727.concat(w.DUCK_SUPPLEMENT_LESSONS_V729).flatMap(l=>l.words.map(x=>[x.h,x.p,x.v,x.pos||'',l.id]));
 process.stdout.write(JSON.stringify({cat,old,grammar:Object.keys(w.HSK_CURRICULUM_V26.lessons)}));"""
     return json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, check=True).stdout)
@@ -69,7 +70,7 @@ TONE4 = re.compile(r"^[^aeiouüāáǎēéěīíǐōóǒūúǔǖǘǚ]*[aeiouü]*[
 TONE0 = re.compile(r"^[a-zü']+$", re.I)
 
 
-VERBS = set("看听找睡起放吃来记说买学做写走想坐住拿用受离忘分谈聊打搬回猜数认")
+VERBS = set("跑停赶装改站穿看听找睡起放吃来记说买学做写走想坐住拿用受离忘分谈聊打搬回猜数认")
 RESULTS = {"见", "到", "着", "来", "下", "及", "住", "完", "清楚", "懂", "起", "了", "出来", "出去", "动", "上", "清", "开", "进", "去", "起来", "下来", "下去", "明白", "出"}
 
 
@@ -136,7 +137,7 @@ def to_pinyin(text, extra):
     s = re.sub(r"\s*([，。！？、：；…—,.!?])\s*", lambda m: {"，": ", ", "。": ". ", "！": "! ", "？": "? ", "、": ", ", "：": ": ", "；": "; "}.get(m[1], m[1] + " "), s)
     s = re.sub(r"\s*“\s*", " “", s); s = re.sub(r"\s*”\s*", "” ", s); s = re.sub(r"\s*《\s*", " “", s); s = re.sub(r"\s*》\s*", "” ", s)
     s = re.sub(r"\s+", " ", re.sub(r"” ([,.!?;:])", r"”\1", s)).strip()
-    return re.sub(r"(^[“\s]*|: “|[.!?] [“]?)([a-zàáǎāèéěēìíǐīòóǒōùúǔūǜ])", lambda m: m[1] + m[2].upper(), s)
+    return re.sub(r"(^[“\s]*|: “|[.!?]”? [“]?)([a-zàáǎāèéěēìíǐīòóǒōùúǔūǜ])", lambda m: m[1] + m[2].upper(), s)
 
 
 def _runs(text):
@@ -145,7 +146,11 @@ def _runs(text):
     pieces, pos = [], 0
     for m in re.finditer(r"\{([^}]+)\}", text):
         n = len(re.findall(r"[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+", m[1])) + (text[m.start() - 1] == "儿" and m[1][-1] == "r")
-        pieces += split(text[pos:m.start() - n]) + [(text[m.start() - n:m.start()], m[1], "")]
+        plain_text = text[pos:m.start() - n]
+        if pieces and not plain_text:  # 口{kǒu}袋{dài} is one word
+            pieces[-1] = (pieces[-1][0] + text[m.start() - n:m.start()], pieces[-1][1] + m[1], "")
+        else:
+            pieces += split(plain_text) + [(text[m.start() - n:m.start()], m[1], "")]
         pos = m.end()
     return pieces + split(text[pos:])
 
@@ -179,6 +184,9 @@ for row in (SRC / "nghia.txt").read_text(encoding="utf8").splitlines():
         MINE[h.strip()] = [x.strip() for x in (rest + "||").split("|")[:3]]
 
 
+LACK = []  # words with no meaning anywhere: add them to nghia.txt
+
+
 def word(spec, level, warn, where):
     f = spec.replace("_", " ").split("~")  # 词~pinyin~nghĩa~loại overrides everything; _ stands for a space
     h, p, v, k = (f + ["", "", ""])[:4]
@@ -192,7 +200,7 @@ def word(spec, level, warn, where):
     p, v, k = p or src[0].split("/")[0].strip().replace("’", "'"), v or src[1], tidy_kind(k or src[2] or (cat[0][2] if cat else ""))
     p = p or ("".join(syllables(h)) if v else "")
     if not p or not v:
-        raise SystemExit(f"{where}: thiếu pinyin/nghĩa cho {h}")
+        LACK.append(f"{where}: thiếu pinyin/nghĩa cho {h}")
     return [h, p, v, k]
 
 
@@ -231,7 +239,7 @@ def exercises(les, words):
             title, rule, *exs = [x.strip() for x in body.split("|")]
             grammar.append({"kind": "grammar" if t == "G" else "usage", "title": title, "rule": rule, "examples": [[y.strip() for y in e.split(" = ")] for e in exs]})
             continue
-        body, _, why = body.partition(" | ")
+        body, _, why = plain(body).partition(" | ")
         q, _, a = body.partition(" = ")
         if not a or not why:
             raise SystemExit(f"{les['key']} dòng {no}: thiếu đáp án hoặc lời giải")
@@ -249,7 +257,8 @@ def exercises(les, words):
             m = re.search(r"\[([^\]]+)\]", q)
             right, *wrong = m[1].split("/")
             near = sorted([h for h in hs if h != right and h not in q], key=lambda h: (kinds.get(h) != kinds.get(right), abs(len(h) - len(right)), zlib.crc32((h + q).encode())))
-            ex.append(mcq(q.replace(m[0], "____"), right, wrong or near, why, "vocab", "Chọn từ điền vào chỗ trống", a))
+            gap = re.sub(r"\[([^\]/]+)[^\]]*\]", r"\1", q.replace(m[0], "____"))
+            ex.append(mcq(gap, right, wrong or near, why, "vocab", "Chọn từ điền vào chỗ trống", a))
         else:
             tok = [x.strip() for x in q.split(" / ")]
             end = {"?": "？", "!": "！"}.get(a[-1], "。")
@@ -304,6 +313,8 @@ def build(level):
             out[key]["g"] = grammar
         elif f"book-{key}" not in DATA["grammar"]:
             warn.append(f"{key} chưa có ngữ pháp")
+    if LACK:
+        raise SystemExit("\n".join(LACK))
     body = ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in out.items())
     (ROOT / f"hsk-giao-an-{level}-v1.js").write_text(f"// Generated by tools/build-giao-an.py from tools/giao-an/hsk{level}.txt\nwindow.HSK_GIAO_AN_DATA=Object.assign(window.HSK_GIAO_AN_DATA||{{}},{{\n{body}\n}});\n", encoding="utf8")
     print(f"HSK {level}: {len(out)} bài, {sum(len(g) for v in out.values() for g in v['w'])} từ, {sum(len(v['r']) + len(v['e']) for v in out.values())} câu hỏi")

@@ -11,8 +11,8 @@
 :is(#_,html) main .ga-text>header{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--kc-line)}
 :is(#_,html) main .ga-text>header h3{grid-column:1;margin:2px 0 0;font:600 19px/1.4 var(--kc-display);color:var(--kc-ink)}
 :is(#_,html) main .ga-text>header .btn{grid-column:2;grid-row:1/3;white-space:nowrap}
-:is(#_,html) main .ga-line{display:grid;grid-template-columns:72px minmax(0,1fr) 40px;gap:0 12px;align-items:start;padding:9px 8px;border-radius:12px;transition:background .2s}
-:is(#_,html) main .ga-line.is-solo{grid-template-columns:minmax(0,1fr) 40px}
+:is(#_,html) main .ga-line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:9px 8px;border-radius:12px;transition:background .2s}
+:is(#_,html) main .ga-line.is-solo{grid-template-columns:minmax(0,1fr) auto}
 :is(#_,html) main .ga-line.is-reading,:is(#_,html) main .ga-cn .is-reading{background:var(--kc-mint)}
 :is(#_,html) main .ga-who{padding-top:2px;font:600 15px/1.8 var(--kc-hanzi);color:var(--kc-lacquer)}
 :is(#_,html) main .is-py .ga-who{padding-top:22px}
@@ -21,8 +21,14 @@
 :is(#_,html) main .is-py .ga-py{display:block}
 :is(#_,html) main .ga-vi{display:none;margin:2px 0 0;font-size:15px;line-height:1.6;color:var(--kc-text)}
 :is(#_,html) main .is-vi .ga-vi{display:block}
-:is(#_,html) main .ga-line .ga-speak{width:40px;height:40px;min-height:40px;padding:0;border:0!important;border-radius:50%;background:transparent!important;color:var(--kc-muted)!important;box-shadow:none}
-:is(#_,html) main .ga-line .ga-speak:hover{background:var(--kc-blush)!important;color:var(--kc-lacquer)!important}
+:is(#_,html) main .ga-acts .ga-speak{width:40px;height:40px;min-height:40px;padding:0;border:0!important;border-radius:50%;background:transparent!important;color:var(--kc-muted)!important;box-shadow:none}
+:is(#_,html) main .ga-acts .ga-speak[aria-pressed=true]{background:var(--kc-lacquer)!important;color:var(--kc-paper)!important}
+:is(#_,html) main .ga-acts{display:flex;gap:2px}
+:is(#_,html) main .ga-heard{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--kc-muted)}
+:is(#_,html) main .ga-heard p{margin:0}
+:is(#_,html) main .ga-heard span[class]{font:500 18px/1.8 var(--kc-hanzi);color:var(--kc-ink)}
+:is(#_,html) main .ga-heard span.is-miss{color:var(--kc-lacquer);text-decoration:underline wavy}
+:is(#_,html) main .ga-acts .ga-speak:hover{background:var(--kc-blush)!important;color:var(--kc-lacquer)!important}
 :is(#_,html) main .ga-para{margin:0 0 14px}
 :is(#_,html) main .ga-cn{margin:0;font:400 20px/2 var(--kc-hanzi);color:var(--kc-ink);text-indent:2em;text-align:justify}
 :is(#_,html) main .ga-cn span{border-radius:4px;transition:background .2s}
@@ -46,7 +52,7 @@
 }
 @media(max-width:700px){
  :is(#_,html) main .ga-ask p{font-size:18px}
- :is(#_,html) main .ga-line{grid-template-columns:minmax(0,1fr) 40px;gap:0 8px;padding:8px 0}
+ :is(#_,html) main .ga-line{grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:8px 0}
  :is(#_,html) main .ga-line>.ga-who,:is(#_,html) main .is-py .ga-who{grid-column:1/-1;padding:0;font-size:14px;line-height:1.5}
  :is(#_,html) main .ga-text>header .btn span{display:none}
  :is(#_,html) main .ga-cn{font-size:19px;line-height:1.95}

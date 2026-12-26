@@ -285,7 +285,7 @@ var HSK_IMPORTED_WORDS=[];
  var labels={1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4",5:"HSK 5",6:"HSK 6",79:"HSK 7–9"};
  for(var item of ordered){
    var record={
-     id:W.length,h:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:fixedMeaning(item)||item.v,level:item.level,
+     id:W.length,h:item.h.replace(/([\u3400-\u9fff])\d+$/,"$1"),raw:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:fixedMeaning(item)||item.v,level:item.level,
      group:labels[item.level]||"HSK",kind:item.kind||"",n:item.n,
      topic:"Từ vựng theo cấp",ex:"",fromPDF:true,free:item.n<=15,
      source:"HSK HeZi",
@@ -295,6 +295,8 @@ var HSK_IMPORTED_WORDS=[];
        .normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase();
    W.push(record);
    HSK_IMPORTED_WORDS.push(record);
+   // The lists number homographs (生1, 生2): show one entry with both meanings.
+   if(record.raw!==record.h){var twin=HSK_IMPORTED_WORDS.find(x=>x!==record&&x.level===record.level&&x.h===record.h&&x.p===record.p);if(twin)twin.v+="; "+record.v;}
  }
 })();
 /* Append after original word import to preserve old vocabulary IDs and progress. */
@@ -636,7 +638,7 @@ function duckExtraLoad(l,auditOnly){
   var assets=new Map(rows),seen=new Set(u.contextLines.map(d=>normalizeHan(d[0]))),examples=[];
   for(var w of u.words){
    var e=assets.get(flashExampleGroupV717(w))?.[w.n],h=String(w.h).replace(/\s/g,"");
-   if(!e||String(e.w).replace(/\s/g,"")!==h||!e.cn||!e.vi||!e.cn.includes(h)||w.flagged||l.id.includes("-review-"))continue;
+   if(!e||String(e.w).replace(/\d+$|\s/g,"")!==h||!e.cn||!e.vi||!e.cn.includes(h)||w.flagged||l.id.includes("-review-"))continue;
    w.lessonExample={cn:e.cn,py:e.py||"",vi:e.vi,src:e.src,viStatus:e.viStatus};var k=normalizeHan(e.cn);
    if(!seen.has(k)){seen.add(k);examples.push([e.cn,e.vi]);}
   }
@@ -1090,7 +1092,7 @@ function flashExampleV714(w){
  if(w.lessonExample?.py&&flashExampleIncludes(w,w.lessonExample))return w.lessonExample;
  if(Object.prototype.hasOwnProperty.call(flashExamplesV714,w.h)){var v=flashExamplesV714[w.h];return {cn:v[0],py:v[1],vi:v[2],src:"own"};}
  var source=flashExampleSourceWord(w),group=flashExampleGroupV717(w),entry=group&&flashExampleFilesV717.get(group)?.entries?.[source?.n];
- if(entry&&entry.w===source.h&&entry.py&&flashExampleIncludes(w,entry))return entry;
+ if(entry&&entry.w===source.raw&&entry.py&&flashExampleIncludes(w,entry))return entry;
  if(flashExampleIncludes(w,w.lessonExample))return w.lessonExample;
  if(flashExampleCacheV714.has(duckLexKey(w)))return flashExampleCacheV714.get(duckLexKey(w));
  var base=W.find(function(x){return duckLexKey(x)===duckLexKey(w)&&typeof x.ex==="string"&&x.ex.trim()&&!x.fromPDF;});

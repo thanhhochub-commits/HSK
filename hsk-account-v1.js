@@ -120,7 +120,7 @@ async function leave(){
  await pay().signOut();sync.state="idle";if(mine){clear();window.HSKState.show();}
 }
 var known=null;
-addEventListener("hsk-billing-update",function(){var me=uid();if(me===known)return;known=me;if(me){mode="in";run();}});
+addEventListener("hsk-billing-update",function(){keep();var me=uid();if(me===known)return;known=me;if(me){mode="in";run();}});
 addEventListener("online",function(){if(uid())run();});
 addEventListener("hashchange",touch);
 document.addEventListener("visibilitychange",function(){if(!uid())return;if(document.hidden){if(timer)run();}else if(Date.now()-seen>60000)run();});

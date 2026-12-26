@@ -329,9 +329,9 @@ function sparrow(B,q,i,t,ox,oy,z){
    texture, one strip per frame, and shown when complete; the birds are drawn over it on every frame. A slow device gets
    more, thinner strips, never fewer pixels. */
 var stages=[],still=window.matchMedia("(prefers-reduced-motion: reduce)"),clock=0,last=0,loop=0,strips=2,beat=1/30,slow=0;
-var CV="attribute vec2 p;varying vec2 u;void main(){u=p;gl_Position=vec4(p*2.-1.,0.,1.);}",CF="precision mediump float;uniform sampler2D s;varying vec2 u;void main(){gl_FragColor=texture2D(s,u);}";
+var CV="attribute vec2 p;varying vec2 u;void main(){u=p;gl_Position=vec4(p*2.-1.,0.,1.);}",CF="precision mediump float;uniform sampler2D s;uniform float n;varying vec2 u;void main(){vec4 c=texture2D(s,u);float l=(c.r+c.g+c.b)/3.;gl_FragColor=mix(c,vec4(clamp(c.rgb+c.a-2.*l,0.,1.)*.8,c.a),n);}";
 function Backdrop(gl){
- var pr=program(gl,CV,CF),buf=gl.createBuffer(),a=gl.getAttribLocation(pr,"p"),pair=[0,1].map(function(){return {tex:gl.createTexture(),fb:gl.createFramebuffer()};}),W=0,H=0,t0=-1,done=1,of=1;
+ var pr=program(gl,CV,CF),buf=gl.createBuffer(),a=gl.getAttribLocation(pr,"p"),un=gl.getUniformLocation(pr,"n"),pair=[0,1].map(function(){return {tex:gl.createTexture(),fb:gl.createFramebuffer()};}),W=0,H=0,t0=-1,done=1,of=1;
  gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,0,1,1,0,1,1]),gl.STATIC_DRAW);
  function size(w,h){
   pair.forEach(function(x){
@@ -351,7 +351,7 @@ function Backdrop(gl){
    if(!ok){W=0;return false;}
    if(++done===of)pair.reverse();
   }
-  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.BLEND);gl.useProgram(pr);gl.bindTexture(gl.TEXTURE_2D,pair[0].tex);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.BLEND);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.BLEND);gl.useProgram(pr);gl.uniform1f(un,document.documentElement.dataset.theme==="night"?1:0);gl.bindTexture(gl.TEXTURE_2D,pair[0].tex);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.BLEND);
   return true;
  };
 }
@@ -407,5 +407,6 @@ function frame(now){
 }
 function run(){if(!loop)loop=requestAnimationFrame(frame);}
 function look(){stages.forEach(function(s){s.attach();});run();}
-if(!still.matches){new MutationObserver(look).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});window.addEventListener("resize",function(){stages.forEach(function(s){s.measure();});run();},{passive:true});look();}
+if(!still.matches){new MutationObserver(look).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});window.addEventListener("hsk-theme",function(){stages.forEach(function(s){if(s.ok&&s.canvas.isConnected)s.draw(clock);});}); // pale ink on a dark night (hsk-motion-v1.js)
+window.addEventListener("resize",function(){stages.forEach(function(s){s.measure();});run();},{passive:true});look();}
 })();

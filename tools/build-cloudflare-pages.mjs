@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { buildWritingData, dataFile } from "./build-writing-data.mjs";
 import { shellStamp } from "./home-shell-stamp.mjs";
+import { themeCss } from "./theme-css.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
@@ -53,6 +54,8 @@ if(approved.length){
  }
 }
 console.log("Approved HTML exam packs:",approvedCodes.size);
+const nightPictures=(await fs.readdir(path.join(root,"dem"))).filter(n=>/^hz-[\w-]+\.webp$/.test(n)); // see tools/night-pictures.py
+for(const n of nightPictures)queue.push("dem/"+n);
 const htmlRefs=/(?:src|href)\s*=\s*["']([^"']+)["']/g;
 const cssRefs=/url\(\s*["']?([^)'"]+)["']?\s*\)/g;
 const fileRefs=/(?:^|[^A-Za-z0-9_./:-])((?:\.\/)?[A-Za-z0-9_./-]+\.(?:svg|png|jpe?g|webp|gif|ico|woff2?|css|js)(?![A-Za-z0-9_.-])(?:\?[A-Za-z0-9_.=-]+)?)/g;
@@ -105,7 +108,7 @@ for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","
  let page=await fs.readFile(path.join(output,"index.html"),"utf8");
  const sheet=/[ \t]*<link rel="stylesheet" href="(styles-[\w-]+\.css)(?:\?[^"]*)?">\r?\n/g,names=[...page.matchAll(sheet)].map(m=>m[1]);
  if(names.length<20)throw Error("Style sheets not found in index.html");
- await fs.writeFile(path.join(output,"hsk-site.css"),(await Promise.all(names.map(n=>fs.readFile(path.join(output,n),"utf8")))).join("\n"));
+ await fs.writeFile(path.join(output,"hsk-site.css"),themeCss((await Promise.all(names.map(n=>fs.readFile(path.join(output,n),"utf8")))).join("\n"),nightPictures.map(n=>n.slice(0,-5))));
  published.push("hsk-site.css");let first=true;
  page=page.replace(sheet,()=>first?(first=false,'  <link rel="stylesheet" href="hsk-site.css">\n'):"");
  const shell=await fs.readFile(path.join(root,"hsk-home-shell.html"),"utf8").catch(()=>""),stamp=await shellStamp(root);

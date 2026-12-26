@@ -236,12 +236,14 @@ pages.strokes=()=>{
   +'<section class="panel"><div class="hp-line"><h2>'+(own?"Chữ đã chọn":"Chữ của "+A.levelLabel(l))+'</h2><span class="hp-dim">'+list.filter(x=>done[x]).length+' / '+list.length+' chữ đã viết</span></div><div class="hp-chars" lang="zh-CN">'+list.slice(W.page*size,W.page*size+size).map(x=>'<button type="button" data-hp="stPick" data-c="'+x+'" class="'+(done[x]?"is-done":"")+'" aria-pressed="'+(x===c)+'" aria-label="Chữ '+x+(done[x]?", đã viết":"")+'">'+x+'</button>').join("")+'</div>'+(pagesN>1?'<div class="hp-tools hp-pager">'+btn("Trước","stPage",'data-i="-1" '+(W.page?"":"disabled"),"secondary sm")+'<span>'+(W.page+1)+' / '+pagesN+'</span>'+btn("Sau","stPage",'data-i="1" '+(W.page<pagesN-1?"":"disabled"),"secondary sm")+'</div>':"")+'</section>';
 };
 const stMsg=t=>{W.msg=t;const el=$("#hpStMsg");if(el)el.textContent=t;};
+const inks=()=>{const t=document.documentElement.dataset.theme,[ink,red,pale]=t==="night"?["#ece7da","#ec6a59","#43515a"]:t==="dusk"?["#1f1b1c","#b52a1f","#d8bd97"]:["#1b1f22","#b82c21","#ddd2bd"];return {strokeColor:ink,radicalColor:red,outlineColor:pale,drawingColor:ink,highlightColor:red};};
+addEventListener("hsk-theme",()=>{if(W.writer&&$("#hpWriter"))for(const [k,v] of Object.entries(inks()))W.writer.updateColor(k,v);});
 mounts.strokes=async()=>{
  const el=$("#hpWriter"),c=W.c;if(!el||!c)return;const n=++W.n;W.writer=null;
  try{
   await HP.load("vendor-hanzi-writer-3.7.3.js");if(n!==W.n||!el.isConnected)return;
   const size=Math.min(320,Math.max(220,el.clientWidth));
-  W.writer=window.HanziWriter.create(el,c,{width:size,height:size,padding:12,strokeColor:"#1b1f22",radicalColor:"#b82c21",outlineColor:"#ddd2bd",drawingColor:"#1b1f22",highlightColor:"#b82c21",drawingWidth:26,strokeAnimationSpeed:1.1,delayBetweenStrokes:180,showOutline:W.outline,showCharacter:W.outline,
+  W.writer=window.HanziWriter.create(el,c,{width:size,height:size,padding:12,...inks(),drawingWidth:26,strokeAnimationSpeed:1.1,delayBetweenStrokes:180,showOutline:W.outline,showCharacter:W.outline,
    charDataLoader:(ch,ok,no)=>fetch("https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/"+encodeURIComponent(ch)+".json").then(r=>{if(!r.ok)throw Error("data");return r.json();}).then(d=>{const m=$("#hpStN");if(m&&n===W.n)m.textContent=d.strokes.length+" nét";ok(d);}).catch(no),
    onLoadCharDataError:()=>{if(n===W.n)stMsg("Chưa tải được nét của chữ này. Kiểm tra mạng rồi chọn lại chữ.");}});
   if(W.mode==="write")quiz();

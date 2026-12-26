@@ -16,6 +16,8 @@
       const load = (as, href, more) => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as, href }, more));
       // Texts and exercises of each level; see hsk-giao-an-v1.js.
       window.HSK_BAI = { 1: 'hsk-giao-an-1-bai-v1.js', 2: 'hsk-giao-an-2-bai-v1.js', 3: 'hsk-giao-an-3-bai-v1.js', 4: 'hsk-giao-an-4-bai-v1.js', 5: 'hsk-giao-an-5-bai-v1.js', 6: 'hsk-giao-an-6-bai-v1.js', 79: 'hsk-giao-an-79-bai-v1.js' };
+      const theme = (() => { try { return localStorage.getItem('hsk-theme'); } catch { return null; } })(); // day, dusk, night: see hsk-motion-v1.js
+      if (theme === 'dusk' || theme === 'night') { html.dataset.theme = theme; document.querySelector('meta[name="theme-color"]').content = theme === 'dusk' ? '#f1d8ba' : '#171d21'; }
       const level = Number(saved?.level) || 1, home = /^#?(home)?$/.test(location.hash);
       if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) html.classList.add('hz-gl');
       if (home && html.classList.contains('hz-gl')) load('image', innerWidth <= 760 ? 'hz-dien-thoai-dong.webp' : 'hz-son-dong.webp');
@@ -55,6 +57,7 @@
 <link rel="stylesheet" href="styles-hsk-plus-v1.css?v=hezi8">
 <link rel="stylesheet" href="styles-hsk-giao-an-v1.css?v=book7">
 <link rel="stylesheet" href="styles-hsk-lesson-flow-v1.css?v=1">
+<link rel="stylesheet" href="styles-hsk-theme-v1.css?v=1">
 </head>
 <body>
   <div id="app"><div class="boot"><img src="hsk-hac-logo.webp" width="96" height="96" alt=""><span>Đang mở HSK HeZi…</span></div></div>
@@ -112,6 +115,7 @@
 <script src="hsk-giao-an-79-v1.js?v=book7" defer></script>
 <script src="hsk-giao-an-chu-de-v1.js?v=book7" defer></script>
 <script src="hsk-giao-an-v1.js?v=book1" defer></script>
+<script src="hsk-motion-v1.js?v=1" defer></script>
 <script src="hsk-depth-v1.js?v=hezi8" defer></script>
 <script src="hsk-plus-v1.js?v=hezi8" defer></script>
 <script src="hsk-games-v1.js?v=hezi8" defer></script>
@@ -148,7 +152,7 @@
       addEventListener('scroll', schedule, { passive: true, capture: true });
       addEventListener('resize', schedule, { passive: true });
       addEventListener('pageshow', schedule);
-      new MutationObserver(schedule).observe(app, { childList: true });
+      new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
       schedule();
     })();
     // Keeps the site on the device, so that the next visit opens at once and works on a weak or lost connection.

@@ -2,10 +2,8 @@
 :is(#_,html) main .ga-no{display:block;font:600 13px/1.4 var(--kc-body);color:var(--kc-lacquer)}
 :is(#_,html) main .ga-warm{display:grid;gap:var(--kc-stack)}
 :is(#_,html) main .ga-ask p{margin:6px 0 0;font:600 20px/1.55 var(--kc-display);color:var(--kc-ink);max-width:62ch}
-:is(#_,html) main .ga-goals h3{margin:0 0 8px;font:600 17px/1.4 var(--kc-display);color:var(--kc-ink)}
 :is(#_,html) main .ga-goals ul{margin:0;padding:0 0 0 20px;color:var(--kc-text);line-height:1.75}
 :is(#_,html) main .ga-goals li::marker{color:var(--kc-jade)}
-:is(#_,html) main .ga-warm .duck-lesson-match{margin:0;padding:var(--kc-stack) 0 0;border:0;border-top:1px solid var(--kc-line);background:transparent;box-shadow:none}
 
 :is(#_,html) main .ga-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 :is(#_,html) main :is(.ga-tools,.ga-text>header) .btn[aria-pressed=true]{background:var(--kc-ink)!important;border-color:var(--kc-ink)!important;color:var(--kc-paper)!important}
@@ -54,21 +52,7 @@
  :is(#_,html) main .ga-cn{font-size:19px;line-height:1.95}
 }
 /* long lesson titles wrap before the painting instead of running over it; keep-all breaks Chinese after punctuation only */
-:is(#_,html) main .duck-v730-chapter-head h1,:is(#_,html) main .duck-room-redesign .duck-lesson-heading .duck-focus-title strong,:is(#_,html) main .duck-v730-roadmap .duck-v730-resume h3{word-break:keep-all;overflow-wrap:anywhere}
-@media (min-width:761px){
- :is(#_,html) main .duck-room-redesign .duck-lesson-heading .duck-focus-title{flex:0 1 auto!important;max-width:calc(100% - 400px)}
- :is(#_,html) main .duck-room-redesign .duck-lesson-heading .duck-focus-title strong{line-height:1.4}
- :is(#_,html) main .duck-v730-chapter-head>div{max-width:calc(100% - 400px)}
-}
-@media (min-width:1241px){
- :is(#_,html) main .duck-room-redesign .duck-lesson-heading{background-size:auto 134px,512px,auto!important}
- :is(#_,html) main .duck-room-redesign .duck-lesson-heading .duck-focus-title{max-width:calc(100% - 590px)}
- :is(#_,html) main .duck-v730-chapter .duck-v730-chapter-head{background-size:auto 100px,512px,auto!important}
-}
+:is(#_,html) main .duck-v730-roadmap .duck-v730-resume h3{word-break:keep-all;overflow-wrap:anywhere}
 @media (min-width:1000px){
  :is(#_,html) main .duck-v730-roadmap .duck-v730-resume h3{max-width:min(100%,12em)}
-}
-@media (min-width:1441px){
- :is(#_,html) main .duck-v730-chapter .duck-v730-chapter-head{background-size:auto 160px,512px,auto!important}
- :is(#_,html) main .duck-v730-chapter-head>div{max-width:calc(100% - 640px)}
 }

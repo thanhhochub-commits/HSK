@@ -1,0 +1,152 @@
+/* The lesson room: one head with the way out, the title and six steps; then one part at a time; one button that leads on.
+   Markup: duckLessonWorkspace() in app-hsk-billing-v22-7.js. */
+:is(#_,html) .app-shell.duck-workspace:has(.ls-room) .container[data-view="flashcards"]{padding:20px 24px 0!important}
+:is(#_,html) main .ls-room{--ls-red:#b82c21;--ls-ink:#1b1f22;--ls-jade:#4c7266;display:block;width:100%;max-width:1120px;margin:0 auto;padding:0;background:none}
+:is(#_,html) main .ls-room .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* head */
+:is(#_,html) main .ls-head{display:block;padding:10px 26px 12px;border:1.5px solid transparent;border-image:var(--hz-vien);background:linear-gradient(rgba(252,248,239,0),#fcf8ef) right 6px top 61px/380px 28px no-repeat,url("hz-dau-trang.webp") right 6px top 5px/auto 84px no-repeat,var(--kc-paper);background-blend-mode:normal,multiply,normal;background-clip:padding-box}
+:is(#_,html) main .ls-top{display:flex;align-items:center;gap:20px;min-height:66px}
+:is(#_,html) main .ls-room .btn.ls-exit{flex:none;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--ls-ink);border-radius:99px;background:var(--kc-paper);box-shadow:none;color:var(--ls-ink);font:600 15px/1 var(--kc-body);white-space:nowrap}
+:is(#_,html) main .ls-title{min-width:0;flex:0 1 auto;max-width:calc(100% - 520px)}
+:is(#_,html) main .ls-title h1{margin:0;font:700 26px/1.35 var(--kc-hanzi);color:var(--ls-ink);word-break:keep-all;overflow-wrap:anywhere}
+:is(#_,html) main .ls-title p{margin:2px 0 0;font:400 15px/1.5 var(--kc-body);color:var(--kc-text)}
+
+/* six steps on one ink line */
+:is(#_,html) main .ls-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0 0;padding:0;list-style:none}
+:is(#_,html) main .ls-steps li{position:relative;display:flex;justify-content:center;margin:0}
+:is(#_,html) main .ls-steps li+li::before{content:"";position:absolute;top:21px;left:calc(-50% + 27px);right:calc(50% + 27px);height:2px;border-radius:2px;background:rgba(27,31,34,.22)}
+:is(#_,html) main .ls-steps li.is-done+li::before{background:var(--ls-jade)}
+:is(#_,html) main .ls-room .btn.ls-step{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:72px;padding:3px 2px 0;border:0;border-radius:14px;background:none;box-shadow:none;color:var(--kc-text);font:500 15px/1.3 var(--kc-body);text-align:center;white-space:normal;transform:none}
+:is(#_,html) main .ls-step i{display:grid;place-items:center;width:38px;height:38px;border:1.5px solid #9b917d;border-radius:50%;background:var(--kc-paper);color:var(--ls-ink);font:600 17px/1 var(--kc-display);transition:background .2s,color .2s,border-color .2s}
+:is(#_,html) main .ls-step i .icon{width:18px;height:18px}
+:is(#_,html) main .ls-step:hover i{border-color:var(--ls-red);color:var(--ls-red)}
+:is(#_,html) main .ls-steps .is-done .ls-step i{border-color:var(--ls-jade);background:var(--ls-jade);color:#fff}
+:is(#_,html) main .ls-steps .is-now .ls-step{color:var(--ls-red);font-weight:700}
+:is(#_,html) main .ls-steps .is-now .ls-step i{border-color:var(--ls-red);background:var(--ls-red);color:#fff}
+
+/* the part being studied */
+:is(#_,html) main .ls-part{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin:22px 4px 0}
+:is(#_,html) main .ls-part h2{margin:0;font:700 25px/1.35 var(--kc-display);color:var(--ls-ink)}
+:is(#_,html) main .ls-part p{margin:4px 0 0;max-width:68ch;font:400 16px/1.6 var(--kc-body);color:var(--kc-text)}
+:is(#_,html) main .ls-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 4px 0}
+:is(#_,html) main .ls-bar:not(:has(button)){display:none}
+:is(#_,html) main .ls-bar .duck-lesson-tools{display:flex;flex:none;gap:8px;margin:0 0 0 auto!important;padding:0;background:none;border:0}
+:is(#_,html) main .ls-parts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;background:none}
+:is(#_,html) main .ls-parts:empty{display:none}
+:is(#_,html) main .ls-room .btn.ls-chip{min-height:44px;padding:0 18px;border:1px solid #b9ae98;border-radius:99px;background:var(--kc-paper);box-shadow:none;color:var(--ls-ink);font:500 15px/1.2 var(--kc-body)}
+:is(#_,html) main .ls-chip .icon{width:16px;height:16px;color:var(--ls-jade)}
+:is(#_,html) main .ls-room .btn.ls-chip:hover{border-color:var(--ls-ink)}
+:is(#_,html) main .ls-room .btn.ls-chip[aria-current]{border-color:var(--ls-ink);background:var(--ls-ink);color:var(--kc-paper)}
+:is(#_,html) main .ls-chip[aria-current] .icon{color:inherit}
+:is(#_,html) main .ls-room>:is(section,div):not(.ls-part,.ls-bar){margin-top:16px}
+
+/* new words */
+:is(#_,html) main .ls-learn .ga-warm{display:block;margin:0 0 22px;padding:16px 22px;border-radius:14px;background:#f3ead8}
+:is(#_,html) main .ls-learn .ga-ask p{font-size:18px}
+:is(#_,html) main .ls-learn .ga-ask p{max-width:none}
+:is(#_,html) main .ls-learn .ga-goals summary{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 -8px;cursor:pointer;font:600 15px/1.4 var(--kc-body);color:var(--ls-jade);text-decoration:underline;text-underline-offset:4px}
+:is(#_,html) main .ls-learn .ga-goals[open]{padding-bottom:8px}
+:is(#_,html) main .ls-learn .ga-goals ul{margin-top:10px}
+:is(#_,html) main .ls-learn .ga-goals ul{font-size:15px;line-height:1.65}
+:is(#_,html) main .ls-words{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 16px}
+:is(#_,html) main .ls-words>h3{grid-column:1/-1;margin:12px 4px 0;font:600 18px/1.4 var(--kc-display);color:var(--ls-ink)}
+:is(#_,html) main .ls-words>h3:first-child{margin-top:0}
+:is(#_,html) main .ls-word{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;align-content:start;gap:2px 18px;padding:14px 16px 14px 20px;border:1px solid transparent;border-image:url("hz-vien-the.webp") 58/22px/1.5px stretch;background:var(--kc-paper);background-clip:padding-box}
+:is(#_,html) main .ls-han{min-width:46px;font:600 34px/1.3 var(--kc-hanzi);color:var(--ls-ink);word-break:keep-all}
+:is(#_,html) main .ls-mean{min-width:0}
+:is(#_,html) main .ls-mean>strong{display:block;font:600 16.5px/1.45 var(--kc-body);color:var(--ls-ink)}
+:is(#_,html) main .ls-py{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font:500 16px/1.45 "Noto Sans",var(--kc-body);color:var(--ls-red)}
+:is(#_,html) main .ls-py small{font:400 14px/1.4 var(--kc-body);color:var(--kc-muted)}
+:is(#_,html) main .ls-py em{display:inline-flex;align-items:center;gap:4px;font:500 14px/1.4 var(--kc-body);color:var(--ls-jade)}
+:is(#_,html) main .ls-py em .icon{width:14px;height:14px}
+:is(#_,html) main .ls-room .btn.ls-speak{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#f3ead8;box-shadow:none;color:var(--ls-red)}
+:is(#_,html) main .ls-room .btn.ls-speak:hover{background:var(--ls-red);color:#fff}
+:is(#_,html) main .ls-ex{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 14px;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--kc-line);font:400 15px/1.6 var(--kc-body);color:var(--kc-text)}
+:is(#_,html) main .ls-ex b{font:500 17px/1.55 var(--kc-hanzi);color:var(--ls-ink)}
+
+/* inside a part: one frame at most, no second heading */
+:is(#_,html) :is(#_,main) :is(#_,.ls-room)[data-study-mode=read] .duck-lesson-stage-content{padding:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important}
+:is(#_,html) :is(#_,main) .ls-room[data-study-mode=read] .duck-v8-exercises{margin-top:4px;padding:24px;border:1px solid transparent;border-image:var(--hz-vien);background:var(--kc-paper);background-clip:padding-box}
+:is(#_,html) :is(#_,main) .ls-room .duck-v8-exercise-heading{padding:0;border:0}
+:is(#_,html) :is(#_,main) .ls-room:is([data-study-mode=context],[data-study-mode=test]) .duck-v8-exercise-heading :is(h3,p){display:none}
+:is(#_,html) :is(#_,main) .ls-room .duck-v8-exercises form>h3:first-child{margin-top:4px;padding-top:0;border-top:0}
+:is(#_,html) :is(#_,main) .ls-room .duck-lesson-question{padding:18px 20px}
+:is(#_,html) :is(#_,main) .ls-room .duck-lesson-challenge{padding:22px 24px}
+:is(#_,html) main .ls-room .duck-lesson-stage-content>.duck-v8-exercises:first-child{margin-top:0;padding-top:0;border-top:0}
+:is(#_,html) main .ls-room .duck-room-top>:not(.study-pill){display:none}
+:is(#_,html) main .ls-room .duck-lesson-match{margin:0;padding:0;border:0!important;border-image:none!important;background:none;box-shadow:none}
+:is(#_,html) main .ls-room .duck-focus-progress{margin:14px 4px 0;font-size:15px}
+
+/* the finished panel already carries the way on */
+:is(#_,html) :is(#_,main) .ls-room:has(.duck-lesson-complete :is([data-action=duckLessonStage],[data-action=duckBookOpen])) .ls-foot .ls-next{display:none}
+:is(#_,html) :is(#_,main) .ls-room .duck-lesson-complete{padding:36px 20px}
+:is(#_,html) :is(#_,main) .ls-room .duck-lesson-complete-icon{background:var(--ls-jade);color:#fff}
+:is(#_,html) :is(#_,main) .ls-room .duck-meter i{background:var(--ls-jade)}
+:is(#_,html) :is(#_,main) .ls-room .btn.duck-practice-correct{border-color:var(--ls-jade);background:#dfe8e0;color:#2c4a40;opacity:1}
+:is(#_,html) :is(#_,main) .ls-room .btn.duck-practice-wrong{border-color:var(--ls-red);background:#f6e3dc;color:#8e2019;opacity:1}
+:is(#_,html) :is(#_,main) .ls-room .duck-lesson-practice-actions{scroll-margin-bottom:14px}
+
+/* cards: the whole card and both answers fit on one screen; the way on follows them */
+:is(#_,html) main .ls-room[data-study-mode=flash] .flash-layout{margin-top:12px}
+:is(#_,html) main .ls-room[data-study-mode=flash] .duck-focus-layout .flash-v714-stage{height:clamp(270px,calc(100svh - 456px),520px)!important;min-height:0!important}
+:is(#_,html) main .ls-room[data-study-mode=flash] :is(.flash-v714-front,.flash-v714-back){background-size:0 0,auto 52%,auto,auto!important}
+:is(#_,html) main .ls-room:not([data-study-mode=learn],[data-study-mode=read],[data-study-mode=grammar]) .ls-foot{position:static}
+:is(#_,html) :is(#_,main) .ls-room .duck-focus-hint{justify-self:center;align-self:center;width:max-content;max-width:100%;padding:2px 12px;border-radius:99px;background:#fcf8efd9}
+:is(#_,html) main .ls-touch{display:none}
+@media(min-width:761px) and (max-height:860px){
+ :is(#_,html) main .ls-room[data-study-mode=flash] .flash-v714-front .duck-focus-hanzi:not(.is-medium,.is-long){font-size:clamp(68px,11svh,96px)}
+ :is(#_,html) main .ls-room[data-study-mode=flash] .flash-v714-back .duck-focus-hanzi:not(.is-medium,.is-long){font-size:clamp(44px,7.5svh,68px)}
+ :is(#_,html) :is(#_,main) .ls-room[data-study-mode=flash] .flash-v714-back .duck-focus-answer{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,2fr) minmax(0,3fr);align-items:center;gap:0 24px;height:100%;padding:12px 28px}
+ :is(#_,html) :is(#_,main) .ls-room[data-study-mode=flash] .flash-v714-back .duck-focus-answer>:is(.duck-focus-face-label,.duck-focus-hint){grid-column:1/-1}
+ :is(#_,html) :is(#_,main) .ls-room[data-study-mode=flash] .flash-v714-back .duck-focus-example-shell{width:100%;max-height:100%;overflow:auto}
+}
+@media(hover:none),(max-width:760px){
+ :is(#_,html) main .ls-touch{display:inline}
+ :is(#_,html) main .ls-keys{display:none}
+}
+
+/* way back and way on, always in reach */
+:is(#_,html) main .ls-foot{position:sticky;z-index:5;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px -4px 0;padding:14px 4px max(14px,env(safe-area-inset-bottom));background:linear-gradient(rgba(243,234,216,0),#f3e9d8 26%)}
+:is(#_,html) main .ls-room .btn.ls-prev{min-height:48px;padding:0 14px;border:0;background:none;box-shadow:none;color:var(--ls-ink);font:500 15px/1.2 var(--kc-body)}
+:is(#_,html) main .ls-room .btn.ls-prev:hover{color:var(--ls-red)}
+:is(#_,html) main .ls-room .btn.ls-next{min-height:50px;min-width:0;padding:0 26px;font:600 16px/1.2 var(--kc-body)}
+
+@media(min-width:900px){
+ :is(#_,html) main .ls-words{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ :is(#_,html) .app-shell.duck-workspace:has(.ls-room) .container[data-view="flashcards"]{padding:10px 12px 0!important}
+ :is(#_,html) main .ls-head{padding:8px 10px 10px;background:linear-gradient(90deg,#fcf8ef 30%,rgba(252,248,239,0) 78%) right 5px top 5px/190px 58px no-repeat,linear-gradient(#fcf8ef,#fcf8ef) right 195px top 5px/60px 58px no-repeat,url("hz-dau-trang.webp") right 5px top 5px/auto 58px no-repeat,var(--kc-paper);background-blend-mode:normal,normal,multiply,normal;background-clip:padding-box}
+ :is(#_,html) main .ls-top{gap:12px;min-height:54px}
+ :is(#_,html) main .ls-room .btn.ls-exit{width:44px;padding:0}
+ :is(#_,html) main .ls-exit span{display:none}
+ :is(#_,html) main .ls-title{max-width:calc(100% - 116px)}
+ :is(#_,html) main .ls-title h1{font-size:20px}
+ :is(#_,html) main .ls-title p{font-size:14px}
+ :is(#_,html) main .ls-steps{margin-top:10px}
+ :is(#_,html) main .ls-steps li+li::before{top:19px;left:calc(-50% + 21px);right:calc(50% + 21px)}
+ :is(#_,html) main .ls-room .btn.ls-step{gap:4px;font-size:12.5px;line-height:1.25}
+ :is(#_,html) main .ls-step span{max-width:3.6em}
+ :is(#_,html) main .ls-step i{width:34px;height:34px;font-size:15px}
+ :is(#_,html) main .ls-part{margin-top:16px;flex-wrap:wrap}
+ :is(#_,html) main .ls-bar{margin-top:12px}
+ :is(#_,html) main .ls-bar .duck-lesson-tools .btn:not(.duck-lesson-settings) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ :is(#_,html) main .ls-bar .duck-lesson-tools .btn{width:44px;padding:0}
+ :is(#_,html) main .ls-room[data-study-mode=flash] :is(.flash-v714-front,.flash-v714-back){background-size:0 0,auto 40%,auto,auto!important}
+ :is(#_,html) main .ls-part h2{font-size:22px}
+ :is(#_,html) main .ls-part p{font-size:15px}
+ :is(#_,html) main .ls-room .btn.ls-chip{padding:0 14px;font-size:14.5px}
+ :is(#_,html) main .ls-word{gap:2px 14px;padding:12px 12px 12px 16px}
+ :is(#_,html) main .ls-han{font-size:30px}
+ :is(#_,html) main .ls-learn .ga-warm{padding:16px}
+ :is(#_,html) main .ls-room .btn.ls-prev[aria-label]{flex:none;width:50px;height:50px;padding:0;border:1px solid var(--ls-ink);border-radius:50%;background:var(--kc-paper)}
+ :is(#_,html) main .ls-prev[aria-label] span{display:none}
+ :is(#_,html) main .ls-room .btn.ls-next{padding:0 18px;font-size:15px}
+ :is(#_,html) :is(#_,main) .ls-room[data-study-mode=read] .duck-v8-exercises{padding:16px 12px}
+ :is(#_,html) :is(#_,main) .ls-room .duck-lesson-challenge{padding:16px 12px}
+ :is(#_,html) :is(#_,main) .ls-room[data-study-mode=flash] .duck-focus-layout .flash-v714-stage{height:clamp(372px,calc(100svh - 456px),520px)!important}
+ :is(#_,html) main .ls-room[data-study-mode=flash] .flash-swipe-actions{position:sticky;z-index:5;bottom:0;padding:8px 0 10px;margin-top:4px;background:linear-gradient(rgba(243,234,216,0),#f3e9d8 30%)}
+ :is(#_,html) :is(#_,main) .ls-room .duck-room-top{grid-template-columns:auto}
+ :is(#_,html) :is(#_,main) .ls-room .study-pill{grid-column:1}
+}

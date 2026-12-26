@@ -1214,3 +1214,5 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
  :is(#_,html) main .flash-v714-back .duck-focus-answer{align-content:start;justify-content:flex-start;padding-top:34px}
  :is(#_,html) main .flash-v714-back .duck-focus-example-shell{padding-block:0}
 }
+/* what is hidden stays hidden, whatever display a component sets */
+:is(#_#_#_#_,html) [hidden]:not([hidden=until-found]){display:none!important}

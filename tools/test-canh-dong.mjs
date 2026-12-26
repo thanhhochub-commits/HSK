@@ -3,11 +3,12 @@
 import fs from "node:fs";
 import assert from "node:assert";
 let src = fs.readFileSync(new URL("../hsk-canh-dong-v1.js", import.meta.url), "utf8");
-const real = "function drawCrane(B,c){", hook = "function run(){", bones = "var A1=[H[0]+dir*k*L1*sin(f1)";
+const real = "function drawCrane(B,c){", hook = "function run(){", bones = "var A1=[H[0]+dir*turn*k*L1*sin(f1)";
 assert(src.includes(real) && src.includes(hook) && src.includes(bones));
 src = src.replace(bones, "if(B.leg)B.leg(i,f1,f2);" + bones).replace(real, real + "if(B.log)return void B.log.push(c);").replace(hook, "globalThis.song={landscape,guest,WIDE,TALLP};" + hook);
 globalThis.window = { matchMedia: () => ({ matches: true }), addEventListener() {} };
 globalThis.document = { createElement: () => ({ setAttribute() {} }), querySelector: () => null };
+globalThis.ResizeObserver = class { observe() {} disconnect() {} };
 (0, eval)(src);
 for (const scene of [song.WIDE, song.TALLP]) {
   const past = {};

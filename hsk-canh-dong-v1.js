@@ -54,15 +54,17 @@ function pose(a,b,t){
  var ga=Math.atan2(a.ny,a.nx),gb=Math.atan2(b.ny,b.nx),g=mix(ga,gb,t),l=mix(Math.hypot(a.nx,a.ny),Math.hypot(b.nx,b.ny),t)+60*Math.abs(gb-ga)*t*(1-t);o.nx=l*cos(g);o.ny=l*sin(g);return o;
 }
 
-/* c: x,y centre in px; k px per drawing unit; dir 1 right, -1 left; yaw, elev, roll; ph wing phase; amp; p pose; feet [[x,y],[x,y]] on the ground; tone */
+/* c.free: the crane may turn through the view facing us (yaw up to a quarter turn), so depth shortens legs and body as well.
+   c: x,y centre in px; k px per drawing unit; dir 1 right, -1 left; yaw, elev, roll; ph wing phase; amp; p pose; feet [[x,y],[x,y]] on the ground; tone */
 function drawCrane(B,c){
  var p=c.p,k=c.k,dir=c.dir,yaw=c.yaw,el=c.elev,cy=cos(yaw),sy=sin(yaw),ce=cos(el),se=sin(el),ro=c.roll||0,cr=cos(ro),sr=sin(ro),tone=c.tone||ink(),
   far=ink(tone);far.s*=.9;
  var pitch=p.pitch+(c.pitch||0),cp=cos(pitch),sp=sin(pitch),cR=cos(REST),sR=sin(REST);
  // world (forward, up, side) to screen
- function put(f,u,s){return [c.x+dir*k*(f*cy-s*sy),c.y-k*(u*ce-(f*sy+s*cy)*se)];}
+ function put(f,u,s,thick){return [c.x+dir*k*(f*(thick?Math.max(cy,thick):cy)-s*sy),c.y-k*(u*ce-(f*sy+s*cy)*se)];}
+ var turn=c.free?Math.min(1,cy/.92):1;
  // raised wings open towards the viewer like a V, lowered wings close in under the body
- var wy=yaw+mix(.34,mix(-.22,.34,.5+.5*cos(c.ph-.35)),c.amp*Math.min(1,p.flap))*(1-p.fold),wc=cos(wy),ws=sin(wy),we=el+.06,wu=cos(we),wv=sin(we);
+ var wy=yaw+turn*mix(.34,mix(-.22,.34,.5+.5*cos(c.ph-.35)),c.amp*Math.min(1,p.flap))*(1-p.fold),wc=cos(wy),ws=sin(wy),we=el+.06,wu=cos(we),wv=sin(we);
  function putWing(f,u,s,r0){var q=put(r0[0],r0[1],r0[2]);f-=r0[0];u-=r0[1];s-=r0[2];return [q[0]+dir*k*(f*wc-s*ws),q[1]-k*(u*wu-(f*ws+s*wc)*wv)];}
  // body frame (forward, up, side) to world, with pitch and roll
  function body(f,u,s){var u2=u*cr-s*sr,s2=u*sr+s*cr;return [f*cp-u2*sp,f*sp+u2*cp,s2];}
@@ -73,7 +75,7 @@ function drawCrane(B,c){
   for(var j=0;j<=rows;j++)for(var i=0;i<=cols;i++){var X=x0+w*i/cols,Y=y0+h*j/rows,q=map(X,Y),t=uv(name,X,Y);g.push([q[0],q[1],t[0],t[1]]);}
   B.grid(g,cols+1,o);
  }
- function onBody(X,Y){var l=local(X,Y),b=body(l[0],l[1],0);return put(b[0],b[1],b[2]);}
+ function onBody(X,Y){var l=local(X,Y),b=body(l[0],l[1],0);return put(b[0],b[1],b[2],c.free?.42:0);}
  function wing(side,o){
   var l=local(SH[0],SH[1]),o2=ink(o);o2.s*=1-.10*Math.max(0,sin(p.lift+c.amp*p.flap*cos(c.ph)))*(side>0?1:.4);
   var root=[l[0]-10,l[1]-6-46*(1-p.fold),side*34],r0=body(root[0],root[1],root[2]);
@@ -93,10 +95,10 @@ function drawCrane(B,c){
    var F=c.feet[i],dx=(F[0]-H[0])*dir,dy=F[1]-H[1],D=clamp(Math.hypot(dx,dy),1,k*(L1+L2)*.998),a=Math.atan2(dy,dx),q=a+Math.acos(clamp((k*k*(L1*L1-L2*L2)+D*D)/(2*D*k*L1),-1,1));
    f1=mix(f1,PI/2-q,g);f2=mix(f2,Math.atan2(cos(a)*D-cos(q)*k*L1,sin(a)*D-sin(q)*k*L1),g);
   }
-  var A1=[H[0]+dir*k*L1*sin(f1),H[1]+k*L1*cos(f1)],F1=[A1[0]+dir*k*L2*sin(f2),A1[1]+k*L2*cos(f2)];
+  var A1=[H[0]+dir*turn*k*L1*sin(f1),H[1]+k*L1*cos(f1)],F1=[A1[0]+dir*turn*k*L2*sin(f2),A1[1]+k*L2*cos(f2)];
   ank=A1;foot=F1;
   var K=[mix(H[0],ank[0],.56),mix(H[1],ank[1],.56)];
-  var ft=mix(f2-.15,PI/2+.05,smooth(.55,1,g));toe=[foot[0]+dir*k*150*sin(ft),foot[1]+k*150*cos(ft)]; // toes turn through straight down, never up
+  var ft=mix(f2-.15,PI/2+.05,smooth(.55,1,g));toe=[foot[0]+dir*turn*k*150*sin(ft),foot[1]+k*150*cos(ft)]; // toes turn through straight down, never up
   bone("foot",[902,1334],[1040,1412],foot,toe,.95,o);
   bone("tarsus",[768,1176],[902,1338],ank,foot,.95,o);
   bone("tibia",[741,1062],[766,1172],K,ank,1.05,o);
@@ -114,7 +116,7 @@ function drawCrane(B,c){
   B.grid(g,2,o);
   // head: turns about the back of the skull; the drawn beak points 21 degrees down
   var hx=x3,hy=y3,ha=p.head+.37+e*.5,ch=cos(ha),sh=sin(ha),n=cos(b1),m2=sin(b1);
-  piece("head",function(X,Y){var x=X-948,y=-(Y-509);return put(hx+x*ch-y*sh,hy+x*sh+y*ch,0);},1,1,o);
+  piece("head",function(X,Y){var x=X-948,y=-(Y-509);var a=put(hx+x*ch-y*sh,hy+x*sh+y*ch,0);if(c.free&&cy<.5)a[0]+=dir*k*(x*ch-y*sh)*(.5-cy);return a;},1,1,o);
   return put(hx+(1184-948)*ch+(562-509)*sh,hy+(1184-948)*sh-(562-509)*ch,0);
  }
  wing(-1,far);leg(-1,1,far);
@@ -367,20 +369,21 @@ function Stage(host,cls,files,measure,back,birds){
   gl=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl){noSong();return;}
   cv.addEventListener("webglcontextlost",function(){me.ok=false;me.mark(false);noSong();});
   me.load=function(names){return Promise.all(names.filter(function(n){return !T[n];}).map(function(n){return image(n).then(function(i){T[n]=texture(gl,i,true);});}));};
-  B=new Batch(gl);Pn=new Painter(gl);Bd=new Backdrop(gl);me.load(files()).then(function(){me.ok=true;me.attach();run();}).catch(function(e){console.warn("song",e);noSong();});
+  B=new Batch(gl);if(back){Pn=new Painter(gl);Bd=new Backdrop(gl);}me.load(files()).then(function(){me.ok=true;me.attach();run();}).catch(function(e){console.warn("song",e);noSong();});
  };
  me.mark=function(on){var h=document.querySelector(host);if(h)h.classList.toggle("is-song",on);};
  me.attach=function(){
-  var h=document.querySelector(host);if(!h)return;me.start();if(!me.ok)return;
-  if(cv.parentNode!==h){
-   h.appendChild(cv);if(eye)eye.disconnect();eye=new IntersectionObserver(function(e){me.seen=e[e.length-1].isIntersecting;if(me.seen)run();});eye.observe(cv);
-   rule.disconnect();rule.observe(cv);var nav=h.querySelector(".nav");if(nav)rule.observe(nav);
-  }
+  var h=document.querySelector(host);if(!h){me.seen=false;return;}
+  // nothing is loaded or painted before the place for it comes into view
+  if(me.at!==h){me.at=h;me.seen=false;if(eye)eye.disconnect();eye=new IntersectionObserver(function(e){me.seen=e[e.length-1].isIntersecting;if(me.seen){me.start();run();}});eye.observe(h);}
+  if(!me.ok)return;
+  if(cv.parentNode!==h){h.appendChild(cv);rule.disconnect();rule.observe(cv);var nav=h.querySelector(".nav");if(nav)rule.observe(nav);}
   if(!h.classList.contains("is-song")){h.classList.add("is-song");me.measure();me.draw(clock);}
  };
  me.draw=function(t){
   if(!me.ok||!me.box)return;
   var o=me.box,r=Math.min(window.devicePixelRatio||1,2),W=Math.round(o.w*r),H=Math.round(o.h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  if(!back){gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);birds(B,T,o,t);return;}
   if(Bd.draw(W,H,t,function(when){return back(Pn,T,o,when,me);}))birds(B,T,o,t);
  };
  stages.push(me);return me;
@@ -398,6 +401,30 @@ Stage(".app-shell .sidebar","hz-song-side",function(){return ["hz-truc-dong.webp
  Pn.draw(T["hz-nui-mo.webp"],null,2,0,o.foot-188*235/405,188,188*235/405,o.w,o.h,t,0);
  Pn.draw(T["hz-truc-dong.webp"],null,1,o.ox,o.oy,o.bw,o.bh,o.w,o.h,t,gust(t));
 },function(B,T,o,t){BIRDS.forEach(function(q,i){sparrow(B,q,i,t,o.ox,o.oy,o.bh/1058);});B.flush(T["hz-se.webp"],o.w,o.h);});
+/* ---------- games: two cranes racing for the sun, and the cranes of Thả Hạc that roam the whole sky ---------- */
+var HAC="hz-hac-manh.webp",plain=function(w,h,host){return {w:w,h:h,host:host};};
+/* q: x,y px; k px per unit; way 0 right .. PI left, turning through the view that faces us; ph wing phase; amp; roll; pitch; a; far */
+function free(B,q){
+ var c=cos(q.way),dir=c>=0?1:-1,yaw=dir>0?q.way:PI-q.way;
+ drawCrane(B,{x:q.x,y:q.y-q.k*30*sin(q.ph-.7)*q.amp,k:q.k,dir:dir,yaw:Math.max(.34,yaw),elev:.30,roll:(q.roll||0)*dir,ph:q.ph,amp:q.amp,pitch:(q.pitch||0)+.03*sin(q.ph-1.2)*q.amp,free:true,p:pose(GLIDE,FLY,q.amp),tone:ink({r:.80,g:.79,b:.76,m:q.far||0,a:q.a==null?1:q.a})});
+}
+var ahead=0;
+Stage(".hp-versus,.hp-field","hz-song-race",function(){return [HAC];},plain,null,function(B,T,o,t){
+ var race=o.host.classList.contains("hp-field"),W=o.w,H=o.h,card=o.host.closest(".hp-duel"),want=!race||!card?0:card.classList.contains("is-win")?1:card.classList.contains("is-lose")?-1:+o.host.dataset.pull||0;
+ ahead+=(want-ahead)*.035;
+ [[1,2.1,1.12],[0,0,1.24]].forEach(function(n){
+  var i=n[0],me=i?-1:1,ph=2*PI*n[2]*t+n[1],amp=.45+.55*smooth(-.6,.2,sin(t*.9+n[1])),sway=sin(t*.43+n[1])*.6+sin(t*.71+n[1]*2)*.4,lift=sin(t*.57+n[1]*1.7),k,x,y;
+  if(race){ // the leader closes in on the sun, the other falls back
+   var lead=me*ahead,far=lead>0?lead*.95:-lead*.75,x0=W*.40+me*Math.min(W*.12,H*.45),y0=H*(i?.75:.32);k=Math.min(H*.00070,W*.00028);
+   x=x0+((lead>0?W*(W<600?.80:.74):W*.17)-x0)*far+sway*W*.03;y=y0+(lead>0?H*.44-y0:0)*far+lift*H*.03;}
+  else{k=Math.min(H*(i?.00068:.00094),W*(i?.00026:.00036));x=W*(i?.32:.70)-sway*W*.025;y=H*(i?.36:.58)+lift*H*.03;}
+  free(B,{x:x,y:y,k:k,way:race?.36:PI-.40+.08*sin(t*.5+n[1]),ph:ph,amp:amp,roll:.06*sin(t*.6+n[1]),pitch:.12-.05*cos(t*.57+n[1]*1.7)});
+ });
+ B.flush(T[HAC],W,H);
+});
+Stage("#hpAir","hz-song-air",function(){return [HAC];},plain,null,function(B,T,o){
+ (window.HSKHac||[]).forEach(function(q,i){free(B,q);if(i%8===7)B.flush(T[HAC],o.w,o.h);});B.flush(T[HAC],o.w,o.h);
+});
 function frame(now){
  loop=0;if(still.matches)return;
  var live=stages.filter(function(s){return s.ok&&s.seen&&s.box&&s.canvas.isConnected;});if(!live.length){last=0;return;}

@@ -766,7 +766,32 @@ async function load(s,kind,file,onReady){
  }catch(e){if(s.requests[kind]===token)s.errors[kind]=(kind==="pdf"?"PDF: ":"MP3: ")+(file?e.message:e.message+" Hãy thử lại.");}
  finally{if(s.requests[kind]===token){s.pending[kind]=false;setStatus(s);await paint(s.code,onReady);}}
 }
-function mount(code,onReady){
+// Real-exam listening: plays straight through once. What was heard stays in draft.heard, so a reload or a lost connection continues from there.
+function once(audio,draft,key,save){
+ const heard=draft.heard||={},box=document.createElement("div");box.className="exam-once";
+ box.innerHTML='<button type="button" class="btn sm"></button><small role="status"></small>';audio.after(box);
+ const [btn,note]=box.children,mm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+ const sync=()=>{
+  const at=heard[key]||0,on=!audio.paused&&!audio.ended;
+  btn.hidden=at<0||on;btn.textContent=at>0?"Nghe tiếp":"Bắt đầu nghe";
+  note.textContent=at<0?"Bài nghe đã phát xong.":on||at>0?mm(at)+(audio.duration?" / "+mm(audio.duration):""):"Phát một lần, không tua lại.";
+ };
+ audio.playOnce=()=>{
+  const at=heard[key]||0,go=()=>{if(at&&Math.abs(audio.currentTime-at)>1)audio.currentTime=at;};
+  if(at<0)return;
+  if(audio.error)audio.load();
+  if(audio.readyState)go();else audio.addEventListener("loadedmetadata",go,{once:true});
+  audio.play().catch(()=>{});
+ };
+ btn.onclick=audio.playOnce;audio.syncOnce=sync;
+ audio.addEventListener("timeupdate",()=>{if(!audio.isConnected){audio.pause();return;}if(!audio.seeking&&!audio.paused){heard[key]=audio.currentTime;sync();}});
+ audio.addEventListener("ended",()=>{heard[key]=-1;save();sync();});
+ audio.addEventListener("pause",()=>{save();sync();});
+ audio.addEventListener("playing",sync);
+ addEventListener("pagehide",()=>{if(audio.isConnected&&heard[key]>0)save();},{once:true});
+ sync();
+}
+function mount(code,onReady,draft,save){
  const el=visible(code);if(!el||!has(code))return;
  const s=current(code),audio=el.querySelector("#examNativeAudio");
  if(audio){
@@ -778,13 +803,14 @@ function mount(code,onReady){
   audio.addEventListener("playing",()=>{s.audioFailed=false;setAudioStatus("Đang phát bài nghe.");audioTitle(el,s);setStatus(s);});
   audio.addEventListener("error",()=>{s.audioFailed=true;setAudioStatus("Chưa tải được bài nghe. Bấm Tải lại âm thanh.");setStatus(s);});
   const retry=el.querySelector("[data-audio-retry]");
-  if(retry)retry.onclick=()=>{s.audioFailed=false;audio.load();setAudioStatus("Đang tải lại bài nghe…");setStatus(s);audio.play().catch(()=>{});};
+  if(retry)retry.onclick=()=>{s.audioFailed=false;setAudioStatus("Đang tải lại bài nghe…");setStatus(s);if(audio.playOnce)audio.playOnce();else{audio.load();audio.play().catch(()=>{});}};
+  if(audio.dataset.once!==undefined)once(audio,draft,"all",save);
  }
  paint(code,onReady);
 }
 function audioTitle(el,s,opening){
  const title=el.querySelector(".exam-native-audio-title small"),whole=el.querySelector("[data-audio-whole]");
- if(title)title.textContent=!s.audioFrom?"Phát bài nghe của đề":(opening?"Đang mở câu ":"Nghe từ câu ")+s.audioFrom;
+ if(title)title.textContent=el.querySelector("audio[data-once]")?"Phát liền mạch như khi thi thật":!s.audioFrom?"Phát bài nghe của đề":(opening?"Đang mở câu ":"Nghe từ câu ")+s.audioFrom;
  if(whole)whole.hidden=!s.audioFrom;
 }
 // Plays the listening audio from question n; n=0 is the whole recording.
@@ -795,5 +821,5 @@ function listen(code,n){
  audioTitle(el,s,true);setStatus(s);audio.play().catch(()=>{});
 }
 
-window.HSKExamNative={has,listen,question:activeQuestion,ready:code=>{const s=states.get(code);return !!(s&&window.HSKExamPDF?.isReady(code));},mount,paint,refreshAnswers};
+window.HSKExamNative={has,listen,once,question:activeQuestion,ready:code=>{const s=states.get(code);return !!(s&&window.HSKExamPDF?.isReady(code));},mount,paint,refreshAnswers};
 })();

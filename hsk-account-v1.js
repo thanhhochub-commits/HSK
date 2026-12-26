@@ -55,7 +55,7 @@ var pure={merge:merge,same:same};
 if(typeof module!=="undefined"){module.exports=pure;return;}
 
 /* ---------- the copy in the account ---------- */
-var STATE="hsk-panda-v1",OWNER="hsk-sync-owner",BASE="hsk-sync-base",KEEP="hsk-sync-keep:",EXTRA=/^hsk-duck-(advanced-v75:|hskk-history-v1$)/;
+var STATE="hsk-panda-v1",OWNER="hsk-sync-owner",BASE="hsk-sync-base",REV="hsk-sync-rev",KEEP="hsk-sync-keep:",EXTRA=/^hsk-duck-(advanced-v75:|hskk-history-v1$)/;
 var pay=function(){return window.HSKPayment||{};},uid=function(){return pay().user&&pay().user.id||null;};
 function get(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
@@ -87,6 +87,13 @@ async function round(){
   if(!put(KEEP+owner,{base:get(BASE),all:here()}))throw Error("full");clear();owner=null;
  }
  var kept=get(KEEP+me);
+ // The account still holds what this device saved last: ask for its number only, not for the whole copy (weak wifi).
+ var last=owner===me&&!kept&&get(BASE),rev=last?Number(get(REV)):0;
+ if(rev){
+  tell("busy");var now=here(),next=join(last,now,last,false);
+  if(same(next,now)&&(same(now,last)?await store.rev()===rev:await store.write(now,rev)&&put(BASE,now)&&put(REV,rev+1))){seen=Date.now();tell("saved");return;}
+  drop(REV);if(uid()!==me)return;
+ }
  for(var n=0;n<4;n++){
   tell("busy");
   var row=await store.read(),mine=here(),base=owner===me?get(BASE):null,all;
@@ -98,7 +105,7 @@ async function round(){
   // first this device, then the account: if the connection breaks, the next round starts from the right common copy
   var fresh=lay(all);localStorage.setItem(OWNER,me);owner=me;if(kept){drop(KEEP+me);kept=null;}if(row){if(!put(BASE,row.data))drop(BASE);}else drop(BASE);
   if(row&&same(all,row.data)||await store.write(all,row?row.rev:0)){
-   if(!put(BASE,all))drop(BASE);seen=Date.now();tell("saved");if(fresh)window.HSKState.show();return;
+   if(!put(BASE,all))drop(BASE);else put(REV,!row?1:same(all,row.data)?row.rev:row.rev+1);seen=Date.now();tell("saved");if(fresh)window.HSKState.show();return;
   }
   if(fresh)window.HSKState.show(); // another device was faster: read again and join once more
  }
@@ -110,7 +117,7 @@ function run(){
  return busy;
 }
 function touch(){if(uid()&&!timer)timer=setTimeout(run,Math.max(4000,20000-(Date.now()-seen)));}
-function clear(){Object.keys(extras()).forEach(drop);drop(BASE);drop(OWNER);window.HSKState.set(null);}
+function clear(){Object.keys(extras()).forEach(drop);drop(BASE);drop(REV);drop(OWNER);window.HSKState.set(null);}
 async function leave(){
  var me=uid();if(!me)return;
  if(busy)await busy;await run(); // the last changes go up before the learner leaves

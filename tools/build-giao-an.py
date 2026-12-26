@@ -184,6 +184,10 @@ for row in (SRC / "nghia.txt").read_text(encoding="utf8").splitlines():
         MINE[h.strip()] = [x.strip() for x in (rest + "||").split("|")[:3]]
 
 
+# word class for words whose list entry has none; four-character words default to "thành ngữ"
+KIND = dict(x.split("=") for x in """今年=danh từ,读=động từ,月=danh từ,在=động từ/giới từ,没有=động từ,吃饭=động từ,打算=động từ/danh từ,爬山=động từ,小心=tính từ/động từ,新鲜=tính từ,绿=tính từ,开玩笑=động từ,发生=động từ,坚持=động từ,表演=động từ/danh từ,打招呼=động từ,对话=động từ/danh từ,不耐烦=tính từ,不行=động từ/tính từ,四合院=danh từ,打交道=động từ,毫无=động từ,支教=động từ,蒸腾=động từ,养=động từ,知音=danh từ,伤脑筋=động từ,丝瓜=danh từ,合算=tính từ,通货膨胀=danh từ,户籍=danh từ,减排=động từ,配额=danh từ,诊疗=động từ,算法=danh từ,择偶=động từ,工时=danh từ,琐事=danh từ,孝道=danh từ""".split(","))
+
+
 LACK = []  # words with no meaning anywhere: add them to nghia.txt
 
 
@@ -198,6 +202,7 @@ def word(spec, level, warn, where):
     if not v and not old and level <= 4:
         warn.append(f"{where} {h}: nghĩa từ kho -> {src[0]} | {src[1]}")
     p, v, k = p or src[0].split("/")[0].strip().replace("’", "'"), v or src[1], tidy_kind(k or src[2] or (cat[0][2] if cat else ""))
+    k = k or KIND.get(h, "") or "/".join(dict.fromkeys(x.lower() for x in re.findall(r"\((\S+ từ)\)", v))) or ("thành ngữ" if len(h) == 4 else "")
     p = p or ("".join(syllables(h)) if v else "")
     if not p or not v:
         LACK.append(f"{where}: thiếu pinyin/nghĩa cho {h}")

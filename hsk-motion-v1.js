@@ -79,7 +79,7 @@
    for(var i=0;i<list.length&&out.length<22;i++){
     var el=list[i],r=el.getBoundingClientRect();if(!r.height||r.bottom<0)continue;if(r.top>high)break;
     var grid=el.children.length>1&&/grid|flex/.test(getComputedStyle(el).display);
-    if(deep<4&&el.children.length&&(r.height>high*.55||grid&&r.height>high*.2&&el.children.length<24)&&!el.matches(".flash-layout,form,table,svg"))walk(el.children,deep+1);else out.push(el);
+    if(deep<4&&el.children.length&&(r.height>high*.55||grid&&r.height>high*.2&&el.children.length<24)&&!el.matches(".flash-layout,.au-card,form,table,svg"))walk(el.children,deep+1);else out.push(el);
    }
   })(from,0);
   return out;

@@ -33,6 +33,9 @@ changes();
 
 const pubKey=(config.supabasePublishableKey||"").trim();
 if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWith("eyJ"))){
+  // Supabase appends "#access_token=…" to the return address, which already ends in "#account": keep only what it reads.
+  if(/^#account#.*(access_token|error)=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+location.hash.slice(8));
+  const returning=/(access_token|error)=/.test(location.hash);
   const db=createClient(config.supabaseUrl,pubKey,{
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},
   });
@@ -54,6 +57,26 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
     return rankRPC("hsk_rank_add_xp_v1",{p_event:event.id,p_xp:event.xp});
   };
   const base=window.location.origin+window.location.pathname;
+  // The learner's data (table hsk_learning, one row per account; rev guards against two devices saving at once).
+  billing.learn={
+    async read(){
+      const {data,error}=await db.from("hsk_learning").select("data,rev").eq("user_id",billing.user.id).maybeSingle();
+      if(error)throw error;
+      return data;
+    },
+    async write(value,rev){
+      const id=billing.user.id;
+      const {data,error}=rev
+        ?await db.from("hsk_learning").update({data:value,rev:rev+1}).eq("user_id",id).eq("rev",rev).select("rev")
+        :await db.from("hsk_learning").insert({user_id:id,data:value,rev:1}).select("rev");
+      if(error&&error.code!=="23505")throw error;
+      return !error&&data.length===1;
+    },
+  };
+  // Which ways to log in are switched on in Supabase.
+  fetch(config.supabaseUrl+"/auth/v1/settings",{headers:{apikey:pubKey}}).then(r=>r.ok?r.json():null).then(s=>{
+    if(s){billing.providers={google:!!s.external?.google,confirm:!s.mailer_autoconfirm};changes();}
+  }).catch(()=>{});
 
   const recognized=(token)=>/^[a-f0-9]{64}$/.test(String(token||""));
   const currentToken=()=>localStorage.getItem("hsk-panda-plan-token")||
@@ -184,6 +207,26 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
     });
     if(error)throw error;
   };
+  billing.signInPassword=async(email,password)=>{
+    const {error}=await db.auth.signInWithPassword({email:email.trim(),password});
+    if(error)throw error;
+  };
+  // true: logged in at once; false: a confirmation mail comes first.
+  billing.signUp=async(email,password,name)=>{
+    const {data,error}=await db.auth.signUp({email:email.trim(),password,options:{data:{full_name:name},emailRedirectTo:base+"#account"}});
+    if(error)throw error;
+    if(data.user&&!data.user.identities?.length)throw Error("user_already_exists");
+    return !!data.session;
+  };
+  billing.resetPassword=async(email)=>{
+    const {error}=await db.auth.resetPasswordForEmail(email.trim(),{redirectTo:base+"#account"});
+    if(error)throw error;
+  };
+  billing.setPassword=async(password)=>{
+    const {error}=await db.auth.updateUser({password});
+    if(error)throw error;
+    billing.recovering=false;
+  };
   billing.signOut=async()=>{
     const {error}=await db.auth.signOut();
     if(error)throw error;
@@ -207,7 +250,9 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
         event:"*",schema:"public",table:"hsk_access",filter:"user_id=eq."+id,
       },()=>{void billing.refresh().catch(()=>{})}).subscribe();
   };
-  db.auth.onAuthStateChange(()=>{
+  db.auth.onAuthStateChange(event=>{
+    if(event==="PASSWORD_RECOVERY")billing.recovering=true;
+    if(returning&&event==="INITIAL_SESSION")window.location.hash="#account";
     queueMicrotask(()=>{void billing.refresh().then(subscribe).catch(()=>{})});
   });
   document.addEventListener("visibilitychange",()=>{

@@ -207,7 +207,7 @@ var REACH=735;
 
 /* ---------- the landscape: who flies when (units of the painting) ---------- */
 var DAY=60;
-var WIDE={img:"hz-son-dong.webp",mask:"hz-son-mat.webp",w:1150,h:578,ground:553,
+var WIDE={img:"hz-son-dong.webp",deep:"hz-son-sau.webp",mask:"hz-son-mat.webp",w:1150,h:578,ground:553,
  fliers:[
   // the crane that sets out from the red sun
   {dir:-1,k:.100,f:1.2,seed:0,keys:[[0,707,172],[3,592,108],[6,455,56],[9,325,-12],[11,245,-80]],back:[[49,1240,70],[53,1070,122],[56.5,895,166],[60,707,172]]},
@@ -219,7 +219,7 @@ var WIDE={img:"hz-son-dong.webp",mask:"hz-son-mat.webp",w:1150,h:578,ground:553,
  guest:{dir:-1,k:.132,x:618,down:22.6,up:43.4,
   inn:[[11.2,1275,140],[14,1115,182],[17,945,262],[19.4,800,356],[21.2,702,432]],
   out:[[45.2,540,398],[48,424,262],[51,305,130],[53.5,205,10],[55.5,130,-95]]}};
-var TALLP={img:"hz-dien-thoai-dong.webp",mask:"hz-dien-thoai-mat.webp",w:1100,h:691,ground:604,
+var TALLP={img:"hz-dien-thoai-dong.webp",deep:"hz-dien-thoai-sau.webp",mask:"hz-dien-thoai-mat.webp",w:1100,h:691,ground:604,
  fliers:[
   // on phones the painting has no frame, so every crane leaves by the sides and never by the top edge
   {dir:-1,k:.215,f:1.05,seed:0,keys:[[0,850,222],[3,690,206],[6,500,200],[9,290,204],[11.5,110,202],[14.5,-120,200]],back:[[49,1330,196],[53,1160,214],[56.5,1010,226],[60,850,222]]},
@@ -238,9 +238,9 @@ function gull(B,x,y,z,ph){
 }
 function heading(at,t,e){var a=at(t-e),b=at(t+e);return Math.atan2(a[1]-b[1],Math.abs(b[0]-a[0])+1e-3);}
 /* everything alive in the landscape at second t; X maps painting units to px */
-function landscape(B,S,t,ox,z){
+function landscape(B,S,t,ox,z,oy){
  var d=t%DAY,i;
- function X(x){return ox+x*z;}function Y(y){return y*z;}
+ oy=oy||0;function X(x){return ox+x*z;}function Y(y){return oy+y*z;}
  function breath(f,seed){return .30+.70*smooth(-.55,.25,sin(2*PI*(d*(f>1.25?9:7)/DAY)+seed*1.7));}
  S.far.forEach(function(q,i){
   var L=S.w+110,x=((q[0]-d*L/DAY)%L+L)%L-30,y=q[1]+7*sin(2*PI*d*3/DAY+i*2),e=smooth(20,170,x)*(1-smooth(S.w-60,S.w+30,x));
@@ -329,19 +329,22 @@ function sparrow(B,q,i,t,ox,oy,z){
    texture, one strip per frame, and shown when complete; the birds are drawn over it on every frame. A slow device gets
    more, thinner strips, never fewer pixels. */
 var stages=[],still=window.matchMedia("(prefers-reduced-motion: reduce)"),clock=0,last=0,loop=0,strips=2,beat=1/30,slow=0;
-var CV="attribute vec2 p;varying vec2 u;void main(){u=p;gl_Position=vec4(p*2.-1.,0.,1.);}",CF="precision mediump float;uniform sampler2D s;uniform float n;varying vec2 u;void main(){vec4 c=texture2D(s,u);float l=(c.r+c.g+c.b)/3.;gl_FragColor=mix(c,vec4(clamp(c.rgb+c.a-2.*l,0.,1.)*.8,c.a),n);}";
+var CV="attribute vec2 p;varying vec2 u;void main(){u=p;gl_Position=vec4(p*2.-1.,0.,1.);}",CF="precision highp float;uniform sampler2D s,d;uniform float n;uniform vec2 e;uniform vec4 k;varying vec2 u;"
+// seen from a moving eye: what the depth map calls near shifts more than what lies far (login page)
++"float deep(vec2 p){return texture2D(d,vec2(p.x*k.z+k.x,(1.-p.y)*k.w+k.y)).r-.35;}"
++"void main(){vec2 p=u;if(k.z>0.){p=u-e*deep(p);p=u-e*deep(p);p=u-e*deep(p);}vec4 c=texture2D(s,p);float l=(c.r+c.g+c.b)/3.;gl_FragColor=mix(c,vec4(clamp(c.rgb+c.a-2.*l,0.,1.)*.8,c.a),n);}";
 function Backdrop(gl){
- var pr=program(gl,CV,CF),buf=gl.createBuffer(),a=gl.getAttribLocation(pr,"p"),un=gl.getUniformLocation(pr,"n"),pair=[0,1].map(function(){return {tex:gl.createTexture(),fb:gl.createFramebuffer()};}),W=0,H=0,t0=-1,done=1,of=1;
+ var pr=program(gl,CV,CF),buf=gl.createBuffer(),a=gl.getAttribLocation(pr,"p"),un=gl.getUniformLocation(pr,"n"),ue=gl.getUniformLocation(pr,"e"),uk=gl.getUniformLocation(pr,"k"),ud=gl.getUniformLocation(pr,"d"),pair=[0,1].map(function(){return {tex:gl.createTexture(),fb:gl.createFramebuffer()};}),W=0,H=0,t0=-1,done=1,of=1;
  gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,0,1,1,0,1,1]),gl.STATIC_DRAW);
- function size(w,h){
+ function size(w,h,fine){
   pair.forEach(function(x){
    gl.bindTexture(gl.TEXTURE_2D,x.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-   [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]);});
+   [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,fine],[gl.TEXTURE_MAG_FILTER,fine]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]);});
    gl.bindFramebuffer(gl.FRAMEBUFFER,x.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,x.tex,0);
   });W=w;H=h;
  }
- this.draw=function(w,h,t,paint){
-  var fresh=w!==W||h!==H;gl.activeTexture(gl.TEXTURE0);gl.viewport(0,0,w,h);if(fresh)size(w,h);
+ this.draw=function(w,h,t,paint,view){
+  var fresh=w!==W||h!==H;gl.activeTexture(gl.TEXTURE0);gl.viewport(0,0,w,h);if(fresh)size(w,h,view?gl.LINEAR:gl.NEAREST);
   if(fresh||done>=of&&(t-t0>=.030||t<t0)){t0=t;done=0;of=fresh?1:strips;}
   if(done<of){
    var y=Math.round(h*done/of),y2=Math.round(h*(done+1)/of);
@@ -351,12 +354,12 @@ function Backdrop(gl){
    if(!ok){W=0;return false;}
    if(++done===of)pair.reverse();
   }
-  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.BLEND);gl.useProgram(pr);gl.uniform1f(un,document.documentElement.dataset.theme==="night"?1:0);gl.bindTexture(gl.TEXTURE_2D,pair[0].tex);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.BLEND);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.BLEND);gl.useProgram(pr);gl.uniform1f(un,document.documentElement.dataset.theme==="night"?1:0);gl.uniform4f(uk,view?view.k[0]:0,view?view.k[1]:0,view?view.k[2]:0,view?view.k[3]:0);if(view){gl.uniform2f(ue,view.e[0],view.e[1]);gl.uniform1i(ud,1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,view.deep);gl.activeTexture(gl.TEXTURE0);}gl.bindTexture(gl.TEXTURE_2D,pair[0].tex);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.BLEND);
   return true;
  };
 }
 function noSong(){document.documentElement.classList.remove("hz-gl");} // the still paintings take over
-function Stage(host,cls,files,measure,back,birds){
+function Stage(host,cls,files,measure,back,birds,eye3){
  var cv=document.createElement("canvas");cv.className="hz-song "+cls;cv.setAttribute("aria-hidden","true");
  var me={canvas:cv,ok:false,seen:true,host:host,box:null},gl,B,Pn,Bd,T={},eye=null,rule=new ResizeObserver(function(){me.measure();if(me.box)run();});
  // sizes are read only when the layout changed, never in the middle of a frame
@@ -380,7 +383,7 @@ function Stage(host,cls,files,measure,back,birds){
  me.draw=function(t){
   if(!me.ok||!me.box)return;
   var o=me.box,r=Math.min(window.devicePixelRatio||1,2),W=Math.round(o.w*r),H=Math.round(o.h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-  if(Bd.draw(W,H,t,function(when){return back(Pn,T,o,when,me);}))birds(B,T,o,t);
+  if(Bd.draw(W,H,t,function(when){return back(Pn,T,o,when,me);},eye3&&eye3(T,o,t)))birds(B,T,o,t);
  };
  stages.push(me);return me;
 }
@@ -391,6 +394,19 @@ Stage(".duck-home .duck-hero","hz-song-hero",function(){var S=phone()?TALLP:WIDE
  if(!T[o.S.img]||!T[o.S.mask]){me.load([o.S.img,o.S.mask]);return false;}
  Pn.draw(T[o.S.img],T[o.S.mask],0,o.ox,0,o.aw,o.h,o.w,o.h,t,0,o.fade);
 },function(B,T,o,t){landscape(B,o.S,t,o.ox,o.z);B.flush(T["hz-hac-manh.webp"],o.w,o.h);});
+/* The login page: the same living painting as a scene with depth. The eye drifts a little by itself and follows the pointer. */
+var eyeAt=[0,0],eyeTo=[0,0],eyeT=0;
+Stage(".au-scene","hz-song-au",function(){var S=phone()?TALLP:WIDE;return [S.img,S.mask,S.deep,"hz-hac-manh.webp"];},function(w,h){
+ var S=phone()?TALLP:WIDE,z=Math.max(w/S.w,h/S.h);return {w:w,h:h,S:S,z:z,aw:S.w*z,ah:S.h*z,ox:(w-S.w*z)/2,oy:h-S.h*z};
+},function(Pn,T,o,t,me){
+ if(!T[o.S.img]||!T[o.S.mask]||!T[o.S.deep]){me.load([o.S.img,o.S.mask,o.S.deep]);return false;}
+ Pn.draw(T[o.S.img],T[o.S.mask],0,o.ox,o.oy,o.aw,o.ah,o.w,o.h,t,0);
+},function(B,T,o,t){landscape(B,o.S,t,o.ox+eyeAt[0]*.3*o.w,o.z,o.oy-eyeAt[1]*.3*o.h);B.flush(T["hz-hac-manh.webp"],o.w,o.h);},function(T,o,t){
+ var f=1-Math.exp(-Math.min(.1,Math.abs(t-eyeT))*3.2);eyeT=t;
+ eyeAt[0]+=((eyeTo[0]+.30*sin(t*.37))*.034-eyeAt[0])*f;eyeAt[1]+=((eyeTo[1]+.25*sin(t*.29+1))*.026-eyeAt[1])*f;
+ return {e:eyeAt,deep:T[o.S.deep],k:[-o.ox/o.aw,-o.oy/o.ah,o.w/o.aw,o.h/o.ah]};
+});
+document.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||!e.target.closest||!e.target.closest(".au-card"))return;eyeTo[0]=1-2*e.clientX/window.innerWidth;eyeTo[1]=2*e.clientY/window.innerHeight-1;},{passive:true});
 Stage(".app-shell .sidebar","hz-song-side",function(){return ["hz-truc-dong.webp","hz-nui-mo.webp","hz-se.webp"];},function(w,H,host){
  var nav=host.querySelector(".nav"),nh=nav?nav.offsetHeight:H,h=nav?nav.offsetTop+nh:H,bh=Math.min(nh*.91,570),bw=bh*223/1058;return {w:w,h:H,foot:h,bh:bh,bw:bw,ox:w-bw,oy:h-bh};
 },function(Pn,T,o,t){

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ea">
+<meta name="robots" content="noindex">
+<title>Đăng nhập | HSK HeZi</title>
+<!-- The login page stands outside the app and carries everything it needs in this one file: no library, no style sheet, no menu.
+     The painting is the home painting at full quality, cut once into three layers (masks: tools/login-picture.py); after that
+     nothing on this page is ever repainted, the graphics chip only slides finished layers. -->
+<script>
+(() => {
+ const t = (() => { try { return localStorage.getItem('hsk-theme'); } catch { return null; } })(), night = t === 'night';
+ if (night || t === 'dusk') { document.documentElement.dataset.theme = t; document.querySelector('[name=theme-color]').content = night ? '#1a2126' : '#f4dcc0'; }
+ for (const href of [night ? 'dem/hz-son-dong.webp' : 'hz-son-dong.webp']) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href, fetchPriority: 'low' }));
+})();
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://ylljdozgrfjtukfobzml.supabase.co" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/bevietnampro-7d9707d3.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/notoserif-8bd6bd9c.woff2" crossorigin>
+<style>
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url("fonts/bevietnampro-432bf515.woff2") format('woff2');unicode-range:U+102,U+103,U+110,U+111,U+129,U+169,U+1A0,U+1A1,U+1AF,U+1B0,U+300,U+301,U+304,U+309,U+1EA0,U+1EA1,U+1EA2,U+1EA3,U+1EA4,U+1EA5,U+1EA6,U+1EA7,U+1EA8,U+1EA9,U+1EAB,U+1EAC,U+1EAD,U+1EAE,U+1EAF,U+1EB0,U+1EB1,U+1EB3,U+1EB5,U+1EB7,U+1EB9,U+1EBA,U+1EBB,U+1EBD,U+1EBE,U+1EBF,U+1EC0,U+1EC1,U+1EC2,U+1EC3,U+1EC5,U+1EC6,U+1EC7,U+1EC9,U+1ECA,U+1ECB,U+1ECC,U+1ECD,U+1ECF,U+1ED0,U+1ED1,U+1ED2,U+1ED3,U+1ED4,U+1ED5,U+1ED6,U+1ED7,U+1ED8,U+1ED9,U+1EDA,U+1EDB,U+1EDD,U+1EDE,U+1EDF,U+1EE1,U+1EE2,U+1EE3,U+1EE4,U+1EE5,U+1EE6,U+1EE7,U+1EE8,U+1EE9,U+1EEA,U+1EEB,U+1EEC,U+1EED,U+1EEE,U+1EEF,U+1EF0,U+1EF1,U+1EF3,U+1EF5,U+1EF6,U+1EF7,U+1EF8,U+1EF9;}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url("fonts/bevietnampro-a1f70994.woff2") format('woff2');unicode-range:U+100,U+101,U+102,U+103,U+110,U+111,U+113,U+11A,U+11B,U+129,U+12B,U+144,U+148,U+14C,U+14D,U+169,U+16B,U+1A0,U+1A1,U+1AF,U+1B0,U+304,U+1EF3,U+1EF5,U+1EF6,U+1EF7,U+1EF8,U+1EF9;}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url("fonts/bevietnampro-7d9707d3.woff2") format('woff2');unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+B0,U+B2,U+B7,U+C0,U+C1,U+C2,U+C3,U+C8,U+C9,U+CA,U+CC,U+CD,U+D0,U+D3,U+D4,U+D7,U+DA,U+DD,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FC,U+FD,U+131,U+304,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+201E,U+2022,U+2026,U+2039,U+203A,U+2212;}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url("fonts/bevietnampro-be0c7309.woff2") format('woff2');unicode-range:U+102,U+103,U+110,U+111,U+129,U+169,U+1A0,U+1A1,U+1AF,U+1B0,U+300,U+301,U+304,U+309,U+1EA0,U+1EA1,U+1EA2,U+1EA3,U+1EA4,U+1EA5,U+1EA6,U+1EA7,U+1EA8,U+1EA9,U+1EAB,U+1EAC,U+1EAD,U+1EAE,U+1EAF,U+1EB0,U+1EB1,U+1EB3,U+1EB5,U+1EB7,U+1EB9,U+1EBA,U+1EBB,U+1EBD,U+1EBE,U+1EBF,U+1EC0,U+1EC1,U+1EC2,U+1EC3,U+1EC5,U+1EC6,U+1EC7,U+1EC9,U+1ECA,U+1ECB,U+1ECC,U+1ECD,U+1ECF,U+1ED0,U+1ED1,U+1ED2,U+1ED3,U+1ED4,U+1ED5,U+1ED6,U+1ED7,U+1ED8,U+1ED9,U+1EDA,U+1EDB,U+1EDD,U+1EDE,U+1EDF,U+1EE1,U+1EE2,U+1EE3,U+1EE4,U+1EE5,U+1EE6,U+1EE7,U+1EE8,U+1EE9,U+1EEA,U+1EEB,U+1EEC,U+1EED,U+1EEE,U+1EEF,U+1EF0,U+1EF1,U+1EF3,U+1EF5,U+1EF6,U+1EF7,U+1EF8,U+1EF9;}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url("fonts/bevietnampro-8c304536.woff2") format('woff2');unicode-range:U+100,U+101,U+102,U+103,U+110,U+111,U+113,U+11A,U+11B,U+129,U+12B,U+144,U+148,U+14C,U+14D,U+169,U+16B,U+1A0,U+1A1,U+1AF,U+1B0,U+304,U+1EF3,U+1EF5,U+1EF6,U+1EF7,U+1EF8,U+1EF9;}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url("fonts/bevietnampro-74685a43.woff2") format('woff2');unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+B0,U+B2,U+B7,U+C0,U+C1,U+C2,U+C3,U+C8,U+C9,U+CA,U+CC,U+CD,U+D0,U+D3,U+D4,U+D7,U+DA,U+DD,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FC,U+FD,U+131,U+304,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+201E,U+2022,U+2026,U+2039,U+203A,U+2212;}
+@font-face{font-family:'Noto Serif';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url("fonts/notoserif-633a7ca3.woff2") format('woff2');unicode-range:U+301;}
+@font-face{font-family:'Noto Serif';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url("fonts/notoserif-1e523ede.woff2") format('woff2');unicode-range:U+2081,U+2082,U+2103;}
+@font-face{font-family:'Noto Serif';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url("fonts/notoserif-3a03dca9.woff2") format('woff2');unicode-range:U+102,U+103,U+110,U+111,U+129,U+169,U+1A0,U+1A1,U+1AF,U+1B0,U+300,U+301,U+304,U+309,U+1EA0,U+1EA1,U+1EA2,U+1EA3,U+1EA4,U+1EA5,U+1EA6,U+1EA7,U+1EA8,U+1EA9,U+1EAB,U+1EAC,U+1EAD,U+1EAE,U+1EAF,U+1EB0,U+1EB1,U+1EB3,U+1EB5,U+1EB7,U+1EB9,U+1EBA,U+1EBB,U+1EBD,U+1EBE,U+1EBF,U+1EC0,U+1EC1,U+1EC2,U+1EC3,U+1EC5,U+1EC6,U+1EC7,U+1EC9,U+1ECA,U+1ECB,U+1ECC,U+1ECD,U+1ECF,U+1ED0,U+1ED1,U+1ED2,U+1ED3,U+1ED4,U+1ED5,U+1ED6,U+1ED7,U+1ED8,U+1ED9,U+1EDA,U+1EDB,U+1EDD,U+1EDE,U+1EDF,U+1EE1,U+1EE2,U+1EE3,U+1EE4,U+1EE5,U+1EE6,U+1EE7,U+1EE8,U+1EE9,U+1EEA,U+1EEB,U+1EEC,U+1EED,U+1EEE,U+1EEF,U+1EF0,U+1EF1,U+1EF3,U+1EF5,U+1EF6,U+1EF7,U+1EF8,U+1EF9;}
+@font-face{font-family:'Noto Serif';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url("fonts/notoserif-dbb31a37.woff2") format('woff2');unicode-range:U+100,U+101,U+102,U+103,U+110,U+111,U+113,U+11A,U+11B,U+129,U+12B,U+144,U+148,U+14C,U+14D,U+169,U+16B,U+1A0,U+1A1,U+1AF,U+1B0,U+1CE,U+1D0,U+1D2,U+1D4,U+1D6,U+1D8,U+1DA,U+1DC,U+1F8,U+1F9,U+261,U+304,U+1E3F,U+1EF3,U+1EF5,U+1EF6,U+1EF7,U+1EF8,U+1EF9;}
+@font-face{font-family:'Noto Serif';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url("fonts/notoserif-8bd6bd9c.woff2") format('woff2');unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+B0,U+B2,U+B7,U+C0,U+C1,U+C2,U+C3,U+C8,U+C9,U+CA,U+CC,U+CD,U+D0,U+D3,U+D4,U+D7,U+DA,U+DD,U+E0,U+E1,U+E2,U+E3,U+E8,U+E9,U+EA,U+EC,U+ED,U+F2,U+F3,U+F4,U+F5,U+F9,U+FA,U+FC,U+FD,U+131,U+304,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+201E,U+2022,U+2026,U+2039,U+203A,U+2212;}
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.32s}
+:root{--canh:#fbf6ea;--giay:#fffaf0;--xa:#e6dcc4;--muc:#1b1f22;--chu:#3f494e;--nhat:#5b666b;--son:#b82c21;--son2:#a32219;--vien:#a89a7e;--o:#fffdf8;--loi:#f8e3dc;--loi-chu:#93211a;--tot:#e3ebe6;--tot-chu:#2c5046;
+ --to:max(42vw,500px);--em:cubic-bezier(.62,.03,.22,1);--dai:1.05s;color-scheme:light}
+[data-theme=dusk]{--canh:#f4dcc0;--giay:#fbead2;--xa:#e9c7a2;--muc:#2a1f1f;--chu:#574540;--nhat:#6b5750;--vien:#a98a6b;--o:#fff5e4}
+[data-theme=night]{--canh:#1a2126;--giay:#222b31;--xa:#52636c;--muc:#f3ecdc;--chu:#cfc9ba;--nhat:#aeb0a8;--son:#ef8a74;--vien:#66747b;--o:#1a2227;--loi:#4a2420;--loi-chu:#ffc9bb;--tot:#23392f;--tot-chu:#bfe0d0;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{overflow:hidden;background:var(--canh);color:var(--chu);font:400 16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+.khung{position:relative;height:100%;min-height:100svh;overflow:hidden;contain:strict}
+
+/* the painting: three layers at three depths */
+.canh{position:absolute;inset:0;opacity:0;transition:opacity .7s ease-out}
+.canh.la-xong{opacity:1}
+.lop{position:absolute;left:0;top:var(--y);width:var(--w);height:var(--h);transform:translate3d(calc(var(--l) + var(--d)*(var(--nx,0px) + var(--qua,0px))),calc(var(--d)*var(--ny,0px)),0);transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
+/* the picture shifts while the sheet still hides its right end, so its cut edge never shows */
+.chay[data-ben=trai] .lop{transition-duration:.45s}
+.chay[data-ben=phai] .lop{transition:transform .55s cubic-bezier(.5,0,.3,1) .5s}
+.lop canvas{position:absolute;left:0;width:100%;animation:troi-nhe 15s ease-in-out infinite alternate}
+.lop-1{--d:-.45}.lop-2{--d:.35}.lop-3{--d:1}
+.lop-1 canvas{--n:-3px}.lop-2 canvas{--n:3px;animation-duration:19s}.lop-3 canvas{--n:8px}
+@keyframes troi-nhe{from{transform:translate3d(calc(var(--n)*-1),0,0)}to{transform:translate3d(var(--n),0,0)}}
+.suong{position:absolute;left:-30%;width:110%;height:38%;top:52%;background:radial-gradient(closest-side,var(--canh),#0000);opacity:.62;animation:suong 46s ease-in-out infinite alternate;will-change:transform}
+.suong+.suong{left:20%;top:40%;height:30%;opacity:.45;animation-duration:61s;animation-direction:alternate-reverse}
+@keyframes suong{to{transform:translate3d(42%,0,0)}}
+/* one wing beat is a strip of 24 frames that the compositor steps through */
+.hac{position:absolute;left:0;top:12%;width:240px;height:204px;overflow:hidden;animation:bay 34s linear infinite;will-change:transform}
+.hac i{display:block;width:100%;height:2400%;background:url(hz-vao-hac.webp) 0 0/100% 100%;animation:dap .92s steps(24) infinite;will-change:transform}
+.hac.nho{top:20%;width:108px;height:92px;opacity:.72;animation:bay-ve 47s linear infinite}
+.hac.nho i{animation-duration:.78s}
+@keyframes dap{to{transform:translate3d(0,-100%,0)}}
+@keyframes bay{0%{transform:translate3d(-260px,26vh,0)}12%{transform:translate3d(9vw,19vh,0)}25%{transform:translate3d(26vw,8vh,0)}38%{transform:translate3d(43vw,1vh,0)}50%{transform:translate3d(59vw,-5vh,0)}63%{transform:translate3d(77vw,-11vh,0)}80%,100%{transform:translate3d(104vw,-22vh,0)}}
+@keyframes bay-ve{0%{transform:translate3d(103vw,5vh,0) scaleX(-1)}40%{transform:translate3d(58vw,-3vh,0) scaleX(-1)}80%,100%{transform:translate3d(-140px,-14vh,0) scaleX(-1)}}
+
+/* the sheet and its flowing shore */
+.to{position:absolute;top:0;bottom:0;right:0;width:var(--to);transition:transform var(--dai) var(--em);will-change:transform}
+[data-ben=trai] .to{transform:translate3d(calc(var(--to) - 100vw),0,0)}
+.giay{position:absolute;inset:0;background:var(--giay)}
+.bo{position:absolute;top:0;bottom:0;right:calc(100% - 1px);width:clamp(70px,7.5vw,140px);overflow:hidden;pointer-events:none;transform-origin:100% 50%}
+.bo+.bo{right:auto;left:calc(100% - 1px);transform-origin:0 50%}
+.bo+.bo svg{scale:-1 1}
+.bo svg{position:absolute;top:0;left:0;width:100%;height:200%;animation:bo var(--luot) linear infinite;will-change:transform}
+.bo svg:nth-child(1){--luot:23s;fill:var(--xa);opacity:.62;animation-direction:reverse}
+.bo svg:nth-child(2){--luot:16s;fill:var(--giay);opacity:.66}
+.bo svg:nth-child(3){--luot:11s;fill:var(--giay)}
+@keyframes bo{to{transform:translate3d(0,-50%,0)}}
+.chay .bo{animation:dang var(--dai) var(--em)}
+.chay .than{animation:nga var(--dai) var(--em)}
+.chay[data-ben=phai] .than{--goc:-14deg}
+@keyframes dang{45%{transform:scaleX(2.6)}}
+@keyframes nga{45%{transform:perspective(1300px) rotateY(var(--goc,14deg)) scale(.95)}}
+
+.than{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;overflow:auto;overscroll-behavior:contain;padding:28px clamp(24px,4vw,80px) 28px clamp(16px,2.4vw,48px);scrollbar-width:none}
+[data-ben=trai] .than{padding-inline:clamp(24px,4vw,80px) clamp(16px,2.4vw,48px)}
+.than>*{width:100%;max-width:440px;margin-inline:auto}
+.hieu{display:flex;align-items:center;gap:12px;margin-bottom:clamp(14px,3.4svh,34px);color:var(--muc);font:700 19px/1.2 'Noto Serif',serif;text-decoration:none}
+.hieu img{width:52px;height:51px}
+[data-theme=night] .hieu img{filter:invert(1) hue-rotate(180deg) brightness(.96)}
+form{display:grid;gap:14px}
+form>*{margin:0}
+h1{color:var(--muc);font:700 clamp(29px,2.5vw,42px)/1.2 'Noto Serif',serif;letter-spacing:-.01em}
+.dan{margin:-4px 0 4px;color:var(--chu);text-wrap:pretty}
+label{position:relative;display:grid;gap:7px;color:var(--muc);font-size:15px;font-weight:600}
+input{width:100%;height:52px;padding:0 16px;border:1.5px solid var(--vien);border-radius:14px;background:var(--o);color:var(--muc);font-size:16px;font-weight:400;transition:border-color .18s,box-shadow .18s}
+input::placeholder{color:var(--nhat);opacity:1}
+input:focus{border-color:var(--muc);box-shadow:0 0 0 4px color-mix(in srgb,var(--muc) 13%,#0000);outline:0}
+label:has(.mat) input{padding-right:54px}
+.mat{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--nhat);cursor:pointer}
+.mat svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.mat[aria-pressed=true]{color:var(--son)}
+.noi{padding:6px 2px;border:0;background:none;color:var(--son);font-weight:600;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+.noi:hover{text-decoration-thickness:2px}
+:is(a,button):focus-visible{outline:2px solid var(--son);outline-offset:3px;border-radius:12px}
+.phai{margin:-8px 0 -4px;text-align:right}
+.goi{margin-top:-6px;color:var(--nhat);font-size:14px}
+.nut{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border:1.5px solid var(--vien);border-radius:14px;background:var(--o);color:var(--muc);font-weight:600;cursor:pointer;transition:background-color .18s,transform .18s}
+.nut:hover{background:color-mix(in srgb,var(--muc) 6%,var(--o))}
+.nut:active{transform:scale(.985)}
+.chinh{border-color:#0000;background:#b82c21;color:#fff8ea}
+.chinh:hover{background:#a32219}
+.nut[disabled]{cursor:progress}
+.nut[disabled]::before{content:"";width:18px;height:18px;border:2.5px solid currentColor;border-right-color:#0000;border-radius:50%;animation:quay .8s linear infinite}
+@keyframes quay{to{transform:rotate(1turn)}}
+.hoac{display:flex;align-items:center;gap:14px;color:var(--nhat);font-size:14px}
+.hoac::before,.hoac::after{content:"";flex:1;height:1px;background:var(--vien);opacity:.55}
+.cuoi{text-align:center;font-size:15px}
+.cuoi+.cuoi{margin-top:-12px}
+.cuoi a{color:var(--chu);text-underline-offset:4px}
+.bao{padding:11px 15px;border-radius:12px;background:var(--loi);color:var(--loi-chu);font-size:15px;line-height:1.5}
+.bao.tot{background:var(--tot);color:var(--tot-chu)}
+.bao:empty{display:none}
+[hidden]{display:none!important}
+
+@media(min-width:761px) and (max-width:1100px){:root{--to:50vw}}
+@media(min-width:761px) and (max-height:740px){form{gap:10px}input,.nut{height:46px}.mat{bottom:1px}.hieu{margin-bottom:12px}.hieu img{width:42px;height:41px}}
+/* phones: the painting above, the sheet over it with its shore on top; between two forms it dips and comes back */
+@media(max-width:760px){
+ body,.khung{height:auto;overflow:visible;contain:none}
+ body{overflow-x:clip}
+ .khung{overflow:clip;padding-top:min(34svh,72vw)}
+ .canh{inset:0 0 auto;height:min(44svh,92vw);overflow:hidden}
+ .hac{width:150px;height:127.5px;top:6%}
+ .hac.nho{width:76px;height:64.6px}
+ .to,[data-ben=trai] .to{position:relative;width:100%;min-height:calc(100svh - min(34svh,72vw));transform:none}
+ .giay{bottom:-60vh}
+ .bo{right:auto;left:0;top:auto;bottom:calc(100% - 1px);width:100%;height:50px;transform-origin:50% 100%}
+ .bo+.bo{display:none}
+ .bo svg{width:50px;height:200vw;transform-origin:0 0;animation-name:bo-ngang}
+ .than,[data-ben=trai] .than{position:relative;inset:auto;overflow:visible;padding:4px 20px calc(28px + env(safe-area-inset-bottom))}
+ .hieu{margin-bottom:12px}.hieu img{width:42px;height:41px}
+ .chay .to{animation:lan var(--dai) var(--em)}
+ .chay .bo{animation-name:dang-ngang}
+ .chay .than{animation:none}
+}
+@keyframes bo-ngang{from{transform:translate3d(200vw,0,0) rotate(90deg)}to{transform:translate3d(100vw,0,0) rotate(90deg)}}
+@keyframes lan{42%{transform:translate3d(0,min(20vw,90px),0)}}
+@keyframes dang-ngang{42%{transform:scaleY(2)}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(root){animation:none!important;transition:none!important}.hac{display:none}}
+</style>
+</head>
+<body>
+<main class="khung" data-ben="phai">
+ <div class="canh" aria-hidden="true"></div>
+ <div class="to">
+  <div class="bo" aria-hidden="true"></div><div class="bo" aria-hidden="true"></div>
+  <div class="giay"></div>
+  <div class="than"><a class="hieu" href="/" aria-label="HSK HeZi, về trang chủ"><img src="hsk-hac-logo.webp" width="52" height="51" alt=""><span>HSK HeZi</span></a><div id="cho"></div></div>
+ </div>
+</main>
+<noscript>Bạn cần bật JavaScript để đăng nhập.</noscript>
+<script src="billing-config.js"></script>
+<script>
+"use strict";
+(() => {
+const $ = (q, from = document) => from.querySelector(q), khung = $(".khung"), slot = $("#cho"), root = document.documentElement;
+const { supabaseUrl: HOST, supabasePublishableKey: KEY, supabaseProjectId: REF } = window.HSK_BILLING_CONFIG;
+const SLOT = "sb-" + REF + "-auth-token"; // where the app's Supabase library (hsk-billing-v18-1.js) keeps the session
+const still = matchMedia("(prefers-reduced-motion:reduce)"), phone = matchMedia("(max-width:760px)");
+const session = () => { try { const s = JSON.parse(localStorage.getItem(SLOT)); return s?.access_token ? s : null; } catch { return null; } };
+
+/* ---------- into the app: straight back to the page the learner came from, which the browser still holds ready ---------- */
+function enter() {
+ let from = false; try { from = sessionStorage.getItem("hsk-tu-web"); sessionStorage.removeItem("hsk-tu-web"); } catch {}
+ if (from && history.length > 1) history.back(); else location.replace("./");
+}
+const renew = location.hash === "#moi" && session(); // came from a password mail
+if (session() && !renew) { location.replace("./#account"); return; }
+
+/* ---------- the account server, spoken to directly ---------- */
+async function ask(path, body, more) {
+ const cut = new AbortController(), late = setTimeout(() => cut.abort(), 30000); // a sleeping free server needs a while
+ try {
+  const r = await fetch(HOST + "/auth/v1/" + path, { method: body ? "POST" : "GET", headers: { apikey: KEY, "Content-Type": "application/json", "X-Supabase-Api-Version": "2024-01-01" }, body: body && JSON.stringify(body), signal: cut.signal, ...more });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(Error(d.msg || d.message || d.error_description || ""), { code: d.code || d.error_code || r.status });
+  return d;
+ } finally { clearTimeout(late); }
+}
+const back = "?redirect_to=" + encodeURIComponent(location.origin + "/#account");
+function keep(s) { s.expires_at ||= Math.floor(Date.now() / 1000) + s.expires_in; localStorage.setItem(SLOT, JSON.stringify(s)); }
+const JOBS = {
+ async in(f) { keep(await ask("token?grant_type=password", { email: f.mail, password: f.pass })); enter(); return "Đăng nhập thành công. Đang mở bài học của bạn…"; },
+ async up(f) {
+  const d = await ask("signup" + back, { email: f.mail, password: f.pass, data: { full_name: f.name } });
+  if (d.access_token) { keep(d); enter(); return "Đã tạo tài khoản. Đang mở bài học của bạn…"; }
+  if (d.identities && !d.identities.length) throw Error("already registered");
+  return "Đã gửi thư xác nhận tới " + f.mail + ". Mở thư rồi bấm liên kết để hoàn tất.";
+ },
+ async lost(f) { await ask("recover" + back, { email: f.mail }); return "Đã gửi liên kết đặt mật khẩu tới " + f.mail + "."; },
+ async link(f) { await ask("otp" + back, { email: f.mail, create_user: true, data: {} }); return "Đã gửi liên kết đăng nhập tới " + f.mail + "."; },
+ async fresh(f) { await ask("user", { password: f.pass }, { method: "PUT", headers: { apikey: KEY, "Content-Type": "application/json", "X-Supabase-Api-Version": "2024-01-01", Authorization: "Bearer " + session()?.access_token } }); enter(); return "Đã lưu mật khẩu mới."; }
+};
+function why(e) {
+ const c = (e.code || "") + " " + e.message;
+ return /invalid_credentials|Invalid login/i.test(c) ? "Email hoặc mật khẩu chưa đúng." : /user_already|already registered/i.test(c) ? "Email này đã có tài khoản. Hãy đăng nhập." : /not_confirmed|not confirmed/i.test(c) ? "Email chưa được xác nhận. Mở thư xác nhận trong hộp thư của bạn rồi đăng nhập lại."
+  : /same_password/i.test(c) ? "Mật khẩu mới phải khác mật khẩu cũ." : /weak_password|at least|pwned/i.test(c) ? "Mật khẩu quá yếu. Hãy dùng ít nhất 8 ký tự, có cả chữ và số." : /not_authorized|not authorized|sending|smtp/i.test(c) ? "Trang chưa gửi được thư tới email này. Bạn vẫn học được khi chưa đăng nhập, dữ liệu lưu trên máy này." : /rate_limit|rate limit|security purposes|429/i.test(c) ? "Bạn thử hơi nhanh. Chờ vài phút rồi thử lại."
+  : /signup_disabled|signups not allowed/i.test(c) ? "Trang chưa mở đăng ký bằng email." : /address_invalid|validate email/i.test(c) ? "Email chưa đúng. Kiểm tra lại địa chỉ." : /session|jwt|bad_jwt|401|403/i.test(c) ? "Liên kết đã hết hạn. Hãy yêu cầu liên kết mới." : "Chưa kết nối được máy chủ tài khoản. Kiểm tra mạng rồi thử lại.";
+}
+
+/* ---------- the forms ---------- */
+let mode = renew ? "fresh" : "in", mail = "", google = false, moving = false;
+const esc = x => x.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const EYE = '<button type="button" class="mat" data-lam="mat" aria-label="Hiện mật khẩu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>';
+const G = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285f4" d="M21.6 12.2c0-.7-.1-1.400-.2-2H12v3.900h5.400a4.600 4.600 0 0 1-2 3v2.500h3.200c1.900-1.700 3-4.300 3-7.400z"/><path fill="#34a853" d="M12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.6-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#fbbc05" d="M6.400 14a6 6 0 0 1 0-3.900V7.500H3.100a10 10 0 0 0 0 9z"/><path fill="#ea4335" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.500l3.300 2.600C7.200 7.700 9.400 5.900 12 5.900z"/></svg>';
+const go = (to, label) => `<button type="button" class="noi" data-toi="${to}">${label}</button>`;
+const MAIL = () => `<label>Email<input name="mail" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="ban@email.com" value="${esc(mail)}" required></label>`;
+const PASS = (label, fresh) => `<label>${label}<input name="pass" type="password" autocomplete="${fresh ? "new" : "current"}-password" ${fresh ? 'minlength="8" aria-describedby="goi"' : ""} required>${EYE}</label>${fresh ? '<p class="goi" id="goi">Ít nhất 8 ký tự.</p>' : ""}`;
+const GOOGLE = () => google ? `<p class="hoac">hoặc</p><button type="button" class="nut" data-lam="google">${G}Tiếp tục với Google</button>` : "";
+const GUEST = '<p class="cuoi"><a href="/">Học thử, chưa cần tài khoản</a></p>';
+const FORMS = {
+ in: () => ["Đăng nhập", "Học tiếp đúng chỗ bạn đã dừng, trên mọi thiết bị.", MAIL() + PASS("Mật khẩu") + `<p class="phai">${go("lost", "Quên mật khẩu?")}</p>`, "Đăng nhập", GOOGLE() + `<p class="cuoi">Chưa có tài khoản? ${go("up", "Đăng ký")}</p>` + GUEST],
+ up: () => ["Tạo tài khoản", "Từ đã nhớ, bài đã học, điểm và lịch ôn được lưu vào tài khoản.", '<label>Tên của bạn<input name="name" autocomplete="name" maxlength="35" required></label>' + MAIL() + PASS("Mật khẩu", true), "Đăng ký", GOOGLE() + `<p class="cuoi">Đã có tài khoản? ${go("in", "Đăng nhập")}</p>` + GUEST],
+ lost: () => ["Quên mật khẩu", "Nhập email của tài khoản. Bạn chọn nhận liên kết đặt mật khẩu mới hoặc liên kết đăng nhập ngay.", MAIL(), "Gửi liên kết đặt mật khẩu", `<button type="button" class="nut" data-lam="link">Gửi liên kết đăng nhập</button><p class="cuoi">${go("in", "Quay lại đăng nhập")}</p>`],
+ fresh: () => ["Mật khẩu mới", "Đặt mật khẩu mới cho tài khoản của bạn.", PASS("Mật khẩu mới", true), "Lưu mật khẩu", ""]
+};
+function draw() {
+ const [title, lead, fields, main, foot] = FORMS[mode]();
+ slot.innerHTML = `<form novalidate><h1>${title}</h1><p class="dan">${lead}</p>${fields}<p class="bao" role="status"></p><button class="nut chinh">${main}</button>${foot}</form>`;
+ document.title = title + " | HSK HeZi";
+}
+function rise() { if (!still.matches) [...slot.firstChild.children].forEach((el, i) => el.animate([{ opacity: 0, transform: "translate3d(0,18px,0)" }, {}], { duration: 420, delay: i * 38, easing: "cubic-bezier(.2,.8,.25,1)", fill: "backwards" })); }
+function focus() { if (matchMedia("(pointer:fine)").matches) $("input", slot)?.focus({ preventScroll: true }); }
+const DAI = 1050;
+function flow(to) {
+ if (moving) return;
+ const side = to === "up" ? "trai" : "phai", cross = side !== khung.dataset.ben;
+ mode = to;
+ if (!cross || still.matches) { khung.dataset.ben = side; draw(); if (!cross) rise(); focus(); return; }
+ // the sheet runs across like a wave; the forms change halfway, while the sheet is edge-on
+ moving = true; khung.classList.add("chay"); khung.dataset.ben = side;
+ slot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" }).finished.then(a => setTimeout(() => { draw(); a.cancel(); rise(); }, 110));
+ setTimeout(() => { khung.classList.remove("chay"); moving = false; focus(); }, DAI);
+}
+function say(text, ok) { const b = $(".bao", slot); if (b) { b.textContent = text; b.classList.toggle("tot", !!ok); } }
+async function run(job, btn) {
+ const f = Object.fromEntries(new FormData(slot.firstChild)); if (btn.disabled) return;
+ f.mail = (f.mail || "").trim(); f.name = (f.name || "").trim();
+ btn.disabled = true; say("");
+ const slow = setTimeout(() => say("Máy chủ đang khởi động, chờ thêm vài giây…", true), 3500);
+ try { const text = await JOBS[job](f); clearTimeout(slow); say(text, true); } catch (e) { clearTimeout(slow); say(why(e)); }
+ btn.disabled = false;
+}
+addEventListener("submit", e => {
+ e.preventDefault();
+ const bad = [...e.target.elements].find(i => i.willValidate && !i.validity.valid);
+ if (bad) { say(bad.name === "mail" ? "Nhập email hợp lệ, ví dụ ban@email.com." : bad.name === "name" ? "Nhập tên của bạn." : bad.value ? "Mật khẩu cần ít nhất 8 ký tự." : "Nhập mật khẩu."); bad.focus(); return; }
+ run(mode, $(".chinh", slot));
+});
+addEventListener("input", e => { if (e.target.name === "mail") mail = e.target.value; });
+addEventListener("click", e => {
+ const b = e.target.closest("[data-toi],[data-lam]"); if (!b) return;
+ if (b.dataset.toi) flow(b.dataset.toi);
+ if (b.dataset.lam === "mat") { const i = $("input", b.parentNode), on = i.type === "password"; e.preventDefault(); i.type = on ? "text" : "password"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Ẩn mật khẩu" : "Hiện mật khẩu"); }
+ if (b.dataset.lam === "google") location.href = HOST + "/auth/v1/authorize" + back + "&provider=google";
+ if (b.dataset.lam === "link") { const i = $("[name=mail]", slot); if (!i.value || !i.validity.valid) { say("Nhập email hợp lệ, ví dụ ban@email.com."); i.focus(); } else run("link", b); }
+});
+draw(); focus();
+// Shown again from the browser's memory: someone may have logged in meanwhile.
+addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+// Which ways to log in are open. The request also wakes a sleeping server before the learner has typed anything.
+ask("settings").then(s => { google = !!s.external?.google; if (google && !moving && !$("[data-lam=google]", slot) && FORMS[mode]()[4].includes("google")) $(".cuoi", slot).insertAdjacentHTML("beforebegin", GOOGLE()); }).catch(() => {});
+
+/* ---------- the shore: one period of a brush-drawn line; both ends meet, so it can flow for ever ---------- */
+function shore(a, seed) {
+ const p = [];
+ for (let i = 0; i <= 192; i++) { const t = i / 48 * Math.PI; p.push((50 + a * (.5 * Math.sin(t + seed) + .27 * Math.sin(2 * t + seed * 2.3) + .13 * Math.sin(3 * t + seed * .7) + .04 * Math.sin(7 * t + seed))).toFixed(1) + " " + (i * 1000 / 96).toFixed(1)); }
+ return `<svg viewBox="0 0 100 2000" preserveAspectRatio="none"><path d="M${p.join("L")}L100 2000L100 0Z"/></svg>`;
+}
+document.querySelectorAll(".bo").forEach(b => b.innerHTML = shore(56, .4) + shore(50, 2.1) + shore(44, 3.9));
+
+/* ---------- the painting ---------- */
+const canh = $(".canh"), theme = root.dataset.theme, night = theme === "night", RATIO = 2300 / 1157;
+function place() { // the picture always fills the free side of the page; it slides a little when the sheet changes sides
+ const w = canh.clientWidth, h = canh.clientHeight, H = h * 1.07, W = H * RATIO, s = canh.style, edge = phone.matches ? 0 : khung.clientWidth - $(".to").clientWidth;
+ const a = phone.matches ? w * .62 - W * .562 : Math.min(0, edge - $(".bo").clientWidth * .8 - W * .642), b = phone.matches ? a - w * .25 : w - W + 24;
+ s.setProperty("--w", W + "px"); s.setProperty("--h", H + "px"); s.setProperty("--y", -h * .035 + "px");
+ const left = khung.dataset.ben === "trai"; s.setProperty("--l", (left ? b : a) + "px"); s.setProperty("--qua", (left ? 20 : -20) + "px"); // near layers travel further than far ones
+}
+place(); addEventListener("resize", place); new MutationObserver(place).observe(khung, { attributeFilter: ["data-ben"] });
+const load = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
+Promise.all([night ? "dem/hz-son-dong.webp" : "hz-son-dong.webp", "hz-vao-troi.webp", "hz-vao-gan.webp", night ? "hz-vao-sau-dem.webp" : "hz-vao-sau.webp"].map(load)).then(async ([pic, sky, near, behind]) => {
+ const k = Math.min(1, parseFloat(canh.style.getPropertyValue("--h")) * Math.min(devicePixelRatio || 1, 2.5) / 1157), W = Math.round(2300 * k), H = Math.round(1157 * k), paper = getComputedStyle(root).getPropertyValue("--canh");
+ const cut = (n, top, bottom, mask, how, fill) => {
+  const c = document.createElement("canvas"), y = Math.floor(H * top), x = c.getContext("2d"), all = i => x.drawImage(i, 0, -y, W, H); c.width = W; c.height = Math.ceil(H * bottom) - y;
+  x.imageSmoothingQuality = "high"; all(pic); if (fill) all(fill);
+  x.globalCompositeOperation = night ? "screen" : "multiply"; x.fillStyle = paper; x.fillRect(0, 0, W, H); // white paper takes the colour of the page
+  x.globalCompositeOperation = how; all(mask);
+  c.style.top = y / H * 100 + "%"; c.style.height = c.height / H * 100 + "%";
+  const l = document.createElement("div"); l.className = "lop lop-" + n; l.append(c); return l;
+ };
+ // one cut per frame, so that typing never waits for the painting
+ const next = () => new Promise(r => (window.requestIdleCallback || setTimeout)(r, { timeout: 300 })), parts = [];
+ for (const p of [[1, 0, .42, sky, "destination-in"], [2, .18, 1, sky, "destination-out", behind], [3, .5, 1, near, "destination-in"]]) { await next(); parts.push(cut(...p)); }
+ const mist = () => Object.assign(document.createElement("div"), { className: "suong" });
+ canh.append(parts[0], parts[1], mist(), mist(), parts[2]); await next(); canh.classList.add("la-xong");
+ if (still.matches || navigator.connection?.saveData) return;
+ parts.forEach((l, i) => l.animate([{ translate: [-10, 14, 46][i] + "px " + [0, 6, 16][i] + "px" }, { translate: "0" }], { duration: 1500, easing: "cubic-bezier(.16,.8,.24,1)" }));
+ load("hz-vao-hac.webp").then(() => { for (const n of ["hac nho", "hac"]) { const h = document.createElement("div"); h.className = n; h.append(document.createElement("i")); parts[1].after(h); } });
+ // the eye follows the pointer
+ let q = 0, px, py;
+ if (matchMedia("(pointer:fine)").matches) addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; q ||= requestAnimationFrame(() => { q = 0; canh.style.setProperty("--nx", ((.5 - px / innerWidth) * 34).toFixed(1) + "px"); canh.style.setProperty("--ny", ((.5 - py / innerHeight) * 18).toFixed(1) + "px"); }); }, { passive: true });
+}).catch(() => { canh.style.background = "none"; }); // without the painting the page is plain paper and works the same
+document.addEventListener("visibilitychange", () => canh.getAnimations({ subtree: true }).forEach(a => document.hidden ? a.pause() : a.play()));
+})();
+</script>
+</body>
+</html>

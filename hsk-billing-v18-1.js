@@ -20,8 +20,6 @@ const billing={
   isChecking:false,
   error:"",
   async refresh(){},
-  async signInEmail(){throw Error("Chưa kết nối tài khoản")},
-  async signInGoogle(){throw Error("Chưa kết nối Google")},
   async signOut(){},
   async createPlanCheckout(){throw Error("Chưa kết nối thanh toán")},
   async checkPayment(){throw Error("Chưa kết nối kiểm tra giao dịch")},
@@ -56,7 +54,6 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
     if(data?.session?.user?.id!==userId)throw Error("Phiên đăng nhập đã thay đổi");
     return rankRPC("hsk_rank_add_xp_v1",{p_event:event.id,p_xp:event.xp});
   };
-  const base=window.location.origin+window.location.pathname;
   // The learner's data (table hsk_learning, one row per account; rev guards against two devices saving at once).
   billing.learn={
     async read(){
@@ -73,11 +70,6 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
       return !error&&data.length===1;
     },
   };
-  // Which ways to log in are switched on in Supabase.
-  fetch(config.supabaseUrl+"/auth/v1/settings",{headers:{apikey:pubKey}}).then(r=>r.ok?r.json():null).then(s=>{
-    if(s){billing.providers={google:!!s.external?.google,confirm:!s.mailer_autoconfirm};changes();}
-  }).catch(()=>{});
-
   const recognized=(token)=>/^[a-f0-9]{64}$/.test(String(token||""));
   const currentToken=()=>localStorage.getItem("hsk-panda-plan-token")||
     localStorage.getItem("hsk-panda-guest-token")||"";
@@ -192,41 +184,6 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
     return data;
   };
 
-  billing.signInEmail=async(email)=>{
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(email||"")))
-      throw Error("Vui lòng nhập email hợp lệ");
-    const {error}=await db.auth.signInWithOtp({
-      email:String(email).trim(),options:{emailRedirectTo:base+"#account"}
-    });
-    if(error)throw error;
-    return "Đã gửi đường dẫn đăng nhập. Kiểm tra email của bạn.";
-  };
-  billing.signInGoogle=async()=>{
-    const {error}=await db.auth.signInWithOAuth({
-      provider:"google",options:{redirectTo:base+"#account"}
-    });
-    if(error)throw error;
-  };
-  billing.signInPassword=async(email,password)=>{
-    const {error}=await db.auth.signInWithPassword({email:email.trim(),password});
-    if(error)throw error;
-  };
-  // true: logged in at once; false: a confirmation mail comes first.
-  billing.signUp=async(email,password,name)=>{
-    const {data,error}=await db.auth.signUp({email:email.trim(),password,options:{data:{full_name:name},emailRedirectTo:base+"#account"}});
-    if(error)throw error;
-    if(data.user&&!data.user.identities?.length)throw Error("user_already_exists");
-    return !!data.session;
-  };
-  billing.resetPassword=async(email)=>{
-    const {error}=await db.auth.resetPasswordForEmail(email.trim(),{redirectTo:base+"#account"});
-    if(error)throw error;
-  };
-  billing.setPassword=async(password)=>{
-    const {error}=await db.auth.updateUser({password});
-    if(error)throw error;
-    billing.recovering=false;
-  };
   billing.signOut=async()=>{
     const {error}=await db.auth.signOut();
     if(error)throw error;
@@ -258,6 +215,8 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
   document.addEventListener("visibilitychange",()=>{
     if(!document.hidden)void billing.refresh().catch(()=>{});
   });
+  // Back from the login page out of the browser's memory: the session is new, the page is not.
+  window.addEventListener("pageshow",e=>{if(e.persisted)void billing.refresh().then(subscribe).catch(()=>{})});
   window.addEventListener("focus",()=>{void billing.refresh().catch(()=>{})});
 
   if(new URLSearchParams(window.location.search).has("hsk_payment")){

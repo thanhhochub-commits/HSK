@@ -1,5 +1,5 @@
-/* HSK HeZi account: the login page (a living ink painting; a sheet of paper with a flowing ink edge carries the form)
-   and the copy of the learner's data kept in the account.
+/* HSK HeZi account: the copy of the learner's data kept in the account, and the page of a learner who is logged in.
+   Logging in happens outside the app, on dang-nhap.html.
    Server side: table public.hsk_learning (supabase/hsk_learning.sql), one row per learner. */
 (function(root){
 "use strict";
@@ -120,35 +120,31 @@ async function leave(){
  await pay().signOut();sync.state="idle";if(mine){clear();window.HSKState.show();}
 }
 var known=null;
-addEventListener("hsk-billing-update",function(){keep();var me=uid();if(me===known)return;known=me;if(me){mode="in";run();}});
+addEventListener("hsk-billing-update",function(){var me=uid();if(me===known)return;known=me;if(me){var m=pay().user.user_metadata||{};window.HSKState.name(m.full_name||m.name);run();}});
 addEventListener("online",function(){if(uid())run();});
 addEventListener("hashchange",touch);
 document.addEventListener("visibilitychange",function(){if(!uid())return;if(document.hidden){if(timer)run();}else if(Date.now()-seen>60000)run();});
 
 /* ---------- the page ---------- */
-var mode="in",note=null,mail="",still=window.matchMedia("(prefers-reduced-motion: reduce)"),moving=false;
+var note=null;
+/* A guest who asks for the account goes to the login page. known: the library may still be reading a stored session. */
+var stored=function(){try{return !!localStorage.getItem("sb-"+window.HSK_BILLING_CONFIG.supabaseProjectId+"-auth-token");}catch(e){return false;}},guest=function(){return !uid()&&!stored();};
+document.addEventListener("click",function(e){
+ if(!e.target.closest||!e.target.closest("[data-to=account]")||!guest())return;
+ e.preventDefault();e.stopImmediatePropagation();try{sessionStorage.setItem("hsk-tu-web","1");}catch(x){}location.href="dang-nhap";
+},true);
+["pointerover","focusin"].forEach(function(n){document.addEventListener(n,function ready(e){ // the browser opens the login page in the background while the finger is on its way
+ if(!e.target.closest||!e.target.closest("[data-to=account],[data-action=duckProfile]")||!guest())return;document.removeEventListener(n,ready);
+ if(document.querySelector("script[type=speculationrules]"))return;var s=document.createElement("script");s.type="speculationrules";s.textContent='{"prerender":[{"urls":["dang-nhap"],"eagerness":"immediate"}]}';document.head.append(s);
+},{passive:true});});
 var esc=function(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
 // One period of a brush-drawn shoreline; both ends meet, so two of them in a row can flow for ever.
-function shore(w,a,seed){
- var p=[],q=[],N=96,x,i;
- for(i=0;i<=N*2;i++){var t=i/N*2*Math.PI;x=w*.5+a*(.50*Math.sin(t+seed)+.27*Math.sin(2*t+seed*2.3)+.13*Math.sin(3*t+seed*.7)+.05*Math.sin(7*t+seed));p.push(x.toFixed(1)+" "+(i*1000/N).toFixed(1));}
- return "M"+p.join("L")+"L"+w+" 2000L"+w+" 0Z|M"+p.join("L");
+function shore(a,seed){
+ var p=[],i;for(i=0;i<=192;i++){var t=i/48*Math.PI;p.push((50+a*(.50*Math.sin(t+seed)+.27*Math.sin(2*t+seed*2.3)+.13*Math.sin(3*t+seed*.7)+.05*Math.sin(7*t+seed))).toFixed(1)+" "+(i*1000/96).toFixed(1));}
+ return "M"+p.join("L")+"L100 2000L100 0Z";
 }
-var EDGE=[[34,.4,17,"far"],[38,2.1,12,"mid"],[42,3.9,8.5,"near"]].map(function(e){var d=shore(100,e[0],e[1]).split("|");return '<svg class="au-'+e[3]+'" viewBox="0 0 100 2000" preserveAspectRatio="none" style="--turn:'+e[2]+'s"><path d="'+d[0]+'"/>'+(e[3]==="near"?'<path class="au-line" d="'+d[1]+'"/>':"")+'</svg>';}).join("");
-var GOOGLE='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285f4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z"/><path fill="#34a853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#fbbc05" d="M6.4 14a6 6 0 0 1 0-3.9V7.500H3.100a10 10 0 0 0 0 9z"/><path fill="#ea4335" d="M12 5.900c1.5 0 2.8.5 3.8 1.500l2.9-2.900A10 10 0 0 0 3.1 7.500l3.3 2.600C7.2 7.7 9.4 5.9 12 5.900z"/></svg>';
-var EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
-function field(id,label,type,auto,more){return '<label class="au-field" for="'+id+'"><span>'+label+'</span><input id="'+id+'" name="'+id+'" type="'+type+'" autocomplete="'+auto+'" class="field" required '+(more||"")+'>'+(type==="password"?'<button type="button" class="au-eye" data-au="eye" aria-label="Hiện mật khẩu" aria-pressed="false">'+EYE+'</button>':"")+'</label>';}
-function go(to,label){return '<button type="button" class="au-link" data-au="go" data-to-form="'+to+'">'+label+'</button>';}
-function google(){var p=pay().providers;return p&&p.google===false?"":'<p class="au-or"><span>hoặc</span></p><button type="button" class="btn secondary au-google" data-au="google">'+GOOGLE+'<span>Tiếp tục với Google</span></button>';}
-var EMAIL=function(){return field("au-mail","Email","email","email",'inputmode="email" placeholder="ban@email.com" value="'+esc(mail)+'"');};
-var FORMS={
- in:function(){return ["Đăng nhập","Học tiếp đúng chỗ bạn đã dừng, trên mọi thiết bị.",EMAIL()+field("au-pass","Mật khẩu","password","current-password")+'<p class="au-side">'+go("lost","Quên mật khẩu?")+'</p>',"Đăng nhập",google()+'<p class="au-foot">Chưa có tài khoản? '+go("up","Đăng ký")+'</p>'];},
- up:function(){return ["Tạo tài khoản","Từ đã nhớ, bài đã học, điểm và lịch ôn được lưu vào tài khoản.",field("au-name","Tên của bạn","text","name",'maxlength="35"')+EMAIL()+field("au-pass","Mật khẩu","password","new-password",'minlength="8" aria-describedby="au-hint"')+'<p class="au-hint" id="au-hint">Ít nhất 8 ký tự.</p>',"Đăng ký",google()+'<p class="au-foot">Đã có tài khoản? '+go("in","Đăng nhập")+'</p>'];},
- lost:function(){return ["Quên mật khẩu","Nhập email của tài khoản. Bạn chọn nhận liên kết đặt mật khẩu mới hoặc liên kết đăng nhập ngay.",EMAIL(),"Gửi liên kết đặt mật khẩu",'<button type="button" class="btn secondary au-google" data-au="link"><span>Gửi liên kết đăng nhập</span></button><p class="au-foot">'+go("in","Quay lại đăng nhập")+'</p>'];},
- fresh:function(){return ["Mật khẩu mới","Đặt mật khẩu mới cho tài khoản của bạn.",field("au-pass","Mật khẩu mới","password","new-password",'minlength="8" aria-describedby="au-hint"')+'<p class="au-hint" id="au-hint">Ít nhất 8 ký tự.</p>',"Lưu mật khẩu",""];}
-};
+var EDGE=[[56,.4,23,"far"],[50,2.1,16,"mid"],[44,3.9,11,"near"]].map(function(e){return '<svg class="au-'+e[3]+'" viewBox="0 0 100 2000" preserveAspectRatio="none" style="--turn:'+e[2]+'s"><path d="'+shore(e[0],e[1])+'"/></svg>';}).join("");
 function noteHtml(){return '<p class="au-note'+(note?note.ok?" is-ok":" is-bad":"")+'" role="status">'+(note?esc(note.text):"")+'</p>';}
-function form(m){var f=FORMS[m]();return '<form class="au-form" data-form="'+m+'" novalidate><h1>'+f[0]+'</h1><p class="au-lead">'+f[1]+'</p>'+f[2]+noteHtml()+'<button class="btn au-main" type="submit">'+f[3]+'</button>'+f[4]+'</form>';}
 function clock(t){return new Date(t).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});}
 function syncHtml(){
  var s=sync.state,t=s==="busy"?"Đang lưu vào tài khoản…":s==="saved"?"Đã lưu vào tài khoản lúc "+clock(sync.at):s==="offline"?"Đang mất mạng. Dữ liệu được giữ trên máy và tự lưu khi có mạng.":s==="error"?"Chưa lưu được vào tài khoản. Dữ liệu vẫn còn trên máy, web sẽ tự thử lại.":"Dữ liệu học tự lưu vào tài khoản.";
@@ -161,73 +157,29 @@ function card(){
   +'<p class="au-plan"><span>Gói hiện tại: <b>'+(p.pro?"HSK Pro":"Miễn phí")+'</b>'+(p.pro?", hết hạn "+esc(new Date(p.expiresAt).toLocaleDateString("vi-VN")):"")+'</span><button type="button" class="au-link" data-action="refreshAccess">Cập nhật trạng thái</button></p>'
   +noteHtml()+'<button type="button" class="btn au-main" data-action="nav" data-to="roadmap">Học tiếp</button><div class="au-two"><button type="button" class="btn secondary" data-au="save">Lưu ngay</button><button type="button" class="btn secondary" data-au="leave">Đăng xuất</button></div></div>';
 }
-function side(){return mode==="up"&&!uid()?"left":"right";}
-function inner(){if(pay().recovering)return form("fresh");return uid()?card():form(mode==="fresh"?"in":mode);}
 function page(){
- return '<section class="au-card" data-side="'+side()+'" aria-label="Tài khoản"><div class="au-scene" aria-hidden="true"></div>'
-  +'<div class="au-sheet"><div class="au-edge au-start" aria-hidden="true">'+EDGE+'</div><div class="au-edge au-end" aria-hidden="true">'+EDGE+'</div><div class="au-paper"></div><div class="au-body"><p class="au-brand"><img src="hsk-hac-logo.webp" alt="" width="40" height="40"><span>HSK HeZi</span></p>'+inner()+'</div></div></section>';
+ if(!uid()){
+  if(pay().recovering||guest()&&!/(access_token|error)=/.test(location.hash))location.replace("dang-nhap"+(pay().recovering?"#moi":""));
+  return '<div class="boot" role="status"><img src="hsk-hac-logo.webp" width="96" height="96" alt=""><span>'+(navigator.onLine===false?"Đang mất mạng. Tài khoản sẽ mở lại khi có mạng.":"Đang mở tài khoản…")+'</span></div>';
+ }
+ if(pay().recovering)location.replace("dang-nhap#moi");
+ return '<section class="au-card" aria-label="Tài khoản"><div class="au-scene" aria-hidden="true"></div><div class="au-sheet"><div class="au-edge au-start" aria-hidden="true">'+EDGE+'</div><div class="au-paper"></div><div class="au-body">'+card()+'</div></div></section>';
 }
-function rise(from){
- if(still.matches)return;
- [].slice.call(from.children).forEach(function(el,i){el.animate([{opacity:0,transform:"perspective(900px) translate3d(0,26px,-70px) rotateX(-22deg)"},{opacity:1,transform:"none"}],{duration:560,delay:40+i*55,easing:"cubic-bezier(.2,.8,.25,1)",fill:"backwards"});});
-}
-function swap(){ // put the current form on the sheet without redrawing the page
- var old=document.querySelector(".au-body>.au-form");if(!old)return;
- old.outerHTML=inner();var el=document.querySelector(".au-body>.au-form");rise(el);return el;
-}
-function flow(to){
- var c=document.querySelector(".au-card");if(!c||moving)return;
- var before=side();mode=to;note=null;var after=side(),old=c.querySelector(".au-body>.au-form");
- if(before===after||still.matches){c.dataset.side=after;swap();focus();return;}
- // the sheet runs across like a wave: both shores swell, it leans into the turn, the forms change halfway
- moving=true;c.classList.add("is-flowing");c.dataset.side=after;
- old.animate([{opacity:1,transform:"none"},{opacity:0,transform:"perspective(900px) translate3d("+(after==="left"?40:-40)+"px,0,-60px) rotateY("+(after==="left"?-16:16)+"deg)"}],{duration:300,easing:"ease-in",fill:"forwards"});
- setTimeout(function(){swap();},430);
- setTimeout(function(){moving=false;c.classList.remove("is-flowing");focus();},1080);
-}
-function focus(){if(window.matchMedia("(pointer:fine)").matches){var i=document.querySelector(".au-form input");if(i)i.focus({preventScroll:true});}}
 function say(text,ok){note=text?{text:text,ok:ok}:null;var el=document.querySelector(".au-note");if(el)el.outerHTML=noteHtml();}
-function why(e){
- var c=e&&(e.code||"")+" "+(e.message||""),p=pay().providers,g=p&&p.google===false?" Dữ liệu học vẫn được lưu trên máy này.":" Hãy dùng nút Google.";
- return /invalid_credentials|Invalid login/i.test(c)?"Email hoặc mật khẩu chưa đúng.":/user_already_exists|already registered/i.test(c)?"Email này đã có tài khoản. Hãy đăng nhập.":/email_not_confirmed|not confirmed/i.test(c)?"Email chưa được xác nhận. Mở thư xác nhận trong hộp thư của bạn rồi đăng nhập lại."
-  :/weak_password|at least|pwned/i.test(c)?"Mật khẩu quá yếu. Hãy dùng ít nhất 8 ký tự, có cả chữ và số.":/email_address_not_authorized|not authorized|sending|smtp/i.test(c)?"Trang chưa gửi được thư tới email này."+g:/rate_limit|rate limit|security purposes|429/i.test(c)?"Bạn thử hơi nhanh. Chờ vài phút rồi thử lại."
-  :/signup_disabled|not allowed/i.test(c)?"Trang chưa mở đăng ký bằng email."+g:/provider is not enabled|unsupported provider/i.test(c)?"Đăng nhập Google chưa được bật. Hãy dùng email.":/email_address_invalid|validate email|hợp lệ/i.test(c)?"Email chưa đúng. Kiểm tra lại địa chỉ.":"Chưa kết nối được máy chủ tài khoản. Kiểm tra mạng rồi thử lại.";
-}
+function why(){return "Chưa kết nối được máy chủ tài khoản. Kiểm tra mạng rồi thử lại.";}
 async function act(btn,job){
  if(btn&&btn.disabled)return;if(btn){btn.disabled=true;btn.classList.add("is-busy");}say("");
- try{if(!pay().configured)throw Error("offline");var ok=await job();if(ok)say(ok,true);}catch(e){say(why(e),false);}
+ try{if(!pay().configured)throw Error("offline");await job();}catch(e){say(why(),false);}
  finally{if(btn&&btn.isConnected){btn.disabled=false;btn.classList.remove("is-busy");}}
 }
-function val(id){var e=document.getElementById(id);return e?e.value:"";}
-document.addEventListener("submit",function(e){
- var f=e.target;if(!f.matches||!f.matches(".au-form"))return;e.preventDefault();
- var bad=[].slice.call(f.querySelectorAll("input")).find(function(i){return !i.validity.valid;}),kind=f.dataset.form;
- if(bad){say(bad.type==="email"?"Nhập email hợp lệ, ví dụ ban@email.com.":bad.type==="password"?(bad.value?"Mật khẩu cần ít nhất 8 ký tự.":"Nhập mật khẩu."):"Nhập tên của bạn.",false);bad.focus();return;}
- act(f.querySelector(".au-main"),async function(){
-  var m=val("au-mail").trim(),p=val("au-pass");
-  if(kind==="in")await pay().signInPassword(m,p);
-  else if(kind==="up"){var n=val("au-name").trim(),r=await pay().signUp(m,p,n);window.HSKState.name(n);if(!r)return "Đã gửi thư xác nhận tới "+m+". Mở thư rồi bấm liên kết để hoàn tất.";}
-  else if(kind==="lost"){await pay().resetPassword(m);return "Đã gửi liên kết đặt mật khẩu tới "+m+".";}
-  else{await pay().setPassword(p);note={text:"Đã lưu mật khẩu mới.",ok:true};swap();}
- });
-});
-document.addEventListener("input",function(e){if(e.target.id==="au-mail")mail=e.target.value;});
 document.addEventListener("click",function(e){
  var b=e.target.closest&&e.target.closest("[data-au]");if(!b)return;var a=b.dataset.au;
- if(a==="go")flow(b.dataset.toForm);
- if(a==="eye"){var i=b.previousElementSibling,on=i.type==="password";i.type=on?"text":"password";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Ẩn mật khẩu":"Hiện mật khẩu");}
- if(a==="google")act(b,function(){return pay().signInGoogle();});
- if(a==="link"){if(!val("au-mail").trim()){say("Nhập email hợp lệ, ví dụ ban@email.com.",false);return;}act(b,function(){return pay().signInEmail(val("au-mail"));});}
  if(a==="save")act(b,function(){return run().then(function(){if(sync.state!=="saved")throw Error("offline");});});
  if(a==="leave")act(b,leave);
 });
-// An update that does not change who is logged in leaves the page, and what is being typed, alone.
+// An update that does not change who is logged in leaves the page alone.
 var drawn=null;
-function keep(){
- var c=document.querySelector(".au-card"),p=pay();if(!c||drawn!==who())return false;
- if(p.providers&&p.providers.google===false)c.querySelectorAll(".au-or,[data-au=google]").forEach(function(x){x.remove();});
- return true;
-}
+function keep(){return !!document.querySelector(".au-card")&&drawn===who();}
 function who(){var p=pay();return [uid(),p.pro,p.expiresAt,p.recovering].join("|");}
-root.HSKAccount={page:function(){drawn=who();return page();},keep:keep,touch:touch,sync:sync,merge:merge,enter:function(){var c=document.querySelector(".au-card");if(c&&!still.matches){c.classList.add("is-arriving");setTimeout(function(){c.classList.remove("is-arriving");},1300);rise(c.querySelector(".au-body>.au-form"));}}};
+root.HSKAccount={page:function(){drawn=who();return page();},keep:keep,touch:touch,sync:sync,merge:merge,guest:guest};
 })(typeof window!=="undefined"?window:globalThis);

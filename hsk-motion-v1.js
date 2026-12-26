@@ -1,14 +1,13 @@
 /* HSK HeZi: day, dusk, night, and the change of screen.
    Theme: html[data-theme] (set in the head of index.html before the first paint); colours come from tools/theme-css.mjs.
-   Screens: the menu and the top bar stay where they are; only the content changes, the old one fading as the new one settles. */
+   Screens: the menu and the top bar stay where they are; only the content changes, the old one fades and the new one settles. */
 (function(){
  "use strict";
  var page=document.documentElement,still=window.matchMedia("(prefers-reduced-motion: reduce)");
- var weak=(navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=2; // blur is the costly part; weak devices go without it
  var SOFT="cubic-bezier(.22,.8,.25,1)";
 
  /* ---------- theme ---------- */
- var THEMES=[["day","Sáng","日"],["dusk","Hoàng hôn","夕"],["night","Đêm trăng","月"]];
+ var THEMES=[["day","Sáng"],["dusk","Hoàng hôn"],["night","Đêm trăng"]];
  var ICON={
   day:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>',
   dusk:'<path d="M7.6 15.5a4.4 4.4 0 0 1 8.8 0M2.8 15.5h18.4M6 19h12M12 5.2v2.6M4.9 8.7l1.8 1.8M19.1 8.7l-1.8 1.8"/>',
@@ -19,21 +18,21 @@
   var t=now(),i=at(t);
   return '<div class="hz-theme" role="radiogroup" aria-label="Giao diện sáng tối" style="--at:'+i+'">'
    +THEMES.map(function(x,n){return '<button type="button" role="radio" data-theme-to="'+x[0]+'" aria-checked="'+(n===i)+'" tabindex="'+(n===i?0:-1)+'" aria-label="'+x[1]+'" title="'+x[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[x[0]]+'</svg></button>';}).join("")
-   +'<span class="hz-knob" aria-hidden="true"><i lang="zh-CN">'+THEMES[i][2]+'</i></span></div>';
+   +'<span class="hz-knob" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICON[t]+'</svg></span></div>';
  }
- // The knob rolls like a coin: it slides and turns once; the seal changes while it stands edge-on.
+ // The knob rolls like a coin: it slides and turns once; the picture on it changes while it stands edge-on.
  function roll(box,from,to){
   var i=at(to),knob=box.querySelector(".hz-knob"),seal=knob.firstChild;
   box.style.setProperty("--at",i);
   box.querySelectorAll("[data-theme-to]").forEach(function(b,n){b.setAttribute("aria-checked",n===i);b.tabIndex=n===i?0:-1;});
-  if(still.matches||from===to){seal.textContent=THEMES[i][2];return;}
+  if(still.matches||from===to){seal.innerHTML=ICON[to];return;}
   var step=knob.offsetWidth+4,way=at(from)-i,side=way<0?1:-1;
   knob.animate([
    {transform:"translateX("+way*step+"px) perspective(220px) rotateY(0) scale(1)"},
    {transform:"translateX("+way*step*.5+"px) perspective(220px) rotateY("+90*side+"deg) scale(1.16)",offset:.5,easing:"linear"},
    {transform:"translateX("+way*step*.5+"px) perspective(220px) rotateY("+-90*side+"deg) scale(1.16)",offset:.5},
    {transform:"translateX(0) perspective(220px) rotateY(0) scale(1)"}],{duration:560,easing:"cubic-bezier(.45,.05,.3,1)"});
-  setTimeout(function(){seal.textContent=THEMES[at(now())][2];},280);
+  setTimeout(function(){seal.innerHTML=ICON[now()];},280);
  }
  function apply(t){
   page.dataset.theme=t;
@@ -48,7 +47,7 @@
   if(still.matches||!document.startViewTransition){done();return;}
   // New colours soak into the page like ink from the knob outwards.
   page.style.setProperty("--ink-x",x+"px");page.style.setProperty("--ink-y",y+"px");
-  page.style.setProperty("--ink-far",Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*1.35+120)+"px");
+  page.style.setProperty("--ink-far",Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+"px");
   page.classList.add("hz-soak");
   var v=document.startViewTransition(done);v.finished.finally(function(){page.classList.remove("hz-soak");});
  }
@@ -84,13 +83,8 @@
   })(from,0);
   return out;
  }
- function settle(list,dx,dy){
-  var blur=!weak;
-  list.forEach(function(el,i){
-   var a={opacity:0,translate:dx+"px "+dy+"px"},b={};if(blur&&i<14)a.filter="blur(7px)";
-   if(blur&&i<14)b.filter="blur(0)";
-   el.animate([a,b],{duration:460,delay:40+Math.min(i*34,340),easing:SOFT,fill:"backwards"});
-  });
+ function settle(list,dx,dy){ // only opacity and position move: the graphics chip does that alone, even on a weak device
+  list.forEach(function(el,i){el.animate([{opacity:0,translate:dx+"px "+dy+"px"},{opacity:1,translate:"0 0"}],{duration:420,delay:20+Math.min(i*28,260),easing:SOFT,fill:"backwards"});});
  }
  function count(main){ // figures run up to their value
   main.querySelectorAll(".report-grid .big,.ink-stats b,.ink-stats strong").forEach(function(el){
@@ -98,13 +92,15 @@
    var t0=performance.now();(function tick(){if(!el.isConnected)return;var p=Math.min(1,(performance.now()-t0)/750),v=Math.round(goal*(1-Math.pow(1-p,3)));t.data=p<1?m[1]+v.toLocaleString("vi-VN")+full.slice(m[0].length):full;if(p<1)requestAnimationFrame(tick);})();
   });
  }
- function leave(old,box,shell){ // the old content fades on its own layer, outside the app, so nothing waits for it
-  if(old.getElementsByTagName("*").length>2600)return;
-  var layer=document.createElement("div"),inner=document.createElement("div");
-  layer.className=shell+" hz-leave";inner.className="main";layer.setAttribute("aria-hidden","true");layer.inert=true;
-  old.style.cssText+=";position:absolute!important;margin:0!important;left:"+box.left+"px;top:"+box.top+"px;width:"+box.width+"px;max-width:none!important";
-  inner.append(old);layer.append(inner);document.body.append(layer);
-  layer.animate([{opacity:1},{opacity:0,translate:"0 -8px"}],{duration:190,easing:"ease-in",fill:"forwards"}).finished.finally(function(){layer.remove();});
+ // The old content starts to fade before the new page is worked out. The graphics chip runs the fade, so the click is answered
+ // at once even while a weak device is still busy building the page.
+ var turning=false;
+ function turn(run){
+  if(turning)return;var old=document.querySelector("#app>.app-shell>.main>main"),page=location.hash.slice(1).split("?")[0]||"home";
+  if(still.matches||document.hidden||!old||old.dataset.view===page){run();return;}
+  turning=true;var fade=old.animate([{opacity:1},{opacity:0}],{duration:100,easing:"ease-out",fill:"forwards"});
+  var once=function(){if(!turning)return;turning=false;run();if(old.isConnected)fade.cancel();};
+  requestAnimationFrame(function(){setTimeout(once);});setTimeout(once,150);
  }
  var part=null;
  /* Puts the new screen into #app. changed: another page; here: which part of a lesson is open. */
@@ -112,18 +108,18 @@
   var shell=root.querySelector(":scope>.app-shell"),old=shell&&shell.querySelector(".main>main"),moved=here!==part,first=root.hasAttribute("data-shell")||!old;part=here;
   if(first){root.innerHTML=markup;return;}
   var next=document.createElement("template");next.innerHTML=markup;next=next.content.firstElementChild;
-  var fresh=next.querySelector(".main>main"),box=old.getBoundingClientRect(),look=shell.className,was=old.querySelector(".ls-room")&&fresh.querySelector(".ls-room");
+  var fresh=next.querySelector(".main>main"),was=old.querySelector(".ls-room")&&fresh.querySelector(".ls-room");
   if(!menu(shell.querySelector(".sidebar"),next.querySelector(".sidebar"))){root.innerHTML=markup;return;}
   bar(shell.querySelector(".topbar"),next.querySelector(".topbar"));
   shell.className=next.className;
   shell.querySelectorAll(".mobilenav button").forEach(function(b,i){var n=next.querySelectorAll(".mobilenav button")[i];if(n)attrs(b,n,["class","aria-current"]);});
   old.replaceWith(fresh);
   if(still.matches||document.hidden)return;
-  if(changed){leave(old,box,look);paint.enter=function(){settle(blocks(fresh.children),0,14);stamp(fresh);count(fresh);};}
+  if(changed){paint.enter=function(){settle(blocks(fresh.children),0,14);stamp(fresh);count(fresh);};}
   else if(moved&&was){var bar2=fresh.querySelector(".ls-bar"),list=[].slice.call(bar2.parentNode.children),n=list.indexOf(bar2);paint.enter=function(){settle([list[n-1]].concat(blocks(list.slice(n+1).filter(function(x){return !x.matches(".ls-foot");}))),0,10);};}
  }
  function stamp(main){var h=main.querySelector(":scope>.duck-page-heading,:scope>.duck-library-intro .duck-page-heading");if(h)h.animate([{opacity:0,transform:"scale(1.7) rotate(-14deg)"},{opacity:1,transform:"scale(.94) rotate(0)",offset:.7},{}],{duration:420,delay:170,easing:"cubic-bezier(.5,0,.3,1)",fill:"backwards",pseudoElement:"::before"});}
  // Runs after the page has put in its late parts and the window stands at the right place.
  function enter(){var f=paint.enter;paint.enter=null;if(f)f();}
- window.HSKMotion={theme:html,now:now,paint:paint,enter:enter,weak:weak};
+ window.HSKMotion={theme:html,now:now,paint:paint,enter:enter,turn:turn};
 })();

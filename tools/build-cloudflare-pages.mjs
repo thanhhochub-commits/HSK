@@ -15,7 +15,7 @@ import { themeCss } from "./theme-css.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
 const allowed=new Set([".html",".js",".css",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".woff",".woff2",".json",".pdf",".mjs"]);
-const queue=["index.html","duck-original-practice.html","exam-library-import.html","hsk-atelier-hero-v44.svg","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
+const queue=["index.html","dang-nhap.html","duck-original-practice.html","exam-library-import.html","hsk-atelier-hero-v44.svg","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
 for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"])queue.push("flash-examples-v717-"+band+".json");
 // Only publish explicitly reviewed, rights-cleared exam packs. Missing manifest means no approved packs.
 const approvedPath=path.join(root,"exam-content","approved.json");
@@ -72,7 +72,7 @@ function localName(value){
 function enqueue(value,required=false){
   const file=localName(value);
   if(!file){
-    if(required&&!/^(?:https?:|data:|mailto:|tel:|#|\/\/)/i.test(value||""))throw Error("Unsafe local reference: "+value);
+    if(required&&!/^(?:https?:|data:|mailto:|tel:|#|\/\/|\/$)/i.test(value||""))throw Error("Unsafe local reference: "+value);
     return;
   }
   if(!seen.has(file)&&!queue.includes(file))queue.push(file);
@@ -129,7 +129,7 @@ for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","
   }
   const h=createHash("sha256").update(bytes).digest("hex").slice(0,10);done.set(file,h);return h;
  }
- await hashed("index.html");
+ await hashed("index.html");await hashed("dang-nhap.html");
 }
 await fs.copyFile(path.join(root,"sw.js"),path.join(output,"sw.js"));
 const exampleCounts={};

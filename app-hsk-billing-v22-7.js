@@ -284,7 +284,7 @@ var HSK_IMPORTED_WORDS=[];
  var labels={1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4",5:"HSK 5",6:"HSK 6",79:"HSK 7–9"};
  for(var item of ordered){
    var record={
-     id:W.length,h:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:window.HSK_GIAO_AN_MEANINGS?.[item.level]?.[item.h]||item.v,level:item.level,
+     id:W.length,h:item.h,p:item.p.replace(/ı\u030c/g,"ǐ"),v:window.HSK_GIAO_AN_MEANINGS?.[item.level]?.[item.h.replace(/\s+/g,"")]||item.v,level:item.level,
      group:labels[item.level]||"HSK",kind:item.kind||"",n:item.n,
      topic:"Từ vựng theo cấp",ex:"",fromPDF:true,free:item.n<=15,
      source:"HSK HeZi",
@@ -537,7 +537,7 @@ function duckSameReading(a,b){
  return parts(a.p).some(x=>parts(b.p).some(y=>x===y||bare(x)===bare(y)&&(a.h.length>1||x===bare(x)||y===bare(y))));
 }
 function duckTopicFor(w,conflict){
- var hand=duckTopicByHand.get(w.level+"|"+w.h);if(hand)return hand;
+ var hand=duckTopicByHand.get(w.level+"|"+String(w.h).replace(/\s+/g,""));if(hand)return hand;
  if(w.flagged||conflict)return "review";
  var k=String(w.kind||"").toLowerCase(),v=String(w.v||"").toLowerCase().normalize("NFC");
  if(/^(trợ từ|liên từ|giới từ|phó từ|đại từ|thán từ|trợ động từ|tiền tố|hậu tố)$/.test(k))return "function";
@@ -571,8 +571,8 @@ var duckVocabularyModel=(function(){
  var packs=[];
  for(var level of [1,2,3,4,5,6,79])for(var [topic,title] of duckTopicNames){
   var g=groups.get(level+"|"+topic);if(!g)continue;
-  var count=Math.ceil(g.words.length/18);
-  for(var i=0;i<count;i++)packs.push({key:"extra-"+level+"-"+topic+"-"+(i+1),level,number:i+1,extra:true,topic,title:title+(count>1?" · Phần "+(i+1)+"/"+count:""),words:g.words.slice(i*18,(i+1)*18)});
+  var count=Math.ceil(g.words.length/18),size=window.HSK_GIAO_AN_TOPICS?.[level]?Math.ceil(g.words.length/count):18;
+  for(var i=0;i<count;i++)packs.push({key:"extra-"+level+"-"+topic+"-"+(i+1),level,number:i+1,extra:true,topic,title:title+(count>1?" · Phần "+(i+1)+"/"+count:""),words:g.words.slice(i*size,(i+1)*size)});
  }
  var words=Array.from(byKey.values()),extraWords=packs.flatMap(p=>p.words);
  var prepUnique=new Set(HSK_IMPORTED_WORDS.map(duckLexKey));

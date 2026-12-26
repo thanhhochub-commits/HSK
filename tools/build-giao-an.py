@@ -3,7 +3,7 @@
 Usage: python3 tools/build-giao-an.py [level ...]      (needs: pip install pypinyin, node)
 Source format, one item per line:
   # 2-5                     lesson key (level-number)
-  w 词 词~pinyin~nghĩa~loại | 词     words of the lesson, grouped by text with |
+  w 词 词 | 词               words of the lesson, grouped by text with | (meanings: nghia.txt, else the site's word lists)
   ? câu hỏi khởi động
   @ tên bài khóa            then lines "人：中文 = tiếng Việt" (dialogue), or for a passage
                             "- 中文 = tiếng Việt" (new paragraph) and "+ 中文 = tiếng Việt" (next sentence)
@@ -34,7 +34,10 @@ FIX = {"我们": "wǒmen", "上": "shàng", "学生": "xuésheng", "回来": "hu
        "家": "jiā", "数": "shù", "中": "zhōng", "空": "kōng", "便": "biàn", "少": "shǎo", "号": "hào", "差": "chà", "当": "dāng",
        "看看": "kànkan", "说说": "shuōshuo", "想想": "xiǎngxiang", "试试": "shìshi", "听听": "tīngting", "问问": "wènwen",
        "你好": "nǐ hǎo", "您好": "nín hǎo", "一个人": "yí gè rén", "一起来": "yìqǐ lái", "一起去": "yìqǐ qù", "那天": "nà tiān", "分钟": "fēnzhōng",
-       "谢谢": "xièxie", "回家": "huí jiā", "学汉语": "xué Hànyǔ", "说汉语": "shuō Hànyǔ"}
+       "谢谢": "xièxie", "那个人": "nàge rén", "这个人": "zhège rén", "哪个人": "nǎge rén", "几个人": "jǐ gè rén", "两个人": "liǎng gè rén", "三个人": "sān gè rén", "每个人": "měi gè rén",
+       "姓谢": "xìng Xiè", "姓王": "xìng Wáng", "姓张": "xìng Zhāng", "姓李": "xìng Lǐ", "穿着": "chuān zhe", "进去": "jìnqu", "先进去": "xiān jìnqu", "这个星期": "zhège xīngqī", "天天": "tiāntiān", "第一天": "dì yī tiān", "最好吃": "zuì hǎochī", "过生日": "guò shēngrì", "过新年": "guò xīnnián", "帮帮": "bāngbang", "好好儿": "hǎohāor", "点儿": "diǎnr",
+       "早点儿": "zǎo diǎnr", "近点儿": "jìn diǎnr", "同事": "tóngshì", "大家": "dàjiā", "一会儿": "yíhuìr", "玩儿": "wánr", "房子": "fángzi", "年轻": "niánqīng", "明年": "míngnián", "有点儿": "yǒudiǎnr", "不要": "bú yào", "是不是": "shì bu shì", "去不去": "qù bu qù", "要不要": "yào bu yào", "好不好": "hǎo bu hǎo", "能不能": "néng bu néng", "对不对": "duì bu duì", "有没有": "yǒu méiyǒu", "来不来": "lái bu lái",
+       "会不会": "huì bu huì", "大不大": "dà bu dà", "想不想": "xiǎng bu xiǎng", "回家": "huí jiā", "学汉语": "xué Hànyǔ", "说汉语": "shuō Hànyǔ"}
 
 
 def catalog():
@@ -95,7 +98,7 @@ def segment(text, extra):
 def to_pinyin(text, extra):
     """Word-joined pinyin for a sentence; `extra` maps lesson words to their reading."""
     out, hans = [], []
-    for forced, run, other in _runs(text):
+    for forced, run, other in _runs(text.replace("……", "…")):
         if forced:
             out.append(run)
             hans.append(forced)
@@ -156,14 +159,26 @@ def tidy_kind(k):
     return "" if len(k) > 26 or not re.match(r"^[A-Za-zÀ-ỹĐđ /]+$", k) or k.endswith(" t") else (k[0].lower() + k[1:] if k else "")
 
 
+# tools/giao-an/nghia.txt: "词 = nghĩa | loại | pinyin" for words whose list entry is missing or garbled (loại, pinyin optional)
+MINE = {}
+for row in (SRC / "nghia.txt").read_text(encoding="utf8").splitlines():
+    if " = " in row:
+        h, _, rest = row.partition(" = ")
+        MINE[h.strip()] = [x.strip() for x in (rest + "||").split("|")[:3]]
+
+
 def word(spec, level, warn, where):
     f = spec.split("~")
     h, p, v, k = (f + ["", "", ""])[:4]
+    if h in MINE:
+        v, k, p = v or MINE[h][0], k or MINE[h][1], p or MINE[h][2]
+    h = plain(h)
     old, cat = OLD.get(h), sorted(CAT.get(h, []), key=lambda x: abs(x[3] - level))
     src = old or (cat[0][:3] if cat else ("", "", ""))
     if not v and not old:
         warn.append(f"{where} {h}: nghĩa từ kho -> {src[0]} | {src[1]}")
     p, v, k = p or src[0].split("/")[0].strip(), v or src[1], tidy_kind(k or src[2] or (cat[0][2] if cat else ""))
+    p = p or ("".join(syllables(h)) if v else "")
     if not p or not v:
         raise SystemExit(f"{where}: thiếu pinyin/nghĩa cho {h}")
     return [h, p, v, k]
@@ -242,7 +257,7 @@ def build(level):
             for l in parse(lv):
                 for g in l["w"]:
                     for s in g:
-                        known.add(s.split("~")[0])
+                        known.add(plain(s.split("~")[0]))
     for les in parse(level):
         key = les["key"]
         groups = [[word(s, level, warn, key) for s in g] for g in les["w"]]

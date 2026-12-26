@@ -39,7 +39,7 @@ self.addEventListener("message",e=>{
   const box=await caches.open(BOX);
   for(const u of list){
    const url=new URL(u,location.origin),own=url.origin===location.origin;
-   if(!(own?url.pathname==="/"||KEEP.test(url.pathname)&&!url.pathname.startsWith("/api/")&&url.pathname!=="/sw.js":FONTS.includes(url.hostname))||await box.match(url.href))continue;
+   if(!(own?/^\/(dang-nhap)?$/.test(url.pathname)||KEEP.test(url.pathname)&&!url.pathname.startsWith("/api/")&&url.pathname!=="/sw.js":FONTS.includes(url.hostname))||await box.match(url.href))continue;
    const r=await fetch(url.href,{cache:"force-cache"}).catch(()=>null);
    if(good(r)&&(!own||await sound(url.href,r.clone())))await box.put(url.href,r).catch(()=>{});
   }
@@ -49,7 +49,7 @@ self.addEventListener("fetch",e=>{
  const req=e.request,url=new URL(req.url);
  if(req.method!=="GET"||req.headers.has("range"))return;
  if(url.origin===location.origin){
-  if(req.mode==="navigate"){if(url.pathname==="/"||url.pathname.endsWith(".html"))e.respondWith(page(e));return;}
+  if(req.mode==="navigate"){if(url.pathname==="/"||url.pathname==="/dang-nhap"||url.pathname.endsWith(".html"))e.respondWith(page(e));return;}
   if(url.pathname.startsWith("/api/")||url.pathname==="/sw.js"||!KEEP.test(url.pathname))return;
   e.respondWith(asset(e,url.searchParams.has("h")));
  }else if(FONTS.includes(url.hostname))e.respondWith(asset(e,url.hostname==="fonts.gstatic.com"));

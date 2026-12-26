@@ -27,7 +27,8 @@ html[data-theme=dusk] body::before{background:var(--hz-paper),linear-gradient(#f
 .hz-theme button[aria-checked=true] svg{opacity:0}
 .hz-theme button:focus-visible{outline:2px solid #b82c21;outline-offset:3px}
 .hz-theme .hz-knob{position:absolute;z-index:1;left:calc(4px + var(--at)*(var(--k) + 4px));top:4px;display:grid;place-items:center;width:var(--k);height:var(--k);background:url("hz-an-tron.webp") center/100% 100% no-repeat;pointer-events:none;transform-style:preserve-3d}
-.hz-theme .hz-knob i{color:#fdf3df;font:600 17px/1 var(--kc-hanzi);font-style:normal}
+.hz-theme .hz-knob svg{width:22px;height:22px;fill:none;stroke:#fdf3df;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hz-theme .hz-knob :is(circle,path:only-child){fill:#fdf3df}
 :is(#_,html) .topbar .hz-theme{margin:0 4px 0 10px}
 :is(#_,html) .duck-sidebar-bottom .hz-theme{display:none}
 :is(#_,html) main .hz-theme-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
@@ -35,21 +36,16 @@ html[data-theme=dusk] body::before{background:var(--hz-paper),linear-gradient(#f
 :is(#_,html) main .hz-theme-panel p{margin-top:4px;color:var(--kc-text)}
 :is(#_,html) main .hz-theme-panel .hz-theme{--k:44px}
 :is(#_,html) main .hz-theme-panel .hz-theme :is(button svg){width:24px;height:24px}
-:is(#_,html) main .hz-theme-panel .hz-knob i{font-size:22px}
+:is(#_,html) main .hz-theme-panel .hz-knob svg{width:28px;height:28px}
 @media(max-width:760px){
  :is(#_,html) .topbar .hz-theme{display:none}
  :is(#_,html) .duck-sidebar-bottom .hz-theme{--k:40px;display:inline-grid;justify-self:center;margin:0 auto 10px}
 }
 
-/* change of theme: the new colours soak in like ink, three drops that run into one */
-@property --ink-r{syntax:"<length>";inherits:true;initial-value:0px}
+/* change of theme: the new colours spread from the switch like a drop of ink. A plain clip on a finished picture of the page:
+   nothing is painted again while it runs. */
 .hz-soak::view-transition-group(root){animation:none}
 .hz-soak::view-transition-old(root){animation:none;mix-blend-mode:normal}
-.hz-soak::view-transition-new(root){mix-blend-mode:normal;animation:hz-soak .95s cubic-bezier(.45,.05,.35,1) both;
- -webkit-mask-image:radial-gradient(circle at var(--ink-x) var(--ink-y),#000 calc(var(--ink-r) - 90px),#0000 var(--ink-r)),radial-gradient(circle at calc(var(--ink-x) - 16vw) calc(var(--ink-y) + 24vh),#000 calc(var(--ink-r)*.86 - 170px),#0000 calc(var(--ink-r)*.86 - 90px)),radial-gradient(circle at calc(var(--ink-x) + 11vw) calc(var(--ink-y) + 34vh),#000 calc(var(--ink-r)*.8 - 210px),#0000 calc(var(--ink-r)*.8 - 110px));
- mask-image:radial-gradient(circle at var(--ink-x) var(--ink-y),#000 calc(var(--ink-r) - 90px),#0000 var(--ink-r)),radial-gradient(circle at calc(var(--ink-x) - 16vw) calc(var(--ink-y) + 24vh),#000 calc(var(--ink-r)*.86 - 170px),#0000 calc(var(--ink-r)*.86 - 90px)),radial-gradient(circle at calc(var(--ink-x) + 11vw) calc(var(--ink-y) + 34vh),#000 calc(var(--ink-r)*.8 - 210px),#0000 calc(var(--ink-r)*.8 - 110px))}
-@keyframes hz-soak{from{--ink-r:0px}to{--ink-r:var(--ink-far)}}
-
-/* the screen that is leaving: a layer of its own above the page */
-:is(#_,html) .hz-leave{position:fixed!important;z-index:3;inset:0;display:block!important;width:auto!important;height:auto!important;min-height:0!important;overflow:hidden;background:none!important;pointer-events:none}
-:is(#_,html) .hz-leave .main{position:static!important;margin:0!important;padding:0!important;background:none!important}
+.hz-soak::view-transition-new(root){mix-blend-mode:normal;animation:hz-soak .72s cubic-bezier(.45,.05,.25,1) both}
+@keyframes hz-soak{from{clip-path:circle(0 at var(--ink-x) var(--ink-y))}to{clip-path:circle(var(--ink-far) at var(--ink-x) var(--ink-y))}}
+html:not(.hz-soak)::view-transition-group(root){animation-duration:.32s}

@@ -1,6 +1,6 @@
 /* "Full tiếng Trung" inside a lesson. The app still writes its screens in Vietnamese; while a lesson carries
    .is-zh this file turns the labels into Chinese as they appear and folds every other Vietnamese text (meanings,
-   translations, explanations) behind a small mark that opens on a tap. Switching back only renders the lesson anew. */
+   translations) behind a small mark that opens on a tap. Switching back only renders the lesson anew. */
 (function(){
  const T={
   // steps and parts
@@ -86,26 +86,12 @@
   [/^(\d+)\/6 phần · Lần gần nhất: (\d+)\/(\d+)$/,"完成$1/6步 · 最近一次：$2/$3"],[/^Câu cần ôn \((\d+)\)$/,"要复习的题（$1）"],
   [/^Mẫu tình huống theo (HSK [\d–-]+)\. .*$/,"$1 情景例句。每个句子都是独立的，帮助你在语境中学生词。"],
   [/^Luyện tập mở rộng (HSK [\d–-]+)\. .*$/,"$1 扩展练习。生词、句型和练习都围绕一个主题。"],
-  [/^Đang đọc · (.+)$/,"正在播放 · $1"],[/^Gợi ý nghĩa: ([\s\S]+)$/,"提示： ",1],[/^([\u3400-\u9fff][^a-zA-ZÀ-ÖØ-öø-ỹ]*) · ([\s\S]+)$/,"$1 ",2],
-  // question stems
-  [/^Chọn chữ Hán ứng với nghĩa: (.+)$/,"哪个词是这个意思？ ",1],
-  [/^Từ nào có nghĩa “(.+)”\?$/,"哪个词是这个意思？ ",1],
-  [/^([^a-zA-Z]+) \((.+)\) nghĩa là gì\?$/,"“$1”（$2）是什么意思？"],
-  [/^Chọn nghĩa của ([^a-zA-Z]+)$/,"“$1”是什么意思？"],
-  [/^Chọn ý nghĩa của câu: ([^a-zA-ZÀ-ÖØ-öø-ỹ]+)$/,"这句话是什么意思？$1"],
-  [/^Chọn cách dùng đúng của ([^a-zA-ZÀ-ÖØ-öø-ỹ]+)$/,"选出“$1”的正确用法"],
-  [/^Chọn giải thích đúng nhất cho: ([^a-zA-ZÀ-ÖØ-öø-ỹ]+)$/,"选出对“$1”最合适的解释"],
-  [/^Chọn giải thích đúng nhất cho: (.+)$/,"选出最合适的解释： ",1],[/^Chọn cách dùng đúng của (.+)$/,"选出正确的用法： ",1],
-  [/^Khôi phục từ trong câu mẫu: ([^a-zA-ZÀ-ÖØ-öø-ỹ(]+)(?: ?\((.*)\))?$/,"选词填空：$1 ",2],
-  [/^Đúng\. ([\s\S]*)$/,"正确。 ",1],
-  [/^Chưa đúng\. Đáp án: ([^a-zA-ZÀ-ÖØ-öø-ỹ]+?) · ([\s\S]*)$/,"不对。答案：$1 ",2],
-  [/^Chưa đúng\. Đáp án: (Đúng|Sai) · ([\s\S]*)$/,m=>"不对。答案："+T[m[1]]+" ",2],
-  [/^Chưa đúng\. (Đáp án: [\s\S]*)$/,"不对。 ",1]
+  [/^Đang đọc · (.+)$/,"正在播放 · $1"],[/^Gợi ý nghĩa: ([\s\S]+)$/,"提示： ",1],[/^([\u3400-\u9fff][^a-zA-ZÀ-ÖØ-öø-ỹ]*) · ([\s\S]+)$/,"$1 ",2]
  ];
  const LATIN=/[a-zA-ZÀ-ÖØ-öø-ỹ]/,KEEP=/^(?:HSK[\s\d–-]*|Enter|Backspace|XP|[×←→\s]+)$/;
- // Pinyin and the lesson's own Chinese stay as they are.
- const PINYIN=".ls-py,.ga-py,.ga-read>i,.duck-focus-pinyin,.flash-v714-example-pinyin,.vn-py",ASIDE='[lang="zh-CN"],.vn-an,.duck-choice-letter,.ls-lang,svg,textarea,.duck-v8-qnumber';
- const UNIT=".duck-v8-question,article,.ga-line,.ga-para,li,.duck-linked-line,.duck-focus-answer,.duck-lesson-question,.duck-lesson-feedback";
+ // Pinyin, the lesson's own Chinese and every question and grammar note stay as they are.
+ const PINYIN=".ls-py,.ga-py,.ga-read>i,.duck-focus-pinyin,.flash-v714-example-pinyin,.vn-py",ASIDE='[lang="zh-CN"],.vn-an,.duck-choice-letter,.ls-lang,svg,textarea,.duck-v8-question,.ga-ask p,.duck-roadmap-grammar-point>h3,.duck-roadmap-grammar-point>p';
+ const UNIT="article,.ga-line,.ga-para,li,.duck-linked-line,.duck-focus-answer,.duck-lesson-question,.duck-lesson-feedback";
  function translate(s){
   const t=s.trim();if(!t||!LATIN.test(t)||KEEP.test(t))return {zh:s};
   if(Object.hasOwn(T,t))return {zh:T[t]};
@@ -113,7 +99,7 @@
   const more=pos(t)||part(t);
   return more?{zh:more}:{vi:t};
  }
- const original=new WeakMap(); // answer explanations: element -> its Vietnamese text and what it says now
+ const original=new WeakMap(); // the result line under a quiz: element -> its Vietnamese text and what it says now
  const scope=el=>el?.closest?.(".ls-room.is-zh,#duck-flash-setup,.flash-v714-face");
  function text(n){
   const el=n.parentElement;if(!n.data.trim()||!el||el.closest(ASIDE)||el.matches(PINYIN))return;
@@ -125,7 +111,7 @@
  }
  function label(el){for(const a of ["aria-label","placeholder"]){const v=el.getAttribute(a);if(v&&!el.matches(".ls-lang,.ls-lang *,.vn-an")){const {zh}=translate(v);if(zh&&zh!==v)el.setAttribute(a,zh);}}}
  function walk(root){
-  const kept=[...(root.matches?.(".duck-v8-explain,#duckV8Feedback")?[root]:[]),...(root.querySelectorAll?.(".duck-v8-explain,#duckV8Feedback")||[])].map(el=>[el,el.textContent]);
+  const kept=[...(root.matches?.("#duckV8Feedback")?[root]:[]),...(root.querySelectorAll?.("#duckV8Feedback")||[])].map(el=>[el,el.textContent]);
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),all=[];while(w.nextNode())all.push(w.currentNode);
   all.forEach(text);[root,...(root.querySelectorAll?.("[aria-label],[placeholder]")||[])].forEach(el=>el.getAttribute&&label(el));
   for(const [el,vi] of kept)if(vi&&el.textContent!==vi)original.set(el,{vi,now:el.textContent});
@@ -134,7 +120,7 @@
   if(!document.querySelector(".ls-room.is-zh"))return;
   const roots=new Set();
   for(const r of list){
-   if(r.type==="childList"){for(const n of r.addedNodes)if(n.nodeType===1){if(scope(n))roots.add(n);else n.querySelectorAll(".ls-room.is-zh,#duck-flash-setup,.flash-v714-face").forEach(x=>roots.add(x));}else if(n.nodeType===3&&scope(n.parentElement))roots.add(n.parentElement);}
+   if(r.type==="childList"){const result=r.target.closest?.("#duckV8Feedback");if(result){if(scope(result))roots.add(result);continue;}for(const n of r.addedNodes)if(n.nodeType===1){if(scope(n))roots.add(n);else n.querySelectorAll(".ls-room.is-zh,#duck-flash-setup,.flash-v714-face").forEach(x=>roots.add(x));}else if(n.nodeType===3&&scope(n.parentElement))roots.add(n.parentElement);}
    else if(r.type==="attributes"){if(scope(r.target))label(r.target);}
    else if(scope(r.target.parentElement))roots.add(r.target.parentElement);
   }

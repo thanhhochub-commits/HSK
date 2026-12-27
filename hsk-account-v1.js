@@ -168,7 +168,7 @@ function card(){
 function page(){
  if(!uid()){
   if(pay().recovering||guest()&&!/(access_token|error)=/.test(location.hash))location.replace("dang-nhap"+(pay().recovering?"#moi":""));
-  return '<div class="boot" role="status"><img src="hsk-hac-logo.webp" width="96" height="96" alt=""><span>'+(navigator.onLine===false?"Đang mất mạng. Tài khoản sẽ mở lại khi có mạng.":"Đang mở tài khoản…")+'</span></div>';
+  return '<div class="boot" role="status">'+window.HSK_LOGO_MOVING+'<span>'+(navigator.onLine===false?"Đang mất mạng. Tài khoản sẽ mở lại khi có mạng.":"Đang mở tài khoản…")+'</span></div>';
  }
  if(pay().recovering)location.replace("dang-nhap#moi");
  return '<section class="au-card" aria-label="Tài khoản"><div class="au-scene" aria-hidden="true"></div><div class="au-sheet"><div class="au-edge au-start" aria-hidden="true">'+EDGE+'</div><div class="au-paper"></div><div class="au-body">'+card()+'</div></div></section>';

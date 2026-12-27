@@ -36,7 +36,7 @@
   "Chơi lại":"再玩一次","Chọn một chữ Hán và nghĩa tương ứng.":"选一个汉字和它的拼音。","Chọn thẻ tương ứng.":"选出对应的卡片。","Ghép đúng!":"配对正确！","Chưa khớp, hãy chọn lại.":"不对，请再选一次。","Đã ghép đúng tất cả các cặp.":"全部配对正确。",
   "Bắt đầu":"开始","Tiếp tục":"继续","Kết thúc phản xạ":"快答结束","Chọn chữ Hán tương ứng":"选出正确的汉字","Chọn nhanh và chính xác.":"又快又准地选。",
   // texts
-  "Cách hiển thị bài khóa":"课文显示方式","Pinyin":"拼音","Nghĩa tiếng Việt":"越南语","Nghe cả bài":"听全文","Nghe câu này":"听这一句","Nghe":"听","Đọc theo chủ điểm":"主题阅读","Luyện đọc":"阅读练习","Câu luyện từ vựng trong ngữ cảnh":"生词例句","Đọc từng câu, nghe phát âm rồi trả lời câu hỏi bên dưới.":"一句一句地读和听，然后回答下面的问题。",
+  "Pinyin":"拼音","Nghe cả bài":"听全文","Nghe câu này":"听这一句","Nghe":"听","Đọc theo chủ điểm":"主题阅读","Luyện đọc":"阅读练习","Câu luyện từ vựng trong ngữ cảnh":"生词例句","Đọc từng câu, nghe phát âm rồi trả lời câu hỏi bên dưới.":"一句一句地读和听，然后回答下面的问题。",
   // grammar
   "Ngữ âm":"语音","Giao tiếp":"交际","Chữ Hán":"汉字","Phát âm":"发音","Cách dùng và phân biệt từ":"词语用法与辨析","Diễn đạt và tổ chức văn bản":"表达与篇章","Kiến thức giao tiếp và phát âm":"交际与发音","Ngữ pháp trong bài":"本课语法","Ngữ pháp trọng tâm":"重点语法","Cách dùng:":"用法：","Bài này không có điểm ngữ pháp mới.":"本课没有新的语法点。","Chưa có ví dụ.":"没有例句。",
   "Cách dùng":"用法","Phân biệt từ":"词语辨析","Diễn đạt":"表达",
@@ -92,6 +92,7 @@
  const LATIN=/[a-zA-ZÀ-ÖØ-öø-ỹ]/,KEEP=/^(?:HSK[\s\d–-]*|Enter|Backspace|XP|[×←→\s]+)$/;
  // Pinyin and the lesson's own Chinese stay as they are; questions, titles and grammar notes already come in the chosen language.
  const PINYIN=".ls-py,.ga-py,.ga-read>i,.duck-focus-pinyin,.flash-v714-example-pinyin,.vn-py",ASIDE='[lang="zh-CN"],.vn-an,.duck-choice-letter,.ls-lang,svg,textarea,.duck-v8-question,.duck-v810-group,.ga-ask p,.ga-text h3,.duck-roadmap-grammar-point>h3,.duck-roadmap-grammar-point>p';
+ const WORDS=".ga-new,.ls-words,.flash-v714-face"; // new words are learned through their meaning: the same in both languages
  const UNIT="article,.ga-line,.ga-para,li,.duck-linked-line,.duck-focus-answer,.duck-lesson-question,.duck-lesson-feedback";
  function translate(s){
   const t=s.trim();if(!t||!LATIN.test(t)||KEEP.test(t))return {zh:s};
@@ -101,9 +102,9 @@
   return more?{zh:more}:{vi:t};
  }
  const original=new WeakMap(); // the result line under a quiz: element -> its Vietnamese text and what it says now
- const scope=el=>el?.closest?.(".ls-room.is-zh,#duck-flash-setup,.flash-v714-face");
+ const scope=el=>el?.closest?.(".ls-room.is-zh,#duck-flash-setup");
  function text(n){
-  const el=n.parentElement;if(!n.data.trim()||!el||el.closest(ASIDE)||el.matches(PINYIN))return;
+  const el=n.parentElement;if(!n.data.trim()||!el||el.closest(ASIDE)||el.closest(WORDS)||el.matches(PINYIN))return;
   if(n.data.trim()==="Kiểm tra"&&el.matches(".btn:not(.ls-step,.ls-chip)")){n.data="检查";return;} // the button, not the step
   const {zh,vi}=translate(n.data);if(!vi){if(zh!==n.data)n.data=zh;return;}
   const s=document.createElement("span");s.className="vn-an";s.lang="vi";s.tabIndex=0;s.setAttribute("role","button");s.setAttribute("aria-label","显示越南语");s.textContent=vi;
@@ -121,7 +122,7 @@
   if(!document.querySelector(".ls-room.is-zh"))return;
   const roots=new Set();
   for(const r of list){
-   if(r.type==="childList"){const result=r.target.closest?.("#duckV8Feedback");if(result){if(scope(result))roots.add(result);continue;}for(const n of r.addedNodes)if(n.nodeType===1){if(scope(n))roots.add(n);else n.querySelectorAll(".ls-room.is-zh,#duck-flash-setup,.flash-v714-face").forEach(x=>roots.add(x));}else if(n.nodeType===3&&scope(n.parentElement))roots.add(n.parentElement);}
+   if(r.type==="childList"){const result=r.target.closest?.("#duckV8Feedback");if(result){if(scope(result))roots.add(result);continue;}for(const n of r.addedNodes)if(n.nodeType===1){if(scope(n))roots.add(n);else n.querySelectorAll(".ls-room.is-zh,#duck-flash-setup").forEach(x=>roots.add(x));}else if(n.nodeType===3&&scope(n.parentElement))roots.add(n.parentElement);}
    else if(r.type==="attributes"){if(scope(r.target))label(r.target);}
    else if(scope(r.target.parentElement))roots.add(r.target.parentElement);
   }
@@ -130,6 +131,8 @@
  });
  /* Both languages. ZH: Vietnamese -> Chinese, VI: Chinese -> Vietnamese; filled by learn() with each level's texts (tools/giao-an/song-ngu). */
  const ZH=new Map(Object.entries({"Đúng":"对","Sai":"错","Bạn ấy đi máy bay":"她坐飞机去","Không có taxi":"没有出租车","Nhiều người":"很多人","Một người":"一个人","Để cảm ơn":"表示感谢","Để chào tạm biệt":"说再见","Để đáp lại lời xin lỗi":"回答别人的道歉","Không chào ai":"没跟人打招呼","Nhà ở ngay sau khách sạn":"他家就在饭店后面"})),VI=new Map();
+ // Vietnamese of the Chinese answers (tools/giao-an/song-ngu/dap-an.txt); kept apart, a title may mean something else.
+ const ANSWERS={},answers=x=>Object.assign(ANSWERS,x);
  const learn=(vi,zh)=>{if(vi&&zh&&vi!==zh){ZH.set(vi,zh);VI.set(zh,vi);}};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
  // {zh, vi} of a text in either language; vi is empty when there is nothing to add.
@@ -160,20 +163,20 @@
  }
  /* One question as the learner sees it: {legend, options, why(ok), recap}. The options keep their places, so marking by number holds.
     words: the lesson's words first, then others of the level. */
- function quiz(q,words){
-  const t=q[0],right=q[1][q[2]];let m,head,opts=null,note="",said=q[3]||"",ruled=false;
+ function quiz(q,words,find=()=>null,peers=[]){
+  const t=q[0],right=q[1][q[2]];let m,head,opts=null,note="",said=q[3]||"",ruled=false,ask="";
   const rough=cn=>words.some(w=>w.lessonExample?.viStatus==="machine"&&[w.lessonExample.cn,w.lessonExample.vi].includes(cn)); // machine translation, often wrong: never asked about nor shown
   if(m=/^(.+?)(?: \(([^()]*)\))? nghĩa là gì\?$/.exec(t)||/^Chọn nghĩa của (.+)$/.exec(t)){
-   const w=words.find(x=>x.h===m[1]&&x.v===right)||words.find(x=>x.h===m[1]);note=m[1]+(w?.p?" "+w.p:"");
+   const w=words.find(x=>x.h===m[1]&&x.v===right)||words.find(x=>x.h===m[1]);note=m[1]+(w?.p?" "+w.p:"");ask="mean";
    if(on&&w?.p){head={zh:"“"+m[1]+"”怎么读？"};opts=bySound(q,w,words,x=>x.p,(x,a)=>x.v===a);}
    else head={zh:"“"+m[1]+"”"+(w?.p?"("+w.p+")":"")+"是什么意思？",vi:"“"+m[1]+"” nghĩa là gì?"};
   }else if(m=/^Từ nào có nghĩa “([\s\S]+)”\?$/.exec(t)||/^Chọn chữ Hán ứng với nghĩa: ([\s\S]+)$/.exec(t)){
-   const w=words.find(x=>x.h===right&&x.v===m[1])||words.find(x=>x.h===right);note=right+(w?.p?" "+w.p:"");
+   const w=words.find(x=>x.h===right&&x.v===m[1])||words.find(x=>x.h===right);note=right+(w?.p?" "+w.p:"");ask="word";
    if(on&&w?.p){head={zh:"哪个词读“"+w.p+"”？"};opts=bySound(q,w,words,x=>x.h,(x,a)=>x.h===a);}
    else head={zh:"哪个词的意思是“"+m[1]+"”？",vi:"Từ nào có nghĩa “"+m[1]+"”?"};
   }else if(m=/^Khôi phục (?:từ|cấu trúc) trong câu mẫu: (.+?) \(([\s\S]*)\)$/.exec(t)){note=m[1].replace("____",right);const bad=rough(note);head={zh:"选词填空："+m[1],vi:"Điền vào chỗ trống"+(bad?"":": "+m[2])};if(bad)said="Câu mẫu: "+note;}
   else if(m=/^Mẫu câu nào tương ứng với ví dụ: (.+?) \(([\s\S]*)\)$/.exec(t))head={zh:"“"+m[1]+"”用了哪个句型？",vi:"Câu này dùng mẫu câu nào? "+m[2]};
-  else if(m=/^Chọn ý nghĩa của câu: (.+)$/.exec(t)){const o=(on||[m[1],...q[1]].some(rough))&&(order(q,m[1])||read(q,m[1],words));if(o){head=o;opts=o.options;if(!on)said="";}else head={zh:"“"+m[1]+"”是什么意思？",vi:"Câu này nghĩa là gì?"};}
+  else if(m=/^Chọn ý nghĩa của câu: (.+)$/.exec(t)){const o=(on||[m[1],...q[1]].some(rough))&&(order(q,m[1])||read(q,m[1],words));ask="mean";if(o){head=o;opts=o.options;if(!on)said="";}else head={zh:"“"+m[1]+"”是什么意思？",vi:"Câu này nghĩa là gì?"};}
   else if(m=/^Chọn (?:giải thích đúng nhất cho:|cách dùng đúng của) (.+)$/.exec(t)){
    const p=two(m[1]);ruled=true;head={zh:"“"+p.zh+"”，哪个解释最合适？",vi:"Giải thích nào đúng nhất cho “"+m[1]+"”?"};
    const ex=q[3].slice(right.length).replace(/^ (?:Ví dụ:|·) /,"").split(" · ")[0];note=ex&&"例如："+ex;
@@ -182,7 +185,18 @@
    note=q[6]?t.includes("____")?t.replace("____",right):"":q[5]==="Chọn câu đáp phù hợp"?"":LATIN.test(q[3]||"")?ZH.get(q[3])||"":q[3]||"";
   }
   const shown=opts||q[1],answer=opts?opts[q[2]]:two(right).zh;
-  return {legend:lines(head),options:shown.map(a=>opts||!ZH.has(a)?esc(a):html(a)),
+  /* Song Ngữ: each answer in both languages. Where the second language would give the answer away, the pinyin stands there
+     and the rest (.sn-after) appears once the question is marked. The pieces of one sentence stay as they are. */
+  const letters=a=>[...a.replace(/[\s\p{P}]/gu,"")].sort().join(""),pieces=q[1].every(a=>letters(a)===letters(q[1][0]));
+  const known=a=>words.find(x=>x.h===a)||find(a),small=(a,cl,lang)=>'<small class="'+cl+'" lang="'+lang+'">'+a+'</small>';
+  const option=a=>{
+   if(on||opts)return opts||!ZH.has(a)?esc(a):html(a);
+   if(ask==="word"){const w=known(a);return esc(a)+(w?small('<span class="sn-py">'+esc(w.p||"")+'</span><span class="sn-after"> · '+esc(w.v)+'</span>',"sn-vi","vi"):"");}
+   if(ask==="mean"){const cn=words.find(x=>x.v===a)?.h||words.find(x=>x.lessonExample?.vi===a)?.lessonExample.cn||/^Chọn ý nghĩa của câu: (.+)$/.exec(peers.find(p=>p[1][p[2]]===a&&p[0].startsWith("Chọn ý nghĩa của câu:"))?.[0])?.[1];return esc(a)+(cn?small(esc(cn),"sn-vi sn-after","zh-CN"):"");}
+   if(ZH.has(a)||VI.has(a))return html(a);
+   return lines({zh:a,vi:pieces?"":ANSWERS[a]||known(a)?.v||""});
+  };
+  return {legend:lines(head),options:shown.map(option),
    why:ok=>on?(ok?"正确。":"不对。正确答案："+answer.replace(/[。.]$/,"")+(/[？！?!]$/.test(answer)?"":"。"))+note.replace(/([\u3400-\u9fff”])\.$/,"$1。"):(ok?"Đúng. ":"Chưa đúng. Đáp án: "+answer+(said?" · ":""))+said,
    recap:on?ruled?answer+note:note||answer:said||answer};
  }
@@ -195,5 +209,5 @@
   for(const x of [s,...(s.closest(UNIT)?.querySelectorAll(".vn-an[role]")||[])]){x.classList.add("is-open");for(const a of ["role","tabindex","aria-label"])x.removeAttribute(a);}
  }
  addEventListener("click",open,true);addEventListener("keydown",open,true);
- window.HSKHanNgu={set,translate,learn,two,html,quiz,group,source:el=>{const o=original.get(el);return o&&o.now===el.textContent?o.vi:el.textContent;}};
+ window.HSKHanNgu={set,translate,learn,answers,two,html,quiz,group,source:el=>{const o=original.get(el);return o&&o.now===el.textContent?o.vi:el.textContent;}};
 })();

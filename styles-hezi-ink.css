@@ -186,11 +186,12 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
 
 /* The page and lesson heads keep their painting inside the brush line: the line turns at 24px, so the paper does too. */
 :is(#_,html) main[data-view]:not([data-view=home]) :is(.duck-page-heading,.duck-library-intro,.duck-v730-chapter-head,.duck-lesson-heading,.ls-head){border-radius:24px;background-clip:border-box!important}
-/* two languages or Chinese only */
-:is(#_,html) main .ls-head{position:relative}
-:is(#_,html) main .ls-lang{position:absolute;z-index:1;right:22px;top:20px;display:flex;padding:3px;border:1px solid var(--ls-ink);border-radius:99px;background:var(--kc-paper)}
-:is(#_,html) main .ls-room .btn.ls-lang-btn{min-height:44px;min-width:44px;padding:0 15px;border:0;border-radius:99px;background:none;box-shadow:none;color:var(--ls-ink);font:700 15.5px/1 var(--kc-body);white-space:nowrap;transform:none}
-:is(#_,html) main .ls-room .btn.ls-lang-btn[aria-pressed=true]{background:var(--ls-ink);color:var(--kc-paper)}
+/* How the lesson is shown: Pinyin (texts only) and the two languages, one row under the title of the part */
+:is(#_,html) main .ls-view{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+:is(#_,html) main .ls-lang{display:flex;padding:3px;border:1px solid var(--ls-ink);border-radius:99px;background:var(--kc-paper)}
+:is(#_,html) main .ls-room .btn:is(.ls-lang-btn,.ls-py-btn){min-height:42px;min-width:44px;padding:0 17px;border:0;border-radius:99px;background:none;box-shadow:none;color:var(--ls-ink);font:700 16px/1 var(--kc-body);white-space:nowrap;transform:none}
+:is(#_,html) main .ls-room .btn.ls-py-btn{min-height:50px;padding:0 20px;border:1px solid var(--ls-ink);background:var(--kc-paper)}
+:is(#_,html) main .ls-room .btn:is(.ls-lang-btn,.ls-py-btn)[aria-pressed=true]{background:var(--ls-ink);color:var(--kc-paper)}
 /* Vietnamese folded away in the Chinese-only lesson */
 .vn-an:not(.is-open){display:inline-block;font-size:0!important;cursor:pointer;vertical-align:baseline}
 .vn-an:not(.is-open)::before{content:"看意思";display:inline-block;padding:1px 9px;border:1px dashed #a4987f;border-radius:99px;color:#6b6353;font:600 15px/1.6 var(--kc-body);text-shadow:none;letter-spacing:0}
@@ -199,22 +200,18 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
 :is(#_,html) main .ls-step>span{text-shadow:var(--hz-halo)}
 :is(#_,html) main .ls-ask-vi{margin:8px 0 0;font:400 16px/1.5 var(--kc-body);color:var(--kc-text)}
 :is(#_,html) main .duck-lesson-feedback .vn-py,:is(#_,html) main .duck-lesson-feedback i{font-style:normal}
+/* steps without parts have nothing beside the title: the row goes under it */
 @media(min-width:1100px){
- :is(#_,html) main .ls-lang{top:50%;transform:translateY(-50%)}
+ :is(#_,html) main .ls-room>.ls-part:has(+.ls-bar>.ls-parts:empty){grid-column:1/-1}
+ :is(#_,html) main .ls-room>.ls-bar:has(>.ls-parts:empty){grid-column:1/-1;margin-top:12px}
 }
-@media(min-width:1100px) and (max-width:1399px){
- :is(#_,html) main .ls-head{grid-template-columns:minmax(220px,1fr) minmax(500px,1.3fr);padding-right:272px}
- :is(#_,html) main .ls-room .btn.ls-step{font-size:13.5px;white-space:nowrap}
-}
-@media(min-width:761px) and (max-width:1099px){
- :is(#_,html) main .ls-title{max-width:calc(100% - 370px)}
+@media(min-width:1100px) and (max-width:1749px){
+ :is(#_,html) main .ls-room[data-study-mode=flash] .ls-part p{display:none}
 }
 @media(max-width:760px){
- :is(#_,html) main .ls-head{display:grid}
- :is(#_,html) main .ls-head>*{min-width:0;order:2}
- :is(#_,html) main .ls-head>.ls-top{order:0}
- :is(#_,html) main .ls-lang{position:static;order:1;margin:8px 0 10px;padding:2px}
- :is(#_,html) main .ls-room .btn.ls-lang-btn{flex:1;min-height:40px;padding:0 10px}
+ :is(#_,html) main .ls-view{flex:1 0 100%;flex-wrap:nowrap}
+ :is(#_,html) main .ls-lang{flex:1}
+ :is(#_,html) main .ls-room .btn.ls-lang-btn{flex:1;padding:0 8px}
 }
 
 /* Reading sizes inside a lesson: nothing under 15px (14px on phones), small text a step bolder. */
@@ -227,6 +224,10 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
 :is(#_,html) main .ls-room .duck-v8-options label{font-size:18px;font-weight:500;line-height:1.55}
 :is(#_,html) main .ls-room .duck-v8-options label>span{font:inherit}
 :is(#_,html) main .ls-room .duck-v8-options .sn-vi{margin-top:2px;font-size:16px}
+:is(#_,html) main .ls-room :is(.duck-practice-options .btn .sn-vi){margin-top:3px;font-size:16px;font-weight:500;color:inherit}
+:is(#_,html) main .ls-room .sn-py{font-family:"Noto Sans",var(--kc-body)}
+:is(#_,html) main .ls-room .duck-v8-options .sn-vi.sn-after{font-family:var(--kc-hanzi);font-size:18px}
+:is(#_,html) main .ls-room .duck-v8-question:not(:has(.duck-v8-explain:not([hidden]))) .sn-after{display:none}
 :is(#_,html) main .ls-room .duck-v8-explain{font-size:var(--ls-m);font-weight:500;line-height:1.65}
 :is(#_,html) main .ls-room :is(.duck-v8-exercise-heading p,.notice p,.duck-cloze-translation,.ga-vi,.ga-goals li,.ls-part p,.duck-v8-summary p){font-size:var(--ls-m);font-weight:500}
 :is(#_,html) main .ls-room .notice strong{font-size:19px}
@@ -243,7 +244,7 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
 :is(#_,html) main .ls-room .ls-ex{font-weight:500}
 :is(#_,html) main .ls-room .duck-lesson-feedback :is(strong,span){font-size:var(--ls-m)}
 :is(#_,html) main .ls-room .duck-listen-play-label{font-size:18px}
-:is(#_,html) main .ls-room .btn:not(.ls-lang-btn,.ls-step,.ls-chip,.icon-btn){font-size:max(1em,16px)}
+:is(#_,html) main .ls-room .btn:not(.ls-lang-btn,.ls-py-btn,.ls-step,.ls-chip,.icon-btn){font-size:max(1em,16px)}
 :is(#_,html) main .ls-room .btn.ls-chip{font-size:16px;font-weight:600}
 :is(#_,html) main .ls-room .duck-practice-options .btn>span:last-child{font-size:18px}
 :is(#_,html) main .ls-room .ga-ask p{font-size:19px;font-weight:600}

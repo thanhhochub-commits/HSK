@@ -378,7 +378,6 @@ html{background:#f5efe2;scrollbar-color:#b3a88f transparent;-webkit-tap-highligh
 
 /* ---------- second pass ---------- */
 :is(#_,html) .boot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100vh;height:100dvh;background:var(--kc-canvas);color:var(--kc-lacquer);font-family:var(--kc-body);font-size:16px;font-weight:700}
-:is(#_,html) .boot img{width:96px;height:96px;object-fit:contain}
 :is(#_,html) .kc-emblem{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 22px;border-radius:16px;background:var(--kc-lacquer);color:#fcf8ef;transform:perspective(300px) rotateX(10deg) rotateY(-14deg);box-shadow:none}
 :is(#_,html) .kc-emblem .icon{width:30px;height:30px}
 :is(#_,html) main :is(.duck-room-redesign,.duck-flash-room,.duck-lesson-stage,.duck-focus-session){background:transparent}

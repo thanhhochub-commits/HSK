@@ -109,8 +109,11 @@ for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","
  const sheet=/[ \t]*<link rel="stylesheet" href="(styles-[\w-]+\.css)(?:\?[^"]*)?">\r?\n/g,names=[...page.matchAll(sheet)].map(m=>m[1]);
  if(names.length<20)throw Error("Style sheets not found in index.html");
  await fs.writeFile(path.join(output,"hsk-site.css"),themeCss((await Promise.all(names.map(n=>fs.readFile(path.join(output,n),"utf8")))).join("\n"),nightPictures.map(n=>n.slice(0,-5))));
- published.push("hsk-site.css");let first=true;
- page=page.replace(sheet,()=>first?(first=false,'  <link rel="stylesheet" href="hsk-site.css">\n'):"");
+ published.push("hsk-site.css");
+ page=page.replace(sheet,"");
+ // After the loading logo, not in the head: a browser paints what stands before a sheet while the sheet is still on its way.
+ if(!page.includes("  <!-- hz-shell -->"))throw Error("No place for the style sheet in index.html");
+ page=page.replace("  <!-- hz-shell -->",'  <link rel="stylesheet" href="hsk-site.css">\n  <!-- hz-shell -->').replace("</title>",'</title>\n  <link rel="preload" as="style" href="hsk-site.css">');
  const shell=await fs.readFile(path.join(root,"hsk-home-shell.html"),"utf8").catch(()=>""),stamp=await shellStamp(root);
  if(shell.startsWith("<!-- "+stamp+" -->"))page=page.replace("<!-- hz-shell -->",()=>shell.slice(shell.indexOf("\n")+1));
  else console.warn("Home shell is out of date, skipped: run node tools/build-home-shell.mjs and commit the result");

@@ -183,3 +183,40 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
  :is(#_,html) main .hp-placement .pl-intro{background:linear-gradient(var(--kc-paper) 40%,transparent 157%),var(--cape) center/112% auto!important}
  :is(#_,html) .pl-map button.btn{padding:5px;min-width:33px}
 }
+
+/* The page and lesson heads keep their painting inside the brush line: the line turns at 24px, so the paper does too. */
+:is(#_,html) main[data-view]:not([data-view=home]) :is(.duck-page-heading,.duck-library-intro,.duck-v730-chapter-head,.duck-lesson-heading,.ls-head){border-radius:24px;background-clip:border-box!important}
+/* two languages or Chinese only */
+:is(#_,html) main .ls-head{position:relative}
+:is(#_,html) main .ls-lang{position:absolute;z-index:1;right:22px;top:20px;display:flex;padding:3px;border:1px solid var(--ls-ink);border-radius:99px;background:var(--kc-paper)}
+:is(#_,html) main .ls-room .btn.ls-lang-btn{min-height:44px;min-width:44px;padding:0 15px;border:0;border-radius:99px;background:none;box-shadow:none;color:var(--ls-ink);font:600 14.5px/1 var(--kc-body);white-space:nowrap;transform:none}
+:is(#_,html) main .ls-lang-btn :is(b,i){font:inherit}
+:is(#_,html) main .ls-lang-btn i{display:none}
+:is(#_,html) main .ls-room .btn.ls-lang-btn[aria-pressed=true]{background:var(--ls-ink);color:var(--kc-paper)}
+/* Vietnamese folded away in the Chinese-only lesson */
+.vn-an:not(.is-open){display:inline-block;font-size:0!important;cursor:pointer;vertical-align:baseline}
+.vn-an:not(.is-open)::before{content:"越南语";display:inline-block;padding:1px 9px;border:1px dashed #a4987f;border-radius:99px;color:#6b6353;font:500 13px/1.6 var(--kc-body);text-shadow:none;letter-spacing:0}
+.vn-an:not(.is-open):hover::before{border-color:#b82c21;color:#b82c21}
+.vn-an:focus-visible{outline:2px solid #b82c21;outline-offset:3px;border-radius:99px}
+.duck-v8-options .vn-an:not(.is-open)::before{content:"……";border:0;padding:0 4px}
+.duck-v8-question:not(:has(legend .vn-an)) label:first-child .vn-an:not(.is-open)::before{content:"越南语";border:1px dashed #a4987f;padding:1px 9px}
+:is(#_,html) main .ls-step>span{text-shadow:var(--hz-halo)}
+:is(#_,html) main .ls-ask-vi{margin:8px 0 0;font:400 16px/1.5 var(--kc-body);color:var(--kc-text)}
+:is(#_,html) main .duck-lesson-feedback .vn-py,:is(#_,html) main .duck-lesson-feedback i{font-style:normal}
+@media(min-width:1100px){
+ :is(#_,html) main .ls-lang{top:50%;transform:translateY(-50%)}
+}
+@media(min-width:1100px) and (max-width:1399px){
+ :is(#_,html) main .ls-head{grid-template-columns:minmax(220px,1fr) minmax(500px,1.3fr);padding-right:236px}
+ :is(#_,html) main .ls-room .btn.ls-step{font-size:13.5px;white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:1099px){
+ :is(#_,html) main .ls-title{max-width:calc(100% - 370px)}
+}
+@media(max-width:760px){
+ :is(#_,html) main .ls-lang{right:10px;top:9px;padding:2px}
+ :is(#_,html) main .ls-lang-btn b{display:none}
+ :is(#_,html) main .ls-lang-btn i{display:inline;font-style:normal}
+ :is(#_,html) main .ls-room .btn.ls-lang-btn{padding:0 8px}
+ :is(#_,html) main .ls-title{max-width:calc(100% - 172px)}
+}

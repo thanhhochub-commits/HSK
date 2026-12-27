@@ -274,19 +274,17 @@ var HSK_IMPORTED_WORDS=[];
 (function hskImportSevenLists(){
  function fixedMeaning(x){var m=window.HSK_GIAO_AN_MEANINGS?.[x.level],h=x.h.replace(/\s+/g,"");return m&&(m[h+"/"+x.p]||m[h]);}
  var data=window.HSK_VOCAB_IMPORTED||[],repaired=window.HSK_VOCAB_CORRECTIONS||[];
- var map=new Map(),risky=new Set(["2:72","2:74","2:100","2:130"]);
+ var map=new Map(),late=new Set(["2:72","2:74","2:100","2:130"]); // repaired rows go last, so that the ids of all other words stay the same
  for(var item of data){map.set(item.level+":"+item.n,Object.assign({},item));}
  for(var item of repaired){map.set(item.level+":"+item.n,Object.assign({},item));}
  var ordered=Array.from(map.values()).filter(function(item){
-   var key=item.level+":"+item.n;
-   if(risky.has(key))return false; // contradictory printed Hanzi, Pinyin and Vietnamese
    return !!item.h&&/[\u3400-\u9fff]/.test(item.h)&&!!item.p&&!!item.v;
- }).sort(function(a,b){return a.level-b.level||a.n-b.n});
+ }).sort(function(a,b){return late.has(a.level+":"+a.n)-late.has(b.level+":"+b.n)||a.level-b.level||a.n-b.n});
  var labels={1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4",5:"HSK 5",6:"HSK 6",79:"HSK 7–9"};
  for(var item of ordered){
    var record={
-     id:W.length,h:item.h.replace(/([\u3400-\u9fff])\d+$/,"$1"),raw:item.h,p:item.p.replace(/ı\u030c/g,"ǐ").replace(/\s+(?=[’'-])/g,""),v:fixedMeaning(item)||item.v,level:item.level,
-     group:labels[item.level]||"HSK",kind:(item.kind||"").replace(/từ .*$/,"từ").replace(/\/[^\/(]*\)$/,""),n:item.n,
+     id:W.length,h:item.h.replace(/([\u3400-\u9fff])\d+$/,"$1"),raw:item.h,p:item.p.replace(/ı\u030c/g,"ǐ").replace(/\s+(?=[’'-])/g,""),v:(fixedMeaning(item)||item.v).replace(/^\p{Ll}/u,c=>c.toUpperCase()),level:item.level,
+     group:labels[item.level]||"HSK",kind:(item.kind||"").replace(/từ .*$/,"từ").replace(/\/[^\/(]*\)$/,"").replace(/[()]/g,""),n:item.n,
      topic:"Từ vựng theo cấp",ex:"",fromPDF:true,free:item.n<=15,
      source:"HSK HeZi",
      flagged:(item.flags||[]).length>0
@@ -1050,7 +1048,7 @@ function renderVocabResults(){
  count.textContent=matches.length.toLocaleString("vi-VN")+" kết quả · Trang "+(vocabPageIndex+1)+" / "+pages;
  box.innerHTML=matches.slice(offset,offset+batchSize).map(function(w){
    var known=duckKnownWord(w);
-   return '<article class="panel word-card hsk-vocab-card duck-vocab-row"><div class="duck-vocab-hanzi"><span class="word-char" lang="zh-CN">'+esc(w.h)+'</span><span class="word-pinyin">'+esc(w.p)+'</span></div><div class="duck-vocab-meaning"><strong class="word-mean">'+esc(w.v)+'</strong><small>'+esc(w.kind||"")+' · '+hskVocabLabel(w.level)+(w.bookId?' · '+esc(duckBook(w.bookId)?.title||"Bài học"):' · #'+w.n)+'</small></div><button class="icon-btn" aria-label="Nghe từ '+esc(w.h)+'" data-action="speak" data-id="'+w.id+'">'+ic("audio")+'</button>'+button(known?ic("check")+" Đã học":"Đánh dấu","learn",'data-id="'+w.id+'"',known?"sm secondary":"sm")+'</article>';
+   return '<article class="panel word-card hsk-vocab-card duck-vocab-row"><div class="duck-vocab-hanzi"><span class="word-char" lang="zh-CN">'+esc(w.h)+'</span><span class="word-pinyin">'+esc(w.p)+'</span></div><div class="duck-vocab-meaning"><strong class="word-mean">'+esc(w.v)+'</strong><small>'+(w.kind?esc(w.kind)+' · ':'')+hskVocabLabel(w.level)+(w.bookId?' · '+esc(duckBook(w.bookId)?.title||"Bài học"):' · #'+w.n)+'</small></div><button class="icon-btn" aria-label="Nghe từ '+esc(w.h)+'" data-action="speak" data-id="'+w.id+'">'+ic("audio")+'</button>'+button(known?ic("check")+" Đã học":"Đánh dấu","learn",'data-id="'+w.id+'"',known?"sm secondary":"sm")+'</article>';
  }).join("");
  if(!matches.length)box.innerHTML='<div class="empty">Không tìm thấy từ phù hợp. Hãy thử chữ Hán hoặc cách viết Pinyin không dấu.</div>';
  pager.innerHTML=pages>1?'<button class="btn sm secondary" data-action="vocabPaginate" data-page="'+(vocabPageIndex-1)+'" '+(vocabPageIndex===0?"disabled":"")+'>← Trước</button>'

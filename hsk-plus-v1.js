@@ -9,7 +9,7 @@ const param=k=>new URLSearchParams(location.hash.split("?")[1]||"").get(k);
 const shuffle=l=>{for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}return l;};
 const gloss=v=>String(v||"").split(/[;；(（]/)[0].replace(/^từ\/Phó từ\s*/i,"").trim()||String(v||"");
 // Imported rows whose meaning is garbled ("H ai") or run into the next row ("Tiền Trước, phía trước") stay out of questions.
-const noisy=(k,v)=>/[()\/]|\s,|\p{Ll} \p{Lu}/u.test(v)||/(^|\s)[bcdđghklmnpqrstvx](?=\s|$)/iu.test(v)||"1早上 1前 2条 2着 2打 2地 2就 3回答 3被 3遍 3为 3看来 3聊天儿 3总 3邮件 3晚点 3其他 3办法 3不见 3得分 3地方 3附近 3刚 3高铁 3根据 3过节 3好像 3会 3老 3认真 3外卖 3晚会 3小心 3怎么办 3长 3向".split(" ").includes(k);
+const noisy=(k,v)=>/[()\/]|\s,|\p{Ll} \p{Lu}/u.test(v)||/(^|\s)[bcdđghklmnpqrstvx](?=\s|$)/iu.test(v);
 const btn=(label,act,attrs,cl)=>'<button type="button" class="btn '+(cl||"")+'" data-hp="'+act+'" '+(attrs||"")+'>'+label+'</button>';
 const link=(label,to,cl)=>'<button type="button" class="btn '+(cl||"")+'" data-action="nav" data-to="'+to+'">'+label+'</button>';
 const HP=window.HSKPlus={

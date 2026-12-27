@@ -146,7 +146,7 @@ for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"]){
   count++;if(entry.vi)vi++;
  }
  exampleCounts[band]={count,vi};
- if(Number(band)<=4&&count!==({"1":300,"2":273,"3":507,"4":1000}[band]))throw Error("Incomplete foundation examples "+band);
+ if(Number(band)<=4&&count!==({"1":300,"2":277,"3":507,"4":1000}[band]))throw Error("Incomplete foundation examples "+band);
 }
 console.log("FLASH_EXAMPLES_V717",JSON.stringify(exampleCounts));
 const html=await fs.readFile(path.join(output,"index.html"),"utf8");

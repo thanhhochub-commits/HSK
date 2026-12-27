@@ -8,7 +8,7 @@ const noisy=new Function("return "+readFileSync(new URL("hsk-plus-v1.js",root),"
 const out={};
 for(const w of all.values()){
  const v=String(w.v||"").split(/[;；(（]/)[0].trim().replace(/^từ\/Phó từ\s*/i,"").replace(/[,\s]+$/,""),p=String(w.p||"").replace(/ı\u030c/g,"ǐ").trim();
- if(w.flags?.length||!/^[\u3400-\u9fff]{1,4}$/.test(w.h||"")||!v||v.length>42||noisy(w.level+w.h,v)||!/^[\p{L}' ]+$/u.test(p)||["2:72","2:74","2:100","2:130"].includes(w.level+":"+w.n))continue;
+ if(w.flags?.length||!/^[\u3400-\u9fff]{1,4}$/.test(w.h||"")||!v||v.length>42||noisy(w.level+w.h,v)||!/^[\p{L}' ]+$/u.test(p))continue;
  const list=out[w.level]||=[];if(list.some(x=>x[0]===w.h||x[2]===v))continue;list.push([w.h,p,v]);
 }
 for(const k in out){const step=Math.max(1,out[k].length/500);out[k]=Array.from({length:Math.min(500,out[k].length)},(_,i)=>out[k][Math.floor(i*step)]);}

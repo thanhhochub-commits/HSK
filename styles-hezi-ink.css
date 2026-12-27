@@ -259,3 +259,4 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
  :is(#_,html) main .ls-room .flash-swipe-tag{font-size:14.5px}
  :is(#_,html) main .ls-room .btn.ls-step{font-size:13.5px}
 }
+.word-mean{display:block}.word-mean::first-letter{text-transform:uppercase}

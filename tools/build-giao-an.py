@@ -48,9 +48,9 @@ const vm=require('vm'),fs=require('fs'),w={};w.window=w;vm.createContext(w);
 vm.runInContext(fs.readFileSync('hsk-giao-an-chu-de-v1.js','utf8'),w);
 for(const m of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"?]+)/g))
  if(/^hsk-(vocab-list|vocab-corr|linked|supplement|capstone|learning|study-content|curriculum)/.test(m[1]))vm.runInContext(fs.readFileSync(m[1],'utf8'),w);
-const map=new Map(),bad=["2:72","2:74","2:100","2:130"];
+const map=new Map();
 for(const i of [...w.HSK_VOCAB_IMPORTED,...w.HSK_VOCAB_CORRECTIONS])map.set(i.level+':'+i.n,i);
-const cat=[...map.values()].filter(i=>!bad.includes(i.level+':'+i.n)&&i.h&&i.p&&i.v).map(i=>[i.h,i.p.replace(/ı\u030c/g,'ǐ'),w.HSK_GIAO_AN_MEANINGS[i.level]?.[i.h+'/'+i.p]||w.HSK_GIAO_AN_MEANINGS[i.level]?.[i.h]||i.v,i.kind||'',i.level]);
+const cat=[...map.values()].filter(i=>i.h&&i.p&&i.v).map(i=>[i.h,i.p.replace(/ı\u030c/g,'ǐ'),w.HSK_GIAO_AN_MEANINGS[i.level]?.[i.h+'/'+i.p]||w.HSK_GIAO_AN_MEANINGS[i.level]?.[i.h]||i.v,i.kind||'',i.level]);
 const old=w.DUCK_LINKED_LESSONS_V727.concat(w.DUCK_SUPPLEMENT_LESSONS_V729).flatMap(l=>l.words.map(x=>[x.h,x.p,x.v,x.pos||'',l.id]));
 process.stdout.write(JSON.stringify({cat,old,grammar:Object.keys(w.HSK_CURRICULUM_V26.lessons)}));"""
     return json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, check=True).stdout)

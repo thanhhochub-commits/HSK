@@ -184,7 +184,7 @@
    head=two(t);if(!on&&!head.vi)head={...head,vi:q[6]||""};
    note=q[6]?t.includes("____")?t.replace("____",right):"":q[5]==="Chọn câu đáp phù hợp"?"":LATIN.test(q[3]||"")?ZH.get(q[3])||"":q[3]||"";
   }
-  const shown=opts||q[1],answer=opts?opts[q[2]]:two(right).zh;
+  const shown=opts||q[1],answer=opts?opts[q[2]]:ask==="mean"&&!on?right:two(right).zh;
   /* Song Ngữ: each answer in both languages. Where the second language would give the answer away, the pinyin stands there
      and the rest (.sn-after) appears once the question is marked. The pieces of one sentence stay as they are. */
   const letters=a=>[...a.replace(/[\s\p{P}]/gu,"")].sort().join(""),pieces=q[1].every(a=>letters(a)===letters(q[1][0]));

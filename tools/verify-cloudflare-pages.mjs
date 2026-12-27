@@ -105,7 +105,7 @@ console.log("PASS: 53 source-hashed coordinate maps / 5032 question slots, HSK1â
 const topicContext={window:{}};const TopicVM=(await import("node:vm")).Script;
 for(const p of ["hsk-study-content-v20.js",...["1","2","3","4","5","6","79-a","79-b","79-c","79-d"].map(n=>"hsk-vocab-list-"+n+"-v21.js"),"hsk-vocab-corrections-v21.js","hsk-roadmap-topics-v77.js"])new TopicVM(await fs.readFile(path.join(root,p),"utf8")).runInNewContext(topicContext);
 const tv=new Map();for(const item of [...topicContext.window.HSK_VOCAB_IMPORTED,...(topicContext.window.HSK_VOCAB_CORRECTIONS||[])])tv.set(item.level+":"+item.n,item);
-const tp=Array.from(tv.values()).filter(x=>!["2:72","2:74","2:100","2:130"].includes(x.level+":"+x.n)&&x.h&&/[\u3400-\u9fff]/.test(x.h)&&x.p&&x.v).sort((a,b)=>a.level-b.level||a.n-b.n).map((x,id)=>({...x,id,flagged:!!x.flags?.length}));
+const tp=Array.from(tv.values()).filter(x=>x.h&&/[\u3400-\u9fff]/.test(x.h)&&x.p&&x.v).sort((a,b)=>a.level-b.level||a.n-b.n).map((x,id)=>({...x,id,flagged:!!x.flags?.length}));
 const oldTopics=topicContext.window.HSK_STUDY_CONTENT.lessons,topics=topicContext.window.HSKRoadmapV77.build(tp,oldTopics);
 assert.equal(oldTopics.length,30);assert.equal(topics.length,48);assert.equal(new Set([...oldTopics,...topics].map(l=>l.id)).size,78);
 for(const l of topics){assert.ok(l.vocab.length>=4);assert.equal(l.quiz.length,l.vocab.length+1);for(let i=0;i<l.wordIds.length;i++){const w=tp[l.wordIds[i]];assert.equal(w.level,l.level>=7?79:l.level);assert.equal(w.h,l.vocab[i][0]);assert.equal(w.p,l.vocab[i][1]);assert.equal(w.v,l.vocab[i][2]);assert.ok(!w.flagged);}for(const q of l.quiz){assert.ok(q.answer>=0&&q.answer<q.options.length);assert.equal(new Set(q.options).size,q.options.length);}}

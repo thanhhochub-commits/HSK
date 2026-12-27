@@ -407,7 +407,7 @@ Stage(".duck-home .duck-hero","hz-song-hero",function(){var S=phone()?TALLP:WIDE
  if(!T[o.S.img]||!T[o.S.mask]){me.load([o.S.img,o.S.mask]);return false;}
  Pn.draw(T[o.S.img],T[o.S.mask],0,o.ox,0,o.aw,o.h,o.w,o.h,t,0,o.fade);
 },function(B,T,o,t){landscape(B,o.S,t,o.ox,o.z);B.flush(T["hz-hac-manh.webp"],o.w,o.h);});
-Stage(".duck-home .sidebar","hz-song-side",function(){return ["hz-truc-dong.webp","hz-nui-mo.webp","hz-se.webp"];},function(w,H,host){
+Stage(".app-shell .sidebar","hz-song-side",function(){return ["hz-truc-dong.webp","hz-nui-mo.webp","hz-se.webp"];},function(w,H,host){
  var nav=host.querySelector(".nav"),nh=nav?nav.offsetHeight:H,h=nav?nav.offsetTop+nh:H,bh=Math.min(nh*.91,570),bw=bh*223/1058;return {w:w,h:H,foot:h,bh:bh,bw:bw,ox:w-bw,oy:h-bh};
 },function(Pn,T,o,t){
  Pn.draw(T["hz-nui-mo.webp"],null,2,0,o.foot-188*235/405,188,188*235/405,o.w,o.h,t,0);

@@ -40,7 +40,7 @@ main[data-view=flashcards]{--landscape:url("ink-lake.webp")}
 :is(#_,html) main[data-view] .duck-library-intro .duck-page-heading{background:none!important}
 :is(#_,html) main[data-view] .duck-v730-roadmap .duck-v730-resume{
  position:relative;overflow:hidden;
- background:linear-gradient(90deg,var(--kc-paper) 4%,color-mix(in srgb,var(--kc-paper) 88%,transparent) 28%,transparent 64%),var(--paper-shade),var(--pass) right center/auto 106% no-repeat,var(--kc-paper)!important;
+ background:linear-gradient(90deg,var(--kc-paper) 4%,color-mix(in srgb,var(--kc-paper) 88%,transparent) 28%,transparent 64%),var(--paper-shade),var(--pass) 60% 24%/max(128%,620px) auto no-repeat,var(--kc-paper)!important;
  background-blend-mode:normal!important;
 }
 :is(#_,html) main[data-view] .duck-v730-roadmap .duck-v730-resume::before{display:none}
@@ -63,17 +63,25 @@ main[data-view=flashcards]{--landscape:url("ink-lake.webp")}
 @media(min-width:1000px){
  :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-answer,
  :is(#_,html) :is(#_,main) .ls-room[data-study-mode=flash] .flash-v714-back .duck-focus-answer{
-  grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto;
+  grid-template-columns:fit-content(50%) fit-content(50%);justify-content:center;column-gap:clamp(48px,5vw,88px);max-width:1180px;margin-inline:auto;
  }
 }
 @media(max-width:760px){
  :is(#_,html) main[data-view]:not([data-view=home]) :is(.duck-page-heading,.duck-library-intro,.duck-v730-chapter-head,.duck-lesson-heading,.ls-head){
   background:linear-gradient(90deg,var(--kc-paper) 26%,transparent 136%),var(--landscape) center 40%/112% auto no-repeat,var(--kc-paper)!important;
  }
+ :is(#_,html) main[data-view]:not([data-view=home]) .duck-library-intro .duck-page-heading{background:none!important}
+ :is(#_,html) main[data-view]:not([data-view=home]) .duck-library-intro{background-size:auto,auto 118%,auto!important}
  :is(#_,html) main[data-view] .flash-v714-face:is(.flash-v714-front,.flash-v714-back){
   background:linear-gradient(var(--kc-paper) 42%,color-mix(in srgb,var(--kc-paper) 70%,transparent) 82%,color-mix(in srgb,var(--kc-paper) 48%,transparent)),url("ink-river.webp") center bottom/112% auto no-repeat,var(--kc-paper)!important;
  }
- :is(#_,html) main[data-view] .duck-v730-roadmap .duck-v730-resume{background-size:auto,auto,auto 94%!important;background-position:center,center,65% center!important}
+ :is(#_,html) main[data-view] .duck-v730-roadmap .duck-v730-resume{background-size:auto,auto,auto 132%!important;background-position:center,center,66% 40%!important}
+}
+@media(min-width:1000px){
+ /* the example hugs the word: no empty gutter on its left */
+ :is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-example-shell{grid-template-columns:minmax(0,max-content) 44px}
+ :is(#_,html) main .duck-focus-answer .flash-v714-example{grid-column:1}
+ :is(#_,html) main .duck-focus-example-shell .duck-focus-sound{grid-column:2}
 }
 /* Use the very same mountain layer as the playable sky. */
 :is(#_,html) main[data-view=games] .hp-f2{
@@ -94,7 +102,7 @@ main[data-view=flashcards]{--landscape:url("ink-lake.webp")}
  :is(#_,html) .flash-layout .flash-v714-stage{transition:none!important}
 }
 html[data-theme=night]{
- --paper-shade:linear-gradient(rgb(13 25 36 / 42%),rgb(13 25 36 / 46%));
+ --paper-shade:linear-gradient(rgb(13 25 36 / 60%),rgb(13 25 36 / 64%));
 }
 /* The sky occupies its own row. The score, clock and answers stay outside the painting. */
 :is(#_,html) main .hp .hp-field {

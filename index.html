@@ -66,9 +66,9 @@
   <!-- hz-shell -->
   <noscript>Bạn cần bật JavaScript để sử dụng HSK HeZi.</noscript>
   <script>
-    // A direct link into a lesson should never download the animation engine.
+    // The bamboo and birds of the sidebar move on every page; a phone has no sidebar and gets the engine only with a living painting.
     function startPainting() {
-      if (!/^#?(?:home|games(?:\?play=duel)?)?$/.test(location.hash) || !document.documentElement.classList.contains('hz-gl')) return;
+      if (innerWidth <= 760 && !/^#?(?:home|games(?:\?play=duel)?)?$/.test(location.hash) || !document.documentElement.classList.contains('hz-gl')) return;
       removeEventListener('hashchange', startPainting);
       const script = document.createElement('script');
       script.src = 'hsk-canh-dong-v1.js';

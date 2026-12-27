@@ -4,7 +4,7 @@
 (function(){
  const T={
   // steps and parts
-  "Từ vựng":"生词","Bài khóa":"课文","Ngữ pháp":"语法","Kiến thức":"语言知识","Luyện nghe":"听力","Luyện tập":"练习","Kiểm tra":"测试",
+  "Từ vựng":"生词","Bài khóa":"课文","Ngữ pháp":"语法","Kiến thức":"知识","Luyện nghe":"听力","Luyện tập":"练习","Kiểm tra":"测试",
   "Từ mới":"生词表","Thẻ nhớ":"单词卡","Nghe chọn nghĩa":"听音选字","Nghe chép câu":"听写句子","Chọn chữ Hán":"看拼音选汉字","Ghép cặp":"配对","Điền từ":"选词填空","Gõ chữ Hán":"看拼音写汉字","Bài tập":"课后练习","Phản xạ 60 giây":"60秒快答","Kiểm tra cuối bài":"本课测试",
   "Đọc từng từ và bấm loa để nghe. Chưa cần thuộc ngay.":"读一读每个生词，点喇叭听发音。现在不用马上记住。",
   "Nhìn chữ và thử nhớ nghĩa. Bấm vào thẻ để xem đáp án, rồi chọn Đã nhớ hoặc Chưa thuộc.":"看汉字，想一想意思。点卡片看答案，然后选“记住了”或“没记住”。",

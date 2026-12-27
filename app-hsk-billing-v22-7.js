@@ -506,6 +506,7 @@ function duckV8QuizHtml(l,step){
  if(!qs.length)return '<p class="hint-text">Chưa có câu hỏi đủ dữ liệu cho phần này.</p>';
  return '<div class="duck-v8-exercises"><div class="duck-v8-exercise-heading"><span class="duck-caption">'+qs.length+' câu hỏi</span><h3>'+(step==="grammar"?"Kiểm tra kiến thức":step==="read"?"Hiểu nội dung":step==="context"?(duckGiaoAn?.get(l)?"Bài tập của bài":"Điền từ theo ngữ cảnh"):"Kiểm tra tổng hợp")+'</h3><p>'+(duckGiaoAn?.get(l)?"Làm xong, bấm nút cuối trang để xem đáp án và lời giải từng câu.":"Chọn phương án khớp với kiến thức và câu mẫu đã học.")+'</p></div><form id="duckV8Quiz">'+qs.map((q,i)=>(q[5]&&q[5]!==qs[i-1]?.[5]?'<h3 class="duck-v810-group">'+esc(q[5])+'</h3>':"")+'<fieldset class="duck-linked-question duck-v8-question"><legend><span class="duck-v8-qnumber">'+String(i+1).padStart(2,"0")+'</span> '+esc(q[0])+(q[6]?'<small class="ga-hint">'+esc(q[6])+'</small>':"")+'</legend><div class="duck-v8-options">'+q[1].map((a,j)=>'<label><input type="radio" name="v8q'+i+'" value="'+j+'"><span>'+esc(a)+'</span></label>').join("")+'</div><div class="duck-v8-explain" id="duckV8Explain'+i+'" hidden></div></fieldset>').join("")+'</form>'+button(step==="test"?"Nộp bài kiểm tra":"Kiểm tra đáp án","duckV8Submit",'data-book="'+l.id+'" data-value="'+step+'"',"")+'<div id="duckV8Feedback" role="status"></div></div>';
 }
+function duckV8ResultHtml(score,total,pass){return '<div class="notice"><strong>'+score+' / '+total+' · '+(pass?"Đạt":"Cần ôn lại")+'</strong><p>'+(pass?"Kết quả đã được lưu.":"Đọc phần giải thích ở từng câu rồi thử lại.")+'</p></div>'+(pass?"":button("Làm lại phần này","duckLessonRetry","","secondary"));}
 function duckV8Submit(l,step){
  var qs=duckV8StageQuestions(l,step),f=document.getElementById("duckV8Quiz"),out=document.getElementById("duckV8Feedback");if(!qs.length||!f||!out)return;
  var answers=qs.map((q,i)=>f.querySelector('input[name="v8q'+i+'"]:checked'));if(answers.some(x=>!x)){out.textContent="Vui lòng trả lời đủ "+qs.length+" câu.";return;}
@@ -515,7 +516,7 @@ function duckV8Submit(l,step){
  if(step==="test"){const rev=duckV26Revision(l);if(d.masteryV8&&d.masteryV8.revision!==rev)patch.previousMasteryV8=d.masteryV8;patch.masteryV8={revision:rev,best:Math.max(d.masteryV8?.revision===rev?Number(d.masteryV8?.best)||0:0,score),last:score,total:qs.length,wrong,skills,at:Date.now()};if(pass&&!duckV8Pass(l))earn(12,"quizzes");}
  else{patch[step+"V8"]=pass||d[step+"V8"]===true;if(pass&&!d[step+"V8"])earn(10);}
  duckLinkedSave(l.id,patch);
- out.innerHTML='<div class="notice"><strong>'+score+' / '+qs.length+' · '+(pass?"Đạt":"Cần ôn lại")+'</strong><p>'+(pass?"Kết quả đã được lưu.":"Đọc phần giải thích ở từng câu rồi thử lại.")+'</p></div>'+(pass?"":button("Làm lại phần này","duckLessonRetry","","secondary"));
+ out.innerHTML=duckV8ResultHtml(score,qs.length,pass);
  var stages=duckLinkedStages(l),counter=document.querySelector(".duck-v730-step-head h2");if(counter)counter.textContent=stages.filter(Boolean).length+"/6 phần";duckLessonRefreshStages(l);duckLessonCapture();
 }
 function duckV8Objectives(l){
@@ -1321,7 +1322,7 @@ function duckLessonRestore(){
  if(!Array.isArray(d.answers)||!Array.isArray(d.explains))return;
  form.querySelectorAll("input[type=radio]").forEach(x=>x.checked=d.answers.some(a=>a[0]===x.name&&a[1]===x.value));
  form.querySelectorAll(".duck-v8-explain").forEach((x,i)=>{const e=d.explains[i];if(e){x.hidden=e.hidden;x.className=e.className;x.textContent=e.text;}});
- const out=document.getElementById("duckV8Feedback");if(out){out.textContent=d.feedbackText||"";}
+ const out=document.getElementById("duckV8Feedback");if(out){const m=/^(\d+) \/ (\d+) · (Đạt|Cần ôn lại)/.exec(d.feedbackText||"");if(m)out.innerHTML=duckV8ResultHtml(m[1],m[2],m[3]==="Đạt");else out.textContent=d.feedbackText||"";}
 }
 /* Opens a part: a path entry, or a "stage" / "stage:mode" name. */
 function duckLessonStageOpen(p,target){

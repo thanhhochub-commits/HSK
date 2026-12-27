@@ -198,8 +198,6 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
 .vn-an:not(.is-open)::before{content:"越南语";display:inline-block;padding:1px 9px;border:1px dashed #a4987f;border-radius:99px;color:#6b6353;font:500 13px/1.6 var(--kc-body);text-shadow:none;letter-spacing:0}
 .vn-an:not(.is-open):hover::before{border-color:#b82c21;color:#b82c21}
 .vn-an:focus-visible{outline:2px solid #b82c21;outline-offset:3px;border-radius:99px}
-.duck-v8-options .vn-an:not(.is-open)::before{content:"……";border:0;padding:0 4px}
-.duck-v8-question:not(:has(legend .vn-an)) label:first-child .vn-an:not(.is-open)::before{content:"越南语";border:1px dashed #a4987f;padding:1px 9px}
 :is(#_,html) main .ls-step>span{text-shadow:var(--hz-halo)}
 :is(#_,html) main .ls-ask-vi{margin:8px 0 0;font:400 16px/1.5 var(--kc-body);color:var(--kc-text)}
 :is(#_,html) main .duck-lesson-feedback .vn-py,:is(#_,html) main .duck-lesson-feedback i{font-style:normal}

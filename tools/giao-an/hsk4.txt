@@ -132,7 +132,7 @@ C 他的条件不[符合]公司的要求。 = Điều kiện của anh ấy khô
 O 我 / 想 / 应聘 / 你们 / 公司 / 的 / 经理 = Tôi muốn ứng tuyển vị trí giám đốc của công ty các anh. | 应聘 + vị trí.
 O 不管 / 多 / 忙 / 他 / 都 / 每天 / 运动 = Dù bận đến đâu, anh ấy cũng tập thể dục mỗi ngày. | 不管多 + tính từ + 都.
 # 4-4
-w 提 提前 完全 以为 调查 | 份 原来 生意 赚 谈 | 计划 乱 保证 提醒 | 并~bìng~hoàn_toàn,_tuyệt_nhiên_(nhấn_mạnh_phủ_định,_trước_不/没)~Phó_từ 积累 经验 工资 奖金 感谢 责任 甚至 一切 | 按照 成功 顺利 消息 按时 不得不 知识 方法
+w 提 提前 完全 以为 调查 | 份 原来 生意 赚 谈 | 计划 乱 保证 提醒 | 并~bìng~hoàn_toàn,_chẳng_hề_(đứng_trước_不/没);_và,_đồng_thời~Phó_từ 积累 经验 工资 奖金 感谢 责任 甚至 一切 | 按照 成功 顺利 消息 按时 不得不 知识 方法
 ? Khi bắt đầu đi làm, bạn coi trọng tiền lương hay kinh nghiệm hơn? Vì sao?
 @ Bài khảo sát
 经理：我让你做的调查，做完了吗？ = Bài khảo sát tôi giao, bạn làm xong chưa?

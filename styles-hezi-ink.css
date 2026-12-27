@@ -1,39 +1,101 @@
-/* Each page shows one landscape, leaving a quiet margin for its title. */
-main[data-view] { --landscape: url("ink-river.webp"); }
-main:is([data-view=plan],[data-view=roadmap],[data-view=progress]) { --landscape: url("ink-fields.webp"); }
-main:is([data-view=listening],[data-view=grammar],[data-view=vocab]) { --landscape: url("ink-bamboo.webp"); }
-main:is([data-view=exam],[data-view=games],[data-view=placement]) { --landscape: url("ink-falls.webp"); }
-main:is([data-view=discover],[data-view=flashcards],[data-view=strokes]) { --landscape: url("ink-lake.webp"); }
-:is(#_,html) main[data-view]:not([data-view=home]) :is(.duck-page-heading,.duck-library-intro,.duck-v730-chapter-head,.duck-lesson-heading,.ls-head) {
- background:linear-gradient(90deg,var(--kc-paper) 44%,transparent 78%),var(--landscape) right 46% / 57% auto no-repeat,var(--kc-paper)!important;
+/* Keep the bottom corners of the prints outside the frame. */
+:root{
+ --paper-shade:linear-gradient(transparent,transparent);
+ --pass:url("view-pass.webp");
+ --garden:url("view-garden.webp");
+ --marsh:url("view-marsh.webp");
+ --moon:url("view-moon.webp");
+ --glacier:url("view-glacier.webp");
+ --cape:url("view-cape.webp");
+ --maples:url("view-maples.webp");
+ --summit:url("view-summit.webp");
+}
+@media(max-width:760px),(prefers-reduced-data:reduce){
+ :root{
+  --pass:url("view-pass-sm.webp");
+  --garden:url("view-garden-sm.webp");
+  --marsh:url("view-marsh-sm.webp");
+  --moon:url("view-moon-sm.webp");
+  --glacier:url("view-glacier-sm.webp");
+  --cape:url("view-cape-sm.webp");
+  --maples:url("view-maples-sm.webp");
+  --summit:url("view-summit-sm.webp");
+ }
+}
+main[data-view]{--landscape:url("ink-river.webp")}
+main[data-view=roadmap]{--landscape:url("ink-fields.webp")}
+main[data-view=plan]{--landscape:var(--marsh)}
+main[data-view=strokes]{--landscape:var(--garden)}
+main[data-view=progress],main[data-view=exam]{--landscape:var(--summit)}
+main[data-view=listening],main[data-view=pinyin]{--landscape:var(--glacier)}
+main[data-view=grammar],main[data-view=translate]{--landscape:var(--cape)}
+main[data-view=vocab],main[data-view=placement]{--landscape:var(--maples)}
+main[data-view=discover]{--landscape:var(--moon)}
+main[data-view=games]{--landscape:url("ink-falls.webp")}
+main[data-view=flashcards]{--landscape:url("ink-lake.webp")}
+:is(#_,html) main[data-view]:not([data-view=home]) :is(.duck-page-heading,.duck-library-intro,.duck-v730-chapter-head,.duck-lesson-heading,.ls-head){
+ background:linear-gradient(90deg,var(--kc-paper) 42%,transparent 85%),var(--landscape) 111% 38% / 62% auto no-repeat,var(--kc-paper)!important;
  background-blend-mode:normal!important;
 }
 :is(#_,html) main[data-view] .duck-library-intro .duck-page-heading{background:none!important}
-:is(#_,html) main[data-view] .duck-v730-roadmap .duck-v730-resume,
-:is(#_,html) main[data-view] .hp-f2 {
+:is(#_,html) main[data-view] .duck-v730-roadmap .duck-v730-resume{
  position:relative;overflow:hidden;
- background:linear-gradient(150deg,var(--kc-paper) 25%,transparent 82%),url("ink-bamboo.webp") center/cover!important;
+ background:linear-gradient(90deg,var(--kc-paper) 4%,color-mix(in srgb,var(--kc-paper) 88%,transparent) 28%,transparent 64%),var(--paper-shade),var(--pass) right center/auto 106% no-repeat,var(--kc-paper)!important;
+ background-blend-mode:normal!important;
 }
 :is(#_,html) main[data-view] .duck-v730-roadmap .duck-v730-resume::before{display:none}
+:is(#_,html) main .duck-v730-resume :is(h3,p,span){text-shadow:var(--hz-halo)}
 :is(#_,html) main[data-view] .flash-v714-face:is(.flash-v714-front,.flash-v714-back){
- background:linear-gradient(110deg,var(--kc-paper) 32%,transparent 96%),linear-gradient(var(--kc-paper) 5%,transparent 97%),url("ink-river.webp") right bottom/cover!important;
+ background:linear-gradient(110deg,var(--kc-paper) 32%,transparent 96%),linear-gradient(var(--kc-paper) 5%,transparent 97%),url("ink-river.webp") center bottom/112% auto no-repeat,var(--kc-paper)!important;
  background-blend-mode:normal!important;
 }
 :is(#_,html) main[data-view] .flash-v714-face .duck-focus-hint{color:var(--kc-ink);text-shadow:0 0 6px var(--kc-paper)}
-.ink-flight {position:absolute;right:1%;top:2%;width:30%;height:31%;pointer-events:none}
-.ink-flight .hz-song{z-index:1}
-.ink-flight:not(.is-song)::after{content:"";display:block;position:absolute;left:25%;width:36%;aspect-ratio:240/204;background:url("hz-vao-hac.webp") top/100% auto;animation:hp-dap 1.1s steps(24) infinite}
+/* The two text centres stay symmetric even when the speaker buttons differ in width. */
+:is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-example-shell{
+ display:grid;grid-template-columns:minmax(44px,1fr) minmax(0,max-content) minmax(44px,1fr);align-items:center;justify-self:stretch;
+ width:100%!important;min-width:0;gap:12px;padding-inline:0;text-align:center;
+}
+:is(#_,html) main .duck-focus-answer .flash-v714-example{
+ grid-column:2;text-align:center!important;justify-items:center;overflow-wrap:anywhere;max-width:100%;
+}
+:is(#_,html) main .duck-focus-example-shell .duck-focus-sound{grid-column:3;justify-self:start}
+:is(#_,html) main .duck-focus-answer-word{text-align:center}
+@media(min-width:1000px){
+ :is(#_,html) :is(#_,main) .duck-focus-session .flash-v714-back .duck-focus-answer,
+ :is(#_,html) :is(#_,main) .ls-room[data-study-mode=flash] .flash-v714-back .duck-focus-answer{
+  grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto;
+ }
+}
 @media(max-width:760px){
  :is(#_,html) main[data-view]:not([data-view=home]) :is(.duck-page-heading,.duck-library-intro,.duck-v730-chapter-head,.duck-lesson-heading,.ls-head){
-  background:linear-gradient(90deg,var(--kc-paper) 40%,transparent 127%),var(--landscape) right center/cover no-repeat!important;
+  background:linear-gradient(90deg,var(--kc-paper) 26%,transparent 136%),var(--landscape) center 40%/112% auto no-repeat,var(--kc-paper)!important;
  }
  :is(#_,html) main[data-view] .flash-v714-face:is(.flash-v714-front,.flash-v714-back){
-  background:linear-gradient(var(--kc-paper) 48%,transparent 108%),url("ink-river.webp") bottom center/100% auto no-repeat,var(--kc-paper)!important;
+  background:linear-gradient(var(--kc-paper) 42%,color-mix(in srgb,var(--kc-paper) 70%,transparent) 82%,color-mix(in srgb,var(--kc-paper) 48%,transparent)),url("ink-river.webp") center bottom/112% auto no-repeat,var(--kc-paper)!important;
  }
- .ink-flight{width:38%;height:18%}
+ :is(#_,html) main[data-view] .duck-v730-roadmap .duck-v730-resume{background-size:auto,auto,auto 94%!important;background-position:center,center,65% center!important}
 }
-@media(prefers-reduced-motion:reduce){.ink-flight::after{animation:none!important}}
-
+/* Use the very same mountain layer as the playable sky. */
+:is(#_,html) main[data-view=games] .hp-f2{
+ background:var(--hz-paper),#faf3e3!important;
+ background-blend-mode:normal!important;
+}
+:is(#_,html) main[data-view=games] .hp-f2 .hp-hills{
+ background-size:auto 100%;background-position:44% bottom;opacity:.95;
+ mask-image:linear-gradient(115deg,transparent 4%,#000 53%);
+}
+:is(#_,html) main[data-view=games] .hp-f2 .hp-f-copy{
+ max-width:66%;text-shadow:var(--hz-halo);
+}
+@media(max-width:999px){
+ :is(#_,html) main .flash-layout>.flash-central{scroll-margin-block:78px 106px}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#_,html) .flash-layout .flash-v714-stage{transition:none!important}
+}
+html[data-theme=night]{
+ --paper-shade:linear-gradient(rgb(13 25 36 / 42%),rgb(13 25 36 / 46%));
+}
 /* The sky occupies its own row. The score, clock and answers stay outside the painting. */
 :is(#_,html) main .hp .hp-field {
  height:clamp(210px,28svh,350px);isolation:isolate;border-radius:14px;
@@ -91,7 +153,7 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
 :is(#_,html) main .hp-placement{display:grid;gap:16px;max-width:1080px;margin-inline:auto}
 :is(#_,html) main .hp-placement .pl-intro{
  display:grid;justify-items:start;gap:15px;min-height:330px;align-content:center;
- background:linear-gradient(90deg,var(--kc-paper) 31%,transparent 95%),url("ink-bridge.webp") center/cover!important;
+ background:linear-gradient(90deg,var(--kc-paper) 31%,transparent 95%),var(--cape) center/112% auto!important;
 }
 :is(#_,html) main .hp-placement .pl-intro p{max-width:50ch;text-shadow:0 0 6px var(--kc-paper)}
 :is(#_,html) .pl-room{display:grid;gap:20px}
@@ -110,6 +172,6 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
 .pl-review p{margin:12px 0}
 .hp-placement audio{max-width:100%}
 @media(max-width:760px){
- :is(#_,html) main .hp-placement .pl-intro{background:linear-gradient(var(--kc-paper) 40%,transparent 157%),url("ink-bridge.webp") center/cover!important}
+ :is(#_,html) main .hp-placement .pl-intro{background:linear-gradient(var(--kc-paper) 40%,transparent 157%),var(--cape) center/112% auto!important}
  :is(#_,html) .pl-map button.btn{padding:5px;min-width:33px}
 }

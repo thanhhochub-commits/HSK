@@ -6,14 +6,15 @@
 <meta name="theme-color" content="#fbf6ea">
 <meta name="robots" content="noindex">
 <title>Đăng nhập | HSK HeZi</title>
-<!-- The login page stands outside the app and carries everything it needs in this one file: no library, no style sheet, no menu.
-     The painting is the home painting at full quality, cut once into three layers (masks: tools/login-picture.py); after that
-     nothing on this page is ever repainted, the graphics chip only slides finished layers. -->
 <script>
 (() => {
  const t = (() => { try { return localStorage.getItem('hsk-theme'); } catch { return null; } })(), night = t === 'night';
  if (night || t === 'dusk') { document.documentElement.dataset.theme = t; document.querySelector('[name=theme-color]').content = night ? '#1a2126' : '#f4dcc0'; }
- for (const href of [night ? 'dem/hz-son-dong.webp' : 'hz-son-dong.webp']) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href, fetchPriority: 'low' }));
+ const network = navigator.connection;
+ const light = network?.saveData || /2g|3g/.test(network?.effectiveType);
+ const compact = light || (innerWidth <= 760 && devicePixelRatio < 2.5);
+ const href = night ? (compact ? "view-dusk.webp" : "dem/hz-son-dong.webp") : (compact ? "view-dawn.webp" : "hz-son-dong.webp");
+ document.head.append(Object.assign(document.createElement("link"), { id:"sunrise", rel:"preload", as:"image", href, fetchPriority:"low" }));
 })();
 </script>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -44,28 +45,40 @@ body{overflow:hidden;background:var(--canh);color:var(--chu);font:400 16px/1.55 
 button,input{font:inherit}
 .khung{position:relative;height:100%;min-height:100svh;overflow:hidden;contain:strict}
 
-/* the painting: three layers at three depths */
-.canh{position:absolute;inset:0;opacity:0;transition:opacity .7s ease-out}
-.canh.la-xong{opacity:1}
-.lop{position:absolute;left:0;top:var(--y);width:var(--w);height:var(--h);transform:translate3d(calc(var(--l) + var(--d)*(var(--nx,0px) + var(--qua,0px))),calc(var(--d)*var(--ny,0px)),0);transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
-/* the picture shifts while the sheet still hides its right end, so its cut edge never shows */
-.chay[data-ben=trai] .lop{transition-duration:.45s}
-.chay[data-ben=phai] .lop{transition:transform .55s cubic-bezier(.5,0,.3,1) .5s}
-.lop canvas{position:absolute;left:0;width:100%;animation:troi-nhe 15s ease-in-out infinite alternate}
-.lop-1{--d:-.45}.lop-2{--d:.35}.lop-3{--d:1}
-.lop-1 canvas{--n:-3px}.lop-2 canvas{--n:3px;animation-duration:19s}.lop-3 canvas{--n:8px}
-@keyframes troi-nhe{from{transform:translate3d(calc(var(--n)*-1),0,0)}to{transform:translate3d(var(--n),0,0)}}
-.suong{position:absolute;left:-30%;width:110%;height:38%;top:52%;background:radial-gradient(closest-side,var(--canh),#0000);opacity:.62;animation:suong 46s ease-in-out infinite alternate;will-change:transform}
-.suong+.suong{left:20%;top:40%;height:30%;opacity:.45;animation-duration:61s;animation-direction:alternate-reverse}
-@keyframes suong{to{transform:translate3d(42%,0,0)}}
-/* one wing beat is a strip of 24 frames that the compositor steps through */
-.hac{position:absolute;left:0;top:12%;width:240px;height:204px;overflow:hidden;animation:bay 34s linear infinite;will-change:transform}
-.hac i{display:block;width:100%;height:2400%;background:url(hz-vao-hac.webp) 0 0/100% 100%;animation:dap .92s steps(24) infinite;will-change:transform}
-.hac.nho{top:20%;width:108px;height:92px;opacity:.72;animation:bay-ve 47s linear infinite}
-.hac.nho i{animation-duration:.78s}
-@keyframes dap{to{transform:translate3d(0,-100%,0)}}
-@keyframes bay{0%{transform:translate3d(-260px,26vh,0)}12%{transform:translate3d(9vw,19vh,0)}25%{transform:translate3d(26vw,8vh,0)}38%{transform:translate3d(43vw,1vh,0)}50%{transform:translate3d(59vw,-5vh,0)}63%{transform:translate3d(77vw,-11vh,0)}80%,100%{transform:translate3d(104vw,-22vh,0)}}
-@keyframes bay-ve{0%{transform:translate3d(103vw,5vh,0) scaleX(-1)}40%{transform:translate3d(58vw,-3vh,0) scaleX(-1)}80%,100%{transform:translate3d(-140px,-14vh,0) scaleX(-1)}}
+/* Only the exposed landscape moves. The paper slides over the join. */
+.canh{position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate}
+.valley{position:absolute;inset:0 var(--to) 0 0;transition:transform var(--dai) var(--em)}
+[data-ben=trai] .valley{transform:translate3d(var(--to),0,0)}
+.ridge{position:absolute;inset:-6% -10% -15%;width:120%;height:121%;object-fit:cover;object-position:55% center;opacity:0;transform:scale(1.09);transition:opacity .64s ease,transform 1.45s cubic-bezier(.18,.63,.28,1)}
+.ridge.visible{opacity:1;transform:scale(1)}
+.ridge.sun{mix-blend-mode:multiply;object-position:56% center}
+[data-theme=night] .ridge.sun{mix-blend-mode:screen}
+[data-theme=night] .ridge:not(.sun){filter:brightness(.55) saturate(.74)}
+.valley::before,.valley::after{content:"";position:absolute;inset:0 -100%;background:var(--canh);z-index:-1}
+.valley::after{z-index:1;background:linear-gradient(180deg,var(--canh),transparent 34%);opacity:.48}
+.suong{position:absolute;left:-36%;width:108%;height:38%;top:47%;background:radial-gradient(closest-side,var(--canh),transparent);opacity:.62;animation:suong 36s ease-in-out infinite alternate}
+.suong+.suong{left:20%;top:61%;height:30%;opacity:.48;animation-duration:47s;animation-direction:alternate-reverse}
+@keyframes suong{to{transform:translate3d(46%,0,0)}}
+.flight{position:absolute;inset:0;z-index:2;overflow:hidden}
+.wings{position:absolute;width:clamp(215px,26vw,410px);aspect-ratio:1.55;top:16%;left:0;animation:cross 15s linear -5.4s infinite}
+.wings:not(.is-song,.fallback){animation-play-state:paused}
+.wings canvas{position:absolute;inset:0;width:100%;height:100%}
+.wings.fallback::before{content:"";position:absolute;inset:0 0 auto 32%;aspect-ratio:240/204;background:url("hz-vao-hac.webp") top/100% auto no-repeat;animation:flap 1.08s steps(24,end) infinite}
+@keyframes flap{to{background-position:0 104.347826%}}
+.wings.still::before{content:"";position:absolute;inset:0 0 0 32%;background:url("hz-hac-bay.webp") center/contain no-repeat}
+@keyframes cross{
+ from{transform:perspective(950px) translate3d(-105%,14%,0) scale(.68)}
+ 50%{transform:perspective(950px) translate3d(calc(50vw - var(--to)/2 - 50%),-6%,36px) scale(.95)}
+ to{transform:perspective(950px) translate3d(calc(100vw - var(--to)),7%,0) scale(.78)}
+}
+@media(max-width:760px){
+ .valley,[data-ben=trai] .valley{inset:0;transform:none}
+ .flight{--to:0px}
+ .wings{width:min(52vw,250px);top:9%;animation-duration:12s;animation-delay:-4.2s}
+ .ridge{object-position:50% 57%}
+}
+@media(prefers-reduced-motion:reduce){.wings{left:16%}}
+.paused .khung *{animation-play-state:paused!important}
 
 /* the sheet and its flowing shore */
 .to{position:absolute;top:0;bottom:0;right:0;width:var(--to);transition:transform var(--dai) var(--em);will-change:transform}
@@ -134,8 +147,6 @@ label:has(.mat) input{padding-right:54px}
  body{overflow-x:clip}
  .khung{overflow:clip;padding-top:min(34svh,72vw)}
  .canh{inset:0 0 auto;height:min(44svh,92vw);overflow:hidden}
- .hac{width:150px;height:127.5px;top:6%}
- .hac.nho{width:76px;height:64.6px}
  .to,[data-ben=trai] .to{position:relative;width:100%;min-height:calc(100svh - min(34svh,72vw));transform:none}
  .giay{bottom:-60vh}
  .bo{right:auto;left:0;top:auto;bottom:calc(100% - 1px);width:100%;height:50px;transform-origin:50% 100%}
@@ -150,12 +161,17 @@ label:has(.mat) input{padding-right:54px}
 @keyframes bo-ngang{from{transform:translate3d(200vw,0,0) rotate(90deg)}to{transform:translate3d(100vw,0,0) rotate(90deg)}}
 @keyframes lan{42%{transform:translate3d(0,min(20vw,90px),0)}}
 @keyframes dang-ngang{42%{transform:scaleY(2)}}
-@media(prefers-reduced-motion:reduce){*,::view-transition-group(root){animation:none!important;transition:none!important}.hac{display:none}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(root){animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="khung" data-ben="phai">
- <div class="canh" aria-hidden="true"></div>
+ <div class="canh" aria-hidden="true">
+  <div class="valley">
+   <div class="suong"></div><div class="suong"></div>
+   <div class="flight"><div class="wings"></div></div>
+  </div>
+ </div>
  <div class="to">
   <div class="bo" aria-hidden="true"></div><div class="bo" aria-hidden="true"></div>
   <div class="giay"></div>
@@ -240,11 +256,12 @@ function flow(to) {
  if (moving) return;
  const side = to === "up" ? "trai" : "phai", cross = side !== khung.dataset.ben;
  mode = to;
+ landscape(to);
  if (!cross || still.matches) { khung.dataset.ben = side; draw(); if (!cross) rise(); focus(); return; }
  // the sheet runs across like a wave; the forms change halfway, while the sheet is edge-on
- moving = true; khung.classList.add("chay"); khung.dataset.ben = side;
+ moving = true; slot.inert = true; khung.classList.add("chay"); khung.dataset.ben = side;
  slot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" }).finished.then(a => setTimeout(() => { draw(); a.cancel(); rise(); }, 110));
- setTimeout(() => { khung.classList.remove("chay"); moving = false; focus(); }, DAI);
+ setTimeout(() => { khung.classList.remove("chay"); moving = false; slot.inert = false; focus(); }, DAI);
 }
 function say(text, ok) { const b = $(".bao", slot); if (b) { b.textContent = text; b.classList.toggle("tot", !!ok); } }
 async function run(job, btn) {
@@ -257,6 +274,7 @@ async function run(job, btn) {
 }
 addEventListener("submit", e => {
  e.preventDefault();
+ if (moving) return;
  const bad = [...e.target.elements].find(i => i.willValidate && !i.validity.valid);
  if (bad) { say(bad.name === "mail" ? "Nhập email hợp lệ, ví dụ ban@email.com." : bad.name === "name" ? "Nhập tên của bạn." : bad.value ? "Mật khẩu cần ít nhất 8 ký tự." : "Nhập mật khẩu."); bad.focus(); return; }
  run(mode, $(".chinh", slot));
@@ -283,39 +301,53 @@ function shore(a, seed) {
 }
 document.querySelectorAll(".bo").forEach(b => b.innerHTML = shore(56, .4) + shore(50, 2.1) + shore(44, 3.9));
 
-/* ---------- the painting ---------- */
-const canh = $(".canh"), theme = root.dataset.theme, night = theme === "night", RATIO = 2300 / 1157;
-function place() { // the picture always fills the free side of the page; it slides a little when the sheet changes sides
- const w = canh.clientWidth, h = canh.clientHeight, H = h * 1.07, W = H * RATIO, s = canh.style, edge = phone.matches ? 0 : khung.clientWidth - $(".to").clientWidth;
- const a = phone.matches ? w * .62 - W * .562 : Math.min(0, edge - $(".bo").clientWidth * .8 - W * .642), b = phone.matches ? a - w * .25 : w - W + 24;
- s.setProperty("--w", W + "px"); s.setProperty("--h", H + "px"); s.setProperty("--y", -h * .035 + "px");
- const left = khung.dataset.ben === "trai"; s.setProperty("--l", (left ? b : a) + "px"); s.setProperty("--qua", (left ? 20 : -20) + "px"); // near layers travel further than far ones
+/* Swap only decoded pictures. A late response cannot replace a newer scene. */
+const valley = $(".valley"), wings = $(".wings");
+const slowLink = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType);
+const scenes = {
+ in: $("#sunrise").href,
+ up: ["view-maples-sm.webp", "view-maples.webp"],
+ lost: ["view-glacier-sm.webp", "view-glacier.webp"],
+ fresh: ["view-cape-sm.webp", "view-cape.webp"]
+};
+let current, revision = 0;
+async function landscape(name) {
+ const id = ++revision, source = scenes[name];
+ const src = typeof source === "string" ? source : source[phone.matches || slowLink ? 0 : 1];
+ const pic = new Image();
+ pic.className = name === "in" ? "ridge sun" : "ridge";
+ pic.alt = "";
+ pic.decoding = "async";
+ pic.src = src;
+ try { await pic.decode(); } catch { return; }
+ if (id !== revision) return;
+ current = pic;
+ valley.insertBefore(pic, $(".suong"));
+ requestAnimationFrame(() => requestAnimationFrame(() => {
+  if (pic !== current) return;
+  pic.classList.add("visible");
+  for (const other of valley.querySelectorAll(".ridge")) {
+   if (other === pic) continue;
+   other.classList.remove("visible");
+   setTimeout(() => other.remove(), still.matches ? 0 : 700);
+  }
+ }));
 }
-place(); addEventListener("resize", place); new MutationObserver(place).observe(khung, { attributeFilter: ["data-ben"] });
-const load = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
-Promise.all([night ? "dem/hz-son-dong.webp" : "hz-son-dong.webp", "hz-vao-troi.webp", "hz-vao-gan.webp", night ? "hz-vao-sau-dem.webp" : "hz-vao-sau.webp"].map(load)).then(async ([pic, sky, near, behind]) => {
- const k = Math.min(1, parseFloat(canh.style.getPropertyValue("--h")) * Math.min(devicePixelRatio || 1, 2.5) / 1157), W = Math.round(2300 * k), H = Math.round(1157 * k), paper = getComputedStyle(root).getPropertyValue("--canh");
- const cut = (n, top, bottom, mask, how, fill) => {
-  const c = document.createElement("canvas"), y = Math.floor(H * top), x = c.getContext("2d"), all = i => x.drawImage(i, 0, -y, W, H); c.width = W; c.height = Math.ceil(H * bottom) - y;
-  x.imageSmoothingQuality = "high"; all(pic); if (fill) all(fill);
-  x.globalCompositeOperation = night ? "screen" : "multiply"; x.fillStyle = paper; x.fillRect(0, 0, W, H); // white paper takes the colour of the page
-  x.globalCompositeOperation = how; all(mask);
-  c.style.top = y / H * 100 + "%"; c.style.height = c.height / H * 100 + "%";
-  const l = document.createElement("div"); l.className = "lop lop-" + n; l.append(c); return l;
- };
- // one cut per frame, so that typing never waits for the painting
- const next = () => new Promise(r => (window.requestIdleCallback || setTimeout)(r, { timeout: 300 })), parts = [];
- for (const p of [[1, 0, .42, sky, "destination-in"], [2, .18, 1, sky, "destination-out", behind], [3, .5, 1, near, "destination-in"]]) { await next(); parts.push(cut(...p)); }
- const mist = () => Object.assign(document.createElement("div"), { className: "suong" });
- canh.append(parts[0], parts[1], mist(), mist(), parts[2]); await next(); canh.classList.add("la-xong");
- if (still.matches || navigator.connection?.saveData) return;
- parts.forEach((l, i) => l.animate([{ translate: [-10, 14, 46][i] + "px " + [0, 6, 16][i] + "px" }, { translate: "0" }], { duration: 1500, easing: "cubic-bezier(.16,.8,.24,1)" }));
- load("hz-vao-hac.webp").then(() => { for (const n of ["hac nho", "hac"]) { const h = document.createElement("div"); h.className = n; h.append(document.createElement("i")); parts[1].after(h); } });
- // the eye follows the pointer
- let q = 0, px, py;
- if (matchMedia("(pointer:fine)").matches) addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; q ||= requestAnimationFrame(() => { q = 0; canh.style.setProperty("--nx", ((.5 - px / innerWidth) * 34).toFixed(1) + "px"); canh.style.setProperty("--ny", ((.5 - py / innerHeight) * 18).toFixed(1) + "px"); }); }, { passive: true });
-}).catch(() => { canh.style.background = "none"; }); // without the painting the page is plain paper and works the same
-document.addEventListener("visibilitychange", () => canh.getAnimations({ subtree: true }).forEach(a => document.hidden ? a.pause() : a.play()));
+landscape(mode);
+function flight() {
+ wings.classList.toggle("still", still.matches);
+ if (still.matches || $("#flight-script")) return;
+ if (!window.WebGL2RenderingContext) { wings.classList.add("fallback"); return; }
+ const script = document.createElement("script");
+ script.id = "flight-script";
+ script.src = "hsk-canh-dong-v1.js";
+ script.onerror = () => wings.classList.add("fallback");
+ document.head.append(script);
+}
+flight();
+still.addEventListener("change", flight);
+document.addEventListener("visibilitychange", () => root.classList.toggle("paused", document.hidden));
+
 })();
 </script>
 </body>

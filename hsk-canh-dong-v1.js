@@ -358,7 +358,10 @@ function Backdrop(gl){
   return true;
  };
 }
-function noSong(){document.documentElement.classList.remove("hz-gl");} // the still paintings take over
+function noSong(){
+ document.documentElement.classList.remove("hz-gl");
+ if (!still.matches) document.querySelector(".wings")?.classList.add("fallback");
+} // the still paintings take over
 function Stage(host,cls,files,measure,back,birds){
  var cv=document.createElement("canvas");cv.className="hz-song "+cls;cv.setAttribute("aria-hidden","true");
  var me={canvas:cv,ok:false,seen:true,host:host,box:null},gl,B,Pn,Bd,T={},eye=null,rule=new ResizeObserver(function(){me.measure();if(me.box)run();});
@@ -366,7 +369,7 @@ function Stage(host,cls,files,measure,back,birds){
  me.measure=function(){var w=cv.clientWidth,h=cv.clientHeight;me.box=cv.isConnected&&w>=40&&h>=40?measure(w,h,cv.parentNode):null;};
  me.start=function(){
   if(me.begun)return;me.begun=true;
-  gl=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl){noSong();return;}
+  gl=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:"low-power"});if(!gl){noSong();return;}
   cv.addEventListener("webglcontextlost",function(){me.ok=false;me.mark(false);noSong();});
   var loading=new Map();
   me.load=function(names){
@@ -381,16 +384,17 @@ function Stage(host,cls,files,measure,back,birds){
  };
  me.mark=function(on){var h=document.querySelector(host);if(h)h.classList.toggle("is-song",on);};
  me.attach=function(){
-  var h=document.querySelector(host);if(!h){if(!me.at)return;if(eye)eye.disconnect();rule.disconnect();me.at=null;me.seen=false;me.box=null;cv.remove();return;}
+  var h=document.querySelector(host);if(!h){if(!me.at)return;if(eye)eye.disconnect();rule.disconnect();me.at.classList.remove("is-song");me.at=null;me.seen=false;me.box=null;cv.remove();return;}
   // nothing is loaded or painted before the place for it comes into view
-  if(me.at!==h){me.at=h;me.seen=false;if(eye)eye.disconnect();eye=new IntersectionObserver(function(e){me.seen=e[e.length-1].isIntersecting;if(me.seen){me.start();run();}});eye.observe(h);}
+  if(me.at!==h){me.at=h;me.seen=false;if(eye)eye.disconnect();eye=new IntersectionObserver(function(e){me.seen=e[e.length-1].isIntersecting;if(me.seen){try{me.start();run();}catch{noSong();}}});eye.observe(h);}
   if(!me.ok)return;
+  if(cls==="hz-song-login")h.classList.remove("fallback");
   if(cv.parentNode!==h){h.appendChild(cv);me.measure();rule.disconnect();rule.observe(cv);var nav=h.querySelector(".nav");if(nav)rule.observe(nav);}
   if(!h.classList.contains("is-song")){h.classList.add("is-song");me.measure();if(me.seen)me.draw(clock);}
  };
  me.draw=function(t){
   if(!me.ok||!me.box)return;
-  var o=me.box,r=Math.min(window.devicePixelRatio||1,2),W=Math.round(o.w*r),H=Math.round(o.h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  var o=me.box,r=Math.min(window.devicePixelRatio||1,2,Math.max(1,Math.sqrt(2400000/(o.w*o.h)))),W=Math.round(o.w*r),H=Math.round(o.h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
   if(!back){gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);birds(B,T,o,t);return;}
   if(Bd.draw(W,H,t,function(when){return back(Pn,T,o,when,me);}))birds(B,T,o,t);
  };
@@ -403,13 +407,12 @@ Stage(".duck-home .duck-hero","hz-song-hero",function(){var S=phone()?TALLP:WIDE
  if(!T[o.S.img]||!T[o.S.mask]){me.load([o.S.img,o.S.mask]);return false;}
  Pn.draw(T[o.S.img],T[o.S.mask],0,o.ox,0,o.aw,o.h,o.w,o.h,t,0,o.fade);
 },function(B,T,o,t){landscape(B,o.S,t,o.ox,o.z);B.flush(T["hz-hac-manh.webp"],o.w,o.h);});
-Stage(".app-shell .sidebar","hz-song-side",function(){return ["hz-truc-dong.webp","hz-nui-mo.webp","hz-se.webp"];},function(w,H,host){
+Stage(".duck-home .sidebar","hz-song-side",function(){return ["hz-truc-dong.webp","hz-nui-mo.webp","hz-se.webp"];},function(w,H,host){
  var nav=host.querySelector(".nav"),nh=nav?nav.offsetHeight:H,h=nav?nav.offsetTop+nh:H,bh=Math.min(nh*.91,570),bw=bh*223/1058;return {w:w,h:H,foot:h,bh:bh,bw:bw,ox:w-bw,oy:h-bh};
 },function(Pn,T,o,t){
  Pn.draw(T["hz-nui-mo.webp"],null,2,0,o.foot-188*235/405,188,188*235/405,o.w,o.h,t,0);
  Pn.draw(T["hz-truc-dong.webp"],null,1,o.ox,o.oy,o.bw,o.bh,o.w,o.h,t,gust(t));
 },function(B,T,o,t){BIRDS.forEach(function(q,i){sparrow(B,q,i,t,o.ox,o.oy,o.bh/1058);});B.flush(T["hz-se.webp"],o.w,o.h);});
-/* ---------- games: two cranes racing for the sun, and the cranes of Thả Hạc that roam the whole sky ---------- */
 var HAC="hz-hac-manh.webp",plain=function(w,h,host){return {w:w,h:h,host:host};};
 /* q: x,y px; k px per unit; way 0 right .. PI left, turning through the view that faces us; ph wing phase; amp; roll; pitch; a; far */
 function free(B,q){
@@ -437,16 +440,20 @@ Stage(".hp-versus,.hp-field","hz-song-race",function(){return [HAC];},plain,null
  });
  B.flush(T[HAC],W,H);
 });
-// A single small surface follows the visible side of the flashcard.
-Stage(".flash-v714-face[aria-hidden=false] .ink-flight,.duck-v730-resume .ink-flight","hz-song-study",function(){return [HAC];},plain,null,function(B,T,o,t){
- var w=o.w,h=o.h,size=Math.min(w*.32,h*.87);
- var phase=t*.38;
- free(B,{x:w*(.50+.28*cos(phase)),y:h*(.5+.12*sin(phase*2)),k:size/1120,
-  way:PI/2+1.16*sin(phase),ph:t*6.5,amp:.45+.48*smooth(-.4,.6,sin(t*1.9)),roll:.09*cos(phase),pitch:.04*cos(phase*2)});
- B.flush(T[HAC],w,h);
-});
-Stage("#hpAir","hz-song-air",function(){return [HAC];},plain,null,function(B,T,o){
- (window.HSKHac||[]).forEach(function(q,i){free(B,q);if(i%8===7)B.flush(T[HAC],o.w,o.h);});B.flush(T[HAC],o.w,o.h);
+// A compact moving canvas keeps the wing mesh independent of the size of the scenery.
+// Offset the follower's beat and vary lift continuously between flapping and gliding.
+Stage(".valley .wings","hz-song-login",function(){return [HAC];},plain,null,function(B,T,o,t){
+ for(const follower of [true,false]){
+  const time=t+(follower?1.46:0);
+  const phase=2*PI*time*(follower?1.08:.98)+.26*sin(time*1.3);
+  const effort=.14+.84*smooth(-.83,.18,sin(time*1.06)+.18*cos(time*2.12));
+  const depth=.96+.04*sin(time*.68);
+  const size=o.w*(follower?.26:.53)*depth;
+  free(B,{x:o.w*(follower?.18:.64),y:o.h*((follower?.34:.57)+.035*sin(time*1.24)),
+   k:size/1400,way:.44+.09*sin(time*.76),ph:phase,amp:effort,
+   pitch:-.035*cos(time*1.24),roll:.085*sin(time*.76),far:follower?.38:0});
+ }
+ B.flush(T[HAC],o.w,o.h);
 });
 function frame(now){
  loop=0;if(still.matches||document.hidden){last=0;return;}
@@ -457,10 +464,17 @@ function frame(now){
  live.forEach(function(s){s.draw(clock);});loop=requestAnimationFrame(frame);
 }
 function run(){if(!loop)loop=requestAnimationFrame(frame);}
-function look(){stages.forEach(function(s){s.attach();});run();}
-if(!still.matches){document.addEventListener("visibilitychange",run);
- new MutationObserver(function(changes){
-  if(changes.some(function(c){return c.type==="attributes"||c.addedNodes.length&&c.addedNodes[0].nodeType===1||c.removedNodes.length&&c.removedNodes[0].nodeType===1;}))look();
- }).observe(document.getElementById("app")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-hidden"]});window.addEventListener("hsk-theme",function(){stages.forEach(function(s){if(s.ok&&s.canvas.isConnected)s.draw(clock);});}); // pale ink on a dark night (hsk-motion-v1.js)
+function look(){if(still.matches)return;stages.forEach(function(s){s.attach();});run();}
+if(!still.matches){
+ still.addEventListener("change",function(){
+  if(still.matches){stages.forEach(function(s){s.canvas.remove();s.mark(false);});noSong();}
+  else{document.documentElement.classList.add("hz-gl");look();}
+ });
+ document.addEventListener("visibilitychange",run);
+ const app=document.getElementById("app");
+ if(app)new MutationObserver(function(changes){
+  if(changes.some(function(c){return c.target===app||c.target.matches?.(".main,main,.app-shell");}))look();
+ }).observe(app,{childList:true,subtree:true});
+ window.addEventListener("hsk-theme",function(){stages.forEach(function(s){if(s.ok&&s.canvas.isConnected)s.draw(clock);});}); // pale ink on a dark night (hsk-motion-v1.js)
 window.addEventListener("resize",function(){stages.forEach(function(s){s.measure();});run();},{passive:true});look();}
 })();

@@ -65,7 +65,19 @@
   <div id="app"><div class="boot"><img src="hsk-hac-logo.webp" width="96" height="96" alt=""><span>Đang mở HSK HeZi…</span></div></div>
   <!-- hz-shell -->
   <noscript>Bạn cần bật JavaScript để sử dụng HSK HeZi.</noscript>
-  <script src="hsk-canh-dong-v1.js?v=hezi10" async></script>
+  <script>
+    // A direct link into a lesson should never download the animation engine.
+    function startPainting() {
+      if (!/^#?(?:home|games(?:\?play=duel)?)?$/.test(location.hash) || !document.documentElement.classList.contains('hz-gl')) return;
+      removeEventListener('hashchange', startPainting);
+      const script = document.createElement('script');
+      script.src = 'hsk-canh-dong-v1.js';
+      script.onerror = () => document.documentElement.classList.remove('hz-gl');
+      document.head.append(script);
+    }
+    addEventListener('hashchange', startPainting);
+    startPainting();
+  </script>
   <script src="billing-config.js" defer></script>
   <script src="hsk-study-content-v20.js?v=type2" defer></script>
   <script src="hsk-linked-lessons-v727.js?v=810-type2" defer></script>

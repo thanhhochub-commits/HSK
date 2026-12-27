@@ -873,7 +873,7 @@ function roadmapPage(){
  var tabs=[1,2,3,4,5,6,79].map(n=>'<button class="duck-v730-level '+(n===level?"is-active":"")+'" data-action="level" data-id="'+(n===79?7:n)+'" aria-pressed="'+(n===level)+'">'+hskVocabLabel(n)+'</button>').join("");
  var bands=[...new Set(items.map(x=>level===79?x.unit:x.volume))],additional=duckExtras(level),totalLessons=items.length+additional.length;done+=additional.filter(duckExtraDone).length;
  return '<div class="duck-v730-roadmap">'+head("Lộ trình học tập","Học từng bài theo thứ tự, đủ từ vựng, ngữ pháp và các kỹ năng.")
- +'<nav class="duck-v730-levels" aria-label="Chọn cấp độ">'+tabs+'</nav><section class="panel duck-v730-overview"><div class="duck-v730-intro"><span class="duck-caption">Bài học hiện tại</span><h2>'+hskVocabLabel(level)+' <span>· HSK HeZi</span></h2><p>'+done+' / '+totalLessons+' bài học hoàn thành</p>'+duckMeter(done,totalLessons)+'<small>'+items.length+' bài chính · '+additional.length+' bài từ vựng bổ sung</small></div><div class="duck-v730-resume"><div class="ink-flight" aria-hidden="true"></div><span class="duck-caption">Học tiếp</span><h3 lang="zh-CN">'+esc(active?.title||"Chọn bài")+'</h3><p>'+esc(active?.titleVI||"")+'</p>'+button("Mở bài đang học","duckResume",'data-book="'+esc(active?.id||"")+'"',"")+'</div></section>'
+ +'<nav class="duck-v730-levels" aria-label="Chọn cấp độ">'+tabs+'</nav><section class="panel duck-v730-overview"><div class="duck-v730-intro"><span class="duck-caption">Bài học hiện tại</span><h2>'+hskVocabLabel(level)+' <span>· HSK HeZi</span></h2><p>'+done+' / '+totalLessons+' bài học hoàn thành</p>'+duckMeter(done,totalLessons)+'<small>'+items.length+' bài chính · '+additional.length+' bài từ vựng bổ sung</small></div><div class="duck-v730-resume"><span class="duck-caption">Học tiếp</span><h3 lang="zh-CN">'+esc(active?.title||"Chọn bài")+'</h3><p>'+esc(active?.titleVI||"")+'</p>'+button("Mở bài đang học","duckResume",'data-book="'+esc(active?.id||"")+'"',"")+'</div></section>'
 
  +bands.map(v=>{var rows=items.filter(x=>(level===79?x.unit:x.volume)===v),first=rows[0],prevUnit=null;return '<section class="duck-v730-band"><div class="duck-book-band"><div><span class="duck-caption">'+(level===79?"Chương "+v:"Chương trình "+hskVocabLabel(level))+'</span><h2 class="duck-section-title">'+(level===79?esc(first.unitCN+" · "+first.unitTitle):level>=4?"Tập "+v:"Danh sách bài học")+'</h2><p class="hint-text">'+rows.length+' bài</p></div></div><div class="duck-v730-lesson-list">'+rows.map(l=>{var checks=duckLinkedStages(l),current=active?.id===l.id,complete=duckBookDone(l),heading="";if(level!==79&&l.unit&&prevUnit!==l.unit){prevUnit=l.unit;heading='<h3 class="duck-section-title">Chủ đề '+l.unit+' · '+esc(l.unitCN||"")+' · '+esc(l.unitTitle||"")+'</h3>';}return heading+'<article class="panel duck-v730-lesson-row '+(current?"is-current":"")+'" data-roadmap-pack="'+l.id+'" data-word-count="'+(duckLinkedPack(l.id)?.words.length||0)+'"><div class="duck-v730-number">'+(complete?ic("check"):String(l.n).padStart(2,"0"))+'</div><div class="duck-v730-lesson-info"><div class="duck-v730-lesson-meta"><span>Bài '+l.n+'</span><span>'+esc(duckBookReference(l))+'</span></div><h3 lang="zh-CN">'+esc(l.title)+'</h3><p>'+esc(l.titleVI||"")+'</p></div><div class="duck-v730-row-progress"><div class="duck-v730-segments" style="grid-template-columns:repeat(6,minmax(0,1fr))" aria-label="'+checks.filter(Boolean).length+' trên 6 phần">'+Array.from({length:6},(_,i)=>'<i class="'+(checks[i]?"done":"")+'"></i>').join("")+'</div><small>'+(complete?"Hoàn thành":checks.filter(Boolean).length+"/6 phần")+'</small></div>'+button(complete?"Ôn lại":current||checks.some(Boolean)?"Học tiếp":"Mở bài","duckResume",'data-book="'+l.id+'"',current?"sm":"secondary sm")+'</article>';}).join("")+'</div></section>';}).join("")
  +(additional.length?'<section class="duck-v730-band"><div class="duck-book-band"><div><span class="duck-caption">Phần mở rộng '+hskVocabLabel(level)+'</span><h2 class="duck-section-title">Từ vựng bổ sung</h2><p class="hint-text">'+additional.length+' bài · '+additional.reduce((n,p)=>n+p.words.length,0)+' từ chưa có trong các bài chính, gom theo chủ đề</p></div></div><div class="duck-v730-lesson-list">'+additional.map(duckExtraLessonRow).join("")+'</div></section>':"")
@@ -1141,8 +1141,8 @@ function flashFacesV714(w,revealed){
  const sound='<button type="button" class="duck-focus-sound" data-action="speak" data-id="'+w.id+'" aria-label="Nghe từ">'+ic("audio")+'</button>';
  const hint=label=>'<span class="duck-focus-hint">'+label+', chạm để lật</span>';
  return '<span class="flash-swipe-tag flash-swipe-tag-left" aria-hidden="true">'+(browse?"← Quay lại":"Chưa thuộc")+'</span><span class="flash-swipe-tag flash-swipe-tag-right" aria-hidden="true">'+(browse?"Tiếp tục →":"Đã nhớ")+'</span><div class="flash-v714-stage'+(revealed?' is-flipped':'')+'">'
- +'<div class="flash-v714-face flash-v714-front" aria-hidden="'+revealed+'"><div class="ink-flight" aria-hidden="true"></div><div class="duck-focus-face-label">Mặt trước</div><div class="duck-focus-center">'+han+meta+sound+'</div>'+hint("Xem nghĩa")+'</div>'
- +'<div class="flash-v714-face flash-v714-back" aria-hidden="'+(!revealed)+'"><div class="ink-flight" aria-hidden="true"></div><div class="duck-focus-answer"><div class="duck-focus-face-label">Mặt sau</div><div class="duck-focus-answer-word"><div class="duck-focus-word-line">'+han+sound+'</div>'+meta+'<div class="meaning">'+esc(w.v)+'</div></div><div class="duck-focus-example-shell"><div class="flash-v714-example" data-word-id="'+w.id+'">'+flashExampleMarkupV717(w)+'</div><button class="duck-focus-sound" type="button" data-action="flashSpeakExample" aria-label="Nghe câu ví dụ">'+ic("audio")+'</button></div>'+hint("Về mặt trước")+'</div></div></div>';
+ +'<div class="flash-v714-face flash-v714-front" aria-hidden="'+revealed+'"><div class="duck-focus-face-label">Mặt trước</div><div class="duck-focus-center">'+han+meta+sound+'</div>'+hint("Xem nghĩa")+'</div>'
+ +'<div class="flash-v714-face flash-v714-back" aria-hidden="'+(!revealed)+'"><div class="duck-focus-answer"><div class="duck-focus-face-label">Mặt sau</div><div class="duck-focus-answer-word"><div class="duck-focus-word-line">'+han+sound+'</div>'+meta+'<div class="meaning">'+esc(w.v)+'</div></div><div class="duck-focus-example-shell"><div class="flash-v714-example" data-word-id="'+w.id+'">'+flashExampleMarkupV717(w)+'</div><button class="duck-focus-sound" type="button" data-action="flashSpeakExample" aria-label="Nghe câu ví dụ">'+ic("audio")+'</button></div>'+hint("Về mặt trước")+'</div></div></div>';
 }
 var duckFlashHands=false,duckFlashHandsToken=0,duckFlashSettingsOpen=false;
 function duckMandarinVoice(voices){
@@ -1775,7 +1775,11 @@ function flipFlashcard(){
  card.setAttribute("aria-pressed",String(flipped));
  stage.querySelector(".flash-v714-front").setAttribute("aria-hidden",String(flipped));
  stage.querySelector(".flash-v714-back").setAttribute("aria-hidden",String(!flipped));
- if(state.settings.flashMotion===false)return;
+ if(window.innerWidth<1000){
+  const box=card.getBoundingClientRect();
+  if(box.bottom>innerHeight-90||box.top<54)card.scrollIntoView({block:"center",behavior:"instant"});
+ }
+ if(state.settings.flashMotion===false||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  // Explicit physical rotation, independent of CSS transition preferences.
  // The user may turn this optional effect off at any time.
  if(typeof stage.animate==="function"){
@@ -1784,7 +1788,7 @@ function flipFlashcard(){
    {transform:"rotateY("+from+"deg)",offset:0},
    {transform:"rotateY("+((from+to)/2)+"deg)",offset:.5},
    {transform:"rotateY("+to+"deg)",offset:1}
-  ],{duration:760,easing:"cubic-bezier(.4,.05,.2,1)",fill:"none"});
+  ],{duration:480,easing:"cubic-bezier(.4,.05,.2,1)",fill:"none"});
   turn.animation=animation;
   var clear=function(){if(flashTurnV716===turn)flashTurnV716=null;};
   animation.onfinish=clear;animation.oncancel=clear;
@@ -1793,7 +1797,7 @@ function flipFlashcard(){
   stage.style.transition="none";stage.style.transform="rotateY("+from+"deg)";
   stage.getBoundingClientRect();
   var turn={element:stage};flashTurnV716=turn;
-  requestAnimationFrame(function(){if(!stage.isConnected)return;stage.style.transition="transform 760ms cubic-bezier(.4,.05,.2,1)";stage.style.transform="rotateY("+to+"deg)";});
+  requestAnimationFrame(function(){if(!stage.isConnected)return;stage.style.transition="transform 480ms cubic-bezier(.4,.05,.2,1)";stage.style.transform="rotateY("+to+"deg)";});
   setTimeout(function(){stage.style.transition="";stage.style.transform="";if(flashTurnV716===turn)flashTurnV716=null;},800);
  }
 }

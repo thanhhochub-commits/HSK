@@ -501,10 +501,18 @@ function duckListenRefresh(l){
  if(room){var pill=room.querySelector(".study-pill");if(pill)pill.textContent=n+"/"+total+" đã đạt";var bar=room.querySelector(".duck-meter i");if(bar)bar.style.width=(n/Math.max(1,total)*100)+"%";}
  var st=duckLinkedStages(l),counter=document.querySelector(".duck-v730-step-head h2");if(counter)counter.textContent=st.filter(Boolean).length+"/6 phần";var pctDone=pct(n,total);if(room){var meter=room.querySelector(".duck-meter");if(meter)meter.setAttribute("aria-valuenow",pctDone);room.querySelectorAll("[data-action=duckV8AudioSelect][aria-current]").forEach(btn=>{var x=duckListenItems(l).find(i=>i.id===btn.dataset.value);if(x&&duckV8Heard(l).includes(duckListenKey(x))){btn.classList.add("duck-listen-done");btn.setAttribute("aria-label","Câu "+(duckListenItems(l).indexOf(x)+1)+", đã đạt");}});}var step=document.querySelector(".duck-v730-step[data-value=listen]");if(step&&n===total){step.querySelector("small").textContent="Đã hoàn thành";step.querySelector(".duck-v730-step-num").innerHTML=ic("check");}var stageMeter=document.querySelector(".duck-v730-step-head .duck-meter");if(stageMeter){var val=pct(st.filter(Boolean).length,6);stageMeter.setAttribute("aria-valuenow",val);stageMeter.querySelector("i").style.width=val+"%";}duckLessonRefreshStages(l);var chapter=document.querySelector(".duck-listen-chapter-list [data-book=\""+l.id+"\"] small");if(chapter)chapter.textContent=(l.titleVI||"")+" · "+n+"/"+total+" câu";
 }
+// Every word of the site by its characters, the lowest level first; rebuilt when the word lists grow.
+var duckWordsByHan=null;
+function duckWordIndex(){
+ var all=duckAllWords();
+ if(duckWordsByHan?.size0!==all.length){duckWordsByHan=new Map();for(const w of all){const x=duckWordsByHan.get(w.h);if(!x||w.level<x.level)duckWordsByHan.set(w.h,w);}duckWordsByHan.size0=all.length;}
+ return duckWordsByHan;
+}
 // The questions of a step in the language of the lesson (Song Ngữ or Tiếng Trung).
 function duckV8Views(l,step){
  var own=duckLinked(l.id).words,words=own.concat(duckAllWords().filter(w=>w.level===l.level&&!own.some(x=>x.h===w.h)));
- return duckV8StageQuestions(l,step).map(q=>window.HSKHanNgu.quiz(q,words));
+ var every=duckWordIndex();
+ return duckV8StageQuestions(l,step).map((q,_,qs)=>window.HSKHanNgu.quiz(q,words,h=>every.get(h),qs));
 }
 function duckV8QuizHtml(l,step){
  var qs=duckV8StageQuestions(l,step);
@@ -1204,7 +1212,7 @@ function duckSpeedPanel(p,d){
  const w=duckPackWord(p,d.queue[0]),left=duckSpeedLeft(d);
  if(d.finished||!w||left<=0){duckSpeedPause(d);d.finished=true;return '<section class="duck-lesson-challenge duck-lesson-complete"><span class="duck-lesson-complete-icon">'+ic("check")+'</span><h2>Kết thúc phản xạ</h2><p>Đúng '+d.done+' / '+(d.attempted||0)+' câu đã trả lời · '+d.total+' từ trong lượt</p>'+button("Chơi lại","duckLessonRestart","","")+'</section>';}
  if(!d.deadline)return '<section class="duck-lesson-challenge duck-lesson-complete"><strong class="duck-speed-number">'+Math.ceil(left/1000)+' giây</strong>'+button(left<60000?"Tiếp tục":"Bắt đầu","duckSpeedStart","","")+'</section>';
- return '<div class="duck-lesson-practice-panel"><section class="duck-lesson-challenge"><div class="duck-speed-status"><strong id="duckSpeedClock">'+Math.ceil(left/1000)+' giây</strong><span>'+d.done+' đúng · '+(d.attempted||0)+' đã trả lời</span></div><div class="duck-lesson-question"><span class="duck-focus-face-label">Chọn chữ Hán tương ứng</span>'+duckAskHtml(w)+'</div><div class="duck-practice-options duck-lesson-options">'+duckLessonChoices(p,w).map((x,i)=>button('<span class="duck-choice-letter">'+String.fromCharCode(65+i)+'</span><span lang="zh-CN">'+esc(x.h)+'</span>',"duckSpeedAnswer",'data-id="'+x.id+'"',"secondary")).join("")+'</div><p class="duck-lesson-placeholder">'+(d.last?"Câu trước: "+(d.last.ok?"Đúng":"Sai · "+esc(d.last.h)):"Chọn nhanh và chính xác.")+'</p></section></div>';
+ return '<div class="duck-lesson-practice-panel"><section class="duck-lesson-challenge"><div class="duck-speed-status"><strong id="duckSpeedClock">'+Math.ceil(left/1000)+' giây</strong><span>'+d.done+' đúng · '+(d.attempted||0)+' đã trả lời</span></div><div class="duck-lesson-question"><span class="duck-focus-face-label">Chọn chữ Hán tương ứng</span>'+duckAskHtml(w)+'</div><div class="duck-practice-options duck-lesson-options">'+duckLessonChoices(p,w).map((x,i)=>button('<span class="duck-choice-letter">'+String.fromCharCode(65+i)+'</span><span lang="zh-CN">'+esc(x.h)+duckChoiceNote("",x.p)+'</span>',"duckSpeedAnswer",'data-id="'+x.id+'"',"secondary")).join("")+'</div><p class="duck-lesson-placeholder">'+(d.last?"Câu trước: "+(d.last.ok?"Đúng":"Sai · "+esc(d.last.h)):"Chọn nhanh và chính xác.")+'</p></section></div>';
 }
 function duckSpeedAnswer(id){const d=duckPractice,p=d&&duckPack(d.key),w=p&&duckPackWord(p,d.queue[0]);if(!w||d.mode!=="speed"||!d.deadline||d.finished)return;if(duckSpeedLeft(d)<=0){duckSpeedTick();return;}if(!duckLessonChoices(p,w).some(x=>x.id===id))return;const ok=id===w.id;d.attempted=(d.attempted||0)+1;if(ok)d.done++;d.last={ok,h:w.h};d.queue.shift();if(!d.queue.length){duckSpeedPause(d);d.finished=true;}render();}
 /* "Full tiếng Trung" in a lesson: hsk-han-ngu-v1.js translates the screen; the drills ask by pinyin instead of the Vietnamese meaning. */
@@ -1269,6 +1277,8 @@ function duckLessonSet(p,at){
  room.stage=at.stage;if(at.stage==="flash")room.mode=at.mode;if(at.stage==="practice")room.applyMode=at.mode;
  duckPractice=drill?(room.practices[mode]||(room.practices[mode]=duckLessonPractice(p,mode))):null;
 }
+// Second line of an answer in Song Ngữ.
+function duckChoiceNote(text,py=""){return duckZh()||!text&&!py?"":'<small class="sn-vi" lang="vi">'+(py?'<span class="sn-py">'+esc(py)+'</span>':"")+(py&&text?" · ":"")+esc(text)+'</small>';}
 function duckLessonChoices(p,w){
  const choices=[w],meanings=new Set([w.v]),hanzi=new Set([w.h]),sounds=new Set([duckZh()&&w.p]); // asked by sound, two answers must not sound alike
  const pool=p.words.concat(duckAllWords().filter(x=>x.level===p.level&&!x.flagged).slice(Math.abs(Number(w.id)||0)%50,Math.abs(Number(w.id)||0)%50+80));
@@ -1288,7 +1298,7 @@ function duckLessonPracticePanel(p,d){
  const w=duckPackWord(p,d.queue[0]);if(!w)return d.mode==="cloze"&&!d.total?'<section class="duck-lesson-challenge duck-lesson-complete"><h2>Chưa có câu mẫu phù hợp</h2><p>Bộ từ này chưa đủ câu ví dụ cho dạng điền từ. Bạn sang phần tiếp theo nhé.</p>'+duckNextButton(p,duckBook(p.bookId))+'</section>':duckLessonComplete(p,d.mode,d);
  const mode=d.mode,listen=mode==="listen",type=mode==="type",cloze=mode==="cloze",f=d.feedback,example=cloze?duckClozeExample(p,w):null,question=cloze?"Chọn từ điền vào chỗ trống":listen?"Nghe và chọn nghĩa đúng":type?"Nhập chữ Hán tương ứng":"Chọn chữ Hán có nghĩa sau";
  const prompt=cloze&&example?'<div class="duck-cloze-sentence" lang="zh-CN">'+esc(f?example.cn:example.masked)+'</div><p class="duck-cloze-translation">'+esc(example.vi)+'</p>':listen?'<button type="button" class="duck-lesson-listen" data-action="speak" data-id="'+w.id+'" aria-label="Nghe từ tiếng Trung">'+ic("audio")+'</button><span class="duck-lesson-listen-caption">Nhấn loa để nghe hoặc nghe lại</span>':duckAskHtml(w);
- const options=type?'<div class="duck-lesson-input-row"><input id="duckPracticeInput" class="field" lang="zh-CN" autocomplete="off" spellcheck="false" aria-label="Nhập chữ Hán" placeholder="Nhập chữ Hán..." value="'+esc(d.typed||"")+'" '+(f?"disabled":"")+'>'+(!f?button("Kiểm tra","duckAnswer","",""):"")+'</div>':'<div class="duck-practice-options duck-lesson-options">'+duckLessonChoices(p,w).map((x,i)=>button('<span class="duck-choice-letter">'+String.fromCharCode(65+i)+'</span><span '+(listen&&!duckZh()?"":'lang="zh-CN"')+'>'+esc(listen&&!duckZh()?x.v:x.h)+'</span>'+(f&&x.id===w.id?ic("check"):""),"duckAnswer",'data-id="'+x.id+'" '+(f?"disabled":""),"secondary "+(f&&x.id===w.id?"duck-practice-correct":f&&f.selected===x.id?"duck-practice-wrong":""))).join("")+'</div>';
+ const options=type?'<div class="duck-lesson-input-row"><input id="duckPracticeInput" class="field" lang="zh-CN" autocomplete="off" spellcheck="false" aria-label="Nhập chữ Hán" placeholder="Nhập chữ Hán..." value="'+esc(d.typed||"")+'" '+(f?"disabled":"")+'>'+(!f?button("Kiểm tra","duckAnswer","",""):"")+'</div>':'<div class="duck-practice-options duck-lesson-options">'+duckLessonChoices(p,w).map((x,i)=>button('<span class="duck-choice-letter">'+String.fromCharCode(65+i)+'</span><span '+(listen&&!duckZh()?"":'lang="zh-CN"')+'>'+(listen&&!duckZh()?esc(x.v)+(f?duckChoiceNote(x.h):""):esc(x.h)+duckChoiceNote(cloze?x.v:f?x.v:"",cloze?"":x.p))+'</span>'+(f&&x.id===w.id?ic("check"):""),"duckAnswer",'data-id="'+x.id+'" '+(f?"disabled":""),"secondary "+(f&&x.id===w.id?"duck-practice-correct":f&&f.selected===x.id?"duck-practice-wrong":""))).join("")+'</div>';
  const feedback=f?'<div class="duck-lesson-feedback '+(f.ok?"is-correct":"is-wrong")+'" role="status"><strong>'+(f.ok?"Chính xác!":"Chưa đúng · từ này sẽ được luyện lại")+'</strong><div><b lang="zh-CN">'+esc(w.h)+'</b><span>'+(duckZh()?'<i class="vn-py">'+esc(w.p)+'</i> <i>'+esc(w.v)+'</i>':esc(w.p)+' · '+esc(w.v))+'</span></div></div>':'<div class="duck-lesson-placeholder">'+(type?"Nhập đáp án rồi nhấn Enter hoặc Kiểm tra.":"Chọn một đáp án để nhận phản hồi ngay.")+'</div>';
  return '<div class="duck-lesson-practice-panel"><section class="duck-lesson-challenge"><div class="duck-lesson-question"><span class="duck-focus-face-label">'+question+'</span>'+prompt+'</div>'+options+feedback+'</section><div class="duck-lesson-practice-actions">'+button("Câu tiếp theo →","duckPracticeNext",f?"":"disabled","")+'</div><p class="flash-swipe-help">Từ trả lời sai sẽ quay lại cuối lượt học.</p></div>';
 }
@@ -1381,8 +1391,8 @@ function duckLessonWorkspace(p){
  else if(stage==="speed")v.content=duckSpeedPanel(p,duckPractice);
  else v.content=wrap(()=>duckLinkedStageContent(l,stage));
  const lang=(v,name)=>button(name,"duckLessonLang",'data-value="'+v+'" aria-pressed="'+(duckZh()===(v==="zh"))+'"',"ls-lang-btn");
- return '<div class="duck-focus-session duck-lesson-workspace ls-room'+(duckZh()?" is-zh":"")+'" data-focus-active="true" data-study-mode="'+(here.mode||stage)+'"><header class="ls-head"><div class="ls-top">'+button('← <span>'+esc(KEYS[page])+'</span>',"duckLessonExit",'data-book="'+esc(p.bookId)+'" aria-label="Thoát bài học, về '+esc(KEYS[page])+'"',"ls-exit")+'<div class="ls-title"><h1 lang="zh-CN">'+esc(l.title)+'</h1><p>'+esc(hskVocabLabel(l.level)+" · Bài "+l.n+(l.titleVI?" · "+l.titleVI:""))+'</p></div></div>'+duckLessonStepsHtml(p,l)+'<div class="ls-lang" role="group" aria-label="Ngôn ngữ trong bài học">'+lang("vi","Song Ngữ")+lang("zh","Tiếng Trung")+'</div></header>'
- +'<div class="ls-part"><div><h2>'+esc(here.name)+'</h2><p>'+esc(here.hint)+'</p></div></div><div class="ls-bar">'+duckLessonPartsHtml(p,l)+v.tools+'</div>'+v.content+duckLessonFootHtml(p,l)+'</div>';
+ return '<div class="duck-focus-session duck-lesson-workspace ls-room'+(duckZh()?" is-zh":"")+'" data-focus-active="true" data-study-mode="'+(here.mode||stage)+'"><header class="ls-head"><div class="ls-top">'+button('← <span>'+esc(KEYS[page])+'</span>',"duckLessonExit",'data-book="'+esc(p.bookId)+'" aria-label="Thoát bài học, về '+esc(KEYS[page])+'"',"ls-exit")+'<div class="ls-title"><h1 lang="zh-CN">'+esc(l.title)+'</h1><p>'+esc(hskVocabLabel(l.level)+" · Bài "+l.n+(l.titleVI?" · "+l.titleVI:""))+'</p></div></div>'+duckLessonStepsHtml(p,l)+'</header>'
+ +'<div class="ls-part"><div><h2>'+esc(here.name)+'</h2><p>'+esc(here.hint)+'</p></div></div><div class="ls-bar"><div class="ls-view">'+(stage==="read"&&duckGiaoAn?.pinyinHtml(l)||"")+'<div class="ls-lang" role="group" aria-label="Ngôn ngữ trong bài học">'+lang("vi","Song Ngữ")+lang("zh","Tiếng Trung")+'</div></div>'+duckLessonPartsHtml(p,l)+v.tools+'</div>'+v.content+duckLessonFootHtml(p,l)+'</div>';
 }
 function flashPage(){
  const routePack=new URLSearchParams(location.hash.split("?")[1]||"").get("pack");
@@ -1700,7 +1710,7 @@ function duckTextsReady(){
  if(!missing.length){duckTextTry=0;return true;}
  var main=!root.hasAttribute("data-shell")&&root.querySelector("main"),note=duckTextTry?"Mạng yếu, đang thử lại…":"Đang mở bài học…";
  // The screen before stays for a moment; only a slow line gets to see the waiting note.
- var ready=false,wait=function(){if(!ready&&main&&main.isConnected)main.innerHTML='<div class="boot" role="status"><img src="hsk-hac-logo.webp" width="96" height="96" alt=""><span>'+note+'</span></div>';};
+ var ready=false,wait=function(){if(!ready&&main&&main.isConnected)main.innerHTML='<div class="boot" role="status">'+window.HSK_LOGO_MOVING+'<span>'+note+'</span></div>';};
  if(duckTextTry||main&&(main.querySelector(":scope>.boot")||!main.children.length))wait();else setTimeout(wait,450);
  Promise.all(missing.map(duckGiaoAn.need)).then(()=>{ready=true;render();},()=>{duckTextTry++;setTimeout(render,Math.min(1000*duckTextTry,5000));});
  return false;

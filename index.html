@@ -25,6 +25,38 @@
       window.HSK_FIRST_VISIT = !saved && home; // the prepared home screen can stand in until the app is ready
     })();
   </script>
+  <style>
+    /* Loading: the logo paints itself, first the ring in one brush stroke, then the crane. Written here so that it shows before the
+       style sheet arrives. Only transform and opacity move, so it stays smooth while the scripts start. */
+    html{background:#f5efe2}html[data-theme=dusk]{background:#f1d8ba}html[data-theme=night]{background:#171d21}body{margin:0}
+    .boot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100vh;height:100dvh;color:#b82c21;font:700 16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;text-align:center}
+    .hl{position:relative;width:148px;height:144px;color:#1b1f22}
+    .hl *{position:absolute;display:block}
+    .hl img{left:0;top:0;width:148px;height:144px;max-width:none}
+    html[data-theme=night] .boot{color:#e8725f}html[data-theme=night] .hl{color:#e9e4d8}html[data-theme=night] .hl img{filter:invert(1) hue-rotate(180deg) brightness(.96)}
+    .hl-ghost{opacity:.12}
+    .hl-ink{inset:0;animation:hl-ink 3.4s linear infinite}
+    .hl-half,.hl-half>span{top:0;width:74px;height:144px;overflow:hidden}
+    .hl-half{left:0}.hl-half+.hl-half{left:74px}
+    .hl-half>span{left:0;transform-origin:100% 50%;animation:hl-l 3.4s linear infinite}
+    .hl-half+.hl-half>span{transform-origin:0 50%;animation-name:hl-r}
+    .hl-half img{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,27.8% 58.7%,29.2% 49.8%,34.7% 38.4%,45.1% 37.0%,58.3% 37.7%,52.1% 22.1%,52.8% 10.7%,59.7% 7.8%,75.0% 10.7%,75.7% 18.5%,68.1% 19.9%,73.6% 39.1%,71.2% 53.4%,66.7% 62.6%,54.9% 62.6%,50.7% 73.0%,45.8% 79.7%,38.9% 76.9%,31.9% 67.6%,27.8% 58.7%,0 0);animation:hl-lx 3.4s linear infinite}
+    .hl-half+.hl-half img{left:-74px;animation-name:hl-rx}
+    .hl-tip{inset:0;animation:hl-tip 3.4s linear infinite}
+    .hl-tip::after{content:"";position:absolute;left:50%;top:1px;width:11px;height:11px;margin-left:-5px;border-radius:50% 46% 52% 40%;background:currentColor}
+    .hl-crane{clip-path:polygon(27.8% 58.7%,29.2% 49.8%,34.7% 38.4%,45.1% 37.0%,58.3% 37.7%,52.1% 22.1%,52.8% 10.7%,59.7% 7.8%,75.0% 10.7%,75.7% 18.5%,68.1% 19.9%,73.6% 39.1%,71.2% 53.4%,66.7% 62.6%,54.9% 62.6%,50.7% 73.0%,45.8% 79.7%,38.9% 76.9%,31.9% 67.6%);animation:hl-crane 3.4s linear infinite}
+    .hl-mist{inset:-26px;border-radius:50%;background:radial-gradient(closest-side,transparent 52%,currentColor 72%,transparent);opacity:0;animation:hl-mist 3.4s linear infinite}
+    @keyframes hl-ink{0%,86%{opacity:1}97%,100%{opacity:0}}
+    @keyframes hl-l{0%{transform:rotate(180deg);animation-timing-function:cubic-bezier(.33,0,.67,.33)}22%,100%{transform:none}}
+    @keyframes hl-lx{0%{transform:rotate(-180deg);animation-timing-function:cubic-bezier(.33,0,.67,.33)}22%,100%{transform:none}}
+    @keyframes hl-r{0%,22%{transform:rotate(180deg);animation-timing-function:cubic-bezier(.33,.67,.67,1)}44%,100%{transform:none}}
+    @keyframes hl-rx{0%,22%{transform:rotate(-180deg);animation-timing-function:cubic-bezier(.33,.67,.67,1)}44%,100%{transform:none}}
+    @keyframes hl-tip{0%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.33,0,.67,.33)}22%{opacity:1;transform:rotate(-180deg);animation-timing-function:cubic-bezier(.33,.67,.67,1)}32%{opacity:.8}37%{opacity:0}44%,100%{opacity:0;transform:rotate(-360deg)}}
+    @keyframes hl-crane{0%,28%{opacity:0;transform:translate(-9px,12px) scale(.9);animation-timing-function:cubic-bezier(.2,.7,.3,1)}50%{opacity:1;transform:none;animation-timing-function:ease-in-out}66%{transform:translateY(-3px);animation-timing-function:ease-in-out}84%,100%{opacity:1;transform:none}}
+    @keyframes hl-mist{0%,40%{opacity:0;transform:scale(.72);animation-timing-function:ease-out}52%{opacity:.16}80%,100%{opacity:0;transform:scale(1.18)}}
+    @media(prefers-reduced-motion:reduce){.hl *,.hl-tip::after{animation:none!important}.hl-tip{display:none}}
+  </style>
+  <link rel="preload" as="image" href="hsk-hac-logo.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles-hsk-fonts-v1.css?v=1">
@@ -62,7 +94,8 @@
   <link rel="stylesheet" href="styles-hezi-ink.css">
 </head>
 <body>
-  <div id="app"><div class="boot"><img src="hsk-hac-logo.webp" width="96" height="96" alt=""><span>Đang mở HSK HeZi…</span></div></div>
+  <div id="app"><div class="boot"><div class="hl" aria-hidden="true"><i class="hl-mist"></i><img class="hl-ghost" src="hsk-hac-logo.webp" alt=""><div class="hl-ink"><span class="hl-half"><span><img src="hsk-hac-logo.webp" alt=""></span></span><span class="hl-half"><span><img src="hsk-hac-logo.webp" alt=""></span></span><img class="hl-crane" src="hsk-hac-logo.webp" alt=""><i class="hl-tip"></i></div></div><span>Đang mở HSK HeZi…</span></div></div>
+  <script>window.HSK_LOGO_MOVING = document.querySelector('.hl').outerHTML; // every other loading note shows it too</script>
   <!-- hz-shell -->
   <noscript>Bạn cần bật JavaScript để sử dụng HSK HeZi.</noscript>
   <script>

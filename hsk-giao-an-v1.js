@@ -31,7 +31,8 @@
  }
  const rule=(p,[title,text])=>{if(title!=="=")window.HSKHanNgu.learn(p.title,title);window.HSKHanNgu.learn(p.rule,text);};
  // Joins the texts to their lessons and gives every word its example sentence from them.
- function fill(part,topics){
+ function fill(part,topics,answers){
+  window.HSKHanNgu?.answers(answers);
   const level=Number(Object.keys(part)[0].split("-")[0]);
   if(window.HSKHanNgu)(window.HSK_EXTRA_V27?.data||[]).filter(x=>x.level===level).forEach((p,i)=>topics[i]&&rule(p,topics[i]));
   for(const [key,x] of Object.entries(part)){
@@ -75,14 +76,16 @@
   const group=(qs,name)=>qs.map(q=>[...q.slice(0,5),q[5]||name,...q.slice(6)]);
   return {read:d.r,grammar,cloze:d.e,listening,assessment:[...meanings,...d.e.filter((_,i)=>i%2===0||d.e.length<10).map((q,i)=>reshuffle(q,i+l.n)),...group(grammar,"Ngữ pháp"),...d.r.map((q,i)=>q[1][0]==="Đúng"?q:reshuffle(q,i+l.n))]};
  }
- const prefs=()=>A.state.settings.giaoAn||(A.state.settings.giaoAn={py:true,vi:true});
+ const prefs=()=>A.state.settings.giaoAn||(A.state.settings.giaoAn={py:true});
  const speak=(text,label)=>A.button(A.ic("audio"),"duckGrammarSpeak",'data-sentence="'+A.esc(text)+'" aria-label="'+A.esc(label)+'"',"secondary sm ga-speak");
  const wordRow=w=>'<li><b lang="zh-CN">'+A.esc(w[0])+'</b><span class="ga-read"><i>'+A.esc(w[1])+'</i>'+(w[3]?'<em>'+A.esc(w[3])+'</em>':"")+'</span><span>'+A.esc(w[2])+'</span></li>';
+ const hasPinyin=d=>d.t.some(t=>t[1].some(x=>x[2]));
+ // The Pinyin switch of the texts; it stands beside the language switch of the lesson. Empty when the texts have no pinyin.
+ const pinyinHtml=l=>{const d=get(l);return d&&hasPinyin(d)?'<button type="button" class="btn ls-py-btn" data-ga-toggle="py" aria-pressed="'+!!prefs().py+'">Pinyin</button>':"";};
  function textsHtml(l){
-  const d=get(l),p=prefs(),py=d.t.some(t=>t[1].some(x=>x[2]));
-  const toggle=(k,label)=>'<button type="button" class="btn secondary sm" data-ga-toggle="'+k+'" aria-pressed="'+!!p[k]+'">'+label+'</button>';
+  const d=get(l),p=prefs(),py=hasPinyin(d);
   let line=0;
-  return '<div class="ga-texts'+(p.py?" is-py":"")+(p.vi?" is-vi":"")+'"><div class="ga-tools" role="group" aria-label="Cách hiển thị bài khóa">'+(py?toggle("py","Pinyin"):"")+toggle("vi","Nghĩa tiếng Việt")+'</div>'
+  return '<div class="ga-texts'+(p.py?" is-py":"")+(A.state.settings.lessonZh?"":" is-vi")+'">'
   +d.t.map(([title,rows],i)=>{
    const talk=rows.some(x=>x[0]&&x[0]!=="+");
    const body=talk||py?rows.map(x=>'<div class="ga-line'+(talk?"":" is-solo")+'" data-ga-line="'+line+++'">'+(talk?'<span class="ga-who" lang="zh-CN">'+A.esc(x[0]==="+"?"":x[0])+'</span>':"")+'<div class="ga-say">'+(x[2]?'<small class="ga-py">'+A.esc(x[2])+'</small>':"")+'<b lang="zh-CN">'+A.esc(x[1])+'</b><p class="ga-vi">'+A.esc(x[3])+'</p></div>'+speak(x[1],"Nghe câu này")+'</div>').join("")
@@ -110,9 +113,9 @@
  }
  document.addEventListener("click",e=>{
   const t=e.target.closest?.("[data-ga-toggle]"),b=e.target.closest?.("[data-ga-play]");
-  if(t){const k=t.dataset.gaToggle,p=prefs();p[k]=!p[k];A.save();t.setAttribute("aria-pressed",String(p[k]));t.closest(".ga-texts").classList.toggle("is-"+k,p[k]);}
+  if(t){const k=t.dataset.gaToggle,p=prefs();p[k]=!p[k];A.save();t.setAttribute("aria-pressed",String(p[k]));document.querySelector(".ga-texts")?.classList.toggle("is-"+k,p[k]);}
   else if(b)play(b);
   else if(e.target.closest?.("[data-action]"))stop();
  },true);
- window.HSK_GIAO_AN={init(api){A=api;},ready,need,fill,levels:Object.keys(FILES),get,apply,plan,textsHtml,warmHtml,groupTitle};
+ window.HSK_GIAO_AN={init(api){A=api;},ready,need,fill,levels:Object.keys(FILES),get,apply,plan,textsHtml,pinyinHtml,warmHtml,groupTitle};
 })();

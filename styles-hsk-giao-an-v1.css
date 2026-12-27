@@ -5,8 +5,7 @@
 :is(#_,html) main .ga-goals ul{margin:0;padding:0 0 0 20px;color:var(--kc-text);line-height:1.75}
 :is(#_,html) main .ga-goals li::marker{color:var(--kc-jade)}
 
-:is(#_,html) main .ga-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-:is(#_,html) main :is(.ga-tools,.ga-text>header) .btn[aria-pressed=true]{background:var(--kc-ink)!important;border-color:var(--kc-ink)!important;color:var(--kc-paper)!important}
+:is(#_,html) main .ga-text>header .btn[aria-pressed=true]{background:var(--kc-ink)!important;border-color:var(--kc-ink)!important;color:var(--kc-paper)!important}
 :is(#_,html) main .ga-text{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;margin:0 0 var(--kc-stack);padding:var(--kc-pad);border:1.5px solid transparent;border-image:var(--hz-vien);background:var(--kc-paper)}
 :is(#_,html) main .ga-text>header{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--kc-line)}
 :is(#_,html) main .ga-text>header h3{grid-column:1;margin:2px 0 0;font:600 19px/1.4 var(--kc-display);color:var(--kc-ink)}

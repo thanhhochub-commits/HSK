@@ -41,7 +41,7 @@
   for(const w of l.words){
    const ex=l.dialogue.find(d=>d[0].includes(w.h))||(w.lessonExample?[w.lessonExample.cn,w.lessonExample.vi]:null);
    if(!ex?.[0]||!ex[0].includes(w.h)||!ex[1])continue;
-   const q=make("Khôi phục từ trong câu mẫu: "+ex[0].replace(w.h,"____")+" ("+ex[1]+")",w.h,l.words.filter(x=>x.h!==w.h).map(x=>x.h),result.length+l.n,"Câu mẫu: "+ex[0]+" · "+ex[1]+". Từ cần điền: "+w.h+" ("+w.v+").","vocab");
+   const q=make("Khôi phục từ trong câu mẫu: "+ex[0].replace(w.h,"____")+" ("+ex[1]+")",w.h,l.words.filter(x=>x.h!==w.h).map(x=>x.h),result.length+l.n,"Câu mẫu: "+ex[0]+" · "+ex[1]+(/[.!?…”"]$/.test(ex[1])?" ":". ")+"Từ cần điền: "+w.h+" ("+w.v+").","vocab");
    if(q)result.push(q);
   }
   return result;

@@ -20,9 +20,22 @@
    const s=document.createElement("script");s.src=FILES[level];s.onload=()=>{full.add(String(level));ok();};s.onerror=()=>{delete asked[level];s.remove();no(new Error("bai "+level));};document.head.append(s);
   }));
  }
+ // The other language of every question, title and rule (z: warm-up, titles, reading, replies, rules), by position.
+ function bilingual(key,x){
+  const H=window.HSKHanNgu,[warm,titles,read,reply,rules]=x.z,points=window.HSK_CURRICULUM_V26?.lessons["book-"+key]||[];if(!H)return;
+  const pair=(own,other)=>/[a-zA-ZÀ-ÖØ-öø-ỹ]/.test(own)?H.learn(own,other):H.learn(other,own);
+  H.learn(x.q,warm);x.t.forEach((t,i)=>H.learn(t[0],titles[i]));
+  x.r.forEach((q,i)=>{pair(q[0],read[i][0]);H.learn(q[3],read[i][1]);});
+  x.e.forEach((q,i)=>reply[i]&&H.learn(reply[i],q[0]));
+  if(points.length===rules.length)points.forEach((p,i)=>rule(p,rules[i]));
+ }
+ const rule=(p,[title,text])=>{if(title!=="=")window.HSKHanNgu.learn(p.title,title);window.HSKHanNgu.learn(p.rule,text);};
  // Joins the texts to their lessons and gives every word its example sentence from them.
- function fill(part){
+ function fill(part,topics){
+  const level=Number(Object.keys(part)[0].split("-")[0]);
+  if(window.HSKHanNgu)(window.HSK_EXTRA_V27?.data||[]).filter(x=>x.level===level).forEach((p,i)=>topics[i]&&rule(p,topics[i]));
   for(const [key,x] of Object.entries(part)){
+   bilingual(key,x);delete x.z;
    const d=Object.assign(DATA[key],x),l=LINKED[key];if(!l)continue;
    const all=pairs(d).sort((a,b)=>Math.abs(han(a.cn)-9)-Math.abs(han(b.cn)-9)),used=new Set();
    for(const w of l.words){
@@ -75,15 +88,15 @@
    const body=talk||py?rows.map(x=>'<div class="ga-line'+(talk?"":" is-solo")+'" data-ga-line="'+line+++'">'+(talk?'<span class="ga-who" lang="zh-CN">'+A.esc(x[0]==="+"?"":x[0])+'</span>':"")+'<div class="ga-say">'+(x[2]?'<small class="ga-py">'+A.esc(x[2])+'</small>':"")+'<b lang="zh-CN">'+A.esc(x[1])+'</b><p class="ga-vi">'+A.esc(x[3])+'</p></div>'+speak(x[1],"Nghe câu này")+'</div>').join("")
     :rows.reduce((ps,x)=>{if(x[0]!=="+"||!ps.length)ps.push([]);ps[ps.length-1].push(x);return ps;},[]).map(ps=>'<div class="ga-para"><p class="ga-cn" lang="zh-CN">'+ps.map(x=>'<span data-ga-line="'+line+++'">'+A.esc(x[1])+'</span>').join("")+'</p><p class="ga-vi">'+A.esc(ps.map(x=>x[3]).join(" "))+'</p></div>').join("");
    const words=d.w[i]||[];
-   return '<section class="ga-text"><header><span class="ga-no">Bài khóa'+(d.t.length>1?" "+(i+1):"")+'</span><h3>'+A.esc(title)+'</h3><button type="button" class="btn secondary sm" data-ga-play="'+i+'" data-ga-book="'+l.id+'" aria-pressed="false">'+A.ic("headphones")+'<span>Nghe cả bài</span></button></header><div class="ga-body">'+body+'</div>'+(words.length?'<aside class="ga-new"><h4>Từ mới</h4><ul>'+words.map(wordRow).join("")+'</ul></aside>':"")+'</section>';
+   return '<section class="ga-text"><header><span class="ga-no">Bài khóa'+(d.t.length>1?" "+(i+1):"")+'</span><h3>'+window.HSKHanNgu.html(title)+'</h3><button type="button" class="btn secondary sm" data-ga-play="'+i+'" data-ga-book="'+l.id+'" aria-pressed="false">'+A.ic("headphones")+'<span>Nghe cả bài</span></button></header><div class="ga-body">'+body+'</div>'+(words.length?'<aside class="ga-new"><h4>Từ mới</h4><ul>'+words.map(wordRow).join("")+'</ul></aside>':"")+'</section>';
   }).join("")+'</div>';
  }
  function warmHtml(l,p,grammarTitles){
   const d=get(l);
-  return '<div class="ga-warm"><div class="ga-ask"><span class="ga-no">Câu hỏi dẫn vào bài</span><p>'+A.esc(d.q)+'</p></div>'
-  +'<details class="ga-goals"><summary>Học xong bài này bạn sẽ làm được gì?</summary><ul><li>Nhớ và dùng được <b>'+p.words.length+' từ mới</b> của bài.</li><li>Hiểu '+(d.t.length>1?d.t.length+" bài khóa":"bài khóa")+': '+A.esc(d.t.map(t=>t[0]).join("; "))+'.</li>'+(grammarTitles.length?'<li>Dùng được: '+A.esc(grammarTitles.join("; "))+'.</li>':"")+'</ul></details></div>';
+  return '<div class="ga-warm"><div class="ga-ask"><span class="ga-no">Câu hỏi dẫn vào bài</span><p>'+window.HSKHanNgu.html(d.q)+'</p></div>'
+  +'<details class="ga-goals"><summary>Học xong bài này bạn sẽ làm được gì?</summary><ul><li>Nhớ và dùng được <b>'+p.words.length+' từ mới</b> của bài.</li><li>Hiểu '+(d.t.length>1?d.t.length+" bài khóa":"bài khóa")+': '+A.esc(d.t.map(t=>t[0]).join("; "))+'.</li>'+(grammarTitles.length?'<li>Dùng được: '+A.esc(grammarTitles.map(t=>A.state.settings.lessonZh?window.HSKHanNgu.two(t).zh:t).join("; "))+'.</li>':"")+'</ul></details></div>';
  }
- const groupTitle=(l,i)=>{const d=get(l);return d&&d.w.length>1?"Từ mới bài khóa "+(i+1)+(d.t[i]?" · "+d.t[i][0]:""):"";};
+ const groupTitle=(l,i)=>{const d=get(l);return d&&d.w.length>1?"Từ mới bài khóa "+(i+1)+(d.t[i]?" · "+window.HSKHanNgu.two(d.t[i][0]).zh+" · "+d.t[i][0]:""):"";};
  let playing=0;
  function stop(){playing++;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".is-reading").forEach(x=>x.classList.remove("is-reading"));document.querySelectorAll("[data-ga-play]").forEach(b=>{b.setAttribute("aria-pressed","false");b.querySelector("span").textContent="Nghe cả bài";});}
  function play(btn){

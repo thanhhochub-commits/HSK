@@ -189,13 +189,11 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
 /* two languages or Chinese only */
 :is(#_,html) main .ls-head{position:relative}
 :is(#_,html) main .ls-lang{position:absolute;z-index:1;right:22px;top:20px;display:flex;padding:3px;border:1px solid var(--ls-ink);border-radius:99px;background:var(--kc-paper)}
-:is(#_,html) main .ls-room .btn.ls-lang-btn{min-height:44px;min-width:44px;padding:0 15px;border:0;border-radius:99px;background:none;box-shadow:none;color:var(--ls-ink);font:600 14.5px/1 var(--kc-body);white-space:nowrap;transform:none}
-:is(#_,html) main .ls-lang-btn :is(b,i){font:inherit}
-:is(#_,html) main .ls-lang-btn i{display:none}
+:is(#_,html) main .ls-room .btn.ls-lang-btn{min-height:44px;min-width:44px;padding:0 15px;border:0;border-radius:99px;background:none;box-shadow:none;color:var(--ls-ink);font:700 15.5px/1 var(--kc-body);white-space:nowrap;transform:none}
 :is(#_,html) main .ls-room .btn.ls-lang-btn[aria-pressed=true]{background:var(--ls-ink);color:var(--kc-paper)}
 /* Vietnamese folded away in the Chinese-only lesson */
 .vn-an:not(.is-open){display:inline-block;font-size:0!important;cursor:pointer;vertical-align:baseline}
-.vn-an:not(.is-open)::before{content:"越南语";display:inline-block;padding:1px 9px;border:1px dashed #a4987f;border-radius:99px;color:#6b6353;font:500 13px/1.6 var(--kc-body);text-shadow:none;letter-spacing:0}
+.vn-an:not(.is-open)::before{content:"看意思";display:inline-block;padding:1px 9px;border:1px dashed #a4987f;border-radius:99px;color:#6b6353;font:600 15px/1.6 var(--kc-body);text-shadow:none;letter-spacing:0}
 .vn-an:not(.is-open):hover::before{border-color:#b82c21;color:#b82c21}
 .vn-an:focus-visible{outline:2px solid #b82c21;outline-offset:3px;border-radius:99px}
 :is(#_,html) main .ls-step>span{text-shadow:var(--hz-halo)}
@@ -205,16 +203,58 @@ html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
  :is(#_,html) main .ls-lang{top:50%;transform:translateY(-50%)}
 }
 @media(min-width:1100px) and (max-width:1399px){
- :is(#_,html) main .ls-head{grid-template-columns:minmax(220px,1fr) minmax(500px,1.3fr);padding-right:236px}
+ :is(#_,html) main .ls-head{grid-template-columns:minmax(220px,1fr) minmax(500px,1.3fr);padding-right:272px}
  :is(#_,html) main .ls-room .btn.ls-step{font-size:13.5px;white-space:nowrap}
 }
 @media(min-width:761px) and (max-width:1099px){
  :is(#_,html) main .ls-title{max-width:calc(100% - 370px)}
 }
 @media(max-width:760px){
- :is(#_,html) main .ls-lang{right:10px;top:9px;padding:2px}
- :is(#_,html) main .ls-lang-btn b{display:none}
- :is(#_,html) main .ls-lang-btn i{display:inline;font-style:normal}
- :is(#_,html) main .ls-room .btn.ls-lang-btn{padding:0 8px}
- :is(#_,html) main .ls-title{max-width:calc(100% - 172px)}
+ :is(#_,html) main .ls-head{display:grid}
+ :is(#_,html) main .ls-head>*{min-width:0;order:2}
+ :is(#_,html) main .ls-head>.ls-top{order:0}
+ :is(#_,html) main .ls-lang{position:static;order:1;margin:8px 0 10px;padding:2px}
+ :is(#_,html) main .ls-room .btn.ls-lang-btn{flex:1;min-height:40px;padding:0 10px}
+}
+
+/* Reading sizes inside a lesson: nothing under 15px (14px on phones), small text a step bolder. */
+:is(#_,html) main .ls-room{--ls-s:15.5px;--ls-m:17px}
+:is(#_,html) main .ls-room .sn-vi{display:block;margin-top:5px;font:500 var(--ls-m)/1.55 var(--kc-body);color:var(--kc-text);letter-spacing:0}
+:is(#_,html) main .ls-room .duck-v810-group .sn-vi{display:inline;margin:0 0 0 10px;font-weight:600}
+:is(#_,html) main .ls-room .duck-v8-question legend{display:flex;gap:10px;font-size:21px;line-height:1.55}
+:is(#_,html) main .ls-room .duck-v8-question legend>span:last-child{min-width:0;flex:1}
+:is(#_,html) main .ls-room .duck-v8-qnumber{font-size:17px;line-height:32px;margin:0}
+:is(#_,html) main .ls-room .duck-v8-options label{font-size:18px;font-weight:500;line-height:1.55}
+:is(#_,html) main .ls-room .duck-v8-options label>span{font:inherit}
+:is(#_,html) main .ls-room .duck-v8-options .sn-vi{margin-top:2px;font-size:16px}
+:is(#_,html) main .ls-room .duck-v8-explain{font-size:var(--ls-m);font-weight:500;line-height:1.65}
+:is(#_,html) main .ls-room :is(.duck-v8-exercise-heading p,.notice p,.duck-cloze-translation,.ga-vi,.ga-goals li,.ls-part p,.duck-v8-summary p){font-size:var(--ls-m);font-weight:500}
+:is(#_,html) main .ls-room .notice strong{font-size:19px}
+:is(#_,html) main .ls-room .duck-v810-group{font-size:20px}
+:is(#_,html) main .ls-room .duck-roadmap-grammar-point>h3{font-size:22px;line-height:1.45}
+:is(#_,html) main .ls-room .duck-roadmap-grammar-point>p{font-size:18px;font-weight:500;line-height:1.7}
+:is(#_,html) main .ls-room .duck-grammar-example strong{font-size:20px}
+:is(#_,html) main .ls-room .duck-grammar-example small{font-size:var(--ls-m);font-weight:500;color:var(--kc-text)}
+:is(#_,html) main .ls-room :is(.duck-caption,.hint-text,.study-pill,.duck-grammar-example-no,.duck-lesson-listen-caption,.duck-listen-speed label,.duck-listen-speed select,.field-label,.duck-lesson-match-head p,.duck-focus-progress span,.duck-focus-progress strong,.ls-keys,.ls-touch,.flash-swipe-help,.duck-lesson-placeholder,.duck-focus-hint,.duck-focus-face-label,.duck-focus-face-label span,.flash-v714-example>small,.duck-choice-letter,.ga-no,.ga-read em,.ls-py small,.duck-focus-pos,.duck-v8-skill){font-size:var(--ls-s);font-weight:600}
+:is(#_,html) main .ls-room .ls-title p{font-size:16px;font-weight:600}
+:is(#_,html) main .ls-room .ga-who{font-size:17px}
+:is(#_,html) main .ls-room .ga-py{font-size:16.5px;font-weight:500}
+:is(#_,html) main .ls-room :is(.ga-read i,.ga-new li>span:last-child){font-size:16.5px;font-weight:500}
+:is(#_,html) main .ls-room .ls-ex{font-weight:500}
+:is(#_,html) main .ls-room .duck-lesson-feedback :is(strong,span){font-size:var(--ls-m)}
+:is(#_,html) main .ls-room .duck-listen-play-label{font-size:18px}
+:is(#_,html) main .ls-room .btn:not(.ls-lang-btn,.ls-step,.ls-chip,.icon-btn){font-size:max(1em,16px)}
+:is(#_,html) main .ls-room .btn.ls-chip{font-size:16px;font-weight:600}
+:is(#_,html) main .ls-room .duck-practice-options .btn>span:last-child{font-size:18px}
+:is(#_,html) main .ls-room .ga-ask p{font-size:19px;font-weight:600}
+:is(#_,html) main .ls-room .ga-text h3{font-size:22px}
+@media(max-width:760px){
+ :is(#_,html) main .ls-room{--ls-s:14.5px;--ls-m:16px}
+ :is(#_,html) main .ls-room .duck-v8-question legend{font-size:19px}
+ :is(#_,html) main .ls-room .duck-v8-qnumber{line-height:29px}
+ :is(#_,html) main .ls-room :is(.duck-v8-options label,.duck-roadmap-grammar-point>p,.duck-practice-options .btn>span:last-child){font-size:17px}
+ :is(#_,html) main .ls-room .duck-roadmap-grammar-point>h3,:is(#_,html) main .ls-room .ga-text h3{font-size:20px}
+ :is(#_,html) main .ls-room :is(.flash-v714-example-pinyin,.flash-v714-example-vi){font-size:15px;font-weight:500}
+ :is(#_,html) main .ls-room .flash-swipe-tag{font-size:14.5px}
+ :is(#_,html) main .ls-room .btn.ls-step{font-size:13.5px}
 }

@@ -26,7 +26,7 @@ function renderLibrary(level){
  return '<div class="hskk-workspace">'+tabs("hskk")+'<nav class="exam-levels hskk-exam-levels" aria-label="Cấp độ HSKK">'+Object.entries(configs).map(([k,v])=>'<a href="'+href(k)+'" class="btn exam-level '+(k===level?"chosen":"secondary")+'" '+(k===level?'aria-current="page"':'')+'>HSKK '+v.name+'</a>').join("")+'</nav><section class="panel exam-intro exam-library-intro"><div><span class="exam-kicker">Kho đề HSKK</span><h2>Luyện thi HSKK '+c.name+'</h2><p>'+total(c)+' câu trong '+c.minutes+' phút. Nghe đề, trả lời và thu âm ngay trên trình duyệt.</p></div><div class="exam-library-stats"><div><strong>'+all.length+'</strong><small>Bộ đề</small></div><div><strong>'+ready+'</strong><small>Có thể làm</small></div><div><strong>'+finished+'</strong><small>Đã làm</small></div></div></section><p class="exam-coverage-note"><b>Thử:</b> không tính giờ, làm từng câu và nhận điểm ngay. <b>Thi:</b> như thi thật, có đếm giờ, nói liền mạch cả bài.</p><div class="exam-library-heading"><div><h2>Danh sách đề thi</h2><p>'+shown.length+' / '+all.length+' bộ đề</p></div><nav class="duck-exam-filters" aria-label="Lọc đề">'+filterOptions.map(([k,v])=>'<a class="btn '+(filter===k?"sm":"secondary sm")+'" href="'+href(level)+'&amp;filter='+k+'" '+(filter===k?'aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav></div><div class="exam-cards hskk-cards">'+shown.map(x=>'<article class="panel exam-card" data-hskk-card="'+x.number+'"><div class="exam-card-top"><span class="exam-paper-icon">'+icon+'</span>'+(!x.ready?'<span class="exam-status">Chỉ xem đề</span>':'')+'</div><h2>'+label(x)+'</h2><div class="exam-card-meta"><span>'+total(c)+' câu</span><span>'+c.minutes+' phút</span></div><div class="exam-card-history"><span>'+(done[x.code]?"Đã làm "+Number(done[x.code].count||0)+" lần":"Chưa làm đề")+'</span></div><div class="exam-actions">'+(x.ready?'<a class="btn secondary exam-mode" href="'+href(level,x.code)+'">Thử</a><a class="btn exam-mode" href="'+href(level,x.code)+'&amp;mode=full">Thi</a>':'<a class="btn secondary exam-mode" href="'+href(level,x.code)+'">Xem đề</a>')+'</div></article>').join("")+'</div>'+(!shown.length?'<div class="panel empty">Không có đề phù hợp với bộ lọc.</div>':'')+'<section class="panel exam-history"><h2>Lịch sử làm đề</h2>'+(finished?all.filter(x=>done[x.code]).map(x=>'<div class="exam-history-row"><b>'+label(x)+'</b><span>Đã làm '+Number(done[x.code].count||0)+' lần</span>'+(x.ready?'<a class="btn secondary sm" href="'+href(level,x.code)+'">Làm lại</a>':'')+'</div>').join(""):'<p>Chưa có bài thi đã nộp.</p>')+'</section></div>';
 }
 function paperViewer(kind,title){
- return '<section class="panel hskk-room-panel hskk-paper-panel" data-hskk-viewer="'+kind+'"><div class="hskk-viewer-head"><h2>'+title+'</h2><div class="hskk-page-nav"><button class="btn secondary sm" type="button" data-hskk-prev disabled aria-label="Trang trước">‹</button><span data-hskk-page>– / –</span><button class="btn secondary sm" type="button" data-hskk-next disabled aria-label="Trang sau">›</button></div></div><div class="hskk-paper-content" data-hskk-canvas-wrap><canvas data-hskk-canvas aria-label="'+title+'" hidden></canvas><p data-hskk-paper-status role="status">Đang tải nội dung…</p></div><div class="exam-actions"><button type="button" class="btn secondary sm" data-hskk-paper-retry hidden>Tải lại nội dung</button></div></section>';
+ return '<section class="panel hskk-room-panel hskk-paper-panel" data-hskk-viewer="'+kind+'"><div class="hskk-viewer-head"><h2>'+title+'</h2><button class="btn secondary sm hskk-full-button" type="button" data-hskk-expand aria-pressed="false" aria-label="Toàn màn hình"><span aria-hidden="true">⛶</span> <span data-hskk-expand-label>Toàn màn hình</span></button></div><div class="hskk-viewer-toolbar" role="group" aria-label="Điều khiển trang đề"><div class="hskk-page-nav"><button class="btn secondary sm" type="button" data-hskk-prev disabled aria-label="Trang trước">‹</button><span data-hskk-page aria-live="polite">– / –</span><button class="btn secondary sm" type="button" data-hskk-next disabled aria-label="Trang sau">›</button></div><div class="hskk-zoom-controls"><button class="btn secondary sm" type="button" data-hskk-zoom-out disabled aria-label="Thu nhỏ">−</button><span data-hskk-zoom-label>100%</span><button class="btn secondary sm" type="button" data-hskk-zoom-in disabled aria-label="Phóng to">+</button><button class="btn secondary sm" type="button" data-hskk-fit disabled>Vừa chiều rộng</button>'+(kind==="question"?'<button class="btn secondary sm" type="button" data-hskk-original disabled aria-pressed="false">Trang đầy đủ</button>':'')+'</div></div><div class="hskk-paper-content" data-hskk-canvas-wrap tabindex="0" aria-label="Nội dung PDF, cuộn để xem"><canvas data-hskk-canvas aria-label="'+title+'" hidden></canvas><p data-hskk-paper-status role="status">Đang tải nội dung…</p></div><div class="exam-actions hskk-paper-retry"><button type="button" class="btn secondary sm" data-hskk-paper-retry hidden>Tải lại nội dung</button></div></section>';
 }
 function renderRoom(p){
  const c=configs[p.level];
@@ -42,25 +42,60 @@ function render(){
 }
 let pdfEnginePromise;
 function getPdfEngine(){return pdfEnginePromise||(pdfEnginePromise=import("./vendor/pdfjs/pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc=new URL("vendor/pdfjs/pdf.worker.min.mjs",document.baseURI).href;return m;}).catch(e=>{pdfEnginePromise=null;throw e;}));}
+/* Bounds measured from all 54 verified clean question pages. No source PDF is modified.
+   The full-page view is always available, including the official timing and paper header. */
+const questionRegions={"H70000":[[61,155,478,638]],"H71001":[[61,144,487,628]],"H71002":[[61,155,439,637]],"H71003":[[61,155,451,637]],"H71004":[[64,123,464,605]],"H71105":[[66,124,441,605]],"H71106":[[66,123,423,605]],"H71107":[[69,124,437,606]],"H71208":[[55,154,445,611]],"H71209":[[35,154,432,639]],"H71210":[[31,154,367,635]],"H71311":[[61,155,441,637]],"H71312":[[61,155,503,653]],"H71416":[[61,155,452,637]],"H71519":[[70,128,423,613]],"H80000":[[62,169,336,699],[62,155,500,578]],"H81001":[[62,144,459,776],[62,144,500,583]],"H81002":[[62,155,336,713],[62,155,502,562]],"H81003":[[62,155,336,713],[62,155,504,532]],"H81004":[[55,175,329,710],[67,140,478,518]],"H81105":[[61,173,335,701],[63,138,455,516]],"H81106":[[53,172,328,667],[70,138,510,531]],"H81107":[[54,174,328,702],[70,139,506,533]],"H81208":[[45,150,325,678],[68,140,573,640]],"H81209":[[48,143,454,776],[64,132,573,671]],"H81210":[[40,144,436,776],[104,147,527,613]],"H81311":[[62,155,469,780],[62,155,484,532]],"H81312":[[62,155,469,765],[62,155,499,563]],"H81416":[[62,155,469,780],[62,155,504,532]],"H90000":[[61,155,504,698]],"H91001":[[61,140,504,683]],"H91002":[[61,140,504,668]],"H91003":[[61,140,504,668]],"H91004":[[61,161,503,689]],"H91105":[[54,159,498,701]],"H91106":[[56,163,500,707]],"H91107":[[65,163,508,691]],"H91311":[[61,140,504,668]],"H91312":[[61,140,504,682]],"H91416":[[61,140,505,653]]};
 function mountViewer(root,code,kind,onReady){
- const q=s=>root.querySelector(s),canvas=q("[data-hskk-canvas]"),wrap=q("[data-hskk-canvas-wrap]"),status=q("[data-hskk-paper-status]"),prev=q("[data-hskk-prev]"),next=q("[data-hskk-next]"),num=q("[data-hskk-page]"),retry=q("[data-hskk-paper-retry]");
- let dead=false,serial=0,doc=null,job=null,controller=null,task=null,page=1,busy=false,observer=null;
- const buttons=()=>{prev.disabled=busy||!doc||page<=1;next.disabled=busy||!doc||page>=doc.numPages;};
+ const q=s=>root.querySelector(s),wrap=q("[data-hskk-canvas-wrap]"),status=q("[data-hskk-paper-status]"),prev=q("[data-hskk-prev]"),next=q("[data-hskk-next]"),num=q("[data-hskk-page]"),retry=q("[data-hskk-paper-retry]"),plus=q("[data-hskk-zoom-in]"),minus=q("[data-hskk-zoom-out]"),fit=q("[data-hskk-fit]"),zoomLabel=q("[data-hskk-zoom-label]"),original=q("[data-hskk-original]"),expand=q("[data-hskk-expand]"),expandLabel=q("[data-hskk-expand-label]");
+ let canvas=q("[data-hskk-canvas]"),dead=false,serial=0,doc=null,job=null,controller=null,task=null,page=1,busy=false,pending=false,observer=null,zoom=wrap.clientWidth<480?1.25:1,whole=false,frame=0,bodyOverflow=null,ready=false;
+ const listeners=new AbortController(),signal=listeners.signal;
+ const full=()=>document.fullscreenElement===root||root.classList.contains("hskk-paper-expanded");
+ function buttons(){prev.disabled=busy||!doc||page<=1;next.disabled=busy||!doc||page>=doc.numPages;plus.disabled=!doc||zoom>=2.5;minus.disabled=!doc||zoom<=.75;fit.disabled=!doc;if(original){original.disabled=!doc;original.setAttribute("aria-pressed",String(whole));original.textContent=whole?"Chỉ nội dung":"Trang đầy đủ";}zoomLabel.textContent=Math.round(zoom*100)+"%";expand.setAttribute("aria-pressed",String(full()));expandLabel.textContent=full()?"Thoát toàn màn hình":"Toàn màn hình";expand.setAttribute("aria-label",expandLabel.textContent);}
+ function schedule(){if(dead||!doc)return;pending=true;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{frame=0;if(!busy)void paint();});}
+ function setExpanded(on){if(on){if(bodyOverflow===null)bodyOverflow=document.body.style.overflow;document.body.style.overflow="hidden";root.classList.add("hskk-paper-expanded");}else{root.classList.remove("hskk-paper-expanded");if(bodyOverflow!==null){document.body.style.overflow=bodyOverflow;bodyOverflow=null;}}buttons();schedule();}
+ async function toggleFull(){
+  if(document.fullscreenElement===root){try{await document.exitFullscreen();}catch(e){}return;}
+  if(root.classList.contains("hskk-paper-expanded")){setExpanded(false);return;}
+  if(root.requestFullscreen){try{await root.requestFullscreen();return;}catch(e){}}
+  if(!dead)setExpanded(true);
+ }
  async function paint(){
-  if(dead||!doc||busy)return;busy=true;buttons();const token=serial;
-  try{const pg=await doc.getPage(page);if(dead||token!==serial)return;const natural=pg.getViewport({scale:1}),width=Math.max(200,wrap.clientWidth-20),scale=Math.min(2.4,width/natural.width),dpr=Math.min(2,window.devicePixelRatio||1),vp=pg.getViewport({scale});canvas.width=Math.ceil(vp.width*dpr);canvas.height=Math.ceil(vp.height*dpr);canvas.style.width=Math.floor(vp.width)+"px";canvas.style.height="auto";canvas.hidden=false;job=pg.render({canvasContext:canvas.getContext("2d"),viewport:vp,transform:dpr===1?null:[dpr,0,0,dpr,0,0]});await job.promise;if(dead||token!==serial)return;status.hidden=true;num.textContent=page+" / "+doc.numPages;onReady(true);}
-  catch(e){if(!dead&&token===serial){canvas.hidden=true;status.hidden=false;status.textContent="Không thể hiển thị trang. Thử tải lại.";retry.hidden=false;onReady(false);}}
-  finally{busy=false;buttons();}
+  if(dead||!doc||busy)return;busy=true;pending=false;buttons();const token=serial,number=page,viewZoom=zoom,viewWhole=whole;
+  try{
+   const pg=await doc.getPage(number);if(dead||token!==serial)return;
+   const natural=pg.getViewport({scale:1});
+   const region=kind==="question"&&!viewWhole&&questionRegions[code]?.[number-1]||[0,0,natural.width,natural.height];
+   const [x,y,right,bottom]=region,w=right-x,h=bottom-y;
+   const available=Math.max(160,wrap.clientWidth-(wrap.clientWidth<480?14:24));
+   const cssWidth=Math.max(140,Math.min(full()?1080:1000,available)*viewZoom),scale=cssWidth/w,cssHeight=h*scale;
+   // Supersample even on DPR=1. Bound memory at high zoom without stretching a low-res canvas with CSS.
+   const ratio=Math.min(Math.max(2.5,window.devicePixelRatio||1),3,Math.sqrt(12000000/(cssWidth*cssHeight)),8192/cssWidth,8192/cssHeight);
+   const vp=pg.getViewport({scale}),nextCanvas=document.createElement("canvas");
+   nextCanvas.setAttribute("data-hskk-canvas","");nextCanvas.setAttribute("aria-label",canvas.getAttribute("aria-label")||"Nội dung đề thi");
+   nextCanvas.width=Math.ceil(cssWidth*ratio);nextCanvas.height=Math.ceil(cssHeight*ratio);nextCanvas.style.width=cssWidth+"px";nextCanvas.style.height=cssHeight+"px";
+   const ctx=nextCanvas.getContext("2d",{alpha:false});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+   job=pg.render({canvasContext:ctx,viewport:vp,transform:[ratio,0,0,ratio,-x*scale*ratio,-y*scale*ratio],background:"rgb(255,255,255)"});
+   await job.promise;if(dead||token!==serial)return;
+   canvas.replaceWith(nextCanvas);canvas=nextCanvas;status.hidden=true;retry.hidden=true;num.textContent=number+" / "+doc.numPages;ready=true;onReady(true);
+  }catch(e){if(!dead&&token===serial&&e?.name!=="RenderingCancelledException"){if(!ready)canvas.hidden=true;status.hidden=false;status.textContent="Không thể hiển thị trang. Thử tải lại.";retry.hidden=false;if(!ready)onReady(false);}}
+  finally{if(token===serial){busy=false;buttons();if(pending)schedule();}}
  }
  async function load(){
-  const token=++serial;if(controller)controller.abort();if(job)try{job.cancel();}catch(e){}if(task)try{await task.destroy();}catch(e){}if(dead||token!==serial)return;doc=null;busy=false;page=1;canvas.hidden=true;status.hidden=false;status.textContent="Đang tải nội dung…";retry.hidden=true;onReady(false);buttons();controller=new AbortController();
+  const token=++serial;if(controller)controller.abort();if(job)try{job.cancel();}catch(e){}if(task)try{await task.destroy();}catch(e){}if(dead||token!==serial)return;
+  doc=null;busy=false;pending=false;ready=false;page=1;canvas.hidden=true;status.hidden=false;status.textContent="Đang tải nội dung…";retry.hidden=true;onReady(false);buttons();controller=new AbortController();
   try{const response=await fetch("/api/hskk-paper/"+code+"?kind="+kind,{cache:"no-store",signal:controller.signal});if(!response.ok||!(response.headers.get("content-type")||"").includes("application/pdf"))throw Error("source");const data=new Uint8Array(await response.arrayBuffer());if(dead||token!==serial)return;const m=await getPdfEngine();if(dead||token!==serial)return;task=m.getDocument({data,isEvalSupported:false,disableFontFace:false});const loaded=await task.promise;if(dead||token!==serial){await loaded.destroy();return;}if(loaded.numPages<1||loaded.numPages>60)throw Error("pages");doc=loaded;await paint();}
   catch(e){if(!dead&&token===serial){status.hidden=false;status.textContent="Chưa tải được nội dung đề. Vui lòng thử lại.";retry.hidden=false;onReady(false);}}
  }
- prev.onclick=()=>{if(!busy&&doc&&page>1){page--;void paint();}};next.onclick=()=>{if(!busy&&doc&&page<doc.numPages){page++;void paint();}};retry.onclick=()=>void load();
- if(typeof ResizeObserver!=="undefined"){let w=wrap.clientWidth;observer=new ResizeObserver(()=>{const nw=wrap.clientWidth;if(Math.abs(nw-w)>8&&!busy&&doc){w=nw;void paint();}});observer.observe(wrap);}
- void load();
- return ()=>{dead=true;serial++;controller?.abort();observer?.disconnect();try{job?.cancel();}catch(e){}if(task)Promise.resolve(task.destroy()).catch(()=>{});};
+ function changePage(n){if(!busy&&doc&&n>=1&&n<=doc.numPages){page=n;wrap.scrollTop=0;wrap.scrollLeft=0;schedule();}}
+ prev.onclick=()=>changePage(page-1);next.onclick=()=>changePage(page+1);retry.onclick=()=>void load();
+ plus.onclick=()=>{zoom=Math.min(2.5,zoom+.25);buttons();schedule();};minus.onclick=()=>{zoom=Math.max(.75,zoom-.25);buttons();schedule();};fit.onclick=()=>{zoom=1;wrap.scrollLeft=0;buttons();schedule();};
+ if(original)original.onclick=()=>{whole=!whole;wrap.scrollTop=0;wrap.scrollLeft=0;buttons();schedule();};
+ expand.onclick=()=>void toggleFull();
+ document.addEventListener("fullscreenchange",()=>{if(!dead){buttons();schedule();}},{signal});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("hskk-paper-expanded"))setExpanded(false);},{signal});
+ if(typeof ResizeObserver!=="undefined"){let w=wrap.clientWidth;observer=new ResizeObserver(()=>{const nw=wrap.clientWidth;if(Math.abs(nw-w)>5){w=nw;schedule();}});observer.observe(wrap);}
+ buttons();void load();
+ return ()=>{dead=true;serial++;controller?.abort();observer?.disconnect();listeners.abort();cancelAnimationFrame(frame);if(root.classList.contains("hskk-paper-expanded"))setExpanded(false);if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});try{job?.cancel();}catch(e){}if(task)Promise.resolve(task.destroy()).catch(()=>{});};
 }
 let dispose=null;
 function mount(){

@@ -29,3 +29,23 @@
 .app-shell .hskk-workspace [hidden]{display:none!important}
 @media(max-width:850px){.app-shell .hskk-room-grid,.app-shell .hskk-room-intro{grid-template-columns:minmax(0,1fr)}.app-shell .hskk-paper-content{max-height:65vh}}
 @media(max-width:480px){.app-shell .hskk-kind-tabs a{padding:12px}.app-shell .hskk-kind-tabs b{font-size:18px}.app-shell .hskk-exam-levels .btn{font-size:12px;white-space:normal}.app-shell .hskk-record-actions .btn{flex:1;min-width:110px}.app-shell .hskk-room-panel h2{font-size:18px}.app-shell .hskk-paper-content{padding:6px;min-height:180px}.app-shell .hskk-part-list>div{padding:9px;gap:6px}}
+
+/* HSKK reading only: full-resolution canvas, content fit, accessible zoom, native/fallback fullscreen. */
+.app-shell .hskk-room-grid{grid-template-columns:minmax(0,2.15fr) minmax(270px,1fr)}
+.app-shell .hskk-paper-panel{min-width:0;max-width:100%;overflow:hidden}
+.app-shell .hskk-viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.app-shell .hskk-zoom-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.app-shell .hskk-zoom-controls .btn,.app-shell .hskk-full-button{min-height:36px;white-space:nowrap;padding:6px 10px;font-size:13px}
+.app-shell .hskk-zoom-controls [data-hskk-zoom-in],.app-shell .hskk-zoom-controls [data-hskk-zoom-out]{min-width:36px;font-size:19px;font-weight:700}
+.app-shell .hskk-zoom-controls [data-hskk-zoom-label]{font-size:13px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums;color:inherit}
+.app-shell .hskk-paper-content{display:block;overflow:auto;max-height:80vh;overscroll-behavior:contain;scrollbar-gutter:stable;padding:10px;background:#f2f2f2;touch-action:pan-x pan-y}
+.app-shell .hskk-paper-content canvas{display:block;max-width:none!important;max-height:none!important;margin-inline:auto;background:#fff;image-rendering:auto;flex:none;box-shadow:0 1px 5px #0002}
+.app-shell .hskk-paper-content canvas[hidden]{display:none!important}
+.app-shell .hskk-paper-content:focus-visible{outline:2px solid #b82c21;outline-offset:2px}
+.app-shell .hskk-paper-retry:has([hidden]){display:none}
+.app-shell .hskk-paper-panel:fullscreen,.app-shell .hskk-paper-expanded{display:flex!important;flex-direction:column;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:clamp(8px,1.8vw,24px)!important;box-sizing:border-box;border-radius:0!important;overflow:hidden!important;z-index:2147483000;background:#fff;color:#181818}
+.app-shell .hskk-paper-panel:fullscreen .hskk-paper-content,.app-shell .hskk-paper-expanded .hskk-paper-content{flex:1;min-height:0;max-height:none;height:auto;overscroll-behavior:contain}
+.app-shell .hskk-paper-panel:fullscreen .hskk-viewer-head,.app-shell .hskk-paper-expanded .hskk-viewer-head{flex:none;margin-bottom:8px}
+.app-shell .hskk-paper-panel:fullscreen .hskk-viewer-toolbar,.app-shell .hskk-paper-expanded .hskk-viewer-toolbar{flex:none}
+@media(max-width:850px){.app-shell .hskk-room-grid{grid-template-columns:minmax(0,1fr)}.app-shell .hskk-paper-content{max-height:72vh}}
+@media(max-width:480px){.app-shell .hskk-paper-panel{padding:12px;}.app-shell .hskk-viewer-head{gap:6px}.app-shell .hskk-viewer-head h2{font-size:16px}.app-shell .hskk-viewer-toolbar{gap:6px}.app-shell .hskk-zoom-controls{gap:4px}.app-shell .hskk-zoom-controls .btn,.app-shell .hskk-full-button{min-height:38px;font-size:12px;padding:5px 8px}.app-shell .hskk-paper-content{padding:5px}}

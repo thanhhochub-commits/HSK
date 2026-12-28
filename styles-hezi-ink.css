@@ -1229,3 +1229,27 @@ html[data-theme=night]{
  :is(#_,html) main .ls-room .btn.ls-step{font-size:13.5px}
 }
 .word-mean{display:block}.word-mean::first-letter{text-transform:uppercase}
+
+#hpTrText::placeholder{font:400 16px/1.6 var(--kc-body)!important;letter-spacing:normal}
+.hp-tr .grammar-result{margin-top:14px;padding:16px;border-left:3px solid var(--kc-lacquer);background:var(--kc-paper)}
+.hp-tr .grammar-result p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+.hskk-room .oral-listen,.hskk-room .oral-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.hskk-room .oral-listen{margin-bottom:20px}
+.hskk-room .oral-listen audio{max-width:100%}
+.hskk-room .oral-listen strong,.hskk-room .oral-line strong{color:var(--kc-lacquer)}
+.hskk-room .oral-main,.hskk-room .hskk-room-controls{min-width:0}
+.hskk-room .oral-main progress{width:100%;height:9px;accent-color:var(--kc-lacquer);margin:16px 0}
+.hskk-room .oral-main>h2{margin-bottom:18px}
+.hskk-room .oral-numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.hskk-room .oral-numbers span{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1px solid var(--kc-clay)}
+.hskk-room .oral-numbers .current{background:var(--kc-ink);color:var(--kc-paper)}
+.hskk-room .oral-list section{margin-top:14px}
+@media(min-width:1001px){
+ #app main .hskk-room .hskk-room-grid{grid-template-columns:minmax(0,1fr) clamp(290px,22vw,370px);gap:24px}
+}
+@media(max-width:1000px){
+ #app main .hskk-room .hskk-room-grid{grid-template-columns:minmax(0,1fr)}
+ .hskk-room .oral-list{order:2}
+ .hskk-room .oral-numbers{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
+ #app main .hskk-room .oral-main{padding:12px}
+}

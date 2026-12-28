@@ -57,17 +57,39 @@ function split(zh){
  return out;
 }
 const wordRow=w=>'<li><button type="button" class="hp-say" data-hp="say" data-t="'+esc(w.h)+'" aria-label="Nghe '+esc(w.h)+'">'+ic("audio")+'</button><b lang="zh-CN">'+esc(w.h)+'</b><i>'+esc(w.p)+'</i><span>'+esc(w.v)+'</span><em>'+A.levelLabel(w.level)+'</em></li>';
+let review=null;
+const chinese=()=> (T.to==="zh"?T.out:T.text).trim();
+acts.trGrammar=async()=>{
+ const text=chinese();
+ if(!HAN.test(text)||review?.pending)return;
+ const job=review={text,pending:true,result:"Đang kiểm tra…"};
+ sidePaint();
+ try{
+  const response=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,to:"vi",mode:"grammar"}),signal:AbortSignal.timeout(40000)});
+  const data=await response.json();
+  if(!response.ok||!data.text)throw Error(data.error);
+  job.result=data.text;
+ }catch(error){
+  job.result=error.message==="quota"?"Đã hết lượt kiểm tra hôm nay.":"Chưa kiểm tra được. Vui lòng thử lại.";
+ }
+ job.pending=false;
+ if(review===job)sidePaint();
+};
 function trSide(){
+ if(review?.text!==chinese())review=null;
+ const check=HAN.test(chinese())?btn("Kiểm tra ngữ pháp","trGrammar",review?.pending?"disabled":"","secondary sm"):"";
+
  const zh=T.to==="zh"?T.out:T.text,rows=T.out?split(zh):[],hits=T.out?[]:dict(T.text);
  return '<div class="hp-tr-out" aria-live="polite">'+(T.busy?'<p class="hp-dim">Đang dịch…</p>':T.err?'<p class="hp-err">'+T.err+'</p>':T.out?'<p class="hp-tr-text" '+(T.to==="zh"?'lang="zh-CN"':"")+'>'+esc(T.out)+'</p>':'<p class="hp-dim">Bản dịch hiện ở đây.</p>')+'</div>'
   +(T.out&&T.py?'<p class="hp-tr-py">'+esc(T.py)+'</p>':"")
-  +'<div class="hp-tools">'+(T.out?btn(ic("audio")+" Nghe tiếng Trung","say",'data-t="'+esc(zh)+'"',"secondary sm")+btn("Sao chép","trCopy","","secondary sm")+btn(ic("pen")+" Tập viết","trWrite","","secondary sm"):"")+'</div>'
+  +'<div class="hp-tools">'+check+(T.out?btn(ic("audio")+" Nghe tiếng Trung","say",'data-t="'+esc(zh)+'"',"secondary sm")+btn("Sao chép","trCopy","","secondary sm")+btn(ic("pen")+" Tập viết","trWrite","","secondary sm"):"")+'</div>'
+  +(review?'<section class="grammar-result" role="status"><h3>Ngữ pháp tiếng Trung</h3><p>'+esc(review.result)+'</p></section>':"")
   +(rows.length||hits.length?'<h3>'+(rows.length?"Từ trong câu":"Có trong kho từ HSK")+'</h3><ul class="hp-words">'+(rows.length?rows:hits).map(wordRow).join("")+'</ul>':"");
 }
 pages.translate=()=>{
  const name={vi:"Tiếng Việt",zh:"Tiếng Trung"},from=T.to==="zh"?"vi":"zh";
  return '<section class="panel hp-tr"><div class="hp-tr-bar"><b>'+name[from]+'</b>'+btn(ic("refresh")+'<span>Đổi chiều</span>',"trSwap",'aria-label="Đổi chiều dịch"',"secondary sm")+'<b>'+name[T.to]+'</b></div>'
-  +'<div class="hp-tr-cols"><div class="hp-tr-in"><textarea id="hpTrText" class="field" maxlength="500" aria-label="Nhập '+low(name[from])+'" placeholder="Nhập '+low(name[from])+' cần dịch…" '+(from==="zh"?'lang="zh-CN"':"")+'>'+esc(T.text)+'</textarea><div class="hp-tools"><span class="hp-dim" id="hpTrN">'+T.text.length+'/500</span>'+btn("Xóa","trClear","","secondary sm")+btn("Dịch","trGo",'id="hpTrGo" '+(T.busy?"disabled":""))+'</div></div><div class="hp-tr-side" id="hpTrSide">'+trSide()+'</div></div></section>'
+  +'<div class="hp-tr-cols"><div class="hp-tr-in"><textarea id="hpTrText" class="field" maxlength="500" aria-label="Nhập '+low(name[from])+'" placeholder="Nhập '+low(name[from])+' cần dịch..." '+(from==="zh"?'lang="zh-CN"':"")+'>'+esc(T.text)+'</textarea><div class="hp-tools"><span class="hp-dim" id="hpTrN">'+T.text.length+'/500</span>'+btn("Xóa","trClear","","secondary sm")+btn("Dịch","trGo",'id="hpTrGo" '+(T.busy?"disabled":""))+'</div></div><div class="hp-tr-side" id="hpTrSide">'+trSide()+'</div></div></section>'
   +(S().tr.length?'<section class="panel hp-hist"><div class="hp-line"><h2>Đã dịch gần đây</h2>'+btn("Xóa lịch sử","trWipe","","secondary sm")+'</div><ul>'+S().tr.map((x,i)=>'<li><button type="button" data-hp="trOpen" data-i="'+i+'"><span>'+esc(x.s)+'</span><b>'+esc(x.o)+'</b></button></li>').join("")+'</ul></section>':"")
   +'<p class="small-note">Bản dịch do AI tạo, có thể sai. Hãy kiểm tra lại khi dùng cho việc quan trọng.</p>';
 };
@@ -76,23 +98,24 @@ const sidePaint=()=>{const el=$("#hpTrSide"),b=$("#hpTrGo");if(el)el.innerHTML=t
 acts.trGo=async()=>{
  const text=T.text.trim();if(!text||T.busy)return;
  const want=HAN.test(text)?"vi":"zh";if(want!==T.to&&(want==="vi"||T.to==="vi")){T.to=want;HP.paint();}
- T.busy=true;T.err="";T.out="";T.py="";sidePaint();
+ const request=T.request={};T.busy=true;T.err="";T.out="";T.py="";sidePaint();
  try{
   const r=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,to:T.to}),signal:AbortSignal.timeout(40000)}),x=await r.json().catch(()=>({}));
   if(!r.ok||!x.text)throw Error(x.error||"busy");
+  if(request!==T.request)return;
   T.out=x.text;const l=S().tr.filter(y=>y.s!==text);l.unshift({s:text,o:x.text,to:T.to});S().tr=l.slice(0,12);A.save();
- }catch(e){T.err=e.message==="quota"?"Lượt dịch miễn phí hôm nay đã hết, có lại lúc 07:00 sáng. Bạn vẫn tra được từ trong kho HSK.":"Chưa dịch được. Kiểm tra mạng rồi bấm Dịch lại.";}
+ }catch(e){if(request!==T.request)return;T.err=e.message==="quota"?"Lượt dịch miễn phí hôm nay đã hết, có lại lúc 07:00 sáng. Bạn vẫn tra được từ trong kho HSK.":"Chưa dịch được. Kiểm tra mạng rồi bấm Dịch lại.";}
  T.busy=false;if(T.out&&A.urlPage()==="translate")HP.paint();else sidePaint();void addPinyin();
 };
-acts.trSwap=()=>{const t=T.out;T.to=T.to==="zh"?"vi":"zh";if(t){T.text=t.slice(0,500);T.out="";T.py="";}T.err="";HP.paint();$("#hpTrText")?.focus();};
-acts.trClear=()=>{T.text=T.out=T.py=T.err="";HP.paint();$("#hpTrText")?.focus();};
+acts.trSwap=()=>{T.request=null;T.busy=false;const t=T.out;T.to=T.to==="zh"?"vi":"zh";if(t){T.text=t.slice(0,500);T.out="";T.py="";}T.err="";HP.paint();$("#hpTrText")?.focus();};
+acts.trClear=()=>{T.request=null;T.busy=false;T.text=T.out=T.py=T.err="";HP.paint();$("#hpTrText")?.focus();};
 acts.trCopy=el=>navigator.clipboard?.writeText(T.out).then(()=>{el.textContent="Đã sao chép";}).catch(()=>{});
 acts.trWipe=()=>{S().tr=[];A.save();HP.paint();};
-acts.trOpen=el=>{const x=S().tr[+el.dataset.i];if(!x)return;Object.assign(T,{text:x.s,out:x.o,to:x.to,err:"",py:""});HP.paint();void addPinyin();window.scrollTo({top:0,behavior:"smooth"});};
+acts.trOpen=el=>{T.request=null;T.busy=false;const x=S().tr[+el.dataset.i];if(!x)return;Object.assign(T,{text:x.s,out:x.o,to:x.to,err:"",py:""});HP.paint();void addPinyin();window.scrollTo({top:0,behavior:"smooth"});};
 acts.trWrite=()=>{const c=(T.to==="zh"?T.out:T.text).match(/\p{Script=Han}/gu);if(c)A.go("strokes?c="+encodeURIComponent([...new Set(c)].slice(0,12).join("")));};
 acts.say=el=>A.say(el.dataset.t);
 document.addEventListener("input",e=>{
- if(e.target.id==="hpTrText"){T.text=e.target.value;if(T.out||T.err){T.out=T.py=T.err="";}const n=$("#hpTrN");if(n)n.textContent=T.text.length+"/500";sidePaint();}
+ if(e.target.id==="hpTrText"){T.request=null;T.busy=false;T.text=e.target.value;if(T.out||T.err){T.out=T.py=T.err="";}const n=$("#hpTrN");if(n)n.textContent=T.text.length+"/500";sidePaint();}
 });
 document.addEventListener("keydown",e=>{
  if(e.target.id==="hpTrText"&&e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();void acts.trGo();}

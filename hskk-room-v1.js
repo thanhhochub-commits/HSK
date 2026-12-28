@@ -30,7 +30,20 @@ function paperViewer(kind,title){
 }
 function renderRoom(p){
  const c=configs[p.level];
- return '<div class="hskk-workspace hskk-room" data-hskk-paper="'+p.code+'"><div class="hskk-room-top"><a class="btn secondary" href="'+href(p.level)+'">← Về kho đề</a><div class="hskk-clock" aria-label="Thời gian luyện tập" data-hskk-clock>'+String(c.minutes).padStart(2,"0")+':00</div></div><section class="panel exam-intro exam-library-intro hskk-room-intro"><div><span class="exam-kicker">HSKK · '+c.name+'</span><h2>'+label(p)+' · '+(params().get("mode")==="full"?"Thi":"Thử")+'</h2><p>'+(params().get("mode")==="full"?total(c)+' câu trong '+c.minutes+' phút. Bấm Bắt đầu làm bài, bài nghe tự chạy và micro thu liền mạch.':'Không tính giờ. Bấm số câu để nghe đúng câu đó, nhận điểm và lời sửa cho từng câu.')+'</p></div><div class="hskk-part-list">'+c.parts.map((x,i)=>'<div><span>0'+(i+1)+'</span><b>'+x[0]+'</b><small>'+x[1]+' câu</small></div>').join("")+'</div></section><div class="hskk-room-grid">'+paperViewer("question","Nội dung đề thi")+'<div class="hskk-room-controls"><section class="panel hskk-room-panel"><h2>Nghe đề</h2><audio controls controlslist="nodownload noremoteplayback" disableRemotePlayback preload="metadata" data-hskk-audio aria-label="Audio đề thi" src="/api/hskk-audio/'+p.code+'"></audio><p data-hskk-audio-status role="status">Đang tải bài nghe…</p><button type="button" class="btn secondary sm" data-hskk-retry>Tải lại bài nghe</button></section><div data-hskk-questions></div><section class="panel hskk-room-panel" data-hskk-full hidden><h2>Bài nói của bạn</h2><p>Đeo tai nghe và cho phép dùng micro để thu âm.</p><div class="hskk-record-actions"><button type="button" class="btn" data-hskk-start disabled>Bắt đầu làm bài</button><button type="button" class="btn secondary" data-hskk-stop disabled>Dừng thu âm</button></div><p data-hskk-status role="status">Chưa thu âm</p><div data-hskk-playback hidden><audio controls data-hskk-recorded aria-label="Nghe lại bài nói"></audio><a class="btn secondary" data-hskk-download>Tải bài nói của tôi</a></div><button type="button" class="btn" data-hskk-finish disabled>Hoàn thành bài luyện</button><p data-hskk-result role="status"></p></section></div></div><div data-hskk-review hidden>'+(p.hasAnswer?paperViewer("answer","So với đáp án"):'<section class="panel hskk-room-panel"><h2>So với đáp án</h2><p>Chưa có đáp án riêng cho đề này.</p></section>')+'<p>Điểm từng câu dựa trên nội dung bạn nói, chưa tính phát âm và thanh điệu.</p><div data-hskk-ai></div></div></div>';
+ const full=params().get("mode")==="full";
+ let number=0;
+ const groups=c.parts.map(([name,count])=>{
+  const items=Array.from({length:count},()=>'<span data-number="'+(++number)+'">'+number+'</span>');
+  return '<section><strong>'+name+'</strong><div class="oral-numbers">'+items.join("")+'</div></section>';
+ }).join("");
+ return '<div class="hskk-workspace hskk-room" data-hskk-paper="'+p.code+'">'
+  +'<div class="hskk-room-top"><a class="btn secondary sm" href="'+href(p.level)+'">← Về kho đề</a><strong>'+label(p)+' · '+(full?"Thi":"Thử")+'</strong></div>'
+  +'<section class="panel oral-listen"><div><strong>Bài nghe · 听力</strong><p>'+(full?"Bài nghe và thu âm cùng bắt đầu khi bạn làm bài.":"Chọn câu để nghe và luyện nói, không tính giờ.")+'</p></div><audio controls controlslist="nodownload noremoteplayback" disableRemotePlayback preload="metadata" data-hskk-audio aria-label="Audio đề thi" src="/api/hskk-audio/'+p.code+'"></audio><p data-hskk-audio-status role="status">Đang tải bài nghe…</p><button type="button" class="btn secondary sm" data-hskk-retry>Tải lại bài nghe</button></section>'
+  +'<div class="hskk-room-grid"><section class="panel oral-main"><div class="oral-line"><strong data-oral-label>HSKK · '+c.name+' · '+total(c)+' câu</strong><div class="hskk-clock" data-hskk-clock>'+String(c.minutes).padStart(2,"0")+':00</div></div>'
+  +'<progress data-oral-progress value="0" max="'+total(c)+'" aria-label="Vị trí bài nghe"></progress><h2 data-oral-title>'+c.parts[0][0]+'</h2>'
+  +paperViewer("question",label(p))+'</section><div class="hskk-room-controls">'
+  +(full?'<section class="panel oral-list"><h2>Danh sách câu hỏi</h2>'+groups+'</section>':"")
+  +'<div data-hskk-questions></div><section class="panel hskk-room-panel" data-hskk-full hidden><h2>Bài nói của bạn</h2><p>Đeo tai nghe và cho phép dùng micro để thu âm.</p><div class="hskk-record-actions"><button type="button" class="btn" data-hskk-start disabled>Bắt đầu làm bài</button><button type="button" class="btn secondary" data-hskk-stop disabled>Dừng thu âm</button></div><p data-hskk-status role="status">Chưa thu âm</p><div data-hskk-playback hidden><audio controls data-hskk-recorded aria-label="Nghe lại bài nói"></audio><a class="btn secondary" data-hskk-download>Tải bài nói của tôi</a></div><button type="button" class="btn" data-hskk-finish disabled>Hoàn thành bài luyện</button><p data-hskk-result role="status"></p></section></div></div><div data-hskk-review hidden>'+(p.hasAnswer?paperViewer("answer","So với đáp án"):'<section class="panel hskk-room-panel"><h2>So với đáp án</h2><p>Chưa có đáp án riêng cho đề này.</p></section>')+'<p>Điểm từng câu dựa trên nội dung bạn nói, chưa tính phát âm và thanh điệu.</p><div data-hskk-ai></div></div></div>';
 }
 function renderPreview(p){
  const c=configs[p.level];
@@ -111,10 +124,22 @@ function mount(){
  // Play one question and stop where the learner should speak. Playing on from there follows the whole recording.
  function playFrom(n){stopAt=cue.e[n-1];audio.currentTime=cue.q[n-1];audio.play().then(()=>{if(alive&&!audio.paused)q("[data-hskk-audio-status]").textContent="Đang phát câu "+n+".";}).catch(e=>{if(alive&&e.name!=="AbortError")q("[data-hskk-audio-status]").textContent="Chưa phát được câu "+n+". Hãy bấm nút phát.";});}
  audio.addEventListener("timeupdate",()=>{
-  if(!cue||mode!=="questions"||audio.paused||audio.seeking)return;const t=audio.currentTime;const n=cue.q.filter(at=>at<=t+.05).length;
+  if(!alive||!cue||audio.seeking)return;
+ const index=cue.q.filter(at=>at<=audio.currentTime+.05).length;
+ const progress=q("[data-oral-progress]");
+ if(progress.value!==index){
+  progress.value=index;
+  let limit=0;
+  const part=configs[paper.level].parts.find(x=>index<=(limit+=x[1]));
+  if(part)q("[data-oral-title]").textContent=part[0];
+  q("[data-oral-label]").textContent="HSKK · Câu "+Math.max(1,index)+"/"+progress.max;
+  root.querySelectorAll("[data-number]").forEach(el=>el.classList.toggle("current",+el.dataset.number===index));
+ }
+ if(mode!=="questions"||audio.paused)return;const t=audio.currentTime;const n=index;
   if(n)practice?.select(n);
   if(stopAt&&t>=stopAt){const near=t<stopAt+1;stopAt=0;if(near){audio.pause();q("[data-hskk-audio-status]").textContent="Đã phát xong câu "+n+". Bấm thu âm để trả lời.";}}
  });
+ if(mode==="full")q(".oral-listen").append(start);
  host.hidden=mode!=="questions";full.hidden=mode!=="full";clock.hidden=mode!=="full";audio.controls=mode!=="full";
  const paperDispose=mountViewer(q('[data-hskk-viewer="question"]'),paper.code,"question",ok=>{paperReady=ok;syncStart();});
  function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}

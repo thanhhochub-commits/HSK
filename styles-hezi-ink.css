@@ -490,6 +490,161 @@ html[data-theme=night]{
  :is(#_,html) .vs-scene .hp-kites .k1{right:4%}
 }
 @media(prefers-reduced-motion:reduce){.lt-in{transition:none}.lt-card.is-won .lt-in,.dn-cord i{animation:none}}
+/* Dressed pictures: hz-av.webp fills the circle, hz-khung.webp hangs around it */
+:is(#_,html) .hz-face{--s:40px;position:relative;display:inline-block;flex:none;width:var(--s);height:var(--s);font-style:normal;isolation:isolate}
+:is(#_,html) .hz-face>.fp{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:#b82c21 0 0/600% 200%;color:#fffaf0;font:700 calc(var(--s)*.36)/1 var(--kc-body)}
+:is(#_,html) .hz-face>.fr{position:absolute;inset:-26.9%;background:url(hz-khung.webp) 0 0/500% 200%;pointer-events:none}
+:is(#_,html) .hz-face.md{--s:42px}
+:is(#_,html) .hz-face.lg{--s:72px}
+:is(#_,html) .hz-face.xl{--s:104px}
+:is(#_,html) .ch-slot{display:inline-block;line-height:0;font-style:normal}
+:is(#_,html) main .hp-rank li{grid-template-columns:44px auto minmax(0,1fr) auto}
+:is(#_,html) .app-shell .topbar .profile-avatar.has-face{background:none;box-shadow:none;overflow:visible}
+:is(#_,html) .has-face>.hz-face{--s:30px}
+:is(#_,html) #hpDuel .hp-side.me{grid-template-columns:auto auto 1fr}
+:is(#_,html) #hpDuel .hp-side.op{grid-template-columns:1fr auto auto}
+:is(#_,html) #hpDuel .hp-side .ch-slot{grid-row:1/3;grid-column:1;padding:8px}
+:is(#_,html) #hpDuel .hp-side.op .ch-slot{grid-column:3}
+:is(#_,html) #hpDuel .hp-side.me b{grid-column:2}
+:is(#_,html) #hpDuel .hp-side.me :is(span,strong){grid-column:3}
+:is(#_,html) #hpDuel .hp-side.op :is(span,strong){grid-column:1}
+:is(#_,html) #hpDuel .hp-side :is(span){grid-row:1}
+:is(#_,html) #hpDuel .hp-side strong{grid-row:2}
+/* Chat room */
+:is(#_,html) .co0{color:#1b1f22}
+:is(#_,html) .co1{color:#b82c21}
+:is(#_,html) .co2{color:#39695a}
+:is(#_,html) .co3{color:#2c5273}
+:is(#_,html) .co4{color:#6b3f74}
+:is(#_,html) .co5{color:#7d5228}
+:is(#_,html) .ch-room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+:is(#_,html) main .panel.ch-main{position:relative;display:flex;flex-direction:column;height:calc(100dvh - 116px);min-height:480px;padding:0;overflow:hidden}
+:is(#_,html) .ch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px 10px}
+:is(#_,html) .ch-head h1{margin:0;font:700 26px/1.2 var(--kc-display)}
+:is(#_,html) .ch-head p{margin:2px 0 0;font-size:14px;color:#6a6255}
+:is(#_,html) .ch-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:18px 24px 10px!important;list-style:none;display:flex;flex-direction:column;gap:16px;mask:linear-gradient(#0000,#000 18px)}
+:is(#_,html) .ch-list>:first-child{margin-top:auto}
+:is(#_,html) .ch-none{text-align:center;align-self:center;margin:auto;color:#6a6255}
+:is(#_,html) .ch-msg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;max-width:min(78%,760px)}
+:is(#_,html) .ch-msg.is-more{margin-top:-9px}
+:is(#_,html) .ch-msg.is-me{align-self:end;grid-template-columns:minmax(0,1fr) 48px}
+:is(#_,html) .ch-msg.is-me>:first-child{grid-column:2;grid-row:1}
+:is(#_,html) .ch-msg.is-me>div{grid-column:1;grid-row:1;justify-items:end}
+:is(#_,html) .ch-msg>div{display:grid;gap:5px;min-width:0;justify-items:start}
+:is(#_,html) .ch-who{padding:3px;border:0;background:none;cursor:pointer;line-height:0;border-radius:50%}
+:is(#_,html) .ch-by{display:flex;flex-wrap:wrap;gap:2px 9px;align-items:baseline;font-size:15px;line-height:1.4}
+:is(#_,html) .is-me .ch-by{justify-content:flex-end}
+:is(#_,html) .ch-by small,:is(#_,html) .ch-by time{font-size:12.5px;color:#6a6255}
+:is(#_,html) .ch-line{display:flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+:is(#_,html) .is-me .ch-line{flex-direction:row-reverse}
+:is(#_,html) .ch-bub{position:relative;min-width:0;padding:10px 16px;border-radius:5px 18px 18px;background:#fffdf6;color:#1b1f22;font-size:16px;line-height:1.55;box-shadow:0 1px 5px #6b5a3a2b}
+:is(#_,html) .is-me .ch-bub{border-radius:18px 5px 18px 18px}
+:is(#_,html) main .ch-bub :is(p,[lang]){color:inherit}
+:is(#_,html) main .ch-bub p{margin:0;overflow-wrap:anywhere}
+:is(#_,html) .ch-bub.b5:has(>i){padding-right:64px}
+:is(#_,html) .ch-bub [lang]{font-size:1.1em}
+:is(#_,html) .ch-bub>i{position:absolute;right:-13px;top:-15px;width:54px;height:54px;background:url(hz-goc.webp) 0 0/600% 100%;pointer-events:none}
+:is(#_,html) .ch-bub:has(>i){padding-right:46px;min-height:46px}
+:is(#_,html) .ch-bub.b1{background:#20262a;color:#f7f1e2}
+:is(#_,html) .ch-bub.b2{background:#b82c21;color:#fffaf0}
+:is(#_,html) .ch-bub.b3{background:#e2ebe0}
+:is(#_,html) .ch-bub.b4{background:#f9e5dd}
+:is(#_,html) .ch-bub.b5{background:#d9e7ea}
+:is(#_,html) .ch-bub.b5>i{top:auto;bottom:0;right:0;border-radius:0 0 18px}
+:is(#_,html) .ch-bub.b6{background:#2a2029;color:#fbeedd}
+:is(#_,html) .ch-bub.b7{background:#e6efe9}
+:is(#_,html) .ch-bub.b8{background:#f3ead8}
+:is(#_,html)[data-theme=night] .ch-bub.b0{background:#323d42}
+:is(#_,html)[data-theme=night] .ch-bub.b1{background:#0d1113}
+:is(#_,html)[data-theme=night] .ch-bub:is(.b3,.b4,.b5,.b7,.b8){color:#1b1f22}
+:is(#_,html)[data-theme=night] .ch-bub.b3{background:#c9d8c8}
+:is(#_,html)[data-theme=night] .ch-bub.b4{background:#ecd0c5}
+:is(#_,html)[data-theme=night] .ch-bub.b5{background:#c0d3d8}
+:is(#_,html)[data-theme=night] .ch-bub.b6{background:#3b2a35}
+:is(#_,html)[data-theme=night] .ch-bub.b7{background:#cfded6}
+:is(#_,html)[data-theme=night] .ch-bub.b8{background:#e3d7bf}
+:is(#_,html) .ch-dots{display:flex;gap:3px;align-items:center;justify-content:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;opacity:.45}
+:is(#_,html) .ch-dots i{width:4px;height:4px;border-radius:50%;background:#1b1f22}
+:is(#_,html) :is(.ch-line:hover .ch-dots,.ch-dots:focus-visible,.ch-dots[aria-expanded=true]){opacity:1}
+:is(#_,html) .ch-do{display:flex;flex-wrap:wrap;gap:8px}
+:is(#_,html) .ch-new{position:absolute;left:50%;translate:-50% 0;bottom:158px;z-index:2}
+:is(#_,html) .ch-new[hidden]{display:none}
+:is(#_,html) .ch-foot{padding:8px 24px 14px;display:grid;gap:8px}
+:is(#_,html) .ch-err{margin:0;color:#a51d12;font-size:14px}
+:is(#_,html) .ch-err:empty{display:none}
+:is(#_,html) .ch-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+:is(#_,html) .ch-chips button{flex:none;min-height:34px;padding:4px 14px;border:0;border-radius:99px;background:#ebe2cd;color:#1b1f22;font:500 15px/1.3 var(--kc-han,"Noto Serif SC",serif);cursor:pointer}
+:is(#_,html) .ch-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+:is(#_,html) main .ch-form input{padding:0 16px;min-height:48px;font-size:16px}
+:is(#_,html) main .ch-foot .small-note{margin:0;font-size:12.5px}
+:is(#_,html) .ch-side{display:grid;gap:18px;min-width:0}
+:is(#_,html) main .panel.pf-mine{padding:0;overflow:hidden;border-radius:24px}
+:is(#_,html) .pf-card{display:grid;justify-items:center;gap:8px;text-align:center;padding:0 20px 20px;min-width:0}
+:is(#_,html) .pf-paint{width:calc(100% + 40px);height:150px;background:50% 60%/cover;mask:linear-gradient(#000 62%,#0000)}
+:is(#_,html) .pf-card>.hz-face{margin-top:-34px;margin-bottom:24px}
+:is(#_,html) .pf-card h2{margin:0;font:700 22px/1.25 var(--kc-display);overflow-wrap:anywhere}
+:is(#_,html) .pf-title{padding:3px 13px;border-radius:99px;background:#ebe2cd;color:#4a3a22;font-size:13px;font-weight:600;line-height:1.5}
+:is(#_,html) .pf-bio{margin:0;color:#4a4538;font-size:14.5px;overflow-wrap:anywhere}
+:is(#_,html) .pf-card dl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 0;margin:6px 0 0;width:100%}
+:is(#_,html) .pf-card dl>div{grid-column:span 2}
+:is(#_,html) .pf-card dl>:nth-child(4){grid-column:2/span 2}
+:is(#_,html) .pf-card dl div{display:grid;gap:1px}
+:is(#_,html) .pf-card dt{font-size:12.5px;color:#6a6255}
+:is(#_,html) .pf-card dd{margin:0;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+:is(#_,html) .pf-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+:is(#_,html) main .ch-now h2{margin:0 0 10px;font-size:18px}
+:is(#_,html) #chNow{display:grid;gap:4px;max-height:300px;overflow-y:auto}
+:is(#_,html) #chNow button{display:flex;align-items:center;gap:16px;padding:9px 10px;border:0;background:none;text-align:left;font:600 15px/1.3 var(--kc-body);cursor:pointer;border-radius:12px;min-width:0}
+:is(#_,html) #chNow button:hover{background:#ebe2cd80}
+:is(#_,html) #chNow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#_,html) #chNow .hz-face{--s:32px}
+:is(#_,html) .ch-dlg{position:fixed;inset:0;margin:auto!important;height:fit-content;max-height:calc(100dvh - 32px);width:min(400px,calc(100vw - 32px));padding:0;border:0;border-radius:24px;background:var(--hz-paper),#fdf8ec;color:#1b1f22;overflow:hidden auto}
+:is(#_,html) .ch-dlg::backdrop{background:#1b1f2299}
+/* Dressing room */
+:is(#_,html) .pf-room{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
+:is(#_,html) main .pf-room>.panel.pf-mine{position:sticky;top:84px}
+:is(#_,html) .pf-try{display:grid;gap:14px;padding:16px 20px 24px}
+:is(#_,html) .pf-try>span{font-size:13px;color:#6a6255;text-align:center}
+:is(#_,html) .pf-try .ch-msg{max-width:100%;justify-self:end;padding-right:6px}
+:is(#_,html) main .pf-shop{display:grid;gap:14px;min-width:0}
+:is(#_,html) .pf-form{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+:is(#_,html) .pf-form label{display:grid;gap:6px;font-weight:600;font-size:14px;min-width:0}
+:is(#_,html) main .pf-form input{padding:0 14px;min-height:46px;font-size:16px;width:100%}
+:is(#_,html) .pf-saved{margin:0;min-height:21px;font-size:14px;color:#39695a}
+:is(#_,html) .pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+:is(#_,html) .pf-item{display:grid;grid-template-rows:112px auto auto;justify-items:center;gap:4px;padding:10px 8px 14px;border:0;border-radius:18px;background:#f0e8d6;color:#1b1f22;text-align:center;font:inherit;cursor:pointer;transition:background-color .16s}
+:is(#_,html) .pf-item:hover{background:#e9dec6}
+:is(#_,html) .pf-item[aria-pressed=true]{background:#1f2529;color:#fcf8ef}
+:is(#_,html) .pf-item strong{font-size:15px;line-height:1.35}
+:is(#_,html) .pf-item small{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;font-size:12.5px;line-height:1.4;color:#6a6255}
+:is(#_,html) .pf-item[aria-pressed=true] small{color:#d8cfbb}
+:is(#_,html) .pf-item small .icon{width:13px;height:13px}
+:is(#_,html) .pf-art{display:grid;place-items:center;width:100%;min-width:0}
+:is(#_,html) .pf-item.is-shut .pf-art{opacity:.42}
+:is(#_,html) .pf-item .ch-bub{border-radius:5px 18px 18px;font-size:18px}
+:is(#_,html) .pf-thumb{width:100%;height:96px;border-radius:12px;background:50% 60%/cover}
+:is(#_,html) .pf-ink{max-width:100%;padding:8px 14px;border-radius:12px;background:#fffdf6;font:700 19px/1.3 var(--kc-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:1180px){
+ :is(#_,html) .ch-room{grid-template-columns:minmax(0,1fr) 280px}
+ :is(#_,html) .pf-room{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:900px){
+ :is(#_,html) .ch-room,:is(#_,html) .pf-room{grid-template-columns:minmax(0,1fr)}
+ :is(#_,html) .ch-side>.pf-mine{display:none}
+ :is(#_,html) main .panel.ch-main{height:calc(100dvh - 156px);min-height:420px}
+ :is(#_,html) .ch-head{padding:14px 14px 6px}
+ :is(#_,html) .ch-head h1{font-size:21px}
+ :is(#_,html) .ch-list{padding:16px 14px 8px!important}
+ :is(#_,html) .ch-msg{max-width:94%;gap:12px;grid-template-columns:42px minmax(0,1fr)}
+ :is(#_,html) .ch-msg.is-me{grid-template-columns:minmax(0,1fr) 42px}
+ :is(#_,html) .hz-face.md{--s:36px}
+ :is(#_,html) .ch-foot{padding:6px 14px 10px;gap:6px}
+ :is(#_,html) .ch-new{bottom:140px}
+ :is(#_,html) main .pf-room>.panel.pf-mine{position:static}
+ :is(#_,html) .pf-form{grid-template-columns:1fr}
+ :is(#_,html) .pf-grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+ :is(#_,html) .pf-paint{height:130px}
+ :is(#_,html) #hpDuel .hp-side .ch-slot{display:none}
+ :is(#_,html) main .hp-rank li{gap:12px}}
 /* Placement */
 :is(#_,html) main .hp-placement{display:grid;gap:16px;max-width:1080px;margin-inline:auto}
 :is(#_,html) main .hp-placement .pl-intro{

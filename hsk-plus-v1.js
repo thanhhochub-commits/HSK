@@ -16,7 +16,7 @@ const HP=window.HSKPlus={
  $,S,param,shuffle,gloss,btn,link,pages,acts,mounts,titles,
  get A(){return A;},
  init(api){A=api;},
- page(n){const t=titles[n](),html=pages[n]();return A.head(t[0],t[1])+'<div id="hpRoot" class="hp hp-'+n+'">'+html+'</div>';},
+ page(n){const t=titles[n](),html=pages[n]();return (t?A.head(t[0],t[1]):"")+'<div id="hpRoot" class="hp hp-'+n+'">'+html+'</div>';},
  paint(){const r=$("#hpRoot"),n=A.urlPage();if(r&&pages[n]){r.innerHTML=pages[n]();mounts[n]?.();}},
  mounted(n){if(lastPage&&lastPage!==n)HP.left?.(lastPage);lastPage=n;mounts[n]?.();},
  load(src){const got=HP.load[src];return got||(HP.load[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete HP.load[src];s.remove();no(Error("load"));};document.head.appendChild(s);}));},

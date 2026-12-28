@@ -49,6 +49,7 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
   };
   billing.rankRead=period=>rankRPC("hsk_rank_read_v1",{p_period:period});
   billing.rankJoin=(name,join)=>rankRPC("hsk_rank_join_v1",{p_name:name,p_join:join});
+  billing.rankFace=uid=>rankRPC("hsk_rank_face_v1",{p_uid:uid});
   billing.rankAward=async(userId,event)=>{
     const {data}=await db.auth.getSession();
     if(data?.session?.user?.id!==userId)throw Error("Phiên đăng nhập đã thay đổi");

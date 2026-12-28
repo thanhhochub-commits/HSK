@@ -54,7 +54,7 @@ async function rank(db,uid,g){
  const rows=(await db.prepare("SELECT player.id,player.name,rating,w,l,dr,look FROM player LEFT JOIN profile ON uid=substr(player.id,1,24) WHERE player.id LIKE ? AND player.id NOT LIKE ? ORDER BY rating DESC,w DESC LIMIT 50").bind(like,no).all()).results;
  let me=uid?await db.prepare("SELECT id,name,rating,w,l,dr FROM player WHERE id=?").bind(uid).first():null;
  if(me){const n=await db.prepare("SELECT COUNT(*) AS n FROM player WHERE rating>? AND id LIKE ? AND id NOT LIKE ?").bind(me.rating,like,no).first();me={name:me.name,rating:me.rating,w:me.w,l:me.l,dr:me.dr,pos:n.n+1};}
- return {me,rows:rows.map(({id,look,...x})=>({...x,look:look&&JSON.parse(look),me:id===uid}))};
+ return {me,rows:rows.map(({id,look,...x})=>({...x,u:id.slice(0,24),look:look&&JSON.parse(look),me:id===uid}))};
 }
 export async function onRequestPost({request,env}){
  if(!env.DB)return json({error:"off"},503);

@@ -15,7 +15,7 @@ const art=g=>'<div class="vs-scene vs-art vs-'+g+'" aria-hidden="true">'+HP.vs[g
 function page(k){
  if(T.g!==k||!T.phase)return "";
  const v=T.v;
- if(T.phase==="wait")return '<section class="panel hp-wait">'+art(k)+(v.kind==="room"?'<h2>Mã phòng</h2><p class="hp-code">'+v.code+'</p><p>Gửi mã hoặc đường dẫn cho bạn của bạn. Trận bắt đầu khi cả hai đã vào.</p><div class="hp-tools">'+btn("Sao chép đường dẫn","vsCopy")+btn("Hủy phòng","vsQuit","","secondary")+'</div>':'<h2>Đang tìm đối thủ</h2><p>Đã chờ <b id="hpSince">0:00</b>. Hệ thống ưu tiên người cùng cấp HSK với bạn.</p><p id="hpLonely" hidden>Lúc này chưa có ai đang tìm trận. Bạn có thể chờ thêm, mời bạn bè, đấu với máy hoặc chơi một mình.</p><div class="hp-tools">'+btn("Đấu với Hạc Máy","vsBot","","secondary")+btn("Dừng tìm","vsQuit","","secondary")+'</div>')+'</section>';
+ if(T.phase==="wait")return '<section class="panel hp-wait">'+art(k)+(v.kind==="room"?'<h2>Mã phòng</h2><p class="hp-code">'+v.code+'</p><p>Gửi mã hoặc đường dẫn cho bạn của bạn. Trận bắt đầu khi cả hai đã vào.</p><div class="hp-tools">'+btn("Mời bạn bè","hpInvite",'data-url="#games?play='+v.g+'&room='+v.code+'"')+btn("Sao chép đường dẫn","vsCopy","","secondary")+btn("Hủy phòng","vsQuit","","secondary")+'</div>':'<h2>Đang tìm đối thủ</h2><p>Đã chờ <b id="hpSince">0:00</b>. Hệ thống ưu tiên người cùng cấp HSK với bạn.</p><p id="hpLonely" hidden>Lúc này chưa có ai đang tìm trận. Bạn có thể chờ thêm, mời bạn bè, đấu với máy hoặc chơi một mình.</p><div class="hp-tools">'+btn("Đấu với Hạc Máy","vsBot","","secondary")+btn("Dừng tìm","vsQuit","","secondary")+'</div>')+'</section>';
  const side=(i,n)=>'<div class="hp-side '+(n?"op":"me")+'">'+HP.matchFace(v,i)+'<span>'+(n?"Đối thủ":"Bạn")+'</span><strong>'+esc(v.names[i])+'</strong><b data-vs="'+n+'">'+score(i)+'</b><small></small></div>',live=T.phase==="play",tags=tagHtml();
  return '<section class="panel hp-duel vs-'+k+(live?" hp-live":result()>0?" is-win":result()<0?" is-lose":" is-draw")+'" id="hpDuel"><div class="hp-score">'+side(v.me,0)+'<div class="hp-round"><b id="vsRound">'+(live?"Còn":"Kết thúc")+'</b><small id="vsSec"></small></div>'+side(them(),1)+'</div>'
   +'<div class="vs-scene'+(live?"":" vs-art")+'">'+(live?G().scene(tags):G().art())+'</div>'+(live?'<div class="hp-time"><i id="vsTime"></i></div>':"")
@@ -24,7 +24,7 @@ function page(k){
 const result=()=>{const e=T.v.end;return !e||e.win<0?0:e.win===T.v.me?1:-1;};
 function endHtml(){
  const v=T.v,e=v.end,res=result(),log=T.log||[],why={goal:res>0?"Bạn tới đích trước.":"Đối thủ tới đích trước.",score:"Hết giờ, "+(v.goal&&v.p[0]!==v.p[1]?"ai đi xa hơn thì thắng.":"so điểm."),left:res>0?"Đối thủ đã bỏ cuộc.":"Bạn đã bỏ cuộc."}[e.why]||"",rate=e.rate?.[v.me];
- return '<div class="hp-end"><h2>'+(res>0?"Bạn thắng":res<0?"Lần này đối thủ thắng":"Hai bên ngang sức")+'</h2><p>'+why+'</p><p class="hp-gain">'+(rate?'<b>'+(rate[1]>=0?"+":"")+rate[1]+' điểm hạng</b><span>Hiện có '+Math.max(100,rate[0]+rate[1])+', '+U.tier(rate[0]+rate[1])+'</span>':v.kind!=="quick"?'<span>Trận này không tính hạng</span>':"")+(T.xp?'<b>+'+T.xp+' XP</b>':"")+'</p><div class="hp-tools">'+(v.kind==="room"?btn("Tạo phòng mới","vsRoom"):v.kind==="bot"?btn("Đấu lại","vsBot"):btn("Tìm trận mới","vsQuick"))+btn("Về sảnh","vsHome","","secondary")+'</div>'
+ return '<div class="hp-end"><h2>'+(res>0?"Bạn thắng":res<0?"Lần này đối thủ thắng":"Hai bên ngang sức")+'</h2><p>'+why+'</p><p class="hp-gain">'+(rate?'<b>'+(rate[1]>=0?"+":"")+rate[1]+' điểm hạng</b><span>Hiện có '+Math.max(100,rate[0]+rate[1])+', '+U.tier(rate[0]+rate[1])+'</span>':v.kind!=="quick"?'<span>Trận này không tính hạng</span>':"")+(T.xp?'<b>+'+T.xp+' XP</b>':"")+'</p><div class="hp-tools">'+(v.kind==="room"?btn("Tạo phòng mới","vsRoom"):v.kind==="bot"?btn("Đấu lại","vsBot"):btn("Tìm trận mới","vsQuick"))+btn("Về sảnh","vsHome","","secondary")+'</div>'+(HP.rivalTools?.(v)||"")
   +(log.length?'<h3>Bạn đã trả lời</h3><ul class="hp-words">'+log.map(x=>'<li class="'+(x.ok?"ok":"no")+'"><button type="button" class="hp-say" data-hp="say" data-t="'+esc(x.h)+'" aria-label="Nghe '+esc(x.h)+'">'+HP.A.ic("audio")+'</button><b '+lang+'>'+esc(x.h)+'</b><i>'+esc(x.p)+'</i><span>'+esc(x.v)+'</span><em>'+(x.ok?"Đúng":"Sai")+'</em></li>').join("")+'</ul>':"")+'</div>';
 }
 async function enter(a,x){
@@ -43,7 +43,7 @@ function take(v,fresh){
  if(fresh&&!here()){HP.A.go("games?play="+v.g);}
  else if(was!==T.phase||fresh||T.phase==="end"){HP.paint();if(T.phase!=="wait"&&was!==T.phase)window.scrollTo(0,0);}
  if(T.phase==="end"&&v.kind==="quick"&&!v.end.rate&&!T.again){T.again=true;setTimeout(()=>{T.again=false;void poll();},700);}
- next();tick();
+ HP.rival?.(v);next();tick();
 }
 function next(){
  clearTimeout(T.timer);const v=T.v;if(!v||v.kind==="bot"||T.phase!=="wait"&&T.phase!=="play")return;
@@ -94,7 +94,7 @@ acts.vsRoom=()=>{if(named())void enter("room");};
 acts.vsJoin=el=>{const code=(el.dataset.code||$("#hpCode")?.value||"").trim();if(!named())return;if(!/^\d{5}$/.test(code)){T.g=HP.param("play");T.err="Mã phòng gồm 5 chữ số.";HP.paint();return;}void enter("join",{code});};
 acts.vsBot=()=>{
  if(T.phase==="wait"){beacon();drop();}
- if($("#hpNick"))HP.S().nick=$("#hpNick").value.trim().slice(0,20);
+ if($("#hpNick"))HP.rename($("#hpNick").value);
  const g=HP.param("play"),level=HP.A.state.level>=7?7:HP.A.state.level||1;
  take({m:"bot"+Date.now(),state:"play",kind:"bot",g,level,me:0,names:[U.nick()||"Bạn","Hạc Máy"],seed:Math.floor(Math.random()*2**31),start:U.now()+3500,time:90000,goal:HP.vs[g].goal||0,sc:[0,0],p:[0,0],end:null},true);
 };

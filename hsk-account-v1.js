@@ -159,9 +159,8 @@ function syncHtml(){
  return '<p class="au-sync is-'+s+'" role="status"><i aria-hidden="true"></i><span>'+t+'</span></p>';
 }
 function card(){
- var u=pay().user,s=window.HSKState?window.HSKState.get():{},name=s.name&&s.name!=="Bạn"?s.name:u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name)||s.name||"Học viên",p=pay();
- return '<div class="au-form au-me"><div class="au-who"><b aria-hidden="true">'+esc(name.trim().charAt(0).toUpperCase())+'</b><div><h1>'+esc(name)+'</h1><p>'+esc(u.email||"")+'</p></div></div>'+syncHtml()
-  +'<dl class="au-sum"><div><dt>XP</dt><dd>'+(s.xp||0).toLocaleString("vi-VN")+'</dd></div><div><dt>Từ đã nhớ</dt><dd>'+((s.learned||[]).length).toLocaleString("vi-VN")+'</dd></div><div><dt>Chuỗi ngày</dt><dd>'+(s.streak||0)+'</dd></div></dl>'
+ var u=pay().user,p=pay();
+ return '<div class="au-form au-me">'+window.HSKPlus.myCard('<p class="au-mail">'+esc(u.email||"")+'</p>','<div class="pf-act">'+['chat?view=me">Tùy chỉnh hồ sơ','chat">Tin nhắn và bạn bè'].map(function(x){return '<button type="button" class="btn secondary sm" data-action="nav" data-to="'+x+'</button>';}).join("")+'</div>')+syncHtml()
   +'<p class="au-plan"><span>Gói hiện tại: <b>'+(p.pro?"HSK Pro":"Miễn phí")+'</b>'+(p.pro?", hết hạn "+esc(new Date(p.expiresAt).toLocaleDateString("vi-VN")):"")+'</span><button type="button" class="au-link" data-action="refreshAccess">Cập nhật trạng thái</button></p>'
   +noteHtml()+'<button type="button" class="btn au-main" data-action="nav" data-to="roadmap">Học tiếp</button><div class="au-two"><button type="button" class="btn secondary" data-au="save">Lưu ngay</button><button type="button" class="btn secondary" data-au="leave">Đăng xuất</button></div></div>';
 }

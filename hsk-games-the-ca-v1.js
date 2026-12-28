@@ -63,12 +63,12 @@ HP.vs.lat={name:"Lật Thẻ",rules:["Mỗi bàn có 6 cặp thẻ: chữ Hán v
 
 /* ---------- Cá Chép Vượt Vũ Môn ---------- */
 let Q=null,err=false;const GATE=12;HP.vs.ca={goal:GATE};
-HP.dragonArt=()=>'<div class="dragon-falls" role="img" aria-label="Cá chép vượt thác hóa rồng"><canvas class="ca-river" data-victory="1"></canvas></div>';
+HP.dragonArt=()=>'<div class="dragon-falls" role="img" aria-label="Cá chép vượt thác hóa rồng"><canvas class="ca-river" data-dragon-finale="1"></canvas></div>';
 HP.koiArt=()=>'<div class="ca-art" aria-hidden="true"><canvas class="ca-river" data-demo="1"></canvas></div>';
 const river='<canvas class="ca-river" aria-hidden="true"></canvas>';
 function koiPage(){
  if(!Q||Q.vs)return HP.duel.lobby("ca","vs",HP.tran.art("ca"),err?"Chưa tải được câu. Kiểm tra mạng rồi bấm lại.":HP.tran.err(),btn("Chơi một mình","caStart","","secondary"),HP.vs.ca.rules);
- if(Q.over)return (Q.p>=GATE?HP.dragonArt():"")+done("ca",Q,(Q.p>=GATE?"Cá chép đã hóa rồng! ":"Cá chép vượt được "+Q.p+"/"+GATE+" tầng thác. ")+"Đúng "+Q.right+" câu.","caStart",Q.lost,"Câu cần xem lại");
+ if(Q.over)return HP.dragonArt()+done("ca",Q,("Cá chép vượt được "+Q.p+"/"+GATE+" tầng thác. ")+"Đúng "+Q.right+" câu.","caStart",Q.lost,"Câu cần xem lại");
  return '<section class="fd-game ca-game hp-live"><div class="ca-scene">'+river+'<div class="hp-hud"><b id="caNo"></b><span id="caPts"></span><span id="caH" class="hp-hearts"></span>'+btn("Dừng","caStop","","secondary sm")+'</div></div><div class="fd-tray ca-tray" id="caBox"></div></section>';
 }
 async function koiNew(vs){
@@ -200,7 +200,7 @@ function flow(cv,now){
  const st=cv.st||(cv.st={t:0,last:now,cam:0,drops:[],fish:[0,1].map(i=>({x:0,to:0,from:0,k:1,ph:i*2.4}))});
  const dpr=Math.min(demoRatio(cv),devicePixelRatio||1);
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
- const dt=Math.min(.055,(now-st.last)/1000),t=st.t+=dt,g=cv.getContext("2d"),demo=cv.dataset.demo,win=cv.dataset.victory,vs=!demo&&!win&&!!cv.closest("#hpDuel"),n=demo||vs?2:1;
+ const dt=Math.min(.055,(now-st.last)/1000),t=st.t+=dt,g=cv.getContext("2d"),demo=cv.dataset.demo,win=cv.dataset.dragonFinale,vs=!demo&&!win&&!!cv.closest("#hpDuel"),n=demo||vs?2:1;
  st.last=now;g.setTransform(dpr,0,0,dpr,0,0);
  const D=H*.79,L=Math.min(W*.31,H*.29,188),p=demo?[0,0]:vs?HP.tran.steps():[Q?.p||0,0];
  for(let i=0;i<n;i++){

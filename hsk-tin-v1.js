@@ -312,14 +312,15 @@ function place(how){
  const ball=$("#zlBall",F),win=$("#zlWin",F),p=spot(),vw=innerWidth,vh=innerHeight,bs=ball.offsetWidth||(wide()?58:54),low=wide()?20:(document.querySelector(".mobilenav")?.offsetHeight||64)+14;
  const box=fight(),ask=box?Math.max(320,Math.min(vh,box.getBoundingClientRect().top)):0; // in a match everything sits over the picture, never over the answers
  F.hidden=on();F.classList.toggle("is-exam",quietPage());ball.hidden=!!p.gone||Z.open&&!Z.fly;
- const by=Math.max(70,Math.min(ask?vh-bs-8:vh-bs-low,p.by==null?ask?free(ask,bs):vh-bs-low:p.by*vh));if(!Ball.held)Ball.to(p.left?14:vw-bs-14,by,how);
+ // it stays wherever the learner put it; the place is kept as a share of the screen
+ const by=p.by==null?ask?free(ask,bs):vh-bs-low:Math.max(0,Math.min(1,p.by))*(vh-bs),bx=p.bx==null?p.left?14:vw-bs-14:Math.max(0,Math.min(1,p.bx))*(vw-bs),west=bx+bs/2<vw/2;if(!Ball.held)Ball.to(bx,by,how);
  win.hidden=!Z.open&&!Z.fly;
  if(Z.open){
-  if(wide()){const w=Math.max(330,Math.min(vw-24,p.w||(ask?360:400))),h=Math.max(ask?300:380,Math.min(vh-24,p.h||(ask?ask-24:620))),x=Math.max(12,Math.min(vw-w-12,p.x==null?vw-w-20:p.x*vw)),y=Math.max(12,Math.min(vh-h-12,p.y==null?ask?12:vh-h-20:p.y*vh));win.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px";}
+  if(wide()){const w=Math.max(330,Math.min(vw-24,p.w||(ask?360:400))),h=Math.max(ask?300:380,Math.min(vh-24,p.h||(ask?ask-24:620))),x=Math.max(12,Math.min(vw-w-12,p.x==null?ask?vw-w-20:west?bx:bx+bs-w:p.x*vw)),y=Math.max(12,Math.min(vh-h-12,p.y==null?ask?12:by+bs/2<vh/2?by:by+bs-h:p.y*vh));win.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px";}
   else if(ask){const v=window.visualViewport;win.style.cssText="left:0;width:100%;top:"+(v?v.offsetTop:0)+"px;height:"+Math.min(ask,v?v.height:vh)+"px";}
   else{const v=window.visualViewport,full=v?v.height:vh,h=Math.max(300,Math.min(full,(p.mh||.86)*full));win.style.cssText="left:0;width:100%;height:"+h+"px;top:"+((v?v.offsetTop:0)+full-h)+"px";}
  }
- const t=$("#zlToast");if(t){t.style.top="";t.style.bottom=(Z.open&&!wide()?vh-120:p.gone?low:vh-by+10)+"px";t.dataset.left=p.left?"1":"";t.style.right="";if(!Z.open&&!p.gone&&by<250){t.style.bottom="auto";t.style.top=by+bs+12+"px";}if(on()||Z.open&&wide())t.style.bottom="20px";if(Z.open&&wide()){const l=win.offsetLeft;if(l>340){t.dataset.left="";t.style.right=vw-l+12+"px";}else t.dataset.left=l+win.offsetWidth+340<vw?"":"1";}}
+ const t=$("#zlToast");if(t){t.style.top="";t.style.bottom=(Z.open&&!wide()?vh-120:p.gone?low:vh-by+10)+"px";t.dataset.left=west?"1":"";const tx=Math.max(14,Math.min(vw-t.offsetWidth-14,west?bx:vw-bx-bs))+"px";t.style.left=west?tx:"";t.style.right=west?"":tx;if(!Z.open&&!p.gone&&by<250){t.style.bottom="auto";t.style.top=by+bs+12+"px";}if(on()||Z.open){t.style.left=t.style.right="";}if(on()||Z.open&&wide()){t.style.top="";t.style.bottom="20px";}if(Z.open&&wide()){const l=win.offsetLeft;if(l>340){t.dataset.left="";t.style.right=vw-l+12+"px";}else t.dataset.left=l+win.offsetWidth+340<vw?"":"1";}}
 }
 /* The window pours out of the button and back into it, like a window into the Dock: the end near the button narrows first, then the rest follows.
    A second press on the way turns it round. fly(true) opens, fly(false) closes, fly(null) stops at once. */
@@ -329,8 +330,8 @@ function fly(open){
  if(Z.fly){Z.fly.reverse();win.style.pointerEvents=open?"":"none";ball.getAnimations().forEach(a=>a.id==="fade"&&a.reverse());return;}
  const done=()=>{Z.fly=null;win.style.willChange=win.style.pointerEvents="";place();delete Z.el.dataset.quiet;};
  if(calm.matches||document.hidden){done();return;}
- win.hidden=false;const X=win.offsetLeft,Y=win.offsetTop,w=win.offsetWidth,h=win.offsetHeight,bs=ball.offsetWidth||56,bx=Ball.x+bs/2,by=Ball.y+bs/2,frames=[],N=weak?0:18,ROWS=12,smooth=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t,cut=t=>Math.max(0,Math.min(1,t));
- if(!N||spot().gone){const s=.12;frames.push({transform:"none",opacity:1},{opacity:1,offset:.82},{transform:"translate("+(bx-X-w/2)+"px,"+(by-Y-h/2)+"px) scale("+s+")",opacity:0});}
+ win.hidden=false;const X=win.offsetLeft,Y=win.offsetTop,w=win.offsetWidth,h=win.offsetHeight,bs=ball.offsetWidth||56,bx=Ball.x+bs/2,by=Ball.y+bs/2,frames=[],N=weak||spot().gone||bx<X-20||bx>X+w+20?0:18,ROWS=12,smooth=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t,cut=t=>Math.max(0,Math.min(1,t));
+ if(!N){const s=.12;frames.push({transform:"none",opacity:1},{opacity:1,offset:.82},{transform:"translate("+(bx-X-w/2)+"px,"+(by-Y-h/2)+"px) scale("+s+")",opacity:0});}
  else{
   // d: distance from the far edge of the window towards the button
   const dir=by>Y+h/2?1:-1,edge=dir>0?Y:Y+h,D=Math.max(60,Math.abs(by-edge)),lx=Math.max(0,Math.min(w,bx-X)),r=bs/2-4;
@@ -343,7 +344,7 @@ function fly(open){
    frames.push({transform:"translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) scale("+sx.toFixed(4)+","+sy.toFixed(4)+")",clipPath:"polygon("+L.concat(R.reverse()).join()+")",opacity:i===N?0:1,easing:"linear"});
   }
  }
- win.style.transformOrigin=N&&!spot().gone?"0 0":"50% 50%";win.style.willChange="transform";win.style.pointerEvents=open?"":"none"; // what lies under a closing window can be pressed at once
+ win.style.transformOrigin=N?"0 0":"50% 50%";win.style.willChange="transform";win.style.pointerEvents=open?"":"none"; // what lies under a closing window can be pressed at once
  const time=N?430:300;Z.fly=win.animate(frames,{duration:time,easing:open?"cubic-bezier(.45,.02,.85,.6)":"cubic-bezier(.4,.05,.65,.95)",direction:open?"reverse":"normal",fill:"both"});place();
  const f=ball.animate([{opacity:0},{opacity:0,offset:.72},{opacity:1}],{duration:time,direction:open?"reverse":"normal",fill:"both"});f.id="fade";
  Z.fly.onfinish=()=>{const a=Z.fly;done();a.cancel();f.cancel();win.style.transformOrigin="";};Z.fly.oncancel=()=>{f.cancel();win.style.willChange=win.style.pointerEvents="";win.style.transformOrigin="";};
@@ -355,25 +356,25 @@ function house(){ // the messenger goes where it can be seen
  place();badge();
 }
 function drag(el,move,done){el.addEventListener("pointerdown",e=>{
- if(e.button)return;const go=move(e);if(!go)return;let far=false,last=[0,0,0],v0=[0,0];const page=document.documentElement;page.style.userSelect="none";
+ if(e.button)return;const go=move(e);if(!go)return;let far=false,last=[0,0,0],v0=[0,0];const page=document.documentElement,still=v=>v.preventDefault();page.style.userSelect="none";addEventListener("dragstart",still,true); // else the browser drags the picture lying below instead
  const sx=e.clientX,sy=e.clientY,mv=v=>{const dx=v.clientX-sx,dy=v.clientY-sy;if(!far&&Math.hypot(dx,dy)<6)return;far=true;v.preventDefault();const dt=v.timeStamp-last[2];if(dt>0){const k=Math.min(1,dt/40);v0=[v0[0]+((dx-last[0])/dt*1000-v0[0])*k,v0[1]+((dy-last[1])/dt*1000-v0[1])*k];last=[dx,dy,v.timeStamp];}go(dx,dy,v);},
- up=v=>{page.style.userSelect="";removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);if(far){el.dataset.far="1";setTimeout(()=>delete el.dataset.far,60);if(v.timeStamp-last[2]>90)v0=[0,0];}done?.(far,v0);};
+ up=v=>{page.style.userSelect="";removeEventListener("dragstart",still,true);removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);if(far){el.dataset.far="1";setTimeout(()=>delete el.dataset.far,60);if(v.timeStamp-last[2]>90)v0=[0,0];}done?.(far,v0);};
  last[2]=e.timeStamp;addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);});}
 {
  const ball=$("#zlBall",F),win=$("#zlWin",F),drop=$("#zlDrop",F);let over=false,at=null;
- /* thrown, it flies on to the nearer side; held over the X, it sticks there */
+ /* it stays where it is let go; held over the X, it sticks there */
  drag(ball,()=>{
   const m=new DOMMatrix(getComputedStyle(ball).transform),x=m.e,y=m.f,bs=ball.offsetWidth;let z=null;Ball.to(x,y);Ball.held=true;ball.classList.add("is-held");over=false;
   return (dx,dy)=>{
    if(!z){drop.classList.add("is-on");z=[innerWidth/2,drop.offsetTop+drop.firstChild.offsetTop+drop.firstChild.offsetHeight/2];}
-   at=[x+dx,y+dy];const near=Math.hypot(at[0]+bs/2-z[0],at[1]+bs/2-z[1])<(over?96:72);
+   at=[Math.max(0,Math.min(innerWidth-bs,x+dx)),Math.max(0,Math.min(innerHeight-bs,y+dy))];const near=Math.hypot(at[0]+bs/2-z[0],at[1]+bs/2-z[1])<(over?96:72);
    if(near!==over){over=near;drop.classList.toggle("is-over",near);if(near)navigator.vibrate?.(8);Ball.to(near?z[0]-bs/2:at[0],near?z[1]-bs/2:at[1],spring(0,420,.8));}
    else if(!near)Ball.a?.playState==="running"?Ball.to(...at,{duration:90,easing:"ease-out"}):Ball.to(...at);
   };
- },(far,v)=>{
+ },far=>{
   Ball.held=false;ball.classList.remove("is-held");drop.classList.remove("is-on","is-over");if(!far)return;const bs=ball.offsetWidth;
   if(over){over=false;const end=()=>{keepSpot({gone:Date.now()});place();};if(calm.matches)return end();const o={duration:200,easing:"ease-in",fill:"forwards"},a=ball.firstChild.animate([{},{transform:"scale(0)",opacity:0}],o);a.onfinish=()=>{end();a.cancel();};return;}
-  const left=Ball.x+bs/2+v[0]*.16<innerWidth/2,x=left?14:innerWidth-bs-14;keepSpot({left,by:(Ball.y+Math.max(-140,Math.min(140,v[1]*.1)))/innerHeight});place(spring(Math.max(-4,Math.min(14,v[0]/((x-Ball.x)||1))),210,.74));
+  keepSpot({bx:at[0]/(innerWidth-bs),by:at[1]/(innerHeight-bs)});place(spring(0,420,.8));
  });
  ball.addEventListener("click",()=>{if(!ball.dataset.far)Z.open?shut():openWin();});
  ball.addEventListener("contextmenu",e=>e.preventDefault());

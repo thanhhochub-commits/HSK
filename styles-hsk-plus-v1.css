@@ -252,20 +252,21 @@
 :is(#_,html) :is(.hp-kite.c1,.hp-kite.k2){--k:linear-gradient(#578172,#3c6153)}
 :is(#_,html) .hp-kite.c2{--k:linear-gradient(#b98f41,#94702c)}
 :is(#_,html) .hp-kite.c3{--k:linear-gradient(#3b464d,#1d2428)}
-:is(#_,html) .hp-kite .hp-hac{left:18px;top:8px;width:114px;aspect-ratio:4/3;background:url("hz-hac-bay.webp") center/contain no-repeat;animation:none}
+:is(#_,html) .hp-kite .hp-hac{left:0;top:-14px}
+.hz-gl .is-song .hp-hac{display:none}
 :is(#_,html) :is(.hp-kite.is-left,.hp-kite.k2) .hp-hac{scale:-1 1}
 #hpAir{position:absolute;inset:0;z-index:1;pointer-events:none}
-:is(#_,html) .hp-cord{position:absolute;left:50%;top:78px;width:2px;height:22px;margin-left:-1px;background:#8f1c10}
+:is(#_,html) .hp-cord{position:absolute;left:50%;top:70px;width:2px;height:30px;margin-left:-1px;background:#8f1c10}
 :is(#_,html) .hp-kite b{position:absolute;left:50%;top:98px;translate:-50% 0;min-width:62px;height:44px;padding:0 13px;display:grid;place-items:center;white-space:nowrap;color:#fffaf0;font:700 27px/1 var(--kc-hanzi);background:var(--k);border:0;border-radius:10px;box-shadow:0 5px 9px -5px #1b1f2299}
 :is(#_,html) .hp-kite b.n3{font-size:24px}
 :is(#_,html) .hp-kite b.n4{font-size:21px}
 :is(#_,html) .hp-kite em{position:absolute;top:146px;left:50%;transform:translateX(-50%);font:700 14px/1 var(--kc-body);color:#fff;background:#2e373c;border-radius:9px;padding:0 8px;line-height:22px}
 :is(#_,html) .hp-kite em:empty{display:none}
 :is(#_,html) .hp-kite.is-aim b{outline:3px solid #fffaf0;box-shadow:0 0 0 5px #b82c21}
-:is(#_,html) .hp-kite.is-lost{opacity:0;transition:opacity .5s}
+:is(#_,html) .hp-kite.is-lost{opacity:0;transition:opacity .35s}
 :is(#_,html) .hp-kites{position:absolute;z-index:1;inset:0;pointer-events:none}
 :is(#_,html) .hp-kites .hp-kite{left:auto}
-:is(#_,html) .hp-kites .k1{right:12px;top:8px;scale:.9}
+:is(#_,html) .hp-kites .k1{right:32px;top:38px;scale:.74}
 :is(#_,html) .hp-kites .k2{right:27%;top:132px;scale:.78}
 :is(#_,html) .hp-sky{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;border:1.5px solid var(--hz-gold);height:min(720px,calc(100dvh - 116px));min-height:430px;background:var(--hz-paper),#faf3e3}
 :is(#_,html) .hp-sky.is-intro{height:auto;min-height:520px;display:grid;align-items:center;padding:24px clamp(20px,5%,72px) 60px}

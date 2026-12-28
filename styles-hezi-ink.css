@@ -104,58 +104,96 @@ main[data-view=flashcards]{--landscape:url("ink-lake.webp")}
 html[data-theme=night]{
  --paper-shade:linear-gradient(rgb(13 25 36 / 60%),rgb(13 25 36 / 64%));
 }
-/* The sky occupies its own row. The score, clock and answers stay outside the painting. */
-:is(#_,html) main .hp .hp-field {
- height:clamp(210px,28svh,350px);isolation:isolate;border-radius:14px;
-}
-:is(#_,html) main .hp .hp-field::before{
- background:linear-gradient(180deg,#fff8e659,transparent 76%),url("ink-lake.webp") center 27%/cover no-repeat;
- background-blend-mode:normal;inset:0;
-}
-:is(#_,html) main .hp .hp-field::after{
- content:"";position:absolute;width:8%;top:7%;right:12%;aspect-ratio:1;border-radius:50%;
- background:radial-gradient(ellipse at 50% 90%,#e9763d,#c53217 76%);opacity:.82;mix-blend-mode:normal;
-}
-html[data-theme=night] main .hp .hp-field::before{filter:brightness(.59) saturate(.9)}
-html[data-theme=night] main .hp .hp-field::after{mix-blend-mode:normal}
-:is(#_,html) main .hp .hp-field .hp-hac{width:min(29%,16svh);top:34%;left:calc(46% + var(--pull)*20%);translate:-50% -50%}
-:is(#_,html) main .hp .hp-field .hp-hac+.hp-hac{top:66%;left:calc(46% - var(--pull)*20%)}
+/* Song Hạc: the race flies through the night painting of its card. Sun, mountains and nearer rocks are layers of hz-san-dau.webp (tools/race-picture.py). */
+:is(#_,html) main .hp .hp-field{height:clamp(210px,28svh,350px);container-type:size;isolation:isolate;border-radius:14px;background:#14181b}
+:is(#_,html) main .hp .hp-field::before{content:none}
+:is(#_,html) main .hp .hp-field>:is(.hp-sun,.hp-far,.hp-near){position:absolute;pointer-events:none}
+:is(#_,html) main .hp .hp-field>.hp-sun{top:9cqh;right:9%;height:32cqh;aspect-ratio:316/260;background:url("hz-dua-troi.webp") center/100% 100% no-repeat}
+:is(#_,html) main .hp .hp-field>.hp-far{--step:calc(100cqh*1290/805);inset:0 auto 0 0;width:calc(100% + var(--step));background:url("hz-dua-nui.webp") 0 0/var(--step) 100% repeat-x;animation:hp-land 48s linear infinite}
+:is(#_,html) main .hp .hp-field>.hp-near{--step:calc(23cqh*1500/133);left:0;bottom:-5cqh;height:23cqh;width:calc(100% + var(--step));background:url("hz-dua-bo.webp") 0 0/var(--step) 100% repeat-x;animation:hp-land 34s linear infinite}
+@keyframes hp-land{to{transform:translate3d(calc(var(--step)*-1),0,0)}}
+:is(#_,html) main .hp .hp-field .hp-hac{width:min(29%,24cqh);aspect-ratio:240/204;top:46%;left:calc(43% + var(--pull)*20%);translate:-50% -50%}
+:is(#_,html) main .hp .hp-field .hp-hac+.hp-hac{top:73%;left:calc(43% - var(--pull)*20%)}
 :is(#_,html) main .hp-versus .hp-hac{width:min(32%,145px);left:58%;top:34%;translate:-50% -50%;animation:hp-dap .92s steps(24) infinite,ink-pass 4.2s ease-in-out infinite alternate}
 :is(#_,html) main .hp-versus .hp-hac+.hp-hac{left:58%;top:66%;animation-delay:-.28s,-4.2s}
 @keyframes ink-pass{from{translate:-80% -50%}to{translate:-20% -50%}}
+/* name tags that fly along with the cranes, and the points just won */
+.hp-tag{position:absolute;z-index:2;left:0;top:0;width:0;display:none;justify-content:center}
+.is-song>.hp-tag{display:flex}
+:is(#_,html) .hp-tag b{padding:3px 11px;border-radius:99px;font:700 14px/1.4 var(--kc-body);white-space:nowrap;color:#fff7ea;background:#b82c21}
+:is(#_,html) .hp-tag.op b{background:#3c6153}
+:is(#_,html) .hp-tag em{position:absolute;top:calc(100% + 2px);font:700 30px/1 var(--kc-display);color:#ffd98a;text-shadow:0 2px 8px #000;animation:hp-gain 1.7s ease-out both}
+@keyframes hp-gain{0%{opacity:0;transform:scale(.5)}18%{opacity:1;transform:scale(1.18)}30%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(14px)}}
+/* the match: one dark stage, the race above and the question below */
 :is(#_,html) main[data-view=games]:has(#hpDuel) .duck-page-heading{display:none}
-:is(#_,html) main #hpDuel.hp-duel{gap:10px;padding:clamp(12px,1.45vw,24px)!important}
-:is(#_,html) main #hpDuel .hp-field{height:clamp(215px,34svh,435px)}
-:is(#_,html) #hpDuel .hp-side{grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
-:is(#_,html) #hpDuel .hp-side b{grid-column:1;grid-row:1/3;font-size:clamp(30px,3vw,48px)}
+@media(min-width:761px){:is(#_,html):has(.hp-duel.hp-live) .topbar{display:none!important}}
+:is(#_,html) main #hpDuel.hp-duel{--ask:228px;position:relative;gap:0;padding:0!important;overflow:hidden;border:0!important;border-image:none!important;border-radius:22px!important;background:var(--hz-lacquer),var(--hz-ink)!important;color:#fcf8ef}
+:is(#_,html) main #hpDuel .hp-field{height:clamp(300px,calc(100dvh - var(--ask) - 48px),860px);border-radius:0}
+:is(#_,html) main #hpDuel:not(.hp-live) .hp-field{height:clamp(260px,46dvh,520px)}
+:is(#_,html) main #hpDuel .hp-sun{top:23cqh}
+:is(#_,html) #hpDuel .hp-score{position:absolute;z-index:3;inset:0 0 auto;padding:16px clamp(16px,2vw,30px);align-items:start}
+:is(#_,html) #hpDuel .hp-side{grid-template-columns:auto 1fr;align-items:center;column-gap:14px;text-shadow:0 1px 6px #000}
+:is(#_,html) #hpDuel .hp-side b{grid-column:1;grid-row:1/3;font-size:clamp(34px,3.2vw,54px)}
+:is(#_,html) #hpDuel .hp-side.me b{color:#ff8a72}
+:is(#_,html) #hpDuel .hp-side.op b{color:#9fcbb8}
 :is(#_,html) #hpDuel .hp-side.op{grid-template-columns:1fr auto}
 :is(#_,html) #hpDuel .hp-side.op b{grid-column:2}
-:is(#_,html) #hpDuel .hp-side span{font-size:13px;color:var(--kc-muted)}
+:is(#_,html) main #hpDuel .hp-side :is(span,small){font-size:14px;color:#cfc9bb}
+:is(#_,html) #hpDuel .hp-side strong{font-size:18px;color:#fcf8ef}
 :is(#_,html) #hpDuel .hp-side small{grid-column:1/-1;min-height:0}
 :is(#_,html) #hpDuel .hp-side small:empty{display:none}
-:is(#_,html) #hpDuel .hp-round{padding:0;background:none;min-width:0}
-:is(#_,html) #hpDuel .hp-time{height:4px}
-:is(#_,html) #hpDuel #hpBox{min-height:118px;align-content:center;gap:10px}
+:is(#_,html) #hpDuel .hp-round{padding:0;background:none;min-width:0;text-shadow:0 1px 6px #000}
+:is(#_,html) #hpDuel .hp-round b{font-size:18px;color:#fcf8ef}
+:is(#_,html) main #hpDuel .hp-round small{font-size:15px;color:#ffd98a}
+:is(#_,html) #hpDuel .hp-time{height:6px;border-radius:0;background:#fcf8ef26}
+:is(#_,html) #hpDuel .hp-time i{background:#d8402f}
+:is(#_,html) #hpDuel #hpBox{min-height:calc(var(--ask) - 6px);align-content:center;gap:10px;padding:14px clamp(14px,2vw,30px) 18px}
+:is(#_,html) main #hpDuel :is(h2,h3,p){color:#fcf8ef!important}
+:is(#_,html) main #hpDuel .hp-dim{color:#cfc9bb!important}
+:is(#_,html) main #hpDuel .hp-gain b{color:#ffd98a}
 :is(#_,html) main #hpDuel .hp-count{display:flex;align-items:center;gap:22px;padding:0}
-:is(#_,html) main #hpDuel .hp-count b{font-size:56px}
-:is(#_,html) main #hpDuel .hp-ask.is-han{font-size:clamp(32px,5vh,56px)}
-:is(#_,html) #hpDuel .hp-opts{max-width:1050px;gap:9px}
-:is(#_,html) #hpDuel .hp-opt{min-height:50px}
-@media(min-width:1200px){
- :is(#_,html) #hpDuel .hp-opts{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+:is(#_,html) main #hpDuel .hp-count b{font-size:64px;color:#ffd98a}
+:is(#_,html) main #hpDuel .hp-ask.is-han{font-size:clamp(36px,6dvh,62px)}
+:is(#_,html) #hpDuel .hp-opts{max-width:1180px;gap:10px}
+:is(#_,html) #hpDuel .hp-opt{min-height:56px}
+:is(#_,html) #hpDuel .hp-end{padding-block:10px 14px}
+:is(#_,html) #hpDuel .hp-words li{border-color:#fcf8ef26}
+:is(#_,html) #hpDuel .hp-words :is(b,span){color:#fcf8ef}
+:is(#_,html) #hpDuel .hp-words i{color:#ffb09f}
+:is(#_,html) #hpDuel .hp-words .ok em{color:#9fcbb8}
+:is(#_,html) #hpDuel .hp-words .no em{color:#ffb09f}
+:is(#_,html) main #hpDuel .btn.secondary{border:1.5px solid #fdf8ec66!important;background:#ffffff0d!important;color:#fcf8ef!important;box-shadow:none!important}
+:is(#_,html) main #hpDuel .hp-quit{position:absolute;z-index:3;right:clamp(12px,1.6vw,24px);bottom:calc(var(--ask) + 14px);background:#14181bb3!important}
+/* the race is a night scene in every theme */
+:is(#_,html)[data-theme=night] main .hp .hp-field{background:#14181b}
+:is(#_,html)[data-theme=night] main #hpDuel.hp-duel{background:var(--hz-lacquer),#14181b!important}
+:is(#_,html)[data-theme=night] .hp-tag.op b{background:#3c6153}
+/* Thả Hạc start screen: the cranes stay clear of the edge and of the text */
+:is(#_,html) .hp-sky .hp-kites .hp-kite.k1{right:8%;top:86px;scale:1.05}
+:is(#_,html) .hp-sky .hp-kites .hp-kite.k2{right:27%;top:235px;scale:.95}
 @media(max-width:760px){
- :is(#_,html) main #hpDuel .hp-field{height:clamp(172px,27svh,250px)}
- :is(#_,html) #hpDuel .hp-score{gap:4px}
- :is(#_,html) #hpDuel .hp-side:is(.me,.op){display:flex;flex-direction:column;align-items:start}
- :is(#_,html) #hpDuel .hp-side.op{align-items:end}
- :is(#_,html) #hpDuel .hp-side span{font-size:11px}
- :is(#_,html) #hpDuel .hp-side strong{max-width:100%;font-size:14px}
- :is(#_,html) #hpDuel .hp-round b{font-size:14px}
- :is(#_,html) #hpDuel .hp-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
- :is(#_,html) #hpDuel .hp-opt{font-size:16px;padding:7px;gap:5px}
- :is(#_,html) #hpDuel .hp-opt kbd{width:18px;height:18px;font-size:11px}
+ :is(#_,html) .hp-kites .hp-kite.k2{right:26px;top:92px}
+ :is(#_,html) .hp-sky .hp-kites .hp-kite.k2{right:24%;top:330px}
 }
+@media(min-width:1000px){:is(#_,html) #hpDuel .hp-opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+ :is(#_,html) main #hpDuel.hp-duel{--ask:252px}
+ :is(#_,html) main #hpDuel .hp-field{height:clamp(230px,calc(100dvh - var(--ask) - 26px),620px)}
+ :is(#_,html) main #hpDuel:not(.hp-live) .hp-field{height:min(44dvh,380px)}
+ :is(#_,html) main .hp .hp-field>.hp-sun{right:4%}
+ :is(#_,html) #hpDuel .hp-score{gap:4px;padding:12px 14px}
+ :is(#_,html) #hpDuel .hp-side:is(.me,.op){display:flex;flex-direction:column;align-items:start;gap:0}
+ :is(#_,html) #hpDuel .hp-side.op{align-items:end}
+ :is(#_,html) main #hpDuel .hp-side :is(span,small){font-size:12px}
+ :is(#_,html) #hpDuel .hp-side strong{max-width:100%;font-size:14px}
+ :is(#_,html) #hpDuel .hp-round b{font-size:15px}
+ :is(#_,html) #hpDuel .hp-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#_,html) #hpDuel .hp-opt{font-size:16px;padding:7px;gap:6px}
+ :is(#_,html) #hpDuel .hp-opt kbd{width:18px;height:18px;font-size:11px}
+ :is(#_,html) .hp-tag b{font-size:12px;padding:2px 8px}
+ :is(#_,html) .hp-tag em{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){:is(#_,html) main .hp .hp-field>:is(.hp-far,.hp-near){animation:none}}
 
 /* Placement */
 :is(#_,html) main .hp-placement{display:grid;gap:16px;max-width:1080px;margin-inline:auto}

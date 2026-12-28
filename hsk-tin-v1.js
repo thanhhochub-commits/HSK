@@ -93,7 +93,7 @@ const Bell={ok:false,ws:null,n:0,topics:new Set(),tries:0,
   ws.onopen=()=>{this.topics.clear();this.join();this.beat=setInterval(()=>this.send("phoenix","heartbeat",{}),25000);};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(_){return;}
    if(m.event==="phx_reply"&&m.payload.status==="ok"&&m.topic==="realtime:"+Z.ring&&!this.ok){this.ok=true;this.tries=0;void pull();}
-   if(m.event==="broadcast"){if(m.payload.event==="t")typing(m.topic,m.payload.payload);else{clearTimeout(this.soon);this.soon=setTimeout(pull,Math.random()*250);}}
+   if(m.event==="broadcast"){if(m.payload.event==="t")typing(m.topic,m.payload.payload);else{clearTimeout(this.soon);this.soon=setTimeout(pull,Math.random()*120);}}
    if(m.event==="phx_error"||m.event==="phx_close"){this.topics.delete(m.topic.slice(9));if(m.topic==="realtime:"+Z.ring)this.ok=false;}};
   ws.onclose=()=>{if(this.ws!==ws)return;this.drop();clearTimeout(this.re);this.re=setTimeout(()=>this.start(),Math.min(120000,3000*2**this.tries++));plan();};
  },

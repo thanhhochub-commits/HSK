@@ -29,17 +29,17 @@ async function people(db,ids,newer=0){
  return out;
 }
 /* Rings the doorbell of learners, or of everyone who has the world channel open. */
-async function ring(db,to){
- let topics=to==="w"?["hz-world"]:[];
- if(to!=="w"){to=[...new Set(to)];for(let i=0;i<to.length;i+=90){const l=to.slice(i,i+90);topics.push(...(await db.prepare("SELECT ring FROM profile WHERE ring<>'' AND uid IN("+marks(l)+")").bind(...l).all()).results.map(x=>x.ring));}}
+async function ring(db,to,known){
+ let topics=to==="w"?["hz-world"]:known||[];
+ if(to!=="w"&&!known){to=[...new Set(to)];for(let i=0;i<to.length;i+=90){const l=to.slice(i,i+90);topics.push(...(await db.prepare("SELECT ring FROM profile WHERE ring<>'' AND uid IN("+marks(l)+")").bind(...l).all()).results.map(x=>x.ring));}}
  if(topics.length)await fetch(BELL,{method:"POST",headers:{apikey:BELL_KEY,"Content-Type":"application/json"},body:JSON.stringify({messages:topics.map(topic=>({topic,event:"r",payload:{}}))}),signal:AbortSignal.timeout(4000)}).catch(()=>{});
 }
 /* Who may read a room: returns its kind, the other people in it and the learner's own row. */
 async function enter(db,uid,r){
  if(r==="w")return {k:"w",others:"w"};
  if(/^m:[0-9a-f-]{36}$/.test(r)){const m=await db.prepare("SELECT p1,p2 FROM duel WHERE id=? AND (p1=? OR p2=?)").bind(r.slice(2),uid,uid).first();return m&&m.p2&&m.p2!=="bot"?{k:"m",others:[m.p1===uid?m.p2:m.p1]}:no("gone",404);}
- const all=(await db.prepare("SELECT uid,role,since FROM member WHERE r=?").bind(String(r)).all()).results,me=all.find(x=>x.uid===uid);
- return me?{k:r[0],me,all:all.map(x=>x.uid),others:all.map(x=>x.uid).filter(u=>u!==uid)}:no("gone",404);
+ const all=(await db.prepare("SELECT uid,role,since,(SELECT ring FROM profile WHERE uid=member.uid) AS ring FROM member WHERE r=?").bind(String(r)).all()).results,me=all.find(x=>x.uid===uid),rest=all.filter(x=>x!==me);
+ return me?{k:r[0],me,all:all.map(x=>x.uid),others:rest.map(x=>x.uid),rings:rest.map(x=>x.ring).filter(Boolean)}:no("gone",404);
 }
 const blocked=(db,a,b)=>db.prepare("SELECT 1 AS y FROM block WHERE (a=?1 AND b=?2) OR (a=?2 AND b=?1)").bind(a,b).first();
 const friends=async(db,uid,ids)=>{ids=[...new Set(ids)].filter(isUid).slice(0,90);return ids.length?(await db.prepare("SELECT CASE WHEN a=?1 THEN b ELSE a END AS u FROM friend WHERE s=1 AND ((a=?1 AND b IN("+ids.map((_,i)=>"?"+(i+2)).join()+")) OR (b=?1 AND a IN("+ids.map((_,i)=>"?"+(i+2)).join()+")))").bind(uid,...ids).all()).results.map(x=>x.u):[];};
@@ -47,7 +47,8 @@ const post=(db,r,uid,k,x,now,re=null)=>db.prepare("INSERT INTO chat(uid,x,t,r,k,
 const event=async(db,r,uid,x,now)=>{await post(db,r,uid,2,x,now);await db.prepare("UPDATE room SET t=? WHERE id=?").bind(now,r).run();};
 const note=(db,to,k,u,r,now)=>db.prepare("INSERT INTO note(uid,k,u,r,t) VALUES(?,?,?,?,?)").bind(to,k,u,r,now);
 /* four quick actions in a row are fine, then one every four seconds */
-async function pace(db,uid,now){if(!(await db.prepare("UPDATE profile SET mc=max(0,mc-(?1-mt)/4000.0)+1,mt=?1 WHERE uid=?2 AND max(0,mc-(?1-mt)/4000.0)<4").bind(now,uid).run()).meta.changes)no("slow",429);}
+const paced=(db,uid,now)=>db.prepare("UPDATE profile SET mc=max(0,mc-(?1-mt)/4000.0)+1,mt=?1 WHERE uid=?2 AND max(0,mc-(?1-mt)/4000.0)<4").bind(now,uid);
+async function pace(db,uid,now){if(!(await paced(db,uid,now).run()).meta.changes)no("slow",429);}
 async function open(db,a,b,now){
  const r="d:"+(await hex([a,b].sort().join())).slice(0,24),n=(await db.prepare("INSERT OR IGNORE INTO room(id,k,s,t) VALUES(?,'d',?,?)").bind(r,crypto.randomUUID(),now).run()).meta.changes;
  if(n)await db.batch([a,b].map(u=>db.prepare("INSERT OR IGNORE INTO member(r,uid,t) VALUES(?,?,?)").bind(r,u,now)));
@@ -57,46 +58,49 @@ const M="SELECT id AS i,uid AS u,CASE WHEN hide>0 THEN '' ELSE x END AS x,t,k,re
 const show=l=>l.map(({h,k,re,rx,...m})=>({...m,...(h&&{h:1}),...(k&&{k}),...(re&&{re}),...(rx!=="{}"&&!h&&{rx:JSON.parse(rx)})}));
 /* the messages answered in l that l itself does not hold */
 async function quotes(db,r,l){const ids=[...new Set(l.map(m=>m.re).filter(i=>i&&!l.some(m=>m.i===i)))].slice(0,40);return ids.length?show((await db.prepare(M+"id IN("+marks(ids)+")").bind(r,...ids).all()).results):[];}
-/* Everything the client needs in one answer: rooms, friends, notices, and the news of the rooms on screen (q: [[room, newest message known]]). since: the time of the last answer. */
+/* Everything the client needs in one answer: rooms, friends, notices, and the news of the rooms on screen (q: [[room, newest message known]]). since: the time of the last answer.
+   The database is far from some learners, so all of it is read in one trip and the people in a second one. */
 async function sync({db,uid,x,now,bell}){
- const since=Math.max(0,int(x.since,ID)-3000),beat=now-60000,q=(Array.isArray(x.q)?x.q:[]).slice(0,2),out={now,me:uid,q:{}},ids=[uid];
- await db.prepare("UPDATE profile SET t=?1,ring=?4 WHERE uid=?2 AND (t<?3 OR ring='')").bind(now,uid,beat,await hex("hz-ring:"+x.id)).run();
- // a room on screen counts as read
- const entry=new Map();for(const [r] of q){let room=null;try{room=await enter(db,uid,r);}catch{}entry.set(r,room);
-  if(room?.me&&(await db.prepare("UPDATE member SET seen=(SELECT max(id) FROM chat WHERE r=?1) WHERE r=?1 AND uid=?2 AND seen<(SELECT max(id) FROM chat WHERE r=?1)").bind(r,uid).run()).meta.changes&&room.k==="d")bell(room.others);}
- const [rooms,fr,notes,block,mine]=(await db.batch([
-  db.prepare("SELECT room.id AS r,room.k,room.n,room.pic,room.s,room.t,m.role AS o,m.mute,m.pin,m.since,c.id AS i,c.uid AS u,CASE WHEN c.hide>0 THEN '' ELSE substr(c.x,1,90) END AS x,c.t AS ct,c.k AS ck,c.hide AS ch,"
+ const since=Math.max(0,int(x.since,ID)-3000),q=(Array.isArray(x.q)?x.q:[]).slice(0,2).map(([r,after])=>[String(r),int(after,ID)]),out={now,me:uid,q:{}},all=[],put=(name,...l)=>all.push(...l.map(st=>({name,st})));
+ put("",db.prepare("UPDATE profile SET t=?1,ring=?4,nt=max(nt,?5) WHERE uid=?2 AND (t<?3 OR ring='' OR nt<?5)").bind(now,uid,now-60000,await hex("hz-ring:"+x.id),int(x.nt,ID)));
+ for(const [r,after] of q){
+  // a room on screen counts as read
+  put("seen"+r,db.prepare("UPDATE member SET seen=(SELECT max(id) FROM chat WHERE r=?1) WHERE r=?1 AND uid=?2 AND seen<(SELECT max(id) FROM chat WHERE r=?1)").bind(r,uid));
+  put("mem"+r,db.prepare("SELECT uid AS u,role AS o,seen AS s,since FROM member WHERE r=? ORDER BY t").bind(r));
+  put("news"+r,db.prepare(M+"id>? ORDER BY id DESC LIMIT "+SHOW).bind(r,after));
+  // since is 0 for a room the client has just opened: it has no older messages that could have changed
+  if(after&&since)put("changed"+r,db.prepare(M+"ch>? AND id<=? LIMIT 60").bind(r,since,after));
+  if(r[0]==="m")put("duel"+r,db.prepare("SELECT 1 AS y FROM duel WHERE id=?1 AND (p1=?2 OR p2=?2) AND p2 IS NOT NULL AND p2<>'bot'").bind(r.slice(2),uid));
+  if(r==="w")put("here",db.prepare("SELECT uid FROM profile WHERE t>? ORDER BY t DESC LIMIT 40").bind(now-HERE));
+ }
+ put("rooms",db.prepare("SELECT room.id AS r,room.k,room.n,room.pic,room.s,room.t,m.role AS o,m.mute,m.pin,m.since,c.id AS i,c.uid AS u,CASE WHEN c.hide>0 THEN '' ELSE substr(c.x,1,90) END AS x,c.t AS ct,c.k AS ck,c.hide AS ch,"
    +"(SELECT COUNT(*) FROM (SELECT 1 FROM chat WHERE r=room.id AND id>max(m.seen,m.since) AND uid<>?1 AND hide=0 AND k<>2 LIMIT 99)) AS un,"
    +"(SELECT COUNT(*) FROM member WHERE r=room.id) AS c,(SELECT group_concat(uid) FROM (SELECT uid FROM member WHERE r=room.id LIMIT 4)) AS f"
-   +" FROM member m JOIN room ON room.id=m.r LEFT JOIN chat c ON c.id=(SELECT max(id) FROM chat WHERE r=room.id AND id>m.since) WHERE m.uid=?1 ORDER BY room.t DESC LIMIT 100").bind(uid),
-  db.prepare("SELECT CASE WHEN a=?1 THEN b ELSE a END AS u,s,a=?1 AS mine FROM friend WHERE a=?1 OR b=?1 ORDER BY t DESC LIMIT 500").bind(uid),
-  db.prepare("SELECT id AS i,k,u,r,t FROM note WHERE uid=? ORDER BY id DESC LIMIT 30").bind(uid),
-  db.prepare("SELECT b FROM block WHERE a=?").bind(uid),
-  db.prepare("SELECT nt,ring FROM profile WHERE uid=?").bind(uid)
- ])).map(x=>x.results);
- Object.assign(out,{rooms:rooms.map(({f,...x})=>({...x,f:f.split(",")})),fr:fr.map(x=>[x.u,x.s,x.mine]),notes,block:block.map(x=>x.b),nt:mine[0]?.nt||0,ring:mine[0]?.ring||""});
- ids.push(...fr.map(x=>x.u),...notes.map(x=>x.u),...rooms.flatMap(x=>[x.u,...x.f.split(",")]));
+   +" FROM member m JOIN room ON room.id=m.r LEFT JOIN chat c ON c.id=(SELECT max(id) FROM chat WHERE r=room.id AND id>m.since) WHERE m.uid=?1 ORDER BY room.t DESC LIMIT 100").bind(uid));
+ put("fr",db.prepare("SELECT CASE WHEN a=?1 THEN b ELSE a END AS u,s,a=?1 AS mine FROM friend WHERE a=?1 OR b=?1 ORDER BY t DESC LIMIT 500").bind(uid));
+ put("notes",db.prepare("SELECT id AS i,k,u,r,t FROM note WHERE uid=? ORDER BY id DESC LIMIT 30").bind(uid));
+ put("block",db.prepare("SELECT b FROM block WHERE a=?").bind(uid));
+ put("mine",db.prepare("SELECT nt,ring FROM profile WHERE uid=?").bind(uid));
+ const got={};(await db.batch(all.map(e=>e.st))).forEach((v,i)=>{got[all[i].name]=v;});const rows=n=>got[n]?.results||[];
+ const rooms=rows("rooms"),fr=rows("fr"),notes=rows("notes"),mine=rows("mine")[0];
+ Object.assign(out,{rooms:rooms.map(({f,...v})=>({...v,f:f.split(",")})),fr:fr.map(v=>[v.u,v.s,v.mine]),notes,block:rows("block").map(v=>v.b),nt:mine?.nt||0,ring:mine?.ring||""});
+ const ids=[uid,...fr.map(v=>v.u),...notes.map(v=>v.u),...rooms.flatMap(v=>[v.u,...v.f.split(",")])],fresh=[],later=[];
  for(const [r,after] of q){
-  const room=entry.get(r);if(!room){out.q[r]=null;continue;}
-  const from=Math.max(int(after,ID),room.me?.since||0),news=(await db.prepare(M+"id>? ORDER BY id DESC LIMIT "+SHOW).bind(r,from).all()).results.reverse();
-  // since is 0 for a room the client has just opened: it has no older messages that could have changed
-  const changed=after&&since?(await db.prepare(M+"ch>? AND id<=? LIMIT 60").bind(r,since,from).all()).results:[],m=show([...changed,...news]);
-  out.q[r]={m,old:await quotes(db,r,m),more:news.length===SHOW};
-  if(room.me)out.q[r].mem=(await db.prepare("SELECT uid AS u,role AS o,seen AS s FROM member WHERE r=? ORDER BY t").bind(r).all()).results;
-  if(room.k==="w"){out.here=(await db.prepare("SELECT uid FROM profile WHERE t>? ORDER BY t DESC LIMIT 40").bind(now-HERE).all()).results.map(x=>x.uid);}
-  ids.push(...m.map(x=>x.u),...out.q[r].old.map(x=>x.u),...(out.q[r].mem||[]).map(x=>x.u),...(out.here||[]));
-  if(!after)out.p=await people(db,[...m.map(x=>x.u),...out.q[r].old.map(x=>x.u),...(out.q[r].mem||[]).map(x=>x.u),...(out.here||[])]);
+  const mem=rows("mem"+r),me=mem.find(m=>m.u===uid);
+  if(r!=="w"&&!me&&!rows("duel"+r).length){out.q[r]=null;continue;} // not this learner's room: what was read is dropped here
+  if(me&&got["seen"+r].meta.changes&&r[0]==="d")bell(mem.filter(m=>m!==me).map(m=>m.u));
+  const news=rows("news"+r).filter(m=>m.i>(me?.since||0)).reverse(),m=show([...rows("changed"+r).filter(v=>v.i>(me?.since||0)),...news]),b=out.q[r]={m,old:[],more:news.length===SHOW};
+  if(me)b.mem=mem.map(({since:_,...v})=>v);
+  if(r==="w")out.here=rows("here").map(v=>v.uid);
+  (after?ids:fresh).push(...m.map(v=>v.u),...(b.mem||[]).map(v=>v.u),...(r==="w"?out.here:[]));
+  later.push(quotes(db,r,m).then(l=>{b.old=l;}));
  }
  // only learners who were active since the last answer can have changed; the client asks "who" for anyone it does not know
- out.p=[...(out.p||[]),...await people(db,ids,since)];
+ const [a,b]=await Promise.all([people(db,ids,since),people(db,fresh),...later]);out.p=[...b,...a];
  return out;
 }
 const ACTS={
- async sync(c){
-  const {db,uid,x}=c;
-  if(x.nt)await db.prepare("UPDATE profile SET nt=max(nt,?) WHERE uid=?").bind(int(x.nt,ID),uid).run();
-  return sync(c);
- },
+ sync,
  async old({db,uid,x}){
   const room=await enter(db,uid,x.r),l=show((await db.prepare(M+"id<? AND id>? ORDER BY id DESC LIMIT "+SHOW).bind(x.r,int(x.i,ID),room.me?.since||0).all()).results.reverse()),old=await quotes(db,x.r,l);
   return {m:l,old,more:l.length===SHOW,p:await people(db,[...l,...old].map(m=>m.u))};
@@ -106,19 +110,26 @@ const ACTS={
  async me({db,uid,x,now}){if(!String(x.name||"").trim())no("name");return {...await dress(db,uid,x,now),win:await wins(db,uid)};},
  async say(c){
   const {db,uid,x,now}=c,r=String(x.r||"w");if(!String(x.name||"").trim())no("name");
-  const room=await enter(db,uid,r),open=room.k==="w"||room.k==="m",k=x.pic&&!open?1:0,text=k?String(x.pic):open?tidy(x.x,200):letter(x.x,2000),bad=open&&unsafe(text);
+  const open=r==="w"||r[0]==="m",k=x.pic&&!open?1:0,text=k?String(x.pic):open?tidy(x.x,200):letter(x.x,2000),bad=open&&unsafe(text);
   if(!text)no("invalid");if(bad)no(bad);
-  if(room.k==="d"&&!(await friends(db,uid,room.others)).length)no("stranger",403);
-  if(room.k==="m"&&await blocked(db,uid,room.others[0]))no("stranger",403);
-  if(k&&!await db.prepare("SELECT 1 AS y FROM pic WHERE id=? AND uid=? AND k='m'").bind(text,uid).first())no("invalid");
-  await dress(db,uid,x,now);await pace(db,uid,now);
-  const re=int(x.re,ID),ok=re&&await db.prepare("SELECT 1 AS y FROM chat WHERE id=? AND r=?").bind(re,r).first(),{id}=await post(db,r,uid,k,text,now,ok?re:null);
-  if(room.me)await db.batch([db.prepare("UPDATE room SET t=? WHERE id=?").bind(now,r),db.prepare("UPDATE member SET seen=? WHERE r=? AND uid=?").bind(id,r,uid)]);
+  const yes=q=>q.first().then(Boolean),[room,friend,mine]=await Promise.all([enter(db,uid,r),
+   r[0]!=="d"||yes(db.prepare("SELECT 1 AS y FROM member m JOIN friend f ON f.s=1 AND ((f.a=?2 AND f.b=m.uid) OR (f.b=?2 AND f.a=m.uid)) WHERE m.r=?1 AND m.uid<>?2").bind(r,uid)),
+   !k||yes(db.prepare("SELECT 1 AS y FROM pic WHERE id=? AND uid=? AND k='m'").bind(text,uid)),
+   dress(db,uid,x,now)]);
+  if(!friend||room.k==="m"&&await blocked(db,uid,room.others[0]))no("stranger",403);
+  if(!mine)no("invalid");
+  // the message goes in only where pace() lets it, in the same trip
+  const [sent]=await db.batch([
+   db.prepare("INSERT INTO chat(uid,x,t,r,k,re) SELECT ?1,?2,?3,?4,?5,(SELECT id FROM chat WHERE id=?6 AND r=?4) FROM profile WHERE uid=?1 AND max(0,mc-(?3-mt)/4000.0)<4 RETURNING id").bind(uid,text,now,r,k,int(x.re,ID)),
+   paced(db,uid,now),
+   db.prepare("UPDATE room SET t=? WHERE id=?").bind(now,r),
+   db.prepare("UPDATE member SET seen=max(seen,coalesce((SELECT max(id) FROM chat WHERE r=?1 AND uid=?2),0)) WHERE r=?1 AND uid=?2").bind(r,uid)]);
+  if(!sent.results.length)no("slow",429);
   if(Math.random()<.03){
    const old="(SELECT id FROM chat WHERE r=?1 ORDER BY id DESC LIMIT 1 OFFSET "+(room.k==="w"?KEEP.w:KEEP.p)+")";
    await db.batch([db.prepare("DELETE FROM report WHERE mid IN(SELECT id FROM chat WHERE r=?1 AND id<"+old+")").bind(r),db.prepare("DELETE FROM chat WHERE r=?1 AND id<"+old).bind(r),db.prepare("DELETE FROM chat WHERE r>='m:' AND r<'m;' AND t<?").bind(now-DAY)]);
   }
-  c.bell(room.others);return sync(c);
+  c.bell(room.others,room.rings);return sync(c);
  },
  async del(c){const {db,uid,x,now}=c,m=await c.message();await db.prepare("UPDATE chat SET hide=1,ch=? WHERE id=? AND uid=? AND k<>2").bind(now,m.id,uid).run();if(m.k===1&&m.uid===uid)await db.prepare("DELETE FROM pic WHERE id=? AND uid=?").bind(m.x,uid).run();c.bell(m.room.others);return {ok:1};},
  async react(c){
@@ -215,7 +226,7 @@ export async function onRequestPost({request,env,waitUntil}){
  if(request.headers.get("Origin")!==new URL(request.url).origin)return json({error:"origin"},403);
  let x;try{const s=await request.text();if(s.length>430000)throw 0;x=JSON.parse(s);if(s.length>12000&&x.a!=="pic")throw 0;}catch{return json({error:"invalid"},400);}
  const db=env.DB,uid=await who(x?.id),act=Object.hasOwn(ACTS,x?.a)&&ACTS[x.a];if(!uid||!act)return json({error:"invalid"},400);
- const c={db,uid,x,now:Date.now(),u:String(x.u),bell(to){const p=ring(db,to).catch(()=>{});waitUntil?.(p);},
+ const c={db,uid,x,now:Date.now(),u:String(x.u),bell(to,known){const p=ring(db,to,known).catch(()=>{});waitUntil?.(p);},
   async named(){if(!await db.prepare("SELECT 1 AS y FROM profile WHERE uid=?").bind(uid).first())no("name");},
   async known(){await c.named();if(!isUid(c.u)||c.u===uid||!await db.prepare("SELECT 1 AS y FROM profile WHERE uid=?").bind(c.u).first())no("gone",404);},
   async group(){const room=await enter(db,uid,String(x.r));return room.k==="g"?room:no("gone",404);},

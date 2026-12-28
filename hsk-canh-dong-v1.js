@@ -461,7 +461,7 @@ Stage(".hp-versus,.hp-field","hz-song-race",function(){return [HAC];},plain,null
  B.flush(T[HAC],W,H);
 });
 /* Thả Hạc: in the game hsk-games-v1.js moves the cranes (window.HSKHac); on the card and the start screen they hover with their word. */
-Stage(".hp-kites,#hpAir","hz-song-air",function(){return [HAC];},function(w,h,host){
+[[".hp-kites,#hpAir","hz-song-air"],[".fd-art","hz-song-ford"]].forEach(function(at){Stage(at[0],at[1],function(){return [HAC];},function(w,h,host){
  return {w:w,h:h,host:host,kites:host.id==="hpAir"?null:[].filter.call(host.querySelectorAll(".hp-kite"),function(e){return e.offsetWidth;}).map(function(e){var s=parseFloat(getComputedStyle(e).scale)||1;return {el:e,s:s,x:e.offsetLeft+75,y:e.offsetTop+75-17*s};})};
 },null,function(B,T,o,t){
  if(o.kites)o.kites.forEach(function(q,i){
@@ -470,7 +470,7 @@ Stage(".hp-kites,#hpAir","hz-song-air",function(){return [HAC];},function(w,h,ho
  });
  else (window.HSKHac||[]).forEach(function(q){free(B,q);});
  B.flush(T[HAC],o.w,o.h);
-});
+});});
 // A compact moving canvas keeps the wing mesh independent of the size of the scenery.
 // Offset the follower's beat and vary lift continuously between flapping and gliding.
 Stage(".valley .wings","hz-song-login",function(){return [HAC];},plain,null,function(B,T,o,t){

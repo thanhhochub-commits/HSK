@@ -100,6 +100,22 @@ while(queue.length){
   if(/\.(?:html|css|js)$/.test(file))scan(file,bytes.toString("utf8"));
 }
 if(missing.size)throw Error("Missing site assets: "+[...missing].join(", "));
+// The HSKK viewer uses these exact cleaned question PDFs via the same-origin Pages Function.
+const hskkManifest=JSON.parse(await fs.readFile(path.join(root,"hskk-papers-clean","manifest.json"),"utf8"));
+const hskkEntries=Object.entries(hskkManifest);
+const hskkCtx={window:{}};
+new (await import("node:vm")).Script(await fs.readFile(path.join(root,"hskk-source-catalog-v1.js"),"utf8")).runInNewContext(hskkCtx);
+const hskkCodes=new Set(hskkCtx.window.HSKKSourceCatalog.map(p=>p.code));
+if(hskkEntries.length!==40||hskkCodes.size!==40)throw Error("Expected all 40 HSKK papers");
+for(const [code,info] of hskkEntries){
+ if(!/^H[789]\d{4}$/.test(code)||!hskkCodes.has(code)||!Number.isSafeInteger(info.size)||info.size<5||info.size>2*1024*1024||!/^[a-f0-9]{64}$/.test(info.sha256))throw Error("Invalid HSKK manifest "+code);
+ const file="hskk-papers-clean/"+code+".pdf",bytes=await fs.readFile(path.join(root,file));
+ if(bytes.length!==info.size||bytes.subarray(0,5).toString()!=="%PDF-"||createHash("sha256").update(bytes).digest("hex")!==info.sha256)throw Error("Incorrect HSKK PDF bytes "+code);
+ await fs.mkdir(path.dirname(path.join(output,file)),{recursive:true});
+ await fs.writeFile(path.join(output,file),bytes);published.push(file);
+}
+console.log("PASS: 40 verified HSKK question PDFs included in dist");
+
 for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","hsk-billing-v18-1.js","hsk-atelier-hero-v44.svg"]){
   if(!seen.has(file))throw Error("Essential V45b asset missing: "+file);
 }

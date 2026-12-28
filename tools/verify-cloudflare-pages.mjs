@@ -373,3 +373,16 @@ assert.doesNotMatch(originalPage,/<canvas|<iframe|type="file"/);assert.doesNotMa
 new (await import("node:vm")).Script(await fs.readFile(path.join(root,"duck-original-practice-v830.js"),"utf8"));
 console.log("PASS: original HSK1 native web paper, 40 answers, 8 groups, no PDF or file input");
 
+
+// All clean HSKK papers must survive the Cloudflare packaging step byte-for-byte.
+{
+ const manifest=JSON.parse(await fs.readFile(path.resolve("hskk-papers-clean/manifest.json"),"utf8"));
+ const {createHash}=await import("node:crypto");
+ assert.equal(Object.keys(manifest).length,40);
+ for(const [code,info] of Object.entries(manifest)){
+  const bytes=await fs.readFile(path.join(root,"hskk-papers-clean",code+".pdf"));
+  assert.equal(bytes.length,info.size,code);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),info.sha256,code);
+ }
+ console.log("PASS: all 40 clean HSKK question PDFs in the deployed package");
+}

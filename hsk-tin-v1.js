@@ -11,7 +11,7 @@ const I=Object.fromEntries(Object.entries({
  find:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',side:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path class="fill" d="M14.5 4.5H18a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-3.5z"/>',edit:'<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM13.5 7.5l3 3"/>',bell:'<path d="M6 16h12c-1.5-1.5-1.5-3-1.5-6a4.5 4.5 0 0 0-9 0c0 3 0 4.5-1.5 6zM10.5 19h3"/>',
  people:'<circle cx="9" cy="8.5" r="3.3"/><path d="M3 19c.4-3.6 2.6-5.5 6-5.5s5.6 1.9 6 5.5M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 13.9c2 .7 3.2 2.4 3.5 5.1"/>',down:'<path d="m7 10 5 5 5-5"/>',out:'<path d="M14 5H5.5v14H14M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/>',bin:'<path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7M10.3 10.5v5.5M13.7 10.5v5.5"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
  sticker:'<path d="M20 12.5V7a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 7v10a2.5 2.5 0 0 0 2.5 2.5H13zM13 19.5V15a2.5 2.5 0 0 1 2.5-2.5H20M8.8 9v.1M13.7 9v.1M8.5 12c1 1.3 2.7 1.6 4 .9"/>',words:'<path d="M5 6.5h9M9.5 4v2.5M12.5 6.5c-.8 4-3.5 7-7.5 8.5M7 9.5c1.2 2.3 3 4 5.5 5M12.5 20l4-9.5 4 9.5M14 17h5"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>',reply:'<path d="M9.5 6 4.5 11l5 5M4.5 11h9a6 6 0 0 1 6 6v1.5"/>',at:'<circle cx="12" cy="12" r="3.5"/><path d="M15.5 8.5V13c0 1.5.8 2.5 2 2.5s2.5-1.2 2.5-3.5a8 8 0 1 0-3 6.2"/>',flag:'<path d="M6 20.5V4.5c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>',hide:'<path d="M3.5 12S6.5 6.5 12 6.5 20.5 12 20.5 12 17.5 17.5 12 17.5 3.5 12 3.5 12zM4.5 4.5l15 15"/>',undo:'<path d="M4.5 9.5h10a5 5 0 0 1 0 10H8M8 5.5l-4 4 4 4"/>',cam:'<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.2"/>',
- send:'<path d="M4 12 20 4.5 15.5 20l-4-6.5z"/><path d="M11.5 13.5 20 4.5"/>',talk:'<path d="M4 5h16v11.5h-8L7 20.5v-4H4zM8 9.3h8M8 12.6h5"/>',pin:'<path d="M8 4h8l-1 7 3 3H6l3-3zM12 14v6"/>',mute:'<path d="M6 16h12c-1.5-1.5-1.5-3-1.5-6A4.5 4.5 0 0 0 9 6.6M7.5 10c0 3 0 4.5-1.5 6M10.5 19h3M4 4l16 16"/>',
+ send:'<path d="M4 12 20 4.5 15.5 20l-4-6.5z"/><path d="M11.5 13.5 20 4.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',talk:'<path d="M4 5h16v11.5h-8L7 20.5v-4H4zM8 9.3h8M8 12.6h5"/>',pin:'<path d="M8 4h8l-1 7 3 3H6l3-3zM12 14v6"/>',mute:'<path d="M6 16h12c-1.5-1.5-1.5-3-1.5-6A4.5 4.5 0 0 0 9 6.6M7.5 10c0 3 0 4.5-1.5 6M10.5 19h3M4 4l16 16"/>',
  love:'<path class="a" d="M12 20C5 15.5 3.5 11.5 4.5 8.5 5.7 5 10 4.7 12 8c2-3.3 6.3-3 7.5.5 1 3-.5 7-7.5 11.5z"/>',like:'<path class="b" d="M8 11.5 12 4c2 .3 2.7 1.7 2.2 4l-.4 2H19c1.2 0 1.9 1 1.6 2.2l-1.4 5.6c-.3 1-1 1.7-2.2 1.7H8zM3.5 11.5H8v8H3.5z"/>',
  laugh:'<circle class="c" cx="12" cy="12" r="8.5"/><path d="M7.5 9.8c.7-.9 1.8-.9 2.5 0M14 9.8c.7-.9 1.8-.9 2.5 0"/><path class="d" d="M7.5 13h9c-.4 2.8-2 4.2-4.5 4.2S7.9 15.8 7.5 13z"/>',wow:'<circle class="c" cx="12" cy="12" r="8.5"/><path d="M8.8 9.6v.1M15.2 9.6v.1"/><ellipse class="d" cx="12" cy="14.8" rx="1.8" ry="2.3"/>',sad:'<circle class="c" cx="12" cy="12" r="8.5"/><path d="M8.8 9.8v.1M15.2 9.8v.1M8.5 16.2c1.7-2 5.3-2 7 0"/>'
 }).map(([k,d])=>[k,'<svg class="zl-i" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'])),RX=[["love","Thương"],["like","Thích"],["laugh","Haha"],["wow","Ngạc nhiên"],["sad","Buồn"]];
@@ -20,7 +20,9 @@ const STICK=[["赞","Hay quá"],["你好","Xin chào",0],["早安","Chào buổi
 const sticker=n=>{const [z,v,p]=STICK[n-1]||STICK[0];return p==null?'<span class="zl-like1" role="img" aria-label="Thích">'+I.like+'</span>':'<span class="zl-st"><i style="background-position:'+p%6*20+'% '+(p>5?100:0)+'%"></i><b lang="zh-CN">'+z+'</b><small>'+v+'</small></span>';};
 const PHRASES=["你好！","加油！","谢谢！","哈哈","我不懂","再见！","没关系","你在做什么？","一起学习吧！","明天见！"],W="w",HERE=200000;
 const Z={tok:"",rooms:[],fr:[],notes:[],block:[],here:[],nt:0,ring:"",box:new Map(),tab:"talk",r:"",at:"list",since:0,off:0,open:false,find:"",found:null,re:null,menu:0,err:"",wait:[],draft:{},match:null,mun:0,typ:"",act:Date.now(),pane:"",tray:"",pins:false,shut:{}};
-const wide=()=>innerWidth>900,on=()=>HP.A?.urlPage()==="chat"&&view()==="room",shown=()=>!document.hidden&&(on()||Z.open)&&!!Z.r&&(Z.at!=="list"||Z.el.offsetWidth>=700);
+const wide=()=>innerWidth>900,on=()=>HP.A?.urlPage()==="chat"&&view()==="room",shown=()=>!document.hidden&&(on()||Z.open)&&!!Z.r&&(Z.at!=="list"||cols()>=700);
+/* The floating messenger looks like Messenger: a card with the talks and, beside it, a card with the open talk (duo). On a phone it is one sheet, in a match one small window. */
+const duo=()=>innerWidth>=740&&!fight(),flo=()=>Z.el.classList.contains("is-float"),two=()=>Z.el.classList.contains("is-duo"),cols=()=>two()?0:Z.el.offsetWidth;
 const now=()=>Date.now()+Z.off,prefs=()=>S().chat||(S().chat={}),muted=u=>(S().mute||[]).includes(u),who=u=>P.get(u)||{u,name:"Học viên",look:NOBODY,lv:1,t:0};
 const nameOf=u=>u===C.me?"Bạn":who(u).name,rel=u=>Z.fr.find(f=>f[0]===u),isFriend=u=>rel(u)?.[1]===1,room=r=>Z.rooms.find(x=>x.r===r),peer=x=>x.f.find(u=>u!==C.me)||C.me,box=r=>{if(!Z.box.has(r))Z.box.set(r,{m:[],old:new Map(),mem:[],pins:[],more:false,full:false});return Z.box.get(r);};
 const put=(q,html)=>{const el=typeof q==="string"?$(q,Z.el):q;if(!el||el._h===html)return false;el._h=html;el.innerHTML=html;return true;};
@@ -46,7 +48,7 @@ const unread=()=>Z.rooms.reduce((n,x)=>n+(x.mute?0:x.un),0)+Z.mun+asks().length+
 /* The rooms on screen: their news comes with every answer, and they count as read. */
 function base(){
  const q=[],want=r=>{const b=box(r);q.push([r,b.full?b.m.at(-1)?.i||0:0]);};
- if(shown()&&Z.r)want(Z.r);if(Z.match&&Z.match.r!==q[0]?.[0])want(Z.match.r);
+ if(shown()&&Z.r)want(Z.r);if(Z.match&&Z.match.r!==q[0]?.[0])want(Z.match.r);else if(Z.open&&flo()&&!Z.match&&Z.r!==W)want(W); // the world channel brings the people who are here
  return {q,since:Z.since};
 }
 async function call(a,x={}){const b=base(),v=await api(a,{...b,...x});if(v.q){await meet(v);take(v,b.q);}return v;}
@@ -138,7 +140,7 @@ function badge(){
 /* ---------- drawing ---------- */
 const tools=()=>'<span class="zl-win-b">'+icon("big","zlBig","Mở cả trang")+icon("x","zlShut","Thu vào bong bóng")+'</span>';
 Z.el=document.createElement("section");Z.el.className="zl";Z.el.setAttribute("aria-label","Tin nhắn");
-Z.el.innerHTML='<div class="zl-list"><header class="zl-bar0"><b>Tin nhắn</b>'+tools()+'</header><div class="zl-top"></div><div class="zl-tabs" role="tablist"></div><div class="zl-body"></div></div>'
+Z.el.innerHTML='<div class="zl-list"><header class="zl-bar0"><b>Tin nhắn</b>'+icon("find","zlLook","Tìm bạn, nhóm, mã")+tools()+'</header><div class="zl-top"></div><div class="zl-live"></div><div class="zl-tabs" role="tablist"></div><div class="zl-body"></div>'+icon("plus","zlGroup","Tạo nhóm học").replace("zl-b","zl-b zl-plus")+'</div>'
  +'<div class="zl-conv"><header class="zl-head"></header><div class="zl-pins"></div><ol class="ch-list" id="chList" role="log" aria-label="Tin nhắn" tabindex="0"></ol><button type="button" class="btn sm ch-new" id="chNew" data-hp="chDown" hidden>Có tin mới</button><div class="ch-foot"></div></div><div class="zl-info"></div>';
 const small=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?clock(t):n-d<6*864e5?["CN","T2","T3","T4","T5","T6","T7"][d.getDay()]:d.getDate()+"/"+(d.getMonth()+1);};
 function rowHtml(r){
@@ -150,6 +152,7 @@ const person=(u,sub,tools)=>'<div class="zl-row is-p"><button type="button" clas
 const relTools=u=>{const f=rel(u);return u===C.me?"":isFriend(u)?btn("Nhắn tin","zlDm",'data-u="'+u+'"',"sm"):!f?btn("Kết bạn","zlAdd",'data-u="'+u+'"',"sm"):f[2]?btn("Thu hồi lời mời","zlNo",'data-u="'+u+'"',"secondary sm"):btn("Đồng ý","zlYes",'data-u="'+u+'"',"sm")+btn("Từ chối","zlNo",'data-u="'+u+'"',"secondary sm");};
 const noteText=n=>n.k==="yes"?"đã đồng ý kết bạn":"đã thêm bạn vào nhóm "+(room(n.r)?.n||"");
 const code=()=>C.me.slice(0,8).toUpperCase(),fold=t=>t.toLowerCase().replace(/đ/g,"d").normalize("NFD").replace(/\p{M}/gu,"");
+const blank=(t,p,x="")=>'<div class="zl-blank"><img src="hsk-hac-bay.webp" alt="" width="118" height="105"><b>'+t+'</b><p>'+p+'</p>'+x+'</div>';
 function talks(){return [...(Z.match?[Z.match.r]:[]),W,...Z.rooms.filter(x=>x.k==="g"||x.i||x.r===Z.r).sort((a,b)=>b.pin-a.pin||b.t-a.t).map(x=>x.r)];}
 function bodyHtml(){
  const f=fold(Z.find.trim()),hit=t=>fold(t).includes(f);
@@ -157,7 +160,8 @@ function bodyHtml(){
   const l=talks().filter(r=>hit(roomName(r))),known=Z.fr.filter(x=>x[1]&&hit(who(x[0]).name)&&!l.some(r=>room(r)?.k==="d"&&peer(room(r))===x[0])),more=(Z.found||[]).filter(u=>!isFriend(u));
   return (l.length||known.length?'<h3>Trò chuyện và bạn bè</h3>'+l.map(rowHtml).join("")+known.map(x=>person(x[0],ago(x[0]),relTools(x[0]))).join(""):"")+'<h3>Học viên HSK HeZi</h3>'+(f.length<2?'<p class="zl-none">Gõ ít nhất hai chữ.</p>':!Z.found?'<p class="zl-none">Đang tìm…</p>':more.length?more.map(u=>person(u,"HSK "+(who(u).lv>=7?"7–9":who(u).lv)+", mã "+u.slice(0,8).toUpperCase(),relTools(u))).join(""):'<p class="zl-none">Không thấy ai khác tên này. Hỏi bạn của bạn mã 8 ký tự rồi nhập vào ô tìm.</p>');
  }
- if(Z.tab==="talk")return talks().map(rowHtml).join("")+(Z.rooms.length?"":'<p class="zl-none">Kết bạn để nhắn riêng và lập nhóm. Gõ tên bạn của bạn vào ô tìm ở trên.</p>');
+ if(Z.tab==="new"){const l=talks().filter(r=>r[0]==="m"?Z.mun:room(r)?.un||r===Z.r&&r!==W);return l.length?l.map(rowHtml).join(""):blank("Đã đọc hết tin nhắn","Tin mới chưa đọc sẽ nằm ở đây.");}
+ if(Z.tab==="talk")return talks().map(rowHtml).join("")+(Z.rooms.length?"":flo()?blank("Chưa có cuộc trò chuyện riêng","Tìm bạn học để nhắn tin, hoặc bấm dấu + để tạo nhóm học cùng nhau.",btn("Tìm bạn học","zlLook","","secondary sm")):'<p class="zl-none">Kết bạn để nhắn riêng và lập nhóm. Gõ tên bạn của bạn vào ô tìm ở trên.</p>');
  if(Z.tab==="friend"){
   const a=asks(),sent=Z.fr.filter(x=>!x[1]&&x[2]),l=Z.fr.filter(x=>x[1]).sort((p,q)=>alive(q[0])-alive(p[0])||who(p[0]).name.localeCompare(who(q[0]).name,"vi"));
   return '<div class="zl-code"><span>Mã bạn bè của bạn</span><b>'+code()+'</b>'+btn("Sao chép lời mời","zlCode","","secondary sm")+'</div>'
@@ -171,9 +175,12 @@ function bodyHtml(){
   +'<h3>Gần đây</h3>'+(Z.notes.length?Z.notes.map(n=>'<button type="button" class="zl-row'+(n.i>Z.nw?" is-new":"")+'" data-hp="'+(room(n.r)?"zlOpen":"chCard")+'" data-r="'+esc(n.r)+'" data-u="'+n.u+'">'+HP.face(who(n.u))+'<span class="zl-mid"><b>'+esc(who(n.u).name)+'</b><small>'+esc(noteText(n))+'</small></span><span class="zl-end"><time>'+small(n.t)+'</time></span></button>').join(""):'<p class="zl-none">Khi có người đồng ý kết bạn hoặc thêm bạn vào nhóm, bạn sẽ thấy ở đây.</p>');
 }
 function paintList(){
+ if(Z.tab==="new"&&!flo())Z.tab="talk";
  const n=asks().length,k=Z.notes.filter(x=>x.i>Z.nt).length,t=Z.rooms.reduce((s,x)=>s+(x.mute?0:x.un),0)+Z.mun,pill=c=>c?'<em class="zl-n">'+(c>99?"99+":c)+'</em>':"";
  put(".zl-top",'<button type="button" class="zl-me" data-action="nav" data-to="chat?view=me" aria-label="Tùy chỉnh hồ sơ của bạn" title="Tùy chỉnh hồ sơ">'+HP.face(mine())+'</button><label class="zl-find">'+I.find+'<input type="search" id="zlFind" autocomplete="off" maxlength="40" aria-label="Tìm bạn, nhóm hoặc mã bạn bè" placeholder="Tìm bạn, nhóm, mã"></label>'+icon("group","zlGroup","Tạo nhóm"));
- put(".zl-tabs",[["talk","Tin nhắn",t],["friend","Bạn bè",n],["note","Thông báo",k]].map(x=>'<button type="button" role="tab" data-hp="zlTab" data-k="'+x[0]+'" aria-selected="'+(Z.tab===x[0])+'">'+x[1]+pill(x[2])+'</button>').join(""));
+ const live=flo()?[...new Set([...Z.fr.filter(f=>f[1]&&alive(f[0])).map(f=>f[0]),...Z.here.filter(u=>P.has(u))])].filter(u=>u!==C.me&&!Z.block.includes(u)):[],n1=live.length;
+ put(".zl-live",flo()&&nick()&&HP.A?'<div class="zl-lh"><b>Đang trực tuyến</b><em>'+n1+(Z.here.length>=40?"+":"")+'</em>'+link("Thi đấu","games","sm")+'</div><div class="zl-faces"><button type="button" data-action="nav" data-to="chat?view=me" title="Tùy chỉnh hồ sơ">'+HP.face(mine())+'<span>Bạn</span></button>'+live.map(u=>'<button type="button" data-hp="'+(isFriend(u)?"zlDm":"chCard")+'" data-u="'+u+'" title="'+esc(who(u).name)+'"><span class="zl-f">'+HP.face(who(u))+'<i class="zl-on"></i></span><span>'+esc(who(u).name)+'</span></button>').join("")+'</div>':"");
+ put(".zl-tabs",(flo()?[["talk","Tất cả",0],["new","Chưa đọc",t],["friend","Bạn bè",n],["note","Thông báo",k]]:[["talk","Tin nhắn",t],["friend","Bạn bè",n],["note","Thông báo",k]]).map(x=>'<button type="button" role="tab" data-hp="zlTab" data-k="'+x[0]+'" aria-selected="'+(Z.tab===x[0])+'">'+x[1]+pill(x[2])+'</button>').join(""));
  put(".zl-body",nick()?bodyHtml():'<form id="chName" class="zl-hello"><h2>Đặt tên để bắt đầu</h2><p>Bạn bè thấy tên này trong tin nhắn, bảng hạng và trận đấu.</p><input id="zlNick" maxlength="20" autocomplete="nickname" aria-label="Tên của bạn" placeholder="Tên của bạn"><button class="btn">Vào nhắn tin</button></form>');
 }
 function paintHead(){
@@ -181,7 +188,7 @@ function paintHead(){
  const typ=Z.typ&&nameOf(Z.typ),sub=typ?(x?.k==="g"?esc(typ)+" đang nhập…":"Đang nhập…"):r===W?(Z.here.length?Z.here.length+(Z.here.length>=40?"+":"")+" người đang có mặt":"Ai cũng đọc được kênh này"):r[0]==="m"?"Đối thủ của bạn":x?.k==="d"?ago(peer(x)):(x?.c||0)+" thành viên";
  const k=r===W?"w":r[0];
  put(".zl-head",'<span class="zl-back">'+icon("back","zlBack","Về danh sách")+'</span><button type="button" class="zl-p" data-hp="zlInfo" title="Xem thông tin">'+roomFace(r)+'<span class="zl-mid"><b>'+esc(roomName(r))+'</b><small'+(typ?' class="is-typ"':"")+'>'+(k==="g"&&!typ?I.people:"")+sub+'</small></span></button>'
-  +(k==="g"?'<span class="zl-far">'+icon("group","zlMore","Thêm bạn vào nhóm")+'</span>':"")+(k==="m"?"":'<span class="zl-far">'+icon("find","zlSeek","Tìm trong cuộc trò chuyện")+'</span>')+icon("side","zlInfo","Bảng thông tin",'aria-pressed="'+(Z.el.offsetWidth<1080?Z.at==="info":Z.side!==false)+'"')+tools());
+  +(k==="g"?'<span class="zl-far">'+icon("group","zlMore","Thêm bạn vào nhóm")+'</span>':"")+(k==="m"?"":'<span class="zl-far">'+icon("find","zlSeek","Tìm trong cuộc trò chuyện")+'</span>')+icon("side","zlInfo","Bảng thông tin",'aria-pressed="'+(cols()<1080?Z.at==="info":Z.side!==false)+'"')+(two()?'<span class="zl-win-b">'+icon("x","zlEnd","Đóng cuộc trò chuyện")+'</span>':tools()));
 }
 /* Links open in a new tab; a link to a match room becomes a button. */
 const invite=t=>{const m=String(t).match(/^(?:https?:\/\/[^\s/]+\/)?#games\?play=([a-z]+)&room=(\d{5})$/);return m&&{g:m[1],code:m[2]};};
@@ -197,19 +204,19 @@ function msgHtml(m,l,at){
 }
 function listHtml(){
  const r=Z.r,b=box(r),k=r===W?"w":r[0],l=b.m.filter(m=>!(m.h&&(k==="w"||k==="m"))&&!((k==="w"||k==="g")&&muted(m.u))),wait=Z.wait.filter(w=>w.r===r),ctx={k,byId:new Map(b.m.map(m=>[m.i,m])),old:b.old};
- if(!l.length&&!wait.length)return '<li class="ch-none">'+(!b.full?"Đang tải tin nhắn…":k==="m"?"Chúc đối thủ một câu trước khi vào trận.":"Chưa có tin nhắn. Hãy gửi lời chào trước.")+'</li>';
+ if(!l.length&&!wait.length)return '<li class="ch-none">'+(!b.full?"Đang tải tin nhắn…":k==="m"?"Chúc đối thủ một câu trước khi vào trận.":flo()?blank("Chưa có tin nhắn nào",k==="w"?"Mọi người học HSK HeZi cùng trò chuyện ở đây.":"Gửi lời chào, một nhãn dán, hoặc rủ nhau thi đấu nhé!",btn("Gửi nhãn dán","zlTray",'data-k="st"',"secondary sm")):"Chưa có tin nhắn. Hãy gửi lời chào trước.")+'</li>';
  let day="";const others=b.mem.filter(m=>m.u!==C.me),last=l.at(-1);
  return (b.more?'<li class="zl-more">'+btn("Xem tin cũ hơn","zlOld","","secondary sm")+'</li>':"")+l.map((x,i)=>{
   const d=new Date(x.t).toDateString(),n=new Date(),line=d===day?"":'<li class="zl-day"><span>'+(d===n.toDateString()?"Hôm nay":d===new Date(n-864e5).toDateString()?"Hôm qua":new Date(x.t).toLocaleDateString("vi-VN"))+'</span></li>';day=d;
   if(x.k===2){const pin=x.x.startsWith("pin ")&&+x.x.slice(4),pm=pin&&(ctx.byId.get(pin)||b.pins.find(v=>v.i===pin));return line+'<li class="zl-day is-sys" data-m="'+x.i+'"><span>'+(pin?I.pin+'<b>'+esc(nameOf(x.u))+'</b> đã ghim tin nhắn '+(pm&&!pm.h?'<b>'+esc(gist(pm)).slice(0,60)+'</b> ':"")+'<button type="button" data-hp="zlGo" data-i="'+pin+'">Xem</button>':esc(sysText(x)))+'</span></li>';}
   const p=who(x.u),me=x.u===C.me,q=l[i-1],more=!line&&q&&q.k!==2&&q.u===x.u&&x.t-q.t<180000,seen=me&&x===last&&(k==="d"||k==="g")&&!x.h?others.filter(m=>m.s>=x.i):null;
   const nx=l[i+1],end=!nx||nx.k===2||nx.u!==x.u||nx.t-x.t>=180000||new Date(nx.t).toDateString()!==d,pinned=b.pins.some(v=>v.i===x.i),item=(ic,label,act,at)=>'<button type="button" data-hp="'+act+'" '+(at||'data-i="'+x.i+'"')+'>'+I[ic]+label+'</button>';
-  return line+'<li class="ch-msg'+(me?" is-me":"")+(more?" is-more":"")+(end?" is-end":"")+'" data-m="'+x.i+'">'+(more?'<span class="ch-gap"></span>':'<button type="button" class="ch-who" data-hp="chCard" data-u="'+x.u+'" aria-label="Hồ sơ của '+esc(p.name)+'">'+HP.face(p,"md")+'</button>')
+  return line+'<li class="ch-msg'+(me?" is-me":"")+(more?" is-more":"")+(end?" is-end":"")+'" data-m="'+x.i+'">'+((flo()?!end:more)?'<span class="ch-gap"></span>':'<button type="button" class="ch-who" data-hp="chCard" data-u="'+x.u+'" aria-label="Hồ sơ của '+esc(p.name)+'">'+HP.face(p,"md")+'</button>')
    +'<div><div class="ch-line"><div class="zl-m">'+msgHtml(x,{...ctx,name:!more&&!me&&k!=="d"&&k!=="m",last:end})+'</div>'+(x.h?"":'<button type="button" class="ch-dots" data-hp="chMenu" data-i="'+x.i+'" aria-expanded="'+(Z.menu===x.i)+'" aria-label="Tùy chọn cho tin nhắn này"><i></i><i></i><i></i></button>')
    +(Z.menu===x.i&&!x.h?'<div class="ch-do"><span class="zl-pick">'+RX.map((e,j)=>'<button type="button" data-hp="zlReact" data-i="'+x.i+'" data-e="'+(j+1)+'" aria-pressed="'+(x.rx?.[C.me]===j+1)+'" aria-label="'+e[1]+'" title="'+e[1]+'">'+I[e[0]]+'</button>').join("")+'</span>'+item("reply","Trả lời","zlRe")+(x.k?"":item("copy","Sao chép","zlCopy"))
      +(k==="d"||k==="g"?item("pin",pinned?"Bỏ ghim":"Ghim tin nhắn","zlPin",'data-i="'+x.i+'" data-on="'+(pinned?"":1)+'"'):"")
      +(me?item("undo","Thu hồi","chDel"):(k==="w"||k==="g"?item("at","Nhắc tên","chAt",'data-u="'+x.u+'"'):"")+item("flag","Báo cáo","chReport")+(k==="w"||k==="g"?item("hide","Ẩn người này","chMute",'data-u="'+x.u+'"'):""))+'</div>':"")+'</div>'
-   +(seen?'<div class="zl-seen">'+(k==="d"?(seen.length?"Đã xem":"Đã gửi"):seen.length?'<span>Đã xem</span>'+seen.slice(0,6).map(m=>HP.face(who(m.u))).join("")+(seen.length>6?"+"+(seen.length-6):""):"Đã gửi")+'</div>':"")+'</div></li>';}).join("")
+   +(seen?'<div class="zl-seen">'+(k==="d"?(!seen.length?"Đã gửi":flo()?seen.map(m=>'<span title="Đã xem">'+HP.face(who(m.u))+'</span>').join(""):"Đã xem"):seen.length?'<span>Đã xem</span>'+seen.slice(0,6).map(m=>HP.face(who(m.u))).join("")+(seen.length>6?"+"+(seen.length-6):""):"Đã gửi")+'</div>':"")+'</div></li>';}).join("")
   +wait.map(w=>'<li class="ch-msg is-me is-wait"><span class="ch-gap"></span><div><div class="ch-line">'+(w.sk?sticker(w.sk):w.x?bubble(mine().look,rich(w.x)):'<div class="ch-bub"><p>Đang gửi ảnh…</p></div>')+'</div><div class="zl-seen">Đang gửi…</div></div></li>').join("");
 }
 function footHtml(){
@@ -219,7 +226,7 @@ function footHtml(){
  return '<p class="ch-err" id="chErr" role="alert"></p><div id="zlRe"></div><div id="zlAt"></div><div class="zl-bar" role="toolbar" aria-label="Công cụ soạn tin">'+tool("sticker","zlTray","Nhãn dán").replace("<button",'<button data-k="st"')
    +(own?'<label class="zl-b" title="Gửi ảnh">'+I.photo+'<input type="file" id="zlFile" accept="image/*" aria-label="Gửi ảnh"></label>':"")+tool("words","zlTray","Câu tiếng Trung hay dùng").replace("<button",'<button data-k="ph"')+(k==="w"||k==="g"?tool("at","zlAtNow","Nhắc tên"):"")+(own?tool("group",k==="g"?"zlMore":"zlGroup",k==="g"?"Thêm bạn vào nhóm":"Tạo nhóm"):"")
    +(k==="w"?'<small>Ai cũng đọc được kênh này. Đừng gửi mật khẩu hay địa chỉ.</small>':"")+'</div><div id="zlTray"><div></div></div>'
-  +'<form id="chForm" class="ch-form"><textarea id="chText" rows="1" maxlength="'+(own?2000:200)+'" enterkeyhint="send" aria-label="Tin nhắn" placeholder="'+esc((k==="g"||k==="w"?"Nhập @, tin nhắn tới ":"Nhập tin nhắn tới ")+(roomName(r).length>17&&!(on()&&wide())?roomName(r).slice(0,14).trim()+"…":roomName(r)))+'"></textarea><button type="button" class="zl-b zl-up" data-hp="zlStick" data-n="1" aria-label="Gửi lượt thích" title="Gửi lượt thích">'+I.like+'</button><button class="btn zl-send" aria-label="Gửi">'+I.send+'</button></form>';
+  +'<form id="chForm" class="ch-form"><textarea id="chText" rows="1" maxlength="'+(own?2000:200)+'" enterkeyhint="send" aria-label="Tin nhắn" placeholder="'+esc(flo()?"Nhập tin nhắn…":(k==="g"||k==="w"?"Nhập @, tin nhắn tới ":"Nhập tin nhắn tới ")+(roomName(r).length>17&&!(on()&&wide())?roomName(r).slice(0,14).trim()+"…":roomName(r)))+'"></textarea><button type="button" class="zl-b zl-up" data-hp="zlStick" data-n="1" aria-label="Gửi lượt thích" title="Gửi lượt thích">'+I.like+'</button><button class="btn zl-send" aria-label="Gửi">'+I.send+'</button></form>';
 }
 /* The panel on the right: about the room, or one of its lists (members, pins, photos, search). */
 const photos=r=>{const b=box(r),m=new Map([...(b.pics||[]),...b.m.filter(m=>m.k===1)].map(x=>[x.i,x]));return [...m.values()].filter(x=>!x.h&&x.x).sort((a,c)=>c.i-a.i);};
@@ -247,7 +254,7 @@ function infoHtml(){
   +sec("set","Thiết lập",row("bin","Xóa cuộc trò chuyện ở phía tôi","zlWipe","","is-red")+(k==="g"?row("out","Rời nhóm","zlLeave","","is-red"):(isFriend(u)?row("out","Hủy kết bạn","zlNo",'data-u="'+u+'" data-ask="1"',"is-red"):"")+row("ban",Z.block.includes(u)?"Bỏ chặn":"Chặn người này","zlBlock",'data-u="'+u+'"',"is-red")));
 }
 /* the photos of a room come from the server once, when the panel is first seen */
-async function album(){const r=Z.r,b=box(r);if(!/^[dg]:/.test(r)||b.pics||!(Z.at==="info"||Z.el.offsetWidth>=1080&&Z.side!==false))return;b.pics=[];try{b.pics=(await api("pics",{r})).m.map(m=>({...m,k:1}));if(Z.r===r)put(".zl-info",infoHtml());}catch(_){b.pics=null;}}
+async function album(){const r=Z.r,b=box(r);if(!/^[dg]:/.test(r)||b.pics||!(Z.at==="info"||cols()>=1080&&Z.side!==false))return;b.pics=[];try{b.pics=(await api("pics",{r})).m.map(m=>({...m,k:1}));if(Z.r===r)put(".zl-info",infoHtml());}catch(_){b.pics=null;}}
 function pinsHtml(){
  const l=box(Z.r).pins;if(!l.length||Z.r===W)return "";const row=(m,x)=>'<div class="zl-pin"><button type="button" class="zl-p" data-hp="zlGo" data-i="'+m.i+'">'+I.talk+'<span class="zl-mid"><b>Tin nhắn</b><small>'+esc(nameOf(m.u))+": "+esc(gist(m))+'</small></span></button>'+x+'</div>';
  return Z.pins?'<div class="zl-pinh"><b>Danh sách ghim ('+l.length+')</b><button type="button" data-hp="zlPins">Thu gọn'+I.down+'</button></div>'+l.map(m=>row(m,btn("Bỏ ghim","zlPin",'data-i="'+m.i+'"',"secondary sm"))).join(""):row(l[0],'<button type="button" class="zl-pinm" data-hp="zlPins" aria-label="Mở danh sách ghim">'+(l.length>1?"+"+(l.length-1)+" ghim":"Xem")+I.down+'</button>');
@@ -277,7 +284,7 @@ function tray(){
  const el=$("#zlTray",Z.el);if(!el)return;if(Z.tray)put(el.firstChild,Z.tray==="st"?'<div class="zl-sts">'+STICK.slice(1).map((x,i)=>'<button type="button" data-hp="zlStick" data-n="'+(i+2)+'">'+sticker(i+2)+'</button>').join("")+'</div>':'<div class="ch-chips">'+PHRASES.map(t=>'<button type="button" data-hp="chPhrase" lang="zh-CN">'+t+'</button>').join("")+'</div>');
  el.classList.toggle("is-on",!!Z.tray);el.inert=!Z.tray;Z.el.querySelectorAll('[data-hp=zlTray]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===Z.tray));
 }
-function paint(end){Z.el.dataset.at=Z.at;Z.el.dataset.side=Z.side===false?"0":"1";paintList();paintConv(end);badge();}
+function paint(end){Z.el.dataset.at=Z.at;Z.el.dataset.side=Z.side===false?"0":"1";if(Z.open&&two())place();paintList();paintConv(end);badge();}
 function fail(t){Z.err=t||"";const el=$("#chErr",Z.el);if(el)el.textContent=Z.err;}
 const grow=t=>{t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight+2)+"px";t.form?.classList.toggle("has-text",!!t.value.trim());};
 
@@ -315,8 +322,15 @@ function place(how){
  // it stays wherever the learner put it; the place is kept as a share of the screen
  const by=p.by==null?ask?free(ask,bs):vh-bs-low:Math.max(0,Math.min(1,p.by))*(vh-bs),bx=p.bx==null?p.left?14:vw-bs-14:Math.max(0,Math.min(1,p.bx))*(vw-bs),west=bx+bs/2<vw/2;if(!Ball.held)Ball.to(bx,by,how);
  win.hidden=!Z.open&&!Z.fly;
+ const inWin=Z.el.parentNode===win,cl=Z.el.classList,d2=inWin&&duo(),turn=inWin!==flo()||d2!==two();if(turn){cl.toggle("is-float",inWin);cl.toggle("is-duo",d2);win.classList.toggle("is-duo",d2);Z.flank="";setTimeout(()=>paint(atEnd()));}
  if(Z.open){
-  if(wide()){const w=Math.max(330,Math.min(vw-24,p.w||(ask?360:400))),h=Math.max(ask?300:380,Math.min(vh-24,p.h||(ask?ask-24:620))),x=Math.max(12,Math.min(vw-w-12,p.x==null?ask?vw-w-20:west?bx:bx+bs-w:p.x*vw)),y=Math.max(12,Math.min(vh-h-12,p.y==null?ask?12:by+bs/2<vh/2?by:by+bs-h:p.y*vh));win.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px";}
+  if(d2){
+   const pair=!!Z.r&&Z.at!=="list",had=Z.flank,w=Math.max(320,Math.min(560,(vw-40)/2,p.lw||372)),h=Math.max(380,Math.min(vh-24,p.lh||640)),y=Math.max(12,Math.min(vh-h-12,p.ly==null?by+bs/2<vh/2?by:by+bs-h:p.ly*vh));let x=Math.max(12,Math.min(vw-w-12,p.lx==null?west?bx:bx+bs-w:p.lx*vw));
+   if(!pair)Z.flank="";else if(!had)Z.flank=x+w/2>vw/2?"l":"r";if(Z.flank==="l")x=Math.max(x,w+28);if(Z.flank==="r")x=Math.min(x,vw-w*2-28);
+   Z.el.dataset.flank=Z.flank;Z.lx=x;win.style.cssText="left:"+(Z.flank==="l"?x-w-16:x)+"px;top:"+y+"px;width:"+(pair?w*2+16:w)+"px;height:"+h+"px";
+   if(pair&&!had&&!Z.fly&&!turn&&!calm.matches)$(".zl-conv",Z.el).animate([{opacity:0,transform:"translate("+(Z.flank==="l"?26:-26)+"px,18px) scale(.94)"},{opacity:1,transform:"none"}],spring(0,300,.86));
+  }
+  else if(wide()){const w=Math.max(330,Math.min(vw-24,p.w||(ask?360:400))),h=Math.max(ask?300:380,Math.min(vh-24,p.h||(ask?ask-24:620))),x=Math.max(12,Math.min(vw-w-12,p.x==null?ask?vw-w-20:west?bx:bx+bs-w:p.x*vw)),y=Math.max(12,Math.min(vh-h-12,p.y==null?ask?12:by+bs/2<vh/2?by:by+bs-h:p.y*vh));win.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px";}
   else if(ask){const v=window.visualViewport;win.style.cssText="left:0;width:100%;top:"+(v?v.offsetTop:0)+"px;height:"+Math.min(ask,v?v.height:vh)+"px";}
   else{const v=window.visualViewport,full=v?v.height:vh,h=Math.max(300,Math.min(full,(p.mh||.86)*full));win.style.cssText="left:0;width:100%;height:"+h+"px;top:"+((v?v.offsetTop:0)+full-h)+"px";}
  }
@@ -327,8 +341,8 @@ function place(how){
 function fly(open){
  const win=$("#zlWin",F),ball=$("#zlBall",F);
  if(open===null){Z.fly?.cancel();Z.fly=null;place();return;}
- if(Z.fly){Z.fly.reverse();win.style.pointerEvents=open?"":"none";ball.getAnimations().forEach(a=>a.id==="fade"&&a.reverse());return;}
- const done=()=>{Z.fly=null;win.style.willChange=win.style.pointerEvents="";place();delete Z.el.dataset.quiet;};
+ if(Z.fly){Z.fly.reverse();win.inert=!open;ball.getAnimations().forEach(a=>a.id==="fade"&&a.reverse());return;}
+ const done=()=>{Z.fly=null;win.style.willChange="";win.inert=false;place();delete Z.el.dataset.quiet;};
  if(calm.matches||document.hidden){done();return;}
  win.hidden=false;const X=win.offsetLeft,Y=win.offsetTop,w=win.offsetWidth,h=win.offsetHeight,bs=ball.offsetWidth||56,bx=Ball.x+bs/2,by=Ball.y+bs/2,frames=[],N=weak||spot().gone||bx<X-20||bx>X+w+20?0:18,ROWS=12,smooth=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t,cut=t=>Math.max(0,Math.min(1,t));
  if(!N){const s=.12;frames.push({transform:"none",opacity:1},{opacity:1,offset:.82},{transform:"translate("+(bx-X-w/2)+"px,"+(by-Y-h/2)+"px) scale("+s+")",opacity:0});}
@@ -344,10 +358,10 @@ function fly(open){
    frames.push({transform:"translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) scale("+sx.toFixed(4)+","+sy.toFixed(4)+")",clipPath:"polygon("+L.concat(R.reverse()).join()+")",opacity:i===N?0:1,easing:"linear"});
   }
  }
- win.style.transformOrigin=N?"0 0":"50% 50%";win.style.willChange="transform";win.style.pointerEvents=open?"":"none"; // what lies under a closing window can be pressed at once
+ win.style.transformOrigin=N?"0 0":"50% 50%";win.style.willChange="transform";win.inert=!open; // what lies under a closing window can be pressed at once
  const time=N?430:300;Z.fly=win.animate(frames,{duration:time,easing:open?"cubic-bezier(.45,.02,.85,.6)":"cubic-bezier(.4,.05,.65,.95)",direction:open?"reverse":"normal",fill:"both"});place();
  const f=ball.animate([{opacity:0},{opacity:0,offset:.72},{opacity:1}],{duration:time,direction:open?"reverse":"normal",fill:"both"});f.id="fade";
- Z.fly.onfinish=()=>{const a=Z.fly;done();a.cancel();f.cancel();win.style.transformOrigin="";};Z.fly.oncancel=()=>{f.cancel();win.style.willChange=win.style.pointerEvents="";win.style.transformOrigin="";};
+ Z.fly.onfinish=()=>{const a=Z.fly;done();a.cancel();f.cancel();win.style.transformOrigin="";};Z.fly.oncancel=()=>{f.cancel();win.style.willChange="";win.inert=false;win.style.transformOrigin="";};
 }
 function house(){ // the messenger goes where it can be seen
  if(!F.isConnected)document.body.append(F);const slot=on()&&$("#zlPage"),to=slot||$("#zlWin",F);if(slot){Z.open=false;if(Z.fly)fly(null);}
@@ -380,15 +394,17 @@ function drag(el,move,done){el.addEventListener("pointerdown",e=>{
  ball.addEventListener("contextmenu",e=>e.preventDefault());
  let tick=0;const soon=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;place();});};
  win.querySelectorAll("i[data-d]").forEach(h=>drag(h,()=>{if(Z.fly)return null;const r=win.getBoundingClientRect(),d=h.dataset.d;return (dx,dy)=>{
-  if(!wide()){Z.pull=(r.height-dy)/(window.visualViewport?.height||innerHeight);keepSpot({mh:Math.max(.4,Math.min(1,Z.pull))});soon();return;}
+  if(!wide()&&!two()){Z.pull=(r.height-dy)/(window.visualViewport?.height||innerHeight);keepSpot({mh:Math.max(.4,Math.min(1,Z.pull))});soon();return;}
   let {left:x,top:y,width:w,height:t}=r;if(d.includes("e"))w=Math.min(innerWidth-12-x,w+dx);if(d.includes("s"))t=Math.min(innerHeight-12-y,t+dy);if(d.includes("w")){const n=Math.max(330,Math.min(r.right-12,w-dx));x=r.right-n;w=n;}if(d.includes("n")){const n=Math.max(380,Math.min(r.bottom-12,t-dy));y=r.bottom-n;t=n;}
-  keepSpot({x:x/innerWidth,y:y/innerHeight,w:Math.max(330,w),h:Math.max(380,t)});soon();};},(far,v)=>{if(!wide()&&far&&(Z.pull<.38||v[1]>1100)){keepSpot({mh:.86});shut();}}));
+  if(two()){const pair=!!Z.flank,lw=Math.max(320,Math.min(560,pair?(w-16)/2:w)),full=pair?lw*2+16:lw,left=d.includes("w")?r.right-full:r.left;keepSpot({lx:(Z.flank==="l"?left+lw+16:left)/innerWidth,ly:y/innerHeight,lw,lh:Math.max(380,t)});soon();return;}
+  keepSpot({x:x/innerWidth,y:y/innerHeight,w:Math.max(330,w),h:Math.max(380,t)});soon();};},(far,v)=>{if(!wide()&&!two()&&far&&(Z.pull<.38||v[1]>1100)){keepSpot({mh:.86});shut();}}));
  drag(Z.el,e=>{
   if(!Z.open||Z.fly||!e.target.closest(".zl-bar0,.zl-head")||e.target.closest(".zl-b"))return null;const r=win.getBoundingClientRect();
+  if(two()){const x=Z.lx;return (dx,dy)=>{keepSpot({lx:(x+dx)/innerWidth,ly:(r.top+dy)/innerHeight});soon();};}
   if(!wide()){Z.sink=0;return (dx,dy)=>{Z.sink=Math.max(0,dy);win.style.transform="translateY("+Z.sink+"px)";};} // on a phone the sheet is pulled down to close it
   return (dx,dy)=>{keepSpot({x:(r.left+dx)/innerWidth,y:(r.top+dy)/innerHeight});soon();};
  },(far,v)=>{
-  if(wide()||!far)return;const h=win.offsetHeight,from=Z.sink,go=from>h*.3||v[1]>700;win.style.transform="";
+  if(wide()||two()||!far)return;const h=win.offsetHeight,from=Z.sink,go=from>h*.3||v[1]>700;win.style.transform="";
   const a=win.animate([{transform:"translateY("+from+"px)"},{transform:go?"translateY("+(h+20)+"px)":"none"}],go?{duration:220,easing:"ease-out",fill:"both"}:spring(0,300,.9));
   if(go){Z.open=false;Z.fly=a;a.onfinish=()=>{Z.fly=null;place();a.cancel();if(!$("#zlBall",F).hidden)$(".zl-bf",F).animate([{transform:"scale(.5)"},{transform:"none"}],spring(0,300,.6));};Bell.join();plan();}
  });
@@ -399,7 +415,7 @@ function drag(el,move,done){el.addEventListener("pointerdown",e=>{
 function openWin(){
  Z.act=Date.now();Z.el.dataset.quiet="";if(Z.match&&!Z.match.met){Z.match.met=true;pickRoom(Z.match.r);}else if(head()&&nick()){if(head()!==Z.r||Z.at!=="conv")pickRoom(head());} // the talk whose face is on the button
  if(Z.r)$("#zlToast")?.querySelectorAll('[data-r="'+Z.r+'"]').forEach(e=>e.remove());
- Z.open=true;house();paint(true);down();fly(true);Bell.join();void pull();if(wide())($("#chText",Z.el)||$("#zlFind",Z.el))?.focus({preventScroll:true});}
+ Z.open=true;house();paint(true);down();fly(true);Bell.join();void pull();if(wide())($("#chText",Z.el)||$("#zlNick",Z.el))?.focus({preventScroll:true});}
 function shut(){if(!Z.open)return;Z.open=false;fly(false);Bell.join();plan();}
 function pickRoom(r){Z.r=r;Z.at="conv";Z.re=null;Z.menu=0;Z.err="";Z.typ="";Z.fresh=false;Z.pane="";Z.pins=false;const b=Z.box.get(r);if(b)b.full=false;const x=room(r);if(x)x.un=0;if(r===Z.match?.r)Z.mun=0;}
 function openRoom(r){Z.tab="talk";const come=!on()&&!Z.open;if(come){Z.open=true;Z.el.dataset.quiet="";house();}pickRoom(r);paint(true);down();if(come)fly(true);Bell.join();void pull();$("#zlToast")?.querySelectorAll('[data-r="'+r+'"]').forEach(e=>e.remove());if(wide())$("#chText",Z.el)?.focus({preventScroll:true});}
@@ -408,7 +424,7 @@ function openRoom(r){Z.tab="talk";const come=!on()&&!Z.open;if(come){Z.open=true
 const doing=async(a,x,then)=>{Z.act=Date.now();try{const v=await call(a,x);then?.(v);return v;}catch(e){const t=why(e);if($("#chErr",Z.el)&&Z.at!=="list")fail(t);else alert(t);}};
 acts.zlOpen=el=>openRoom(el.dataset.r);
 acts.zlBack=()=>{Z.at="list";Z.r="";paint();Bell.join();plan();};
-acts.zlInfo=()=>{if(Z.el.offsetWidth>=1080)slideSide(()=>{Z.side=Z.side===false;paint(atEnd());});else{Z.at=Z.at==="info"?"conv":"info";paint();}if(Z.at==="conv")Z.pane="";};
+acts.zlInfo=()=>{if(cols()>=1080)slideSide(()=>{Z.side=Z.side===false;paint(atEnd());});else{Z.at=Z.at==="info"?"conv":"info";paint();}if(Z.at==="conv")Z.pane="";};
 /* The third column: the page is laid out once, then everything glides from where it was. */
 function slideSide(turn){
  const p=$(".zl-info",Z.el),c=$(".zl-conv",Z.el),w=p.offsetWidth,shown=Z.side!==false;turn();if(calm.matches)return;const from=shown?-w:w,o={duration:340,easing:GLIDE},view=c.getBoundingClientRect();
@@ -416,7 +432,7 @@ function slideSide(turn){
  [...c.querySelectorAll(".zl-head>:not(.zl-p,.zl-back),.is-me,.zl-up,.zl-send,.zl-pinm")].filter(e=>{const q=e.getBoundingClientRect();return q.bottom>view.top&&q.top<view.bottom;}).forEach(e=>e.animate([{transform:"translateX("+from+"px)"},{}],o));
  c.querySelectorAll(".zl-day").forEach(e=>e.animate([{transform:"translateX("+from/2+"px)"},{}],o));
 }
-const openInfo=pane=>{Z.pane=pane;if(Z.el.offsetWidth>=1080){if(Z.side===false)return slideSide(()=>{Z.side=true;paint(atEnd());});}else Z.at="info";paint();};
+const openInfo=pane=>{Z.pane=pane;if(cols()>=1080){if(Z.side===false)return slideSide(()=>{Z.side=true;paint(atEnd());});}else Z.at="info";paint();};
 acts.zlPane=el=>{Z.pane=el.dataset.k||"";paint();const p=$(".zl-info",Z.el);p.scrollTop=0;if(!calm.matches)[...p.children].forEach(e=>e.animate([{opacity:0,transform:"translateX("+(Z.pane?26:-26)+"px)"},{}],{duration:240,easing:OUT}));};
 acts.zlSeek=()=>{openInfo("seek");$("#zlSeek",Z.el)?.focus({preventScroll:true});};
 acts.zlPins=()=>{Z.pins=!Z.pins;paint();if(!calm.matches)$(".zl-pins",Z.el).animate([{clipPath:"inset(0 0 60% 0)"},{clipPath:"inset(0 0 -20px 0)"}],{duration:240,easing:OUT});};
@@ -437,8 +453,11 @@ function mention(t){
  const m=/^[wg]/.test(Z.r)&&/(?:^|\s)@([^@\n]{0,20})$/.exec(t.value.slice(0,t.selectionStart)),f=m&&fold(m[1]),l=m?[...new Set(Z.r===W?Z.here:box(Z.r).mem.map(x=>x.u))].filter(u=>u!==C.me&&P.has(u)&&fold(who(u).name).startsWith(f)).slice(0,5):[];
  put("#zlAt",l.length?'<div class="zl-ats">'+l.map(u=>'<button type="button" class="zl-row" data-hp="zlAtPick" data-n="'+esc(who(u).name)+'">'+HP.face(who(u))+'<b>'+esc(who(u).name)+'</b></button>').join("")+'</div>':"");
 }
-acts.zlShut=shut;acts.zlBig=()=>{Z.open=false;fly(null);HP.A.go("chat");};
-acts.zlTab=el=>{if(!on()&&!Z.open){Z.open=true;house();fly(true);}Z.tab=el.dataset.k;Z.find="";Z.found=null;$("#zlFind",Z.el).value="";if(Z.el.offsetWidth<700){Z.at="list";Z.r="";}
+acts.zlShut=shut;
+/* closes the open talk only; the list stays */
+acts.zlEnd=()=>{const c=$(".zl-conv",Z.el),i=$(".zl-info",Z.el),end=()=>{Z.ending=0;Z.at="list";Z.r="";Z.pane="";paint();Bell.join();plan();};if(Z.ending)return;if(calm.matches)return end();Z.ending=1;const a=[c,i].map(e=>e.animate([{},{opacity:0,transform:"translate("+(Z.flank==="l"?22:-22)+"px,14px) scale(.95)"}],{duration:170,easing:"ease-in",fill:"forwards"}))[0];a.onfinish=()=>{end();[c,i].forEach(e=>e.getAnimations().forEach(x=>x.effect?.getTiming().fill==="forwards"&&x.cancel()));};};
+acts.zlLook=()=>{const t=Z.el.classList.toggle("is-look"),i=$("#zlFind",Z.el);if(Z.at!=="list"&&!two()){Z.at="list";Z.r="";paint();}if(t)i?.focus({preventScroll:true});else if(Z.find){Z.find="";Z.found=null;i.value="";paintList();}};acts.zlBig=()=>{Z.open=false;fly(null);HP.A.go("chat");};
+acts.zlTab=el=>{if(!on()&&!Z.open){Z.open=true;house();fly(true);}Z.tab=el.dataset.k;Z.find="";Z.found=null;$("#zlFind",Z.el).value="";if(cols()<700&&!two()){Z.at="list";Z.r="";}
  if(Z.tab==="note"){Z.nw=Z.nt;const n=Math.max(0,...Z.notes.map(x=>x.i));if(n>Z.nt){Z.nt=n;void pull({nt:n});}}paint();};
 acts.zlDm=async el=>{const u=el.dataset.u;el.closest("dialog")?.close();try{const {r}=await api("dm",{u});if(!room(r))await call("sync");openRoom(r);}catch(e){alert(why(e));}};
 const answer=a=>el=>{const u=el.dataset.u;if(el.dataset.ask&&!confirm("Hủy kết bạn với "+who(u).name+"? Hai bạn sẽ không nhắn riêng được nữa."))return;
@@ -488,10 +507,12 @@ Z.el.addEventListener("change",async e=>{const t=e.target,f=t.files?.[0];
 });
 $("#chList",Z.el).addEventListener("scroll",()=>{Z.act=Date.now();if(atEnd()){Z.fresh=false;$("#chNew",Z.el).hidden=true;}},{passive:true});
 Z.el.addEventListener("toggle",e=>{const k=e.target.dataset.sec;if(k)Z.shut[k]=!e.target.open;},true);
-document.addEventListener("pointerdown",e=>{if(Z.menu&&!e.target.closest(".ch-do,.ch-dots,.zl-rx")){Z.menu=0;setTimeout(()=>paintConv(atEnd()));}if(Z.tray&&!e.target.closest(".ch-foot")){Z.tray="";tray();}});
+document.addEventListener("pointerdown",e=>{if(Z.menu&&!e.target.closest(".ch-do,.ch-dots,.zl-rx")){Z.menu=0;setTimeout(()=>paintConv(atEnd()));}if(Z.tray&&!e.target.closest(".ch-foot,[data-hp=zlTray]")){Z.tray="";tray();}});
 $("#chList",Z.el).addEventListener("load",e=>{if(e.target.tagName==="IMG"&&Z.stick)down();},true); // photos open to their full height after the list was drawn
 $("#chList",Z.el).addEventListener("scroll",()=>{Z.stick=atEnd();},{passive:true});Z.stick=true;
 acts.chDown=down;
+/* as in Messenger, a press on a message shows when it was sent */
+$("#chList",Z.el).addEventListener("click",e=>{if(flo()&&e.target.closest(".ch-bub")&&!e.target.closest("a,button"))e.target.closest(".ch-msg")?.classList.toggle("is-time");});
 acts.chPhrase=el=>{const t=$("#chText",Z.el);t.value=(t.value+el.textContent).slice(0,t.maxLength);Z.draft[Z.r]=t.value;grow(t);t.focus({preventScroll:true});};
 acts.chMenu=el=>{const i=+el.dataset.i;Z.menu=Z.menu===i?0:i;paintConv();$('.ch-dots[data-i="'+i+'"]',Z.el)?.focus({preventScroll:true});};
 const msg=el=>box(Z.r).m.find(m=>m.i===+el.dataset.i);
@@ -528,7 +549,7 @@ mounts.chat=()=>{
  if(r&&room(r))openRoom(r);if(/^[0-9a-f]{24}$/.test(add||"")&&add!==C.me){history.replaceState(null,"","#chat");void acts.chCard({dataset:{u:add}});}
 };
 async function begin(){
- if(!nick())return;fresh();if(Z.open||on())if(!Z.r&&Z.el.offsetWidth>=700)pickRoom(W);await X.push();await pull();Bell.start();
+ if(!nick())return;fresh();if(Z.open||on())if(!Z.r&&cols()>=700)pickRoom(W);await X.push();await pull();Bell.start();
 }
 addEventListener("hashchange",()=>setTimeout(house));addEventListener("resize",()=>{if(F.isConnected)place();});window.visualViewport?.addEventListener("resize",()=>{if(Z.open&&!wide())place();});
 addEventListener("online",()=>{Bell.start();void pull();});

@@ -419,26 +419,57 @@ function free(B,q){
  var c=cos(q.way),dir=c>=0?1:-1,yaw=dir>0?q.way:PI-q.way;
  drawCrane(B,{x:q.x,y:q.y-q.k*30*sin(q.ph-.7)*q.amp,k:q.k,dir:dir,yaw:Math.max(.34,yaw),elev:.30,roll:(q.roll||0)*dir,ph:q.ph,amp:q.amp,pitch:(q.pitch||0)+.03*sin(q.ph-1.2)*q.amp,free:true,p:pose(GLIDE,FLY,q.amp),tone:ink({r:.80,g:.79,b:.76,m:q.far||0,a:q.a==null?1:q.a})});
 }
-// Positions use elapsed time, so overtaking takes the same time on every display.
-var ahead=0, lastRace=null, raceTime=0;
-Stage(".hp-versus,.hp-field","hz-song-race",function(){return [HAC];},plain,null,function(B,T,o,t){
- var race=o.host.classList.contains("hp-field"),W=o.w,H=o.h,card=o.host.closest(".hp-duel"),want=!race||!card?0:card.classList.contains("is-win")?1:card.classList.contains("is-lose")?-1:+o.host.dataset.pull||0;
- if(lastRace!==o.host){lastRace=o.host;ahead=0;raceTime=t;}
- var target=Math.sign(want)*Math.sqrt(Math.abs(want));
- ahead+=(target-ahead)*(1-Math.exp(-4*(t-raceTime)));
- raceTime=t;
- var width=Math.min(H*.53,W*.29),centre=race?.46:W<500?.52:.62;
- var finish=card&&card.matches(".is-win,.is-lose");
+/* The race (.hp-field): the scenery scrolls past in CSS, the cranes stay in view and gain or lose ground with the score.
+   Everything is worked out from elapsed time, so overtaking takes the same time on every display. */
+var R={host:null};
+function race(B,o,t){
+ var W=o.w,H=o.h,host=o.host,card=host.closest(".hp-duel"),won=!card?0:card.classList.contains("is-win")?1:card.classList.contains("is-lose")?-1:0;
+ if(R.host!==host)R={host:host,t:t,ahead:won?0:+host.dataset.pull||0,ph:[0,2.1],push:[0,0],rush:0,run:0,home:0,sc:host.dataset.sc,rate:0,tags:host.querySelectorAll(".hp-tag"),move:[].concat.apply([],[].map.call(host.querySelectorAll(".hp-far,.hp-near"),function(x){return x.getAnimations?x.getAnimations():[];}))};
+ var dt=Math.min(.05,Math.max(0,t-R.t)),i,near=function(k){return 1-Math.exp(-k*dt);},want=card?+host.dataset.pull||0:0;R.t=t;
+ if(host.dataset.sc!==R.sc){var was=(R.sc||"0,0").split(","),is=host.dataset.sc.split(",");for(i=0;i<2;i++)if(+is[i]>+was[i]){R.push[i]=1;if(!i)R.rush=1;}R.sc=host.dataset.sc;}
+ R.ahead+=(Math.sign(want)*Math.sqrt(Math.abs(want))-R.ahead)*near(2.4);R.home+=((won?1:0)-R.home)*near(1.1);R.rush*=Math.exp(-1.1*dt);
+ // the land flies by faster after a right answer and comes to rest at the end
+ var rate=Math.round((card?won?.25:1+2.2*R.rush:.7)*20)/20;if(rate!==R.rate){R.rate=rate;R.move.forEach(function(m){m.updatePlaybackRate(rate);});}
+ R.run+=dt*W*(.30+1.5*R.rush);
+ var L=AT.r.line,u=(L[0]+4)/AT.w;
+ for(i=0;i<11;i++){
+  var h=i*.618%1,len=W*(.05+.08*h)*(1+1.6*R.rush),span=W+len*2,wx=W+len-((R.run*(.7+.6*h)+i*span*.37)%span),wy=H*(.20+.72*((i*.7548)%1)),q=[];
+  for(var j=0;j<=6;j++){var e=j/6,th=sin(e*PI)*(.8+.8*R.rush),yy=wy+3*sin(e*3+i+t);q.push([wx+e*len,yy-th,u,(L[1]+3)/AT.h],[wx+e*len,yy+th,u,(L[1]+L[3]-3)/AT.h]);}
+  B.grid(q,2,ink({r:.93,g:.90,b:.82,m:1,a:.16+.38*R.rush}));
+ }
+ var sun=[W*(W<600?.96:.91)-.195*H,H*(card?.39:.25)],size=Math.min(H*.50,W*(W<600?.40:.30)),spot=[];
  [1,0].forEach(function(i){
-  var side=i?-1:1,seed=i*2.1,ph=2*PI*(i?1.12:1.24)*t+seed;
-  var amp=.5+.5*smooth(-.65,.24,sin(t*1.27+seed));
-  var stride=sin(t*1.58)+.26*sin(t*3.16);
-  var gap=card?ahead*W*(finish?.275:.19)+stride*width*.047*(1-Math.abs(ahead)):stride*width*.29;
-  var x=centre*W+side*gap+width*.045*sin(t*.91);
-  var y=H*.50-side*width*.31+width*.046*sin(t*1.53+seed);
-  free(B,{x:x,y:y,k:width/1040,way:race?.36:PI-.40+.07*sin(t*.5+seed),ph:ph,amp:amp,roll:.06*sin(t*.9+seed),pitch:.035-.045*cos(t*1.53+seed)});
+  var side=i?-1:1,seed=i*2.1,push=R.push[i]*=Math.exp(-1.3*dt),surge=sin(PI*Math.min(1,(1-push)*1.25))*(push>.02?1:0),first=won&&(won>0)===!i,amp=mix(.5+.5*smooth(-.65,.24,sin(t*1.27+seed)),1,Math.max(push,first?R.home:0));
+  R.ph[i]+=dt*2*PI*((i?1.12:1.24)+.75*push);
+  var x=W*.43+side*(R.ahead*W*.20+size*.16)+size*(.05*sin(t*.91+seed)+.10*sin(t*.47+seed*2)*(1-Math.abs(R.ahead))+.34*surge),y=H*(card?i?.735:.46:i?.68:.36)+size*(.05*sin(t*1.53+seed)-.05*surge),k=size/1040;
+  if(card&&won){var g=R.home;if(first){x=mix(x,sun[0]-size*.05,g);y=mix(y,sun[1]+size*.04,g);k*=mix(1,.80,g);}else{x=mix(x,W*.27,g);y=mix(y,H*.70,g);k*=mix(1,.86,g);}}
+  x=Math.min(x,W-size*.47);
+  for(var n=0;n<16&&push>.03;n++){var a=1-push,z=(n*.618)%1,far=(.15+1.3*z)*size*(.3+a);dot(B,x-far,y+size*(.30*((n*.7548)%1)-.12)+size*.25*a*a,(1+1.6*((n*.37)%1))*size/190,ink({r:.86,g:.68,b:.30,m:1,a:push*(1-z*.6)}));}
+  free(B,{x:x,y:y,k:k,way:.36,ph:R.ph[i],amp:amp,roll:.06*sin(t*.9+seed),pitch:.035-.045*cos(t*1.53+seed)+.06*surge});
+  spot[i]=[x,y+size*.24];
+ });
+ // the name tags fly along with their cranes
+ for(i=0;i<R.tags.length;i++)R.tags[i].style.transform="translate3d("+spot[i][0].toFixed(1)+"px,"+spot[i][1].toFixed(1)+"px,0)";
+}
+Stage(".hp-versus,.hp-field","hz-song-race",function(){return [HAC];},plain,null,function(B,T,o,t){
+ var W=o.w,H=o.h,width=Math.min(H*.53,W*.29);
+ if(o.host.classList.contains("hp-field"))race(B,o,t);
+ else [1,0].forEach(function(i){
+  var side=i?-1:1,seed=i*2.1,amp=.5+.5*smooth(-.65,.24,sin(t*1.27+seed)),stride=sin(t*1.58)+.26*sin(t*3.16);
+  free(B,{x:(W<500?.52:.62)*W+side*stride*width*.29+width*.045*sin(t*.91),y:H*.50-side*width*.31+width*.046*sin(t*1.53+seed),k:width/1040,way:PI-.40+.07*sin(t*.5+seed),ph:2*PI*(i?1.12:1.24)*t+seed,amp:amp,roll:.06*sin(t*.9+seed),pitch:.035-.045*cos(t*1.53+seed)});
  });
  B.flush(T[HAC],W,H);
+});
+/* Thả Hạc: in the game hsk-games-v1.js moves the cranes (window.HSKHac); on the card and the start screen they hover with their word. */
+Stage(".hp-kites,#hpAir","hz-song-air",function(){return [HAC];},function(w,h,host){
+ return {w:w,h:h,host:host,kites:host.id==="hpAir"?null:[].filter.call(host.querySelectorAll(".hp-kite"),function(e){return e.offsetWidth;}).map(function(e){var s=parseFloat(getComputedStyle(e).scale)||1;return {el:e,s:s,x:e.offsetLeft+75,y:e.offsetTop+75-17*s};})};
+},null,function(B,T,o,t){
+ if(o.kites)o.kites.forEach(function(q,i){
+  var ph=2*PI*(1.15+.12*i)*t+i*2,amp=.42+.58*smooth(-.6,.3,sin(t*.95+i*2)),x=11*sin(t*.62+i*2),y=9*sin(t*.95+i*2-1.2);
+  free(B,{x:q.x+x,y:q.y+y,k:.178*q.s,way:(i?PI-.42:.42)+.08*sin(t*.5+i),ph:ph,amp:amp,roll:.05*sin(t*.8+i),pitch:.05});q.el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";
+ });
+ else (window.HSKHac||[]).forEach(function(q){free(B,q);});
+ B.flush(T[HAC],o.w,o.h);
 });
 // A compact moving canvas keeps the wing mesh independent of the size of the scenery.
 // Offset the follower's beat and vary lift continuously between flapping and gliding.
@@ -473,7 +504,7 @@ if(!still.matches){
  document.addEventListener("visibilitychange",run);
  const app=document.getElementById("app");
  if(app)new MutationObserver(function(changes){
-  if(changes.some(function(c){return c.target===app||c.target.matches?.(".main,main,.app-shell");}))look();
+  if(changes.some(function(c){return c.target===app||c.target.matches?.(".main,main,.app-shell,#hpRoot");}))look();
  }).observe(app,{childList:true,subtree:true});
  window.addEventListener("hsk-theme",function(){stages.forEach(function(s){if(s.ok&&s.canvas.isConnected)s.draw(clock);});}); // pale ink on a dark night (hsk-motion-v1.js)
 window.addEventListener("resize",function(){stages.forEach(function(s){s.measure();});run();},{passive:true});look();}

@@ -790,7 +790,7 @@ html[data-theme=night]{
 :is(#_,html) #zlWin>i[data-d=sw]{left:0;bottom:0;cursor:nesw-resize}
 :is(#_,html) .zl-win-b{display:none}
 :is(#_,html) #zlWin .zl-win-b{display:flex}
-@container zl (min-width:700px){:is(#_,html) #zlWin .zl-top .zl-win-b{display:none}}
+@container zl (min-width:700px){:is(#_,html) #zlWin .zl:has(.zl-head .zl-win-b) .zl-top .zl-win-b{display:none}}
 :is(#_,html) #zlWin :is(.zl-top,.zl-head){cursor:move;user-select:none}
 :is(#_,html) #zlWin .zl-row{min-height:60px}
 :is(#_,html) #zlToast{position:fixed;z-index:80;right:14px;display:grid;gap:8px;justify-items:end;width:min(330px,calc(100vw - 28px))}

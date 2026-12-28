@@ -43,3 +43,18 @@ export function advance(d,now){
  return moved;
 }
 export function elo(a,b,score){const e=1/(1+10**((b-a)/400));return Math.round(32*(score-e));}
+
+/* The other games: 90 seconds, or first to the goal when the game has one (Cá Chép: the dragon gate). */
+export const GAMES={kite:{},cau:{},den:{},lat:{},tone:{},ca:{goal:12}},RACE=90000,GRACE=4000;
+export function race(g,now,rnd=Math.random){return {g,seed:Math.floor(rnd()*2**31),s:now+5000,time:RACE,goal:GAMES[g].goal||0,sc:[0,0],p:[0,0],fin:[0,0],end:null};}
+// shortcut: points come from the players' own pages, held to 45 a second; move questions to the server if someone cheats the ranking
+export function report(d,me,x,now){
+ const num=(v,top)=>Number.isFinite(v)?Math.max(0,Math.min(Math.floor(v),top)):0;if(d.end||now<d.s)return false;
+ const cap=100+Math.floor((now-d.s)*45/1000),sc=Math.max(d.sc[me],num(x.sc,cap)),p=num(x.p,999),fin=x.fin?1:d.fin[me];
+ if(sc===d.sc[me]&&p===d.p[me]&&fin===d.fin[me])return false;
+ d.sc[me]=sc;d.p[me]=p;d.fin[me]=fin;if(d.goal&&p>=d.goal&&now-d.s>d.goal*800)d.end={win:me,why:"goal"};return true;
+}
+export function finishRace(d,now){
+ if(d.end||!(d.fin[0]&&d.fin[1]&&now>=d.s+d.time-1500||now>d.s+d.time+GRACE))return false;
+ const a=d.goal&&d.p[0]!==d.p[1]?d.p:d.sc;d.end={win:a[0]===a[1]?-1:a[0]>a[1]?0:1,why:"score"};return true;
+}

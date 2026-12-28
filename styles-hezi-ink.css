@@ -196,8 +196,8 @@ html[data-theme=night]{
 @media(prefers-reduced-motion:reduce){:is(#_,html) main .hp .hp-field>:is(.hp-far,.hp-near){animation:none}}
 
 /* Hạc Qua Suối: stepping stones over the lake of its own card. Đèn Trời: sky lanterns over the night painting. Stone and lantern: tools/game-art.cjs */
-@media(min-width:761px){html:has(:is(.fd-game,.dn-sky).hp-live) .topbar{display:none!important}}
-:is(#_,html) main[data-view=games]:has(:is(.fd-game,.dn-sky).hp-live) .duck-page-heading{display:none}
+@media(min-width:761px){html:has(:is(.fd-game,.dn-sky,.lt-game).hp-live) .topbar{display:none!important}}
+:is(#_,html) main[data-view=games]:has(:is(.fd-game,.dn-sky,.lt-game).hp-live) .duck-page-heading{display:none}
 :is(#_,html) .hp-feature.is-two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);margin-top:18px}
 :is(#_,html) :is(.hp-f3,.fd-intro,.fd-scene){position:relative;overflow:hidden;isolation:isolate;background:#efe7d6}
 :is(#_,html) :is(.hp-f3,.fd-intro,.fd-scene)::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--mist),url("ink-lake.webp") 50% 78%/cover no-repeat}
@@ -317,7 +317,179 @@ html[data-theme=night]{
  :is(#_,html) #dnAir b.n4{font-size:12.5px}
  :is(#_,html) .dn-sky:not(.is-intro){height:calc(100dvh - 24px)}
 }
-
+/* Matches of the other games: the frame of Song Hạc (#hpDuel), each with its own arena. */
+:is(#_,html) .hp-more.is-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* start screen: the arena and the rules on the left, the ways to play in view on the right */
+:is(#_,html) .hp-start{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+:is(#_,html) main .hp-start>.hp-look{padding:0!important;overflow:hidden}
+:is(#_,html) main .hp-start>.hp-look>*{margin:0;border-radius:0;height:clamp(230px,36svh,380px)!important}
+:is(#_,html) main .hp-start>.hp-play{grid-column:2;grid-row:1/3}
+:is(#_,html) main .hp-start>.hp-rules{grid-column:1}
+:is(#_,html) main #hpDuel:is(.vs-kite,.vs-cau,.vs-lat,.vs-ca) .hp-quit{background:#fdf8ece6!important;color:#1b1f22!important;border-color:#1b1f2266!important}
+@media(max-width:1100px){:is(#_,html) .hp-start{grid-template-columns:minmax(0,1fr)}:is(#_,html) main .hp-start>:is(.hp-play,.hp-rules){grid-column:1;grid-row:auto}}
+:is(#_,html) main .hp-lobby .hp-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:is(#_,html) main .hp-lobby .hp-ways .btn{width:100%;margin:0;text-align:center;justify-content:center}
+:is(#_,html) .vs-scene{position:relative;overflow:hidden;isolation:isolate;width:100%;height:clamp(300px,calc(100dvh - var(--ask) - 48px),860px);background:#f3ebda}
+:is(#_,html) .vs-scene.vs-art{height:clamp(230px,34svh,380px);border-radius:14px}
+:is(#_,html) #hpDuel>.vs-art{height:clamp(260px,46dvh,520px);border-radius:0}
+:is(#_,html) main .vs-scene .hp-field{height:100%!important;margin:0;border-radius:0}
+:is(#_,html) #hpDuel>.vs-scene>.hp-tag{z-index:3}
+:is(#_,html) :is(.vs-kite,.vs-cau,.vs-lat,.vs-ca).hp-duel{--ask:212px}
+:is(#_,html) main #hpDuel.vs-kite{--ask:112px}
+:is(#_,html) main #hpDuel.vs-lat{--ask:128px}
+:is(#_,html) main #hpDuel.vs-den{--ask:104px}
+:is(#_,html) main #hpDuel.vs-ca{--ask:236px}
+/* light arenas: ink-coloured score with a halo of paper */
+:is(#_,html) :is(.vs-kite,.vs-cau,.vs-lat,.vs-ca)>.hp-score{--halo:0 0 6px #f7f0e0,0 0 12px #f7f0e0,0 0 20px #f7f0e0,0 0 3px #f7f0e0}
+:is(#_,html) :is(.vs-kite,.vs-cau,.vs-lat,.vs-ca)>.hp-score::before{content:"";position:absolute;z-index:-1;inset:0 0 -34px;background:linear-gradient(#f6efdff2,#f6efdfa6 58%,#f6efdf00);pointer-events:none}
+:is(#_,html) main #hpDuel:is(.vs-kite,.vs-cau,.vs-lat,.vs-ca)>.hp-score :is(span,small,strong,b){text-shadow:var(--halo);color:#1b1f22}
+:is(#_,html) main #hpDuel:is(.vs-kite,.vs-cau,.vs-lat,.vs-ca) .hp-side.me b{color:#b82c21}
+:is(#_,html) main #hpDuel:is(.vs-kite,.vs-cau,.vs-lat,.vs-ca) .hp-side.op b{color:#2f5a4c}
+:is(#_,html) main #hpDuel:is(.vs-kite,.vs-cau,.vs-lat,.vs-ca) .hp-round small{color:#a51d12}
+:is(#_,html) :is(.vs-kite,.vs-cau,.vs-lat,.vs-ca) .hp-tag em{color:#b82c21;text-shadow:var(--halo,0 0 8px #f7f0e0,0 0 14px #f7f0e0)}
+:is(#_,html) .vs-scene .hp-kites .k1{right:14%;top:24px}
+:is(#_,html) .vs-scene .hp-kites .k2{right:42%;top:96px}
+:is(#_,html) .vs-scene .hp-hills{background-size:122%;background-position:100% 88%;opacity:.95}
+:is(#_,html) .vs-scene:is(.vs-cau,.vs-cau>*){background:#efe7d6}
+:is(#_,html) :is(.vs-scene.vs-cau,.vs-cau>.vs-scene)::before{content:"";position:absolute;z-index:-1;inset:0;background:url("ink-lake.webp") 50% 78%/cover no-repeat}
+:is(#_,html) :is(.vs-scene.vs-den,.vs-den>.vs-scene){background:linear-gradient(#14181b00 55%,#14181bd9),url("hz-san-dau.webp") 50% 40%/cover no-repeat,#14181b}
+:is(#_,html) .vs-art .fd-art .fd-stones{left:3%}
+:is(#_,html) .vs-art .fd-art .hp-kite{right:auto;left:52%;top:4%}
+:is(#_,html) .vs-art .dn-art .l1{left:18%}:is(#_,html) .vs-art .dn-art .l2{left:44%}:is(#_,html) .vs-art .dn-art .l3{left:70%}:is(#_,html) .vs-art .dn-art .l4{left:9%}:is(#_,html) .vs-art .dn-art .l5{left:62%}:is(#_,html) .vs-art .dn-art .l6{left:88%}
+:is(#_,html) .vs-lat>.hp-score::before{bottom:0!important}
+:is(#_,html) main #hpDuel:is(.vs-lat,.vs-den) .hp-quit{top:74px!important;bottom:auto!important;right:auto!important;left:50%;translate:-50% 0;min-height:30px;padding:3px 14px;font-size:13px}
+/* Thả Hạc match */
+:is(#_,html) main #hpDuel.vs-kite #hpBox{min-height:calc(var(--ask) - 6px)}
+:is(#_,html) .vs-kite .hp-type{position:static;transform:none;width:min(460px,100%);margin:auto}
+:is(#_,html) main .vs-kite.hp-duel .hp-fall{bottom:20px;color:#1b1f22!important}
+/* Hạc Qua Suối, Cá Chép: the question on the dark half */
+:is(#_,html) main #hpDuel .fd-tray{min-height:0;width:100%;padding:0}
+:is(#_,html) #hpDuel .fd-stones{position:absolute;z-index:1;left:4%;right:4%;bottom:7%}
+:is(#_,html) #hpDuel .fd-stones li{min-width:clamp(96px,9vw,150px);height:clamp(72px,7vw,104px);padding-bottom:clamp(20px,2.1vw,32px)}
+:is(#_,html) #hpDuel .fd-stones b{font-size:clamp(24px,2vw,34px)}
+:is(#_,html) #hpDuel .vs-art .fd-stones{bottom:16px}
+/* Đèn Trời match: a string of small lanterns on each side */
+:is(#_,html) #hpDuel .dn-ear{position:static;padding:4px 0}
+:is(#_,html) #hpDuel .dn-tell{z-index:2;top:21%;color:#fcf8ef;text-shadow:0 1px 6px #000}
+.dn-cord{position:absolute;z-index:1;top:96px;bottom:66px;width:78px;display:grid;grid-template-columns:repeat(2,1fr);align-content:end;justify-items:center;gap:0 2px;pointer-events:none}
+.dn-cord.me{left:16px}.dn-cord.op{right:16px}
+.dn-cord i{width:36px;aspect-ratio:400/460;background:url("hz-den.webp") center/100% 100% no-repeat;animation:dn-tie .8s cubic-bezier(.2,.9,.3,1.2) both}
+.dn-cord.op i{filter:hue-rotate(118deg) saturate(.72)}
+@keyframes dn-tie{from{opacity:0;transform:translateY(-46px) scale(1.7)}}
+/* Lật Thẻ */
+:is(#_,html) .lt-game{overflow:hidden;border-radius:22px;box-shadow:var(--hz-lift)}
+:is(#_,html) .lt-scene{position:relative;height:clamp(420px,calc(100dvh - 48px),1000px);overflow:hidden;isolation:isolate}
+:is(#_,html) :is(.lt-scene,.vs-scene.vs-lat,.vs-lat>.vs-scene){background:url("ink-bamboo.webp") 50% 60%/cover no-repeat,#e6e2d0}
+:is(#_,html) .lt-scene .hp-hud{white-space:nowrap;text-shadow:0 0 6px #f7f0e0,0 0 12px #f7f0e0,0 0 3px #f7f0e0}
+:is(#_,html) .lt-scene .hp-hud .btn{margin-left:auto}
+:is(#_,html) main:has(.hp-start) .duck-current-lesson-banner{display:none}
+:is(#_,html) .lt-board{position:absolute;inset:114px 0 22px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:clamp(10px,1.2vw,20px);width:min(94%,1240px);max-height:660px}
+:is(#_,html) .lt-scene .lt-board{inset:64px 0 74px}
+.lt-card{position:relative;padding:0;border:0;background:none;perspective:900px;cursor:pointer;min-width:0;min-height:0;touch-action:manipulation}
+.lt-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,.7,.3,1)}
+.lt-card.is-open .lt-in{transform:rotateY(180deg)}
+.lt-back,.lt-face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 18px -8px #14181b99}
+:is(#_,html) .lt-back{background:url("hsk-hac-trien.webp") center/min(64%,130px) auto no-repeat,var(--hz-lacquer),#20272b}
+:is(#_,html) .lt-face{transform:rotateY(180deg);display:grid;align-content:center;justify-items:center;gap:8px;padding:8px;text-align:center;background:var(--hz-paper),#fdf8ec;color:#1b1f22}
+:is(#_,html) .lt-face b{font:700 clamp(34px,3.6vw,62px)/1.1 "Noto Serif SC",serif;white-space:nowrap}
+:is(#_,html) .lt-face b.n3{font-size:clamp(26px,2.9vw,48px)}:is(#_,html) .lt-face b.n4{font-size:clamp(21px,2.2vw,38px)}
+:is(#_,html) .lt-face i{font:600 clamp(14px,1.1vw,19px)/1.3 "Noto Sans",sans-serif;color:#a51d12}
+:is(#_,html) .lt-face span{font:700 clamp(17px,1.45vw,25px)/1.3 var(--kc-body);overflow-wrap:anywhere}
+:is(#_,html) .lt-face span.is-long{font-size:clamp(14px,1.15vw,19px)}
+.lt-card:not(.is-open):not(:disabled):hover .lt-in{transform:translateY(-6px)}
+.lt-card:focus-visible{outline:3px solid #b82c21;outline-offset:3px;border-radius:18px}
+.lt-card.is-won{opacity:.62;cursor:default}
+:is(#_,html) .lt-card.is-won .lt-face{background:var(--hz-paper),#e3ede4}
+.lt-card.is-won .lt-in{animation:lt-win .5s ease-out}
+@keyframes lt-win{40%{transform:rotateY(180deg) scale(1.08)}}
+:is(#_,html) main .hp .lt-tell{max-width:none;margin:0;text-align:center;font-size:18px}
+:is(#_,html) .lt-tell b{font:700 1.5em/1.2 "Noto Serif SC",serif;margin-right:6px}
+:is(#_,html) main .hp .lt-scene>.lt-tell{position:absolute;left:0;right:0;bottom:20px;color:#1b1f22;font-weight:700;text-shadow:0 0 6px #f7f0e0,0 0 12px #f7f0e0,0 0 3px #f7f0e0,0 0 20px #f7f0e0}
+:is(#_,html) .lt-race{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;width:100%}
+:is(#_,html) .lt-mini{display:grid;gap:6px;justify-items:center}
+:is(#_,html) main #hpDuel .lt-mini small{font-size:14px;color:#cfc9bb}
+.lt-mini div{display:grid;grid-template-columns:repeat(6,22px);gap:5px}
+.lt-mini i{height:29px;border-radius:4px;background:#fdf8ec26;transition:background-color .3s,transform .4s}
+.lt-mini.me i.on{background:#e0604b;transform:rotateY(180deg)}
+.lt-mini.op i.on{background:#7fb8a1;transform:rotateY(180deg)}
+.lt-art{position:absolute;inset:0;pointer-events:none}
+:is(#_,html) .lt-art .lt-card{position:absolute;width:112px;height:150px;top:50%;translate:0 -50%}
+:is(#_,html) .lt-art .f1{right:69%;rotate:-6deg}:is(#_,html) .lt-art .f2{right:47.5%;rotate:3deg;margin-top:12px}:is(#_,html) .lt-art .f3{right:26%;rotate:-3deg;margin-top:-8px}:is(#_,html) .lt-art .f4{right:4.5%;rotate:6deg;margin-top:12px}
+:is(#_,html) .hp-f6 .lt-art .lt-card{top:73%;width:84px;height:114px}:is(#_,html) .hp-f6 .lt-art .f1{right:58%}:is(#_,html) .hp-f6 .lt-art .f2{right:39.5%}:is(#_,html) .hp-f6 .lt-art .f3{right:21%}:is(#_,html) .hp-f6 .lt-art .f4{right:3%}
+:is(#_,html) .lt-art .lt-face b{font-size:46px}:is(#_,html) .lt-art .lt-face span{font-size:24px}:is(#_,html) .lt-art .lt-face i{font-size:15px}
+:is(#_,html) .vs-art .lt-art .f1{right:66%}:is(#_,html) .vs-art .lt-art .f2{right:47%}:is(#_,html) .vs-art .lt-art .f3{right:28%}:is(#_,html) .vs-art .lt-art .f4{right:9%}
+:is(#_,html) .hp-f6::before{background:var(--mist),url("ink-bamboo.webp") 50% 60%/cover no-repeat}
+/* Cá Chép Vượt Vũ Môn: mountains painted, river and koi drawn by hsk-games-the-ca-v1.js */
+:is(#_,html) :is(.hp-f5,.ca-scene,.vs-scene.vs-ca,.vs-ca>.vs-scene){position:relative;overflow:hidden;isolation:isolate;background:url("ink-river.webp") 50% 34%/cover no-repeat,#efe7d6}
+:is(#_,html) .hp-f5{border-radius:26px;min-height:320px;display:flex;align-items:flex-start;box-shadow:var(--hz-lift)}
+:is(#_,html) .hp-f5::before{content:"";position:absolute;z-index:0;inset:0;background:radial-gradient(95% 105% at 0 0,#f6efdf 30%,#f6efdfc9 48%,#f6efdf00 74%)}
+:is(#_,html) .hp-f5 .hp-f-copy{text-shadow:0 0 8px #f7f0e0,0 0 14px #f7f0e0,0 0 3px #f7f0e0}
+:is(#_,html) .ca-art{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ca-river{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+:is(#_,html) .ca-scene{height:clamp(300px,calc(100dvh - var(--ask) - 48px),820px)}
+:is(#_,html) .ca-game{--ask:250px}
+:is(#_,html) .ca-scene .hp-hud{z-index:3;white-space:nowrap;text-shadow:0 0 6px #f7f0e0,0 0 12px #f7f0e0,0 0 3px #f7f0e0}
+:is(#_,html) main .hp .ca-zh{max-width:none;font:700 clamp(24px,2.1vw,34px)/1.35 "Noto Serif SC",serif}
+:is(#_,html) .ca-zh b{display:inline-block;min-width:2.2em;margin:0 6px;border-bottom:3px solid currentColor;text-align:center}
+:is(#_,html) .ca-zh b.ok{color:#2f7a5e}:is(#_,html) .ca-zh b.no{color:#c62f1f}
+:is(#_,html) #hpDuel .ca-zh b.ok{color:#9fcbb8}:is(#_,html) #hpDuel .ca-zh b.no{color:#ffb09f}
+:is(#_,html) .ca-tray .hp-opts{max-width:1080px}
+@media(min-width:1000px){:is(#_,html) .ca-tray .hp-opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:is(#_,html)[data-theme=night] :is(.hp-f5)::before{background:radial-gradient(95% 105% at 0 0,#171d21 30%,#171d21c9 48%,#171d2100 74%)}
+:is(#_,html)[data-theme=night] :is(.hp-f5) :is(h2,p){color:#fcf8ef;text-shadow:0 1px 6px #000,0 0 12px #000}
+:is(#_,html)[data-theme=night] :is(.vs-scene.vs-cau,.vs-cau>.vs-scene)::before{background:url("ink-lake.webp") 50% 78%/cover no-repeat}
+:is(#_,html)[data-theme=night] .lt-face{background:var(--hz-paper),#fdf8ec;color:#1b1f22}
+:is(#_,html)[data-theme=night] .lt-face i{color:#a51d12}
+:is(#_,html)[data-theme=night] .lt-card.is-won .lt-face{background:#e3ede4}
+:is(#_,html)[data-theme=night] .hp-f6::before{background:var(--mist),url("ink-bamboo.webp") 50% 60%/cover no-repeat}
+@media(max-width:760px){
+ :is(#_,html) .hp-more.is-two{grid-template-columns:minmax(0,1fr)}
+ :is(#_,html) main .hp-lobby .hp-ways .btn{padding-inline:8px;font-size:15px}
+ :is(#_,html) .vs-scene{height:clamp(230px,calc(100dvh - var(--ask) - 26px),640px)}
+ :is(#_,html) main #hpDuel.vs-kite{--ask:96px}
+ :is(#_,html) main #hpDuel.vs-lat{--ask:112px}
+ :is(#_,html) main #hpDuel.vs-den{--ask:92px}
+ :is(#_,html) main #hpDuel.vs-cau{--ask:300px}
+ :is(#_,html) main #hpDuel.vs-ca{--ask:290px}
+ :is(#_,html) main #hpDuel.vs-tone{--ask:252px}
+ :is(#_,html) .ca-game{--ask:300px}
+ :is(#_,html) .ca-scene{height:clamp(230px,calc(100dvh - var(--ask) - 26px),600px)}
+ :is(#_,html) .ca-tray .hp-opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ :is(#_,html) .ca-tray .hp-opt{min-height:50px;padding:7px 10px}
+ :is(#_,html) main .hp .ca-zh{font-size:22px}
+ :is(#_,html) #hpDuel .fd-stones{left:2%;right:2%;bottom:4%;gap:2px 4px}
+ :is(#_,html) #hpDuel .fd-stones li{min-width:74px;height:56px;padding:0 15px 16px}
+ :is(#_,html) #hpDuel .fd-stones b{font-size:20px}
+ .dn-cord{width:26px;top:104px;grid-template-columns:1fr}.dn-cord.me{left:3px}.dn-cord.op{right:3px}.dn-cord i{width:23px}
+ :is(#_,html) .lt-board,:is(#_,html) .lt-scene .lt-board{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:9px;width:94%;inset:102px 0 12px}
+ :is(#_,html) .lt-scene .lt-board{inset:58px 0 62px}
+ :is(#_,html) .lt-face b{font-size:32px}:is(#_,html) .lt-face b.n3{font-size:25px}:is(#_,html) .lt-face b.n4{font-size:20px}
+ :is(#_,html) .lt-back,:is(#_,html) .lt-face{border-radius:12px}
+ :is(#_,html) .lt-scene{height:calc(100dvh - 24px)}
+ .lt-mini div{grid-template-columns:repeat(6,11px);gap:3px}.lt-mini i{height:17px;border-radius:2px}
+ :is(#_,html) .lt-race{gap:8px}:is(#_,html) main .hp .lt-race .lt-tell{font-size:14px}
+ :is(#_,html) .hp-f5{min-height:500px}
+ :is(#_,html) main #hpDuel:is(.vs-cau,.vs-ca,.vs-kite) .hp-quit{top:64px!important;bottom:auto!important;right:auto!important;left:50%;translate:-50% 0;min-height:30px;padding:3px 14px;font-size:13px}
+ :is(#_,html) .vs-scene .hp-hills{background-size:auto 100%;background-position:62% 100%}
+ :is(#_,html) main .hp-start>.hp-look>*{height:170px!important}
+ :is(#_,html) main:has(.hp-start) .duck-page-heading{min-height:0!important}
+ :is(#_,html) .ca-scene .hp-hud{gap:7px;font-size:13px;inset-inline:10px}
+ :is(#_,html) .ca-scene .hp-hearts{gap:1px}
+ :is(#_,html) .ca-scene .hp-hud .btn{padding-inline:10px}
+ :is(#_,html) .ca-scene .hp-hud b{font-size:14px}
+ :is(#_,html) main #hpDuel:is(.vs-lat,.vs-den) .hp-quit{top:64px}
+ :is(#_,html) .hp-f6{min-height:400px}
+ :is(#_,html) .hp-f6 .lt-art .lt-card{top:72%;width:78px;height:106px}
+ :is(#_,html) .hp-f6 .lt-art .f1{right:75%}:is(#_,html) .hp-f6 .lt-art .f2{right:52%}:is(#_,html) .hp-f6 .lt-art .f3{right:29%}:is(#_,html) .hp-f6 .lt-art .f4{right:5%}
+ :is(#_,html) .vs-art .lt-art .lt-card{width:74px;height:100px}
+ :is(#_,html) .vs-art .lt-art .f1{right:75%}:is(#_,html) .vs-art .lt-art .f2{right:52%}:is(#_,html) .vs-art .lt-art .f3{right:29%}:is(#_,html) .vs-art .lt-art .f4{right:5%}
+ :is(#_,html) .lt-art .lt-face b{font-size:32px}:is(#_,html) .lt-art .lt-face span{font-size:18px}
+ :is(#_,html) .vs-art .dn-art .dn-lamp{width:92px!important}
+ :is(#_,html) .vs-art .dn-art :is(.l5,.l6){width:34px!important}
+ :is(#_,html) .vs-art .dn-lamp b{font-size:22px}
+ :is(#_,html) .vs-scene .hp-kites .k1{right:4%}
+}
+@media(prefers-reduced-motion:reduce){.lt-in{transition:none}.lt-card.is-won .lt-in,.dn-cord i{animation:none}}
 /* Placement */
 :is(#_,html) main .hp-placement{display:grid;gap:16px;max-width:1080px;margin-inline:auto}
 :is(#_,html) main .hp-placement .pl-intro{

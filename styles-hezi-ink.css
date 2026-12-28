@@ -195,6 +195,129 @@ html[data-theme=night]{
 }
 @media(prefers-reduced-motion:reduce){:is(#_,html) main .hp .hp-field>:is(.hp-far,.hp-near){animation:none}}
 
+/* Hạc Qua Suối: stepping stones over the lake of its own card. Đèn Trời: sky lanterns over the night painting. Stone and lantern: tools/game-art.cjs */
+@media(min-width:761px){html:has(:is(.fd-game,.dn-sky).hp-live) .topbar{display:none!important}}
+:is(#_,html) main[data-view=games]:has(:is(.fd-game,.dn-sky).hp-live) .duck-page-heading{display:none}
+:is(#_,html) .hp-feature.is-two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);margin-top:18px}
+:is(#_,html) :is(.hp-f3,.fd-intro,.fd-scene){position:relative;overflow:hidden;isolation:isolate;background:#efe7d6}
+:is(#_,html) :is(.hp-f3,.fd-intro,.fd-scene)::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--mist),url("ink-lake.webp") 50% 78%/cover no-repeat}
+:is(#_,html) :is(.hp-f3,.fd-intro){--mist:radial-gradient(95% 105% at 0 0,#f6efdf 34%,#f6efdfc9 52%,#f6efdf00 78%)}
+:is(#_,html) .fd-scene{--mist:linear-gradient(#f6efdff2,#f6efdf99 64px,#f6efdf00 130px)}
+:is(#_,html) .hp-f3{border-radius:26px;min-height:320px;display:flex;align-items:flex-start;box-shadow:var(--hz-lift)}
+:is(#_,html) main .hp .hp-f3 h2{font-size:clamp(23px,1.9vw,27px)}
+:is(#_,html) .hp-f3 .hp-f-copy{text-shadow:0 0 8px #f7f0e0,0 0 14px #f7f0e0,0 0 3px #f7f0e0}
+:is(#_,html) .fd-intro{border-radius:20px;min-height:min(560px,70dvh);display:grid;align-items:start;padding:clamp(24px,3vw,44px)}
+:is(#_,html) .fd-intro .hp-sky-card{max-width:520px;text-shadow:0 0 8px #f7f0e0,0 0 14px #f7f0e0,0 0 3px #f7f0e0}
+:is(#_,html) .fd-art{position:absolute;inset:0;pointer-events:none}
+:is(#_,html) .fd-art .hp-kite{left:auto;right:21%;top:28%}
+:is(#_,html) .fd-stones{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:0!important;padding:0!important;list-style:none}
+:is(#_,html) .fd-stones li{display:grid;place-items:center;min-width:104px;height:76px;margin:0;padding:0 24px 22px;background:url("hz-da.webp") center/100% 100% no-repeat}
+:is(#_,html) .fd-stones b{font:700 25px/1 "Noto Serif SC",serif;color:#1b1f22;white-space:nowrap}
+:is(#_,html) .fd-stones li.is-gap{background:none;position:relative}
+:is(#_,html) .fd-stones li.is-gap::after{content:"";position:absolute;inset:26% 8% 30%;border-radius:50%;border:2px solid #fdf8ec;opacity:.5}
+:is(#_,html) .fd-stones li.is-next::after{opacity:1;background:#fdf8ec3d;animation:fd-wait 1.6s ease-in-out infinite}
+:is(#_,html) .fd-stones li.is-new{animation:fd-rise .5s cubic-bezier(.2,.8,.3,1) both}
+:is(#_,html) .fd-stones.is-no li.is-next::after{border-color:#c62f1f;animation:fd-shake .4s}
+@keyframes fd-wait{50%{transform:scale(1.07)}}
+@keyframes fd-rise{0%{opacity:0;transform:translateY(34px)}60%{opacity:1;transform:translateY(-4px)}}
+@keyframes fd-shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+:is(#_,html) .fd-art .fd-stones{position:absolute;right:3%;left:22%;bottom:16px;flex-wrap:nowrap}
+:is(#_,html) .fd-game{--ask:232px;overflow:hidden;border-radius:22px;background:var(--hz-paper),#fdf8ec;box-shadow:var(--hz-lift)}
+:is(#_,html) .fd-scene{height:clamp(300px,calc(100dvh - var(--ask) - 48px),820px)}
+:is(#_,html) .fd-scene #hpAir{position:absolute;inset:0;pointer-events:none}
+:is(#_,html) .fd-scene .fd-stones{position:absolute;z-index:1;left:4%;right:4%;bottom:7%}
+:is(#_,html) .fd-scene .fd-stones li{min-width:clamp(96px,9vw,150px);height:clamp(72px,7vw,104px);padding-bottom:clamp(20px,2.1vw,32px)}
+:is(#_,html) .fd-scene .fd-stones b{font-size:clamp(24px,2vw,34px)}
+:is(#_,html) :is(.fd-game,.dn-sky) .hp-hud{z-index:3;white-space:nowrap}
+:is(#_,html) .fd-tray{min-height:var(--ask);display:grid;align-content:center;justify-items:center;gap:14px;padding:16px clamp(14px,2vw,30px);text-align:center}
+:is(#_,html) main .hp .fd-vi{max-width:none;font:700 clamp(20px,1.7vw,26px)/1.35 var(--kc-body);color:var(--kc-ink)}
+:is(#_,html) .fd-words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+:is(#_,html) .fd-words .hp-opt{width:auto;min-width:76px;min-height:56px;padding:8px 20px;justify-content:center;font:700 24px/1.2 "Noto Serif SC",serif}
+:is(#_,html) .fd-words .hp-opt:disabled{visibility:hidden}
+:is(#_,html) .fd-words .hp-opt.is-no{animation:fd-shake .4s;border-color:#c62f1f;color:#a51d12}
+:is(#_,html) main .hp .fd-zh{display:flex;align-items:center;justify-content:center;gap:12px;max-width:none;font-size:clamp(24px,2vw,31px)}
+:is(#_,html) main .hp .fd-py{max-width:none;font:600 17px/1.4 "Noto Sans",sans-serif;color:var(--kc-lacquer)}
+:is(#_,html) .dn-sky{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;height:clamp(420px,calc(100dvh - 48px),1000px);background:#14181b;color:#fcf8ef}
+:is(#_,html) :is(.dn-sky,.hp-f4)::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#14181b00 55%,#14181bd9),url("hz-san-dau.webp") 50% 40%/cover no-repeat,#14181b}
+:is(#_,html) .dn-sky.is-intro{height:auto;min-height:min(560px,70dvh);display:grid;align-items:center;padding:clamp(24px,4vw,60px)}
+:is(#_,html) .dn-sky .hp-sky-card{max-width:500px;text-shadow:0 1px 8px #000,0 0 14px #000}
+:is(#_,html) main .dn-sky :is(h2,p),:is(#_,html) .dn-sky .hp-hud{color:#fcf8ef!important;text-shadow:0 1px 6px #000}
+:is(#_,html) main .dn-sky .btn.secondary{border:1.5px solid #fdf8ec66!important;background:#14181b99!important;color:#fcf8ef!important;box-shadow:none!important}
+.dn-lamp{position:absolute;left:0;top:0;width:144px;aspect-ratio:400/460;display:grid;place-items:center;padding:0 0 8px;border:0;background:url("hz-den.webp") center/100% 100% no-repeat;cursor:pointer;will-change:transform;touch-action:manipulation}
+:is(#_,html) .dn-lamp b{font:700 34px/1.1 "Noto Serif SC",serif;color:#3a1006;white-space:nowrap;pointer-events:none}
+:is(#_,html) .dn-lamp b.n3{font-size:26px}
+:is(#_,html) .dn-lamp b.n4{font-size:20px}
+:is(#_,html) .dn-lamp:disabled:not(.is-out){opacity:1}
+.dn-lamp:focus-visible{outline:3px solid #ffd98a;outline-offset:-10px;border-radius:30px}
+.dn-lamp:not(:disabled):hover{filter:brightness(1.12)}
+.dn-lamp.is-out{opacity:0;transition:opacity .6s}
+.dn-lamp.is-dark{filter:grayscale(.7) brightness(.42);transition:filter .3s}
+.dn-lamp.is-won{filter:brightness(1.22);transition:filter .2s}
+:is(#_,html) main .hp .dn-tell{position:absolute;z-index:2;left:0;right:0;top:15%;max-width:none;text-align:center;font-size:clamp(18px,1.6vw,24px);pointer-events:none}
+:is(#_,html) .dn-tell b{font:700 1.7em/1.2 "Noto Serif SC",serif;color:#ffd98a;margin-right:6px}
+:is(#_,html) .dn-ear{position:absolute;z-index:3;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:12px;pointer-events:none}
+:is(#_,html) .dn-ear .btn{pointer-events:auto}
+:is(#_,html) .dn-ear .btn:first-child{min-height:54px;padding-inline:26px;font-size:19px}
+:is(#_,html) .dn-art{position:absolute;inset:0;pointer-events:none}
+:is(#_,html) .dn-art .dn-lamp{animation:dn-drift 7s ease-in-out infinite alternate}
+:is(#_,html) .dn-art .l1{left:47%;top:34%;width:124px}
+:is(#_,html) .dn-art .l2{left:63%;top:9%;width:136px;animation-delay:-3s}
+:is(#_,html) .dn-art .l3{left:81%;top:37%;width:128px;animation-delay:-5s}
+:is(#_,html) .dn-art .l4{left:41%;top:12%;width:42px;animation-delay:-2s}
+:is(#_,html) .dn-art .l5{left:77%;top:14%;width:34px;animation-delay:-6s}
+:is(#_,html) .dn-art .l6{left:91%;top:10%;width:50px;animation-delay:-1s}
+@keyframes dn-drift{from{transform:translateY(9px) rotate(-1.6deg)}to{transform:translateY(-11px) rotate(1.8deg)}}
+:is(#_,html)[data-theme=night] :is(.hp-f3,.fd-intro){--mist:radial-gradient(95% 105% at 0 0,#171d21 34%,#171d21c9 52%,#171d2100 78%)}
+:is(#_,html)[data-theme=night] .fd-scene{--mist:linear-gradient(#171d21f2,#171d2199 64px,#171d2100 130px)}
+:is(#_,html)[data-theme=night] :is(.hp-f3,.fd-intro,.fd-scene)::before{filter:brightness(.7) saturate(.9)}
+:is(#_,html)[data-theme=night] :is(.hp-f3,.fd-intro) :is(h2,p){color:#fcf8ef;text-shadow:0 1px 6px #000,0 0 12px #000}
+:is(#_,html)[data-theme=night] .fd-stones b{color:#1b1f22}
+@media(min-width:761px){:is(#_,html)[data-theme=night] .dn-sky::before{background:linear-gradient(#14181b00 55%,#14181bd9),url("hz-san-dau.webp") 50% 40%/cover no-repeat,#14181b}}
+:is(#_,html)[data-theme=night] .hp-f4::before{background:linear-gradient(#14181b00 55%,#14181bd9),url("hz-san-dau.webp") 50% 40%/cover no-repeat,#14181b}
+:is(#_,html)[data-theme=night] .dn-lamp b{color:#3a1006}
+:is(#_,html) main .hp .hp-f4 p{color:#ebe5d7!important;text-shadow:0 1px 6px #000,0 0 10px #000}
+:is(#_,html) .fd-review li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;text-align:left}
+:is(#_,html) .fd-review li>button{grid-row:1/4}
+:is(#_,html) .fd-review :is(b,i,span){grid-column:2;white-space:normal}
+@media(max-width:760px){
+ :is(#_,html) .hp-feature.is-two{grid-template-columns:minmax(0,1fr)}
+ :is(#_,html) .hp-f3{min-height:340px}
+ :is(#_,html) .fd-art .fd-stones{left:3%;gap:4px}
+ :is(#_,html) .fd-art .fd-stones li{min-width:92px;height:66px}
+ :is(#_,html) .fd-art .hp-kite{right:14%;top:44%;scale:.8}
+ :is(#_,html) .fd-intro{padding:24px 20px;min-height:600px}
+ :is(#_,html) .fd-game{--ask:300px}
+ :is(#_,html) .fd-scene{height:clamp(230px,calc(100dvh - var(--ask) - 26px),600px)}
+ :is(#_,html) .fd-scene .fd-stones{left:2%;right:2%;bottom:4%;gap:2px 4px}
+ :is(#_,html) .fd-scene .fd-stones li{min-width:74px;height:56px;padding:0 15px 16px}
+ :is(#_,html) .fd-scene .fd-stones b{font-size:20px}
+ :is(#_,html) .fd-tray{padding:12px;gap:10px}
+ :is(#_,html) .fd-words{gap:8px}
+ :is(#_,html) .fd-words .hp-opt{min-width:58px;min-height:48px;padding:6px 14px;font-size:21px}
+ :is(#_,html) main .hp .fd-vi{font-size:18px}
+ :is(#_,html) main .hp .hp-f4 .hp-f-copy{max-width:none}
+ :is(#_,html) .hp-f4{min-height:420px;align-items:flex-start}
+ :is(#_,html) .hp-f4 .dn-art .l1{left:6%;top:56%}
+ :is(#_,html) .hp-f4 .dn-art .l2{left:36%;top:47%}
+ :is(#_,html) .hp-f4 .dn-art .l3{left:67%;top:58%}
+ :is(#_,html) .dn-art .l4{display:none}
+ :is(#_,html) .hp-f4 .dn-art .l5{top:47%}
+ :is(#_,html) .hp-f4 .dn-art .l6{top:42%;left:84%}
+ :is(#_,html) .fd-scene .hp-hud{gap:8px;font-size:14px}
+ :is(#_,html) .fd-scene .hp-hud b{font-size:16px}
+ :is(#_,html) .dn-sky::before{background:linear-gradient(#0000 60%,#000000b3),url("hz-san-dau.webp") 54% 100%/auto 72% no-repeat,#000}
+ :is(#_,html) .dn-sky.is-intro{min-height:640px;align-items:start;padding:24px 20px}
+ :is(#_,html) .dn-sky.is-intro .dn-art{top:42%}
+ :is(#_,html) .dn-sky.is-intro .dn-art .l1{left:4%}
+ :is(#_,html) .dn-sky.is-intro .dn-art .l2{left:36%}
+ :is(#_,html) .dn-sky.is-intro .dn-art .l3{left:66%}
+ #dnAir .dn-lamp{width:96px}
+ :is(#_,html) #dnAir b{font-size:25px}
+ :is(#_,html) #dnAir b.n3{font-size:16px}
+ :is(#_,html) #dnAir b.n4{font-size:12.5px}
+ :is(#_,html) .dn-sky:not(.is-intro){height:calc(100dvh - 24px)}
+}
+
 /* Placement */
 :is(#_,html) main .hp-placement{display:grid;gap:16px;max-width:1080px;margin-inline:auto}
 :is(#_,html) main .hp-placement .pl-intro{

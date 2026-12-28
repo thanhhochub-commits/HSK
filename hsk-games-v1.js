@@ -6,9 +6,9 @@ const play=()=>HP.param("play")||"";
 const lang='lang="zh-CN"',now=()=>Date.now()+D.off,clock=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
 const D={v:null,off:0,phase:"lobby",timer:0,since:0,err:"",rank:null,paid:"",sent:-1,seen:"",code:""};
 
-titles.games=()=>({duel:["Song Hạc Tranh Tài","Hai hạc đua bay về phía mặt trời. Trả lời đúng và nhanh để vượt lên trước."],kite:["Thả Hạc","Gõ pinyin của chữ hạc đang mang để hạc bay cao trở lại."],tone:["Bắt Thanh 60 Giây","Chọn đúng thanh điệu của từ, càng nhiều càng tốt."],match:["Ghép Cặp","Ghép chữ Hán với nghĩa đúng, theo từng cấp HSK."]}[play()]||["Game học tập","Đấu với người khác hoặc chơi một mình, từ vựng theo đúng cấp HSK của bạn."]);
+titles.games=()=>({duel:["Song Hạc Tranh Tài","Hai hạc đua bay về phía mặt trời. Trả lời đúng và nhanh để vượt lên trước."],kite:["Thả Hạc","Gõ pinyin của chữ hạc đang mang để hạc bay cao trở lại."],tone:["Bắt Thanh 60 Giây","Chọn đúng thanh điệu của từ, càng nhiều càng tốt."],match:["Ghép Cặp","Ghép chữ Hán với nghĩa đúng, theo từng cấp HSK."]}[play()]||HP.more[play()]?.title||["Game học tập","Đấu với người khác hoặc chơi một mình, từ vựng theo đúng cấp HSK của bạn."]);
 const back=()=>'<div class="hp-tools hp-back">'+link("← Tất cả game","games","secondary sm")+'</div>';
-pages.games=()=>{const k=play();if(k){(S().tried||(S().tried={}))[k]=1;}return ({duel:duelPage,kite:kitePage,tone:tonePage,match:()=>back()+HP.A.matchBody()}[k]||hub)();};
+pages.games=()=>{const k=play();if(k){(S().tried||(S().tried={}))[k]=1;}return ({duel:duelPage,kite:kitePage,tone:tonePage,match:()=>back()+HP.A.matchBody()}[k]||HP.more[k]?.page||hub)();};
 
 // The cranes are painted by hsk-canh-dong-v1.js; .hp-hac is the plain flapping strip for browsers without WebGL.
 const HAC='<i class="hp-hac"></i>',cranes=(tags="")=>'<div class="hp-field" aria-hidden="true"><i class="hp-sun"></i><i class="hp-far"></i><i class="hp-near"></i>'+HAC+HAC+tags+'</div>',versus=()=>'<div class="hp-versus" aria-hidden="true">'+HAC+HAC+'</div>';
@@ -17,6 +17,8 @@ function hub(){
  const best=S().best,card=(h,t,d,to,extra)=>'<button type="button" class="ink-card" data-action="nav" data-to="'+to+'" data-h="'+h+'"><b '+lang+' aria-hidden="true">'+h+'</b><strong>'+t+'</strong><small>'+d+'</small><em>'+extra+'</em></button>',mist=S().mist.filter(x=>x.t!=="exam").length;
  return HP.A.levelsBar()+'<div class="hp-feature"><section class="hp-f1"><div class="hp-f-copy"><h2>Song Hạc Tranh Tài</h2><p>Đấu từ vựng 1 với 1. Mười câu, trả lời đúng và nhanh để thắng.</p><div class="hp-tools">'+link("Vào sân đấu","games?play=duel")+'</div></div>'+versus()+'</section>'
   +'<section class="hp-f2">'+hills()+'<div class="hp-f-copy"><h2>Thả Hạc</h2><p>Gõ đúng pinyin để hạc bay lên.</p><div class="hp-tools">'+link("Thả hạc","games?play=kite")+'</div></div>'+kites()+'</section></div>'
+  +'<div class="hp-feature is-two"><section class="hp-f3">'+HP.fordArt()+'<div class="hp-f-copy"><h2>Hạc Qua Suối</h2><p>Xếp từ thành câu để bắc đá cho hạc.</p><div class="hp-tools">'+link("Bắc đá","games?play=cau")+'</div></div></section>'
+  +'<section class="hp-f1 hp-f4">'+HP.lampArt()+'<div class="hp-f-copy"><h2>Đèn Trời</h2><p>Nghe một từ, chạm đúng chiếc đèn mang từ đó trước khi đèn bay khuất.</p><div class="hp-tools">'+link("Thả đèn","games?play=den")+'</div></div></section></div>'
   +'<div class="hp-more">'+card("听","Bắt Thanh 60 Giây","Chọn đúng thanh điệu","games?play=tone",best.tone?"Kỷ lục: "+best.tone+" điểm":"Chưa có kỷ lục")+card("词","Ghép Cặp","Ghép chữ Hán với nghĩa","games?play=match","Theo cấp HSK của bạn")+card("复","Sửa Lỗi Sai","Ôn lại từ trả lời sai","mistakes",mist?mist+" từ cần ôn":"Chưa có từ sai")+'</div>'
   +'<div id="hpRank"></div>';
 }
@@ -229,13 +231,14 @@ setInterval(()=>{if(!N||N.over)return;const l=Math.max(0,N.end-Date.now()),t=$("
 
 let lastPlay="";
 mounts.games=()=>{
- const p=play();if(lastPlay!==p){if(lastPlay==="duel")dropWait();if(lastPlay==="kite"&&K&&!K.over){K=null;}if(lastPlay==="tone"&&N&&!N.over)N=null;lastPlay=p;if(p==="tone"&&N?.over||p==="kite"&&K?.over){N=K=null;HP.paint();return;}}
+ const p=play(),fresh=lastPlay!==p;if(fresh){HP.more[lastPlay]?.left();if(lastPlay==="duel")dropWait();if(lastPlay==="kite"&&K&&!K.over){K=null;}if(lastPlay==="tone"&&N&&!N.over)N=null;lastPlay=p;if(p==="tone"&&N?.over||p==="kite"&&K?.over){N=K=null;HP.paint();return;}}
  if($("#hpRank"))void HP.rankLoad();
  if(p==="duel"&&D.v){if(D.phase==="end")finish();else{tick();next();}}
+ HP.more[p]?.mount(fresh);
  if(p==="kite")takeOff();
  if(p==="kite"&&K&&!K.over&&$("#hpAir")&&!$("#hpAir .hp-kite")&&K.up.length){for(const u of K.up)$("#hpAir").appendChild(u.el);hud();}
 };
 mounts.leaderboard=()=>{if($("#hpRank"))void HP.rankLoad();};
-HP.left=()=>{dropWait();K=null;N=null;lastPlay="";};
+HP.left=()=>{dropWait();HP.more[lastPlay]?.left();K=null;N=null;lastPlay="";};
 HP.homeArena=()=>'<section class="hp-home-arena hp"><div class="hp-f-copy"><h2>Song Hạc Tranh Tài</h2><p>Đấu từ vựng 1 với 1, có điểm và bảng hạng.</p><div class="hp-tools">'+link("Vào sân đấu","games?play=duel")+link("Tất cả game","games","secondary")+'</div></div>'+versus()+'</section>';
 })();

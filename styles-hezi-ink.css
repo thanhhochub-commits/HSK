@@ -1043,12 +1043,13 @@ html[data-theme=night]{
 :is(#_,html) .zl.is-duo:not([data-flank=""]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 :is(#_,html) .zl.is-duo>div{grid-area:1/1;border-radius:20px;background:var(--hz-paper),#fdf9ee;box-shadow:0 8px 34px #1b1f2247;overflow:clip}
 :is(#_,html) .zl.is-duo[data-flank=l]>.zl-list,:is(#_,html) .zl.is-duo[data-flank=r]>:is(.zl-conv,.zl-info){grid-column:2}
-:is(#_,html) .zl.is-duo[data-flank=""]>:is(.zl-conv,.zl-info){display:none}
+:is(#_,html) .zl.is-duo[data-flank=""]:not(.is-solo)>:is(.zl-conv,.zl-info),:is(#_,html) .zl.is-duo.is-solo>.zl-list{display:none}
 :is(#_,html) .zl.is-duo>.zl-conv{isolation:isolate}
 :is(#_,html) .zl.is-duo>.zl-info{z-index:2;overflow:hidden auto;box-shadow:none;transition:opacity .2s,transform .32s cubic-bezier(.32,.72,0,1),visibility 0s .3s}
 :is(#_,html) .zl.is-duo:not([data-at=info])>.zl-info{opacity:0;transform:translateX(26px);visibility:hidden}
 :is(#_,html) .zl.is-duo[data-at=info]>.zl-info{transition-delay:0s}
 :is(#_,html) .zl.is-duo .zl-head :is(.zl-back,.zl-far){display:none}
+:is(#_,html) .zl.is-duo.is-solo .zl-head .zl-back{display:flex}
 :is(#_,html) #zlWin.is-duo>i:not([data-d=n]){display:block}
 :is(#_,html) #zlToast{position:fixed;z-index:80;right:14px;display:grid;gap:8px;justify-items:end;width:min(330px,calc(100vw - 28px))}
 :is(#_,html) #zlToast[data-left="1"]{right:auto;left:14px;justify-items:start}

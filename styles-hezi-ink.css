@@ -1333,3 +1333,9 @@ html[data-theme=night]{
  #app main :is(.hp-f3,.hp-f4,.hp-f5,.fd-intro,.fd-scene,.dn-sky,.lt-scene,.ca-scene,.hp-quiz,.vs-cau>.vs-scene,.vs-den>.vs-scene,.vs-lat>.vs-scene,.vs-tone>.vs-scene)::before,#app main .hp-hills{animation:riverPan 14s ease-in-out infinite alternate}
  #app main :is(.hp-feature>section,.hp-sky,.fd-scene,.lt-scene,.dn-sky,.vs-scene,.hp-quiz,.ca-scene)::after{content:"";position:absolute;inset:0 -22%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 38% 12% at 36% 78%,#fffbea70,transparent),radial-gradient(ellipse 27% 10% at 73% 51%,#fffbea57,transparent);animation:bankMist 8s ease-in-out infinite alternate}
 }
+
+#app main .hp-f5 .hp-f-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#fcf6e9f7 0%,#fcf6e9db 55%,transparent);max-width:62%;padding:22px 9% 22px 24px;margin:0;border-radius:20px 0 0 20px}
+#app main .hp-f5{padding:0!important}
+#app main .ca-art{z-index:-1}
+#app main .hp-f5 .hp-f-copy :is(h2,p){color:#192e2c!important;text-shadow:0 1px 4px #fff9e9}
+@media(max-width:650px){#app main .hp-f5 .hp-f-copy{max-width:78%;padding:16px 15% 16px 16px}}

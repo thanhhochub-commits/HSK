@@ -510,19 +510,13 @@ html[data-theme=night]{
 :is(#_,html) #hpDuel .hp-side.op :is(span,strong){grid-column:1}
 :is(#_,html) #hpDuel .hp-side :is(span){grid-row:1}
 :is(#_,html) #hpDuel .hp-side strong{grid-row:2}
-/* Chat room */
+/* Messages */
 :is(#_,html) .co0{color:#1b1f22}
 :is(#_,html) .co1{color:#b82c21}
 :is(#_,html) .co2{color:#39695a}
 :is(#_,html) .co3{color:#2c5273}
 :is(#_,html) .co4{color:#6b3f74}
 :is(#_,html) .co5{color:#7d5228}
-:is(#_,html) .ch-room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-:is(#_,html) main .panel.ch-main{position:relative;display:flex;flex-direction:column;height:calc(100dvh - 116px);min-height:480px;padding:0;overflow:hidden}
-:is(#_,html) .ch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px 10px}
-:is(#_,html) .ch-head h1{margin:0;font:700 26px/1.2 var(--kc-display)}
-:is(#_,html) .ch-head p{margin:2px 0 0;font-size:14px;color:#6a6255}
-:is(#_,html) .ch-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:18px 24px 10px!important;list-style:none;display:flex;flex-direction:column;gap:16px;mask:linear-gradient(#0000,#000 18px)}
 :is(#_,html) .ch-list>:first-child{margin-top:auto}
 :is(#_,html) .ch-none{text-align:center;align-self:center;margin:auto;color:#6a6255}
 :is(#_,html) .ch-msg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;max-width:min(78%,760px)}
@@ -539,8 +533,8 @@ html[data-theme=night]{
 :is(#_,html) .is-me .ch-line{flex-direction:row-reverse}
 :is(#_,html) .ch-bub{position:relative;min-width:0;padding:10px 16px;border-radius:5px 18px 18px;background:#fffdf6;color:#1b1f22;font-size:16px;line-height:1.55;box-shadow:0 1px 5px #6b5a3a2b}
 :is(#_,html) .is-me .ch-bub{border-radius:18px 5px 18px 18px}
-:is(#_,html) main .ch-bub :is(p,[lang]){color:inherit}
-:is(#_,html) main .ch-bub p{margin:0;overflow-wrap:anywhere}
+:is(#_,html) .ch-bub :is(p,[lang]){color:inherit}
+:is(#_,html) .ch-bub p{margin:0;overflow-wrap:anywhere}
 :is(#_,html) .ch-bub.b5:has(>i){padding-right:64px}
 :is(#_,html) .ch-bub [lang]{font-size:1.1em}
 :is(#_,html) .ch-bub>i{position:absolute;right:-13px;top:-15px;width:54px;height:54px;background:url(hz-goc.webp) 0 0/600% 100%;pointer-events:none}
@@ -567,17 +561,12 @@ html[data-theme=night]{
 :is(#_,html) .ch-dots i{width:4px;height:4px;border-radius:50%;background:#1b1f22}
 :is(#_,html) :is(.ch-line:hover .ch-dots,.ch-dots:focus-visible,.ch-dots[aria-expanded=true]){opacity:1}
 :is(#_,html) .ch-do{display:flex;flex-wrap:wrap;gap:8px}
-:is(#_,html) .ch-new{position:absolute;left:50%;translate:-50% 0;bottom:158px;z-index:2}
 :is(#_,html) .ch-new[hidden]{display:none}
-:is(#_,html) .ch-foot{padding:8px 24px 14px;display:grid;gap:8px}
 :is(#_,html) .ch-err{margin:0;color:#a51d12;font-size:14px}
 :is(#_,html) .ch-err:empty{display:none}
 :is(#_,html) .ch-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 :is(#_,html) .ch-chips button{flex:none;min-height:34px;padding:4px 14px;border:0;border-radius:99px;background:#ebe2cd;color:#1b1f22;font:500 15px/1.3 var(--kc-han,"Noto Serif SC",serif);cursor:pointer}
-:is(#_,html) .ch-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-:is(#_,html) main .ch-form input{padding:0 16px;min-height:48px;font-size:16px}
-:is(#_,html) main .ch-foot .small-note{margin:0;font-size:12.5px}
-:is(#_,html) .ch-side{display:grid;gap:18px;min-width:0}
+:is(#_,html) .ch-foot .small-note{margin:0;font-size:12.5px}
 :is(#_,html) main .panel.pf-mine{padding:0;overflow:hidden;border-radius:24px}
 :is(#_,html) .pf-card{display:grid;justify-items:center;gap:8px;text-align:center;padding:0 20px 20px;min-width:0}
 :is(#_,html) .pf-paint{width:calc(100% + 40px);height:150px;background:50% 60%/cover;mask:linear-gradient(#000 62%,#0000)}
@@ -592,14 +581,6 @@ html[data-theme=night]{
 :is(#_,html) .pf-card dt{font-size:12.5px;color:#6a6255}
 :is(#_,html) .pf-card dd{margin:0;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 :is(#_,html) .pf-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
-:is(#_,html) main .ch-now h2{margin:0 0 10px;font-size:18px}
-:is(#_,html) #chNow{display:grid;gap:4px;max-height:300px;overflow-y:auto}
-:is(#_,html) #chNow button{display:flex;align-items:center;gap:16px;padding:9px 10px;border:0;background:none;text-align:left;font:600 15px/1.3 var(--kc-body);cursor:pointer;border-radius:12px;min-width:0}
-:is(#_,html) #chNow button:hover{background:#ebe2cd80}
-:is(#_,html) #chNow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-:is(#_,html) #chNow .hz-face{--s:32px}
-:is(#_,html) .ch-dlg{position:fixed;inset:0;margin:auto!important;height:fit-content;max-height:calc(100dvh - 32px);width:min(400px,calc(100vw - 32px));padding:0;border:0;border-radius:24px;background:var(--hz-paper),#fdf8ec;color:#1b1f22;overflow:hidden auto}
-:is(#_,html) .ch-dlg::backdrop{background:#1b1f2299}
 /* Dressing room */
 :is(#_,html) .pf-room{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
 :is(#_,html) main .pf-room>.panel.pf-mine{position:sticky;top:84px}
@@ -625,26 +606,242 @@ html[data-theme=night]{
 :is(#_,html) .pf-thumb{width:100%;height:96px;border-radius:12px;background:50% 60%/cover}
 :is(#_,html) .pf-ink{max-width:100%;padding:8px 14px;border-radius:12px;background:#fffdf6;font:700 19px/1.3 var(--kc-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:1180px){
- :is(#_,html) .ch-room{grid-template-columns:minmax(0,1fr) 280px}
  :is(#_,html) .pf-room{grid-template-columns:300px minmax(0,1fr)}}
 @media(max-width:900px){
- :is(#_,html) .ch-room,:is(#_,html) .pf-room{grid-template-columns:minmax(0,1fr)}
- :is(#_,html) .ch-side>.pf-mine{display:none}
- :is(#_,html) main .panel.ch-main{height:calc(100dvh - 156px);min-height:420px}
- :is(#_,html) .ch-head{padding:14px 14px 6px}
- :is(#_,html) .ch-head h1{font-size:21px}
- :is(#_,html) .ch-list{padding:16px 14px 8px!important}
- :is(#_,html) .ch-msg{max-width:94%;gap:12px;grid-template-columns:42px minmax(0,1fr)}
- :is(#_,html) .ch-msg.is-me{grid-template-columns:minmax(0,1fr) 42px}
+ :is(#_,html) .pf-room{grid-template-columns:minmax(0,1fr)}
  :is(#_,html) .hz-face.md{--s:36px}
- :is(#_,html) .ch-foot{padding:6px 14px 10px;gap:6px}
- :is(#_,html) .ch-new{bottom:140px}
  :is(#_,html) main .pf-room>.panel.pf-mine{position:static}
  :is(#_,html) .pf-form{grid-template-columns:1fr}
  :is(#_,html) .pf-grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
  :is(#_,html) .pf-paint{height:130px}
  :is(#_,html) #hpDuel .hp-side .ch-slot{display:none}
  :is(#_,html) main .hp-rank li{gap:12px}}
+/* The messenger: list, talk and details side by side when there is room, one at a time when there is not */
+:is(#_,html) .zl{container:zl/inline-size;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);width:100%;height:100%;min-height:0;font:400 15px/1.5 var(--kc-body);color:#1b1f22;text-align:left}
+:is(#_,html) main .panel.zl-page{height:calc(100dvh - 116px);min-height:480px;padding:0;overflow:hidden}
+:is(#_,html) .zl>div{grid-area:1/1;min-width:0;min-height:0;display:flex;flex-direction:column}
+:is(#_,html) .zl-info{overflow:hidden auto;padding:16px}
+:is(#_,html) .zl :is(h2,h3,p,ol){margin:0}
+:is(#_,html) .zl-body h3,:is(#_,html) .zl-info h3{padding:14px 10px 6px;font:600 13.5px/1.4 var(--kc-body);color:#6a6255}
+:is(#_,html) .zl-info>h2{font:700 20px/1.3 var(--kc-display);padding:4px 10px 8px}
+:is(#_,html) .zl-i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:is(#_,html) .zl-b{position:relative;display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:none;color:#1b1f22;cursor:pointer}
+:is(#_,html) .zl-b:hover{background:#ebe2cd}
+:is(#_,html) .zl-top,:is(#_,html) .zl-head{display:flex;align-items:center;gap:4px;padding:12px 12px 8px 14px;flex:none}
+:is(#_,html) .zl-head{padding:10px 12px;box-shadow:0 1px 0 #d9cdb2}
+:is(#_,html) .zl-head:empty{display:none}
+:is(#_,html) .zl-p{display:flex;align-items:center;gap:14px;flex:1;min-width:0;padding:6px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:is(#_,html) .zl-mid{display:grid;gap:1px;flex:1;min-width:0}
+:is(#_,html) .zl-mid :is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#_,html) .zl-mid b{font-weight:600;font-size:15.5px;line-height:1.4}
+:is(#_,html) .zl-mid small{font-size:13.5px;line-height:1.4;color:#6a6255}
+:is(#_,html) .zl-mid small i{color:#b82c21;font-style:normal}
+:is(#_,html) .zl-mid small.is-typ{color:#39695a;font-weight:600}
+:is(#_,html) .zl-find{padding:0 14px 10px;flex:none}
+:is(#_,html) .zl .zl-find input{width:100%;min-height:42px;padding:0 16px;border:0;border-radius:99px;background:#ebe2cd;color:#1b1f22;font:400 15px/1.3 var(--kc-body)}
+:is(#_,html) .zl-tabs{display:flex;gap:4px;padding:0 14px 8px;flex:none}
+:is(#_,html) .zl-tabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:4px 8px;border:0;border-radius:99px;background:none;color:#4a4538;font:600 14px/1.2 var(--kc-body);white-space:nowrap;cursor:pointer}
+:is(#_,html) .zl-tabs button:hover{background:#ebe2cd80}
+:is(#_,html) .zl-tabs button[aria-selected=true]{background:#1f2529;color:#fcf8ef}
+:is(#_,html) .zl-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#b82c21;color:#fffaf0;font:700 12px/1 var(--kc-body);font-style:normal}
+:is(#_,html) .zl-n[hidden]{display:none}
+:is(#_,html) .zl-body{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:0 8px 14px;scrollbar-width:thin}
+:is(#_,html) .zl-row{display:flex;align-items:center;gap:15px;width:100%;min-width:0;min-height:64px;padding:9px 12px;border:0;border-radius:16px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:is(#_,html) .zl-row:is(:hover,[aria-current=true]){background:#ebe2cd90}
+:is(#_,html) .zl-row[aria-current=true]{background:#e6dbc0}
+:is(#_,html) .zl-row.is-p{gap:8px;padding:3px 10px 3px 6px;cursor:default}
+:is(#_,html) .zl-row.is-new :is(b,small){font-weight:700;color:#1b1f22}
+:is(#_,html) .zl-end{display:grid;justify-items:end;gap:4px;flex:none;font-size:12.5px;color:#6a6255}
+:is(#_,html) .zl-end>span{display:flex;align-items:center;gap:5px;min-height:20px}
+:is(#_,html) .zl-end .zl-i{width:15px;height:15px}
+:is(#_,html) .zl-do{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none;max-width:58%}
+:is(#_,html) .zl-do .btn{min-height:36px;padding:5px 12px;font-size:13.5px}
+:is(#_,html) .zl-none{padding:14px 12px;color:#6a6255;font-size:14.5px;line-height:1.55}
+:is(#_,html) .zl-f{position:relative;display:inline-block;line-height:0;flex:none}
+:is(#_,html) .zl-on{position:absolute;right:-1px;bottom:-1px;z-index:1;width:12px;height:12px;border-radius:50%;background:#4c8a70;box-shadow:0 0 0 2.5px #fcf8ef}
+:is(#_,html) .zl-world>.fp{background:#fdf9ee url(hsk-hac-logo.webp) center/88% no-repeat}
+:is(#_,html) .zl-gf{--s:40px;position:relative;display:block;flex:none;width:var(--s);height:var(--s)}
+:is(#_,html) .zl-gf.xl{--s:104px}
+:is(#_,html) .zl-gf .hz-face{--s:inherit;position:absolute;width:56%;height:56%;font-size:0}
+:is(#_,html) .zl-gf .fp{font-size:0;background-size:600% 200%}
+:is(#_,html) .zl-gf .hz-face:nth-child(1){left:0;top:0}
+:is(#_,html) .zl-gf .hz-face:nth-child(2){right:0;bottom:0}
+:is(#_,html) .zl-gf:not(.n2) .hz-face:nth-child(2){right:0;top:0;bottom:auto}
+:is(#_,html) .zl-gf .hz-face:nth-child(3){left:0;bottom:0}
+:is(#_,html) .zl-gf.n3 .hz-face:nth-child(3){left:22%}
+:is(#_,html) .zl-gf .hz-face:nth-child(4){right:0;bottom:0}
+:is(#_,html) .zl-gf.n1 .hz-face{width:100%;height:100%}
+:is(#_,html) .zl-code{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:2px 4px 4px;padding:12px 14px;border-radius:16px;background:#ebe2cd80;font-size:14px}
+:is(#_,html) .zl-code b{font:700 18px/1.3 var(--kc-body);letter-spacing:.06em;flex:1}
+:is(#_,html) .zl-code span{width:100%;color:#6a6255}
+:is(#_,html) .zl-set{display:grid;gap:2px;padding:2px 10px}
+:is(#_,html) .zl-set label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14.5px;cursor:pointer}
+:is(#_,html) .zl :is([type=checkbox],[type=radio]),:is(#_,html) #zlPick :is([type=checkbox],[type=radio]){width:20px;height:20px;flex:none;margin:0;accent-color:#b82c21}
+:is(#_,html) .zl-hello{display:grid;gap:10px;padding:18px 10px}
+:is(#_,html) .zl-hello h2{font:700 21px/1.3 var(--kc-display)}
+:is(#_,html) .zl-hello p{color:#4a4538}
+:is(#_,html) .zl-hello input,:is(#_,html) .zl-name input{width:100%;min-height:46px;padding:0 14px;border:1px solid #cdbf9f;border-radius:12px;background:#fffdf6;color:#1b1f22;font:400 16px/1.3 var(--kc-body)}
+/* the talk */
+:is(#_,html) .zl>.zl-conv{position:relative}
+:is(#_,html) .zl .ch-list{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:18px 18px 10px!important;list-style:none;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin}
+:is(#_,html) .zl .ch-list>:first-child{margin-top:auto}
+:is(#_,html) .zl .ch-msg{max-width:min(82%,760px);grid-template-columns:42px minmax(0,1fr)}
+:is(#_,html) .zl .ch-msg.is-me{grid-template-columns:minmax(0,1fr) 42px}
+@container zl (max-width:699px){:is(#_,html) .zl .ch-msg{max-width:97%;gap:12px}:is(#_,html) .zl .ch-dots{width:28px}}
+:is(#_,html) .zl-hint{font-size:16px}
+:is(#_,html) .zl-day{align-self:center;text-align:center;font-size:13px;color:#6a6255}
+:is(#_,html) .zl-day span{display:inline-block;padding:3px 14px;border-radius:99px;background:#ebe2cd90}
+:is(#_,html) .zl-day.is-sys span{background:none}
+:is(#_,html) .zl-more{align-self:center}
+:is(#_,html) .zl-m{position:relative;min-width:0;max-width:100%}
+:is(#_,html) .zl-m:has(.zl-rx){margin-bottom:12px}
+:is(#_,html) .is-gone{background:none!important;box-shadow:inset 0 0 0 1px #d2c6aa!important}
+:is(#_,html) .ch-bub.is-gone p{color:#6a6255;font-style:italic}
+:is(#_,html) .ch-bub a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+:is(#_,html) .zl-q{display:block;margin:1px 0 7px;padding:2px 0 2px 10px;box-shadow:-2px 0 0 currentColor;font-size:14px;line-height:1.45;opacity:.78}
+:is(#_,html) .zl-q b{display:block}
+:is(#_,html) .zl-photo{display:block;padding:0;border:0;border-radius:18px;overflow:hidden;background:#ebe2cd;cursor:zoom-in;max-width:100%}
+:is(#_,html) .zl-photo img{display:block;max-width:min(320px,58cqw);max-height:340px;min-width:90px;min-height:90px;object-fit:cover}
+:is(#_,html) .zl-iv{display:grid;gap:4px;justify-items:start;padding:14px 18px;border-radius:18px;background:#1f2529;color:#fcf8ef}
+:is(#_,html) .zl-iv b{font:700 17px/1.3 var(--kc-display)}
+:is(#_,html) .zl-iv small{font-size:14px;color:#d8cfbb}
+:is(#_,html) .zl-iv .btn{margin-top:6px}
+:is(#_,html) .zl-rx{position:absolute;right:8px;bottom:-15px;z-index:1;display:flex;align-items:center;gap:1px;min-height:25px;padding:1px 7px;border:0;border-radius:99px;background:#fffdf6;color:#1b1f22;box-shadow:0 1px 4px #6b5a3a55;font:600 12.5px/1 var(--kc-body);cursor:pointer}
+:is(#_,html) .is-me .zl-rx{right:auto;left:8px}
+:is(#_,html) :is(.zl-rx,.zl-pick) .zl-i{stroke:#3a2f1e;stroke-width:1.4}
+:is(#_,html) .zl-rx .zl-i{width:18px;height:18px}
+:is(#_,html) :is(.zl-rx,.zl-pick) .a{fill:#cf4335}
+:is(#_,html) :is(.zl-rx,.zl-pick) .b{fill:#e7b45c}
+:is(#_,html) :is(.zl-rx,.zl-pick) .c{fill:#f2cd7c}
+:is(#_,html) :is(.zl-rx,.zl-pick) .d{fill:#8c3127}
+:is(#_,html) .zl-pick{display:flex;gap:2px;padding:2px 6px;border-radius:99px;background:#fffdf6;box-shadow:0 1px 5px #6b5a3a40}
+:is(#_,html) .zl-pick button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform .15s}
+:is(#_,html) .zl-pick button:hover{transform:scale(1.18)}
+:is(#_,html) .zl-pick button[aria-pressed=true]{background:#ebe2cd}
+:is(#_,html) .zl-pick .zl-i{width:27px;height:27px}
+:is(#_,html) .is-me .ch-do{justify-content:flex-end}
+:is(#_,html) .zl-seen{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#6a6255}
+:is(#_,html) .zl-seen .hz-face{--s:18px}
+:is(#_,html) .zl-seen .fr{display:none}
+:is(#_,html) .is-wait{opacity:.6}
+:is(#_,html) .zl .ch-foot{flex:none;padding:8px 14px 12px;display:grid;gap:8px}
+:is(#_,html) .zl .ch-foot:empty{display:none}
+:is(#_,html) .zl .ch-form{display:flex;align-items:flex-end;gap:6px}
+:is(#_,html) .zl .ch-form textarea{flex:1;min-width:0;height:46px;min-height:46px;max-height:140px;padding:11px 18px;border:0;border-radius:23px;background:#ebe2cd;color:#1b1f22;font:400 16px/1.45 var(--kc-body);resize:none;scrollbar-width:thin}
+:is(#_,html) .zl :is(input,textarea):focus-visible{outline:2px solid #1f2529;outline-offset:1px}
+:is(#_,html) :is(.zl,.ch-dlg) input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+:is(#_,html) :is(label.zl-b,label.btn,.pf-up):focus-within{outline:2px solid #1f2529;outline-offset:2px}
+:is(#_,html) .zl .ch-form .zl-send{display:grid;place-items:center;flex:none;width:46px;min-width:46px;height:46px;min-height:46px;padding:0;border-radius:50%}
+:is(#_,html) .zl-reply{display:flex;align-items:center;gap:8px;padding:6px 4px 6px 14px;border-radius:14px;background:#ebe2cd80;font-size:14px;line-height:1.45}
+:is(#_,html) .zl-reply span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#_,html) .zl-reply b{display:block}
+:is(#_,html) .zl-shut{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px;text-align:center;color:#4a4538}
+:is(#_,html) .zl .ch-new{position:absolute;left:50%;translate:-50% 0;bottom:130px;z-index:2}
+/* details */
+:is(#_,html) .zl-info .pf-card{padding:0 0 10px;margin:-16px -16px 0;padding-inline:16px}
+:is(#_,html) .zl-info .pf-paint{width:calc(100% + 32px);height:120px;flex:none}
+:is(#_,html) .zl-pad{display:grid;gap:12px;padding:8px 6px}
+:is(#_,html) .zl-ghead{justify-items:center;text-align:center}
+:is(#_,html) .zl-ghead h2{font:700 21px/1.3 var(--kc-display);overflow-wrap:anywhere}
+:is(#_,html) .zl-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+:is(#_,html) .zl-info .zl-wide{margin:0 10px 6px}
+:is(#_,html) .zl-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+:is(#_,html) .zl-pics button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#ebe2cd;cursor:zoom-in}
+:is(#_,html) .zl-pics img{width:100%;height:100%;object-fit:cover;display:block}
+/* one column */
+:is(#_,html) .zl:not([data-at=list])>.zl-list,:is(#_,html) .zl:not([data-at=conv])>.zl-conv,:is(#_,html) .zl:not([data-at=info])>.zl-info{visibility:hidden;pointer-events:none}
+@container zl (min-width:700px){
+ :is(#_,html) .zl>div{visibility:inherit!important;pointer-events:auto!important}
+ :is(#_,html) .zl>.zl-list{margin-right:calc(100cqw - 310px);box-shadow:1px 0 0 #d9cdb2}
+ :is(#_,html) .zl>.zl-conv{margin-left:311px}
+ :is(#_,html) .zl>.zl-info{margin-left:311px}
+ :is(#_,html) .zl:not([data-at=info])>.zl-info{visibility:hidden!important;pointer-events:none!important}
+ :is(#_,html) .zl[data-at=info]>.zl-conv{visibility:hidden!important;pointer-events:none!important}
+ :is(#_,html) .zl-head .zl-back{display:none}
+ :is(#_,html) .zl-list .zl-win-b{display:none}}
+@container zl (min-width:1080px){
+ :is(#_,html) .zl>.zl-list{margin-right:calc(100cqw - 340px)}
+ :is(#_,html) .zl>.zl-conv{margin-left:341px}
+ :is(#_,html) .zl[data-side="1"]>.zl-conv{margin-right:341px;visibility:inherit!important;pointer-events:auto!important}
+ :is(#_,html) .zl>.zl-info{margin-left:calc(100cqw - 340px);box-shadow:-1px 0 0 #d9cdb2}
+ :is(#_,html) .zl[data-side="1"]:not([data-at=list_])>.zl-info{visibility:inherit!important;pointer-events:auto!important}
+ :is(#_,html) .zl[data-side="0"]>.zl-info{visibility:hidden!important;pointer-events:none!important}
+ :is(#_,html) .zl[data-side="0"]>.zl-conv{visibility:inherit!important;pointer-events:auto!important}
+ :is(#_,html) .zl-iback{display:none}
+ :is(#_,html) .zl .ch-list{padding:22px 26px 12px!important}
+ :is(#_,html) .zl .ch-foot{padding:8px 22px 14px}}
+/* the round button and the window */
+:is(#_,html) #zlFloat[hidden]{display:none}
+:is(#_,html) #zlBall{position:fixed;z-index:70;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:#1f2529;color:#fcf8ef;box-shadow:0 4px 16px #1b1f2255;cursor:pointer;touch-action:none;transition:background-color .16s}
+:is(#_,html) #zlBall:hover{background:#b82c21}
+:is(#_,html) #zlBall[hidden],:is(#_,html) #zlWin[hidden]{display:none}
+:is(#_,html) #zlBall .zl-i{width:28px;height:28px}
+:is(#_,html) #zlBall em{position:absolute;right:-3px;top:-3px;min-width:23px;height:23px;font-size:13px;box-shadow:0 0 0 2px #fcf8ef}
+:is(#_,html) #zlWin{position:fixed;z-index:75;border-radius:22px;background:var(--hz-paper),#fcf8ef;box-shadow:0 10px 44px #1b1f2255;overflow:clip}
+:is(#_,html) #zlWin>i{position:absolute;z-index:3;touch-action:none}
+:is(#_,html) #zlWin>i[data-d=n]{inset:0 18px auto;height:7px;cursor:ns-resize}
+:is(#_,html) #zlWin>i[data-d=s]{inset:auto 18px 0;height:7px;cursor:ns-resize}
+:is(#_,html) #zlWin>i[data-d=e]{inset:18px 0 18px auto;width:7px;cursor:ew-resize}
+:is(#_,html) #zlWin>i[data-d=w]{inset:18px auto 18px 0;width:7px;cursor:ew-resize}
+:is(#_,html) #zlWin>i:is([data-d=ne],[data-d=nw],[data-d=se],[data-d=sw]){width:24px;height:24px}
+:is(#_,html) #zlWin>i[data-d=nw]{left:0;top:0;cursor:nwse-resize}
+:is(#_,html) #zlWin>i[data-d=se]{right:0;bottom:0;cursor:nwse-resize}
+:is(#_,html) #zlWin>i[data-d=ne]{right:0;top:0;cursor:nesw-resize}
+:is(#_,html) #zlWin>i[data-d=sw]{left:0;bottom:0;cursor:nesw-resize}
+:is(#_,html) .zl-win-b{display:none}
+:is(#_,html) #zlWin .zl-win-b{display:flex}
+:is(#_,html) #zlWin :is(.zl-top,.zl-head){cursor:move;user-select:none}
+:is(#_,html) #zlWin .zl-row{min-height:60px}
+:is(#_,html) #zlToast{position:fixed;z-index:80;right:14px;display:grid;gap:8px;justify-items:end;width:min(330px,calc(100vw - 28px))}
+:is(#_,html) #zlToast[data-left="1"]{right:auto;left:14px;justify-items:start}
+:is(#_,html) .zl-toast{display:flex;align-items:center;gap:14px;max-width:100%;padding:11px 18px 11px 14px;border:0;border-radius:20px;background:var(--hz-paper),#fffdf6;color:#1b1f22;box-shadow:0 6px 24px #1b1f2244;font:400 14.5px/1.45 var(--kc-body);text-align:left;cursor:pointer;animation:zl-in .22s ease-out}
+:is(#_,html) .zl-toast span{min-width:0}
+:is(#_,html) .zl-toast b{display:block}
+:is(#_,html) .zl-toast small{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+@keyframes zl-in{from{opacity:0;transform:translateY(10px)}}
+:is(#_,html) .sidebar .nav-item .zl-n{margin-left:auto}
+:is(#_,html) .sidebar.duck-compact .nav-item .zl-n{position:absolute;right:4px;top:4px}
+:is(#_,html) .app-shell .duck-side-profile .profile-avatar.has-face{display:grid;place-items:center;flex:none;width:44px;height:44px;background:none;box-shadow:none;border:0;overflow:visible}
+:is(#_,html) .duck-side-profile .has-face>.hz-face{--s:34px}
+:is(#_,html) .hp-rival{margin-top:10px}
+/* dialogs */
+:is(#_,html) .ch-dlg{position:fixed;inset:0;margin:auto!important;height:fit-content;max-height:calc(100dvh - 32px);width:min(410px,calc(100vw - 32px));padding:0;border:0;border-radius:24px;background:var(--hz-paper),#fdf8ec;color:#1b1f22;overflow:hidden auto}
+:is(#_,html) .ch-dlg:not([open]){display:none!important}
+:is(#_,html) .ch-dlg::backdrop{background:#1b1f2299}
+:is(#_,html) .ch-dlg .pf-act.is-low{margin-top:0}
+:is(#_,html) .ch-crop,:is(#_,html) .zl-form{display:grid;gap:12px;justify-items:center;padding:22px;text-align:center}
+:is(#_,html) :is(.ch-crop,.zl-form) h2{margin:0;font:700 22px/1.3 var(--kc-display)}
+:is(#_,html) .ch-crop p{margin:0;font-size:14.5px}
+:is(#_,html) .ch-hole{position:relative;width:280px;height:280px;overflow:hidden;border-radius:50%;background:#e9dfc9;cursor:grab;touch-action:none}
+:is(#_,html) .ch-hole img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none}
+:is(#_,html) .ch-crop label{display:grid;gap:4px;width:240px;font-size:14px}
+:is(#_,html) .ch-crop input[type=range]{width:100%;accent-color:#b82c21}
+:is(#_,html) .zl-form>*{width:100%}
+:is(#_,html) .zl-name{display:grid;gap:6px;text-align:left;font-weight:600;font-size:14.5px}
+:is(#_,html) .zl-pickl{max-height:min(380px,46dvh);overflow:hidden auto}
+:is(#_,html) #zlView{width:fit-content;max-width:calc(100vw - 24px);padding:12px}
+:is(#_,html) #zlView img{display:block;max-width:100%;max-height:calc(100dvh - 130px);border-radius:14px}
+:is(#_,html) #zlView .pf-act{margin-top:10px}
+/* the learner's own picture among the choices */
+:is(#_,html) .pf-up{position:relative;cursor:pointer}
+:is(#_,html) .pf-up[data-on]{background:#1f2529;color:#fcf8ef}
+:is(#_,html) .pf-up[data-on] small{color:#d8cfbb}
+:is(#_,html) .pf-item input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+:is(#_,html) .pf-plus{position:relative;width:72px;height:72px;border-radius:50%;background:#dccfae}
+:is(#_,html) .pf-plus::before,:is(#_,html) .pf-plus::after{content:"";position:absolute;inset:35px 22px;background:#1b1f22;border-radius:2px}
+:is(#_,html) .pf-plus::after{rotate:90deg}
+@media(max-width:900px){
+ :is(#_,html) main .panel.zl-page{height:calc(100dvh - 156px);min-height:420px}
+ :is(#_,html) .zl .ch-list{padding:14px 12px 8px!important}
+ :is(#_,html) .zl .ch-msg{max-width:94%}
+ :is(#_,html) .zl .ch-foot{padding:6px 10px 10px}
+ :is(#_,html) #zlWin{border-radius:22px 22px 0 0;padding-top:12px}
+ :is(#_,html) #zlWin>i:not([data-d=n]){display:none}
+ :is(#_,html) #zlWin>i[data-d=n]{inset:0 0 auto;height:22px}
+ :is(#_,html) #zlWin>i[data-d=n]::before{content:"";position:absolute;left:50%;top:7px;width:46px;height:5px;border-radius:9px;background:#c9bb99;translate:-50% 0}
+ :is(#_,html) #zlWin :is(.zl-top,.zl-head){cursor:default}
+ :is(#_,html) #zlBall{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){:is(#_,html) .zl-toast{animation:none}:is(#_,html) .zl-pick button{transition:none}}
 /* Placement */
 :is(#_,html) main .hp-placement{display:grid;gap:16px;max-width:1080px;margin-inline:auto}
 :is(#_,html) main .hp-placement .pl-intro{

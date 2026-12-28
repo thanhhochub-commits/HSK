@@ -32,21 +32,21 @@ html:not([data-theme=night]) .au-card{--au-paper:#fbf5e8;--au-wash:#e6dcc4}
 :is(#_,html) main .au-note.is-bad{background:#f8e3dc;color:#93211a}
 :is(#_,html) main .au-note.is-ok{background:#e3ebe6;color:#2c5046}
 
-.au-who{display:flex;align-items:center;gap:16px;min-width:0}
-.au-who>div{min-width:0}
-.au-who>b{display:grid;place-items:center;flex:none;width:68px;height:68px;background:url("hz-an-tron.webp") center/100% 100% no-repeat;color:#fdf3df;font:700 28px/1 var(--kc-display)}
-:is(#_,html) main .au-who :is(h1,p){margin:0;overflow:hidden;text-overflow:ellipsis}
-:is(#_,html) main .au-who p{margin-top:2px;color:#3f494e;font-size:14.500px;white-space:nowrap}
+:is(#_,html) main .au-me .pf-card{padding:0}
+:is(#_,html) main .au-me .pf-paint{display:none}
+:is(#_,html) main .au-me .pf-card h1{margin:0}
+@media(min-width:761px){.au-card:has(.au-me){height:auto;min-height:clamp(600px,calc(100svh - 150px),880px)}.au-card:has(.au-me) :is(.au-sheet,.au-body){position:relative;left:auto;inset:auto;min-height:inherit}.au-card:has(.au-me) .au-sheet{margin-left:auto}
+:is(#_,html) main .au-me .pf-card dl{grid-template-columns:repeat(5,1fr);gap:0}:is(#_,html) main .au-me .pf-card dl>div{grid-column:auto}}
+:is(#_,html) main .au-me .pf-card>.hz-face{margin:26px 0 22px}
+:is(#_,html) main .au-form h1{overflow-wrap:anywhere}
+:is(#_,html) main .au-me .au-mail{margin:-4px 0 2px;color:#3f494e;font-size:14.5px;overflow-wrap:anywhere}
+:is(#_,html) main .au-me .pf-act .btn{width:auto;min-height:40px;font-size:14.5px}
 :is(#_,html) main .au-sync{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:#e3ebe6;color:#2c5046;font-size:14.500px;line-height:1.45}
 .au-sync i{flex:none;width:10px;height:10px;border-radius:50%;background:#4c7266}
 .au-sync.is-busy i{animation:au-drop 1s ease-in-out infinite alternate}
 :is(#_,html) main .au-sync:is(.is-error,.is-offline){background:#f8e3dc;color:#93211a}
 .au-sync:is(.is-error,.is-offline) i{background:#b82c21}
 @keyframes au-drop{to{transform:scale(.45);opacity:.5}}
-.au-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.au-sum>div{display:grid;gap:2px;padding:4px 0 4px 14px;border-left:2px solid #cdbf9f}
-.au-sum dt{color:#5b666b;font-size:13.500px}
-.au-sum dd{margin:0;color:#1b1f22;font:700 24px/1.2 var(--kc-display);font-variant-numeric:tabular-nums}
 :is(#_,html) main .au-plan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;color:#3f494e;font-size:14.500px}
 .au-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 :is(#_,html) main .au-card+.panel{margin-top:22px!important}

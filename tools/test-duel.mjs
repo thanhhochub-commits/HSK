@@ -16,7 +16,7 @@ console.log("duel ok");
 import {DatabaseSync} from "node:sqlite";
 import {onRequestPost} from "../functions/api/duel.js";
 const sql=new DatabaseSync(":memory:");
-sql.exec("CREATE TABLE duel(id TEXT PRIMARY KEY,code TEXT,kind TEXT,state TEXT,level INT,p1 TEXT,p2 TEXT,n1 TEXT,n2 TEXT,d TEXT,v INT,t INT);CREATE TABLE player(id TEXT PRIMARY KEY,name TEXT,rating INT,w INT DEFAULT 0,l INT DEFAULT 0,dr INT DEFAULT 0,t INT)");
+sql.exec("CREATE TABLE duel(id TEXT PRIMARY KEY,code TEXT,kind TEXT,state TEXT,level INT,p1 TEXT,p2 TEXT,n1 TEXT,n2 TEXT,d TEXT,v INT,t INT);CREATE TABLE player(id TEXT PRIMARY KEY,name TEXT,rating INT,w INT DEFAULT 0,l INT DEFAULT 0,dr INT DEFAULT 0,t INT);CREATE TABLE profile(uid TEXT PRIMARY KEY,look TEXT)");
 const DB={prepare(q){const st=sql.prepare(q);let a=[];const x={bind(...b){a=b;return x;},async first(){return st.get(...a)??null;},async all(){return {results:st.all(...a)};},async run(){return {meta:{changes:Number(st.run(...a).changes)}};}};return x;},async batch(l){for(const x of l)await x.run();}};
 const real=Date.now;let shift=0;Date.now=()=>real()+shift;
 const ids=[1,2,3].map(n=>"00000000-0000-4000-8000-00000000000"+n),call=async(i,a,x={})=>(await onRequestPost({env:{DB},request:new Request("https://x.y/api/duel",{method:"POST",headers:{Origin:"https://x.y"},body:JSON.stringify({a,id:ids[i],name:"N"+i,level:1+i,...x})})})).json();

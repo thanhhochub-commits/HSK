@@ -4,18 +4,18 @@
 import {start,answer,advance,elo,ROUNDS,TIME,PULL,GAMES,race,report,finishRace} from "../_lib/duel-core.js";
 const json=(body,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const LEVELS=[1,2,3,4,5,6,7],WAIT=9000;
-async function who(token){
+export async function who(token){
  if(!/^[0-9a-f-]{36}$/.test(token||""))return null;
  const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("hsk-duel:"+token));
  return Array.from(new Uint8Array(h).slice(0,12),b=>b.toString(16).padStart(2,"0")).join("");
 }
-const cleanName=x=>String(x||"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} ._-]/gu,"").replace(/\s+/g," ").trim().slice(0,20)||"Học viên";
+export const cleanName=x=>String(x||"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} ._-]/gu,"").replace(/\s+/g," ").trim().slice(0,20)||"Học viên";
 const load=(db,id)=>db.prepare("SELECT * FROM duel WHERE id=?").bind(id).first();
 async function insert(db,x){
  await db.prepare("INSERT INTO duel(id,code,kind,state,level,p1,p2,n1,n2,d,v,t) VALUES(?,?,?,?,?,?,?,?,?,?,0,?)").bind(x.id,x.code,x.kind,x.state,x.level,x.p1,x.p2,x.n1,x.n2,x.d,x.t).run();return x;
 }
 function view(m,me,now){
- const d=JSON.parse(m.d),[kind,g]=m.kind.split(":"),base={m:m.id,state:m.state,kind,g,code:m.code,level:m.level,now,me,names:[m.n1,m.n2]};
+ const d=JSON.parse(m.d),[kind,g]=m.kind.split(":"),base={m:m.id,state:m.state,kind,g,code:m.code,level:m.level,now,me,names:[m.n1,m.n2],ids:[m.p1,m.p2]};
  if(d.g)return {...base,hold:!!d.hold,seed:d.seed,start:d.s,time:d.time,goal:d.goal,sc:d.sc,p:d.p,end:d.end};
  if(m.state==="wait"||!d.qs)return base;
  const r=d.r,q=d.qs[r],mine=d.A[me][r],prev=d.end?r:r-1,shown=x=>{const y=d.qs[x];return {r:x,t:y.t,w:y.w,opts:y.opts,a:y.a,c:[d.A[0][x]?.c,d.A[1][x]?.c],pts:[d.A[0][x]?.pts||0,d.A[1][x]?.pts||0]};};
@@ -51,10 +51,10 @@ async function change(db,id,uid,now,fn){
 }
 async function rank(db,uid,g){
  const like=g?"%:"+g:"%",no=g?"-":"%:%";uid=g?uid+":"+g:uid;
- const rows=(await db.prepare("SELECT id,name,rating,w,l,dr FROM player WHERE id LIKE ? AND id NOT LIKE ? ORDER BY rating DESC,w DESC LIMIT 50").bind(like,no).all()).results;
+ const rows=(await db.prepare("SELECT player.id,player.name,rating,w,l,dr,look FROM player LEFT JOIN profile ON uid=substr(player.id,1,24) WHERE player.id LIKE ? AND player.id NOT LIKE ? ORDER BY rating DESC,w DESC LIMIT 50").bind(like,no).all()).results;
  let me=uid?await db.prepare("SELECT id,name,rating,w,l,dr FROM player WHERE id=?").bind(uid).first():null;
  if(me){const n=await db.prepare("SELECT COUNT(*) AS n FROM player WHERE rating>? AND id LIKE ? AND id NOT LIKE ?").bind(me.rating,like,no).first();me={name:me.name,rating:me.rating,w:me.w,l:me.l,dr:me.dr,pos:n.n+1};}
- return {me,rows:rows.map(({id,...x})=>({...x,me:id===uid}))};
+ return {me,rows:rows.map(({id,look,...x})=>({...x,look:look&&JSON.parse(look),me:id===uid}))};
 }
 export async function onRequestPost({request,env}){
  if(!env.DB)return json({error:"off"},503);

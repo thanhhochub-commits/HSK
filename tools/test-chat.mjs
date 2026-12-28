@@ -6,7 +6,7 @@ import {onRequestPost as duel} from "../functions/api/duel.js";
 import {onRequestGet as pic} from "../functions/api/pic.js";
 import {PARTS,WINS,tidy,letter,fold,unsafe} from "../functions/_lib/chat-look.js";
 const root=new URL("..",import.meta.url),sql=new DatabaseSync(":memory:");
-sql.exec("CREATE TABLE duel(id TEXT PRIMARY KEY,p1 TEXT,p2 TEXT);CREATE TABLE player(id TEXT PRIMARY KEY,name TEXT,rating INT,w INT DEFAULT 0,l INT DEFAULT 0,dr INT DEFAULT 0,t INT);"+["chat-d1.sql","chat-d1-2.sql"].map(f=>fs.readFileSync(new URL("database/"+f,root),"utf8")).join(";"));
+sql.exec("CREATE TABLE duel(id TEXT PRIMARY KEY,p1 TEXT,p2 TEXT);CREATE TABLE player(id TEXT PRIMARY KEY,name TEXT,rating INT,w INT DEFAULT 0,l INT DEFAULT 0,dr INT DEFAULT 0,t INT);"+["chat-d1.sql","chat-d1-2.sql","chat-d1-3.sql"].map(f=>fs.readFileSync(new URL("database/"+f,root),"utf8")).join(";"));
 const DB={prepare(q){const st=sql.prepare(q);let a=[];const x={bind(...b){a=b;return x;},async first(){return st.get(...a)??null;},async all(){return {results:st.all(...a)};},async run(){if(st.columns().length)return x.all();return {results:[],meta:{changes:Number(st.run(...a).changes)}};}};return x;},async batch(l){const out=[];for(const x of l)out.push(await x.run());return out;}};
 const rung=[];globalThis.fetch=async(_,o)=>{rung.push(...JSON.parse(o.body).messages.map(m=>m.topic));return new Response();};
 const real=Date.now;let shift=0;Date.now=()=>real()+shift;
@@ -56,6 +56,15 @@ const up=(await call(0,"pic",{k:"a",d:jpg})).i;assert.equal((await call(0,"me",{
 const get=i=>pic({env:{DB},request:new Request("https://x.y/api/pic?i="+i),waitUntil(){}});let a=await get(up);assert.equal(a.headers.get("Content-Type"),"image/jpeg");assert.equal(Buffer.from(await a.arrayBuffer()).toString("base64"),jpg);
 for(const i of [1,2,3])await call(i,"flag",{u:U[0]});assert.equal((await get(up)).status,404);assert.equal((await call(1,"card",{u:U[0]})).look.up,undefined);
 rest();const ph=(await call(1,"pic",{k:"m",d:jpg})).i;r=await call(1,"say",{r:d,pic:ph,q:[[d,0]]});assert.deepEqual([r.q[d].m.at(-1).k,r.q[d].m.at(-1).x],[1,ph]);assert.equal((await call(0,"say",{r:d,pic:ph})).error,"invalid");
+
+// pins, stickers, the photos of a room, looking for words, jumping to an old message
+rest();const first=(await call(0,"say",{...D(),x:"Bí mật mới"})).q[d].m.at(-1).i;shift+=5;const pins=v=>v.q[d].pins.map(x=>x.i);r=await call(1,"pin",{...D(),i:first,on:1});assert.deepEqual(pins(r),[first]);assert.equal(r.q[d].m.at(-1).x,"pin "+first);assert.deepEqual(pins(await call(0,"sync",D())),[first],"both see the pin");
+const lots=[];for(let i=0;i<4;i++){rest();lots.push((await call(0,"say",{...D(),x:"tin số "+i})).q[d].m.at(-1).i);shift+=5;await call(0,"pin",{...D(),i:lots[i],on:1});}
+assert.deepEqual(pins(await call(0,"sync",D())),lots.slice(1).reverse(),"the newest three stay");await call(1,"pin",{...D(),i:lots[3]});await call(0,"del",{i:lots[2]});assert.deepEqual(pins(await call(0,"sync",D())),[lots[1]]);
+rest();r=(await call(0,"say",{...D(),sk:4})).q[d].m.at(-1);assert.deepEqual([r.k,r.x],[3,"4"]);assert.equal(world(await call(0,"say",{...W,r:"w",sk:99})).m.at(-1).x,"13");
+assert.deepEqual((await call(0,"pics",{r:d})).m.map(x=>x.x),[ph]);assert.deepEqual((await call(0,"seek",{r:d,x:"MAT MOI"})).m.map(x=>x.i),[first]);
+r=await call(0,"old",{r:d,i:lots[3],to:first});assert(r.m.some(x=>x.i===first)&&r.m.at(-1).i<lots[3]);
+for(const [a,x] of [["pin",{i:first,on:1}],["pics",{}],["seek",{x:"bí"}]])assert((await call(2,a,{r:d,...x})).error,"a stranger cannot "+a);
 
 // blocking, searching, the talk of a match
 rest();await call(1,"block",{u:U[0],on:1});assert.equal((await call(0,"say",{r:d,x:"a"})).error,"stranger");assert.equal((await call(0,"add",{u:U[1]})).error,"blocked");assert(!(await call(0,"find",{x:"N1"})).p.length);await call(1,"block",{u:U[0]});

@@ -125,5 +125,63 @@
  function stamp(main){var h=main.querySelector(":scope>.duck-page-heading,:scope>.duck-library-intro .duck-page-heading");if(h)h.animate([{opacity:0,transform:"scale(1.7) rotate(-14deg)"},{opacity:1,transform:"scale(.94) rotate(0)",offset:.7},{}],{duration:420,delay:170,easing:"cubic-bezier(.5,0,.3,1)",fill:"backwards",pseudoElement:"::before"});}
  // Runs after the page has put in its late parts and the window stands at the right place.
  function enter(){var f=paint.enter;paint.enter=null;if(f)f();}
- window.HSKMotion={theme:html,now:now,paint:paint,enter:enter,turn:turn};
+ /* ---------- the side menu folds and unfolds ---------- */
+ /* The page is laid out once, in its final width; then the graphics chip lets everything glide there from where it was, so nothing is laid out again on the way.
+    The wide menu lies under a picture of the narrow one: the icons travel between their two places while one fades into the other. A press on the way turns it round. */
+ var fold=null,GLIDE="cubic-bezier(.32,.72,0,1)";
+ var PARTS=".brand-logo,.duck-nav-collapse,.nav-item,.hz-theme,.profile-avatar";
+ function places(side){return [].map.call(side.querySelectorAll(PARTS),function(el){var r=(el.matches(".nav-item")&&el.querySelector(":scope>.icon,:scope>svg,:scope>.profile-avatar")||el).getBoundingClientRect(),q=el.getBoundingClientRect();return {el:el,on:q.width>0,x:r.width?r.left+r.width/2:q.left+26,y:q.top+q.height/2};});}
+ function nav(side,set){ // set(compact) puts the menu into one of its two states
+  if(fold){fold.turn();return;}
+  var shut=!side.classList.contains("duck-compact"),main=side.parentNode.querySelector(":scope>.main");
+  if(still.matches||document.hidden||!main){set(shut);return;}
+  var was=main.getBoundingClientRect(),sideWas=side.offsetWidth,y=scrollY;
+  // both states are measured before anything is painted
+  var wide,small,copy;
+  if(shut){wide=places(side);set(true);small=places(side);copy=picture(side);}
+  else{small=places(side);copy=picture(side);set(false);wide=places(side);}
+  var now=main.getBoundingClientRect(),W=shut?sideWas:side.offsetWidth,N=shut?side.offsetWidth:sideWas,gap=W-N,ms=360,all=[];
+  function run(el,from,to,o){var a=el.animate([from,to],Object.assign({duration:ms,easing:GLIDE,fill:"both"},o));all.push(a);return a;}
+  if(scrollY!==y)scrollTo(0,y);
+  // the page: stretched back to where it stood, then released
+  main.style.transformOrigin="0 0";main.style.willChange="transform";
+  run(main,{transform:"translateX("+(was.left-now.left)+"px) scaleX("+was.width/now.width+")"},{transform:"none"});
+  // the menu keeps its wide form until the end; its edge moves with the page
+  var width=side.style.cssText;
+  if(shut)side.classList.remove("duck-compact");side.parentNode.style.gridTemplateColumns=(shut?N:W)+"px minmax(0,1fr)";
+  side.style.width=W+"px";side.style.overflow="clip";side.style.zIndex=30;copy.style.top=side.getBoundingClientRect().top+"px";side.parentNode.appendChild(copy);
+  var a={transform:"translateX("+-gap+"px)"},b={transform:"none"};run(side,shut?b:a,shut?a:b);
+  [].forEach.call(side.children,function(c){var p={transform:"translateX("+gap+"px)",opacity:0},q={transform:"none",opacity:1};run(c,shut?q:p,shut?p:q);});
+  run(copy,{opacity:shut?0:1},{opacity:shut?1:0});
+  var twins=copy.querySelectorAll(PARTS);
+  wide.forEach(function(w,i){
+   var s=small[i],t=twins[i];if(!s||!w.on||!s.on||w.y<-60||w.y>innerHeight+60)return;var dx=s.x-w.x,dy=s.y-w.y;
+   var there={transform:"translate("+dx+"px,"+dy+"px)"},home={transform:"none"};run(w.el,shut?home:there,shut?there:home);
+   if(t){var back={transform:"translate("+-dx+"px,"+-dy+"px)"};run(t,shut?back:home,shut?home:back);}
+  });
+  function done(open){
+   fold=null;copy.remove();side.style.cssText=width;side.parentNode.style.gridTemplateColumns="";main.style.transformOrigin=main.style.willChange="";
+   side.classList.toggle("duck-compact",!open);all.forEach(function(x){x.cancel();});
+  }
+  var turned=false;
+  fold={turn:function(){turned=!turned;all.forEach(function(x){x.reverse();});set(turned?!shut:shut,true);}};
+  all[0].onfinish=function(){var end=turned?!shut:shut;if(turned){done(!end);set(end);}else done(!end);};
+ }
+ function picture(side){ // the narrow menu, still, without its living painting
+  var c=side.cloneNode(true),n=side.querySelector(".nav"),top=n?n.scrollTop:0;c.querySelectorAll("canvas,.hz-song").forEach(function(x){x.remove();});
+  c.removeAttribute("id");c.setAttribute("aria-hidden","true");c.inert=true;c.classList.add("hz-fold");c.style.cssText="width:"+side.offsetWidth+"px;height:"+side.offsetHeight+"px";
+  requestAnimationFrame(function(){var m=c.querySelector(".nav");if(m)m.scrollTop=top;});return c;
+ }
+ /* On a phone the menu is a drawer: a tap beside it, Escape, or a push to the left puts it away. */
+ function drawer(){return innerWidth<681&&document.querySelector(".app-shell>.sidebar.open");}
+ function away(){var b=document.querySelector('[data-action="menu"]');if(drawer()&&b)b.click();}
+ document.addEventListener("click",function(e){if(e.isTrusted&&drawer()&&!e.target.closest(".sidebar")){e.preventDefault();e.stopPropagation();away();}},true);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drawer())away();});
+ document.addEventListener("touchstart",function(e){
+  var d=drawer(),t=e.touches[0],x=0,go=null;if(!d||!d.contains(e.target))return;
+  function move(v){var q=v.touches[0],dx=q.clientX-t.clientX,dy=q.clientY-t.clientY;if(go===null&&Math.hypot(dx,dy)>8)go=-dx>Math.abs(dy)*1.3;if(go){x=Math.min(0,dx);d.style.transition="none";d.style.transform="translateX("+x+"px)";}}
+  function up(){removeEventListener("touchmove",move);removeEventListener("touchend",up);removeEventListener("touchcancel",up);if(!go)return;d.getBoundingClientRect();d.style.transition=d.style.transform="";if(x<-56)away();}
+  addEventListener("touchmove",move,{passive:true});addEventListener("touchend",up);addEventListener("touchcancel",up);
+ },{passive:true});
+ window.HSKMotion={theme:html,now:now,paint:paint,enter:enter,turn:turn,nav:nav};
 })();

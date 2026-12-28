@@ -352,8 +352,9 @@ function duckNavCompact(){return window.matchMedia("(min-width:681px)").matches&
 function duckToggleNav(){
  var side=root.querySelector(".sidebar"),btn=side?.querySelector(".duck-nav-collapse");if(!side||!btn)return;
  if(!window.matchMedia("(min-width:681px)").matches){mobileOpen=false;side.classList.remove("open");return;}
- var compact=!side.classList.contains("duck-compact");state.settings.navCompact=compact;
- side.classList.toggle("duck-compact",compact);btn.setAttribute("aria-expanded",String(!compact));btn.setAttribute("aria-label",compact?"Mở rộng menu":"Thu gọn menu");btn.title=compact?"Mở rộng menu":"Thu gọn menu";save();
+ // half: turned round on the way, the motion itself changes the look at the end
+ var set=function(compact,half){state.settings.navCompact=compact;if(!half)side.classList.toggle("duck-compact",compact);btn.setAttribute("aria-expanded",String(!compact));btn.setAttribute("aria-label",compact?"Mở rộng menu":"Thu gọn menu");btn.title=compact?"Mở rộng menu":"Thu gọn menu";save();};
+ if(window.HSKMotion)HSKMotion.nav(side,set);else set(!side.classList.contains("duck-compact"));
 }
 function navHtml(active){
  var groups=[["",["home","roadmap","plan","vocab","discover","pro"]],["Luyện tập",["flashcards","listening","strokes","grammar","exam","games"]],["Công cụ",["translate","pinyin","mistakes"]],["Tiện ích",["chat","leaderboard","settings"]]];
@@ -2068,7 +2069,7 @@ case "planCheckout":if(el.disabled)break;el.disabled=true;window.HSKPayment?.cre
 case "copyRecovery":{var rec=window.HSKPayment?.getRecoveryCode();if(!rec){alert("Chưa có mã khôi phục.");break;}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(rec).then(function(){alert("Đã sao chép mã khôi phục. Hãy lưu riêng.");}).catch(function(){prompt("Sao chép mã khôi phục:",rec);});}else{prompt("Sao chép mã khôi phục:",rec);}break;}
 case "restoreRecovery":{var inp=document.getElementById("hsk-recovery-input");window.HSKPayment?.restoreRecoveryCode(inp?.value||"").then(function(){alert("Đã kiểm tra và khôi phục quyền học.");go("checkout");}).catch(function(e){alert(e.message);});break;}
 case "checkPayment":window.HSKPayment?.checkPayment().catch(function(e){alert(e.message);});break;
-case "menu":mobileOpen=!mobileOpen;render();break;
+case "menu":mobileOpen=!mobileOpen;root.querySelector(".sidebar")?.classList.toggle("open",mobileOpen);break;
 case "learn":markLearn(id);break;
 case "speak":{var w=duckPackWord(duckSession?duckPack(duckSession.key):duckPractice?duckPack(duckPractice.key):null,id);if(w)say(w.h);break;}
 case "duckFlashSetup":duckFlashSetup(duckSession&&duckPack(duckSession.key));break;

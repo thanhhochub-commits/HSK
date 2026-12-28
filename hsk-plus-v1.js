@@ -173,7 +173,7 @@ HP.planFor = level => {
 
 /* ---------- study plan ---------- */
 const plan={edit:null};
-titles.plan=()=>["Kế hoạch học mỗi ngày","Chọn cấp độ và thời gian học phù hợp với bạn."];
+titles.plan=()=>["Kế hoạch học mỗi ngày",""];
 const daysTo=d=>Math.round((new Date(d+"T00:00:00Z")-new Date(A.day()+"T00:00:00Z"))/86400000);
 function pace(p){
  const top=A.vlevel(p.level),from=Math.min(A.vlevel(A.state.level),top),rest=new Set(A.words().filter(w=>w.level>=from&&w.level<=top&&!w.flagged&&!A.known(w)).map(w=>w.h)).size;
@@ -197,12 +197,12 @@ pages.plan=()=>{
  const p=S().plan,e=plan.edit||(!p?plan.edit={level:Math.max(1,A.state.level),minutes:20,date:""}:null);
  if(e){
   const c=pace(e);
-  return '<section class="panel hp-form plan-editor"><h2>Thiết lập mục tiêu</h2><fieldset><legend>Cấp muốn đạt</legend><div class="hp-chips">'+[1,2,3,4,5,6,7].map(l=>'<button type="button" data-hp="paLevel" data-i="'+l+'" aria-pressed="'+(e.level===l)+'">'+A.levelLabel(l)+'</button>').join("")+'</div></fieldset><fieldset><legend>Thời gian học mỗi ngày</legend><div class="hp-chips">'+[10,20,30,45,60].map(m=>'<button type="button" data-hp="paMin" data-i="'+m+'" aria-pressed="'+(e.minutes===m)+'">'+m+' phút</button>').join("")+'</div></fieldset><fieldset><legend>Ngày thi (không bắt buộc)</legend><input type="date" id="hpDate" class="field" min="'+A.day()+'" value="'+esc(e.date)+'" aria-label="Ngày thi"></fieldset>'
-   +'<p class="hp-note">'+paceText(e,c)+'</p><div class="hp-tools">'+btn("Lưu kế hoạch","paSave")+(p?btn("Hủy","paCancel","","secondary"):link("Chưa rõ trình độ? Kiểm tra đầu vào","placement","secondary"))+'</div></section>';
+  return '<section class="panel hp-form plan-editor"><h2>Mục tiêu học tập</h2><fieldset><legend>Cấp độ HSK</legend><div class="hp-chips">'+[1,2,3,4,5,6,7].map(l=>'<button type="button" data-hp="paLevel" data-i="'+l+'" aria-pressed="'+(e.level===l)+'">'+A.levelLabel(l)+'</button>').join("")+'</div></fieldset><fieldset><legend>Thời lượng mỗi ngày</legend><div class="hp-chips">'+[10,20,30,45,60].map(m=>'<button type="button" data-hp="paMin" data-i="'+m+'" aria-pressed="'+(e.minutes===m)+'">'+m+' phút</button>').join("")+'</div></fieldset><fieldset><legend>Ngày thi dự kiến (tuỳ chọn)</legend><input type="date" id="hpDate" class="field" min="'+A.day()+'" value="'+esc(e.date)+'" aria-label="Ngày thi"></fieldset>'
+   +'<div class="hp-tools">'+btn("Lưu kế hoạch","paSave")+(p?btn("Hủy","paCancel","","secondary"):link("Kiểm tra đầu vào","placement","secondary"))+'</div></section>';
  }
  const c=pace(p),t=planTasks(p),done=t.filter(x=>x.done>=x.target).length,days=Array.from({length:7},(_,i)=>{const d=new Date(Date.now()-(6-i)*86400000),k=d.toLocaleDateString("sv-SE",{timeZone:"Asia/Ho_Chi_Minh"}),a=A.state.activity[k];return {k,on:a&&Object.values(a).some(v=>v>0),n:d.toLocaleDateString("vi-VN",{weekday:"short",timeZone:"Asia/Ho_Chi_Minh"})};});
  return '<div class="hp-two daily-plan"><section class="panel"><div class="hp-line"><h2>Hôm nay</h2><b>'+done+'/'+t.length+'</b></div>'+bar(done,t.length)+(t.length?taskHtml(t):'<p>Bạn đã học hết từ của mục tiêu này. Hãy chọn mục tiêu cao hơn.</p>')+(t.length&&done===t.length?'<p class="hp-note">Bạn đã xong kế hoạch hôm nay.</p>':"")+'</section>'
-  +'<section class="panel"><div class="hp-line"><h2>'+A.levelLabel(p.level)+' · '+p.minutes+' phút/ngày</h2>'+btn("Sửa","paEdit","","secondary sm")+'</div><p class="hp-note">'+paceText(p,c)+'</p><h3>7 ngày gần đây</h3><div class="hp-week">'+days.map(d=>'<div class="'+(d.on?"on":"")+'"><i>'+(d.on?ic("check"):"")+'</i><small>'+d.n+'</small></div>').join("")+'</div><p class="hp-dim">Chuỗi học hiện tại: '+A.state.streak+' ngày.</p>'+link("Kiểm tra đầu vào","placement","secondary")+'</section></div>';
+  +'<section class="panel"><div class="hp-line"><h2>'+A.levelLabel(p.level)+' · '+p.minutes+' phút/ngày</h2>'+btn("Sửa","paEdit","","secondary sm")+'</div><h3>7 ngày gần đây</h3><div class="hp-week">'+days.map(d=>'<div class="'+(d.on?"on":"")+'"><i>'+(d.on?ic("check"):"")+'</i><small>'+d.n+'</small></div>').join("")+'</div><p class="hp-dim">Chuỗi học hiện tại: '+A.state.streak+' ngày.</p>'+link("Kiểm tra đầu vào","placement","secondary")+'</section></div>';
 };
 function paceText(p,c){
  if(!c.rest)return "Bạn đã học hết từ của "+A.levelLabel(p.level)+" trong kho.";

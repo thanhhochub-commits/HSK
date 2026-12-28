@@ -18,7 +18,14 @@ function fordPage(){
  return '<section class="fd-game hp-live" id="fdGame"><div class="fd-scene">'+fordBody('<div class="hp-hud"><b id="fdNo"></b><span id="fdPts"></span><span id="fdH" class="hp-hearts"></span>'+btn("Dừng","fdStop","","secondary sm")+'</div>')+'</div><div class="fd-tray" id="fdTray"></div></section>';
 }
 const fordBody=hud=>hud+'<div id="hpAir" aria-hidden="true"><div class="hp-kite" id="fdPlain">'+HAC+'</div></div><ol class="fd-stones" id="fdStones" aria-live="polite"></ol>';
-const loadBook=async()=>book||(book=await fetch("hsk-cau-v1.json").then(r=>{if(!r.ok)throw Error("net");return r.json();}));
+const loadBook=async()=>book||(book=await fetch("hsk-cau-v1.json").then(r=>{if(!r.ok)throw Error("net");return r.json();}).then(rows=>{
+ for(const l of Object.keys(rows)){
+  const targets=new Set(HP.pool(+l).map(w=>w.h));
+  rows[l]=rows[l].filter(([line])=>line.split(" ").some(w=>targets.has(w)));
+  if(rows[l].length<ROUND)throw Error("Missing level "+l);
+ }
+ return rows;
+}));
 const fordNew=(list,vs)=>{C={vs,log:[],list:list.map(x=>({w:x[0].split(" "),zh:x[0].replace(/ /g,"")+x[1],end:x[1],py:x[2],vi:x[3]})),i:0,n:0,hearts:5,score:0,done:0,clean:0,lost:[],bird:{x:-120,y:120,k:.18,way:.4,ph:0,amp:1,roll:0,pitch:.05,a:1}};HP.paint();window.scrollTo(0,0);};
 acts.fdStart=async()=>{
  fordPage.err=false;

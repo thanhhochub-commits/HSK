@@ -1253,3 +1253,52 @@ html[data-theme=night]{
  .hskk-room .oral-numbers{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
  #app main .hskk-room .oral-main{padding:12px}
 }
+
+/* Shared paper layout */
+@media(min-width:1001px){
+ #app .container .duck-dashboard-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:18px}
+ #app .duck-dashboard-grid :is(.duck-dashboard-main,.duck-dashboard-side){display:contents}
+ #app .duck-dashboard-main>:is(.duck-section-line,.duck-skill-grid){grid-column:1/-1}
+ #app .duck-dashboard-main>.duck-section-line{grid-row:2;margin:4px 0 0}
+ #app .duck-dashboard-main>.duck-skill-grid{grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ #app .duck-dashboard-main>.duck-current-course{grid-area:1/1}
+ #app .duck-dashboard-side>.duck-daily{grid-row:1;display:flex;flex-direction:column;justify-content:space-between;margin:0;gap:12px}
+ #app .duck-dashboard-grid .duck-section-line{flex-wrap:wrap;gap:8px}
+ #app .duck-dashboard-grid .duck-mini-stats{flex:1;align-items:center}
+}
+#app main .hskk-room :is(.oral-main,.oral-list,.oral-listen){padding:clamp(16px,2vw,30px)!important;border-radius:22px}
+#app main .hskk-room .oral-listen{padding-block:16px!important;gap:14px}
+#app main .oral-listen p{margin:5px 0 0;color:var(--kc-muted)}
+#app main .hskk-room-controls>[hidden]{display:none!important}
+#app main .hskk-room-controls>[data-hskk-questions],#app main .hskk-room-controls>[data-hskk-questions]>:first-child{margin-top:0}
+#app main .oral-main progress{appearance:none;display:block;border:0;border-radius:10px;background:#b69a602b;overflow:hidden}
+.oral-main progress::-webkit-progress-bar{background:transparent}
+.oral-main progress::-webkit-progress-value{background:linear-gradient(90deg,#b78a39,#dfbf77);border-radius:10px}
+#app main :is(.exam-native-nav,.exam-native-paper,.exam-native-audio,.oral-main,.hskk-room-controls .panel){min-width:0;border-radius:22px;background-clip:padding-box}
+#app main .exam-native-audio{flex-wrap:wrap;gap:12px;padding:16px 22px}
+#app main .exam-independent-answers{align-items:start;gap:clamp(14px,1.6vw,24px)}
+:is(#app,html) main :is(.ga-text,.ls-head,.ls-room .panel,.duck-roadmap-grammar-point,.ls-room .duck-v8-exercises,.ls-room .ga-ask,.ls-room .ls-word){border-radius:22px!important;background-clip:padding-box!important}
+#app main .plan-editor{width:100%;max-width:1040px;margin-inline:auto!important;justify-self:center;gap:20px;padding:clamp(18px,3vw,36px)}
+#app .plan-editor .hp-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:9px}
+#app .plan-editor .hp-chips button{min-height:46px;padding-inline:6px}
+#app .plan-editor .hp-chips button[aria-pressed=true]{background:var(--kc-lacquer);color:white;border-color:transparent}
+#app main .daily-plan{align-items:stretch;gap:20px}
+#app main .daily-plan>section{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
+#app main .daily-plan :is(h2,h3,p,.hp-week,.hp-tasks){margin:0}
+#app main .daily-plan .hp-tasks li{padding:12px 10px;gap:12px}
+#app main .daily-plan .next-task{background:#c398451a;border-radius:15px}
+#app main .daily-plan .next-task .btn{background:var(--kc-lacquer);color:white}
+#app main .daily-plan .hp-week{padding:12px 0}
+#app main .daily-plan>section:last-child>.btn{margin-top:auto;align-self:start}
+@media(min-width:820px){
+ #app main .plan-editor{grid-template-columns:1fr 1.35fr;align-items:center}
+ #app main .plan-editor>:is(h2,fieldset:nth-of-type(-n+2),.hp-tools){grid-column:1/-1}
+ #app main .plan-editor .hp-note{margin:0}
+}
+@media(max-width:680px){
+ #app main .daily-plan{grid-template-columns:minmax(0,1fr)}
+ #app main .daily-plan .hp-week i{width:30px;height:30px}
+ #app main .daily-plan .hp-tasks li{padding-inline:2px;gap:7px}
+ #app main .oral-listen audio{width:100%}
+ #app main .plan-editor .hp-chips{grid-template-columns:repeat(3,1fr)}
+}

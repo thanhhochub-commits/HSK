@@ -23,7 +23,8 @@ const ids=[1,2,3].map(n=>"00000000-0000-4000-8000-00000000000"+n),call=async(i,a
 for(const g of ["kite","cau","den","lat","tone"]){
  let w=await call(0,"quick",{g});assert.equal(w.state,"wait");
  assert.equal((await call(2,"quick",{g:g==="cau"?"den":"cau"})).state,"wait","another game never pairs");await call(2,"quick",{});
- const v=await call(1,"quick",{g});assert.equal(v.state,"play");assert.equal(v.level,1);assert.equal(v.g,g);
+ assert.equal((await call(1,"quick",{g})).state,"wait","different levels never pair");
+ const v=await call(1,"quick",{g,level:1});assert.equal(v.state,"play");assert.equal(v.level,1);assert.equal(v.g,g);
  const h=await call(0,"poll",{m:v.m});assert.equal(h.seed,v.seed);assert.equal(h.start,v.start);
  assert.deepEqual((await call(0,"poll",{m:v.m,sc:50})).sc,[0,0],"no points before the start");
  shift+=25000;await call(0,"poll",{m:v.m,sc:50,p:3});assert.deepEqual((await call(1,"poll",{m:v.m,sc:1e9})).sc,[50,1000],"points held to the pace");
@@ -33,6 +34,6 @@ for(const g of ["kite","cau","den","lat","tone"]){
 }
 assert.equal((await call(0,"rank")).rows.length,0,"Song Hạc keeps its own ranking");
 {const w=await call(0,"room",{g:"ca"}),v=await call(1,"join",{code:w.code});assert(v.hold);assert.equal(v.g,"ca");await call(0,"poll",{m:v.m});shift+=30000;await call(0,"poll",{m:v.m,sc:240,p:11});const e=await call(0,"poll",{m:v.m,sc:260,p:12});assert.deepEqual([e.state,e.end.win,e.end.why,e.end.rate],["done",0,"goal",undefined]);}
-{const w=await call(0,"quick"),v=await call(1,"quick");assert.equal(v.rounds,ROUNDS);assert.equal(v.g,undefined);const e=await call(0,"leave",{m:v.m});assert.equal(e.end.win,1);assert.equal((await call(1,"rank")).rows.length,2);}
+{const w=await call(0,"quick"),v=await call(1,"quick",{level:1});assert.equal(v.rounds,ROUNDS);assert.equal(v.g,undefined);const e=await call(0,"leave",{m:v.m});assert.equal(e.end.win,1);assert.equal((await call(1,"rank")).rows.length,2);}
 {const v=await call(0,"bot");assert.equal(v.state,"play");assert(v.names[1]);}
 console.log("race ok");

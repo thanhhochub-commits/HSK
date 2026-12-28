@@ -122,10 +122,8 @@ function mount(){
  const sessionId="hskk:"+paper.code,host=q("[data-hskk-questions]"),full=q("[data-hskk-full]");
  if(window.HSKFreeAI)practice=window.HSKFreeAI.mountRecorder(host,{code:paper.code,first:1,last:total(configs[paper.level]),id:sessionId,canRecord:()=>mode==="questions"&&paperReady&&audioReady,pauseSource:()=>audio.pause(),onSelect:cue&&playFrom,onSubmit:()=>{audio.pause();if(!practice.session.historySaved){practice.session.historySaved=true;saveDone(paper.code);}}});
  // Play one question and stop where the learner should speak. Playing on from there follows the whole recording.
- function playFrom(n){stopAt=cue.e[n-1];audio.currentTime=cue.q[n-1];audio.play().then(()=>{if(alive&&!audio.paused)q("[data-hskk-audio-status]").textContent="Đang phát câu "+n+".";}).catch(e=>{if(alive&&e.name!=="AbortError")q("[data-hskk-audio-status]").textContent="Chưa phát được câu "+n+". Hãy bấm nút phát.";});}
- audio.addEventListener("timeupdate",()=>{
-  if(!alive||!cue||audio.seeking)return;
- const index=cue.q.filter(at=>at<=audio.currentTime+.05).length;
+ function playFrom(n){showQuestion(n);stopAt=cue.e[n-1];audio.currentTime=cue.q[n-1];audio.play().then(()=>{if(alive&&!audio.paused)q("[data-hskk-audio-status]").textContent="Đang phát câu "+n+".";}).catch(e=>{if(alive&&e.name!=="AbortError")q("[data-hskk-audio-status]").textContent="Chưa phát được câu "+n+". Hãy bấm nút phát.";});}
+ function showQuestion(index){
  const progress=q("[data-oral-progress]");
  if(progress.value!==index){
   progress.value=index;
@@ -135,6 +133,11 @@ function mount(){
   q("[data-oral-label]").textContent="HSKK · Câu "+Math.max(1,index)+"/"+progress.max;
   root.querySelectorAll("[data-number]").forEach(el=>el.classList.toggle("current",+el.dataset.number===index));
  }
+ }
+ audio.addEventListener("timeupdate",()=>{
+  if(!alive||!cue||audio.seeking)return;
+ const index=cue.q.filter(at=>at<=audio.currentTime+.05).length;
+ showQuestion(index);
  if(mode!=="questions"||audio.paused)return;const t=audio.currentTime;const n=index;
   if(n)practice?.select(n);
   if(stopAt&&t>=stopAt){const near=t<stopAt+1;stopAt=0;if(near){audio.pause();q("[data-hskk-audio-status]").textContent="Đã phát xong câu "+n+". Bấm thu âm để trả lời.";}}

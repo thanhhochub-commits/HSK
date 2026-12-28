@@ -73,12 +73,13 @@ function koiPage(){
 async function koiNew(vs){
  let book;try{book=await HP.sentences();err=false;}catch(_){err=true;if(on("ca"))HP.paint();return;}
  if(!on("ca")||vs&&!HP.tran.live(vs))return;
+ const targets=new Set(HP.pool(levelNow(vs)).map(w=>w.h));
  const all=book[levelNow(vs)>=7?7:levelNow(vs)].map(x=>({w:x[0].split(" "),end:x[1],zh:x[0].replace(/ /g,"")+x[1],py:x[2],vi:x[3]}));
- Q={vs,log:[],all,words:[...new Set(all.flatMap(x=>x.w))],bag:[],p:0,right:0,run:0,score:0,hearts:5,lost:[]};HP.paint();window.scrollTo(0,0);
+ Q={vs,log:[],all,targets,words:[...targets],bag:[],p:0,right:0,run:0,score:0,hearts:5,lost:[]};HP.paint();window.scrollTo(0,0);
 }
 function koiAsk(){
  if(!Q.bag.length)Q.bag=HP.mix(Q.all);
- const s=Q.s=Q.bag.pop(),once=s.w.map((w,i)=>i).filter(i=>s.w.filter(x=>x===s.w[i]).length===1&&/^[\u3400-\u9fff]+$/.test(s.w[i])),two=once.filter(i=>s.w[i].length>1),from=two.length?two:once.length?once:[0];
+ const s=Q.s=Q.bag.pop(),from=s.w.map((w,i)=>i).filter(i=>Q.targets.has(s.w[i]));
  Q.gap=from[Math.floor(HP.rnd()*from.length)];const w=s.w[Q.gap],others=HP.mix(Q.words).filter(x=>!s.w.includes(x)&&/^[\u3400-\u9fff]+$/.test(x)),same=others.filter(x=>x.length===w.length);
  const opts=HP.mix([w,...[...same,...others.filter(x=>x.length!==w.length)].slice(0,3)]);Q.q={opts,a:opts.indexOf(w),zh:true};Q.pick=null;koiDraw();
 }

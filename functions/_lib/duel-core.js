@@ -3,7 +3,7 @@ import {WORDS} from "./duel-words.js";
 export const ROUNDS=10,TIME=12000,REVEAL=2800,PULL=500,LATE=900;
 const pick=(list,rnd)=>list[Math.floor(rnd()*list.length)];
 export function questions(level,rnd=Math.random){
- const pool=WORDS[level>=7?79:level]||WORDS[1],used=new Set(),qs=[];
+ const pool=WORDS[level>=7?79:level],used=new Set(),qs=[];
  for(let i=0;i<ROUNDS;i++){
   let w;do w=pick(pool,rnd);while(used.has(w[0]));used.add(w[0]);
   const t=["hv","vh","hp"][i%3],field=t==="hv"?2:t==="vh"?0:1,opts=[w[field]];

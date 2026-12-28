@@ -22,7 +22,7 @@ const HP=window.HSKPlus={
  load(src){const got=HP.load[src];return got||(HP.load[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete HP.load[src];s.remove();no(Error("load"));};document.head.appendChild(s);}));},
  /* Speaks only when a Chinese voice exists; used by games, where an alert would interrupt play. */
  quiet(t){try{const v=speechSynthesis.getVoices().find(x=>/^zh[-_](CN|Hans)/i.test(x.lang));if(!v)return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.9;speechSynthesis.speak(u);return true;}catch(_){return false;}},
- pool(level){const l=A.vlevel(level);HP.pool.c||(HP.pool.c={});return HP.pool.c[l]||(HP.pool.c[l]=A.words().filter(w=>w.level===l&&!w.flagged&&/^[\u3400-\u9fff]{1,4}$/.test(w.h)&&/^[\p{L}' ]+$/u.test(w.p)&&gloss(w.v).length<=42&&!noisy(w.level+w.h,gloss(w.v))));},
+ pool(level){const l=A.vlevel(Number(level));HP.pool.c||(HP.pool.c={});return HP.pool.c[l]||(HP.pool.c[l]=A.words().filter(w=>w.level===l&&!w.flagged&&/^[\u3400-\u9fff]{1,4}$/.test(w.h)&&/^[\p{L}' ]+$/u.test(w.p)&&gloss(w.v).length<=42&&!noisy(w.level+w.h,gloss(w.v))));},
  ask(w,type,pool){
   const f={hv:x=>gloss(x.v),vh:x=>x.h,hp:x=>x.p}[type],opts=[f(w)];
   for(let i=0;i<200&&opts.length<4;i++){const x=pool[Math.floor(Math.random()*pool.length)];if(!opts.includes(f(x))&&gloss(x.v)!==gloss(w.v)&&x.h!==w.h)opts.push(f(x));}
@@ -58,7 +58,7 @@ function split(zh){
 }
 const wordRow=w=>'<li><button type="button" class="hp-say" data-hp="say" data-t="'+esc(w.h)+'" aria-label="Nghe '+esc(w.h)+'">'+ic("audio")+'</button><b lang="zh-CN">'+esc(w.h)+'</b><i>'+esc(w.p)+'</i><span>'+esc(w.v)+'</span><em>'+A.levelLabel(w.level)+'</em></li>';
 let review=null;
-const chinese=()=> (T.to==="zh"?T.out:T.text).trim();
+const chinese=()=> (HAN.test(T.text)?T.text:T.to==="zh"?T.out:"").trim();
 acts.trGrammar=async()=>{
  const text=chinese();
  if(!HAN.test(text)||review?.pending)return;
@@ -77,24 +77,23 @@ acts.trGrammar=async()=>{
 };
 function trSide(){
  if(review?.text!==chinese())review=null;
- const check=HAN.test(chinese())?btn("Kiểm tra ngữ pháp","trGrammar",review?.pending?"disabled":"","secondary sm"):"";
 
  const zh=T.to==="zh"?T.out:T.text,rows=T.out?split(zh):[],hits=T.out?[]:dict(T.text);
  return '<div class="hp-tr-out" aria-live="polite">'+(T.busy?'<p class="hp-dim">Đang dịch…</p>':T.err?'<p class="hp-err">'+T.err+'</p>':T.out?'<p class="hp-tr-text" '+(T.to==="zh"?'lang="zh-CN"':"")+'>'+esc(T.out)+'</p>':'<p class="hp-dim">Bản dịch hiện ở đây.</p>')+'</div>'
   +(T.out&&T.py?'<p class="hp-tr-py">'+esc(T.py)+'</p>':"")
-  +'<div class="hp-tools">'+check+(T.out?btn(ic("audio")+" Nghe tiếng Trung","say",'data-t="'+esc(zh)+'"',"secondary sm")+btn("Sao chép","trCopy","","secondary sm")+btn(ic("pen")+" Tập viết","trWrite","","secondary sm"):"")+'</div>'
+  +'<div class="hp-tools">'+(T.out?btn(ic("audio")+" Nghe tiếng Trung","say",'data-t="'+esc(zh)+'"',"secondary sm")+btn("Sao chép","trCopy","","secondary sm")+btn(ic("pen")+" Tập viết","trWrite","","secondary sm"):"")+'</div>'
   +(review?'<section class="grammar-result" role="status"><h3>Ngữ pháp tiếng Trung</h3><p>'+esc(review.result)+'</p></section>':"")
   +(rows.length||hits.length?'<h3>'+(rows.length?"Từ trong câu":"Có trong kho từ HSK")+'</h3><ul class="hp-words">'+(rows.length?rows:hits).map(wordRow).join("")+'</ul>':"");
 }
 pages.translate=()=>{
  const name={vi:"Tiếng Việt",zh:"Tiếng Trung"},from=T.to==="zh"?"vi":"zh";
  return '<section class="panel hp-tr"><div class="hp-tr-bar"><b>'+name[from]+'</b>'+btn(ic("refresh")+'<span>Đổi chiều</span>',"trSwap",'aria-label="Đổi chiều dịch"',"secondary sm")+'<b>'+name[T.to]+'</b></div>'
-  +'<div class="hp-tr-cols"><div class="hp-tr-in"><textarea id="hpTrText" class="field" maxlength="500" aria-label="Nhập '+low(name[from])+'" placeholder="Nhập '+low(name[from])+' cần dịch..." '+(from==="zh"?'lang="zh-CN"':"")+'>'+esc(T.text)+'</textarea><div class="hp-tools"><span class="hp-dim" id="hpTrN">'+T.text.length+'/500</span>'+btn("Xóa","trClear","","secondary sm")+btn("Dịch","trGo",'id="hpTrGo" '+(T.busy?"disabled":""))+'</div></div><div class="hp-tr-side" id="hpTrSide">'+trSide()+'</div></div></section>'
+  +'<div class="hp-tr-cols"><div class="hp-tr-in"><textarea id="hpTrText" class="field" maxlength="500" aria-label="Nhập '+low(name[from])+'" placeholder="Nhập '+low(name[from])+' cần dịch..." '+(from==="zh"?'lang="zh-CN"':"")+'>'+esc(T.text)+'</textarea><div class="hp-tools"><span class="hp-dim" id="hpTrN">'+T.text.length+'/500</span>'+btn("Xóa","trClear","","secondary sm")+btn("Kiểm tra ngữ pháp","trGrammar",'id="hpTrGrammar" '+(!HAN.test(chinese())||review?.pending?"disabled":""),"secondary sm")+btn("Dịch","trGo",'id="hpTrGo" '+(T.busy?"disabled":""))+'</div></div><div class="hp-tr-side" id="hpTrSide">'+trSide()+'</div></div></section>'
   +(S().tr.length?'<section class="panel hp-hist"><div class="hp-line"><h2>Đã dịch gần đây</h2>'+btn("Xóa lịch sử","trWipe","","secondary sm")+'</div><ul>'+S().tr.map((x,i)=>'<li><button type="button" data-hp="trOpen" data-i="'+i+'"><span>'+esc(x.s)+'</span><b>'+esc(x.o)+'</b></button></li>').join("")+'</ul></section>':"")
   +'<p class="small-note">Bản dịch do AI tạo, có thể sai. Hãy kiểm tra lại khi dùng cho việc quan trọng.</p>';
 };
 async function addPinyin(){if(!T.out)return;const zh=T.to==="zh"?T.out:T.text;try{await HP.load("vendor-pinyin-pro-3.29.5.js");T.py=window.pinyinPro.pinyin(zh,{nonZh:"consecutive"}).replace(/\s+([，。！？；：、）》”])\s*/g,"$1 ").trim();}catch(_){T.py="";}sidePaint();}
-const sidePaint=()=>{const el=$("#hpTrSide"),b=$("#hpTrGo");if(el)el.innerHTML=trSide();if(b)b.disabled=T.busy;};
+const sidePaint=()=>{const el=$("#hpTrSide"),b=$("#hpTrGo");if(el)el.innerHTML=trSide();if(b)b.disabled=T.busy;const grammar=$("#hpTrGrammar");if(grammar)grammar.disabled=!HAN.test(chinese())||!!review?.pending;};
 acts.trGo=async()=>{
  const text=T.text.trim();if(!text||T.busy)return;
  const want=HAN.test(text)?"vi":"zh";if(want!==T.to&&(want==="vi"||T.to==="vi")){T.to=want;HP.paint();}
@@ -174,7 +173,7 @@ HP.planFor = level => {
 
 /* ---------- study plan ---------- */
 const plan={edit:null};
-titles.plan=()=>["Kế hoạch học mỗi ngày","Chọn mục tiêu, mỗi ngày làm đúng danh sách việc bên dưới."];
+titles.plan=()=>["Kế hoạch học mỗi ngày","Chọn cấp độ và thời gian học phù hợp với bạn."];
 const daysTo=d=>Math.round((new Date(d+"T00:00:00Z")-new Date(A.day()+"T00:00:00Z"))/86400000);
 function pace(p){
  const top=A.vlevel(p.level),from=Math.min(A.vlevel(A.state.level),top),rest=new Set(A.words().filter(w=>w.level>=from&&w.level<=top&&!w.flagged&&!A.known(w)).map(w=>w.h)).size;
@@ -193,16 +192,16 @@ function planTasks(p){
  if(p.minutes>=45)add("clipboard","Làm một bài kiểm tra",a.quizzes,1,link("Làm","exam","sm secondary"));
  return t;
 }
-const taskHtml=t=>'<ul class="hp-tasks">'+t.map(x=>{const ok=x.done>=x.target;return '<li class="'+(ok?"is-done":"")+'"><span class="hp-tick">'+ic(ok?"check":x.icon)+'</span><div><b>'+x.label+'</b><small>'+x.done+' / '+x.target+(ok?" · xong":"")+'</small></div>'+(ok?"":x.html)+'</li>';}).join("")+'</ul>';
+const taskHtml=t=>'<ul class="hp-tasks">'+t.map((x,i)=>{const ok=x.done>=x.target;return '<li class="'+(ok?"is-done":i===t.findIndex(a=>a.done<a.target)?"next-task":"")+'"><span class="hp-tick">'+ic(ok?"check":x.icon)+'</span><div><b>'+x.label+'</b><small>'+x.done+' / '+x.target+(ok?" · xong":"")+'</small></div>'+(ok?"":x.html)+'</li>';}).join("")+'</ul>';
 pages.plan=()=>{
  const p=S().plan,e=plan.edit||(!p?plan.edit={level:Math.max(1,A.state.level),minutes:20,date:""}:null);
  if(e){
   const c=pace(e);
-  return '<section class="panel hp-form"><h2>Mục tiêu của bạn</h2><fieldset><legend>Cấp muốn đạt</legend><div class="hp-chips">'+[1,2,3,4,5,6,7].map(l=>'<button type="button" data-hp="paLevel" data-i="'+l+'" aria-pressed="'+(e.level===l)+'">'+A.levelLabel(l)+'</button>').join("")+'</div></fieldset><fieldset><legend>Thời gian học mỗi ngày</legend><div class="hp-chips">'+[10,20,30,45,60].map(m=>'<button type="button" data-hp="paMin" data-i="'+m+'" aria-pressed="'+(e.minutes===m)+'">'+m+' phút</button>').join("")+'</div></fieldset><fieldset><legend>Ngày thi (không bắt buộc)</legend><input type="date" id="hpDate" class="field" min="'+A.day()+'" value="'+esc(e.date)+'" aria-label="Ngày thi"></fieldset>'
+  return '<section class="panel hp-form plan-editor"><h2>Thiết lập mục tiêu</h2><fieldset><legend>Cấp muốn đạt</legend><div class="hp-chips">'+[1,2,3,4,5,6,7].map(l=>'<button type="button" data-hp="paLevel" data-i="'+l+'" aria-pressed="'+(e.level===l)+'">'+A.levelLabel(l)+'</button>').join("")+'</div></fieldset><fieldset><legend>Thời gian học mỗi ngày</legend><div class="hp-chips">'+[10,20,30,45,60].map(m=>'<button type="button" data-hp="paMin" data-i="'+m+'" aria-pressed="'+(e.minutes===m)+'">'+m+' phút</button>').join("")+'</div></fieldset><fieldset><legend>Ngày thi (không bắt buộc)</legend><input type="date" id="hpDate" class="field" min="'+A.day()+'" value="'+esc(e.date)+'" aria-label="Ngày thi"></fieldset>'
    +'<p class="hp-note">'+paceText(e,c)+'</p><div class="hp-tools">'+btn("Lưu kế hoạch","paSave")+(p?btn("Hủy","paCancel","","secondary"):link("Chưa rõ trình độ? Kiểm tra đầu vào","placement","secondary"))+'</div></section>';
  }
  const c=pace(p),t=planTasks(p),done=t.filter(x=>x.done>=x.target).length,days=Array.from({length:7},(_,i)=>{const d=new Date(Date.now()-(6-i)*86400000),k=d.toLocaleDateString("sv-SE",{timeZone:"Asia/Ho_Chi_Minh"}),a=A.state.activity[k];return {k,on:a&&Object.values(a).some(v=>v>0),n:d.toLocaleDateString("vi-VN",{weekday:"short",timeZone:"Asia/Ho_Chi_Minh"})};});
- return '<div class="hp-two"><section class="panel"><div class="hp-line"><h2>Việc hôm nay</h2><b>'+done+'/'+t.length+'</b></div>'+bar(done,t.length)+(t.length?taskHtml(t):'<p>Bạn đã học hết từ của mục tiêu này. Hãy chọn mục tiêu cao hơn.</p>')+(t.length&&done===t.length?'<p class="hp-note">Bạn đã xong kế hoạch hôm nay.</p>':"")+'</section>'
+ return '<div class="hp-two daily-plan"><section class="panel"><div class="hp-line"><h2>Hôm nay</h2><b>'+done+'/'+t.length+'</b></div>'+bar(done,t.length)+(t.length?taskHtml(t):'<p>Bạn đã học hết từ của mục tiêu này. Hãy chọn mục tiêu cao hơn.</p>')+(t.length&&done===t.length?'<p class="hp-note">Bạn đã xong kế hoạch hôm nay.</p>':"")+'</section>'
   +'<section class="panel"><div class="hp-line"><h2>'+A.levelLabel(p.level)+' · '+p.minutes+' phút/ngày</h2>'+btn("Sửa","paEdit","","secondary sm")+'</div><p class="hp-note">'+paceText(p,c)+'</p><h3>7 ngày gần đây</h3><div class="hp-week">'+days.map(d=>'<div class="'+(d.on?"on":"")+'"><i>'+(d.on?ic("check"):"")+'</i><small>'+d.n+'</small></div>').join("")+'</div><p class="hp-dim">Chuỗi học hiện tại: '+A.state.streak+' ngày.</p>'+link("Kiểm tra đầu vào","placement","secondary")+'</section></div>';
 };
 function paceText(p,c){

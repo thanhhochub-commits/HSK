@@ -64,13 +64,12 @@ export async function onRequestPost({request,env}){
  if(!uid)return json({error:"invalid"},400);
  try{
   const fresh=(kind,state,extra={})=>insert(db,{id:crypto.randomUUID(),code:null,kind,state,level,p1:uid,p2:null,n1:name,n2:null,d:"{}",t:now,...extra});
-  const pair=async m=>{const [kind,of]=m.kind.split(":"),lv=kind==="quick"?Math.min(m.level,level):m.level,d=of?race(of,now):start(lv,now,false);if(kind==="room"){d.hold=true;d.s=now+900000;}const w=await db.prepare("UPDATE duel SET p2=?,n2=?,level=?,state='play',d=?,v=v+1,t=? WHERE id=? AND state='wait'").bind(uid,name,lv,JSON.stringify(d),now,m.id).run();return w.meta.changes?load(db,m.id):null;};
+  const pair=async m=>{const [kind,of]=m.kind.split(":"),lv=m.level,d=of?race(of,now):start(lv,now,false);if(kind==="room"){d.hold=true;d.s=now+900000;}const w=await db.prepare("UPDATE duel SET p2=?,n2=?,level=?,state='play',d=?,v=v+1,t=? WHERE id=? AND state='wait'").bind(uid,name,lv,JSON.stringify(d),now,m.id).run();return w.meta.changes?load(db,m.id):null;};
   if(x.a==="rank")return json(await rank(db,uid,g));
   if(x.a==="quick"){
    if(Math.random()<.05)await db.prepare("DELETE FROM duel WHERE t<?").bind(now-86400000).run();
    await db.prepare("UPDATE duel SET state='gone' WHERE state='wait' AND kind=? AND p1=?").bind("quick"+tail,uid).run();
-   const open=(await db.prepare("SELECT * FROM duel WHERE state='wait' AND kind=? AND t>? AND p1<>? ORDER BY t LIMIT 5").bind("quick"+tail,now-WAIT,uid).all()).results;
-   open.sort((a,b)=>Math.abs(a.level-level)-Math.abs(b.level-level));
+   const open=(await db.prepare("SELECT * FROM duel WHERE state='wait' AND kind=? AND level=? AND t>? AND p1<>? ORDER BY t LIMIT 5").bind("quick"+tail,level,now-WAIT,uid).all()).results;
    for(const m of open){const got=await pair(m);if(got)return json(view(got,1,now));}
    return json(view(await fresh("quick"+tail,"wait"),0,now));
   }

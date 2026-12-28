@@ -132,14 +132,20 @@ function koi(g,x,y,L,t,o){
 }
 const RED="#c6351f",SKIN=[{ink:"#1b1f22",skin:["#d9d6cb","#fffdf5","#c9cbc2"],fin:"#f3e3d2",back:"#a92a17",spots:[[.1,0,.075,.62,RED],[.36,-.2,.12,.8,"#cf3f24"],[.64,.25,.09,.75,RED],[.86,-.1,.05,.8,"#cf3f24"]]},{ink:"#101517",skin:["#2f3a3f","#59686c","#20292d"],fin:"#6d7b7d",back:"#12181b",spots:[[.07,.1,.05,.5,"#d9a441"],[.3,.3,.1,.6,"#e2b04f"],[.55,-.35,.1,.6,"#d9a441"],[.8,.2,.07,.6,"#e2b04f"]]}];
 function ascent(g,W,H,t){
- const a=still.matches?1:Math.min(1,t/1.6),r=Math.min(W/680,H/315),cx=W*.5,cy=H*(.83-.42*Math.sin(a*Math.PI/2));
+ if(t>=2.15)return;
+ const a=Math.min(1,t/1.05);
+ const r=Math.min(W/340,H/510);
+ const flight=Math.max(0,t-.56);
+ const cx=W*.5,cy=H*(.84-.36*t-.48*flight*flight);
  if(a<.64)koi(g,cx,cy,146*r,t,{...SKIN[0],tilt:-Math.PI/2,bend:.5,leap:true,rate:8});
  const flash=Math.max(0,1-Math.abs(a-.58)*4);
  g.save();g.translate(cx,cy);g.scale(r,r);
  if(a>.46){
- g.save();g.globalAlpha=Math.min(1,(a-.46)*4);g.scale(.22+.78*a,.22+.78*a);
- g.rotate((a-1)*1.35);
- const point=i=>[208-i*4.4,54*Math.sin(i*.105-t*2)-32+i*.59];
+ g.save();g.globalAlpha=Math.min(1,(a-.46)*4);const growth=.27+.73*Math.max(0,(a-.55)/.45);
+ g.scale(growth,growth);
+ g.rotate(-Math.PI/2);
+ g.translate(-150,0);
+ const point=i=>[208-i*4.4,Math.min(1,i/22)*48*Math.sin(i*.095-t*5)];
  function line(c,w,...points){g.strokeStyle=c;g.lineWidth=w;g.beginPath();points.forEach(p=>g.lineTo(...p));g.stroke()}
  g.lineCap="round";g.lineJoin="round";
  for(let i=105;i>=0;i--){
@@ -200,7 +206,7 @@ function flow(cv,now){
  const st=cv.st||(cv.st={t:0,last:now,cam:0,drops:[],fish:[0,1].map(i=>({x:0,to:0,from:0,k:1,ph:i*2.4}))});
  const dpr=Math.min(demoRatio(cv),devicePixelRatio||1);
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
- const dt=Math.min(.055,(now-st.last)/1000),t=st.t+=dt,g=cv.getContext("2d"),demo=cv.dataset.demo,win=cv.dataset.dragonFinale,vs=!demo&&!win&&!!cv.closest("#hpDuel"),n=demo||vs?2:1;
+ const dt=Math.min(.055,(now-st.last)/1000),t=st.t+=cv.dataset.dragonFinale?(now-st.last)/1000:dt,g=cv.getContext("2d"),demo=cv.dataset.demo,win=cv.dataset.dragonFinale,vs=!demo&&!win&&!!cv.closest("#hpDuel"),n=demo||vs?2:1;
  st.last=now;g.setTransform(dpr,0,0,dpr,0,0);
  const D=H*.79,L=Math.min(W*.31,H*.29,188),p=demo?[0,0]:vs?HP.tran.steps():[Q?.p||0,0];
  for(let i=0;i<n;i++){

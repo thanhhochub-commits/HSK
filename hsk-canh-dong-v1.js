@@ -438,7 +438,7 @@ function race(B,o,t){
   B.grid(q,2,ink({r:.93,g:.90,b:.82,m:1,a:.16+.38*R.rush}));
  }
  var sun=[W*(W<600?.96:.91)-.195*H,H*(card?.39:.25)],size=Math.min(H*.50,W*(W<600?.40:.30)),spot=[];
- [1,0].forEach(function(i){
+ (R.tags.length===1?[0]:[1,0]).forEach(function(i){ // one tag: Song Hạc alone
   var side=i?-1:1,seed=i*2.1,push=R.push[i]*=Math.exp(-1.3*dt),surge=sin(PI*Math.min(1,(1-push)*1.25))*(push>.02?1:0),first=won&&(won>0)===!i,amp=mix(.5+.5*smooth(-.65,.24,sin(t*1.27+seed)),1,Math.max(push,first?R.home:0));
   R.ph[i]+=dt*2*PI*((i?1.12:1.24)+.75*push);
   var x=W*.43+side*(R.ahead*W*.20+size*.16)+size*(.05*sin(t*.91+seed)+.10*sin(t*.47+seed*2)*(1-Math.abs(R.ahead))+.34*surge),y=H*(card?i?.735:.46:i?.68:.36)+size*(.05*sin(t*1.53+seed)-.05*surge),k=size/1040;

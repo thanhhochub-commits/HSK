@@ -259,14 +259,14 @@ html[data-theme=night]{
 :is(#_,html) .dn-ear .btn{pointer-events:auto}
 :is(#_,html) .dn-ear .btn:first-child{min-height:54px;padding-inline:26px;font-size:19px}
 :is(#_,html) .dn-art{position:absolute;inset:0;pointer-events:none}
-:is(#_,html) .dn-art .dn-lamp{animation:dn-drift 7s ease-in-out infinite alternate}
+:is(#_,html) main :is(.hp-kites,.fd-art) .hp-hac{animation:none;background-position:0 43.48%}
 :is(#_,html) .dn-art .l1{left:47%;top:34%;width:124px}
 :is(#_,html) .dn-art .l2{left:63%;top:9%;width:136px;animation-delay:-3s}
 :is(#_,html) .dn-art .l3{left:81%;top:37%;width:128px;animation-delay:-5s}
 :is(#_,html) .dn-art .l4{left:41%;top:12%;width:42px;animation-delay:-2s}
 :is(#_,html) .dn-art .l5{left:77%;top:14%;width:34px;animation-delay:-6s}
 :is(#_,html) .dn-art .l6{left:91%;top:10%;width:50px;animation-delay:-1s}
-@keyframes dn-drift{from{transform:translateY(9px) rotate(-1.6deg)}to{transform:translateY(-11px) rotate(1.8deg)}}
+
 :is(#_,html)[data-theme=night] :is(.hp-f3,.fd-intro){--mist:radial-gradient(95% 105% at 0 0,#171d21 34%,#171d21c9 52%,#171d2100 78%)}
 :is(#_,html)[data-theme=night] .fd-scene{--mist:linear-gradient(#171d21f2,#171d2199 64px,#171d2100 130px)}
 :is(#_,html)[data-theme=night] :is(.hp-f3,.fd-intro,.fd-scene)::before{filter:brightness(.7) saturate(.9)}
@@ -1323,15 +1323,12 @@ html[data-theme=night]{
 .dragon-falls{position:relative;height:clamp(235px,42vh,520px);background:url(ink-river.webp) center 34%/cover;border-radius:20px;overflow:hidden}
 .vs-scene .dragon-falls{position:absolute;inset:0;height:100%}
 #app main :is(.lt-scene,.hp-quiz,.vs-scene,.hp-f5,.ca-scene){position:relative;isolation:isolate;overflow:hidden}
-#app main :is(.lt-scene,.vs-lat>.vs-scene,.hp-quiz,.vs-tone>.vs-scene,.vs-den>.vs-scene,.hp-f5,.ca-scene)::before{content:"";position:absolute;inset:0;z-index:-2;background:url(ink-bamboo.webp) center/cover;pointer-events:none}
-#app main :is(.hp-quiz,.vs-tone>.vs-scene)::before{opacity:.18}
-#app main .vs-den>.vs-scene::before{background-image:url(hz-san-dau.webp)}
-#app main :is(.hp-f5,.ca-scene)::before{background-image:url(ink-river.webp)}
+#app main :is(.hp-f5,.ca-scene)::before{content:"";position:absolute;inset:0;z-index:-2;background:url(ink-river.webp) center/cover;pointer-events:none}
 @keyframes riverPan{from{transform:translate3d(-4%,0,0) scale(1.13)}to{transform:translate3d(4%,1%,0) scale(1.17)}}
 @keyframes bankMist{from{transform:translate3d(-18%,3%,0);opacity:.35}to{transform:translate3d(17%,-6%,0);opacity:.78}}
 @media(prefers-reduced-motion:no-preference){
- #app main :is(.hp-f3,.hp-f4,.hp-f5,.fd-intro,.fd-scene,.dn-sky,.lt-scene,.ca-scene,.hp-quiz,.vs-cau>.vs-scene,.vs-den>.vs-scene,.vs-lat>.vs-scene,.vs-tone>.vs-scene)::before,#app main .hp-hills{animation:riverPan 14s ease-in-out infinite alternate}
- #app main :is(.hp-feature>section,.hp-sky,.fd-scene,.lt-scene,.dn-sky,.vs-scene,.hp-quiz,.ca-scene)::after{content:"";position:absolute;inset:0 -22%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 38% 12% at 36% 78%,#fffbea70,transparent),radial-gradient(ellipse 27% 10% at 73% 51%,#fffbea57,transparent);animation:bankMist 8s ease-in-out infinite alternate}
+ #app main :is(.hp-f5,.ca-scene)::before{animation:riverPan 14s ease-in-out infinite alternate}
+ #app main :is(.hp-feature>.hp-f1:not(.hp-f4),.hp-feature>.hp-f5,.vs-ca>.vs-scene,.ca-scene)::after{content:"";position:absolute;inset:0 -22%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 38% 12% at 36% 78%,#fffbea70,transparent),radial-gradient(ellipse 27% 10% at 73% 51%,#fffbea57,transparent);animation:bankMist 8s ease-in-out infinite alternate}
 }
 
 #app main .hp-f5 .hp-f-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#fcf6e9f7 0%,#fcf6e9db 55%,transparent);max-width:62%;padding:22px 9% 22px 24px;margin:0;border-radius:20px 0 0 20px}

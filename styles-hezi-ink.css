@@ -79,10 +79,22 @@ main[data-view=flashcards]{--landscape:url("ink-lake.webp")}
 }
 @media(min-width:1000px){
  /* the example hugs the word: no empty gutter on its left */
- :is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-example-shell{grid-template-columns:minmax(0,max-content) 44px}
+ :is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-example-shell{grid-template-columns:minmax(0,max-content) 56px}
  :is(#_,html) main .duck-focus-answer .flash-v714-example{grid-column:1}
  :is(#_,html) main .duck-focus-example-shell .duck-focus-sound{grid-column:2}
 }
+/* One speaker on both sides of the card: bare ink on the paper, same size, nothing around it. */
+:is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-sound{
+ width:46px;height:46px;flex-basis:46px;
+}
+:is(#_,html) :is(#_,main) .flash-v714-face .duck-focus-sound{border:0!important;background:none!important;box-shadow:none!important;color:var(--kc-ink)!important}
+:is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-sound .icon{width:21px;height:21px}
+@media(min-width:1000px){
+ :is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-sound{width:56px;height:56px;flex-basis:56px}
+ :is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-sound .icon{width:26px;height:26px}
+}
+/* The card itself scrolls when a sentence is long; a second scroller here drew a stray bar under the sentence. */
+:is(#_,html) :is(#_,main) .flash-v714-back .duck-focus-answer .duck-focus-example-shell{overflow:visible!important;max-height:none!important}
 /* Use the very same mountain layer as the playable sky. */
 :is(#_,html) main[data-view=games] .hp-f2{
  background:var(--hz-paper),#faf3e3!important;

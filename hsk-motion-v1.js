@@ -84,7 +84,7 @@
   return out;
  }
  function settle(list,dx,dy){ // only opacity and position move: the graphics chip does that alone, even on a weak device
-  list.forEach(function(el,i){el.animate([{opacity:0,translate:dx+"px "+dy+"px"},{opacity:1,translate:"0 0"}],{duration:320,delay:Math.min(i*20,140),easing:SOFT,fill:"backwards"});});
+  list.forEach(function(el,i){el.animate([{opacity:0,translate:dx+"px "+dy+"px"},{opacity:1,translate:"0 0"}],{duration:480,delay:Math.min(i*32,220),easing:SOFT,fill:"backwards"});});
  }
  function count(main){ // figures run up to their value
   main.querySelectorAll(".report-grid .big,.ink-stats b,.ink-stats strong").forEach(function(el){
@@ -137,7 +137,7 @@
   var wide,small,copy;
   if(shut){wide=places(side);set(true);small=places(side);copy=picture(side);}
   else{small=places(side);copy=picture(side);set(false);wide=places(side);}
-  var now=main.getBoundingClientRect(),W=shut?sideWas:side.offsetWidth,N=shut?side.offsetWidth:sideWas,gap=W-N,ms=360,all=[];
+  var now=main.getBoundingClientRect(),W=shut?sideWas:side.offsetWidth,N=shut?side.offsetWidth:sideWas,gap=W-N,ms=480,all=[];
   function run(el,from,to,o){var a=el.animate([from,to],Object.assign({duration:ms,easing:GLIDE,fill:"both"},o));all.push(a);return a;}
   if(scrollY!==y)scrollTo(0,y);
   // the page: stretched back to where it stood, then released

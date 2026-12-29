@@ -3,7 +3,8 @@
  "use strict";
  const engine=window.speechSynthesis;
  const supported=!!(engine&&window.SpeechSynthesisUtterance);
- let current=null;
+ let current=null,stopped=0;
+ const mute=new Set(); // voices that were asked to speak and stayed silent: an online voice that cannot reach its server reports nothing
  const lang=v=>String(v.lang||"").toLowerCase().replace(/_/g,"-");
  function rank(v){
    const tag=lang(v);
@@ -15,7 +16,7 @@
      +(/google|tingting|ting-ting|meijia/i.test(v.name)?10:0)+(v.localService?2:0);
  }
  function voices(){
-   return Array.from(engine.getVoices()).filter(v=>rank(v)>=0).sort((a,b)=>rank(b)-rank(a));
+   return Array.from(engine.getVoices()).filter(v=>rank(v)>=0&&!mute.has(v.voiceURI||v.name)).sort((a,b)=>rank(b)-rank(a));
  }
  function clean(s){
    return String(s||"").trim().replace(/[（(]([^()（）]+)[）)]/g,"$1")
@@ -38,12 +39,12 @@
    return result;
  }
  function clear(job){
-   clearTimeout(job.timer);
+   clearTimeout(job.timer);clearTimeout(job.guard);
    engine.removeEventListener?.("voiceschanged",job.ready);
  }
  function stop(){
    if(!current)return;
-   const old=current;current=null;clear(old);
+   const old=current;current=null;clear(old);stopped=Date.now();
    engine.cancel();
    old.cancel?.();
  }
@@ -65,24 +66,30 @@
      const u=job.utterance=new SpeechSynthesisUtterance(parts[i]);
      u.lang=lang(voice);u.voice=voice;u.rate=rate;
      const active=()=>current===job&&job.utterance===u;
-     u.onstart=()=>{if(active())opts.start?.(rate);};
-     u.onend=()=>{if(active())read(i+1,voice);};
-     u.onerror=e=>{
-       if(!active())return;
-       if(/^(interrupted|canceled)$/.test(e.error)){current=null;clear(job);opts.cancel?.();return;}
-       const local=voice.localService===false&&voices().find(x=>x.localService);
-       if(local)read(i,local);else finish(false);
+     let alive=false;
+     const next=()=>{ // the voice failed or stayed silent: the same words with the next one
+       job.utterance=null;mute.add(voice.voiceURI||voice.name);engine.cancel();
+       const other=voices()[0];if(other)setTimeout(()=>read(i,other),60);else{mute.clear();finish(false);}
      };
-     try{engine.speak(u);}catch{finish(false);}
+     u.onstart=()=>{alive=true;if(active()){clearTimeout(job.guard);opts.start?.(rate);}};
+     u.onend=()=>{if(!active())return;clearTimeout(job.guard);if(alive||parts[i].length<2)read(i+1,voice);else next();};
+     u.onerror=e=>{
+       if(!active())return;clearTimeout(job.guard);
+       if(/^(interrupted|canceled)$/.test(e.error)){current=null;clear(job);opts.cancel?.();return;}
+       next();
+     };
+     clearTimeout(job.guard);job.guard=setTimeout(()=>{if(active()&&!alive)next();},voice.localService===false?2200:3000);
+     // Chrome can keep a paused queue from an earlier page, and drops words given in the same moment as a cancel.
+     try{engine.resume?.();engine.speak(u);}catch{finish(false);}
    }
    job.ready=()=>{
      if(current!==job)return;
      const voice=voices()[0];if(!voice)return;
-     clear(job);read(0,voice);
+     clear(job);const wait=60-(Date.now()-stopped);if(wait>0)job.timer=setTimeout(()=>read(0,voice),wait);else read(0,voice);
    };
    if(!engine.getVoices().length){
      engine.addEventListener?.("voiceschanged",job.ready);
-     job.timer=setTimeout(()=>{job.ready();if(!job.utterance)finish(false);},1200);
+     job.timer=setTimeout(()=>{job.ready();if(!job.utterance)finish(false);},3000);
    }else if(voices().length)job.ready();
    else{finish(false);return false;}
    return true;

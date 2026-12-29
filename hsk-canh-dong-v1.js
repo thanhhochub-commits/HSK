@@ -328,9 +328,8 @@ function sparrow(B,q,i,t,ox,oy,z){
 
 /* ---------- stages: one canvas each for the home painting and the sidebar; they survive every screen change ---------- */
 /* The painted background (water, mist, leaves) costs by far the most and moves slowly. It is painted at full size into a spare
-   texture, one strip per frame, and shown when complete; the birds are drawn over it on every frame. A slow device gets
-   more, thinner strips, never fewer pixels. */
-var stages=[],still=window.matchMedia("(prefers-reduced-motion: reduce)"),clock=0,last=0,loop=0,strips=2,beat=1/30,slow=0;
+   texture, one strip per frame, and shown when complete; the birds are drawn over it on every frame. All devices share the same two-pass schedule. */
+var stages=[],still=window.matchMedia("(prefers-reduced-motion: reduce)"),clock=0,last=0,loop=0,strips=2;
 var CV="attribute vec2 p;varying vec2 u;void main(){u=p;gl_Position=vec4(p*2.-1.,0.,1.);}",CF="precision highp float;uniform sampler2D s;uniform float n;varying vec2 u;"
 +"void main(){vec4 c=texture2D(s,u);float l=(c.r+c.g+c.b)/3.;gl_FragColor=mix(c,vec4(clamp(c.rgb+c.a-2.*l,0.,1.)*.8,c.a),n);}";
 function Backdrop(gl){
@@ -351,7 +350,7 @@ function Backdrop(gl){
    gl.bindFramebuffer(gl.FRAMEBUFFER,pair[1].fb);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,y,w,y2-y);
    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
    var ok=paint(t0)!==false;gl.disable(gl.SCISSOR_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-   if(!ok){W=0;return false;}
+   if(!ok){done=0;of=1;return false;}
    if(++done===of)pair.reverse();
   }
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.BLEND);gl.useProgram(pr);gl.uniform1f(un,document.documentElement.dataset.theme==="night"?1:0);gl.bindTexture(gl.TEXTURE_2D,pair[0].tex);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.BLEND);
@@ -488,11 +487,15 @@ Stage(".valley .wings","hz-song-login",function(){return [HAC];},plain,null,func
 });
 function frame(now){
  loop=0;if(still.matches||document.hidden){last=0;return;}
- var live=stages.filter(function(s){return s.ok&&s.seen&&s.box&&s.canvas.isConnected;});if(!live.length){last=0;return;}
+ var visible=false;
  var dt=last?(now-last)/1000:0;last=now;clock+=Math.min(dt,.05); // a pause or a busy moment never makes the birds jump
- if(dt>.004)beat=Math.max(1/75,Math.min(beat,dt)); // the screen's own rhythm: 60 or 120 a second, 30 in power saving
- slow=dt>beat*1.6?slow+1:Math.max(0,slow-.5);if(slow>20&&strips<8){strips*=2;slow=0;}
- live.forEach(function(s){s.draw(clock);});loop=requestAnimationFrame(frame);
+ for(const stage of stages){
+  if(!stage.ok||!stage.seen||!stage.box||!stage.canvas.isConnected)continue;
+  visible=true;
+  stage.draw(clock);
+ }
+ if(visible)loop=requestAnimationFrame(frame);
+ else last=0;
 }
 function run(){if(!loop)loop=requestAnimationFrame(frame);}
 function look(){if(still.matches)return;stages.forEach(function(s){s.attach();});run();}

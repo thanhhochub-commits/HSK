@@ -198,7 +198,7 @@ function ascent(g,W,H,t){
  g.fillStyle="#ffdf89";for(let i=0;i<58;i++){const k=(t*.46+noise(i))%1;g.globalAlpha=1-k;g.beginPath();g.arc(Math.cos(i*4)*310*k,Math.sin(i*4)*160*k,1+noise(i)*3,0,TAU);g.fill()}
  g.restore();
 }
-function demoRatio(cv){return cv.dataset.demo?1:navigator.hardwareConcurrency<=4?1.25:2}
+function demoRatio(cv){return cv.dataset.demo?1:2}
 // One world unit per rock shelf. Cache the painted banks and feather the join.
 function terrain(cv,W,D){
  const width=Math.round(Math.max(W,D*1.1)),height=Math.ceil(D*1.14);
@@ -262,7 +262,16 @@ function flow(cv,now){
   g.globalAlpha=.04+.14*Math.sin(a*Math.PI);g.lineWidth=1+noise(j+12)*1.5;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+4,y+5,x+1,y+H*.038);g.stroke();
  }
  g.restore();
- const veil=g.createLinearGradient(0,0,0,H*.19);veil.addColorStop(0,"#fff8e8f5");veil.addColorStop(1,"#fff8e800");if(!win&&!demo){g.fillStyle=veil;g.fillRect(0,0,W,H*.19)}
+ if(!win&&!demo){
+  if(st.veilHeight!==H){
+   st.veilHeight=H;
+   st.veil=g.createLinearGradient(0,0,0,H*.19);
+   st.veil.addColorStop(0,"#fff8e8f5");
+   st.veil.addColorStop(1,"#fff8e800");
+  }
+  g.fillStyle=st.veil;
+  g.fillRect(0,0,W,H*.19);
+ }
  const gate=art.gate,gy=Y(GATE)-H*.09,gw=Math.min(W*.65,H*.52);
  if(!demo&&!win&&gy>0&&gate.naturalWidth)g.drawImage(gate,(W-gw)/2,gy-gw*.84,gw,gw*.84);
  if(win){ascent(g,W,H,t);return}

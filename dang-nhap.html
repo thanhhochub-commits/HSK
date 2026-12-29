@@ -10,11 +10,8 @@
 (() => {
  const t = (() => { try { return localStorage.getItem('hsk-theme'); } catch { return null; } })(), night = t === 'night';
  if (night || t === 'dusk') { document.documentElement.dataset.theme = t; document.querySelector('[name=theme-color]').content = night ? '#1a2126' : '#f4dcc0'; }
- const network = navigator.connection;
- const light = network?.saveData || /2g|3g/.test(network?.effectiveType);
- const compact = light || (innerWidth <= 760 && devicePixelRatio < 2.5);
- const href = night ? (compact ? "view-dusk.webp" : "dem/hz-son-dong.webp") : (compact ? "view-dawn.webp" : "hz-son-dong.webp");
- document.head.append(Object.assign(document.createElement("link"), { id:"sunrise", rel:"preload", as:"image", href, fetchPriority:"low" }));
+ const href = night ? "dem/hz-son-dong.webp" : "hz-son-dong.webp";
+ document.head.append(Object.assign(document.createElement("link"), { id:"sunrise", rel:"preload", as:"image", href, fetchPriority:"high" }));
 })();
 </script>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -303,21 +300,21 @@ document.querySelectorAll(".bo").forEach(b => b.innerHTML = shore(56, .4) + shor
 
 /* Swap only decoded pictures. A late response cannot replace a newer scene. */
 const valley = $(".valley"), wings = $(".wings");
-const slowLink = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType);
 const scenes = {
  in: $("#sunrise").href,
- up: ["view-maples-sm.webp", "view-maples.webp"],
- lost: ["view-glacier-sm.webp", "view-glacier.webp"],
- fresh: ["view-cape-sm.webp", "view-cape.webp"]
+ up: "view-maples.webp",
+ lost: "view-glacier.webp",
+ fresh: "view-cape.webp"
 };
 let current, revision = 0;
 async function landscape(name) {
- const id = ++revision, source = scenes[name];
- const src = typeof source === "string" ? source : source[phone.matches || slowLink ? 0 : 1];
+ const id = ++revision, src = scenes[name];
+ if (current?.getAttribute("src") === src) return;
  const pic = new Image();
  pic.className = name === "in" ? "ridge sun" : "ridge";
  pic.alt = "";
  pic.decoding = "async";
+ pic.fetchPriority = "high";
  pic.src = src;
  try { await pic.decode(); } catch { return; }
  if (id !== revision) return;

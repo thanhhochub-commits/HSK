@@ -290,7 +290,7 @@ const grow=t=>{t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight+
 
 /* ---------- motion ---------- */
 /* Only position, size by scale, and opacity move, so that the graphics chip does the work; springs are worked out once into linear(). */
-const calm=matchMedia("(prefers-reduced-motion: reduce)"),weak=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4,OUT="cubic-bezier(.22,.8,.25,1)",GLIDE="cubic-bezier(.32,.72,0,1)",LIN=window.CSS?.supports("transition-timing-function","linear(0,1)");
+const calm=matchMedia("(prefers-reduced-motion: reduce)"),OUT="cubic-bezier(.22,.8,.25,1)",GLIDE="cubic-bezier(.32,.72,0,1)",LIN=window.CSS?.supports("transition-timing-function","linear(0,1)");
 /* A spring from 0 to 1 that starts with speed v (per second). */
 function spring(v=0,k=260,z=.78){
  const w=Math.sqrt(k),d=w*Math.sqrt(1-z*z),T=Math.min(.9,5/(z*w));if(!LIN)return {duration:380,easing:"cubic-bezier(.2,.9,.3,1.1)"};
@@ -344,7 +344,7 @@ function fly(open){
  if(Z.fly){Z.fly.reverse();win.inert=!open;ball.getAnimations().forEach(a=>a.id==="fade"&&a.reverse());return;}
  const done=()=>{Z.fly=null;win.style.willChange="";win.inert=false;place();delete Z.el.dataset.quiet;};
  if(calm.matches||document.hidden){done();return;}
- win.hidden=false;const X=win.offsetLeft,Y=win.offsetTop,w=win.offsetWidth,h=win.offsetHeight,bs=ball.offsetWidth||56,bx=Ball.x+bs/2,by=Ball.y+bs/2,frames=[],N=weak||spot().gone||bx<X-20||bx>X+w+20?0:18,ROWS=12,smooth=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t,cut=t=>Math.max(0,Math.min(1,t));
+ win.hidden=false;const X=win.offsetLeft,Y=win.offsetTop,w=win.offsetWidth,h=win.offsetHeight,bs=ball.offsetWidth||56,bx=Ball.x+bs/2,by=Ball.y+bs/2,frames=[],N=spot().gone||bx<X-20||bx>X+w+20?0:18,ROWS=12,smooth=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t,cut=t=>Math.max(0,Math.min(1,t));
  if(!N){const s=.12;frames.push({transform:"none",opacity:1},{opacity:1,offset:.82},{transform:"translate("+(bx-X-w/2)+"px,"+(by-Y-h/2)+"px) scale("+s+")",opacity:0});}
  else{
   // d: distance from the far edge of the window towards the button

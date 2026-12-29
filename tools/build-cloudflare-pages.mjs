@@ -162,6 +162,7 @@ for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"]){
   if(entry.src!=="own"&&(!entry.id||!entry.head||!entry.reading))throw Error("Missing source provenance "+band+":"+n);
   count++;if(entry.vi)vi++;
  }
+ if(band.startsWith("79-")&&(count!==1400||vi!==1400))throw Error("Incomplete advanced examples "+band);
  exampleCounts[band]={count,vi};
  if(Number(band)<=4&&count!==({"1":304,"2":281,"3":507,"4":1000}[band]))throw Error("Incomplete foundation examples "+band);
 }

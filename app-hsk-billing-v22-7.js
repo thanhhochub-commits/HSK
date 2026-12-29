@@ -705,7 +705,7 @@ for(var _lev of [1,2,3,4,5,6,79]){
 function loadExampleFile(group){
  if(flashExampleFilesV717.has(group))return Promise.resolve(flashExampleFilesV717.get(group));
  if(!flashExampleLoadsV717.has(group)){
-   const task=fetch("flash-examples-v717-"+group+".json?v=hsk30-1")
+   const task=fetch("flash-examples-v717-"+group+".json?v="+(group.startsWith("79-")?"hsk79-full-1":"hsk30-1"))
     .then(r=>{if(!r.ok)throw Error("example asset");return r.json();})
     .then(d=>{
       if(!d?.entries||!d.meta)throw Error("example data");
@@ -1092,6 +1092,33 @@ function vocabPage(){
  +'<div class="duck-library-tabs">'+[["all","Tất cả"],["new","Chưa học"],["known","Đã học"]].map(([value,label])=>button(label,"duckWordStatus",'data-value="'+value+'" aria-pressed="'+(duckWordStatus===value)+'"',duckWordStatus===value?"":"secondary")).join("")+'</div>'
  +'<section class="panel duck-vocab-tools"><div class="toolbar hsk-vocab-toolbar"><div class="search-wrap">'+ic("search")+'<input class="field" id="vocabSearch" autocomplete="off" aria-label="Tra từ" placeholder="Ví dụ: 你好, ni hao, xin chào" value="'+esc(vocabSearch)+'"></div><select id="vocabLevel" class="field hsk-vocab-select" aria-label="Cấp HSK"><option value="0">Tất cả cấp HSK</option>'+[1,2,3,4,5,6,79].map(function(n){return '<option value="'+n+'" '+(vocabLevel===n?"selected":"")+'>'+hskVocabLabel(n)+'</option>';}).join("")+'</select>'+'</div><label class="hsk-vocab-count"><input type="checkbox" id="syllabusOnly" '+(syllabusOnly?'checked':'')+'> Theo đề cương HSK 3.0</label><div class="hsk-vocab-count" id="vocabCount"></div></section><div class="duck-vocab-list" id="vocabResults"></div><div id="hskVocabPages" class="hsk-vocab-pages"></div>';
 }
+// Resolve by row number so homographs such as 制服1 and 制服2 keep their own examples.
+function advancedExampleLink(w){
+ const source=w.level===79&&flashExampleSourceWord(w);
+ if(!source)return "";
+ return '<details class="advanced-example" data-example-id="'+source.id+'"><summary>Ví dụ</summary><div aria-live="polite"></div></details>';
+}
+document.addEventListener("toggle",async event=>{
+ const panel=event.target;
+ if(!panel.open||!panel.matches?.("details.advanced-example")||panel.dataset.loaded)return;
+ const source=W[Number(panel.dataset.exampleId)],slot=panel.lastElementChild;
+ if(!source||source.level!==79)return;
+ panel.dataset.loaded="pending";
+ slot.textContent="Đang tải câu mẫu…";
+ try{
+   const file=await loadExampleFile(flashExampleGroupV717(source));
+   const e=file.entries[source.n];
+   if(!panel.isConnected)return;
+   if(!e||e.w!==source.raw||!flashExampleIncludes(source,e))throw Error("example mismatch");
+   slot.innerHTML='<div lang="zh-CN">'+esc(e.cn)+'</div><small>'+esc(e.py)+'</small><div>'+esc(e.vi)+'</div>'
+     +(e.viStatus==="draft"||e.viStatus==="machine"?"<small>Bản dịch để tham khảo</small>":"")
+     +button(ic("audio")+" Nghe câu","duckGrammarSpeak",'data-sentence="'+esc(e.cn)+'"',"secondary sm");
+   panel.dataset.loaded="yes";
+ }catch{
+   delete panel.dataset.loaded;
+   slot.textContent="Không tải được câu mẫu. Đóng rồi mở lại để thử lại.";
+ }
+},true);
 function renderVocabResults(){
  var box=document.getElementById("vocabResults"),count=document.getElementById("vocabCount"),pager=document.getElementById("hskVocabPages");
  if(!box||!count||!pager)return;
@@ -1106,7 +1133,7 @@ function renderVocabResults(){
  count.textContent=matches.length.toLocaleString("vi-VN")+" kết quả · Trang "+(vocabPageIndex+1)+" / "+pages;
  box.innerHTML=matches.slice(offset,offset+batchSize).map(function(w){
    var known=duckKnownWord(w);
-   return '<article class="panel word-card hsk-vocab-card duck-vocab-row"><div class="duck-vocab-hanzi"><span class="word-char" lang="zh-CN">'+esc(w.h)+'</span><span class="word-pinyin">'+esc(w.p)+'</span></div><div class="duck-vocab-meaning"><strong class="word-mean">'+esc(syllabusOnly&&w.sense||w.v)+'</strong><small>'+(w.kind?esc(w.kind)+' · ':'')+hskVocabLabel(w.level)+(syllabusOnly?" · HSK 3.0":w.bookId?' · '+esc(duckBook(w.bookId)?.title||"Bài học"):' · #'+w.n)+'</small></div><button class="icon-btn" aria-label="Nghe từ '+esc(w.h)+'" data-action="speak" data-id="'+w.id+'">'+ic("audio")+'</button>'+button(known?ic("check")+" Đã học":"Đánh dấu đã học","learn",'data-id="'+w.id+'"',known?"sm secondary":"sm")+'</article>';
+   return '<article class="panel word-card hsk-vocab-card duck-vocab-row"><div class="duck-vocab-hanzi"><span class="word-char" lang="zh-CN">'+esc(w.h)+'</span><span class="word-pinyin">'+esc(w.p)+'</span></div><div class="duck-vocab-meaning"><strong class="word-mean">'+esc(syllabusOnly&&w.sense||w.v)+'</strong><small>'+(w.kind?esc(w.kind)+' · ':'')+hskVocabLabel(w.level)+(syllabusOnly?" · HSK 3.0":w.bookId?' · '+esc(duckBook(w.bookId)?.title||"Bài học"):' · #'+w.n)+'</small>'+advancedExampleLink(w)+'</div><button class="icon-btn" aria-label="Nghe từ '+esc(w.h)+'" data-action="speak" data-id="'+w.id+'">'+ic("audio")+'</button>'+button(known?ic("check")+" Đã học":"Đánh dấu đã học","learn",'data-id="'+w.id+'"',known?"sm secondary":"sm")+'</article>';
  }).join("");
  if(!matches.length)box.innerHTML='<div class="empty">Không tìm thấy từ phù hợp. Hãy thử chữ Hán hoặc cách viết Pinyin không dấu.</div>';
  pager.innerHTML=pages>1?'<button class="btn sm secondary" data-action="vocabPaginate" data-page="'+(vocabPageIndex-1)+'" '+(vocabPageIndex===0?"disabled":"")+'>← Trước</button>'

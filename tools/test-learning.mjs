@@ -20,6 +20,7 @@ assert.equal(rows.length,11000);
 assert.equal(createHash("sha256").update(rows.join("\n")).digest("hex"),"3a1c158783bc9c87345b9626468d53609e574454208a9b6641f558337fdd0320");
 const levels=[1,2,3,4,5,6,79];
 assert.deepEqual(levels.map(l=>syllabus.filter(x=>x.level===l).length),[300,200,500,1000,1600,1800,5600]);
+const coverage=new Set(), advancedExamples=new Set();
 let sentences=0,questions=0,words=0;
 for(const l of levels){
  run("hsk-giao-an-"+l+"-bai-v1.js");
@@ -27,14 +28,28 @@ for(const l of levels){
   const {entries}=JSON.parse(read("flash-examples-v717-"+band+".json"));
   for(const [n,e] of Object.entries(entries)){
    const k=l+":"+n,w=indexed.get(k);
-   assert.equal(e.w,w?.h,k);
+   assert.ok(w&&!coverage.has(k),k);
+   coverage.add(k);
+   assert.equal(e.w,w.h,k);
+   if(l===79){
+    assert.equal(band,"79-"+Math.ceil(Number(n)/1400),k);
+    if(e.src==="own"&&e.reading){
+     assert.equal(py(e.reading),py(w.p),k);
+     assert.ok(py(e.py).includes(py(w.p)),k);
+     assert.ok(!advancedExamples.has(e.cn),k);
+     advancedExamples.add(e.cn);
+    }
+   }
    assert.ok(e.cn&&e.py&&e.vi&&w.h.replace(/\d+$/,"").split("…").every(s=>e.cn.includes(s)),k);
    if(e.reading)assert.equal(py(e.reading),py(w.p),k);
    sentences++;
   }
  }
 }
-assert.equal(sentences,10309);
+for(const k of indexed.keys())assert.ok(coverage.has(k),"Missing example "+k);
+assert.equal(sentences,indexed.size);
+assert.equal([...coverage].filter(k=>k.startsWith("79:")).length,5600);
+assert.ok(advancedExamples.size>=1066);
 assert.equal(Object.keys(parts).length,170);
 for(const [id,d] of Object.entries(parts)){
  const groups=window.HSK_GIAO_AN_DATA[id].w;

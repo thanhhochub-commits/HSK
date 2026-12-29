@@ -421,7 +421,7 @@ window.HSK_VOCAB_CORRECTIONS.push(...[
 {"level":79,"n":3694,"h":"世故","p":"shìgù","v":"Sự đời, việc đời, kinh nghiệm xử thế","kind":"Danh từ","flags":[],"corrected":true,"source":"editorial-correction-v1"},
 {"level":79,"n":3731,"h":"首付","p":"shǒufù","v":"Khoản trả trước, tiền trả đợt đầu","kind":"Danh từ","flags":[],"corrected":true,"source":"editorial-correction-v1"},
 {"level":79,"n":3747,"h":"守株待兔","p":"shǒuzhū-dàitù","v":"Ôm cây đợi thỏ, thụ động chờ may mắn","kind":"","flags":[],"corrected":true,"source":"editorial-correction-v1"},
-{"level":79,"n":3781,"h":"数一数二","p":"shǔyī-shǔ’èr","v":"Nhất nhì, thuộc hàng hàng đầu","kind":"","flags":[],"corrected":true,"source":"editorial-correction-v1"},
+{"level":79,"n":3781,"h":"数一数二","p":"shǔyī-shǔ’èr","v":"Nhất nhì, thuộc hàng đầu","kind":"","flags":[],"corrected":true,"source":"editorial-correction-v1"},
 {"level":79,"n":3813,"h":"水滴石穿","p":"shuǐdī-shíchuān","v":"Nước chảy đá mòn","kind":"","flags":[],"corrected":true,"source":"editorial-correction-v1"},
 {"level":79,"n":4017,"h":"天平","p":"tiānpíng","v":"Cân đĩa, cân thăng bằng","kind":"Danh từ","flags":[],"corrected":true,"source":"editorial-correction-v1"},
 {"level":79,"n":4314,"h":"无家可归","p":"wújiā-kěguī","v":"Không nhà để về, vô gia cư","kind":"","flags":[],"corrected":true,"source":"editorial-correction-v1"},

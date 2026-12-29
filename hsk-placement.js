@@ -210,21 +210,13 @@ acts.plExit=()=>{working=false;review=null;redraw();};
 acts.plUse=()=>{const n=Math.min(review.band,7);review=null;HP.planFor(n);};
 function listen(el,slow){
   const q=questions[+el.dataset.i];
-  const speech=window.speechSynthesis;
-  const voice=speech?.getVoices().find(v=>/^zh[-_](CN|Hans)/i.test(v.lang));
+
   const message=$("#plAudio");
   function unavailable(){
     if(message?.isConnected)message.innerHTML='Thiếu giọng Trung phổ thông. '+button("Xem lời nghe (không tính điểm)","plTranscript",+el.dataset.i);
     else if(review)HP.A.say(q.audio);
   }
-  if(!voice){unavailable();return;}
-  speech.cancel();
-  const utterance=new SpeechSynthesisUtterance(q.audio);
-  utterance.voice=voice;
-  utterance.lang=voice.lang;
-  utterance.rate=slow ? 0.72 : 0.94;
-  utterance.onerror=e=>{if(!["interrupted","canceled"].includes(e.error))unavailable();};
-  speech.speak(utterance);
+  window.HSKSpeech.play(q.audio,{rate:slow ? 0.72 : 1,error:unavailable});
 }
 acts.plTranscript=el=>{
   const t=draft();
@@ -240,7 +232,7 @@ function stop(){
   recorder=null;
   if(playback)URL.revokeObjectURL(playback);
   playback=null;
-  window.speechSynthesis?.cancel();
+  window.HSKSpeech.stop();
   clearInterval(timer);
 }
 function key(t,i){return "placement:"+(window.HSKPayment?.user?.id || "guest")+":"+t.id+":"+i;}

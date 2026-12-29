@@ -21,7 +21,7 @@ const HP=window.HSKPlus={
  mounted(n){if(lastPage&&lastPage!==n)HP.left?.(lastPage);lastPage=n;mounts[n]?.();},
  load(src){const got=HP.load[src];return got||(HP.load[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete HP.load[src];s.remove();no(Error("load"));};document.head.appendChild(s);}));},
  /* Speaks only when a Chinese voice exists; used by games, where an alert would interrupt play. */
- quiet(t){try{const v=speechSynthesis.getVoices().find(x=>/^zh[-_](CN|Hans)/i.test(x.lang));if(!v)return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.9;speechSynthesis.speak(u);return true;}catch(_){return false;}},
+ quiet(t){return window.HSKSpeech.play(t);},
  pool(level){const l=A.vlevel(Number(level));HP.pool.c||(HP.pool.c={});return HP.pool.c[l]||(HP.pool.c[l]=A.words().filter(w=>w.level===l&&!w.flagged&&/^[\u3400-\u9fff]{1,4}$/.test(w.h)&&/^[\p{L}' ]+$/u.test(w.p)&&gloss(w.v).length<=42&&!noisy(w.level+w.h,gloss(w.v))));},
  ask(w,type,pool){
   const f={hv:x=>gloss(x.v),vh:x=>x.h,hp:x=>x.p}[type],opts=[f(w)];

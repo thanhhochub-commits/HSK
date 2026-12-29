@@ -101,21 +101,27 @@
  }
  const groupTitle=(l,i)=>{const d=get(l);return d&&d.w.length>1?"Từ mới bài khóa "+(i+1)+(d.t[i]?" · "+window.HSKHanNgu.two(d.t[i][0]).zh+" · "+d.t[i][0]:""):"";};
  let playing=0;
- function stop(){playing++;if("speechSynthesis" in window)speechSynthesis.cancel();document.querySelectorAll(".is-reading").forEach(x=>x.classList.remove("is-reading"));document.querySelectorAll("[data-ga-play]").forEach(b=>{b.setAttribute("aria-pressed","false");b.querySelector("span").textContent="Nghe cả bài";});}
+ function stop(){reset();window.HSKSpeech.stop();}
+ function reset(){playing++;document.querySelectorAll(".is-reading").forEach(x=>x.classList.remove("is-reading"));document.querySelectorAll("[data-ga-play]").forEach(b=>{b.setAttribute("aria-pressed","false");b.querySelector("span").textContent="Nghe cả bài";});}
  function play(btn){
   const on=btn.getAttribute("aria-pressed")==="true";stop();if(on)return;
-  if(!A.duckSpeechSupported()||!A.duckMandarinVoice(speechSynthesis.getVoices())){A.say("");return;}
+
   const run=playing,box=btn.closest(".ga-text"),rows=[...box.querySelectorAll("[data-ga-line]")];
   btn.setAttribute("aria-pressed","true");btn.querySelector("span").textContent="Dừng nghe";
   const next=i=>{if(run!==playing)return;box.querySelectorAll(".is-reading").forEach(x=>x.classList.remove("is-reading"));if(!rows[i]||!rows[i].isConnected){stop();return;}
-   rows[i].classList.add("is-reading");const cn=(rows[i].querySelector("b")||rows[i]).textContent,u=A.duckChineseUtterance(cn);if(!u){stop();return;}u.onend=()=>next(i+1);u.onerror=()=>{if(run===playing)stop();};speechSynthesis.speak(u);};
+   rows[i].classList.add("is-reading");const cn=(rows[i].querySelector("b")||rows[i]).textContent;
+   window.HSKSpeech.play(cn,{
+    end:()=>setTimeout(()=>next(i+1),/[。！？]$/.test(cn)?160:90),
+    cancel:()=>{if(run===playing)reset();},
+    error:()=>{if(run===playing){stop();alert("Không phát được. Hãy kiểm tra giọng tiếng Trung trên thiết bị.");}}
+   });};
   next(0);
  }
  document.addEventListener("click",e=>{
   const t=e.target.closest?.("[data-ga-toggle]"),b=e.target.closest?.("[data-ga-play]");
   if(t){const k=t.dataset.gaToggle,p=prefs();p[k]=!p[k];A.save();t.setAttribute("aria-pressed",String(p[k]));document.querySelector(".ga-texts")?.classList.toggle("is-"+k,p[k]);}
   else if(b)play(b);
-  else if(e.target.closest?.("[data-action]"))stop();
+  else if(e.target.closest?.("[data-action]")&&document.querySelector('[data-ga-play][aria-pressed="true"]'))stop();
  },true);
  window.HSK_GIAO_AN={init(api){A=api;},ready,need,fill,levels:Object.keys(FILES),get,apply,plan,textsHtml,pinyinHtml,warmHtml,groupTitle};
 })();

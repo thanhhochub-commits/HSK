@@ -1064,7 +1064,7 @@ C 换一个方法，工作[效率/个性/习俗]会更高。 = Đổi cách khá
 O 我们 / 应该 / 想个 / 办法 / 来解决 = Chúng ta nên nghĩ cách giải quyết. | Động từ + 来 + động từ (mục đích).
 O 作业 / 总算 / 做 / 完 / 了 = Bài tập cuối cùng cũng làm xong. | 总算 + V + 了.
 # 5-27
-w 象棋 期间 教练 心态 将军~jiāng~jūn~chiếu_tướng~động_từ 局 不假思索 把握 运气 过于 必然 | 睁 服气 犯 屡 教训 吸取 否认 责备 灰心 损失 后果 观察 事先 未必 | 因素 次要 在于 发挥 珍惜 失去 舍不得 答应 原则
+w 象棋 期间 教练 心态 将军~jiāngjūn~chiếu_tướng~động_từ 局 不假思索 把握 运气 过于 必然 | 睁 服气 犯 屡 教训 吸取 否认 责备 灰心 损失 后果 观察 事先 未必 | 因素 次要 在于 发挥 珍惜 失去 舍不得 答应 原则
 ? Khi thua một trận đấu, bạn thường nghĩ "xui quá" hay "mình sai ở đâu"?
 @ Ván cờ với ông
 - 上中学期间，我迷上了象棋，学校里没有人能下得过我。 = Thời trung học, tôi mê cờ tướng, trong trường không ai chơi lại được tôi.

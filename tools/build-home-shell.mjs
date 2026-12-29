@@ -14,9 +14,10 @@ const server=http.createServer(async(q,r)=>{
  try{const b=await fs.readFile(name);r.writeHead(200,{"Content-Type":type[path.extname(name)]||"application/octet-stream"});r.end(b);}catch{r.writeHead(404);r.end();}
 }).listen(0,"127.0.0.1");
 await new Promise(ok=>server.once("listening",ok));
-const browser=await chromium.launch(),shots=[];
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined}),shots=[];
 for(const [width,height] of [[1536,730],[390,844]]){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
+ await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:")?r.continue():r.abort());
  await page.goto("http://127.0.0.1:"+server.address().port+"/");
  await page.waitForSelector("#app .duck-home .footer");await page.waitForTimeout(500);
  shots.push(await page.evaluate(()=>{

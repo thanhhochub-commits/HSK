@@ -16,11 +16,22 @@
    }
    l.capstoneSourceV8=true;
   }
-  const dict=catalog.filter(w=>!w.flagged&&cn.test(w.h)&&w.p&&w.v);
+  const dict=new Map();
+  for(const w of catalog)if(!w.flagged&&w.level<=6&&cn.test(w.h)&&w.p&&w.v){
+   if(!dict.has(w.h))dict.set(w.h,[]);
+   dict.get(w.h).push(w);
+  }
   for(const l of lessons){
    if(l.sourceStatus!=="supplement"||l.level===79)continue;
    const used=new Set(l.words.map(w=>w.h)),added=[];
-   const candidates=dict.filter(w=>w.level<=l.level&&!used.has(w.h)&&l.dialogue.some(d=>d[0].includes(w.h))).sort((a,b)=>b.h.length-a.h.length||b.level-a.level||a.id-b.id);
+   const found=new Set();
+   for(const [line] of l.dialogue)for(let i=0;i<line.length-1;i++){
+    for(let len=2;len<=6&&i+len<=line.length;len++){
+     const hit=dict.get(line.slice(i,i+len));
+     if(hit)for(const w of hit)if(w.level<=l.level&&!used.has(w.h))found.add(w);
+    }
+   }
+   const candidates=[...found].sort((a,b)=>b.h.length-a.h.length||b.level-a.level||a.id-b.id);
    for(const w of candidates){
     if(used.has(w.h)||[...used].some(h=>h.includes(w.h)||w.h.includes(h)))continue;
     const ex=l.dialogue.find(x=>x[0].includes(w.h));

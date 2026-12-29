@@ -193,10 +193,14 @@ LACK = []  # words with no meaning anywhere: add them to nghia.txt
 
 def word(spec, level, warn, where):
     f = spec.replace("_", " ").split("~")  # 词~pinyin~nghĩa~loại overrides everything; _ stands for a space
+    if len(f) > 4:
+        raise SystemExit(f"{where}: thừa cột trong mục từ {spec}")
     h, p, v, k = (f + ["", "", ""])[:4]
     if h in MINE:
         v, k, p = v or MINE[h][0], k or MINE[h][1], p or MINE[h][2]
     h = plain(h)
+    # Dictionary readings. Neutral tones in connected speech may differ.
+    p = p or {"学生":"xuéshēng", "回来":"huílái", "味道":"wèidào", "态度":"tàidù", "月饼":"yuèbing"}.get(h)
     old, cat = OLD.get(h), sorted(CAT.get(h, []), key=lambda x: abs(x[3] - level))
     src = old or (cat[0][:3] if cat else ("", "", ""))
     if not v and not old and level <= 4:

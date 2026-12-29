@@ -13,11 +13,13 @@ export async function onRequestGet({request,env,waitUntil}){
  if(env.HSK_AI_FREE_ONLY!=="1"||!env.AI?.run||!env.DB)return no(503,"off");
  const now=Date.now(),n=await env.DB.prepare("SELECT (SELECT count(*) FROM voice WHERE t>?) today,(SELECT max(rowid) FROM voice) rows").bind(now-864e5).first().catch(()=>null);
  if(!n||n.today>=DAY)return no(429,"quota");
- try{
-  const a=await env.AI.run(MODEL,{prompt:t,lang:"zh"}),s=typeof a?.audio==="string"?atob(a.audio):null;
+ let why="";
+ for(const lang of ["zh","ZH","cn"])try{
+  const a=await env.AI.run(MODEL,{prompt:t,lang}),s=typeof a?.audio==="string"?atob(a.audio):null;
   const b=s?Uint8Array.from(s,c=>c.charCodeAt(0)):new Uint8Array(await new Response(a).arrayBuffer());
-  if(b.length<800)return no(503,"empty");
+  if(b.length<800){why+=" "+lang+":empty"+b.length;continue;}
   if(n.rows<KEEP&&b.length<4e5)waitUntil(env.DB.prepare("INSERT OR IGNORE INTO voice(k,d,t) VALUES(?,?,?)").bind(t,b.buffer,now).run().catch(()=>{}));
   return give(b);
- }catch(e){return no(/3036|daily free/i.test(String(e?.code)+e?.message)?429:503,"busy");}
+ }catch(e){why+=" "+lang+":"+String(e?.message).slice(0,160);}
+ return no(503,why);
 }

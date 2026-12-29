@@ -1336,3 +1336,14 @@ html[data-theme=night]{
 #app main .ca-art{z-index:-1}
 #app main .hp-f5 .hp-f-copy :is(h2,p){color:#192e2c!important;text-shadow:0 1px 4px #fff9e9}
 @media(max-width:650px){#app main .hp-f5 .hp-f-copy{max-width:78%;padding:16px 15% 16px 16px}}
+
+#app main .notebook-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px;scroll-margin-top:100px}
+#app main .notebook-heading h2{margin:0}
+#app main .notebook-intro .duck-pack-actions{display:flex;flex-wrap:wrap;gap:10px}
+#app main[data-view=vocab] .hsk-vocab-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,24%);gap:12px}
+#app main .duck-vocab-list .duck-vocab-row{content-visibility:auto;contain-intrinsic-size:auto 98px}
+@media(max-width:650px){
+ #app main[data-view=vocab] .hsk-vocab-toolbar{grid-template-columns:minmax(0,1fr)}
+ #app main[data-view=vocab] .duck-library-tabs{display:flex;gap:5px;flex-wrap:wrap}
+ #app main[data-view=vocab] .duck-library-tabs .btn{flex:1;padding-inline:5px;white-space:nowrap}
+}

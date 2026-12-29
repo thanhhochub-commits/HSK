@@ -8,8 +8,15 @@
  if(still.matches)return;
  // Loops rest while their picture is outside the window.
  var eye=new IntersectionObserver(function(list){list.forEach(function(e){e.target.classList.toggle("is-off",!e.isIntersecting);});});
- function watch(){document.querySelectorAll(":is(.hp-versus,.hp-pull,.hp-kites,.kc-stage):not([data-eye])").forEach(function(el){el.dataset.eye="";eye.observe(el);});}
- new MutationObserver(watch).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
+ const selector=":is(.hp-versus,.hp-pull,.hp-kites,.kc-stage):not([data-eye])";
+ function observeScene(el){el.dataset.eye="";eye.observe(el)}
+ function watch(node){
+  if(node.nodeType!==1)return;
+  if(node.matches(selector))observeScene(node);
+  if(node.childElementCount)node.querySelectorAll(selector).forEach(observeScene);
+ }
+ watch(document.body);
+ new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(watch))).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
  if(!fine.matches)return;
  var frame=0,event=null;
  document.addEventListener("pointermove",function(e){

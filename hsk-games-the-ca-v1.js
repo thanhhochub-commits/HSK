@@ -68,7 +68,7 @@ HP.koiArt=()=>'<div class="ca-art" aria-hidden="true"><canvas class="ca-river" d
 const river='<canvas class="ca-river" aria-hidden="true"></canvas>';
 function koiPage(){
  if(!Q||Q.vs)return HP.duel.lobby("ca","vs",HP.tran.art("ca"),err?"Chưa tải được câu. Kiểm tra mạng rồi bấm lại.":HP.tran.err(),btn("Chơi một mình","caStart","","secondary"),HP.vs.ca.rules);
- if(Q.over)return HP.dragonArt()+done("ca",Q,("Cá chép vượt được "+Q.p+"/"+GATE+" tầng thác. ")+"Đúng "+Q.right+" câu.","caStart",Q.lost,"Câu cần xem lại");
+ if(Q.over)return (Q.p>=GATE?HP.dragonArt():"")+done("ca",Q,("Cá chép vượt được "+Q.p+"/"+GATE+" tầng thác. ")+"Đúng "+Q.right+" câu.","caStart",Q.lost,"Câu cần xem lại");
  return '<section class="fd-game ca-game hp-live"><div class="ca-scene">'+river+'<div class="hp-hud"><b id="caNo"></b><span id="caPts"></span><span id="caH" class="hp-hearts"></span>'+btn("Dừng","caStop","","secondary sm")+'</div></div><div class="fd-tray ca-tray" id="caBox"></div></section>';
 }
 async function koiNew(vs){
@@ -103,7 +103,11 @@ HP.vs.ca={goal:GATE,name:"Cá Chép Vượt Vũ Môn",rules:["Đọc nghĩa ti�
 
 /* ---------- the river ---------- */
 const pic=n=>{const i=new Image();i.src=n;return i;};let art=null;
-const TAU=Math.PI*2,mixN=(a,b,k)=>a+(b-a)*k,noise=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);};
+const TAU=Math.PI*2,mixN=(a,b,k)=>a+(b-a)*k,noiseTable=Float64Array.from({length:512},(_,i)=>{
+ const x=Math.sin(i*127.1)*43758.5453;
+ return x-Math.floor(x);
+});
+const noise=i=>noiseTable[i];
 // a koi seen from above at a slant, swimming to the right; every part hangs on one bending spine
 function koi(g,x,y,L,t,o){
  const N=22,wave=o.leap?.7:1,W=[],P=[],w=s=>L*.118*Math.pow(Math.sin(Math.PI*Math.pow(.05+.93*s,.62)),.72)*(s>.72?1-.35*(s-.72)/.28:1);
@@ -141,11 +145,16 @@ function ascent(g,W,H,t){
  const flash=Math.max(0,1-Math.abs(a-.58)*4);
  g.save();g.translate(cx,cy);g.scale(r,r);
  if(a>.46){
- g.save();g.globalAlpha=Math.min(1,(a-.46)*4);const growth=.27+.73*Math.max(0,(a-.55)/.45);
+ g.save();g.globalAlpha=Math.min(1,(a-.46)*4);const phase=Math.max(0,(a-.55)/.45);
+ const growth=.27+.73*phase*phase*(3-2*phase);
  g.scale(growth,growth);
  g.rotate(-Math.PI/2);
  g.translate(-150,0);
- const point=i=>[208-i*4.4,Math.min(1,i/22)*48*Math.sin(i*.095-t*5)];
+ const spine=Array.from({length:107},(_,n)=>{
+  const i=n-1;
+  return [208-i*4.4,Math.min(1,Math.max(0,i/22))*48*Math.sin(i*.095-t*5)];
+ });
+ const point=i=>spine[i+1];
  function line(c,w,...points){g.strokeStyle=c;g.lineWidth=w;g.beginPath();points.forEach(p=>g.lineTo(...p));g.stroke()}
  g.lineCap="round";g.lineJoin="round";
  for(let i=105;i>=0;i--){
@@ -170,6 +179,20 @@ function ascent(g,W,H,t){
  line("#922b16",5,[-10,-24],[18,-16]);
  for(const s of [-1,1]){g.strokeStyle="#ffda73";g.lineWidth=2;g.beginPath();g.moveTo(43,0);g.bezierCurveTo(100,s*25,-18,s*(90+Math.sin(t*3)*12),-80,s*56);g.stroke()}
  g.restore();
+ }
+ // Rings spread from the last splash as the fish breaks the surface.
+ const burst=Math.min(1,Math.max(0,(t-.46)/.82));
+ if(burst>0&&burst<1){
+  g.save();
+  g.translate(0,(H*.67-cy)/r);
+  g.strokeStyle="#fff1b5";
+  for(let j=0;j<3;j++){
+   const u=Math.max(0,burst-j*.13);
+   g.globalAlpha=(1-burst)*.9;
+   g.lineWidth=3*(1-u);
+   g.beginPath();g.ellipse(0,0,180*u,48*u,0,0,TAU);g.stroke();
+  }
+  g.restore();
  }
  const glow=g.createRadialGradient(0,0,1,0,0,200);glow.addColorStop(0,"#fffde6");glow.addColorStop(1,"#ffc43100");g.globalAlpha=flash;g.fillStyle=glow;g.fillRect(-200,-200,400,400);
  g.fillStyle="#ffdf89";for(let i=0;i<58;i++){const k=(t*.46+noise(i))%1;g.globalAlpha=1-k;g.beginPath();g.arc(Math.cos(i*4)*310*k,Math.sin(i*4)*160*k,1+noise(i)*3,0,TAU);g.fill()}
@@ -206,7 +229,11 @@ function flow(cv,now){
  const st=cv.st||(cv.st={t:0,last:now,cam:0,drops:[],fish:[0,1].map(i=>({x:0,to:0,from:0,k:1,ph:i*2.4}))});
  const dpr=Math.min(demoRatio(cv),devicePixelRatio||1);
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
- const dt=Math.min(.055,(now-st.last)/1000),t=st.t+=cv.dataset.dragonFinale?(now-st.last)/1000:dt,g=cv.getContext("2d"),demo=cv.dataset.demo,win=cv.dataset.dragonFinale,vs=!demo&&!win&&!!cv.closest("#hpDuel"),n=demo||vs?2:1;
+ const dt=Math.min(.055,(now-st.last)/1000);
+ const t=st.t+=dt;
+ const g=cv.getContext("2d"),demo=cv.dataset.demo,win=cv.dataset.dragonFinale;
+ const vs=st.duel??=(!demo&&!win&&!!cv.closest("#hpDuel"));
+ const n=demo||vs?2:1;
  st.last=now;g.setTransform(dpr,0,0,dpr,0,0);
  const D=H*.79,L=Math.min(W*.31,H*.29,188),p=demo?[0,0]:vs?HP.tran.steps():[Q?.p||0,0];
  for(let i=0;i<n;i++){
@@ -228,7 +255,7 @@ function flow(cv,now){
   if(bank)g.drawImage(bank,(W-bw)/2,y-D*.53,bw,D*1.14);
   shelves.push(y);
  }
- for(const y of shelves)rapids(g,W,D,y,t,bw);
+ for(const y of shelves){if(y>-D*.24&&y<H+D*.06)rapids(g,W,D,y,t,bw)}
  g.save();g.strokeStyle="#defcf4";g.lineCap="round";
  for(let j=0;j<Math.min(155,W*.22);j++){
   const a=(noise(j)+t*(.13+noise(j+1)*.15)+st.cam*D/H)%1,x=W*(.17+.66*noise(j+21))+4*Math.sin(t*3+j),y=a*H;
@@ -276,16 +303,40 @@ function flow(cv,now){
  g.fillStyle="#fdfaf0";st.drops=st.drops.filter(d=>{d.a-=dt*1.25;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=620*dt;if(d.a<=0)return false;if(d.ring){g.globalAlpha=d.a*.7;g.strokeStyle="#fdfaf0";g.lineWidth=2.4;d.y-=d.vy*dt;d.vy=0;g.beginPath();g.ellipse(d.x,d.y,d.r*(1.7-d.a),d.r*.3*(1.7-d.a),0,0,TAU);g.stroke();}else{g.globalAlpha=Math.min(1,d.a*1.4);g.beginPath();g.ellipse(d.x,d.y,d.r,d.r*1.5,0,0,TAU);g.fill();}return true;});g.globalAlpha=1;
 }
 function splash(st,x,y,L){for(const r of [.3,.48])st.drops.push({ring:1,x,y,r:L*r,vx:0,vy:0,a:1});for(let i=0;i<20;i++)st.drops.push({x:x+(Math.random()-.5)*L*.3,y,r:1.2+Math.random()*L*.013,vx:(Math.random()-.5)*L*1.5,vy:-L*(.8+Math.random()*1.5),a:.6+Math.random()*.5});}
-const still=matchMedia("(prefers-reduced-motion:reduce)");let looping=false;
+const still=matchMedia("(prefers-reduced-motion:reduce)");
+const rivers=new Set();
+let frame=0;
 function loop(now){
- const all=document.querySelectorAll(".ca-river");if(!all.length){looping=false;return;}
- art=art||{gate:pic("hz-cong.webp"),edge:pic("hz-vu-mon.webp")};
- for(const cv of all){const b=cv.getBoundingClientRect();if(b.bottom>-60&&b.top<innerHeight+60&&!(still.matches&&(cv.dataset.demo||cv.dataset.victory)&&cv.st&&cv.st.t>.4&&art.gate.complete&&art.edge.complete&&cv.bank))flow(cv,now);}
- requestAnimationFrame(loop);
+ frame=0;
+ for(const cv of rivers){
+  if(!cv.isConnected){rivers.delete(cv);continue}
+  if(still.matches&&cv.dataset.demo&&cv.st?.t>.4&&cv.bank&&art.gate.complete)continue;
+  flow(cv,now);
+ }
+ if(rivers.size)frame=requestAnimationFrame(loop);
 }
-// the canvas comes and goes with the page, so look for it after every render
-const wake=()=>{if(!looping&&document.querySelector(".ca-river")){looping=true;requestAnimationFrame(loop);}};
-new MutationObserver(wake).observe(document.body,{childList:true,subtree:true});wake();
+const visibility=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(isIntersecting&&target.isConnected){
+   art??={gate:pic("hz-cong.webp"),edge:pic("hz-vu-mon.webp")};
+   if(target.st)target.st.last=performance.now();
+   rivers.add(target);
+  }else{
+   rivers.delete(target);
+   if(!target.isConnected)visibility.unobserve(target);
+  }
+ }
+ if(!frame&&rivers.size)frame=requestAnimationFrame(loop);
+},{rootMargin:"60px"});
+function watchRiver(node){
+ if(node.nodeType!==1)return;
+ if(node.matches(".ca-river"))visibility.observe(node);
+ else if(node.childElementCount)node.querySelectorAll(".ca-river").forEach(cv=>visibility.observe(cv));
+}
+new MutationObserver(records=>{
+ for(const record of records)record.addedNodes.forEach(watchRiver);
+}).observe(document.body,{childList:true,subtree:true});
+watchRiver(document.body);
 
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||!/^[1-4]$/.test(e.key))return;const el=$('#caBox [data-i="'+(e.key-1)+'"]');if(el&&!el.disabled)acts.caPick(el);});
 })();

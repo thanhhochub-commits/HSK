@@ -102,7 +102,7 @@ const lampNew=(mode,vs)=>{
 acts.dnStart=el=>lampNew(+el.dataset.m);
 acts.dnStop=()=>lampEnd();acts.dnHome=()=>{E=null;HP.paint();};
 acts.dnSay=()=>lampSay();acts.dnPy=()=>{if(E){E.py=!E.py;$('[data-hp="dnPy"]').textContent=E.py?"Ẩn pinyin":"Hiện pinyin";lampWord();}};
-function lampSay(){if(!E?.w)return;E.mute=!HP.quiet(E.w.h,E.w.p);lampWord();}
+function lampSay(){if(!E?.w)return;E.mute=!HP.quiet(E.w.h);lampWord();}
 // without a Chinese voice on the device the pinyin takes the place of the sound
 function lampWord(){const e=$("#dnWord");if(e)e.textContent=E.w&&(E.py||E.mute)?E.w.p:"Nghe lại";}
 function lampHud(){if(E.vs){HP.tran.score(E.score,E.right);strings();return;}$("#dnPts").textContent=E.score+" điểm";$("#dnRun").textContent=E.run>=3?"Chuỗi "+E.run:"";$("#dnH").innerHTML=E.mode?hearts(E.hearts,3):"Không tính tim";}

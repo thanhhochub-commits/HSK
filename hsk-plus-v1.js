@@ -21,7 +21,7 @@ const HP=window.HSKPlus={
  mounted(n){if(lastPage&&lastPage!==n)HP.left?.(lastPage);lastPage=n;mounts[n]?.();},
  load(src){const got=HP.load[src];return got||(HP.load[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete HP.load[src];s.remove();no(Error("load"));};document.head.appendChild(s);}));},
  /* Speaks only when a Chinese voice exists; used by games, where an alert would interrupt play. */
- quiet(t,py){return window.HSKSpeech.play(t,{py});},
+ quiet(t){return window.HSKSpeech.play(t);},
  pool(level){const l=A.vlevel(Number(level));HP.pool.c||(HP.pool.c={});return HP.pool.c[l]||(HP.pool.c[l]=A.words().filter(w=>w.level===l&&!w.flagged&&/^[\u3400-\u9fff]{1,4}$/.test(w.h)&&/^[\p{L}' ]+$/u.test(w.p)&&gloss(w.v).length<=42&&!noisy(w.level+w.h,gloss(w.v))));},
  ask(w,type,pool){
   const f={hv:x=>gloss(x.v),vh:x=>x.h,hp:x=>x.p}[type],opts=[f(w)];
@@ -56,7 +56,7 @@ function split(zh){
  for(let i=0;i<zh.length;){let n=Math.min(6,zh.length-i),w=null;for(;n>0;n--){w=m.get(zh.slice(i,i+n));if(w)break;}if(w&&!seen.has(w.h)){seen.add(w.h);out.push(w);}i+=w?n:1;}
  return out;
 }
-const wordRow=w=>'<li><button type="button" class="hp-say" data-hp="say" data-t="'+esc(w.h)+'" data-p="'+esc(w.p)+'" aria-label="Nghe '+esc(w.h)+'">'+ic("audio")+'</button><b lang="zh-CN">'+esc(w.h)+'</b><i>'+esc(w.p)+'</i><span>'+esc(w.v)+'</span><em>'+A.levelLabel(w.level)+'</em></li>';
+const wordRow=w=>'<li><button type="button" class="hp-say" data-hp="say" data-t="'+esc(w.h)+'" aria-label="Nghe '+esc(w.h)+'">'+ic("audio")+'</button><b lang="zh-CN">'+esc(w.h)+'</b><i>'+esc(w.p)+'</i><span>'+esc(w.v)+'</span><em>'+A.levelLabel(w.level)+'</em></li>';
 let review=null;
 const chinese=()=> (HAN.test(T.text)?T.text:T.to==="zh"?T.out:"").trim();
 acts.trGrammar=async()=>{
@@ -112,7 +112,7 @@ acts.trCopy=el=>navigator.clipboard?.writeText(T.out).then(()=>{el.textContent="
 acts.trWipe=()=>{S().tr=[];A.save();HP.paint();};
 acts.trOpen=el=>{T.request=null;T.busy=false;const x=S().tr[+el.dataset.i];if(!x)return;Object.assign(T,{text:x.s,out:x.o,to:x.to,err:"",py:""});HP.paint();void addPinyin();window.scrollTo({top:0,behavior:"smooth"});};
 acts.trWrite=()=>{const c=(T.to==="zh"?T.out:T.text).match(/\p{Script=Han}/gu);if(c)A.go("strokes?c="+encodeURIComponent([...new Set(c)].slice(0,12).join("")));};
-acts.say=el=>A.say(el.dataset.t,0,el.dataset.p);
+acts.say=el=>A.say(el.dataset.t);
 document.addEventListener("input",e=>{
  if(e.target.id==="hpTrText"){T.request=null;T.busy=false;T.text=e.target.value;if(T.out||T.err){T.out=T.py=T.err="";}const n=$("#hpTrN");if(n)n.textContent=T.text.length+"/500";sidePaint();}
 });
@@ -284,13 +284,13 @@ function tone(k,t){const s=show(k),v=/a/.test(s)?"a":/e/.test(s)?"e":/ou/.test(s
 const TONES=["Thanh 1: cao, đều","Thanh 2: đi lên","Thanh 3: xuống rồi lên","Thanh 4: xuống nhanh"];
 pages.pinyin=()=>{
  const fs=FIN[Y.tab],row=SYL[Y.s]||"----";
- return '<section class="panel hp-py-top"><div class="hp-py-now"><b>'+show(Y.s)+'</b><span class="hp-dim">Bấm từng thanh để nghe</span></div><div class="hp-py-tones">'+[0,1,2,3].map(t=>{const c=[...row][t];return c==="-"?'<div class="is-none" title="Không có chữ thông dụng"><b>'+tone(Y.s,t)+'</b><small>'+TONES[t]+'</small></div>':'<button type="button" data-hp="say" data-t="'+c+'" data-p="#'+Y.s.replace("ü","v")+(t+1)+'"><b>'+tone(Y.s,t)+'</b><small>'+TONES[t]+'</small></button>';}).join("")+'</div></section>'
+ return '<section class="panel hp-py-top"><div class="hp-py-now"><b>'+show(Y.s)+'</b><span class="hp-dim">Bấm từng thanh để nghe</span></div><div class="hp-py-tones">'+[0,1,2,3].map(t=>{const c=[...row][t];return c==="-"?'<div class="is-none" title="Không có chữ thông dụng"><b>'+tone(Y.s,t)+'</b><small>'+TONES[t]+'</small></div>':'<button type="button" data-hp="say" data-t="'+c+'"><b>'+tone(Y.s,t)+'</b><small>'+TONES[t]+'</small></button>';}).join("")+'</div></section>'
   +'<div class="hp-tabs" role="group" aria-label="Nhóm vận mẫu">'+Object.keys(FIN).map(k=>'<button type="button" data-hp="pyTab" data-k="'+k+'" aria-pressed="'+(Y.tab===k)+'">Nhóm '+k+'</button>').join("")+'</div>'
   +'<section class="panel hp-py-wrap" tabindex="0" aria-label="Bảng âm tiết"><table class="hp-py"><thead><tr><th scope="col">Thanh mẫu</th>'+fs.map(f=>'<th scope="col">'+f+'</th>').join("")+'</tr></thead><tbody>'+["",...INI].map(i=>{const cells=fs.map(f=>syl(i,f));return cells.some(Boolean)?'<tr><th scope="row">'+(i||"không có")+'</th>'+cells.map(k=>'<td>'+(k?'<button type="button" data-hp="pySay" data-k="'+k+'" aria-pressed="'+(Y.s===k)+'">'+show(k)+'</button>':"")+'</td>').join("")+'</tr>':"";}).join("")+'</tbody></table></section>'
-  +'<p class="small-note">Âm thanh là giọng đọc tổng hợp, dùng để luyện nghe thanh điệu.</p>';
+  +'<p class="small-note">Âm thanh là giọng đọc tiếng Trung có sẵn trên thiết bị của bạn.</p>';
 };
 acts.pyTab=el=>{Y.tab=el.dataset.k;HP.paint();};
-acts.pySay=el=>{Y.s=el.dataset.k;const x=$(".hp-py-wrap").scrollLeft;HP.paint();$(".hp-py-wrap").scrollLeft=x;$('.hp-py [data-k="'+Y.s+'"]')?.focus({preventScroll:true});const t=[...SYL[Y.s]].findIndex(x=>x!=="-");if(t>=0)A.say(SYL[Y.s][t],0,"#"+Y.s.replace("ü","v")+(t+1));};
+acts.pySay=el=>{Y.s=el.dataset.k;const x=$(".hp-py-wrap").scrollLeft;HP.paint();$(".hp-py-wrap").scrollLeft=x;$('.hp-py [data-k="'+Y.s+'"]')?.focus({preventScroll:true});const c=[...SYL[Y.s]].find(x=>x!=="-");if(c&&!HP.quiet(c))A.say(c);};
 
 document.addEventListener("click",e=>{const el=e.target.closest("[data-hp]");if(!el||el.disabled)return;const f=acts[el.dataset.hp];if(f)void f(el,e);});
 })();

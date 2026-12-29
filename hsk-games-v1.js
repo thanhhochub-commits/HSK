@@ -231,7 +231,7 @@ document.addEventListener("input",e=>{
  if(e.target.id!=="hpType"||!K||K.over||K.stop)return;const v=typed(e.target.value),u=K.up.find(x=>x.w.k===v);
  if(u){
   leave(u,true);K.log.push({...u.w,ok:true});
-  K.right++;K.run++;K.top=Math.max(K.top,K.run);K.score+=10+Math.min(20,Math.floor(K.run/3)*5)+Math.min(10,u.w.k.length);e.target.value="";HP.quiet(u.w.h,u.w.p);hud();if(K.up.length<2)K.wait=Math.min(K.wait,.4);
+  K.right++;K.run++;K.top=Math.max(K.top,K.run);K.score+=10+Math.min(20,Math.floor(K.run/3)*5)+Math.min(10,u.w.k.length);e.target.value="";HP.quiet(u.w.h);hud();if(K.up.length<2)K.wait=Math.min(K.wait,.4);
  }
  mark();
 });
@@ -266,9 +266,9 @@ function tonePage(){
 }
 const toneBox=()=>{const q=N.q;return '<h2 class="hp-ask is-han" '+lang+'>'+esc(q.w.h)+'</h2><p class="hp-dim">'+esc(gloss(q.w.v))+'</p>'+HP.optsHtml(q,"toPick",N.pick);};
 HP.vs.tone={name:"Bắt Thanh",rules:["Mỗi câu hiện một từ và bốn cách đặt thanh. Chọn cách đúng.","Mỗi câu đúng được 10 điểm, đúng liền nhiều câu được thêm.","Đấu 90 giây, hai bên gặp cùng một loạt từ. Ai nhiều điểm hơn thì hạc bay trước và thắng khi hết giờ.","Chơi một mình có 60 giây, chọn sai mất 2 giây.",XP],art:()=>cranes(),scene:tags=>cranes(tags),box:toneBox,bot:[2.6,5.2,13],start:v=>toneNew(v),log:()=>N?.log,stop(){if(N)N.over=true;},left(){N=null;}};
-const toneNew=vs=>{N={vs,log:[],pool:HP.pool(vs?.level||HP.A.state.level||1).filter(w=>[...w.p].some(toneRow)),end:Date.now()+(vs?1e9:60000),score:0,right:0,total:0,run:0,pick:null};N.q=toneAsk();HP.paint();window.scrollTo(0,0);HP.quiet(N.q.w.h,N.q.w.p);};
+const toneNew=vs=>{N={vs,log:[],pool:HP.pool(vs?.level||HP.A.state.level||1).filter(w=>[...w.p].some(toneRow)),end:Date.now()+(vs?1e9:60000),score:0,right:0,total:0,run:0,pick:null};N.q=toneAsk();HP.paint();window.scrollTo(0,0);HP.quiet(N.q.w.h);};
 acts.toStart=()=>toneNew();
-acts.toPick=el=>{if(!N||N.over||N.pick!=null)return;const i=+el.dataset.i,ok=i===N.q.a;N.pick=i;N.total++;N.log.push({h:N.q.w.h,p:N.q.w.p,v:gloss(N.q.w.v),ok});if(ok){N.right++;N.run++;N.score+=10+Math.min(10,Math.floor(N.run/3)*2);}else{N.run=0;N.end-=2000;HP.missWord(N.q.w,"Bắt Thanh");}if(N.vs)HP.tran.score(N.score,N.right);HP.paint();const me=N;setTimeout(()=>{if(N!==me||N.over)return;N.pick=null;N.q=toneAsk();if(play()==="tone"){HP.paint();HP.quiet(N.q.w.h,N.q.w.p);}},ok?450:1500);};
+acts.toPick=el=>{if(!N||N.over||N.pick!=null)return;const i=+el.dataset.i,ok=i===N.q.a;N.pick=i;N.total++;N.log.push({h:N.q.w.h,p:N.q.w.p,v:gloss(N.q.w.v),ok});if(ok){N.right++;N.run++;N.score+=10+Math.min(10,Math.floor(N.run/3)*2);}else{N.run=0;N.end-=2000;HP.missWord(N.q.w,"Bắt Thanh");}if(N.vs)HP.tran.score(N.score,N.right);HP.paint();const me=N;setTimeout(()=>{if(N!==me||N.over)return;N.pick=null;N.q=toneAsk();if(play()==="tone"){HP.paint();HP.quiet(N.q.w.h);}},ok?450:1500);};
 acts.toStop=()=>toneEnd();
 function toneEnd(){if(!N||N.over)return;N.over=true;N.xp=Math.min(60,N.right*2);if(N.right)HP.A.earn(N.xp,"games");if(N.score>(S().best.tone||0)){S().best.tone=N.score;N.record=true;}HP.A.save();if(HP.A.urlPage()==="games"&&play()==="tone")HP.paint();}
 setInterval(()=>{if(!N||N.over)return;const l=Math.max(0,N.end-Date.now()),t=$("#hpToneT"),b=$("#hpToneB");if(t)t.textContent="Còn "+Math.ceil(l/1000)+" giây";if(b)b.style.transform="scaleX("+Math.min(1,l/60000)+")";if(!l)toneEnd();},100);

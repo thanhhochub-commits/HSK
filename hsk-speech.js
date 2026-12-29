@@ -2,8 +2,7 @@
 (function(){
  "use strict";
  const engine=window.speechSynthesis;
- const device=!!(engine&&window.SpeechSynthesisUtterance);
- const supported=device||!!window.Audio;
+ const supported=!!(engine&&window.SpeechSynthesisUtterance);
  let current=null,stopped=0;
  const mute=new Set(); // voices that were asked to speak and stayed silent: an online voice that cannot reach its server reports nothing
  const lang=v=>String(v.lang||"").toLowerCase().replace(/_/g,"-");
@@ -39,81 +38,23 @@
    if(s)result.push(s);
    return result;
  }
- // Ready-made recordings: giong/*.bin, made by tools/giong/, several clips in one file chosen by a hash of the text.
- // They sound the same on every device; the device voice reads only what has no recording.
- const VERSION=1,FILES={w:2048,s:8192},boxes=new Map();
- const place=text=>{
-   let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619)>>>0;
-   const kind=text.length<=6&&!/[，。！？、；：]/.test(text)?"w":"s";
-   return "giong/"+kind+(h%FILES[kind]).toString(36)+".bin?v="+VERSION;
- };
- async function open(url){
-   const res=await fetch(url);if(!res.ok)throw Error("voice "+res.status);
-   const buf=await res.arrayBuffer(),n=new DataView(buf).getUint32(0,true);
-   if(n>buf.byteLength-4)throw Error("voice file");
-   const box=new Map();let at=4+n;
-   for(const [key,size] of JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)))){box.set(key,new Blob([new Uint8Array(buf,at,size)],{type:"audio/mpeg"}));at+=size;}
-   return box;
- }
- function box(text){
-   const url=place(text);let b=boxes.get(url);
-   if(!b){
-     b=open(url);boxes.set(url,b);b.catch(()=>boxes.delete(url));
-     if(boxes.size>60)boxes.delete(boxes.keys().next().value);
-   }
-   return b;
- }
- const clip=(text,py)=>box(text).then(b=>py&&b.get(text+"|"+py)||b.get(text)||null,()=>null);
- let tape=null,link="";
- // Phones let a page start sound later only on a player that a touch has already started once.
- function unlock(){
-   if(tape||!window.Audio)return;
-   tape=new Audio("data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==");
-   tape.play()?.catch(()=>{});
- }
- function hush(){if(tape){tape.onplaying=tape.onended=tape.onerror=null;tape.pause();}}
  function clear(job){
    clearTimeout(job.timer);clearTimeout(job.guard);
-   engine?.removeEventListener?.("voiceschanged",job.ready);
+   engine.removeEventListener?.("voiceschanged",job.ready);
  }
  function stop(){
    if(!current)return;
-   const old=current;current=null;clear(old);hush();
-   if(old.spoken){stopped=Date.now();engine.cancel();}
+   const old=current;current=null;clear(old);stopped=Date.now();
+   engine.cancel();
    old.cancel?.();
  }
  function play(input,opts={}){
    stop();
    const text=clean(input);
    if(!supported||!text){opts.error?.();return false;}
-   if(!window.Audio)return speak(text,opts);
-   unlock();
-   const job=current={cancel:opts.cancel},rate=Number(opts.rate)||1;let begun=false,left=false;
-   const other=()=>{ // no recording, or it cannot be played here
-     if(current!==job||left)return;left=true;clear(job);hush();
-     if(begun||!device){current=null;opts.error?.();}else speak(text,opts);
-   };
-   job.guard=setTimeout(other,4000);
-   clip(text,opts.py).then(sound=>{
-     if(current!==job||left)return;
-     if(!sound)return other();
-     if(link)URL.revokeObjectURL(link);
-     tape.src=link=URL.createObjectURL(sound);
-     tape.defaultPlaybackRate=tape.playbackRate=rate;tape.preservesPitch=true;
-     tape.onplaying=()=>{if(begun||current!==job)return;begun=true;clearTimeout(job.guard);opts.start?.(rate);};
-     tape.onended=()=>{if(current!==job)return;current=null;clear(job);hush();opts.end?.();};
-     tape.onerror=other;
-     tape.play()?.catch(other);
-   });
-   return true;
- }
- // Fetch a recording early, so that the tap is answered at once.
- function ready(input){const text=clean(input);if(text&&window.Audio&&!navigator.connection?.saveData)box(text).catch(()=>{});}
- function speak(text,opts){
-   if(!device){current=null;opts.error?.();return false;}
    const parts=chunks(text);
    const rate=Number(opts.rate)||(text.length < 5 ? 0.93 : 1);
-   const job=current={cancel:opts.cancel,spoken:true};
+   const job=current={cancel:opts.cancel};
    function finish(ok){
      if(current!==job)return;
      current=null;clear(job);
@@ -153,7 +94,7 @@
    else{finish(false);return false;}
    return true;
  }
- if(device)engine.getVoices();
+ if(supported)engine.getVoices();
  window.addEventListener("pagehide",stop);
- window.HSKSpeech={supported,stop,play,ready};
+ window.HSKSpeech={supported,stop,play};
 })();

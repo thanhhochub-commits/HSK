@@ -43,10 +43,10 @@ function flipHud(){
 acts.ltStart=()=>flipNew();acts.ltStop=()=>flipEnd();
 acts.ltFlip=el=>{
  if(!F||F.over||F.peek||F.open.length>1)return;const i=+el.dataset.i,c=F.cards[i];if(!c||c.won||c.up)return;
- show(i,true);F.open.push(i);if(c.han)HP.quiet(c.w.h,c.w.p);if(F.open.length<2)return;
+ show(i,true);F.open.push(i);if(c.han)HP.quiet(c.w.h);if(F.open.length<2)return;
  F.turns++;const [a,b]=F.open.map(j=>F.cards[j]),me=F;
  if(a.w===b.w){
-  a.won=b.won=true;F.right++;F.left--;F.run++;F.top=Math.max(F.top,F.run);F.score+=20+Math.min(20,(F.run-1)*5);F.log.push({...a.w,ok:true});if(!c.han)HP.quiet(a.w.h,a.w.p);
+  a.won=b.won=true;F.right++;F.left--;F.run++;F.top=Math.max(F.top,F.run);F.score+=20+Math.min(20,(F.run-1)*5);F.log.push({...a.w,ok:true});if(!c.han)HP.quiet(a.w.h);
   const both=F.open;F.open=[];setTimeout(()=>{if(F===me)both.forEach(j=>{const e=$('#ltBoard [data-i="'+j+'"]');e?.classList.add("is-won");if(e)e.disabled=true;});},380);
   $("#ltTell").innerHTML='<b '+lang+'>'+esc(a.w.h)+'</b> '+esc(a.w.p)+' · '+esc(a.w.v);
   if(!F.left)setTimeout(()=>{if(F!==me||me.over)return;if(!me.vs&&me.board>=BOARDS)flipEnd();else deal();},1300);

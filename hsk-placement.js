@@ -216,7 +216,7 @@ function listen(el,slow){
     if(message?.isConnected)message.innerHTML='Thiếu giọng Trung phổ thông. '+button("Xem lời nghe (không tính điểm)","plTranscript",+el.dataset.i);
     else if(review)HP.A.say(q.audio);
   }
-  window.HSKSpeech.play(q.audio,{rate:slow ? 0.72 : 1,error:unavailable});
+  window.HSKSpeech.play(q.audio,{rate:slow ? 0.72 : 0.94,error:unavailable});
 }
 acts.plTranscript=el=>{
   const t=draft();

@@ -2,56 +2,26 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
 
-const native={name:"Mandarin",lang:"zh_CN",localService:true};
-const online={name:"Xiaoxiao Natural",lang:"zh-CN",localService:false};
-const cantonese={name:"Cantonese Natural",lang:"zh-HK",localService:true};
-let voices=[],queue=[],ended=0,errors=0;
-const speechSynthesis=Object.assign(new EventTarget(),{
- getVoices:()=>voices,
- speak:u=>queue.push(u),
- cancel(){queue.at(-1)?.onerror({error:"canceled"});}
-});
+const huihui={name:"Microsoft Huihui",lang:"zh-CN",localService:true};
+const google={name:"Google 普通话",lang:"zh-CN",localService:false};
+const taiwan={name:"Meijia",lang:"zh_TW",localService:true};
+const cantonese={name:"Cantonese",lang:"zh-HK",localService:true};
+let voices=[],queue=[],log=[];
+const speechSynthesis=Object.assign(new EventTarget(),{getVoices:()=>voices,speak:u=>queue.push(u),cancel(){}});
 class SpeechSynthesisUtterance{constructor(text){this.text=text;}}
 const window={speechSynthesis,SpeechSynthesisUtterance,addEventListener(){}};
-const navigator={onLine:true};
-runInNewContext(readFileSync(new URL("../hsk-speech.js",import.meta.url),"utf8"),{window,navigator,SpeechSynthesisUtterance,setTimeout,clearTimeout});
-const player=window.HSKSpeech;
-const tick=()=>new Promise(ok=>setTimeout(ok,90)),heard=u=>{u.onstart();u.onend();};
-const opts={rate:.7,end:()=>ended++,error:()=>errors++};
-player.play("上去",opts);
-player.play("虽然…但是…",opts);
-voices=[cantonese,native,online];
-speechSynthesis.dispatchEvent(new Event("voiceschanged"));await tick();
-assert.equal(queue.length,1);
-assert.equal(queue[0].voice,online);
-assert.equal(queue[0].rate,.7);
-assert.equal(queue[0].text,"虽然，但是，");
-queue[0].onerror({error:"network"});await tick();
-assert.equal(queue[1].voice,native);
-queue[0].onend();
-assert.equal(ended,0);
-heard(queue[1]);
-assert.equal(ended,1);
-navigator.onLine=false;
-const passage="我们明天去图书馆。".repeat(40);
-player.play(passage,opts);await tick();
-for(let i=2;i<queue.length;i++){
- assert.ok(queue[i].text.length<=120);
- assert.equal(queue[i].voice,native);
- heard(queue[i]);
-}
-assert.equal(queue.slice(2).map(u=>u.text).join(""),passage);
-assert.equal(ended,2);
-player.play("我在家。",opts);await tick();player.stop();queue.at(-1).onend();
-assert.equal(ended,2);assert.equal(errors,0);
-voices=[cantonese,online];
-assert.equal(player.play("中国",opts),false);
-assert.equal(errors,1);
-// an online voice that never starts: the device voice takes over by itself
-navigator.onLine=true;voices=[{name:"Google 普通话",voiceURI:"g2",lang:"zh-CN",localService:false},native];
-let n=queue.length;player.play("你们好",opts);await tick();
-assert.equal(queue[n].voice.voiceURI,"g2");
-await new Promise(ok=>setTimeout(ok,2400));
-assert.equal(queue[n+1].voice,native);assert.equal(queue[n+1].text,"你们好");heard(queue[n+1]);assert.equal(ended,3);
-n=queue.length;player.play("谢谢",opts);await tick();assert.equal(queue[n].voice,native);
-console.log("PASS silent voice skipped, Mandarin loading, voice ranking, local fallback, rate, long passages and cancellation");
+runInNewContext(readFileSync(new URL("../hsk-speech.js",import.meta.url),"utf8"),{window,SpeechSynthesisUtterance,setTimeout,clearTimeout});
+const player=window.HSKSpeech,opts={start:()=>log.push("start"),end:()=>log.push("end"),error:()=>log.push("error"),cancel:()=>log.push("cancel")};
+// the list of voices comes late
+player.play("你好",opts);assert.equal(queue.length,0);
+voices=[cantonese,taiwan,huihui,google];speechSynthesis.dispatchEvent(new Event("voiceschanged"));
+assert.equal(queue.length,1);assert.equal(queue[0].voice,huihui);assert.equal(queue[0].rate,.88);
+queue[0].onstart();queue[0].onend();queue[0].onend();assert.deepEqual(log,["start","end"]);
+// spoken within the tap itself, at the asked speed
+log=[];player.play("上去",{...opts,rate:.7});assert.equal(queue.length,2);assert.equal(queue[1].rate,.7);
+// a new text replaces the old one; late events of the old one do nothing
+player.play("下来",opts);queue[1].onerror({error:"interrupted"});queue[1].onend();assert.deepEqual(log,["cancel"]);
+queue[2].onerror({error:"synthesis-failed"});assert.deepEqual(log,["cancel","error"]);
+voices=[cantonese,taiwan];player.play("好",opts);assert.equal(queue.at(-1).voice,taiwan);player.stop();
+voices=[cantonese];log=[];assert.equal(player.play("好",opts),false);assert.deepEqual(log,["error"]);
+console.log("PASS original voice choice, late voices, speed, replacement and errors");

@@ -111,7 +111,7 @@
   var fresh=next.querySelector(".main>main"),was=old.querySelector(".ls-room")&&fresh.querySelector(".ls-room");
   if(!menu(shell.querySelector(".sidebar"),next.querySelector(".sidebar"))){root.innerHTML=markup;return;}
   bar(shell.querySelector(".topbar"),next.querySelector(".topbar"));
-  shell.className=next.className;
+  if(shell.className!==next.className)shell.className=next.className;
   var nextButtons=next.querySelectorAll(".mobilenav button");
   shell.querySelectorAll(".mobilenav button").forEach(function(b,i){var n=nextButtons[i];if(n)attrs(b,n,["class","aria-current"]);});
   old.replaceWith(fresh);

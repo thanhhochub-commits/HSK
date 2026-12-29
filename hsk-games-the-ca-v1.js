@@ -209,23 +209,35 @@ function terrain(cv,W,D){
  ctx.globalCompositeOperation="destination-in";ctx.fillStyle=mask;ctx.fillRect(0,0,width,height);
  return cv.bank=c;
 }
+// Only phase and water height change each frame.
+const streams=Array.from({length:220},(_,j)=>{
+ const offset=noise(j+40)-.5;
+ return {
+  x:offset*.72, phase:noise(j+17), rate:1.25+noise(j+3)*1.2,
+  lip:.012*Math.sin(offset*27)-.024, alpha:.1+.52*noise(j+19),
+  width:.8+noise(j+53)*2, drift:Math.sin(j),length:.012+.05*noise(j)
+ };
+});
 function rapids(g,W,D,y,t,bw){
  g.save();g.translate(W*.5,y);g.lineCap="round";
  const count=Math.min(220,Math.ceil(W*.28));
  g.strokeStyle="#f2ffff";
  for(let j=0;j<count;j++){
-  const u=noise(j+40)-.5,x=u*bw*.72;
+  const jet=streams[j],x=jet.x*bw;
   if(Math.abs(x)>W/2+10)continue;
-  const a=(noise(j+17)+t*(1.25+noise(j+3)*1.2))%1;
-  const lip=D*(.012*Math.sin(u*27)-.024),v=lip+a*a*D*.137;
-  g.globalAlpha=(.1+.52*noise(j+19))*Math.sin(a*Math.PI);
-  g.lineWidth=.8+noise(j+53)*2;g.beginPath();g.moveTo(x,v);g.lineTo(x+Math.sin(j)*a*5,v+D*(.012+.05*a));g.stroke();
-  g.globalAlpha=.56*(1-a);g.beginPath();g.ellipse(x+Math.sin(j)*a*13,D*(.11+.073*a+.016*Math.sin(j)),1+a*5,1+a*2,0,0,TAU);g.stroke();
+  const a=(jet.phase+t*jet.rate)%1;
+  const v=D*(jet.lip+a*a*.137);
+  g.globalAlpha=jet.alpha*Math.sin(a*Math.PI);
+  g.lineWidth=jet.width;
+  g.beginPath();g.moveTo(x,v);g.lineTo(x+jet.drift*a*5,v+D*jet.length);g.stroke();
+  g.globalAlpha=.56*(1-a);
+  g.beginPath();g.ellipse(x+jet.drift*a*13,D*(.11+.073*a+.016*jet.drift),1+a*5,1+a*2,0,0,TAU);g.stroke();
  }
  g.restore();
 }
 function flow(cv,now){
- const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ const W=cv.riverWidth||cv.clientWidth,H=cv.riverHeight||cv.clientHeight;
+ if(!W||!H)return;
  const st=cv.st||(cv.st={t:0,last:now,cam:0,drops:[],fish:[0,1].map(i=>({x:0,to:0,from:0,k:1,ph:i*2.4}))});
  const dpr=Math.min(demoRatio(cv),devicePixelRatio||1);
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -318,19 +330,27 @@ let frame=0;
 function loop(now){
  frame=0;
  for(const cv of rivers){
-  if(!cv.isConnected){rivers.delete(cv);continue}
+  if(!cv.isConnected){rivers.delete(cv);riverSize.unobserve(cv);visibility.unobserve(cv);continue}
   if(still.matches&&cv.dataset.demo&&cv.st?.t>.4&&cv.bank&&art.gate.complete)continue;
   flow(cv,now);
  }
  if(rivers.size)frame=requestAnimationFrame(loop);
 }
+const riverSize=new ResizeObserver(entries=>{
+ for(const {target,contentRect} of entries){
+  target.riverWidth=Math.round(contentRect.width);
+  target.riverHeight=Math.round(contentRect.height);
+ }
+});
 const visibility=new IntersectionObserver(entries=>{
  for(const {target,isIntersecting} of entries){
   if(isIntersecting&&target.isConnected){
    art??={gate:pic("hz-cong.webp"),edge:pic("hz-vu-mon.webp")};
    if(target.st)target.st.last=performance.now();
+   riverSize.observe(target);
    rivers.add(target);
   }else{
+   riverSize.unobserve(target);
    rivers.delete(target);
    if(!target.isConnected)visibility.unobserve(target);
   }

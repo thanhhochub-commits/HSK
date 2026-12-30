@@ -24,9 +24,22 @@ function output(body,size,range){
  if(range)headers["Content-Range"]="bytes "+range[0]+"-"+range[1]+"/"+size;
  return new Response(body,{status:range?206:200,headers});
 }
-export async function onRequestGet({request,params}){
+export async function onRequestGet({request,params,env}){
  const code=String(params.code);
- if(["H81311","H81312","H91311","H91312"].includes(code))return Response.redirect(new URL("/oral-audio/"+code+".mp3",request.url),302);
+ if(["H81311","H81312","H91311","H91312"].includes(code)){
+  // A static Pages response can ignore Range. Always expose seekable MP3s.
+  const size=code[1]==="8"?8280288:9000288;
+  const range=parseRange(request.headers.get("Range"),size);
+  if(range===false)return fail(416,"Invalid range",{"Content-Range":"bytes */"+size});
+  const url=new URL("/oral-audio/"+code+".mp3",request.url);
+  const headers=range?{Range:"bytes="+range[0]+"-"+range[1]}:{};
+  const r=await env.ASSETS.fetch(new Request(url,{headers}));
+  if(range&&r.status===206&&r.headers.get("content-range")==="bytes "+range[0]+"-"+range[1]+"/"+size)return output(r.body,size,range);
+  if(r.status!==200||Number(r.headers.get("Content-Length"))!==size){await r.body?.cancel();return fail(503,"Missing recording");}
+  if(!range||range[0]===0&&range[1]===size-1)return output(r.body,size,range);
+  const bytes=new Uint8Array(await r.arrayBuffer());
+  return output(bytes.subarray(range[0],range[1]+1),size,range);
+ }
  if(!Object.prototype.hasOwnProperty.call(assets,code))return fail(404,"Audio unavailable");
  const [id,size]=assets[code],range=parseRange(request.headers.get("Range"),size);
  if(range===false)return fail(416,"Invalid range",{"Content-Range":"bytes */"+size,"Accept-Ranges":"bytes"});

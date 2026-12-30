@@ -194,7 +194,8 @@ assert.doesNotMatch(advancedRoomSource,/function autoSource|PDFDataRangeTranspor
 
 const oralRoomSource=await fs.readFile(path.join(root,"hskk-room-v1.js"),"utf8");
 assert.match(oralRoomSource,/class="panel exam-native-audio exam-player"/);
-assert.ok(oralRoomSource.includes("+layout.player("));
+assert.ok(oralRoomSource.includes("const player=layout.player("));
+assert.match(oralRoomSource,/HSKExamPDF[.]mountOral/);
 assert.ok(advancedRoomSource.includes("window.HSKExamLayout.player("));
 assert.ok(duckApp.includes("window.HSKExamLayout.player("));
 for(const cls of ["exam-question-progress","exam-native-nav-head","exam-native-legend","exam-native-option","exam-native-actions","quiz-result","exam-clean-score","exam-clean-result"])assert.ok(advancedRoomSource.includes(cls)&&duckApp.includes(cls),cls+" shared visual class");assert.doesNotMatch(advancedRoomSource,/Trạng thái tải bài thi/);assert.doesNotMatch(duckApp,/Trạng thái tải bài thi/);console.log("PASS V8.04 shared exam UI classes");
@@ -221,6 +222,7 @@ const pdfReader=await fs.readFile(path.join(root,"hsk-exam-pdf-reader.js"),"utf8
 assert.match(html,/hsk-exam-pdf-reader\.js/);
 assert.match(pdfReader,/pdf\.numPages/);
 assert.match(pdfReader,/streamTextContent/);
+assert.doesNotMatch(pdfReader,/data-pdf-fit/);
 const pdfContext={window:{},Map};
 new (await import("node:vm")).Script(pdfReader).runInNewContext(pdfContext);
 const pdfAPI=pdfContext.window.HSKExamPDF;

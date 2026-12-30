@@ -45,30 +45,33 @@ function renderLibrary(level){
  const log=finished?all.filter(x=>done[x.code]).map(x=>'<div class="exam-history-row"><b>'+label(x)+'</b><span>Đã làm '+Number(done[x.code].count||0)+' lần</span>'+(x.ready?'<a class="btn secondary sm" href="'+href(level,x.code)+'">Làm lại</a>':"")+'</div>').join(""):'<p>Chưa có bài thi đã nộp.</p>';
  return layout.library({kind:"hskk",levels,title:"HSKK "+c.name,description:"Nghe câu hỏi, trả lời và thu âm ngay trên trình duyệt.",total:all.length,done:finished,extra:[ready,"Có thể làm"],shown:shown.length,filters,cards,modes:'<p><b>Thử</b> · Luyện nói từng câu, không tính giờ.</p><p><b>Thi</b> · Nói liền mạch cả bài, có đếm giờ.</p>',history:log});
 }
-function paperViewer(kind,title){
- return '<section class="panel hskk-room-panel hskk-paper-panel" data-hskk-viewer="'+kind+'"><div class="hskk-viewer-head"><h2>'+title+'</h2><button class="btn secondary sm hskk-full-button" type="button" data-hskk-expand aria-pressed="false" aria-label="Toàn màn hình"><span aria-hidden="true">⛶</span> <span data-hskk-expand-label>Toàn màn hình</span></button></div><div class="hskk-viewer-toolbar" role="group" aria-label="Điều khiển trang đề"><div class="hskk-page-nav"><button class="btn secondary sm" type="button" data-hskk-prev disabled aria-label="Trang trước">‹</button><span data-hskk-page aria-live="polite">– / –</span><button class="btn secondary sm" type="button" data-hskk-next disabled aria-label="Trang sau">›</button></div><div class="hskk-zoom-controls"><button class="btn secondary sm" type="button" data-hskk-zoom-out disabled aria-label="Thu nhỏ">−</button><span data-hskk-zoom-label>100%</span><button class="btn secondary sm" type="button" data-hskk-zoom-in disabled aria-label="Phóng to">+</button><button class="btn secondary sm" type="button" data-hskk-fit disabled>Vừa chiều rộng</button>'+(kind==="question"?'<button class="btn secondary sm" type="button" data-hskk-original disabled aria-pressed="false">Trang đầy đủ</button>':'')+'</div></div><div class="hskk-paper-content" data-hskk-canvas-wrap tabindex="0" aria-label="Nội dung PDF, cuộn để xem"><canvas data-hskk-canvas aria-label="'+title+'" hidden></canvas><p data-hskk-paper-status role="status">Đang tải nội dung…</p></div><div class="exam-actions hskk-paper-retry"><button type="button" class="btn secondary sm" data-hskk-paper-retry hidden>Tải lại nội dung</button></div></section>';
-}
 function renderRoom(p){
  const c={...configs[p.level],minutes:p.minutes||configs[p.level].minutes};
  const full=params().get("mode")==="full";
  let number=0;
  const groups=c.parts.map(([name,count])=>{
-  const items=Array.from({length:count},()=>'<span data-number="'+(++number)+'">'+number+'</span>');
-  return '<section><strong>'+name+'</strong><div class="oral-numbers">'+items.join("")+'</div></section>';
+  const items=Array.from({length:count},()=>{
+   const n=++number;
+   return '<button type="button" class="exam-number'+(n===1?' current':'')+'" data-number="'+n+'" aria-current="'+(n===1)+'" aria-label="Câu '+n+'">'+n+'</button>';
+  });
+  return '<h3>'+name+'</h3><div class="exam-number-grid">'+items.join("")+'</div>';
  }).join("");
- return '<div class="hskk-workspace hskk-room" data-hskk-paper="'+p.code+'">'
-  +'<div class="hskk-room-top"><a class="btn secondary sm" href="'+href(p.level)+'">← Về kho đề</a><h1>HSKK · '+label(p)+' · '+(full?"Thi":"Thử")+'</h1></div>'
-  +layout.player({
+ const player=layout.player({
    subtitle:full?"Nghe đề và thu âm khi bắt đầu làm bài.":"Chọn câu để nghe và luyện nói.",
    media:'<audio controls controlslist="nodownload noremoteplayback" disableRemotePlayback preload="metadata" data-hskk-audio aria-label="Bài nghe '+label(p)+'" src="/api/hskk-audio/'+p.code+'"></audio>',
    actions:'<div class="exam-actions" data-oral-nav><button type="button" class="btn secondary sm" data-oral-prev>Câu trước</button><button type="button" class="btn secondary sm" data-oral-next>Câu sau</button></div>',
    status:'<div class="exam-audio-error" data-hskk-media-error hidden><small data-hskk-audio-status role="status"></small><button type="button" class="btn secondary sm" data-hskk-retry>Tải lại âm thanh</button></div>'
-  })
-  +'<div class="hskk-room-grid"><section class="panel oral-main"><div class="oral-line"><strong data-oral-label>HSKK · '+c.name+' · '+total(c)+' câu</strong><div class="hskk-clock" data-hskk-clock>'+String(c.minutes).padStart(2,"0")+':00</div></div>'
-  +'<progress data-oral-progress value="0" max="'+total(c)+'" aria-label="Vị trí bài nghe"></progress><h2 data-oral-title>'+c.parts[0][0]+'</h2>'
-  +paperViewer("question",label(p))+'</section><div class="hskk-room-controls">'
-  +(full?'<section class="panel oral-list"><h2>Danh sách câu hỏi</h2>'+groups+'</section>':"")
-  +'<div data-hskk-questions></div><section class="panel hskk-room-panel" data-hskk-full hidden><h2>Bài nói của bạn</h2><p>Đeo tai nghe và cho phép dùng micro để thu âm.</p><div class="hskk-record-actions"><button type="button" class="btn" data-hskk-start disabled>Bắt đầu làm bài</button><button type="button" class="btn secondary" data-hskk-stop disabled>Dừng thu âm</button></div><p data-hskk-status role="status">Chưa thu âm</p><div data-hskk-playback hidden><audio controls data-hskk-recorded aria-label="Nghe lại bài nói"></audio><a class="btn secondary" data-hskk-download>Tải bài nói của tôi</a></div><button type="button" class="btn" data-hskk-finish disabled>Hoàn thành bài luyện</button><p data-hskk-result role="status"></p></section></div></div><div data-hskk-review hidden>'+(p.minutes?'<section class="panel hskk-room-panel" data-oral-guide></section>':p.hasAnswer?paperViewer("answer","So với đáp án"):'<section class="panel hskk-room-panel"><h2>So với đáp án</h2><p>Chưa có đáp án riêng cho đề này.</p></section>')+'<p>Điểm từng câu dựa trên nội dung bạn nói, chưa tính phát âm và thanh điệu.</p><div data-hskk-ai></div></div></div>';
+  });
+ const heading='<div class="page-head duck-page-heading"><h1>HSKK '+c.name+' · '+label(p)+' · '+(full?"Thi":"Thử")+'</h1></div>';
+ const back='<a class="btn secondary" href="'+href(p.level)+'">Về kho đề</a>';
+ const nav='<aside class="panel exam-nav exam-native-nav"><div class="exam-native-nav-head"><h2>Danh sách câu hỏi</h2><strong data-oral-count>1/'+total(c)+'</strong></div><div class="bar"><span data-oral-nav-progress></span></div><div class="exam-native-nav-scroll">'+groups+'</div><div class="exam-actions">'+back+'</div></aside>';
+ const fullAnswer='<div data-hskk-full hidden><div class="exam-actions"><button type="button" class="btn" data-hskk-start disabled>Bắt đầu làm bài</button><button type="button" class="btn secondary" data-hskk-stop disabled>Dừng thu âm</button><button type="button" class="btn" data-hskk-finish disabled>Hoàn thành bài luyện</button></div><p data-hskk-status role="status">Chưa thu âm</p><div data-hskk-playback hidden><audio controls data-hskk-recorded aria-label="Nghe lại bài nói"></audio><a class="btn secondary" data-hskk-download>Tải bài nói của tôi</a></div><p data-hskk-result role="status"></p></div>';
+ const review=p.minutes?'<section class="panel hskk-room-panel" data-oral-guide></section>':p.hasAnswer?'<div class="exam-question-content" data-hskk-viewer="answer"></div>':'<section class="panel hskk-room-panel"><h2>So với đáp án</h2><p>Chưa có đáp án riêng cho đề này.</p></section>';
+ return heading+'<div class="hskk-workspace hskk-room exam-native-shell" data-hskk-paper="'+p.code+'"><div class="exam-room exam-native-room exam-independent-room exam-question-mode"><div class="exam-independent-answers">'
+  +'<section class="panel exam-paper exam-native-paper"><div class="exam-card-top"><span class="exam-native-label" data-oral-label>HSKK · Câu 1/'+total(c)+'</span><div class="exam-clock hskk-clock" data-hskk-clock>'+String(c.minutes).padStart(2,"0")+':00</div></div>'
+  +'<div class="exam-question-progress"><div class="bar"><span data-oral-paper-progress></span></div></div><h2 data-oral-title>Câu 1</h2><p class="exam-instruction" data-oral-instruction>'+c.parts[0][0]+'</p>'
+  +'<div class="exam-question-content" data-hskk-viewer="question"></div><div data-hskk-questions></div>'+fullAnswer+player+'</section>'+nav+'</div></div>'
+  +'<div data-hskk-review hidden>'+review+'<p>Điểm từng câu dựa trên nội dung bạn nói, chưa tính phát âm và thanh điệu.</p><div data-hskk-ai></div></div></div>';
 }
 function showGuide(root,paper){
  const host=root.querySelector("[data-oral-guide]");
@@ -85,63 +88,6 @@ function render(){
  const level=currentLevel(),code=params().get("paper"),p=rows().find(x=>x.code===code&&x.level===level);
  return p?renderRoom(p):renderLibrary(level);
 }
-let pdfEnginePromise;
-function getPdfEngine(){return pdfEnginePromise||(pdfEnginePromise=import("./vendor/pdfjs/pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc=new URL("vendor/pdfjs/pdf.worker.min.mjs",document.baseURI).href;return m;}).catch(e=>{pdfEnginePromise=null;throw e;}));}
-/* Bounds measured from all 54 verified clean question pages. No source PDF is modified.
-   The full-page view is always available, including the official timing and paper header. */
-const questionRegions={"H70000":[[61,155,478,638]],"H71001":[[61,144,487,628]],"H71002":[[61,155,439,637]],"H71003":[[61,155,451,637]],"H71004":[[64,123,464,605]],"H71105":[[66,124,441,605]],"H71106":[[66,123,423,605]],"H71107":[[69,124,437,606]],"H71208":[[55,154,445,611]],"H71209":[[35,154,432,639]],"H71210":[[31,154,367,635]],"H71311":[[61,155,441,637]],"H71312":[[61,155,503,653]],"H71416":[[61,155,452,637]],"H71519":[[70,128,423,613]],"H80000":[[62,169,336,699],[62,155,500,578]],"H81001":[[62,144,459,776],[62,144,500,583]],"H81002":[[62,155,336,713],[62,155,502,562]],"H81003":[[62,155,336,713],[62,155,504,532]],"H81004":[[55,175,329,710],[67,140,478,518]],"H81105":[[61,173,335,701],[63,138,455,516]],"H81106":[[53,172,328,667],[70,138,510,531]],"H81107":[[54,174,328,702],[70,139,506,533]],"H81208":[[45,150,325,678],[68,140,573,640]],"H81209":[[48,143,454,776],[64,132,573,671]],"H81210":[[40,144,436,776],[104,147,527,613]],"H81311":[[62,155,469,780],[62,155,484,532]],"H81312":[[62,155,469,765],[62,155,499,563]],"H81416":[[62,155,469,780],[62,155,504,532]],"H90000":[[61,155,504,698]],"H91001":[[61,140,504,683]],"H91002":[[61,140,504,668]],"H91003":[[61,140,504,668]],"H91004":[[61,161,503,689]],"H91105":[[54,159,498,701]],"H91106":[[56,163,500,707]],"H91107":[[65,163,508,691]],"H91311":[[61,140,504,668]],"H91312":[[61,140,504,682]],"H91416":[[61,140,505,653]]};
-function mountViewer(root,code,kind,onReady){
- const q=s=>root.querySelector(s),wrap=q("[data-hskk-canvas-wrap]"),status=q("[data-hskk-paper-status]"),prev=q("[data-hskk-prev]"),next=q("[data-hskk-next]"),num=q("[data-hskk-page]"),retry=q("[data-hskk-paper-retry]"),plus=q("[data-hskk-zoom-in]"),minus=q("[data-hskk-zoom-out]"),fit=q("[data-hskk-fit]"),zoomLabel=q("[data-hskk-zoom-label]"),original=q("[data-hskk-original]"),expand=q("[data-hskk-expand]"),expandLabel=q("[data-hskk-expand-label]");
- let canvas=q("[data-hskk-canvas]"),dead=false,serial=0,doc=null,job=null,controller=null,task=null,page=1,busy=false,pending=false,observer=null,zoom=wrap.clientWidth<480?1.25:1,whole=false,frame=0,bodyOverflow=null,ready=false;
- const listeners=new AbortController(),signal=listeners.signal;
- const full=()=>document.fullscreenElement===root||root.classList.contains("hskk-paper-expanded");
- function buttons(){prev.disabled=busy||!doc||page<=1;next.disabled=busy||!doc||page>=doc.numPages;plus.disabled=!doc||zoom>=2.5;minus.disabled=!doc||zoom<=.75;fit.disabled=!doc;if(original){original.disabled=!doc;original.setAttribute("aria-pressed",String(whole));original.textContent=whole?"Chỉ nội dung":"Trang đầy đủ";}zoomLabel.textContent=Math.round(zoom*100)+"%";expand.setAttribute("aria-pressed",String(full()));expandLabel.textContent=full()?"Thoát toàn màn hình":"Toàn màn hình";expand.setAttribute("aria-label",expandLabel.textContent);}
- function schedule(){if(dead||!doc)return;pending=true;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{frame=0;if(!busy)void paint();});}
- function setExpanded(on){if(on){if(bodyOverflow===null)bodyOverflow=document.body.style.overflow;document.body.style.overflow="hidden";root.classList.add("hskk-paper-expanded");}else{root.classList.remove("hskk-paper-expanded");if(bodyOverflow!==null){document.body.style.overflow=bodyOverflow;bodyOverflow=null;}}buttons();schedule();}
- async function toggleFull(){
-  if(document.fullscreenElement===root){try{await document.exitFullscreen();}catch(e){}return;}
-  if(root.classList.contains("hskk-paper-expanded")){setExpanded(false);return;}
-  if(root.requestFullscreen){try{await root.requestFullscreen();return;}catch(e){}}
-  if(!dead)setExpanded(true);
- }
- async function paint(){
-  if(dead||!doc||busy)return;busy=true;pending=false;buttons();const token=serial,number=page,viewZoom=zoom,viewWhole=whole;
-  try{
-   const pg=await doc.getPage(number);if(dead||token!==serial)return;
-   const natural=pg.getViewport({scale:1});
-   const region=kind==="question"&&!viewWhole&&questionRegions[code]?.[number-1]||[0,0,natural.width,natural.height];
-   const [x,y,right,bottom]=region,w=right-x,h=bottom-y;
-   const available=Math.max(160,wrap.clientWidth-(wrap.clientWidth<480?14:24));
-   const cssWidth=Math.max(140,Math.min(full()?1080:1000,available)*viewZoom),scale=cssWidth/w,cssHeight=h*scale;
-   // Supersample even on DPR=1. Bound memory at high zoom without stretching a low-res canvas with CSS.
-   const ratio=Math.min(Math.max(2.5,window.devicePixelRatio||1),3,Math.sqrt(12000000/(cssWidth*cssHeight)),8192/cssWidth,8192/cssHeight);
-   const vp=pg.getViewport({scale}),nextCanvas=document.createElement("canvas");
-   nextCanvas.setAttribute("data-hskk-canvas","");nextCanvas.setAttribute("aria-label",canvas.getAttribute("aria-label")||"Nội dung đề thi");
-   nextCanvas.width=Math.ceil(cssWidth*ratio);nextCanvas.height=Math.ceil(cssHeight*ratio);nextCanvas.style.width=cssWidth+"px";nextCanvas.style.height=cssHeight+"px";
-   const ctx=nextCanvas.getContext("2d",{alpha:false});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-   job=pg.render({canvasContext:ctx,viewport:vp,transform:[ratio,0,0,ratio,-x*scale*ratio,-y*scale*ratio],background:"rgb(255,255,255)"});
-   await job.promise;if(dead||token!==serial)return;
-   canvas.replaceWith(nextCanvas);canvas=nextCanvas;status.hidden=true;retry.hidden=true;num.textContent=number+" / "+doc.numPages;ready=true;onReady(true);
-  }catch(e){if(!dead&&token===serial&&e?.name!=="RenderingCancelledException"){if(!ready)canvas.hidden=true;status.hidden=false;status.textContent="Không thể hiển thị trang. Thử tải lại.";retry.hidden=false;if(!ready)onReady(false);}}
-  finally{if(token===serial){busy=false;buttons();if(pending)schedule();}}
- }
- async function load(){
-  const token=++serial;if(controller)controller.abort();if(job)try{job.cancel();}catch(e){}if(task)try{await task.destroy();}catch(e){}if(dead||token!==serial)return;
-  doc=null;busy=false;pending=false;ready=false;page=1;canvas.hidden=true;status.hidden=false;status.textContent="Đang tải nội dung…";retry.hidden=true;onReady(false);buttons();controller=new AbortController();
-  try{const response=await fetch("/api/hskk-paper/"+code+"?kind="+kind,{cache:"no-store",signal:controller.signal});if(!response.ok||!(response.headers.get("content-type")||"").includes("application/pdf"))throw Error("source");const data=new Uint8Array(await response.arrayBuffer());if(dead||token!==serial)return;const m=await getPdfEngine();if(dead||token!==serial)return;task=m.getDocument({data,isEvalSupported:false,disableFontFace:false});const loaded=await task.promise;if(dead||token!==serial){await loaded.destroy();return;}if(loaded.numPages<1||loaded.numPages>60)throw Error("pages");doc=loaded;await paint();}
-  catch(e){if(!dead&&token===serial){status.hidden=false;status.textContent="Chưa tải được nội dung đề. Vui lòng thử lại.";retry.hidden=false;onReady(false);}}
- }
- function changePage(n){if(!busy&&doc&&n>=1&&n<=doc.numPages){page=n;wrap.scrollTop=0;wrap.scrollLeft=0;schedule();}}
- prev.onclick=()=>changePage(page-1);next.onclick=()=>changePage(page+1);retry.onclick=()=>void load();
- plus.onclick=()=>{zoom=Math.min(2.5,zoom+.25);buttons();schedule();};minus.onclick=()=>{zoom=Math.max(.75,zoom-.25);buttons();schedule();};fit.onclick=()=>{zoom=1;wrap.scrollLeft=0;buttons();schedule();};
- if(original)original.onclick=()=>{whole=!whole;wrap.scrollTop=0;wrap.scrollLeft=0;buttons();schedule();};
- expand.onclick=()=>void toggleFull();
- document.addEventListener("fullscreenchange",()=>{if(!dead){buttons();schedule();}},{signal});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("hskk-paper-expanded"))setExpanded(false);},{signal});
- if(typeof ResizeObserver!=="undefined"){let w=wrap.clientWidth;observer=new ResizeObserver(()=>{const nw=wrap.clientWidth;if(Math.abs(nw-w)>5){w=nw;schedule();}});observer.observe(wrap);}
- buttons();void load();
- return ()=>{dead=true;serial++;controller?.abort();observer?.disconnect();listeners.abort();cancelAnimationFrame(frame);if(root.classList.contains("hskk-paper-expanded"))setExpanded(false);if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});try{job?.cancel();}catch(e){}if(task)Promise.resolve(task.destroy()).catch(()=>{});};
-}
 let dispose=null;
 function mount(){
  if(dispose){dispose();dispose=null;}
@@ -151,7 +97,9 @@ function mount(){
  const cue=window.HSKKCues?.[paper.code];let practice=null,stopAt=0,mode=params().get("mode")==="full"?"full":"questions",alive=true,rec=null,stream=null,url=null,timer=null,chunks=[],deadline=0,busy=false,finished=false,paperReady=false,audioReady=false,answerDispose=null,recordingBlob=null;
  function syncStart(){start.disabled=mode!=="full"||busy||finished||rec?.state==="recording"||!paperReady||!audioReady;practice?.sync();}
  const sessionId="hskk:"+paper.code,host=q("[data-hskk-questions]"),full=q("[data-hskk-full]");
- if(window.HSKFreeAI)practice=window.HSKFreeAI.mountRecorder(host,{code:paper.code,first:1,last:total(configs[paper.level]),id:sessionId,canRecord:()=>mode==="questions"&&paperReady&&audioReady,pauseSource:()=>audio.pause(),onSelect:cue&&playFrom,onSubmit:()=>{audio.pause();showGuide(root,paper);if(!practice.session.historySaved){practice.session.historySaved=true;saveDone(paper.code);}}});
+ const questionButtons=[...root.querySelectorAll("[data-number]")];
+ const totalQuestions=questionButtons.length;
+ if(mode==="questions"&&window.HSKFreeAI)practice=window.HSKFreeAI.mountRecorder(host,{questionButtons,code:paper.code,first:1,last:total(configs[paper.level]),id:sessionId,canRecord:()=>mode==="questions"&&paperReady&&audioReady,pauseSource:()=>audio.pause(),onSelect:cue&&playFrom,onSubmit:()=>{audio.pause();showGuide(root,paper);if(!practice.session.historySaved){practice.session.historySaved=true;saveDone(paper.code);}}});
  // Play one question and stop where the learner should speak. Playing on from there follows the whole recording.
  let selected=1;
  function playFrom(n){
@@ -160,29 +108,29 @@ function mount(){
   if(mode==="questions")practice?.select(n);
   stopAt=mode==="questions"?cue.e[n-1]:0;audio.currentTime=cue.q[n-1];audio.play().then(()=>{if(alive&&!audio.paused)mediaError("");}).catch(e=>{if(alive&&e.name!=="AbortError")mediaError("Chưa phát được câu "+n+". Hãy thử lại.",true);});}
  function showQuestion(index){
- selected=index;
- q(".exam-native-audio-title small").textContent="Câu "+index+" / "+cue.q.length;
- q("[data-oral-prev]").disabled=index<=1;
- q("[data-oral-next]").disabled=index>=cue.q.length;
- const progress=q("[data-oral-progress]");
- if(progress.value!==index){
-  progress.value=index;
+  selected=index;
+  q(".exam-native-audio-title small").textContent="Câu "+index+" / "+totalQuestions;
+  q("[data-oral-prev]").disabled=index<=1;
+  q("[data-oral-next]").disabled=index>=totalQuestions;
   let limit=0;
   const part=configs[paper.level].parts.find(x=>index<=(limit+=x[1]));
-  if(part)q("[data-oral-title]").textContent=part[0];
-  q("[data-oral-label]").textContent="HSKK · Câu "+Math.max(1,index)+"/"+progress.max;
-  root.querySelectorAll("[data-number]").forEach(el=>el.classList.toggle("current",+el.dataset.number===index));
- }
+  q("[data-oral-title]").textContent="Câu "+index;
+  q("[data-oral-instruction]").textContent=part[0];
+  q("[data-oral-label]").textContent="HSKK · Câu "+index+"/"+totalQuestions;
+  q("[data-oral-count]").textContent=index+"/"+totalQuestions;
+  const progress=(100*index/totalQuestions)+"%";
+  q("[data-oral-nav-progress]").style.width=progress;
+  q("[data-oral-paper-progress]").style.width=progress;
+  questionButtons.forEach((button,i)=>{
+   button.classList.toggle("current",i===index-1);
+   button.setAttribute("aria-current",String(i===index-1));
+  });
  }
  q("[data-oral-nav]").hidden=!cue;
  if(cue){
   q("[data-oral-prev]").onclick=()=>playFrom(selected-1);
   q("[data-oral-next]").onclick=()=>playFrom(selected+1);
-  root.querySelectorAll("[data-number]").forEach(el=>{
-   el.tabIndex=0;el.setAttribute("role","button");el.style.cursor="pointer";
-   el.onclick=()=>playFrom(Number(el.dataset.number));
-   el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click();}};
-  });
+  if(!practice)questionButtons.forEach((button,i)=>{button.onclick=()=>playFrom(i+1);});
   showQuestion(1);
   function syncPosition(event){
    if(!alive||audio.seeking||practice?.session.active||(audio.paused&&event.type==="timeupdate"))return;
@@ -198,9 +146,8 @@ function mount(){
   audio.addEventListener("timeupdate",syncPosition);
   audio.addEventListener("seeked",syncPosition);
  }
- if(mode==="full")q(".exam-player-actions").append(start);
  host.hidden=mode!=="questions";full.hidden=mode!=="full";clock.hidden=mode!=="full";audio.controls=true;
- const paperDispose=mountViewer(q('[data-hskk-viewer="question"]'),paper.code,"question",ok=>{paperReady=ok;syncStart();});
+ const paperDispose=window.HSKExamPDF.mountOral(paper,"question",q('[data-hskk-viewer="question"]'),()=>{paperReady=true;syncStart();});
  function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
  function tick(){if(!alive)return;const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000));clock.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");if(!sec){stopTimer();status.textContent="Hết thời gian luyện tập.";if(rec?.state==="recording")rec.stop();audio.pause();}}
@@ -229,8 +176,8 @@ function mount(){
   }catch(e){release();if(alive){status.textContent="Không thể mở micro. Kiểm tra quyền truy cập.";syncStart();}}finally{busy=false;syncStart();}
  };
  stop.onclick=()=>{if(rec?.state==="recording"){rec.stop();audio.pause();}};
- finish.onclick=()=>{if(finished||!url||rec?.state==="recording")return;finished=true;finish.disabled=true;start.disabled=true;const saved=saveDone(paper.code);result.textContent=saved?"Đã hoàn thành · Đã lưu lượt luyện":"Đã hoàn thành · Không lưu được lịch sử";q("[data-hskk-review]").hidden=false;showGuide(root,paper);if(paper.hasAnswer)answerDispose=mountViewer(q('[data-hskk-viewer="answer"]'),paper.code,"answer",()=>{});if(recordingBlob&&window.HSKFreeAI)void window.HSKFreeAI.mountSpeech(q("[data-hskk-ai]"),recordingBlob);};
- dispose=()=>{alive=false;stopTimer();audio.pause();if(rec?.state==="recording")rec.stop();release();if(url)URL.revokeObjectURL(url);paperDispose();answerDispose?.();practice?.dispose();};
+ finish.onclick=()=>{if(finished||!url||rec?.state==="recording")return;finished=true;finish.disabled=true;start.disabled=true;const saved=saveDone(paper.code);result.textContent=saved?"Đã hoàn thành · Đã lưu lượt luyện":"Đã hoàn thành · Không lưu được lịch sử";q("[data-hskk-review]").hidden=false;showGuide(root,paper);if(paper.hasAnswer)answerDispose=window.HSKExamPDF.mountOral(paper,"answer",q('[data-hskk-viewer="answer"]'));if(recordingBlob&&window.HSKFreeAI)void window.HSKFreeAI.mountSpeech(q("[data-hskk-ai]"),recordingBlob);};
+ dispose=()=>{alive=false;stopTimer();audio.pause();if(rec?.state==="recording")rec.stop();release();if(url)URL.revokeObjectURL(url);paperDispose?.();answerDispose?.();practice?.dispose();};
 }
 window.HSKKRoom={render,tabs,mount};
 })();

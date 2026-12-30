@@ -1413,7 +1413,7 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
  content:"";position:absolute;z-index:-1;inset:-3px -8px -3px -6px;
  background:url("hz-net-do.webp") center/100% 100% no-repeat,url("hz-net-do.webp") center/100% 100% no-repeat;
 }
-#app .sidebar .hz-folder.is-highlighted .side-ink {color:#fffaf0}
+#app .sidebar .hz-folder.is-highlighted > .side-ink {color:#fffaf0;stroke:currentColor}
 #app .sidebar .hz-folder.is-highlighted .side-ink .f {fill:#fffaf033}
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="more"] > span {
  font-size:clamp(14px,1.25vw,17px);
@@ -1495,3 +1495,17 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
  #app main .hp-mist-review-actions input {width:100%}
  #app main .hp-mist-review-actions [data-all] {grid-column:1/-1}
 }
+
+/* An equal icon slot keeps the main navigation aligned in every state. */
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"]) > .side-ink {
+ flex:0 0 19px;width:19px;height:19px;margin:0;align-self:center;
+}
+#app .sidebar .nav :is(.hz-folder.is-highlighted,.nav-item.active) > .side-ink .k {fill:#fffaf0}
+#app main .exam-native-paper .exam-player {
+ margin:14px 0 0;border-image:none!important;border-color:var(--hz-gold-2)!important;
+}
+#app main .hskk-room .exam-native-paper [data-hskk-questions] > .panel {
+ padding:12px 0;border:0!important;box-shadow:none!important;background:transparent;
+}
+#app main .hskk-room .exam-native-paper [data-hskk-full]:not([hidden]) {margin:14px 0 0}
+#app main .hskk-room .exam-native-paper [data-hskk-full] .exam-actions {margin-top:0}

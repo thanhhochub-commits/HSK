@@ -15,15 +15,35 @@ const storageKey="hsk-duck-hskk-history-v1";
 function history(){try{return JSON.parse(localStorage.getItem(storageKey)||"{}")||{};}catch(e){return {};}}
 function saveDone(code){try{const h=history();h[code]={count:(Number(h[code]?.count)||0)+1,at:new Date().toISOString()};localStorage.setItem(storageKey,JSON.stringify(h));return true;}catch(e){return false;}}
 function tabs(kind){return '<nav class="hskk-kind-tabs" aria-label="Loại kỳ thi"><a class="'+(kind==="hsk"?"selected":"")+'" href="#exam?library=1" '+(kind==="hsk"?'aria-current="page"':'')+'><b>HSK</b><span>Nghe · Đọc · Viết</span></a><a class="'+(kind==="hskk"?"selected":"")+'" href="'+href(currentLevel())+'" '+(kind==="hskk"?'aria-current="page"':'')+'><b>HSKK</b><span>Khẩu ngữ</span></a></nav>';}
-const icon='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg>';
 const label=p=>"Đề "+String(p.number).padStart(2,"0");
 const total=c=>c.parts.reduce((a,p)=>a+p[1],0);
 const filterOptions=[["all","Tất cả"],["new","Chưa làm"],["done","Đã làm"],["ready","Có thể làm"]];
 function currentFilter(){const f=params().get("filter");return filterOptions.some(x=>x[0]===f)?f:"all";}
+// Shared exam library and audio layout. Each room keeps its own playback and scoring.
+const layout=window.HSKExamLayout={
+ library({kind,levels,title,description,total,done,extra,shown,filters,cards,modes,history}){
+  return '<div class="exam-library-frame" data-exam-library="'+kind+'">'+tabs(kind)+levels
+   +'<section class="panel exam-intro exam-library-intro"><div><h2>'+title+'</h2><p>'+description+'</p></div>'
+   +'<div class="exam-library-stats">'+[[total,"Bộ đề"],extra,[done,"Đã làm"]].map(([value,label])=>'<div><strong>'+value+'</strong><small>'+label+'</small></div>').join("")+'</div></section>'
+   +'<div class="exam-library-heading"><div><h2>Danh sách đề</h2><p>'+shown+' / '+total+' bộ đề</p></div>'+filters+'</div>'
+   +'<div class="exam-cards">'+cards+'</div>'+(!shown?'<p class="panel empty">Không có đề phù hợp với bộ lọc.</p>':"")
+   +'<aside class="exam-modes-note" aria-label="Chế độ làm đề">'+modes+'</aside>'
+   +'<section class="panel exam-history"><h2>Lịch sử làm đề</h2>'+history+'</section></div>';
+ },
+ player({title="Bài nghe",subtitle,media,actions="",status="",attrs=""}){
+  return '<section class="panel exam-native-audio exam-player" '+attrs+'>'
+   +'<div class="exam-native-audio-title"><strong>'+title+'</strong><small aria-live="polite">'+subtitle+'</small></div>'
+   +media+'<div class="exam-player-actions">'+actions+'</div>'+status+'</section>';
+ }
+};
 function renderLibrary(level){
  const c=configs[level],all=rows().filter(x=>x.level===level),done=history(),ready=all.filter(x=>x.ready).length,filter=currentFilter(),finished=all.filter(x=>done[x.code]).length;
  const shown=all.filter(x=>filter==="all"||filter==="new"&&!done[x.code]||filter==="done"&&done[x.code]||filter==="ready"&&x.ready);
- return '<div class="hskk-workspace">'+tabs("hskk")+'<nav class="exam-levels hskk-exam-levels" aria-label="Cấp độ HSKK">'+Object.entries(configs).map(([k,v])=>'<a href="'+href(k)+'" class="btn exam-level '+(k===level?"chosen":"secondary")+'" '+(k===level?'aria-current="page"':'')+'>HSKK '+v.name+'</a>').join("")+'</nav><section class="panel exam-intro exam-library-intro"><div><span class="exam-kicker">Kho đề HSKK</span><h2>Luyện thi HSKK '+c.name+'</h2><p>'+total(c)+' câu. Nghe đề, trả lời và thu âm ngay trên trình duyệt.</p></div><div class="exam-library-stats"><div><strong>'+all.length+'</strong><small>Bộ đề</small></div><div><strong>'+ready+'</strong><small>Có thể làm</small></div><div><strong>'+finished+'</strong><small>Đã làm</small></div></div></section><p class="exam-coverage-note"><b>Luyện nghe</b> không tính giờ, làm từng câu và nhận điểm ngay. <b>Thi:</b> như thi thật, có đếm giờ, nói liền mạch cả bài.</p><div class="exam-library-heading"><div><h2>Danh sách đề thi</h2><p>'+shown.length+' / '+all.length+' bộ đề</p></div><nav class="duck-exam-filters" aria-label="Lọc đề">'+filterOptions.map(([k,v])=>'<a class="btn '+(filter===k?"sm":"secondary sm")+'" href="'+href(level)+'&amp;filter='+k+'" '+(filter===k?'aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav></div><div class="exam-cards hskk-cards">'+shown.map(x=>'<article class="panel exam-card" data-hskk-card="'+x.number+'"><div class="exam-card-top"><span class="exam-paper-icon">'+icon+'</span></div><h2>'+label(x)+'</h2><div class="exam-card-meta"><span>'+total(c)+' câu</span><span>'+(x.minutes||c.minutes)+' phút</span></div><div class="exam-card-history"><span>'+(done[x.code]?"Đã làm "+Number(done[x.code].count||0)+" lần":"Chưa làm đề")+'</span></div><div class="exam-actions">'+'<a class="btn secondary exam-mode" href="'+href(level,x.code)+'">Luyện nghe</a><a class="btn exam-mode" href="'+href(level,x.code)+'&amp;mode=full">Thi</a>'+'</div></article>').join("")+'</div>'+(!shown.length?'<div class="panel empty">Không có đề phù hợp với bộ lọc.</div>':'')+'<section class="panel exam-history"><h2>Lịch sử làm đề</h2>'+(finished?all.filter(x=>done[x.code]).map(x=>'<div class="exam-history-row"><b>'+label(x)+'</b><span>Đã làm '+Number(done[x.code].count||0)+' lần</span>'+(x.ready?'<a class="btn secondary sm" href="'+href(level,x.code)+'">Làm lại</a>':'')+'</div>').join(""):'<p>Chưa có bài thi đã nộp.</p>')+'</section></div>';
+ const levels='<nav class="exam-levels hskk-exam-levels" aria-label="Cấp độ HSKK">'+Object.entries(configs).map(([k,v])=>'<a href="'+href(k)+'" class="btn exam-level '+(k===level?"chosen":"secondary")+'" '+(k===level?'aria-current="page"':'')+'>HSKK '+v.name+'</a>').join("")+'</nav>';
+ const filters='<nav class="duck-exam-filters" aria-label="Lọc đề">'+filterOptions.map(([k,v])=>'<a class="btn '+(filter===k?"sm":"secondary sm")+'" href="'+href(level)+'&amp;filter='+k+'" '+(filter===k?'aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav>';
+ const cards=shown.map(x=>'<article class="panel exam-card" data-hskk-card="'+x.number+'"><h2>'+label(x)+'</h2><div class="exam-card-meta"><span>'+total(c)+' câu</span><span>'+(x.minutes||c.minutes)+' phút</span></div><div class="exam-card-history"><span>'+(done[x.code]?"Đã làm "+Number(done[x.code].count||0)+" lần":"Chưa làm đề")+'</span></div><div class="exam-actions"><a class="btn secondary exam-mode" href="'+href(level,x.code)+'">Thử</a><a class="btn exam-mode" href="'+href(level,x.code)+'&amp;mode=full">Thi</a></div></article>').join("");
+ const log=finished?all.filter(x=>done[x.code]).map(x=>'<div class="exam-history-row"><b>'+label(x)+'</b><span>Đã làm '+Number(done[x.code].count||0)+' lần</span>'+(x.ready?'<a class="btn secondary sm" href="'+href(level,x.code)+'">Làm lại</a>':"")+'</div>').join(""):'<p>Chưa có bài thi đã nộp.</p>';
+ return layout.library({kind:"hskk",levels,title:"HSKK "+c.name,description:"Nghe câu hỏi, trả lời và thu âm ngay trên trình duyệt.",total:all.length,done:finished,extra:[ready,"Có thể làm"],shown:shown.length,filters,cards,modes:'<p><b>Thử</b> · Luyện nói từng câu, không tính giờ.</p><p><b>Thi</b> · Nói liền mạch cả bài, có đếm giờ.</p>',history:log});
 }
 function paperViewer(kind,title){
  return '<section class="panel hskk-room-panel hskk-paper-panel" data-hskk-viewer="'+kind+'"><div class="hskk-viewer-head"><h2>'+title+'</h2><button class="btn secondary sm hskk-full-button" type="button" data-hskk-expand aria-pressed="false" aria-label="Toàn màn hình"><span aria-hidden="true">⛶</span> <span data-hskk-expand-label>Toàn màn hình</span></button></div><div class="hskk-viewer-toolbar" role="group" aria-label="Điều khiển trang đề"><div class="hskk-page-nav"><button class="btn secondary sm" type="button" data-hskk-prev disabled aria-label="Trang trước">‹</button><span data-hskk-page aria-live="polite">– / –</span><button class="btn secondary sm" type="button" data-hskk-next disabled aria-label="Trang sau">›</button></div><div class="hskk-zoom-controls"><button class="btn secondary sm" type="button" data-hskk-zoom-out disabled aria-label="Thu nhỏ">−</button><span data-hskk-zoom-label>100%</span><button class="btn secondary sm" type="button" data-hskk-zoom-in disabled aria-label="Phóng to">+</button><button class="btn secondary sm" type="button" data-hskk-fit disabled>Vừa chiều rộng</button>'+(kind==="question"?'<button class="btn secondary sm" type="button" data-hskk-original disabled aria-pressed="false">Trang đầy đủ</button>':'')+'</div></div><div class="hskk-paper-content" data-hskk-canvas-wrap tabindex="0" aria-label="Nội dung PDF, cuộn để xem"><canvas data-hskk-canvas aria-label="'+title+'" hidden></canvas><p data-hskk-paper-status role="status">Đang tải nội dung…</p></div><div class="exam-actions hskk-paper-retry"><button type="button" class="btn secondary sm" data-hskk-paper-retry hidden>Tải lại nội dung</button></div></section>';
@@ -37,8 +57,13 @@ function renderRoom(p){
   return '<section><strong>'+name+'</strong><div class="oral-numbers">'+items.join("")+'</div></section>';
  }).join("");
  return '<div class="hskk-workspace hskk-room" data-hskk-paper="'+p.code+'">'
-  +'<div class="hskk-room-top"><a class="btn secondary sm" href="'+href(p.level)+'">← Về kho đề</a><strong>'+label(p)+' · '+(full?"Thi":"Thử")+'</strong></div>'
-  +'<section class="panel oral-listen"><div><strong>Luyện nghe</strong><p>'+(full?"Bài nghe và thu âm cùng bắt đầu khi bạn làm bài.":"Chọn câu để nghe và luyện nói, không tính giờ.")+'</p></div><audio controls controlslist="nodownload noremoteplayback" disableRemotePlayback preload="metadata" data-hskk-audio aria-label="Audio đề thi" src="/api/hskk-audio/'+p.code+'"></audio><div class="exam-actions" data-oral-nav><button type="button" class="btn secondary sm" data-oral-prev>Câu trước</button><button type="button" class="btn secondary sm" data-oral-next>Câu sau</button></div><p data-hskk-audio-status role="status"></p><button type="button" class="btn secondary sm" data-hskk-retry>Tải lại bài nghe</button></section>'
+  +'<div class="hskk-room-top"><a class="btn secondary sm" href="'+href(p.level)+'">← Về kho đề</a><h1>HSKK · '+label(p)+' · '+(full?"Thi":"Thử")+'</h1></div>'
+  +layout.player({
+   subtitle:full?"Nghe đề và thu âm khi bắt đầu làm bài.":"Chọn câu để nghe và luyện nói.",
+   media:'<audio controls controlslist="nodownload noremoteplayback" disableRemotePlayback preload="metadata" data-hskk-audio aria-label="Bài nghe '+label(p)+'" src="/api/hskk-audio/'+p.code+'"></audio>',
+   actions:'<div class="exam-actions" data-oral-nav><button type="button" class="btn secondary sm" data-oral-prev>Câu trước</button><button type="button" class="btn secondary sm" data-oral-next>Câu sau</button></div>',
+   status:'<div class="exam-audio-error" data-hskk-media-error hidden><small data-hskk-audio-status role="status"></small><button type="button" class="btn secondary sm" data-hskk-retry>Tải lại âm thanh</button></div>'
+  })
   +'<div class="hskk-room-grid"><section class="panel oral-main"><div class="oral-line"><strong data-oral-label>HSKK · '+c.name+' · '+total(c)+' câu</strong><div class="hskk-clock" data-hskk-clock>'+String(c.minutes).padStart(2,"0")+':00</div></div>'
   +'<progress data-oral-progress value="0" max="'+total(c)+'" aria-label="Vị trí bài nghe"></progress><h2 data-oral-title>'+c.parts[0][0]+'</h2>'
   +paperViewer("question",label(p))+'</section><div class="hskk-room-controls">'
@@ -133,9 +158,10 @@ function mount(){
   if(!cue||!alive||!cue.q.hasOwnProperty(n-1)||practice?.session.active||practice?.session.busy)return;
   showQuestion(n);
   if(mode==="questions")practice?.select(n);
-  stopAt=mode==="questions"?cue.e[n-1]:0;audio.currentTime=cue.q[n-1];audio.play().then(()=>{if(alive&&!audio.paused)q("[data-hskk-audio-status]").textContent="";}).catch(e=>{if(alive&&e.name!=="AbortError")q("[data-hskk-audio-status]").textContent="Chưa phát được câu "+n+". Hãy bấm nút phát.";});}
+  stopAt=mode==="questions"?cue.e[n-1]:0;audio.currentTime=cue.q[n-1];audio.play().then(()=>{if(alive&&!audio.paused)mediaError("");}).catch(e=>{if(alive&&e.name!=="AbortError")mediaError("Chưa phát được câu "+n+". Hãy thử lại.",true);});}
  function showQuestion(index){
  selected=index;
+ q(".exam-native-audio-title small").textContent="Câu "+index+" / "+cue.q.length;
  q("[data-oral-prev]").disabled=index<=1;
  q("[data-oral-next]").disabled=index>=cue.q.length;
  const progress=q("[data-oral-progress]");
@@ -163,7 +189,7 @@ function mount(){
    const t=audio.currentTime;
    if(event.type==="seeked"&&Math.abs(t-cue.q[selected-1])>.25)stopAt=0;
    if(stopAt&&t>=stopAt){
-    stopAt=0;audio.pause();q("[data-hskk-audio-status]").textContent="Bấm thu âm để trả lời.";return;
+    stopAt=0;audio.pause();mediaError("Bấm thu âm để trả lời.");return;
    }
    const n=Math.max(1,1+cue.q.findLastIndex(at=>at<=t+.025));
    if(n!==selected)showQuestion(n);
@@ -172,17 +198,23 @@ function mount(){
   audio.addEventListener("timeupdate",syncPosition);
   audio.addEventListener("seeked",syncPosition);
  }
- if(mode==="full")q(".oral-listen").append(start);
+ if(mode==="full")q(".exam-player-actions").append(start);
  host.hidden=mode!=="questions";full.hidden=mode!=="full";clock.hidden=mode!=="full";audio.controls=true;
  const paperDispose=mountViewer(q('[data-hskk-viewer="question"]'),paper.code,"question",ok=>{paperReady=ok;syncStart();});
  function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
  function tick(){if(!alive)return;const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000));clock.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");if(!sec){stopTimer();status.textContent="Hết thời gian luyện tập.";if(rec?.state==="recording")rec.stop();audio.pause();}}
- function audioLoaded(){if(alive){audioReady=true;q("[data-hskk-audio-status]").textContent="";syncStart();}}
+ function mediaError(message, retry=false){
+  const panel=q("[data-hskk-media-error]");
+  panel.hidden=!message;
+  q("[data-hskk-audio-status]").textContent=message;
+  q("[data-hskk-retry]").hidden=!retry;
+ }
+ function audioLoaded(){if(alive){audioReady=true;mediaError("");syncStart();}}
  audio.addEventListener("loadedmetadata",audioLoaded);audio.addEventListener("canplay",audioLoaded);
- audio.addEventListener("error",()=>{if(alive){audioReady=false;syncStart();q("[data-hskk-audio-status]").textContent="Không tải được bài nghe. Vui lòng thử lại.";}});if(audio.readyState>=1)audioLoaded();
- for(const type of ["playing","pause"])audio.addEventListener(type,()=>{if(type==="pause"?stopAt:!stopAt)q("[data-hskk-audio-status]").textContent="";});
- q("[data-hskk-retry]").onclick=()=>{audioReady=false;syncStart();q("[data-hskk-audio-status]").textContent="";audio.load();if(mode==="questions")audio.play().catch(()=>{});};
+ audio.addEventListener("error",()=>{if(alive){audioReady=false;syncStart();mediaError("Không tải được bài nghe. Vui lòng thử lại.",true);}});if(audio.readyState>=1)audioLoaded();
+ for(const type of ["playing","pause"])audio.addEventListener(type,()=>{if(type==="pause"?stopAt:!stopAt)mediaError("");});
+ q("[data-hskk-retry]").onclick=()=>{audioReady=false;syncStart();mediaError("");audio.load();if(mode==="questions")audio.play().catch(()=>{});};
  start.onclick=async()=>{
   if(mode!=="full"||busy||finished||rec?.state==="recording"||!paperReady||!audioReady)return;
   if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){status.textContent="Trình duyệt chưa hỗ trợ thu âm.";return;}

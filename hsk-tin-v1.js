@@ -134,7 +134,12 @@ function badge(){
  const n=unread(),t=n>99?"99+":String(n);document.title=(n?"("+t+") ":"")+HP_TITLE;
  const b=$("#zlBall em");if(b){b.textContent=t;b.hidden=!n;}$("#zlBall")?.setAttribute("aria-label",n?"Tin nhắn, "+n+" mục mới":"Tin nhắn");
  faceBall();
- const nav=$('.sidebar [data-to="chat"]');if(nav){let e=nav.querySelector("em");if(!e){e=document.createElement("em");e.className="zl-n";nav.append(e);}e.textContent=t;e.hidden=!n;}
+ document.querySelectorAll('.sidebar [data-to="chat"]').forEach(nav=>{
+  let badge=nav.querySelector("em.zl-n");
+  if(!badge&&!n)return;
+  if(!badge){badge=document.createElement("em");badge.className="zl-n";nav.append(badge);}
+  badge.textContent=t;badge.hidden=!n;
+ });
 }
 
 /* ---------- drawing ---------- */

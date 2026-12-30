@@ -9,7 +9,8 @@ const api=read("functions/api/hskk-audio/[code].js");
 for(const paper of HSKKSourceCatalog){
  context.location.hash="#exam?library=1&kind=hskk&level="+paper.level+"&paper="+paper.code;
  const html=HSKKRoom.render();
- assert.ok(html.includes("Luyện nghe"),paper.code);
+ assert.match(html,/class="panel exam-native-audio exam-player"/,paper.code);
+ assert.match(html,/<audio controls[^>]+data-hskk-audio/,paper.code);
  assert.ok(paper.ready&&api.includes('"'+paper.code+'"')&&html.includes('/api/hskk-audio/'+paper.code),paper.code);
  context.location.hash+="&mode=full";
  assert.match(HSKKRoom.render(),/data-hskk-start/);

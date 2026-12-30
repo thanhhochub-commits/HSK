@@ -64,7 +64,10 @@
  function menu(old,next){ // the menu keeps its elements, its scroll position and its living painting
   ["open","duck-compact"].forEach(function(c){old.classList.toggle(c,next.classList.contains(c));});
   var a=old.querySelectorAll("button"),b=next.querySelectorAll("button");if(a.length!==b.length)return false;
-  a.forEach(function(x,i){attrs(x,b[i],["class","aria-current","aria-expanded","aria-label","title"]);same(x,b[i]);});return true;
+  a.forEach(function(x,i){attrs(x,b[i],["class","aria-current","aria-expanded","aria-label","title"]);same(x,b[i]);});
+  var folders=next.querySelectorAll(".hz-branches");
+  old.querySelectorAll(".hz-branches").forEach(function(branch,i){branch.inert=folders[i].inert;});
+  return true;
  }
  function bar(old,next){
   var a=old.querySelector(".topbar-location strong"),b=next.querySelector(".topbar-location strong");

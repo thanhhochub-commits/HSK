@@ -123,7 +123,8 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ---------- mistake notebook ---------- */
-const M={f:"all",run:null};
+const M={f:"all",limit:10,run:null};
+const mistakeFilter=items=>items.filter(x=>M.f==="all"||x.t===M.f);
 titles.mistakes=()=>["Sổ lỗi sai","Câu bạn làm sai tự vào đây. Trả lời đúng hai lần thì câu đó rời sổ."];
 const KIND={all:"Tất cả",word:"Từ vựng",q:"Bài học",exam:"Đề thi"};
 function pastExams(){const p=S();if(p.imported)return;p.imported=1;for(const r of A.examHistory().slice(0,10).reverse())if(r.wrongs?.length)HP.missExam(r.code,A.examName(r.code),r.wrongs.filter(w=>!p.mist.some(m=>m.k==="e:"+r.code+":"+w.number)));A.save();}
@@ -136,13 +137,22 @@ pages.mistakes=()=>{
  pastExams();const all=S().mist,R=M.run;
  if(R){
   const it=R.items[R.i];
-  if(!it)return '<section class="panel hp-done"><h2>Đúng '+R.right+' / '+R.items.length+' câu</h2><p>'+(R.out?R.out+" câu đã rời sổ.":"Ôn thêm một lượt nữa để các câu này rời sổ.")+'</p><div class="hp-tools">'+(all.some(x=>x.t!=="exam")?btn("Ôn lượt nữa","miRun"):"")+btn("Về sổ lỗi sai","miStop","","secondary")+'</div></section>';
-  const q=it.q;
+  if(!it)return '<section class="panel hp-done"><h2>Đúng '+R.right+' / '+R.items.length+' câu</h2><p>'+(R.out?R.out+" câu đã rời sổ.":"Ôn thêm một lượt nữa để các câu này rời sổ.")+'</p><div class="hp-tools">'+(mistakeFilter(all).length?btn("Ôn lượt nữa","miRun",R.all?'data-all="1"':""):"")+btn("Về sổ lỗi sai","miStop","","secondary")+'</div></section>';
+  if(it.x.t==="exam"){
+   const x=it.x;
+   return '<section class="panel hp-quiz">'+bar(R.i,R.items.length)+'<p class="hp-dim">Đề thi · Tự đối chiếu</p><h2>'+esc(x.title)+' · Câu '+x.no+'</h2>'
+    +'<p>'+(x.your?'Bạn đã chọn <b>'+esc(x.your)+'</b>.':"Bạn chưa trả lời câu này.")+'</p>'
+    +'<details class="hp-mist-answer"><summary>Xem đáp án</summary><p><b>'+esc(x.ans)+'</b></p></details>'
+    +'<div class="hp-tools">'+btn("Xem bài làm","miExam",'data-c="'+esc(x.code)+'"',"secondary sm")+btn("Ôn lại sau","miRecall",'data-correct="0"',"secondary")+btn("Đã nhớ","miRecall",'data-correct="1"')+'</div></section>';
+  }
+  const q=it.q||(it.q=mistakeQuestion(it.x));
   return '<section class="panel hp-quiz">'+bar(R.i+(R.pick==null?0:1),R.items.length)+'<p class="hp-dim">'+(q.label||it.x.src)+'</p><h2 class="hp-ask'+(HAN.test(q.ask)&&q.ask.length<=6?" is-han":"")+'">'+esc(q.ask)+'</h2>'+HP.optsHtml(q,"miPick",R.pick)+(R.pick==null?"":'<p class="hp-why">'+(R.pick===q.a?"Đúng rồi. ":"Chưa đúng. ")+(it.x.t==="word"?'<b lang="zh-CN">'+esc(it.x.h)+'</b> '+esc(it.x.p)+' · '+esc(it.x.v):esc(it.x.why||"Đáp án: "+q.opts[q.a]))+'</p>'+btn("Câu tiếp theo","miNext"))+'</section>';
  }
- const list=all.filter(x=>M.f==="all"||x.t===M.f),can=all.filter(x=>x.t!=="exam").length;
+ const list=mistakeFilter(all);
  if(!all.length)return '<section class="panel hp-done"><h2>Chưa có lỗi nào</h2><p>Làm đề, luyện từ hoặc chơi game. Câu sai sẽ tự được ghi vào sổ này.</p><div class="hp-tools">'+link("Luyện đề","exam")+link("Chơi game","games","secondary")+'</div></section>';
- return '<section class="panel hp-hero-row"><div><h2>'+all.length+' câu cần ôn</h2><p>'+(can?"Mỗi lượt ôn tối đa 10 câu, ưu tiên câu sai nhiều nhất.":"Các câu này nằm trong đề thi. Mở bài làm để xem lại từng câu.")+'</p></div>'+(can?btn("Ôn "+Math.min(10,can)+" câu","miRun"):"")+'</section>'
+ const limit=Math.min(M.limit,list.length);
+ return '<section class="panel hp-hero-row hp-mist-overview"><div><h2>'+list.length+' câu cần ôn</h2><p>'+(list.length?'Ưu tiên câu sai nhiều nhất trong nhóm '+KIND[M.f].toLowerCase()+'.':'Nhóm này chưa có câu sai.')+'</p></div>'
+  +(list.length?'<form class="hp-mist-review" data-mistake-form><label for="hpMistLimit">Số câu ôn</label><div class="hp-mist-review-actions"><input id="hpMistLimit" class="field" type="number" inputmode="numeric" min="1" max="'+list.length+'" step="1" required value="'+limit+'"><button type="submit" class="btn">Bắt đầu ôn</button>'+btn("Ôn tất cả","miRun",'data-all="1"',"secondary")+'</div></form>':"")+'</section>'
   +'<div class="hp-tabs" role="group" aria-label="Lọc lỗi sai">'+Object.entries(KIND).map(([k,v])=>'<button type="button" data-hp="miTab" data-k="'+k+'" aria-pressed="'+(M.f===k)+'">'+v+' <small>'+(k==="all"?all.length:all.filter(x=>x.t===k).length)+'</small></button>').join("")+'</div>'
   +'<section class="panel hp-list"><ul>'+(list.slice(0,60).map(mistRow).join("")||'<li class="hp-dim">Không có lỗi thuộc nhóm này.</li>')+'</ul>'+(list.length>60?'<p class="small-note">Đang hiện 60 câu mới nhất trong '+list.length+' câu.</p>':"")+'</section>';
 };
@@ -150,17 +160,50 @@ const bar=(n,t)=>'<div class="hp-bar" role="progressbar" aria-valuemin="0" aria-
 acts.miTab=el=>{M.f=el.dataset.k;HP.paint();};
 acts.miDrop=el=>{S().mist=S().mist.filter(x=>x.k!==el.dataset.k);A.save();HP.paint();};
 acts.miExam=el=>{const i=A.examHistory().findIndex(r=>r.code===el.dataset.c);if(i<0){A.go("exam?library=1");return;}A.state.examReviewIndex=i;A.save();A.go("exam-result");};
-acts.miRun=()=>{
- const items=S().mist.filter(x=>x.t!=="exam").sort((a,b)=>b.n-a.n||a.at-b.at).slice(0,10).map(x=>{
-  if(x.t==="word")return {x,q:HP.ask(x,["hv","vh","hp"][Math.floor(Math.random()*3)],HP.pool(x.level||1))};
-  const o=shuffle(x.opts.slice());return {x,q:{ask:x.q,opts:o,a:o.indexOf(x.opts[x.a]),zh:o.every(y=>HAN.test(y))}};});
- M.run={items,i:0,pick:null,right:0,out:0};HP.paint();window.scrollTo(0,0);
+function mistakeQuestion(x){
+ if(x.t==="word")return HP.ask(x,["hv","vh","hp"][Math.floor(Math.random()*3)],HP.pool(x.level||1));
+ const options=shuffle(x.opts.map((label,index)=>({label,index})));
+ return {ask:x.q,opts:options.map(o=>o.label),a:options.findIndex(o=>o.index===x.a),zh:options.every(o=>HAN.test(o.label))};
+}
+acts.miRun=el=>{
+ const sorted=mistakeFilter(S().mist).sort((a,b)=>b.n-a.n||a.at-b.at);
+ if(!sorted.length)return;
+ const all=el?.dataset.all==="1",limit=Math.min(M.limit,sorted.length);
+ M.run={items:(all?sorted:sorted.slice(0,limit)).map(x=>({x})),all,i:0,pick:null,right:0,out:0};
+ HP.paint();
+ window.scrollTo(0,0);
 };
+document.addEventListener("submit",e=>{
+ if(!e.target.matches("[data-mistake-form]"))return;
+ e.preventDefault();
+ const input=e.target.querySelector("input");
+ if(!input.reportValidity())return;
+ M.limit=input.valueAsNumber;
+ acts.miRun();
+});
 acts.miStop=()=>{M.run=null;HP.paint();};
+function recordMistakeReview(run,item,correct){
+ const x=S().mist.find(y=>y.k===item.x.k);
+ if(correct){
+  run.right++;
+  if(item.x.t!=="exam")A.earn(3,"fixed");
+  if(x){
+   x.ok=(x.ok||0)+1;
+   if(x.ok>=2){S().mist=S().mist.filter(y=>y!==x);run.out++;}
+  }
+ }else if(x){x.ok=0;x.n++;x.at=Date.now();}
+ A.save();
+}
 acts.miPick=el=>{
- const R=M.run,it=R?.items[R.i];if(!it||R.pick!=null)return;R.pick=+el.dataset.i;const x=S().mist.find(y=>y.k===it.x.k);
- if(R.pick===it.q.a){R.right++;A.earn(3,"fixed");if(x){x.ok=(x.ok||0)+1;if(x.ok>=2){S().mist=S().mist.filter(y=>y!==x);R.out++;}}}else if(x){x.ok=0;x.n++;x.at=Date.now();}
- A.save();HP.paint();
+ const R=M.run,it=R?.items[R.i];if(!it?.q||R.pick!=null)return;
+ R.pick=+el.dataset.i;
+ recordMistakeReview(R,it,R.pick===it.q.a);
+ HP.paint();
+};
+acts.miRecall=el=>{
+ const R=M.run,it=R?.items[R.i];if(it?.x.t!=="exam")return;
+ recordMistakeReview(R,it,el.dataset.correct==="1");
+ acts.miNext();
 };
 acts.miNext=()=>{if(M.run){M.run.i++;M.run.pick=null;HP.paint();}};
 

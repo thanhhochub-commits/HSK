@@ -205,3 +205,6 @@ for(const name of ["index.html","duck-original-practice.html"]){
  if(!(await fs.readFile(path.join(output,name),"utf8")).includes("hsk-speech.js?h="))throw Error("Missing versioned speech player in "+name);
 }
 await import("./test-speech.mjs");
+
+await import("./test-exam-cues.mjs");
+await import("./test-oral-playback.mjs");

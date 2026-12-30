@@ -32,13 +32,13 @@ export async function onRequestGet({request,params,env}){
   const range=parseRange(request.headers.get("Range"),size);
   if(range===false)return fail(416,"Invalid range",{"Content-Range":"bytes */"+size});
   const url=new URL("/oral-audio/"+code+".mp3",request.url);
-  const headers=range?{Range:"bytes="+range[0]+"-"+range[1]}:{};
-  const r=await env.ASSETS.fetch(new Request(url,{headers}));
-  if(range&&r.status===206&&r.headers.get("content-range")==="bytes "+range[0]+"-"+range[1]+"/"+size)return output(r.body,size,range);
-  if(r.status!==200||Number(r.headers.get("Content-Length"))!==size){await r.body?.cancel();return fail(503,"Missing recording");}
-  if(!range||range[0]===0&&range[1]===size-1)return output(r.body,size,range);
+  const r=await env.ASSETS.fetch(new Request(url,{method:"GET"}));
+  if(!r.ok)return fail(503,"Missing recording");
+  if((!range||range[0]===0&&range[1]===size-1)&&Number(r.headers.get("content-length"))===size)return output(r.body,size,range);
+  // Static assets can have no declared Content-Length. Verify the decoded bytes.
   const bytes=new Uint8Array(await r.arrayBuffer());
-  return output(bytes.subarray(range[0],range[1]+1),size,range);
+  if(bytes.length!==size||!mp3(bytes))return fail(503,"Invalid recording");
+  return output(range?bytes.subarray(range[0],range[1]+1):bytes,size,range);
  }
  if(!Object.prototype.hasOwnProperty.call(assets,code))return fail(404,"Audio unavailable");
  const [id,size]=assets[code],range=parseRange(request.headers.get("Range"),size);

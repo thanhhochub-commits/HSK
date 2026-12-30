@@ -173,12 +173,63 @@ function fromQuestion(bytes,cue,n){
  const fields=from+head.length;view.setUint32(fields,3);view.setUint32(fields+4,cue.n[n-1]);view.setUint32(fields+8,bytes.length-from);
  return bytes.subarray(from);
 }
+// The mapped HSK 3–6 recordings have exact byte counts in the cue table.
+// Forward a verified byte range instead of downloading and hashing the entire MP3 per seek.
+async function audioSlice(id,size,lo,hi){
+ const length=hi-lo+1;
+ const r=await fetch("https://drive.usercontent.google.com/download?id="+id+"&export=download&confirm=t",{
+  headers:{Range:"bytes="+lo+"-"+hi,"Accept-Encoding":"identity",Accept:"audio/mpeg,application/octet-stream"},
+  redirect:"follow",signal:AbortSignal.timeout(45000)
+ });
+ const host=new URL(r.url).hostname;
+ const declared=r.headers.get("content-length");
+ if(!r.body||!(host==="drive.google.com"||host==="drive.usercontent.google.com"||host.endsWith(".googleusercontent.com"))||
+    !/^(audio\/mpeg|application\/octet-stream)/i.test(r.headers.get("content-type")||"")||
+    (declared!==null&&Number(declared)!==length)||
+    !(r.status===206&&r.headers.get("content-range")==="bytes "+lo+"-"+hi+"/"+size||
+      r.status===200&&length===size&&Number(declared)===size)){
+   await r.body?.cancel();throw Error("Recording range unavailable");
+ }
+ return r;
+}
+async function mappedAudio(request,id,cue,n){
+ const offset=n?cue.q[n-1]:0;
+ const prefix=n&&cue.h?cue.h[1]-cue.h[0]:0;
+ const length=cue.s-offset+prefix;
+ const range=audioByteRange(request.headers.get("Range"),length);
+ if(range===false)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+length}});
+ const [lo,hi]=range||[0,length-1],count=hi-lo+1;
+ const headers={"Content-Type":"audio/mpeg","Content-Length":String(count),"Accept-Ranges":"bytes","X-Content-Type-Options":"nosniff","Cache-Control":"private, max-age=3600"};
+ if(range)headers["Content-Range"]="bytes "+lo+"-"+hi+"/"+length;
+ const reply=body=>new Response(body,{status:range?206:200,headers});
+ if(lo>=prefix){
+   const r=await audioSlice(id,cue.s,offset+lo-prefix,offset+hi-prefix);
+   return reply(r.body);
+ }
+ // Rebuild a single Xing header frame. Its offsets are relative to this question.
+ const [begin,end,tag]=cue.h,fields=tag+4-begin;
+ const original=await audioSlice(id,cue.s,begin,end-1);
+ const head=new Uint8Array(await original.arrayBuffer());
+ if(head.length!==prefix)throw Error("Invalid MP3 frame");
+ head.fill(0,fields);
+ const view=new DataView(head.buffer);
+ view.setUint32(fields,3);view.setUint32(fields+4,cue.n[n-1]);view.setUint32(fields+8,length);
+ if(hi<prefix)return reply(head.slice(lo,hi+1));
+ const tail=await audioSlice(id,cue.s,offset,offset+hi-prefix);
+ const pipe=new FixedLengthStream(count);
+ const writer=pipe.writable.getWriter();
+ writer.write(head.subarray(lo)).then(()=>{
+   writer.releaseLock();return tail.body.pipeTo(pipe.writable);
+ }).catch(()=>{tail.body.cancel().catch(()=>{});pipe.writable.abort().catch(()=>{});});
+ return reply(pipe.readable);
+}
 export async function onRequestGet({request,params}){
  const query=new URL(request.url).searchParams,kind=query.get("kind"),question=query.get("q"),code=String(params.code);
  if(!Object.prototype.hasOwnProperty.call(assets,code)||!["pdf","audio"].includes(kind))return fail(404);
  if(question!==null&&(kind!=="audio"||!/^[1-9]\d?$/.test(question)||!cues[code]?.q[question-1]))return fail(404);
  const [id,size,hash]=assets[code][kind];
  try{
+  if(kind==="audio"&&!hash&&cues[code]?.s<=size)return await mappedAudio(request,id,cues[code],Number(question));
   const r=await fetch("https://drive.google.com/uc?export=download&id="+id,{redirect:"follow",headers:{"Accept":kind==="pdf"?"application/pdf":"audio/mpeg,application/octet-stream"},signal:AbortSignal.timeout(15000)});
   if(!r.ok)return fail(503);
   const host=new URL(r.url).hostname;

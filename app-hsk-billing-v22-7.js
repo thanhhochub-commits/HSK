@@ -490,8 +490,8 @@ function duckListenRate(value){var n=Number(value===undefined?state.settings.lis
 function duckListenRateLabel(n){return n.toFixed(1).replace(".",",")+"×";}
 function duckListenRateControl(){var rate=duckListenRate();return '<div class="duck-listen-speed"><label for="duckListenRate">Tốc độ đọc</label><select id="duckListenRate" aria-label="Tốc độ đọc">'+Array.from({length:11},(_,i)=>{var n=(5+i)/10;return '<option value="'+n+'" '+(n===rate?"selected":"")+'>'+duckListenRateLabel(n)+'</option>';}).join("")+'</select></div>';}
 function duckListenPlayIcon(){return '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor" stroke="none"/></svg>';}
-function duckListenPaintPlayback(active,message){var player=document.querySelector(".duck-listen-shared .duck-listen-player"),status=document.getElementById("duckV8AudioStatus");if(player){player.classList.toggle("is-playing",active);var btn=player.querySelector("[data-action=duckV8Listen]");if(btn){btn.setAttribute("aria-label",active?"Dừng đọc":"Phát câu nghe");btn.setAttribute("aria-pressed",String(active));btn.innerHTML=active?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>':duckListenPlayIcon();}var label=player.querySelector(".duck-listen-play-label");if(label)label.textContent=active?"Đang phát câu nghe":"Phát câu nghe";}if(status)status.textContent=message;}
-function duckListenStop(message){++duckListenSerial;var was=!!duckListenSpeech;duckListenSpeech=null;if(was)duckStopHands();if(message)duckListenPaintPlayback(false,message);}
+function duckListenPaintPlayback(active,message){var player=document.querySelector(".duck-listen-shared .duck-listen-player"),status=document.getElementById("duckV8AudioStatus");if(player){player.classList.toggle("is-playing",active);var btn=player.querySelector("[data-action=duckV8Listen]");if(btn){btn.setAttribute("aria-label",active?"Dừng đọc":"Phát câu nghe");btn.setAttribute("aria-pressed",String(active));btn.innerHTML=active?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>':duckListenPlayIcon();}var label=player.querySelector(".duck-listen-play-label");if(label)label.textContent=active?"Dừng đọc":"Phát câu nghe";}if(status)status.textContent=message||"Nghe lại không giới hạn";}
+function duckListenStop(){++duckListenSerial;var was=!!duckListenSpeech;duckListenSpeech=null;if(was)duckStopHands();if(was)duckListenPaintPlayback(false);}
 function duckListenPlay(l){
  var item=l&&duckV8ListeningItem(l);if(!item)return;
  duckListenStop();
@@ -500,13 +500,12 @@ function duckListenPlay(l){
    if(serial!==duckListenSerial)return;
    duckListenSpeech=null;duckListenPaintPlayback(false,message);
  }
- duckListenSpeech=true;duckListenPaintPlayback(true,"Đang chuẩn bị phát…");
+ duckListenSpeech=true;duckListenPaintPlayback(true);
  window.HSKSpeech.play(item.h,{
    rate:duckListenRate(),
-   start:rate=>{if(serial===duckListenSerial)duckListenPaintPlayback(true,"Đang đọc · "+duckListenRateLabel(rate));},
-   end:()=>done("Đã phát xong · Nhấn phát để nghe lại."),
-   cancel:()=>done("Đã dừng."),
-   error:()=>done("Không phát được. Hãy kiểm tra giọng tiếng Trung trên thiết bị.")
+   end:()=>done(),
+   cancel:()=>done(),
+   error:()=>done("Không phát được. Hãy kiểm tra kết nối hoặc giọng tiếng Trung trên thiết bị.")
  });
 }
 function duckSharedListening(l){
@@ -1791,7 +1790,7 @@ function render(){learnedSource=null;duckLessonRoute();if(!duckTextsReady())retu
  if(page==="discover")duckResults();
  var restoredSidebar=root.querySelector(".sidebar .nav");if(restoredSidebar){if(restoredSidebar!==priorSidebar||changed&&page==="home")restoredSidebar.scrollTop=changed&&page==="home"?0:priorSidebarScroll;if(changed&&page!=="home"){var currentNav=restoredSidebar.querySelector(".nav-item.active");if(currentNav){var navRect=restoredSidebar.getBoundingClientRect(),itemRect=currentNav.getBoundingClientRect();if(itemRect.top<navRect.top)restoredSidebar.scrollTop+=itemRect.top-navRect.top-6;else if(itemRect.bottom>navRect.bottom)restoredSidebar.scrollTop+=itemRect.bottom-navRect.bottom+6;}}}if(!changed&&editingId&&editingId!=="duckLinkedInput"){var restoredInput=document.getElementById(editingId);if(restoredInput){restoredInput.value=editingValue;try{restoredInput.focus({preventScroll:true});}catch(ignore){restoredInput.focus();}}}if(page==="flashcards"&&duckLessonRoom){duckLessonRestore();}if(changed&&!shell||duckGoTop)window.scrollTo(0,0);duckGoTop=false;window.HSKExamPDF?.cleanup();window.HSKKRoom?.mount();window.HSKPlus.mounted(page);if(page==="exam-result"&&window.HSKFreeAI){const r=examHistory()[state.examReviewIndex||0],b=r&&examBook(r.code),n=(b?.parts?.[0]||0)+(b?.parts?.[1]||0);if(b?.parts?.[2]&&Array.isArray(r.answers)){const items=r.answers.slice(n,n+b.parts[2]).map((answer,i)=>({number:n+i+1,answer:String(answer||"").trim()})).filter(x=>x.answer);if(items.length){const host=document.createElement("div"),main=root.querySelector("main");if(main){main.insertBefore(host,main.querySelector(".footer"));void window.HSKFreeAI.mountText(host,{kind:"hsk",level:Number(b.level),code:b.code,items},grades=>{r.aiWritingV3=grades.filter(x=>x.scope==="source"&&Number.isInteger(x.score)&&x.score>=0&&x.score<=100).map(x=>({number:x.number,answer:String(r.answers[x.number-1]||"").trim(),scope:x.scope,score:x.score,max:x.max}));save();if(urlPage()==="exam-result"&&examHistory()[state.examReviewIndex||0]===r){const score=document.getElementById("examHskPracticeScore"),review=document.getElementById("examWritingReview");if(score)score.outerHTML=examPracticeScoreHTML(b,r);if(review)review.outerHTML=examPracticeWritingHTML(b,r);}});}}}}if(page==="exam"&&window.HSKAdvancedRoom?.active())window.HSKAdvancedRoom.mount();if(page==="exam"&&exam){updateClock();if(exam&&examNativeHas(examBook(exam.code)))window.HSKExamNative.mount(exam.code,examNativeReady,exam,examDraftSave);}}
 function say(text,speed){
- duckListenStop("Đã dừng.");
+ duckListenStop();
  window.HSKSpeech.play(text,{rate:speed,error:()=>alert("Chưa phát được. Hãy kiểm tra mạng hoặc bật giọng tiếng Trung trên thiết bị.")});
 }
 function markLearn(id){if(state.learned.indexOf(id)>=0)return;if(duckChapterWords.has(id))duckScheduleWord(id,true);else{state.learned.push(id);earn(10,"learned");if(!state.reviews[id])state.reviews[id]={interval:1,repetitions:1,next:Date.now()+86400000};save();}render();}
@@ -2069,7 +2068,7 @@ case "duckGrammarAnswer":{const p=duckGrammarSelected(),q=p&&duckGrammarQuestion
 case "duckListenLevel":{var level=Number(el.dataset.id),items=duckStudyBooks(level===79?7:level),l=items.find(x=>x.id===state.settings.activeBooksV728?.[level])||items[0];if(l)go(duckListenURL(l,null,"listening"));break;}
 case "duckListenBook":{var l=duckBook(el.dataset.book);if(l)go(duckListenURL(l,null,"listening"));break;}
 case "duckV8AudioSelect":{var l=duckBook(el.dataset.book),item=l&&duckListenItems(l).find(x=>x.id===el.dataset.value);if(item){duckListenStop();if(duckLessonRoom?.key===l.id&&duckLessonRoom.stage==="listen"&&urlPage()==="flashcards"){duckLessonRoom.audio=item.id;render();}else go(duckListenURL(l,item,urlPage()));}break;}
-case "duckV8Listen":{if(duckListenSpeech){duckListenStop("Đã dừng · Nhấn phát để nghe lại.");}else duckListenPlay(duckBook(el.dataset.book));break;}
+case "duckV8Listen":{if(duckListenSpeech){duckListenStop();}else duckListenPlay(duckBook(el.dataset.book));break;}
 case "duckV8Hint":{var l=duckBook(el.dataset.book),item=l&&duckV8ListeningItem(l),out=document.getElementById("duckLinkedFeedback");if(item&&out)out.textContent="Gợi ý nghĩa: "+item.v;break;}
 case "duckV812Reveal":{var l=duckBook(el.dataset.book),item=l&&duckV8ListeningItem(l),out=document.getElementById("duckListenAnswer");if(!item||!out)break;var open=out.hidden;out.hidden=!open;out.innerHTML=open?'<b lang="zh-CN">'+esc(item.h)+'</b><p>'+esc(item.v)+'</p><small>Xem đáp án không tính hoàn thành.</small>':"";el.textContent=open?"Ẩn đáp án":"Xem đáp án";el.setAttribute("aria-expanded",String(open));break;}
 case "duckV8Dictation":{var l=duckBook(el.dataset.book),item=l&&duckV8ListeningItem(l),input=document.getElementById("duckLinkedInput"),out=document.getElementById("duckLinkedFeedback");if(!item||!input||!out)break;if(!input.value.trim()){out.textContent="Nhập câu vừa nghe.";break;}if(duckListenKey({h:input.value})!==duckListenKey(item)){window.HSKPlus.missQ("Câu tiếng Trung nào có nghĩa: "+item.v,[item.h].concat([7,19,31].map(k=>LISTEN[(l.n*13+k)%LISTEN.length].h)),0,item.h+" · "+item.v,"Nghe chép chính tả");out.textContent="Chưa khớp câu mẫu. Hãy nghe lại hoặc xem gợi ý.";break;}var ids=duckV8Heard(l),key=duckListenKey(item);if(!ids.includes(key)){duckLinkedSave(l.id,{heardV812:ids.concat(key)});earn(3,"listened");}var next=duckListenItems(l).find(x=>!duckV8Heard(l).includes(duckListenKey(x)));out.innerHTML='<div class="notice"><b>Chính xác!</b><p>'+esc(item.h)+' · '+esc(item.v)+'</p></div>'+(next?button("Câu chưa đạt tiếp theo","duckV8AudioSelect",'data-book="'+l.id+'" data-value="'+next.id+'"',""):button("Tiếp: Luyện tập →","duckLinkedStep",'data-book="'+l.id+'" data-value="practice"',""));duckListenRefresh(l);break;}
@@ -2139,7 +2138,7 @@ case "restoreRecovery":{var inp=document.getElementById("hsk-recovery-input");wi
 case "checkPayment":window.HSKPayment?.checkPayment().catch(function(e){alert(e.message);});break;
 case "menu":mobileOpen=!mobileOpen;root.querySelector(".sidebar")?.classList.toggle("open",mobileOpen);break;
 case "learn":markLearn(id);break;
-case "speak":{var w=duckPackWord(duckSession?duckPack(duckSession.key):duckPractice?duckPack(duckPractice.key):null,id);if(w)say(w.h);break;}
+case "speak":{var w=duckPackWord(duckSession?duckPack(duckSession.key):duckPractice?duckPack(duckPractice.key):null,id)||duckWord(id);if(w)say(w.h);break;}
 case "duckFlashSetup":duckFlashSetup(duckSession&&duckPack(duckSession.key));break;
 case "flashSpeakExample":{var ex=flashExampleV714(flashCurrentWord());if(ex?.cn)say(ex.cn);break;}
 case "flashTranslateExample":flashTranslateExampleV717();break;

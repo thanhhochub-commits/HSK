@@ -28,7 +28,7 @@ console.log("PASS original voice choice, late voices, speed, replacement and err
 
 let source;
 class Audio{
- constructor(){source=this;}
+ constructor(){source=this;this.currentTime=0;}
  play(){this.running=true;this.onplaying();return Promise.resolve();}
  pause(){this.running=false;}
 }
@@ -40,5 +40,23 @@ log=[];mobile.HSKSpeech.play("你好",opts);
 assert.ok(source.running);assert.equal(new URL(source.src).searchParams.get("q"),"你好");
 source.onended();assert.deepEqual(log,["start","end"]);
 mobile.HSKSpeech.play("你好",opts);mobile.HSKSpeech.stop();assert.ok(!source.running);
-mobile.HSKSpeech.play("学习",opts);source.onerror();assert.equal(log.at(-1),"error");
+mobile.HSKSpeech.play("学习",opts);source.onerror();assert.equal(new URL(source.src).hostname,"translate.googleapis.com");source.onerror();assert.equal(log.at(-1),"error");
 console.log("PASS missing native engine, network playback, replay and stop");
+
+const playerSource=readFileSync(new URL("../hsk-speech.js",import.meta.url),"utf8");
+assert.doesNotMatch(playerSource,/Đang tải giọng|Đang đọc|Đã đọc xong|Đang chuẩn bị giọng|document\.body\.append/);
+const hybrid={speechSynthesis,SpeechSynthesisUtterance,Audio,addEventListener(){}};
+runInNewContext(playerSource,{window:hybrid,setTimeout,clearTimeout,URL,URLSearchParams});
+voices=[huihui];log=[];
+hybrid.HSKSpeech.play("学习。".repeat(50),opts);
+const nativeJob=queue.at(-1);
+nativeJob.onerror({error:"synthesis-failed"});
+nativeJob.onend();
+assert.deepEqual(log,["start"]);
+const first=source.onended;
+first();assert.deepEqual(log,["start"]);
+source.onended();assert.deepEqual(log,["start","end"]);
+hybrid.HSKSpeech.play("再见",opts);queue.at(-1).onend();
+assert.equal(new URL(source.src).searchParams.get("q"),"再见");
+hybrid.HSKSpeech.stop();assert.equal(log.at(-1),"cancel");
+console.log("PASS no reading popups, failed or silent native voice and multiple chunks");

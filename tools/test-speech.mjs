@@ -9,8 +9,8 @@ const cantonese={name:"Cantonese",lang:"zh-HK",localService:true};
 let voices=[],queue=[],log=[];
 const speechSynthesis=Object.assign(new EventTarget(),{getVoices:()=>voices,speak:u=>queue.push(u),cancel(){}});
 class SpeechSynthesisUtterance{constructor(text){this.text=text;}}
-const window={speechSynthesis,SpeechSynthesisUtterance,addEventListener(){}};
-runInNewContext(readFileSync(new URL("../hsk-speech.js",import.meta.url),"utf8"),{window,SpeechSynthesisUtterance,setTimeout,clearTimeout});
+let tick=0;const window={speechSynthesis,SpeechSynthesisUtterance,addEventListener(){}};
+runInNewContext(readFileSync(new URL("../hsk-speech.js",import.meta.url),"utf8"),{window,SpeechSynthesisUtterance,setTimeout,clearTimeout,Date:{now:()=>tick+=100}});
 const player=window.HSKSpeech,opts={start:()=>log.push("start"),end:()=>log.push("end"),error:()=>log.push("error"),cancel:()=>log.push("cancel")};
 // the list of voices comes late
 player.play("你好",opts);assert.equal(queue.length,0);
@@ -25,3 +25,20 @@ queue[2].onerror({error:"synthesis-failed"});assert.deepEqual(log,["cancel","err
 voices=[cantonese,taiwan];player.play("好",opts);assert.equal(queue.at(-1).voice,taiwan);player.stop();
 voices=[cantonese];log=[];assert.equal(player.play("好",opts),false);assert.deepEqual(log,["error"]);
 console.log("PASS original voice choice, late voices, speed, replacement and errors");
+
+let source;
+class Audio{
+ constructor(){source=this;}
+ play(){this.running=true;this.onplaying();return Promise.resolve();}
+ pause(){this.running=false;}
+}
+const mobile={Audio,addEventListener(){}};
+runInNewContext(readFileSync(new URL("../hsk-speech.js",import.meta.url),"utf8"),{
+ window:mobile,setTimeout,clearTimeout,URL,URLSearchParams
+});
+log=[];mobile.HSKSpeech.play("你好",opts);
+assert.ok(source.running);assert.equal(new URL(source.src).searchParams.get("q"),"你好");
+source.onended();assert.deepEqual(log,["start","end"]);
+mobile.HSKSpeech.play("你好",opts);mobile.HSKSpeech.stop();assert.ok(!source.running);
+mobile.HSKSpeech.play("学习",opts);source.onerror();assert.equal(log.at(-1),"error");
+console.log("PASS missing native engine, network playback, replay and stop");

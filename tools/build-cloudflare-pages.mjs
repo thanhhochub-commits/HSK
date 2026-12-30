@@ -149,7 +149,7 @@ for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","
   }
   const h=createHash("sha256").update(bytes).digest("hex").slice(0,10);done.set(file,h);return h;
  }
- await hashed("index.html");await hashed("dang-nhap.html");
+ await hashed("index.html");await hashed("dang-nhap.html");await hashed("duck-original-practice.html");
 }
 await fs.copyFile(path.join(root,"sw.js"),path.join(output,"sw.js"));
 const exampleCounts={};
@@ -198,3 +198,10 @@ await fs.writeFile(path.join(output,"_headers"),[
 ].join("\n"));
 console.log("Cloudflare package:",published.length,"website assets in dist/");
 console.log("Release: HSK Panda V45b. Original billing configuration unchanged.");
+
+// Prevent releases without playback in either learning surface.
+
+for(const name of ["index.html","duck-original-practice.html"]){
+ if(!(await fs.readFile(path.join(output,name),"utf8")).includes("hsk-speech.js?h="))throw Error("Missing versioned speech player in "+name);
+}
+await import("./test-speech.mjs");

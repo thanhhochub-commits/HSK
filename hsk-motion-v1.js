@@ -84,7 +84,7 @@
   return out;
  }
  function settle(list,dx,dy){ // only opacity and position move: the graphics chip does that alone, even on a weak device
-  list.forEach(function(el,i){el.animate([{opacity:0,translate:dx+"px "+dy+"px"},{opacity:1,translate:"0 0"}],{duration:480,delay:Math.min(i*32,220),easing:SOFT,fill:"backwards"});});
+  list.forEach(function(el,i){el.animate([{opacity:0,translate:dx+"px "+dy+"px"},{opacity:1,translate:"0 0"}],{duration:560,delay:Math.min(i*36,240),easing:"cubic-bezier(.25,.55,.3,1)",fill:"backwards"});});
  }
  function count(main){ // figures run up to their value
   main.querySelectorAll(".report-grid .big,.ink-stats b,.ink-stats strong").forEach(function(el){
@@ -94,13 +94,20 @@
  }
  // The old content starts to fade before the new page is worked out. The graphics chip runs the fade, so the click is answered
  // at once even while a weak device is still busy building the page.
- var turning=false;
+ var turning=null;
  function turn(run){
-  if(turning)return;var old=document.querySelector("#app>.app-shell>.main>main"),page=location.hash.slice(1).split("?")[0]||"home";
+  if(turning){turning.run=run;return;}var old=document.querySelector("#app>.app-shell>.main>main"),page=location.hash.slice(1).split("?")[0]||"home";
   if(still.matches||document.hidden||!old||old.dataset.view===page){run();return;}
-  turning=true;var fade=old.animate([{opacity:1},{opacity:0}],{duration:100,easing:"ease-out",fill:"forwards"});
-  var once=function(){if(!turning)return;turning=false;run();if(old.isConnected)fade.cancel();};
-  requestAnimationFrame(function(){setTimeout(once);});setTimeout(once,150);
+  // Keep the current page visible until its exit has played. Coalesce rapid taps.
+  var turnJob=turning={run:run};
+  var fade=old.animate([{opacity:1,translate:"0 0"},{opacity:.58,translate:"0 -5px"}],{duration:180,easing:"ease-in-out",fill:"forwards"});
+  function once(){
+    if(turning!==turnJob)return;
+    turning=null;clearTimeout(timer);
+    try{turnJob.run();}finally{fade.cancel();}
+  }
+  var timer=setTimeout(once,280);
+  fade.onfinish=once;
  }
  var part=null;
  /* Puts the new screen into #app. changed: another page; here: which part of a lesson is open. */

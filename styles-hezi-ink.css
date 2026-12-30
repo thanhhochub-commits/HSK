@@ -1359,3 +1359,33 @@ html[data-theme=night]{
  #app main[data-view=vocab] .duck-library-tabs{display:flex;gap:5px;flex-wrap:wrap}
  #app main[data-view=vocab] .duck-library-tabs .btn{flex:1;padding-inline:5px;white-space:nowrap}
 }
+
+/* Sidebar folders */
+#app .sidebar .nav .hz-topic{flex:none;min-width:0}
+#app .sidebar .hz-folder{
+ display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 13px 8px 9px;
+ color:inherit;background:transparent;border:0;border-radius:10px;cursor:pointer;
+ font:600 17px/1.35 Georgia,"Times New Roman",serif;text-align:left;
+ transition:background-color .24s ease,color .24s ease
+}
+#app .sidebar .hz-folder .icon{width:19px;height:19px;flex:none}
+#app .sidebar .hz-folder i{margin-left:auto;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .32s ease}
+#app .sidebar .hz-folder[aria-expanded=true] i{transform:rotate(45deg)}
+#app .sidebar .hz-folder:hover,#app .sidebar .hz-folder[aria-expanded=true]{background:rgba(176,133,67,.13)}
+#app .sidebar .hz-folder.is-current{color:#9e3321}
+html[data-theme=night] #app .sidebar .hz-folder.is-current{color:#ffb99d}
+#app .sidebar .hz-folder:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#app .sidebar .hz-branches{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .36s cubic-bezier(.3,.7,.2,1),opacity .2s,visibility 0s .36s}
+#app .sidebar .hz-folder[aria-expanded=true]+.hz-branches{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s,.06s,0s}
+#app .sidebar .hz-branches>div{overflow:hidden;min-height:0;position:relative;padding-left:18px}
+#app .sidebar .hz-branches>div:before{content:"";position:absolute;left:10px;top:5px;bottom:12px;width:1px;background:currentColor;opacity:.19}
+#app .sidebar .hz-branches .nav-item{width:100%;min-height:43px;height:auto;font-size:16px;margin:2px 0}
+@media(min-width:681px){
+ #app .sidebar.duck-compact .hz-folder{justify-content:center;padding:0}
+ #app .sidebar.duck-compact .hz-folder span,#app .sidebar.duck-compact .hz-folder i,#app .sidebar.duck-compact .hz-branches>div:before{display:none}
+ #app .sidebar.duck-compact .hz-branches>div{padding:0}
+}
+@media(prefers-reduced-motion:reduce){#app .sidebar :is(.hz-branches,.hz-folder,.hz-folder i){transition:none}}
+
+#app .sidebar .hz-branches .nav-item:not(.active) span{ text-shadow:0 0 3px #fff9eb,0 0 5px #fff9eb }
+html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ text-shadow:0 0 4px #171d21 }

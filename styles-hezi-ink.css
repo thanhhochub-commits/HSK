@@ -1432,7 +1432,7 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
  }
 }
 
-/* Đề xuất (hot): no box or ring — golden LED light hugs each letter and traces the flame silhouette itself. */
+/* Đề xuất (hot): no box or ring — rotating golden LED aura hugs each individual letter and traces the flame silhouette. */
 @keyframes hz-flame-led {
  from {stroke-dashoffset:0}
  to {stroke-dashoffset:-100}
@@ -1441,13 +1441,21 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
  0%,100% {filter:drop-shadow(0 0 1.4px rgba(214,150,18,.82)) drop-shadow(0 0 4.5px rgba(245,190,48,.5))}
  50% {filter:drop-shadow(0 0 2.2px rgba(235,172,24,1)) drop-shadow(0 0 8px rgba(255,212,72,.82))}
 }
-@keyframes hz-text-led {
- 0% {background-position:140% 50%}
- 100% {background-position:-100% 50%}
+@keyframes hz-letter-led {
+ 0%,100% {text-shadow:0 -1.3px 1.6px #f7c93d,0 -2.2px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
+ 12.5%   {text-shadow:1px -1px 1.6px #f7c93d,1.8px -1.8px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
+ 25%     {text-shadow:1.4px 0 1.6px #f7c93d,2.4px 0 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
+ 37.5%   {text-shadow:1px 1px 1.6px #f7c93d,1.8px 1.8px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
+ 50%     {text-shadow:0 1.3px 1.6px #f7c93d,0 2.2px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
+ 62.5%   {text-shadow:-1px 1px 1.6px #f7c93d,-1.8px 1.8px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
+ 75%     {text-shadow:-1.4px 0 1.6px #f7c93d,-2.4px 0 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
+ 87.5%   {text-shadow:-1px -1px 1.6px #f7c93d,-1.8px -1.8px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
 }
-@keyframes hz-text-aura {
- 0%,100% {filter:drop-shadow(0 0 .9px rgba(212,148,18,.78)) drop-shadow(0 0 4px rgba(245,192,48,.48))}
- 50% {filter:drop-shadow(0 0 1.5px rgba(232,168,24,.95)) drop-shadow(0 0 7px rgba(255,210,68,.75))}
+@keyframes hz-letter-led-bright {
+ 0%,100% {text-shadow:0 -1.3px 2px #ffe875,0 -2.2px 7px rgba(255,216,76,.9),0 0 1.4px rgba(255,224,102,.72)}
+ 25%     {text-shadow:1.4px 0 2px #ffe875,2.4px 0 7px rgba(255,216,76,.9),0 0 1.4px rgba(255,224,102,.72)}
+ 50%     {text-shadow:0 1.3px 2px #ffe875,0 2.2px 7px rgba(255,216,76,.9),0 0 1.4px rgba(255,224,102,.72)}
+ 75%     {text-shadow:-1.4px 0 2px #ffe875,-2.4px 0 7px rgba(255,216,76,.9),0 0 1.4px rgba(255,224,102,.72)}
 }
 #app .sidebar .hz-folder[data-folder="hot"] > .side-ink {
  overflow:visible;
@@ -1468,28 +1476,20 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
 #app .sidebar .hz-folder[data-folder="hot"].is-highlighted > .side-ink .led {
  stroke:#fff6b8;
 }
+#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] > span {
+ font-family:"Noto Serif","Lora","Times New Roman",serif;
+ font-weight:700;
+}
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
- padding:3px 2px;margin:-3px -2px;
- background:linear-gradient(108deg,#221a13 0%,#221a13 30%,#8a4d0e 42%,#e5a014 48%,#ffdf5e 52%,#d68b10 56%,#783f0d 62%,#221a13 74%,#221a13 100%);
- background-size:240% 100%;
- -webkit-background-clip:text;background-clip:text;
- color:transparent;-webkit-text-fill-color:transparent;
- animation:hz-text-led 3.1s linear infinite,hz-text-aura 2.4s ease-in-out infinite;
+ color:#2b1d12;
+ animation:hz-letter-led 2.6s linear infinite;
 }
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"].is-highlighted > span {
- padding:3px 2px;margin:-3px -2px;
- background:linear-gradient(108deg,#fffaf0 0%,#fffaf0 34%,#ffe680 46%,#ffffff 52%,#ffd859 58%,#fffaf0 70%,#fffaf0 100%);
- background-size:240% 100%;
- -webkit-background-clip:text;background-clip:text;
- color:transparent;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 0 1.4px rgba(255,222,102,.88)) drop-shadow(0 0 6px rgba(255,198,54,.6));
- animation:hz-text-led 2.9s linear infinite;
+ color:#fffaf0;
+ animation:hz-letter-led-bright 2.6s linear infinite;
 }
 html[data-theme=dusk] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
- background:linear-gradient(108deg,#231a12 0%,#231a12 30%,#8c4c0c 42%,#e09912 48%,#ffe066 52%,#cf830e 56%,#783d0b 62%,#231a12 74%,#231a12 100%);
- background-size:240% 100%;
- -webkit-background-clip:text;background-clip:text;
- color:transparent;-webkit-text-fill-color:transparent;
+ color:#2b1b10;
 }
 html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) > .side-ink {
  color:#f2c14e;stroke:#f2c14e;
@@ -1501,17 +1501,12 @@ html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] > .side-ink .
  stroke:#fff3a8;
 }
 html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
- background:linear-gradient(108deg,#f3e8d0 0%,#f3e8d0 32%,#e8aa24 44%,#fff6bd 51%,#ffd64f 58%,#f3e8d0 70%,#f3e8d0 100%);
- background-size:240% 100%;
- -webkit-background-clip:text;background-clip:text;
- color:transparent;-webkit-text-fill-color:transparent;
+ color:#f7ebd0;
+ animation:hz-letter-led-bright 2.6s linear infinite;
 }
 html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"].is-highlighted > span {
- background:linear-gradient(108deg,#fffaf0 0%,#fffaf0 34%,#ffe680 46%,#ffffff 52%,#ffd859 58%,#fffaf0 70%,#fffaf0 100%);
- background-size:240% 100%;
- -webkit-background-clip:text;background-clip:text;
- color:transparent;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 0 1.4px rgba(255,222,102,.88)) drop-shadow(0 0 6px rgba(255,198,54,.6));
+ color:#fffaf0;
+ animation:hz-letter-led-bright 2.6s linear infinite;
 }
 @media(prefers-reduced-motion:reduce){
  #app .sidebar .hz-folder[data-folder="hot"] > .side-ink,

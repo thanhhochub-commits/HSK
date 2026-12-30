@@ -1,9 +1,8 @@
-// Same-origin Mandarin fallback, sharing the existing Workers AI free allowance.
+// Mandarin playback for Chinese study material.
 export async function onRequestPost({request,env,waitUntil}){
  const url=new URL(request.url);
  const fail=status=>new Response(null,{status});
  if(request.headers.get("Origin")!==url.origin)return fail(403);
- if(env.HSK_AI_FREE_ONLY!=="1"||!env.AI?.run)return fail(503);
  if(Number(request.headers.get("content-length"))>1600)return fail(413);
  let text;
  try{text=(await request.json()).text.trim()}catch{return fail(400)}
@@ -15,9 +14,11 @@ export async function onRequestPost({request,env,waitUntil}){
  const hit=await cache?.match(key);
  if(hit)return hit;
  try{
-  const result=await env.AI.run("@cf/myshell-ai/melotts",{prompt:text,lang:"zh"});
-  const body=result.audio?Uint8Array.from(atob(result.audio),c=>c.charCodeAt(0)):result;
-  const data=await new Response(body).arrayBuffer();
+  const url=new URL("https://translate.google.com/translate_tts");
+  url.search=new URLSearchParams({ie:"UTF-8",client:"tw-ob",tl:"zh-CN",q:text});
+  const result=await fetch(url,{redirect:"error"});
+  if(!result.ok||!result.headers.get("Content-Type")?.startsWith("audio/"))return fail(502);
+  const data=await result.arrayBuffer();
   if(data.byteLength<512)return fail(502);
   const response=new Response(data,{headers:{"Content-Type":"audio/mpeg","Cache-Control":"public, max-age=604800","X-Content-Type-Options":"nosniff"}});
   if(cache)waitUntil(cache.put(key,response.clone()).catch(()=>{}));

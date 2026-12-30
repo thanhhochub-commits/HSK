@@ -1478,10 +1478,6 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
 #app .sidebar .hz-folder[data-folder="hot"].is-highlighted > .side-ink .led {
  stroke:#fff6b8;
 }
-#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] > span {
- font-family:"Noto Serif","Lora","Times New Roman",serif;
- font-weight:700;
-}
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
  color:#2b1d12;
  animation:hz-letter-led 2.6s linear infinite;

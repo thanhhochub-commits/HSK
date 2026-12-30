@@ -1432,134 +1432,91 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
  }
 }
 
-/* Hot folder: no heavy box — a delicate thin rotating golden LED ring hugging only the flame and "Hot". */
-@property --hz-led-a {
- syntax:"<angle>";
- inherits:false;
- initial-value:0deg;
-}
-@keyframes hz-hot-spin {
- from {--hz-led-a:0deg}
- to {--hz-led-a:360deg}
+/* Đề xuất (hot): no box or ring — golden LED light hugs each letter and traces the flame silhouette itself. */
+@keyframes hz-flame-led {
+ from {stroke-dashoffset:0}
+ to {stroke-dashoffset:-100}
 }
 @keyframes hz-flame-glow {
- 0%,100% {filter:drop-shadow(0 0 2px rgba(235,175,45,.45))}
- 50% {filter:drop-shadow(0 0 6px rgba(245,192,62,.85))}
+ 0%,100% {filter:drop-shadow(0 0 1.4px rgba(214,150,18,.82)) drop-shadow(0 0 4.5px rgba(245,190,48,.5))}
+ 50% {filter:drop-shadow(0 0 2.2px rgba(235,172,24,1)) drop-shadow(0 0 8px rgba(255,212,72,.82))}
 }
-#app .sidebar .hz-folder[data-folder="hot"] {
- background:transparent;
+@keyframes hz-text-led {
+ 0% {background-position:140% 50%}
+ 100% {background-position:-100% 50%}
 }
-#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted):hover,
-#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted)[aria-expanded="true"] {
- background:rgba(176,133,67,.1);
+@keyframes hz-text-aura {
+ 0%,100% {filter:drop-shadow(0 0 .9px rgba(212,148,18,.78)) drop-shadow(0 0 4px rgba(245,192,48,.48))}
+ 50% {filter:drop-shadow(0 0 1.5px rgba(232,168,24,.95)) drop-shadow(0 0 7px rgba(255,210,68,.75))}
 }
-#app .sidebar .hz-folder[data-folder="hot"].is-highlighted {
- background:none;color:#fffaf0;
+#app .sidebar .hz-folder[data-folder="hot"] > .side-ink {
+ overflow:visible;
+ animation:hz-flame-glow 2.4s ease-in-out infinite;
 }
-#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] .hz-hot-pill {
- position:relative;isolation:isolate;
- display:inline-flex;align-items:center;gap:10px;
- padding:5px 14px 5px 10px;margin-left:-10px;
- border-radius:999px;background:transparent;
- font:inherit;line-height:1.2;
+#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) > .side-ink {
+ color:#7c2614;stroke:#7c2614;
 }
-#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill {
- color:#8f2116;
+#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) > .side-ink .f {
+ fill:#f7cb52;
 }
-#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] .hz-hot-pill > .side-ink {
- display:block;flex:0 0 19px;width:19px;height:19px;margin:0;align-self:center;
- transform:translateY(-1px);
- animation:hz-flame-glow 2.6s ease-in-out infinite;
+#app .sidebar .hz-folder[data-folder="hot"] > .side-ink .led {
+ fill:none;stroke:#ffd84d;stroke-width:2.2;
+ stroke-dasharray:30 70;stroke-dashoffset:0;
+ stroke-linecap:round;stroke-linejoin:round;
+ animation:hz-flame-led 2.1s linear infinite;
 }
-#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill > .side-ink {
- color:#b82c21;stroke:#b82c21;
+#app .sidebar .hz-folder[data-folder="hot"].is-highlighted > .side-ink .led {
+ stroke:#fff6b8;
 }
-#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill > .side-ink .f {
- fill:#f5c550;
+#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
+ padding:3px 2px;margin:-3px -2px;
+ background:linear-gradient(108deg,#221a13 0%,#221a13 30%,#8a4d0e 42%,#e5a014 48%,#ffdf5e 52%,#d68b10 56%,#783f0d 62%,#221a13 74%,#221a13 100%);
+ background-size:240% 100%;
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ animation:hz-text-led 3.1s linear infinite,hz-text-aura 2.4s ease-in-out infinite;
 }
-#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] .hz-hot-pill > span {
- display:inline-flex;align-items:center;font:inherit;line-height:1.2;margin:0;padding:0;
+#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"].is-highlighted > span {
+ padding:3px 2px;margin:-3px -2px;
+ background:linear-gradient(108deg,#fffaf0 0%,#fffaf0 34%,#ffe680 46%,#ffffff 52%,#ffd859 58%,#fffaf0 70%,#fffaf0 100%);
+ background-size:240% 100%;
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 0 1.4px rgba(255,222,102,.88)) drop-shadow(0 0 6px rgba(255,198,54,.6));
+ animation:hz-text-led 2.9s linear infinite;
 }
-#app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill::before {
- content:"";position:absolute;inset:0;border-radius:999px;padding:1.5px;pointer-events:none;
- background:conic-gradient(from var(--hz-led-a),
-  rgba(208,154,38,.18) 0deg,#c98e1a 38deg,#f7cb45 68deg,#fffbe0 84deg,#f5be30 100deg,rgba(208,154,38,.16) 136deg,
-  rgba(208,154,38,.18) 180deg,#c98e1a 218deg,#f7cb45 248deg,#fffbe0 264deg,#f5be30 280deg,rgba(208,154,38,.16) 316deg,
-  rgba(208,154,38,.18) 360deg);
- -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
- -webkit-mask-composite:xor;
- mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
- mask-composite:exclude;
- animation:hz-hot-spin 3.2s linear infinite;
+html[data-theme=dusk] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
+ background:linear-gradient(108deg,#231a12 0%,#231a12 30%,#8c4c0c 42%,#e09912 48%,#ffe066 52%,#cf830e 56%,#783d0b 62%,#231a12 74%,#231a12 100%);
+ background-size:240% 100%;
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
 }
-#app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill::after {
- content:"";position:absolute;inset:-1px;border-radius:999px;pointer-events:none;z-index:-1;
- box-shadow:0 0 9px -2px rgba(235,178,38,.36);
- opacity:.85;transition:opacity .2s ease;
+html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) > .side-ink {
+ color:#f2c14e;stroke:#f2c14e;
 }
-#app .sidebar .hz-folder[data-folder="hot"]:hover .hz-hot-pill::after {
- opacity:1;box-shadow:0 0 13px -1px rgba(242,190,56,.52);
+html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) > .side-ink .f {
+ fill:rgba(247,203,82,.28);
 }
-#app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill {
- color:#fffaf0;
+html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] > .side-ink .led {
+ stroke:#fff3a8;
 }
-#app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill > .side-ink {
- color:#fffaf0;stroke:#fffaf0;
- filter:drop-shadow(0 0 4px rgba(255,232,150,.65));
+html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
+ background:linear-gradient(108deg,#f3e8d0 0%,#f3e8d0 32%,#e8aa24 44%,#fff6bd 51%,#ffd64f 58%,#f3e8d0 70%,#f3e8d0 100%);
+ background-size:240% 100%;
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
 }
-#app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill > .side-ink .f {
- fill:rgba(255,244,205,.34);
-}
-#app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill::before {
- background:conic-gradient(from var(--hz-led-a),
-  rgba(255,222,120,.25) 0deg,#e6ad28 38deg,#ffe066 68deg,#fffdf0 84deg,#ffd24d 100deg,rgba(255,222,120,.22) 136deg,
-  rgba(255,222,120,.25) 180deg,#e6ad28 218deg,#ffe066 248deg,#fffdf0 264deg,#ffd24d 280deg,rgba(255,222,120,.22) 316deg,
-  rgba(255,222,120,.25) 360deg);
-}
-html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill {
- color:#851d13;
-}
-html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill {
- color:#fffaf0;
-}
-html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill::before {
- background:conic-gradient(from var(--hz-led-a),
-  rgba(198,142,32,.24) 0deg,#c98e1a 38deg,#f7cb45 68deg,#fffbe0 84deg,#f5be30 100deg,rgba(198,142,32,.22) 136deg,
-  rgba(198,142,32,.24) 180deg,#c98e1a 218deg,#f7cb45 248deg,#fffbe0 264deg,#f5be30 280deg,rgba(198,142,32,.22) 316deg,
-  rgba(198,142,32,.24) 360deg);
-}
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill {
- color:#f7d586;
-}
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill > .side-ink {
- color:#f7c85c;stroke:#f7c85c;
-}
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill > .side-ink .f {
- fill:rgba(245,196,81,.26);
-}
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill {
- color:#fffaf0;
-}
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill > .side-ink {
- color:#fffaf0;stroke:#fffaf0;
-}
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill::before {
- background:conic-gradient(from var(--hz-led-a),
-  rgba(245,196,81,.22) 0deg,#d8a12e 38deg,#ffd966 68deg,#fffbe0 84deg,#f5c245 100deg,rgba(245,196,81,.2) 136deg,
-  rgba(245,196,81,.22) 180deg,#d8a12e 218deg,#ffd966 248deg,#fffbe0 264deg,#f5c245 280deg,rgba(245,196,81,.2) 316deg,
-  rgba(245,196,81,.22) 360deg);
-}
-@media(min-width:681px){
- #app .sidebar.duck-compact .hz-folder[data-folder="hot"] .hz-hot-pill {
-  position:relative;display:grid;place-items:center;
-  width:38px;height:38px;padding:0;margin:0;border-radius:999px;
- }
- #app .sidebar.duck-compact .hz-folder[data-folder="hot"] .hz-hot-pill > span {display:none}
- #app .sidebar.duck-compact .hz-folder[data-folder="hot"] .hz-hot-pill > .side-ink {transform:none}
+html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"].is-highlighted > span {
+ background:linear-gradient(108deg,#fffaf0 0%,#fffaf0 34%,#ffe680 46%,#ffffff 52%,#ffd859 58%,#fffaf0 70%,#fffaf0 100%);
+ background-size:240% 100%;
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 0 1.4px rgba(255,222,102,.88)) drop-shadow(0 0 6px rgba(255,198,54,.6));
 }
 @media(prefers-reduced-motion:reduce){
- #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill::before,
- #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill > .side-ink {
+ #app .sidebar .hz-folder[data-folder="hot"] > .side-ink,
+ #app .sidebar .hz-folder[data-folder="hot"] > .side-ink .led,
+ #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] > span {
   animation:none;
  }
 }

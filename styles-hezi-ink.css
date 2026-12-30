@@ -1392,7 +1392,7 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
  display:flex;align-items:center;justify-content:flex-start;gap:11px;
  box-sizing:border-box;width:100%;min-height:46px;height:46px;
  margin:1px 0;border:0;padding:0 13px 0 11px;
- font:600 17px/1.2 Georgia,"Times New Roman",serif
+ font:600 17px/1.2 "Noto Serif","Times New Roman",serif
 }
 #app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"],.nav-item[data-to="pro"])>.icon,
 #app .app-shell .sidebar:not(.duck-compact) .nav :is(.nav-item[data-to="home"],.nav-item[data-to="pro"]).active>.icon {

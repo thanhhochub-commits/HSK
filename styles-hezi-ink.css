@@ -1389,3 +1389,22 @@ html[data-theme=night] #app .sidebar .hz-folder.is-current{color:#ffb99d}
 
 #app .sidebar .hz-branches .nav-item:not(.active) span{ text-shadow:0 0 3px #fff9eb,0 0 5px #fff9eb }
 html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ text-shadow:0 0 4px #171d21 }
+
+/* Home and folder headings share an icon column and baseline. */
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"]) {
+ display:flex;align-items:center;justify-content:flex-start;gap:10px;
+ box-sizing:border-box;width:100%;min-height:48px;height:48px;
+ margin:0;border:0;padding:8px 13px 8px 10px;
+ font:600 17px/1.35 Georgia,"Times New Roman",serif
+}
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"])>.icon {
+ display:block;flex:0 0 19px;width:19px;height:19px;margin:0
+}
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"])>span {
+ font:inherit;margin:0;padding:0
+}
+#app .app-shell .sidebar:not(.duck-compact) .nav .hz-branches .nav-item {
+ padding-inline:8px 4px;gap:8px;font-size:15.5px
+}
+#app .app-shell .sidebar:not(.duck-compact) .nav .hz-branches .nav-item.active>.icon {display:block}
+#app .sidebar .nav-item.active .side-ink .f {fill:rgba(255,250,240,.2)}

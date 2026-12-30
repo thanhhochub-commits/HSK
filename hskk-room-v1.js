@@ -38,7 +38,7 @@ function renderRoom(p){
  }).join("");
  return '<div class="hskk-workspace hskk-room" data-hskk-paper="'+p.code+'">'
   +'<div class="hskk-room-top"><a class="btn secondary sm" href="'+href(p.level)+'">← Về kho đề</a><strong>'+label(p)+' · '+(full?"Thi":"Thử")+'</strong></div>'
-  +'<section class="panel oral-listen"><div><strong>Luyện nghe</strong><p>'+(full?"Bài nghe và thu âm cùng bắt đầu khi bạn làm bài.":"Chọn câu để nghe và luyện nói, không tính giờ.")+'</p></div><audio controls controlslist="nodownload noremoteplayback" disableRemotePlayback preload="metadata" data-hskk-audio aria-label="Audio đề thi" src="/api/hskk-audio/'+p.code+'"></audio><p data-hskk-audio-status role="status"></p><button type="button" class="btn secondary sm" data-hskk-retry>Tải lại bài nghe</button></section>'
+  +'<section class="panel oral-listen"><div><strong>Luyện nghe</strong><p>'+(full?"Bài nghe và thu âm cùng bắt đầu khi bạn làm bài.":"Chọn câu để nghe và luyện nói, không tính giờ.")+'</p></div><audio controls controlslist="nodownload noremoteplayback" disableRemotePlayback preload="metadata" data-hskk-audio aria-label="Audio đề thi" src="/api/hskk-audio/'+p.code+'"></audio><div class="exam-actions" data-oral-nav><button type="button" class="btn secondary sm" data-oral-prev>Câu trước</button><button type="button" class="btn secondary sm" data-oral-next>Câu sau</button></div><p data-hskk-audio-status role="status"></p><button type="button" class="btn secondary sm" data-hskk-retry>Tải lại bài nghe</button></section>'
   +'<div class="hskk-room-grid"><section class="panel oral-main"><div class="oral-line"><strong data-oral-label>HSKK · '+c.name+' · '+total(c)+' câu</strong><div class="hskk-clock" data-hskk-clock>'+String(c.minutes).padStart(2,"0")+':00</div></div>'
   +'<progress data-oral-progress value="0" max="'+total(c)+'" aria-label="Vị trí bài nghe"></progress><h2 data-oral-title>'+c.parts[0][0]+'</h2>'
   +paperViewer("question",label(p))+'</section><div class="hskk-room-controls">'
@@ -128,8 +128,16 @@ function mount(){
  const sessionId="hskk:"+paper.code,host=q("[data-hskk-questions]"),full=q("[data-hskk-full]");
  if(window.HSKFreeAI)practice=window.HSKFreeAI.mountRecorder(host,{code:paper.code,first:1,last:total(configs[paper.level]),id:sessionId,canRecord:()=>mode==="questions"&&paperReady&&audioReady,pauseSource:()=>audio.pause(),onSelect:cue&&playFrom,onSubmit:()=>{audio.pause();showGuide(root,paper);if(!practice.session.historySaved){practice.session.historySaved=true;saveDone(paper.code);}}});
  // Play one question and stop where the learner should speak. Playing on from there follows the whole recording.
- function playFrom(n){showQuestion(n);stopAt=cue.e[n-1];audio.currentTime=cue.q[n-1];audio.play().then(()=>{if(alive&&!audio.paused)q("[data-hskk-audio-status]").textContent="";}).catch(e=>{if(alive&&e.name!=="AbortError")q("[data-hskk-audio-status]").textContent="Chưa phát được câu "+n+". Hãy bấm nút phát.";});}
+ let selected=1;
+ function playFrom(n){
+  if(!cue||!alive||!cue.q.hasOwnProperty(n-1)||practice?.session.active||practice?.session.busy)return;
+  showQuestion(n);
+  if(mode==="questions")practice?.select(n);
+  stopAt=mode==="questions"?cue.e[n-1]:0;audio.currentTime=cue.q[n-1];audio.play().then(()=>{if(alive&&!audio.paused)q("[data-hskk-audio-status]").textContent="";}).catch(e=>{if(alive&&e.name!=="AbortError")q("[data-hskk-audio-status]").textContent="Chưa phát được câu "+n+". Hãy bấm nút phát.";});}
  function showQuestion(index){
+ selected=index;
+ q("[data-oral-prev]").disabled=index<=1;
+ q("[data-oral-next]").disabled=index>=cue.q.length;
  const progress=q("[data-oral-progress]");
  if(progress.value!==index){
   progress.value=index;
@@ -140,16 +148,32 @@ function mount(){
   root.querySelectorAll("[data-number]").forEach(el=>el.classList.toggle("current",+el.dataset.number===index));
  }
  }
- audio.addEventListener("timeupdate",()=>{
-  if(!alive||!cue||audio.seeking)return;
- const index=cue.q.filter(at=>at<=audio.currentTime+.05).length;
- showQuestion(index);
- if(mode!=="questions"||audio.paused)return;const t=audio.currentTime;const n=index;
-  if(n)practice?.select(n);
-  if(stopAt&&t>=stopAt){const near=t<stopAt+1;stopAt=0;if(near){audio.pause();q("[data-hskk-audio-status]").textContent="Bấm thu âm để trả lời.";}}
- });
+ q("[data-oral-nav]").hidden=!cue;
+ if(cue){
+  q("[data-oral-prev]").onclick=()=>playFrom(selected-1);
+  q("[data-oral-next]").onclick=()=>playFrom(selected+1);
+  root.querySelectorAll("[data-number]").forEach(el=>{
+   el.tabIndex=0;el.setAttribute("role","button");el.style.cursor="pointer";
+   el.onclick=()=>playFrom(Number(el.dataset.number));
+   el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click();}};
+  });
+  showQuestion(1);
+  function syncPosition(event){
+   if(!alive||audio.seeking||practice?.session.active||(audio.paused&&event.type==="timeupdate"))return;
+   const t=audio.currentTime;
+   if(event.type==="seeked"&&Math.abs(t-cue.q[selected-1])>.25)stopAt=0;
+   if(stopAt&&t>=stopAt){
+    stopAt=0;audio.pause();q("[data-hskk-audio-status]").textContent="Bấm thu âm để trả lời.";return;
+   }
+   const n=Math.max(1,1+cue.q.findLastIndex(at=>at<=t+.025));
+   if(n!==selected)showQuestion(n);
+   if(mode==="questions")practice?.select(n);
+  }
+  audio.addEventListener("timeupdate",syncPosition);
+  audio.addEventListener("seeked",syncPosition);
+ }
  if(mode==="full")q(".oral-listen").append(start);
- host.hidden=mode!=="questions";full.hidden=mode!=="full";clock.hidden=mode!=="full";audio.controls=mode!=="full";
+ host.hidden=mode!=="questions";full.hidden=mode!=="full";clock.hidden=mode!=="full";audio.controls=true;
  const paperDispose=mountViewer(q('[data-hskk-viewer="question"]'),paper.code,"question",ok=>{paperReady=ok;syncStart();});
  function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}

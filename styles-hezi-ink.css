@@ -1566,24 +1566,47 @@ html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-fold
  #app main .exam-library-frame .exam-cards {grid-template-columns:minmax(0,1fr)}
 }
 
-/* Mistake review controls stay together and wrap on narrow screens. */
-#app main .hp-mist-overview {align-items:center;gap:14px 28px}
-#app main .hp-mist-review {min-width:0;display:grid;gap:6px}
-#app main .hp-mist-review label {font-size:.84rem;font-weight:650;color:var(--kc-muted)}
-#app main .hp-mist-review-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-#app main .hp-mist-review-actions input {inline-size:5rem;min-height:44px;margin:0;text-align:center}
-#app main .hp-mist-review-actions .btn {margin:0;min-height:44px;white-space:nowrap}
+/* Compact mistake review card with a brush illustration and one row of controls. */
+#app main .hp-mist-overview.hp-hero-row {
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ gap:12px 24px;padding:14px clamp(12px,1.7vw,24px);
+}
+#app main .hp-mist-overview > div:first-child {
+ position:relative;display:grid;align-content:center;gap:4px;min-height:58px;
+ padding-inline-start:clamp(56px,6vw,84px);
+}
+#app main .hp-mist-overview > div:first-child::before {
+ content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);
+ width:clamp(48px,5.4vw,74px);height:56px;pointer-events:none;
+ background:url("hz-but-long.webp") center / contain no-repeat;
+ mix-blend-mode:multiply;
+}
+#app main .hp-mist-overview h2 {margin:0;font-size:clamp(18px,2vw,22px);line-height:1.25}
+#app main .hp-mist-overview p {margin:0;font-size:.88rem;line-height:1.4}
+#app main .hp-mist-review {flex:0 1 19rem;width:min(100%,19rem);min-width:0;display:grid;gap:4px;margin:0}
+#app main .hp-mist-review label {font-size:.8rem;line-height:1.2;font-weight:650;color:var(--kc-muted)}
+#app main .hp-mist-review-actions {
+ display:grid;grid-template-columns:3.3rem repeat(2,minmax(0,1fr));align-items:stretch;gap:6px;
+}
+#app main .hp-mist-review-actions #hpMistLimit,
+#app main .hp-mist-review-actions .btn {
+ box-sizing:border-box;width:100%;min-width:0;height:42px;min-height:42px;
+ margin:0;padding:0 6px;text-align:center;font-size:.875rem;line-height:1.2;
+}
+#app main .hp-mist-review-actions #hpMistLimit {appearance:textfield}
+#app main .hp-mist-review-actions #hpMistLimit::-webkit-inner-spin-button {appearance:none;margin:0}
+#app main .hp-mist-review-actions .btn {display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 #app main .hp-mist-review-actions .btn.secondary {
  color:var(--kc-ink)!important;background:var(--kc-paper)!important;border-color:var(--kc-clay)!important;
 }
 #app main .hp-mist-review-actions .btn.secondary:hover {border-color:var(--kc-lacquer)!important}
 #app main .hp-mist-answer {margin:10px 0 14px}
 #app main .hp-mist-answer summary {cursor:pointer;font-weight:650}
-@media(max-width:470px){
- #app main .hp-mist-review {width:100%}
- #app main .hp-mist-review-actions {display:grid;grid-template-columns:4rem 1fr}
- #app main .hp-mist-review-actions input {width:100%}
- #app main .hp-mist-review-actions [data-all] {grid-column:1/-1}
+@media(max-width:620px){
+ #app main .hp-mist-overview.hp-hero-row {padding-block:11px;gap:8px 16px}
+ #app main .hp-mist-review {flex:0 1 100%;width:100%;max-width:22rem}
+ #app main .hp-mist-review-actions #hpMistLimit,
+ #app main .hp-mist-review-actions .btn {height:44px;min-height:44px}
 }
 
 /* An equal icon slot keeps the main navigation aligned in every state. */

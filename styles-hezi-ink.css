@@ -1386,18 +1386,20 @@ html[data-theme=night]{
 #app .sidebar .hz-branches .nav-item:not(.active) span{ text-shadow:0 0 3px #fff9eb,0 0 5px #fff9eb }
 html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ text-shadow:0 0 4px #171d21 }
 
-/* Home and folder headings share an icon column and optical baseline. */
-#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"]) {
+/* Home, Premium, and folder headings share an icon column and optical baseline. */
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"],.nav-item[data-to="pro"]),
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.nav-item[data-to="home"],.nav-item[data-to="pro"]).active {
  display:flex;align-items:center;justify-content:flex-start;gap:11px;
  box-sizing:border-box;width:100%;min-height:46px;height:46px;
  margin:1px 0;border:0;padding:0 13px 0 11px;
  font:600 17px/1.2 Georgia,"Times New Roman",serif
 }
-#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"])>.icon {
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"],.nav-item[data-to="pro"])>.icon,
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.nav-item[data-to="home"],.nav-item[data-to="pro"]).active>.icon {
  display:block;flex:0 0 19px;width:19px;height:19px;margin:0;align-self:center;
  transform:translateY(-1px)
 }
-#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"])>span {
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"],.nav-item[data-to="pro"])>span {
  display:inline-flex;align-items:center;font:inherit;line-height:1.2;margin:0;padding:0
 }
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-branches .nav-item,
@@ -1589,7 +1591,7 @@ html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-fold
 }
 
 /* An equal icon slot keeps the main navigation aligned in every state. */
-#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"]) > .side-ink {
+#app .app-shell .sidebar:not(.duck-compact) .nav :is(.hz-folder,.nav-item[data-to="home"],.nav-item[data-to="pro"]) > .side-ink {
  flex:0 0 19px;width:19px;height:19px;margin:0;align-self:center;transform:translateY(-1px);
 }
 #app .sidebar .nav :is(.hz-folder.is-highlighted,.nav-item.active) > .side-ink .k {fill:#fffaf0}

@@ -371,7 +371,7 @@ var sidebarGroups = [
  {id:"hot", name:"Đề xuất", icon:"hot", links:["exam","flashcards","chat","games","leaderboard"]},
  {id:"study", name:"Học tập", icon:"study", links:["roadmap","plan","pinyin","vocab","grammar"]},
  {id:"practice", name:"Luyện tập", icon:"Luyện tập", links:["exam","flashcards","listening","strokes","mistakes"]},
- {id:"utility", name:"Tiện ích", icon:"Tiện ích", links:["translate","pro","settings"]},
+ {id:"utility", name:"Tiện ích", icon:"Tiện ích", links:["translate","settings"]},
  {id:"fun", name:"Giải trí", icon:"Giải trí", links:["chat","games","leaderboard"]}
 ];
 var sidebarOpen="",sidebarPage,sidebarRouteGroup="",sidebarHighlight="";
@@ -404,7 +404,7 @@ function sidebarLinks(current){
   var id="hz-topic-"+group.id,open=sidebarOpen===group.id;
   return '<div class="hz-topic"><button type="button" class="hz-folder'+(sidebarHighlight===group.id?' is-highlighted':'')+'" data-action="toggleFolder" data-folder="'+group.id+'" aria-expanded="'+open+'" aria-controls="'+id+'" title="'+group.name+'" aria-label="'+group.name+'">'+sideIcon(group.icon)+'<span>'+group.name+'</span></button>'+
    '<div class="hz-branches" id="'+id+'" '+(open?'':'inert')+'><div>'+group.links.map(key=>link(key,group.id)).join("")+'</div></div></div>';
- }).join("");
+ }).join("")+link("pro");
 }
 function sidebarChoose(link){
  if(!link.closest(".sidebar .nav"))return;

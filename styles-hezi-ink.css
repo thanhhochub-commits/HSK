@@ -1461,14 +1461,20 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
  display:inline-flex;align-items:center;gap:10px;
  padding:5px 14px 5px 10px;margin-left:-10px;
  border-radius:999px;background:transparent;
- color:#8f2116;font:inherit;line-height:1.2;
+ font:inherit;line-height:1.2;
+}
+#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill {
+ color:#8f2116;
 }
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] .hz-hot-pill > .side-ink {
  display:block;flex:0 0 19px;width:19px;height:19px;margin:0;align-self:center;
- transform:translateY(-1px);color:#b82c21;stroke:#b82c21;
+ transform:translateY(-1px);
  animation:hz-flame-glow 2.6s ease-in-out infinite;
 }
-#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] .hz-hot-pill > .side-ink .f {
+#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill > .side-ink {
+ color:#b82c21;stroke:#b82c21;
+}
+#app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill > .side-ink .f {
  fill:#f5c550;
 }
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] .hz-hot-pill > span {
@@ -1510,7 +1516,7 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
   rgba(255,222,120,.25) 180deg,#e6ad28 218deg,#ffe066 248deg,#fffdf0 264deg,#ffd24d 280deg,rgba(255,222,120,.22) 316deg,
   rgba(255,222,120,.25) 360deg);
 }
-html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill {
+html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill {
  color:#851d13;
 }
 html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill {
@@ -1522,13 +1528,13 @@ html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill::
   rgba(198,142,32,.24) 180deg,#c98e1a 218deg,#f7cb45 248deg,#fffbe0 264deg,#f5be30 280deg,rgba(198,142,32,.22) 316deg,
   rgba(198,142,32,.24) 360deg);
 }
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill {
+html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill {
  color:#f7d586;
 }
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill > .side-ink {
+html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill > .side-ink {
  color:#f7c85c;stroke:#f7c85c;
 }
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] .hz-hot-pill > .side-ink .f {
+html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) .hz-hot-pill > .side-ink .f {
  fill:rgba(245,196,81,.26);
 }
 html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"].is-highlighted .hz-hot-pill {

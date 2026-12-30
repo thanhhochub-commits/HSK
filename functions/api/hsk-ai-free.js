@@ -5,7 +5,8 @@ import {references as b} from "../_lib/hskk-references-b.js";
 import {references as c} from "../_lib/hskk-references-c.js";
 import {references as d} from "../_lib/hskk-references-d.js";
 import {references as e} from "../_lib/hskk-references-e.js";
-const speakingRefs={...a,...b,...c,...d,...e};
+import {references as practice} from "../_lib/hskk-practice.js";
+const speakingRefs={...practice,...a,...b,...c,...d,...e};
 /* HSK Duck free AI pilot. No paid fallback, no score from unverified prompts.
    No sign-in: visitors share the free daily allowance.
    Enable only after verifying Workers FREE plan and binding AI. */
@@ -56,9 +57,10 @@ function alignText(a,b){
 }
 const rubrics={
  sentence:[["task",60],["grammar",40]],hanzi:[["task",100]],picture:[["task",40],["grammar",35],["vocabulary",25]],words:[["task",40],["grammar",25],["vocabulary",15],["coherence",20]],essay_picture:[["task",40],["grammar",25],["vocabulary",15],["coherence",20]],summary:[["task",55],["grammar",15],["vocabulary",10],["coherence",20]],
+ oralPicture:[["task",50],["grammar",20],["vocabulary",15],["coherence",15]],
  answer:[["task",60],["grammar",25],["vocabulary",15]],retell:[["task",60],["grammar",15],["vocabulary",10],["coherence",15]],language:[["grammar",40],["vocabulary",30],["coherence",30]]
 };
-const rules={sentence:"Sắp xếp đúng mọi từ đã cho thành câu hợp ngữ pháp, không tự thêm/bớt từ (trừ dấu câu), chấp nhận mọi thứ tự hợp lệ. Sai từ hoặc thiếu từ trừ tiêu chí task.",hanzi:"Điền đúng một chữ Hán hợp pinyin và ngữ cảnh. Chỉ chấm 0 hoặc 100; nếu không chắc, trả uncertain=true.",picture:"Phải dùng từ được cho và phù hợp hình gốc, chấm cả tính đúng ngữ pháp.",words:"Dùng đủ tất cả từ bắt buộc và độ dài xấp xỉ 80 chữ Hán, trừ điểm task khi thiếu hoặc lạc đề.",essay_picture:"Bám sát hình gốc và viết đoạn khoảng 80 chữ Hán.",summary:"Tóm tắt trung thành văn bản gốc khoảng 400 chữ Hán, có tiêu đề, không thêm quan điểm, không bịa nội dung. Ưu tiên ý chính.",answer:"Trả lời đúng trọng tâm câu hỏi; chấp nhận câu trả lời cá nhân hợp lý. Chỉ đánh giá từ bản nhận dạng.",retell:"Giữ các ý chính và quan hệ nhân quả trong đoạn gốc, không bịa. Chỉ đánh giá từ bản nhận dạng.",language:"Chỉ đánh giá chất lượng ngôn ngữ trên văn bản, KHÔNG đánh giá đúng đề, đúng dịch, phát âm hay thanh điệu. Đây không phải điểm kỹ năng thi."};
+const rules={oralPicture:"Mô tả tranh theo các chi tiết quan sát được trong task. Chấp nhận cách kể khác và suy luận hợp lý. Không yêu cầu lặp lại mô tả mẫu hay suy đoán đúng tên, nghề hoặc quan hệ.",sentence:"Sắp xếp đúng mọi từ đã cho thành câu hợp ngữ pháp, không tự thêm/bớt từ (trừ dấu câu), chấp nhận mọi thứ tự hợp lệ. Sai từ hoặc thiếu từ trừ tiêu chí task.",hanzi:"Điền đúng một chữ Hán hợp pinyin và ngữ cảnh. Chỉ chấm 0 hoặc 100; nếu không chắc, trả uncertain=true.",picture:"Phải dùng từ được cho và phù hợp hình gốc, chấm cả tính đúng ngữ pháp.",words:"Dùng đủ tất cả từ bắt buộc và độ dài xấp xỉ 80 chữ Hán, trừ điểm task khi thiếu hoặc lạc đề.",essay_picture:"Bám sát hình gốc và viết đoạn khoảng 80 chữ Hán.",summary:"Tóm tắt trung thành văn bản gốc khoảng 400 chữ Hán, có tiêu đề, không thêm quan điểm, không bịa nội dung. Ưu tiên ý chính.",answer:"Trả lời đúng trọng tâm câu hỏi; chấp nhận câu trả lời cá nhân hợp lý. Chỉ đánh giá từ bản nhận dạng.",retell:"Giữ các ý chính và quan hệ nhân quả trong đoạn gốc, không bịa. Chỉ đánh giá từ bản nhận dạng.",language:"Chỉ đánh giá chất lượng ngôn ngữ trên văn bản, KHÔNG đánh giá đúng đề, đúng dịch, phát âm hay thanh điệu. Đây không phải điểm kỹ năng thi."};
 function jsonModel(a){let raw=a?.choices?.[0]?.message?.content??a?.response;if(typeof raw!=="string")throw Error("model");return JSON.parse(raw.replace(/<think>[\s\S]*?<\/think>/g,"").trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\s*\x60{3}$/,""));}
 function inventory(s){return normalize(s).sort().join("");}
 function applyWritingChecks(type,ref,answer,criteria){
@@ -104,7 +106,8 @@ function speechMeta(request){
 async function gradeSpeech(env,meta,transcript){
  const ref=speechReference(meta.code,meta.n);
  if(ref?.type==="repeat"){
-  const score=similarity(ref.prompt,transcript),ops=alignText(ref.prompt,transcript),pick=k=>ops.filter(o=>o.kind===k),errors=[];
+  const spoken=s=>s.replace(/[她它]/g,"他");
+  const score=similarity(spoken(ref.prompt),spoken(transcript)),ops=alignText(spoken(ref.prompt),spoken(transcript)),pick=k=>ops.filter(o=>o.kind===k),errors=[];
   if(pick("missing").length)errors.push({wrong:"",fix:pick("missing").map(o=>o.expected).join(""),why:"Bạn nói thiếu các chữ này."});
   if(pick("extra").length)errors.push({wrong:pick("extra").map(o=>o.actual).join(""),fix:"",why:"Các chữ này không có trong câu gốc."});
   for(const o of pick("replace").slice(0,6))errors.push({wrong:o.actual,fix:o.expected,why:"Chữ nhận dạng được khác câu gốc; hãy luyện lại âm và thanh của chữ đúng."});

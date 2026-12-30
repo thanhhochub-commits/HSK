@@ -25,7 +25,9 @@ function output(body,size,range){
  return new Response(body,{status:range?206:200,headers});
 }
 export async function onRequestGet({request,params}){
- const code=String(params.code);if(!Object.prototype.hasOwnProperty.call(assets,code))return fail(404,"Audio unavailable");
+ const code=String(params.code);
+ if(["H81311","H81312","H91311","H91312"].includes(code))return Response.redirect(new URL("/oral-audio/"+code+".mp3",request.url),302);
+ if(!Object.prototype.hasOwnProperty.call(assets,code))return fail(404,"Audio unavailable");
  const [id,size]=assets[code],range=parseRange(request.headers.get("Range"),size);
  if(range===false)return fail(416,"Invalid range",{"Content-Range":"bytes */"+size,"Accept-Ranges":"bytes"});
  const urls=["https://drive.usercontent.google.com/download?id="+id+"&export=download&confirm=t","https://drive.google.com/uc?export=download&confirm=t&id="+id];

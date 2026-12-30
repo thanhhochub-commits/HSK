@@ -1,3 +1,4 @@
+import {buildOralTracks} from "./build-oral-tracks.mjs";
 /**
  * HSK Panda V45b -> Cloudflare Pages. No runtime dependencies.
  * Pages build command: node tools/build-cloudflare-pages.mjs
@@ -206,5 +207,6 @@ for(const name of ["index.html","duck-original-practice.html"]){
 }
 await import("./test-speech.mjs");
 
+await buildOralTracks(root,output);
 await import("./test-exam-cues.mjs");
 await import("./test-oral-playback.mjs");

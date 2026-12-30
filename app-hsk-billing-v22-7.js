@@ -402,7 +402,9 @@ function sidebarLinks(current){
  }
  return link("home")+sidebarGroups.map(group=>{
   var id="hz-topic-"+group.id,open=sidebarOpen===group.id;
-  return '<div class="hz-topic"><button type="button" class="hz-folder'+(sidebarHighlight===group.id?' is-highlighted':'')+'" data-action="toggleFolder" data-folder="'+group.id+'" aria-expanded="'+open+'" aria-controls="'+id+'" title="'+group.name+'" aria-label="'+group.name+'">'+sideIcon(group.icon)+'<span>'+group.name+'</span></button>'+
+  var inner=sideIcon(group.icon)+'<span>'+group.name+'</span>';
+  if(group.id==="hot")inner='<span class="hz-hot-pill">'+inner+'</span>';
+  return '<div class="hz-topic"><button type="button" class="hz-folder'+(sidebarHighlight===group.id?' is-highlighted':'')+'" data-action="toggleFolder" data-folder="'+group.id+'" aria-expanded="'+open+'" aria-controls="'+id+'" title="'+group.name+'" aria-label="'+group.name+'">'+inner+'</button>'+
    '<div class="hz-branches" id="'+id+'" '+(open?'':'inert')+'><div>'+group.links.map(key=>link(key,group.id)).join("")+'</div></div></div>';
  }).join("");
 }

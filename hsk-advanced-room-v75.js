@@ -28,12 +28,12 @@ function playFrom(root,q){
  if(!au||speakingRecorder?.session.active?.rec.state==="recording")return;
  root.querySelectorAll("audio").forEach(a=>{if(a!==au)a.pause();});
  if(at===undefined){au.pause();au.onloadedmetadata=null;return;}
- if(!au.paused&&au.lastCue===at&&au.lastNumber!==q){au.lastNumber=q;au.closest("[data-advanced-track]").querySelector("small").textContent="Đang ở câu "+q;return;}
+ if(!au.paused&&au.lastCue===at&&au.lastNumber!==q){au.lastNumber=q;const sm=au.closest("[data-advanced-track]")?.querySelector(".exam-native-audio-title small");if(sm)sm.textContent="Đang ở câu "+q;return;}
  au.lastCue=at;au.lastNumber=q;
  const go=()=>{au.currentTime=at;};
  au.onloadedmetadata=au.readyState?null:()=>{au.onloadedmetadata=null;go();};
  if(au.readyState)go();
- au.closest("[data-advanced-track]").querySelector(".exam-native-audio-title small").textContent="Nghe từ câu "+q;
+ const sm2=au.closest("[data-advanced-track]")?.querySelector(".exam-native-audio-title small");if(sm2)sm2.textContent="Nghe từ câu "+q;
  window.HSKExamNative.playAudio(au);
 }
 function audioKey(p,k){return "audio:"+p.number+":"+k;}
@@ -115,16 +115,18 @@ function setQuestion(q){if(!draft)return;draft.q=Math.min(98,Math.max(1,q));if(d
 function exit(){setReady(false);speakingRecorder?.dispose();speakingRecorder=null;persist();draft=null;if(remoteController){remoteController.abort();remoteController=null;}serial++;loadSerial++;loading=false;if(remoteTask){remoteTask.destroy().catch(()=>{});remoteTask=null;}if((remotePDF||preparedPaper!==null)&&pdf){pdf.destroy().catch(()=>{});pdf=null;remotePDF=false;preparedPaper=null;}document.querySelectorAll(".exam-advanced-shell audio").forEach(a=>a.pause());}
 function render(){
  if(!draft)return "";const p=draft.paper,code="H79-"+String(p.number).padStart(2,"0"),q=draft.q;
+ const prevIc='<svg class="hz-qnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+ const nextIc='<svg class="hz-qnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
  const source=["listening","speaking"].map((k,i)=>window.HSKExamLayout.player({
   title:i?"Bài nghe phần nói":"Bài nghe phần nghe",
   subtitle:"Chọn câu hoặc kéo thanh phát.",
   attrs:'data-advanced-track="'+k+'"',
   media:'<audio data-advanced-audio="'+k+'" controls preload="none" aria-label="Bài nghe '+(i?"phần nói":"phần nghe")+' · Đề '+p.number+'"></audio>',
-  actions:'<div class="exam-actions"><button type="button" class="btn secondary sm" data-advanced-qnav="-1">Câu trước</button><button type="button" class="btn secondary sm" data-advanced-qnav="1">Câu sau</button></div>',
+  actions:'<div class="exam-actions hz-qnav-group"><button type="button" class="btn secondary sm hz-qnav-btn hz-qnav-prev" data-advanced-qnav="-1">'+prevIc+'<span>Câu trước</span></button><button type="button" class="btn secondary sm hz-qnav-btn hz-qnav-next" data-advanced-qnav="1"><span>Câu sau</span>'+nextIc+'</button></div>',
   status:'<div class="exam-audio-error" data-advanced-audio-error="'+k+'" hidden><small data-advanced-status="'+k+'"></small><button type="button" class="btn secondary sm" data-advanced-audio-retry="'+k+'">Tải lại âm thanh</button></div>'
  })).join("");
- const nav='<aside class="panel exam-nav exam-native-nav"><div class="exam-native-nav-head"><h2>Danh sách câu hỏi</h2><strong id="advancedCount">0/98</strong></div><div class="bar"><span id="advancedProgress" style="width:0%"></span></div><div id="advancedNumbers" class="exam-native-nav-scroll"></div><div class="exam-native-legend"><span><i></i> Chưa làm</span><span><i class="done"></i> Đã làm</span><span><i class="active"></i> Đang chọn</span></div><p id="advancedSaved" class="small-note" role="status">Bài làm tự lưu</p><div class="exam-actions"><button class="btn secondary" data-action="advancedExit">Thoát đề</button><button class="btn secondary" data-advanced-restart="1">Làm lại</button></div><button class="btn secondary sm" data-advanced-result="1" '+(draft.finished?"":"hidden")+'>Kết quả</button>'+(draft.notes.some(x=>String(x||"").trim())?'<details><summary>Ghi chú đã lưu</summary>'+draft.notes.map((v,i)=>v?'<p>Trang '+(i+1)+': '+esc(v)+'</p>':"").join("")+'</details>':"")+'</aside>';
- return '<div class="page-head duck-page-heading"><h1>HSK 7–9 · Đề '+String(p.number).padStart(2,"0")+' · '+(draft.mode==="mock"?"Thi":"Thử")+'</h1><p>Bộ đề '+p.number+'</p></div><div class="exam-native-shell exam-advanced-shell" data-code="'+code+'">'+'<div id="advancedResult" hidden></div><div class="exam-room exam-native-room exam-independent-room exam-question-mode"><div class="exam-independent-answers"><section class="panel exam-paper exam-native-paper"><div class="exam-card-top"><span class="exam-native-label" id="advancedPageLabel"></span>'+advancedClockHtml()+'</div><div class="exam-question-progress"><div class="bar"><span id="advancedQuestionProgress" style="width:'+(q/98*100)+'%"></span></div></div><h2 id="advancedQuestionTitle"></h2><p class="exam-instruction" id="advancedGroup"></p><div class="exam-question-content" id="advancedQuestionContent" aria-live="polite"></div><div id="advancedAnswer"></div><div id="advancedFeedback" role="status"></div><div id="advancedSourceGroup"><div id="advancedSpeakingRecorder" hidden></div>'+source+'</div><div class="exam-actions exam-native-actions"><button class="btn secondary" data-advanced-qnav="-1">Câu trước</button><button class="btn secondary" data-advanced-qnav="1">Câu tiếp theo</button><button class="btn" data-advanced-finish="1">Nộp bài</button></div></section>'+nav+'</div></div></div>';
+ const nav='<aside class="panel exam-nav exam-native-nav"><div class="exam-native-nav-head"><h2>Danh sách câu hỏi</h2><strong id="advancedCount">0/98</strong></div><div class="bar"><span id="advancedProgress" style="width:0%"></span></div><div id="advancedNumbers" class="exam-native-nav-scroll"></div><div class="exam-native-legend"><span><i></i> Chưa làm</span><span><i class="done"></i> Đã làm</span><span><i class="active"></i> Đang chọn</span></div><div class="exam-actions exam-native-actions"><button class="btn exam-submit-btn" data-advanced-finish="1">Nộp bài</button><button class="btn secondary exam-back-btn" data-action="advancedExit">Về kho đề</button></div><button class="btn secondary sm" data-advanced-result="1" '+(draft.finished?"":"hidden")+'>Kết quả</button>'+(draft.notes.some(x=>String(x||"").trim())?'<details><summary>Ghi chú đã lưu</summary>'+draft.notes.map((v,i)=>v?'<p>Trang '+(i+1)+': '+esc(v)+'</p>':"").join("")+'</details>':"")+'</aside>';
+ return '<div class="page-head duck-page-heading"><h1>HSK 7–9 · Đề '+String(p.number).padStart(2,"0")+' · '+(draft.mode==="mock"?"Thi":"Thử")+'</h1><p>Đọc đề và chọn đáp án.</p></div><div class="exam-native-shell exam-advanced-shell" data-code="'+code+'">'+'<div id="advancedResult" hidden></div><div class="exam-room exam-native-room exam-independent-room exam-question-mode"><div class="exam-independent-answers"><section class="panel exam-paper exam-native-paper"><div class="exam-card-top"><span class="exam-native-label" id="advancedPageLabel"></span>'+advancedClockHtml()+'</div><div class="exam-question-progress"><div class="bar"><span id="advancedQuestionProgress" style="width:'+(q/98*100)+'%"></span></div></div><h2 id="advancedQuestionTitle"></h2><p class="exam-instruction" id="advancedGroup"></p><div class="exam-question-content" id="advancedQuestionContent" aria-live="polite"></div><div id="advancedAnswer"></div><div id="advancedFeedback" role="status"></div><div id="advancedSourceGroup"><div id="advancedSpeakingRecorder" hidden></div>'+source+'</div></section>'+nav+'</div></div></div>';
 }
 function renderAnswer(){
  if(!draft)return;const p=draft.paper,q=draft.q,v=draft.answers[q-1],opts=options(p,q),type=kind(p,q),a=document.getElementById("advancedAnswer"),f=document.getElementById("advancedFeedback");if(!a||!f)return;
@@ -201,11 +203,12 @@ function mount(){const root=document.querySelector(".exam-advanced-shell");if(!r
   const n=times[draft.q-first]===times[i]?draft.q:first+times.indexOf(times[i]);
   au.lastCue=times[i];au.lastNumber=n;
   if(n!==draft.q)setQuestion(n);
-  const label=au.closest("[data-advanced-track]").querySelector("small");
-  const text="Đang ở câu "+n;if(label.textContent!==text)label.textContent=text;
+  const label=au.closest("[data-advanced-track]")?.querySelector(".exam-native-audio-title small");
+  const text="Đang ở câu "+n;if(label&&label.textContent!==text)label.textContent=text;
  }
  au.addEventListener("timeupdate",sync);
  au.addEventListener("seeked",sync);}
+ window.HSKExamLayout?.enhancePlayers?.(root);
 
  root.onchange=e=>{const k=e.target.dataset.advancedFile,file=e.target.files?.[0];if(!k||!file)return;if(k==="pdf"){return;}else{const p=draft.paper,expected=expectedAudioSizes[p.number]?.[k==="listening"?0:1];if(expected&&file.size!==expected){audioStatus(k,"Tệp MP3 này không đúng với đề đang làm.");return;}attachAudio(root,p,k,file);if(root.querySelector("#advancedCache")?.checked)cachePut(audioKey(p,k),file).then(()=>audioStatus(k,"Đã nạp và lưu MP3 trên thiết bị.")).catch(()=>audioStatus(k,"Đã nạp MP3 nhưng không lưu được vào bộ nhớ."));}};
  root.oninput=e=>{if(e.target.id==="advancedResponse"&&draft&&!draft.finished&&(sourceReady||draft.externalConfirmed)){draft.answers[draft.q-1]=e.target.value;persist();refreshGrid();}};

@@ -1440,23 +1440,23 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
 #app .sidebar .hz-folder[data-folder="hot"] {
  position:relative;isolation:isolate;overflow:hidden;border-radius:12px;margin:4px 0;
  background:transparent;color:#9d2116;
- box-shadow:0 2px 10px -2px rgba(212,160,48,.28),0 0 0 .5px rgba(212,160,48,.22);
+ box-shadow:0 2px 12px -2px rgba(218,162,36,.38),0 0 8px -1px rgba(242,190,61,.25);
 }
 #app .sidebar .hz-folder[data-folder="hot"]:hover,
 #app .sidebar .hz-folder[data-folder="hot"][aria-expanded="true"] {
  background:transparent;
- box-shadow:0 3px 13px -2px rgba(212,160,48,.42),0 0 0 .5px rgba(232,184,72,.35);
+ box-shadow:0 3px 16px -2px rgba(218,162,36,.52),0 0 10px -1px rgba(247,203,82,.38);
 }
 #app .sidebar .hz-folder[data-folder="hot"]::before {
  content:"";position:absolute;z-index:-2;top:50%;left:50%;width:260px;height:260px;inset:auto;
  border-radius:0;
- background:conic-gradient(from 0deg,rgba(212,165,64,.16) 0deg,rgba(212,165,64,.22) 225deg,#c99224 275deg,#f7cb52 315deg,#fff6c2 338deg,#f2be3d 352deg,rgba(212,165,64,.16) 360deg);
+ background:conic-gradient(from 0deg,rgba(198,142,32,.28) 0deg,#c98e1a 35deg,#f7cb45 65deg,#fffbe0 82deg,#f5be30 98deg,rgba(198,142,32,.26) 130deg,rgba(198,142,32,.28) 180deg,#c98e1a 215deg,#f7cb45 245deg,#fffbe0 262deg,#f5be30 278deg,rgba(198,142,32,.26) 310deg,rgba(198,142,32,.28) 360deg);
  transform:translate(-50%,-50%) rotate(0deg);
- animation:hz-hot-led 3.2s linear infinite;
+ animation:hz-hot-led 3.4s linear infinite;
  pointer-events:none;
 }
 #app .sidebar .hz-folder[data-folder="hot"]::after {
- content:"";position:absolute;z-index:-1;inset:1.5px;border-radius:10.5px;
+ content:"";position:absolute;z-index:-1;inset:1.8px;border-radius:10.2px;
  background:linear-gradient(135deg,#fffbf0 0%,#f9eed4 100%);
  transition:background .2s ease;pointer-events:none;
 }
@@ -1472,11 +1472,11 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
 }
 #app .sidebar .hz-folder[data-folder="hot"].is-highlighted {
  color:#fffaf0;
- box-shadow:0 3px 14px -2px rgba(212,160,48,.46),0 0 0 .5px rgba(242,190,61,.35);
+ box-shadow:0 3px 16px -2px rgba(218,162,36,.52),0 0 10px -1px rgba(247,203,82,.38);
 }
 #app .sidebar .hz-folder[data-folder="hot"].is-highlighted::before {
  top:50%;left:50%;width:260px;height:260px;inset:auto;border:0;border-radius:0;
- background:conic-gradient(from 0deg,rgba(242,190,61,.26) 0deg,rgba(242,190,61,.3) 220deg,#d49b28 272deg,#ffd86b 315deg,#fff9d6 338deg,#f5c147 352deg,rgba(242,190,61,.26) 360deg);
+ background:conic-gradient(from 0deg,rgba(232,178,52,.36) 0deg,#d89d22 35deg,#ffd954 65deg,#fffce6 82deg,#f7c43c 98deg,rgba(232,178,52,.34) 130deg,rgba(232,178,52,.36) 180deg,#d89d22 215deg,#ffd954 245deg,#fffce6 262deg,#f7c43c 278deg,rgba(232,178,52,.34) 310deg,rgba(232,178,52,.36) 360deg);
 }
 #app .sidebar .hz-folder[data-folder="hot"].is-highlighted::after {
  background:linear-gradient(135deg,#c12b1f 0%,#95180e 100%);
@@ -1489,10 +1489,10 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
 }
 html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"] {
  color:#941f14;
- box-shadow:0 2px 10px -2px rgba(205,150,40,.32),0 0 0 .5px rgba(205,150,40,.25);
+ box-shadow:0 2px 12px -2px rgba(205,150,36,.42),0 0 8px -1px rgba(236,184,56,.28);
 }
 html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"]::before {
- background:conic-gradient(from 0deg,rgba(212,165,64,.2) 0deg,rgba(212,165,64,.24) 225deg,#c99224 275deg,#f7cb52 315deg,#fff6c2 338deg,#f2be3d 352deg,rgba(212,165,64,.2) 360deg);
+ background:conic-gradient(from 0deg,rgba(198,142,32,.32) 0deg,#c98e1a 35deg,#f7cb45 65deg,#fffbe0 82deg,#f5be30 98deg,rgba(198,142,32,.3) 130deg,rgba(198,142,32,.32) 180deg,#c98e1a 215deg,#f7cb45 245deg,#fffbe0 262deg,#f5be30 278deg,rgba(198,142,32,.3) 310deg,rgba(198,142,32,.32) 360deg);
 }
 html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"]::after {
  background:linear-gradient(135deg,#f7e4c5 0%,#efd2a6 100%);
@@ -1505,10 +1505,10 @@ html[data-theme=dusk] #app .sidebar .hz-folder[data-folder="hot"].is-highlighted
 }
 html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] {
  color:#f7d586;
- box-shadow:0 2px 14px -2px rgba(245,196,81,.32),0 0 0 .5px rgba(245,196,81,.24);
+ box-shadow:0 2px 15px -2px rgba(245,196,81,.38),0 0 10px -2px rgba(255,217,102,.28);
 }
 html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]::before {
- background:conic-gradient(from 0deg,rgba(245,196,81,.16) 0deg,rgba(245,196,81,.22) 220deg,#d8a12e 272deg,#ffd966 315deg,#fff8cc 338deg,#f5c245 352deg,rgba(245,196,81,.16) 360deg);
+ background:conic-gradient(from 0deg,rgba(245,196,81,.24) 0deg,#d8a12e 35deg,#ffd966 65deg,#fffbe0 82deg,#f5c245 98deg,rgba(245,196,81,.22) 130deg,rgba(245,196,81,.24) 180deg,#d8a12e 215deg,#ffd966 245deg,#fffbe0 262deg,#f5c245 278deg,rgba(245,196,81,.22) 310deg,rgba(245,196,81,.24) 360deg);
 }
 html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]::after {
  background:linear-gradient(135deg,#252f36 0%,#1d252b 100%);
@@ -1626,7 +1626,8 @@ html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"].is-highlighte
 
 /* Unified HSK & HSKK exam workspace: harmonized seamless audio dock, redesigned speaking card, and sidebar submit footer. */
 :is(#_ #_ #_, html) #app main .exam-native-paper .exam-player {
- display:block;margin:18px 0 0!important;padding:10px 14px!important;
+ display:block;container-type:inline-size;
+ margin:18px 0 0!important;padding:10px 14px!important;
  border:1px solid rgba(185,166,125,.45)!important;border-image:none!important;
  border-radius:14px!important;
  background:linear-gradient(180deg,#faf3e4,#f5ecd9)!important;
@@ -1638,13 +1639,13 @@ html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"].is-highlighte
  display:flex;align-items:center;gap:12px;width:100%;min-width:0;
 }
 #app main .exam-native-paper .exam-player .hz-audio-wrap {
- position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;
+ position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;overflow:hidden;
 }
 #app main .exam-native-paper .exam-player.hz-audio-upgraded audio {
  position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0;
 }
 #app main .exam-native-paper .exam-player .hz-audio-ui {
- display:flex;align-items:center;gap:11px;width:100%;min-width:0;height:40px;padding:0 2px;
+ display:flex;align-items:center;gap:10px;width:100%;min-width:0;height:40px;padding:0 2px;
 }
 #app main .exam-native-paper .exam-player .hz-audio-play {
  width:38px;height:38px;flex:0 0 38px;border:0;border-radius:50%;cursor:pointer;
@@ -1665,7 +1666,7 @@ html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"].is-highlighte
  font-variant-numeric:tabular-nums;color:#5b5142;flex:0 0 auto;min-width:34px;text-align:center;
 }
 #app main .exam-native-paper .exam-player .hz-audio-seek {
- flex:1 1 auto;min-width:80px;width:100%;height:28px;margin:0;padding:0;cursor:pointer;
+ flex:1 1 0;min-width:48px;width:0;height:28px;margin:0;padding:0;cursor:pointer;
  appearance:none;-webkit-appearance:none;background:transparent;
 }
 #app main .exam-native-paper .exam-player .hz-audio-seek:focus-visible {outline:2px solid #b82c21;outline-offset:2px;border-radius:99px}
@@ -1835,10 +1836,23 @@ html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"].is-highlighte
 :is(#_ #_ #_, html)[data-theme=night] #app main .exam-native-paper .hz-speak-note {border-top-color:#38454d}
 :is(#_ #_ #_, html)[data-theme=night] #app main .exam-native-nav .exam-native-actions {border-top-color:#38454d}
 
+#app main .exam-native-nav .exam-native-nav-scroll {padding-bottom:6px}
+@container (max-width:620px){
+ #app main .exam-native-paper .exam-player .hz-audio-dock {flex-direction:column;align-items:stretch;gap:10px}
+ #app main .exam-native-paper .exam-player .hz-audio-wrap {flex:none;width:100%}
+ #app main .exam-native-paper .exam-player .exam-player-actions {
+  width:100%;padding-top:9px;border-top:1px dashed rgba(185,166,125,.38);
+ }
+ #app main .exam-native-paper .exam-player .hz-qnav-group {display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ #app main .exam-native-paper .exam-player .hz-qnav-btn {width:100%}
+}
 @media(max-width:720px){
  #app main .exam-native-paper .exam-player .hz-audio-dock {flex-direction:column;align-items:stretch;gap:10px}
- #app main .exam-native-paper .exam-player .exam-player-actions {width:100%}
- #app main .exam-native-paper .exam-player .hz-qnav-group {display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #app main .exam-native-paper .exam-player .hz-audio-wrap {flex:none;width:100%}
+ #app main .exam-native-paper .exam-player .exam-player-actions {
+  width:100%;padding-top:9px;border-top:1px dashed rgba(185,166,125,.38);
+ }
+ #app main .exam-native-paper .exam-player .hz-qnav-group {display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
  #app main .exam-native-paper .exam-player .hz-qnav-btn {width:100%}
  #app main .exam-native-paper .hz-speak-card {padding:14px 15px!important}
 }

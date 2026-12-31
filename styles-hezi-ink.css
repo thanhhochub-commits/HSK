@@ -291,6 +291,27 @@ html[data-theme=night]{
 :is(#_,html) .fd-review li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;text-align:left}
 :is(#_,html) .fd-review li>button{grid-row:1/4}
 :is(#_,html) .fd-review :is(b,i,span){grid-column:2;white-space:normal}
+
+/* Cá Chép uses the same stacked review as solo games, with a result at the right. */
+#app #hpDuel.vs-ca .hp-end .hp-words li {
+ grid-template-columns:max-content minmax(0,1fr) max-content;
+ align-items:start;gap:3px clamp(8px,2vw,14px);text-align:start;
+}
+#app #hpDuel.vs-ca .hp-end .hp-words li > .hp-say {grid-area:1 / 1 / 4;align-self:start}
+#app #hpDuel.vs-ca .hp-end .hp-words li > :is(b,i,span) {
+ grid-column:2;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;
+}
+#app #hpDuel.vs-ca .hp-end .hp-words li > b {grid-row:1}
+#app #hpDuel.vs-ca .hp-end .hp-words li > i {grid-row:2}
+#app #hpDuel.vs-ca .hp-end .hp-words li > span {grid-row:3}
+#app #hpDuel.vs-ca .hp-end .hp-words li > em {grid-area:1 / 3;white-space:nowrap;text-align:end}
+@media(max-width:480px){
+ #app #hpDuel.vs-ca .hp-end .hp-words li {grid-template-columns:36px minmax(0,1fr) max-content}
+ #app #hpDuel.vs-ca .hp-end .hp-words li > :is(i,span) {grid-column:2/-1;font-size:.85rem;line-height:1.45}
+ #app #hpDuel.vs-ca .hp-end .hp-words li > b {font-size:1rem;line-height:1.45}
+ #app #hpDuel.vs-ca .hp-end .hp-words li > .hp-say {width:36px;height:36px}
+}
+
 @media(max-width:760px){
  :is(#_,html) .hp-feature.is-two{grid-template-columns:minmax(0,1fr)}
  :is(#_,html) .hp-f3{min-height:340px}

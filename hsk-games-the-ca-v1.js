@@ -7,7 +7,7 @@ const back=()=>'<div class="hp-tools hp-back">'+link("← Tất cả game","game
 const hearing=t=>'<button type="button" class="hp-say" data-hp="say" data-t="'+esc(t)+'" aria-label="Nghe '+esc(t)+'">'+ic("audio")+'</button>',hearts=(n,all)=>Array.from({length:all},(_,i)=>'<i class="'+(i<n?"on":"")+'"></i>').join("")+'<span class="hp-sr">Còn '+n+' tim</span>';
 const review=l=>'<ul class="hp-words fd-review">'+l.map(x=>'<li>'+hearing(x.h)+'<b '+lang+'>'+esc(x.h)+'</b><i>'+esc(x.p)+'</i><span>'+esc(x.v)+'</span></li>').join("")+'</ul>';
 const keep=(k,g,xp)=>{g.over=true;g.xp=Math.min(60,xp);if(g.xp)HP.A.earn(g.xp,"games");if(g.score>(S().best[k]||0)){S().best[k]=g.score;g.record=true;}HP.A.save();if(on(k)){HP.paint();window.scrollTo(0,0);}};
-const done=(k,g,text,again,list,note)=>back()+'<section class="panel hp-done"><p class="hp-dim">'+(g.record?"Kỷ lục mới":"Kỷ lục: "+(S().best[k]||0)+" điểm")+'</p><h2 class="hp-big">'+g.score+' điểm</h2><p>'+text+(g.xp?" +"+g.xp+" XP.":"")+'</p><div class="hp-tools">'+btn("Chơi lại",again)+link("Về trang game","games","secondary")+'</div>'+(list.length?'<h3>'+note+'</h3>'+review(list):"")+'</section>';
+const done=(k,g,text,again,list,note,scene="")=>back()+'<section class="panel hp-done'+(scene?" has-scene":"")+'">'+scene+'<p class="hp-dim">'+(g.record?"Kỷ lục mới":"Kỷ lục: "+(S().best[k]||0)+" điểm")+'</p><h2 class="hp-big">'+g.score+' điểm</h2><p>'+text+(g.xp?" +"+g.xp+" XP.":"")+'</p><div class="hp-tools">'+btn("Chơi lại",again)+link("Về trang game","games","secondary")+'</div>'+(list.length?'<h3>'+note+'</h3>'+review(list):"")+'</section>';
 
 /* ---------- Lật Thẻ ---------- */
 let F=null;const PAIRS=6,BOARDS=3;
@@ -68,7 +68,7 @@ HP.koiArt=()=>'<div class="ca-art" aria-hidden="true"><canvas class="ca-river" d
 const river='<canvas class="ca-river" aria-hidden="true"></canvas>';
 function koiPage(){
  if(!Q||Q.vs)return HP.duel.lobby("ca","vs",HP.tran.art("ca"),err?"Chưa tải được câu. Kiểm tra mạng rồi bấm lại.":HP.tran.err(),btn("Chơi một mình","caStart","","secondary"),HP.vs.ca.rules);
- if(Q.over)return (Q.p>=GATE?HP.dragonArt():"")+done("ca",Q,("Cá chép vượt được "+Q.p+"/"+GATE+" tầng thác. ")+"Đúng "+Q.right+" câu.","caStart",Q.lost,"Câu cần xem lại");
+ if(Q.over)return done("ca",Q,("Cá chép vượt được "+Q.p+"/"+GATE+" tầng thác. ")+"Đúng "+Q.right+" câu.","caStart",Q.lost,"Câu cần xem lại",Q.p>=GATE?HP.dragonArt():"");
  return '<section class="fd-game ca-game hp-live"><div class="ca-scene">'+river+'<div class="hp-hud"><b id="caNo"></b><span id="caPts"></span><span id="caH" class="hp-hearts"></span>'+btn("Dừng","caStop","","secondary sm")+'</div></div><div class="fd-tray ca-tray" id="caBox"></div></section>';
 }
 async function koiNew(vs){
@@ -243,7 +243,7 @@ function flow(cv,now){
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  const dt=Math.min(.055,(now-st.last)/1000);
  const t=st.t+=dt;
- const g=cv.getContext("2d"),demo=cv.dataset.demo,win=cv.dataset.dragonFinale;
+ const g=cv.getContext("2d",{alpha:false}),demo=cv.dataset.demo,win=cv.dataset.dragonFinale;
  const vs=st.duel??=(!demo&&!win&&!!cv.closest("#hpDuel"));
  const n=demo||vs?2:1;
  st.last=now;g.setTransform(dpr,0,0,dpr,0,0);
@@ -257,22 +257,30 @@ function flow(cv,now){
  }
  st.ready=true;
  const me=st.fish[0];
- st.cam+=(me.x-st.cam)*(1-Math.exp(-4.3*dt));
+ st.cam+=(me.x-st.cam)*(1-Math.exp(-4.3*dt));if(Math.abs(me.x-st.cam)<4e-4)st.cam=me.x;
  const Y=s=>H*.692+(st.cam-s)*D;
- g.fillStyle="#167c79";g.fillRect(0,0,W,H);
  const bank=art.edge.naturalWidth?terrain(cv,W,D):null,bw=bank?.width||W;
  const shelves=[];
+ // While the view stands still, rocks and water bed are one finished picture instead of several large blended ones per frame.
+ const still=bank&&st.cam===st.was,bed=cv.bed||(cv.bed=document.createElement("canvas"));
+ const ready=still&&st.bedCam===st.cam&&st.bedOf===bank&&bed.width===cv.width&&bed.height===cv.height;
+ const into=ready?null:still?bed.getContext("2d",{alpha:false}):g;st.was=st.cam;
+ if(still&&!ready){bed.width=cv.width;bed.height=cv.height;into.setTransform(dpr,0,0,dpr,0,0);st.bedCam=st.cam;st.bedOf=bank;}
+ if(into){into.fillStyle="#167c79";into.fillRect(0,0,W,H);}
  for(let j=Math.floor(st.cam)+3;j>=Math.floor(st.cam)-2;j--){
   const y=Y(j+.5);if(y<-.64*D||y>H+.63*D)continue;
-  if(bank)g.drawImage(bank,(W-bw)/2,y-D*.53,bw,D*1.14);
+  if(bank&&into)into.drawImage(bank,(W-bw)/2,y-D*.53,bw,D*1.14);
   shelves.push(y);
  }
+ if(still)g.drawImage(bed,0,0,W,H);
  for(const y of shelves){if(y>-D*.24&&y<H+D*.06)rapids(g,W,D,y,t,bw)}
  g.save();g.strokeStyle="#defcf4";g.lineCap="round";
+ const glints=Array.from({length:24},()=>null); // strokes of nearly the same strength and width are drawn together
  for(let j=0;j<Math.min(155,W*.22);j++){
   const a=(noise(j)+t*(.13+noise(j+1)*.15)+st.cam*D/H)%1,x=W*(.17+.66*noise(j+21))+4*Math.sin(t*3+j),y=a*H;
-  g.globalAlpha=.04+.14*Math.sin(a*Math.PI);g.lineWidth=1+noise(j+12)*1.5;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+4,y+5,x+1,y+H*.038);g.stroke();
+  const k=Math.min(7,Math.floor(Math.sin(a*Math.PI)*8))*3+Math.min(2,Math.floor(noise(j+12)*3)),q=glints[k]||(glints[k]=new Path2D());q.moveTo(x,y);q.quadraticCurveTo(x+4,y+5,x+1,y+H*.038);
  }
+ glints.forEach((q,k)=>{if(!q)return;g.globalAlpha=.04+.14*(Math.floor(k/3)+.5)/8;g.lineWidth=1.25+k%3*.5;g.stroke(q);});
  g.restore();
  if(!win&&!demo){
   if(st.veilHeight!==H){
@@ -286,7 +294,7 @@ function flow(cv,now){
  }
  const gate=art.gate,gy=Y(GATE)-H*.09,gw=Math.min(W*.65,H*.52);
  if(!demo&&!win&&gy>0&&gate.naturalWidth)g.drawImage(gate,(W-gw)/2,gy-gw*.84,gw,gw*.84);
- if(win){ascent(g,W,H,t);return}
+ if(win){if(gate.naturalWidth){const w=Math.min(W*.5,H*.62);g.drawImage(gate,(W-w)/2,H*(cv.closest(".vs-scene")?.2:.03),w,w*.84);}ascent(g,W,H,t);return}
  if(!demo){
   g.save();g.translate(21,H*.89);g.lineCap="round";
   const dy=H*.67/GATE;

@@ -220,21 +220,51 @@ function fly(ts){
  requestAnimationFrame(fly);
 }
 function takeOff(){if(!fly.on&&K&&!K.over&&$("#hpAir")){fly.on=true;fly.last=0;requestAnimationFrame(fly);}}
-function leave(u,saved){K.up.splice(K.up.indexOf(u),1);u.age=0;u.saved=saved;K.gone.push(u);u.el.classList.add("is-lost");setTimeout(()=>u.el.remove(),500);}
+/* Vietnamese keyboards (Telex) change letters while pinyin is typed: "xuesheng" arrives as "xuéheng", "wo" as "ưo". The marks tell which keys were pressed. */
+const KEYS={"\u0301":"s","\u0300":"f","\u0309":"r","\u0303":"x","\u0323":"j"};
+function pressed(raw,lone){ // lone: ư came from the key w alone
+ let base="",mods="",tone=false;
+ for(const c of raw.toLowerCase().replace(/đ/g,"d\u0335").normalize("NFD")){
+  if(/[a-z]/.test(c))base+=c;else if(KEYS[c]){mods+=KEYS[c];tone=true;}else if(c==="\u0302"||c==="\u0335")mods+=base.slice(-1);
+  else if(c==="\u031b"||c==="\u0306"){if(lone&&c==="\u031b"&&base.endsWith("u"))base=base.slice(0,-1);mods+="w";}
+ }
+ return {base,mods,tone};
+}
+function spells(raw,k){
+ return [false,true].some(lone=>{
+  const {base,mods,tone}=pressed(raw,lone);if(!mods)return base===k;
+  let i=0,rest="";for(const c of k){if(c===base[i])i++;else rest+=c;}
+  if(i<base.length)return false;
+  for(const m of mods){const at=rest.indexOf(m);if(at<0)return false;rest=rest.slice(0,at)+rest.slice(at+1);}
+  return !rest||tone&&/^[sfrxj]+$/.test(rest); // a second tone key replaces the first one
+ });
+}
+// how many letters of k the typed text already covers
+function reach(raw,k){const v=typed(raw);if(!v)return pressed(raw).base||!/ư/i.test(raw)?0:k[0]==="w"?1:0;if(k.startsWith(v)&&!pressed(raw).mods)return v.length;for(let n=1;n<=k.length;n++)if(spells(raw,k.slice(0,n)))return n;return k.startsWith(v)?v.length:0;}
+// The keyboard may still hold the word that was just accepted and send its end again, together with the next key.
+function unglue(raw,last){const {base,mods}=pressed(raw);if(!last||!mods)return raw;for(let i=0;i<last.length;i++){const end=last.slice(i);if(base.startsWith(end))return mods+base.slice(end.length);}return raw;}
+HP.spells=spells;HP.unglue=unglue;
+function leave(u,saved){K.up.splice(K.up.indexOf(u),1);u.age=0;u.saved=saved;K.gone.push(u);u.el.classList.add(saved?"is-saved":"is-lost");setTimeout(()=>u.el.remove(),500);}
 function drop(u){
  leave(u,false);K.run=0;K.lost.push(u.w);K.log.push({...u.w,ok:false});HP.missWord(u.w,"Thả Hạc");
  $("#hpFall").innerHTML='<b '+lang+'>'+esc(u.w.h)+'</b> '+esc(u.w.p)+' · '+esc(u.w.v);
  if(K.mode&&--K.hearts<=0){K.stop=true;const round=K;setTimeout(()=>{if(K===round)endKite();},900);}hud();mark();
 }
-function mark(){const v=typed($("#hpType")?.value||"");let any=false;for(const u of K.up){const on=!!v&&u.w.k.startsWith(v);any=any||on;u.el.classList.toggle("is-aim",on);u.el.querySelector("em").textContent=on?v:"";}$("#hpType")?.classList.toggle("is-off",!!v&&!any);}
+function mark(){const v=$("#hpType")?.value||"";let any=false;for(const u of K.up){const n=v?reach(v,u.w.k):0;any=any||n>0;u.el.classList.toggle("is-aim",n>0);u.el.querySelector("em").textContent=u.w.k.slice(0,n);}$("#hpType")?.classList.toggle("is-off",!!v&&!any);}
 document.addEventListener("input",e=>{
- if(e.target.id!=="hpType"||!K||K.over||K.stop)return;const v=typed(e.target.value),u=K.up.find(x=>x.w.k===v);
+ if(e.target.id!=="hpType"||!K||K.over||K.stop)return;const box=e.target,find=()=>K.up.find(x=>x.w.k===typed(box.value))||K.up.find(x=>spells(box.value,x.w.k));
+ if(box.value&&box.value===K.raw&&performance.now()-K.at<600)box.value=""; // the keyboard put back the word that was just accepted
+ if(!e.isComposing&&/\p{Script=Han}/u.test(box.value))box.value=""; // a Chinese keyboard puts the finished word in after it was accepted
+ if(!K.up.some(x=>reach(box.value,x.w.k))){const v=unglue(box.value,K.last);if(v!==box.value&&K.up.some(x=>reach(v,x.w.k)))box.value=v;}
+ const u=find();
  if(u){
+  K.last=u.w.k;K.raw=box.value;K.at=performance.now();K.eaten=e.isComposing;
   leave(u,true);K.log.push({...u.w,ok:true});
   K.right++;K.run++;K.top=Math.max(K.top,K.run);K.score+=10+Math.min(20,Math.floor(K.run/3)*5)+Math.min(10,u.w.k.length);e.target.value="";HP.quiet(u.w.h);hud();if(K.up.length<2)K.wait=Math.min(K.wait,.4);
  }
  mark();
 });
+document.addEventListener("compositionend",e=>{if(e.target.id==="hpType"&&K?.eaten){K.eaten=false;setTimeout(()=>{e.target.value="";if(K)mark();});}});
 document.addEventListener("keydown",e=>{if(e.target.id==="hpType"&&(e.key==="Enter"||e.key==="Escape")){e.preventDefault();e.target.value="";if(K)mark();}});
 function endKite(){
  if(!K||K.over)return;K.over=true;K.xp=Math.min(60,K.right*2);if(K.right)HP.A.earn(K.xp,"games");

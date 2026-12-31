@@ -190,5 +190,22 @@
   function up(){removeEventListener("touchmove",move);removeEventListener("touchend",up);removeEventListener("touchcancel",up);if(!go)return;d.getBoundingClientRect();d.style.transition=d.style.transform="";if(x<-56)away();}
   addEventListener("touchmove",move,{passive:true});addEventListener("touchend",up);addEventListener("touchcancel",up);
  },{passive:true});
+ /* ---------- every row of tabs changes the same way ---------- */
+ /* The ink slides from the old tab to the new one and what stands below settles in, on every page. */
+ var TABS=[".duck-v730-levels",".study-level-tabs",".exam-levels",".hskk-kind-tabs",".hp-tabs",".duck-library-tabs",".duck-segments",".duck-exam-filters",".hp-chips",".zl-tabs"],
+  ON=":scope>:is([aria-pressed=true],[aria-current=page],[aria-selected=true],.selected,.chosen,.active,.is-current)";
+ function spot(row){var on=row&&row.querySelector(ON);return on&&{on:on,n:[].indexOf.call(row.children,on),x:on.offsetLeft,w:on.offsetWidth,y:on.offsetTop};}
+ function below(row){for(var el=row;el&&!el.matches("fieldset,main,.panel");el=el.parentElement)if(el.nextElementSibling){var l=[];while((el=el.nextElementSibling))l.push(el);return l;}return [];}
+ document.addEventListener("click",function(e){
+  if(still.matches||!e.target.closest)return;var kind=TABS.find(function(s){return e.target.closest(s+">*");});if(!kind)return;
+  var row=e.target.closest(kind),at=[].indexOf.call(document.querySelectorAll(kind),row),old=spot(row),t0=performance.now();if(!old||row.children[old.n].contains(e.target))return;
+  (function wait(){
+   var next=document.querySelectorAll(kind)[at],now=spot(next);
+   if(!now||now.n===old.n){if(performance.now()-t0<900)requestAnimationFrame(wait);return;}
+   now.on.animate([{transform:"translate("+(old.x-now.x)+"px,"+(old.y-now.y)+"px) scaleX("+old.w/now.w+")",transformOrigin:"0 0"},{transform:"none",transformOrigin:"0 0"}],{duration:340,easing:"cubic-bezier(.32,.72,0,1)",pseudoElement:"::before"});
+   next.scrollTo&&next.scrollWidth>next.clientWidth&&next.scrollTo({left:now.x-(next.clientWidth-now.w)/2});
+   below(next).slice(0,8).forEach(function(el){el.animate([{opacity:0,translate:"0 8px"},{opacity:1,translate:"0 0"}],{duration:340,easing:SOFT});});
+  })();
+ },true);
  window.HSKMotion={theme:html,now:now,paint:paint,enter:enter,turn:turn,nav:nav};
 })();

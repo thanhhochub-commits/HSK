@@ -1335,12 +1335,9 @@ html[data-theme=night]{
 .dragon-falls{position:relative;height:clamp(235px,42vh,520px);background:url(ink-river.webp) center 34%/cover;border-radius:20px;overflow:hidden}
 .vs-scene .dragon-falls{position:absolute;inset:0;height:100%}
 #app main :is(.lt-scene,.hp-quiz,.vs-scene,.hp-f5,.ca-scene){position:relative;isolation:isolate;overflow:hidden}
-#app main :is(.hp-f5,.ca-scene)::before{content:"";position:absolute;inset:0;z-index:-2;background:url(ink-river.webp) center/cover;pointer-events:none}
-@keyframes riverPan{from{transform:translate3d(-4%,0,0) scale(1.13)}to{transform:translate3d(4%,1%,0) scale(1.17)}}
 @keyframes bankMist{from{transform:translate3d(-18%,3%,0);opacity:.35}to{transform:translate3d(17%,-6%,0);opacity:.78}}
 @media(prefers-reduced-motion:no-preference){
- #app main :is(.hp-f5,.ca-scene)::before{animation:riverPan 14s ease-in-out infinite alternate}
- #app main :is(.hp-feature>.hp-f1:not(.hp-f4),.hp-feature>.hp-f5,.vs-ca>.vs-scene,.ca-scene)::after{content:"";position:absolute;inset:0 -22%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 38% 12% at 36% 78%,#fffbea70,transparent),radial-gradient(ellipse 27% 10% at 73% 51%,#fffbea57,transparent);animation:bankMist 8s ease-in-out infinite alternate}
+ #app main :is(.hp-feature>.hp-f1:not(.hp-f4),.hp-feature>.hp-f5)::after{content:"";position:absolute;inset:0 -22%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 38% 12% at 36% 78%,#fffbea70,transparent),radial-gradient(ellipse 27% 10% at 73% 51%,#fffbea57,transparent);animation:bankMist 8s ease-in-out infinite alternate}
 }
 
 #app main .hp-f5 .hp-f-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#fcf6e9f7 0%,#fcf6e9db 55%,transparent);max-width:62%;padding:22px 9% 22px 24px;margin:0;border-radius:20px 0 0 20px}
@@ -1435,33 +1432,13 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
 }
 
 /* Đề xuất (hot): no box or ring — rotating golden LED aura hugs each individual letter and traces the flame silhouette. */
-@keyframes hz-flame-led {
- from {stroke-dashoffset:0}
- to {stroke-dashoffset:-100}
-}
-@keyframes hz-flame-glow {
- 0%,100% {filter:drop-shadow(0 0 1.4px rgba(214,150,18,.82)) drop-shadow(0 0 4.5px rgba(245,190,48,.5))}
- 50% {filter:drop-shadow(0 0 2.2px rgba(235,172,24,1)) drop-shadow(0 0 8px rgba(255,212,72,.82))}
-}
-@keyframes hz-letter-led {
- 0%,100% {text-shadow:0 -1.3px 1.6px #f7c93d,0 -2.2px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
- 12.5%   {text-shadow:1px -1px 1.6px #f7c93d,1.8px -1.8px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
- 25%     {text-shadow:1.4px 0 1.6px #f7c93d,2.4px 0 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
- 37.5%   {text-shadow:1px 1px 1.6px #f7c93d,1.8px 1.8px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
- 50%     {text-shadow:0 1.3px 1.6px #f7c93d,0 2.2px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
- 62.5%   {text-shadow:-1px 1px 1.6px #f7c93d,-1.8px 1.8px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
- 75%     {text-shadow:-1.4px 0 1.6px #f7c93d,-2.4px 0 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
- 87.5%   {text-shadow:-1px -1px 1.6px #f7c93d,-1.8px -1.8px 6px rgba(245,190,42,.82),0 0 1.2px rgba(206,144,18,.65)}
-}
-@keyframes hz-letter-led-bright {
- 0%,100% {text-shadow:0 -1.3px 2px #ffe875,0 -2.2px 7px rgba(255,216,76,.9),0 0 1.4px rgba(255,224,102,.72)}
- 25%     {text-shadow:1.4px 0 2px #ffe875,2.4px 0 7px rgba(255,216,76,.9),0 0 1.4px rgba(255,224,102,.72)}
- 50%     {text-shadow:0 1.3px 2px #ffe875,0 2.2px 7px rgba(255,216,76,.9),0 0 1.4px rgba(255,224,102,.72)}
- 75%     {text-shadow:-1.4px 0 2px #ffe875,-2.4px 0 7px rgba(255,216,76,.9),0 0 1.4px rgba(255,224,102,.72)}
-}
+/* Every moving part is only moved, turned or faded, so the graphics chip runs it alone; animated text-shadow, filter and dashes repainted the menu 60 times a second on every page. */
+@keyframes hz-led-turn {to {transform:rotate(1turn)}}
+@keyframes hz-led-pulse {0%,100% {opacity:0} 50% {opacity:1}}
+@keyframes hz-led-orbit {from {transform:rotate(0) translateY(var(--orbit)) rotate(0)} to {transform:rotate(1turn) translateY(var(--orbit)) rotate(-1turn)}}
 #app .sidebar .hz-folder[data-folder="hot"] > .side-ink {
  overflow:visible;
- animation:hz-flame-glow 2.4s ease-in-out infinite;
+ filter:drop-shadow(0 0 1.4px rgba(214,150,18,.82)) drop-shadow(0 0 4.5px rgba(245,190,48,.5));
 }
 #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) > .side-ink {
  color:#7c2614;stroke:#7c2614;
@@ -1469,22 +1446,26 @@ html[data-theme=night] #app .sidebar .hz-branches .nav-item:not(.active) span{ t
 #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) > .side-ink .f {
  fill:#f7cb52;
 }
-#app .sidebar .hz-folder[data-folder="hot"] > .side-ink .led {
- fill:none;stroke:#ffd84d;stroke-width:2.2;
- stroke-dasharray:30 70;stroke-dashoffset:0;
- stroke-linecap:round;stroke-linejoin:round;
- animation:hz-flame-led 2.1s linear infinite;
+#app .sidebar .hz-folder[data-folder="hot"] {position:relative;isolation:isolate;--led:#ffd84d;--l1:0 0 1.6px #f7c93d;--l2:0 0 6px rgba(245,190,42,.82)}
+#app .sidebar .hz-folder[data-folder="hot"].is-highlighted {--led:#fff6b8;--l1:0 0 2px #ffe875;--l2:0 0 7px rgba(255,216,76,.9)}
+/* gold light running round the flame, and its slow glow */
+#app .sidebar .hz-folder > :is(.hz-led,.hz-glow) {position:absolute;left:11px;top:calc(50% - 10.5px);width:19px;height:19px;pointer-events:none}
+#app .sidebar.duck-compact .hz-folder > :is(.hz-led,.hz-glow) {left:calc(50% - 10.5px);width:21px;height:21px}
+#app .sidebar .hz-led {overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round' d='M13 2.8c0 4.6 5.5 5.9 5.5 11a6.5 6.5 0 1 1-13 0c0-2.3 1.2-4.4 3.2-5.8 0 2.1 1.1 3.1 1.9 3.3 1.7-2.2 2.4-4.9 2.4-8.5z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round' d='M13 2.8c0 4.6 5.5 5.9 5.5 11a6.5 6.5 0 1 1-13 0c0-2.3 1.2-4.4 3.2-5.8 0 2.1 1.1 3.1 1.9 3.3 1.7-2.2 2.4-4.9 2.4-8.5z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#app .sidebar .hz-led::before {content:"";position:absolute;inset:-25%;background:conic-gradient(transparent 0 2%,var(--led) 5% 30%,transparent 33%);animation:hz-led-turn 2.1s linear infinite;will-change:transform}
+#app .sidebar .hz-glow {z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f7cb52' stroke-linejoin='round' d='M13 2.8c0 4.6 5.5 5.9 5.5 11a6.5 6.5 0 1 1-13 0c0-2.3 1.2-4.4 3.2-5.8 0 2.1 1.1 3.1 1.9 3.3 1.7-2.2 2.4-4.9 2.4-8.5z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 0 2.2px rgb(235,172,24)) drop-shadow(0 0 8px rgba(255,212,72,.82));animation:hz-led-pulse 2.4s ease-in-out infinite;will-change:opacity}
+#app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] > span {position:relative;isolation:isolate;text-shadow:0 0 1.2px rgba(206,144,18,.65)}
+#app .sidebar .hz-folder[data-folder="hot"] > span::before,#app .sidebar .hz-folder[data-folder="hot"] > span::after {
+ content:attr(data-t);position:absolute;z-index:-1;left:0;top:0;white-space:nowrap;color:transparent;text-shadow:var(--l1);--orbit:-1.35px;
+ animation:hz-led-orbit 2.6s linear infinite;will-change:transform
 }
-#app .sidebar .hz-folder[data-folder="hot"].is-highlighted > .side-ink .led {
- stroke:#fff6b8;
-}
+#app .sidebar .hz-folder[data-folder="hot"] > span::after {text-shadow:var(--l2);--orbit:-2.35px}
+@media(prefers-reduced-motion:reduce){#app .sidebar .hz-folder[data-folder="hot"] > *,#app .sidebar .hz-led::before,#app .sidebar .hz-folder[data-folder="hot"] > span::before,#app .sidebar .hz-folder[data-folder="hot"] > span::after {animation:none}}
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
  color:#2b1d12;
- animation:hz-letter-led 2.6s linear infinite;
 }
 #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"].is-highlighted > span {
  color:#fffaf0;
- animation:hz-letter-led-bright 2.6s linear infinite;
 }
 html[data-theme=dusk] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
  color:#2b1b10;
@@ -1495,23 +1476,12 @@ html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highl
 html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"]:not(.is-highlighted) > .side-ink .f {
  fill:rgba(247,203,82,.28);
 }
-html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] > .side-ink .led {
- stroke:#fff3a8;
-}
+html[data-theme=night] #app .sidebar .hz-folder[data-folder="hot"] {--led:#fff3a8;--l1:0 0 2px #ffe875;--l2:0 0 7px rgba(255,216,76,.9)}
 html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"]:not(.is-highlighted) > span {
  color:#f7ebd0;
- animation:hz-letter-led-bright 2.6s linear infinite;
 }
 html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"].is-highlighted > span {
  color:#fffaf0;
- animation:hz-letter-led-bright 2.6s linear infinite;
-}
-@media(prefers-reduced-motion:reduce){
- #app .sidebar .hz-folder[data-folder="hot"] > .side-ink,
- #app .sidebar .hz-folder[data-folder="hot"] > .side-ink .led,
- #app .app-shell .sidebar:not(.duck-compact) .nav .hz-folder[data-folder="hot"] > span {
-  animation:none;
- }
 }
 
 /* Shared HSK and HSKK library and listening controls. */
@@ -1850,3 +1820,45 @@ html[data-theme=night] #app .app-shell .sidebar:not(.duck-compact) .nav .hz-fold
 @media(prefers-reduced-motion:reduce){
  #app main .exam-native-paper .hz-speak-badge.is-recording::before {animation:none}
 }
+
+/* One look for every row of tabs (the HSK level bar is the model); hsk-motion-v1.js slides the ink from the old tab to the new one in all of them. */
+:is(#_,html) #app main :is(.hskk-kind-tabs,.hp-tabs,.duck-library-tabs,.duck-segments,.duck-exam-filters,.plan-editor .hp-chips),:is(#_,html) :is(#app,body) .pf-shop .hp-tabs{
+ display:flex;flex-wrap:nowrap;gap:4px;width:fit-content;max-width:100%;padding:5px;background:#fcf7eb;border:1.5px solid transparent;border-image:var(--hz-vien);border-radius:22px;overflow:auto hidden;scrollbar-width:none
+}
+:is(#_,html) #app main .hp-tabs{margin:0!important}
+:is(#_,html) #app main :is(.hskk-kind-tabs,.plan-editor .hp-chips){width:100%}
+:is(#_,html) #app main :is(.hskk-kind-tabs>a,.hp-tabs>button,.duck-library-tabs>.btn,.duck-segments>.btn,.duck-exam-filters>.btn,.plan-editor .hp-chips>button),:is(#_,html) :is(#app,body) .pf-shop .hp-tabs>button{
+ position:relative;isolation:isolate;flex:1 0 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px 10px;min-height:44px;margin:0;padding:8px 20px!important;border:0!important;border-image:none!important;border-radius:99px!important;background:none!important;box-shadow:none!important;color:var(--kc-ink)!important;font:700 14.5px/1.3 var(--kc-body);white-space:nowrap;transform:none
+}
+:is(#_ #_ #_ #_,html) #app main .hskk-kind-tabs>a{flex:1 1 0;min-width:0;border:0!important;border-image:none!important;border-radius:99px!important}
+:is(#_,html) #app main .exam-library-frame{grid-template-columns:minmax(0,1fr)}
+:is(#_,html) #app main .hskk-kind-tabs>a :is(b,span){font:inherit;color:inherit!important}
+:is(#_,html) #app main .hskk-kind-tabs>a span{font-weight:500;font-size:13px;opacity:.78}
+:is(#_,html) #app main :is(.hskk-kind-tabs>a,.hp-tabs>button,.duck-library-tabs>.btn,.duck-segments>.btn,.duck-exam-filters>.btn,.plan-editor .hp-chips>button):hover,:is(#_,html) .pf-shop .hp-tabs>button:hover{background:var(--kc-blush)!important}
+:is(#_,html) #app main :is(.hskk-kind-tabs,.hp-tabs,.duck-library-tabs,.duck-segments,.duck-exam-filters,.plan-editor .hp-chips)>:is([aria-pressed=true],[aria-current=page],.selected),:is(#_,html) :is(#app,body) .pf-shop .hp-tabs>button[aria-pressed=true]{background:none!important;color:#fdf8ec!important}
+:is(#_,html) #app main :is(.hskk-kind-tabs,.hp-tabs,.duck-library-tabs,.duck-segments,.duck-exam-filters,.plan-editor .hp-chips)>:is([aria-pressed=true],[aria-current=page],.selected)::before,:is(#_,html) :is(#app,body) .pf-shop .hp-tabs>button[aria-pressed=true]::before{
+ content:"";position:absolute;z-index:-1;inset:0;border:22px solid transparent;border-image:url("hz-net-muc.webp") 47 fill/22px stretch
+}
+@media(max-width:680px){
+ :is(#_,html) #app main :is(.hp-tabs,.duck-library-tabs,.duck-segments,.duck-exam-filters){width:100%}
+ :is(#_,html) #app main :is(.hp-tabs>button,.duck-library-tabs>.btn,.duck-segments>.btn,.duck-exam-filters>.btn){padding-inline:12px!important;font-size:13.5px}
+ :is(#_,html) #app main .plan-editor .hp-chips{display:grid;grid-template-columns:repeat(4,1fr)}
+ :is(#_,html) #app main .plan-editor .hp-chips>button{padding-inline:4px!important;font-size:13.5px}
+ :is(#_ #_ #_ #_,html) #app main .hskk-kind-tabs>a{flex-direction:column;gap:0;padding-inline:8px!important}
+ :is(#_,html) #app main .hskk-kind-tabs>a span{font-size:12px}
+}
+html[data-theme=night] #app :is(main :is(.hskk-kind-tabs,.hp-tabs,.duck-library-tabs,.duck-segments,.duck-exam-filters,.plan-editor .hp-chips),.pf-shop .hp-tabs,.zl-tabs)>*::before{filter:brightness(2.3)}
+/* chat: the same ink tab, small enough for the narrow list */
+:is(#_,html) .zl .zl-tabs{gap:3px;margin:6px 12px 8px;padding:4px;box-shadow:inset 0 0 0 1px #d9cdb2;border-radius:99px;background:#fcf7eb;overflow:auto hidden;scrollbar-width:none}
+:is(#_,html) .zl .zl-tabs button,:is(#_,html) .zl.is-float .zl-tabs button{isolation:isolate;flex:1 0 auto;justify-content:center;min-height:36px;padding:4px 10px;border-radius:99px;background:none;color:#4a4538}
+:is(#_,html) .zl .zl-tabs button:hover{background:#efe6d2}
+:is(#_,html) .zl .zl-tabs button::after{display:none}
+:is(#_,html) .zl .zl-tabs button[aria-selected=true]{background:none;color:#fdf8ec}
+:is(#_,html) .zl .zl-tabs button[aria-selected=true]::before{content:"";position:absolute;z-index:-1;inset:0;border:18px solid transparent;border-image:url("hz-net-muc.webp") 47 fill/18px stretch}
+
+/* The result of a game comes first: no page head above it, and the scene and the score share one panel that fits the window. */
+:is(#_,html) main[data-view=games]:has(.hp-done) :is(.duck-page-heading,.duck-current-lesson-banner){display:none}
+:is(#_,html) main .hp-done.has-scene{padding:0 0 28px!important;overflow:hidden}
+:is(#_,html) main .hp-done.has-scene .dragon-falls{width:100%;height:clamp(230px,calc(100dvh - 430px),520px);border-radius:20px 20px 0 0;margin-bottom:6px}
+@media(max-width:680px){:is(#_,html) main .hp-done.has-scene .dragon-falls{height:clamp(220px,calc(100dvh - 475px),520px)}}
+:is(#_,html) .hp-kite.is-saved{opacity:0;transition:opacity .12s}

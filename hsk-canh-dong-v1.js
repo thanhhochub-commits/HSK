@@ -328,8 +328,9 @@ function sparrow(B,q,i,t,ox,oy,z){
 
 /* ---------- stages: one canvas each for the home painting and the sidebar; they survive every screen change ---------- */
 /* The painted background (water, mist, leaves) costs by far the most and moves slowly. It is painted at full size into a spare
-   texture, one strip per frame, and shown when complete; the birds are drawn over it on every frame. All devices share the same two-pass schedule. */
-var stages=[],still=window.matchMedia("(prefers-reduced-motion: reduce)"),clock=0,last=0,loop=0,strips=2;
+   texture, one strip per frame, and shown when complete; the birds are drawn over it on every frame. A device that cannot keep up
+   paints the slow background in more strips and the sidebar on every second frame; size and sharpness never change. */
+var stages=[],still=window.matchMedia("(prefers-reduced-motion: reduce)"),clock=0,last=0,loop=0,strips=2,pace=.016,slow=false,turn=0;
 var CV="attribute vec2 p;varying vec2 u;void main(){u=p;gl_Position=vec4(p*2.-1.,0.,1.);}",CF="precision highp float;uniform sampler2D s;uniform float n;varying vec2 u;"
 +"void main(){vec4 c=texture2D(s,u);float l=(c.r+c.g+c.b)/3.;gl_FragColor=mix(c,vec4(clamp(c.rgb+c.a-2.*l,0.,1.)*.8,c.a),n);}";
 function Backdrop(gl){
@@ -487,12 +488,12 @@ Stage(".valley .wings","hz-song-login",function(){return [HAC];},plain,null,func
 });
 function frame(now){
  loop=0;if(still.matches||document.hidden){last=0;return;}
- var visible=false;
- var dt=last?(now-last)/1000:0;last=now;clock+=Math.min(dt,.05); // a pause or a busy moment never makes the birds jump
+ var visible=false;turn++;
+ var dt=last?(now-last)/1000:0;last=now;if(!slow&&clock>4&&dt<.25){pace+=(dt-pace)*.03;if(pace>.024){slow=true;strips=4;}}clock+=Math.min(dt,.05); // a pause or a busy moment never makes the birds jump
  for(const stage of stages){
   if(!stage.ok||!stage.seen||!stage.box||!stage.canvas.isConnected)continue;
   visible=true;
-  stage.draw(clock);
+  if(!slow||turn%2||!stage.canvas.classList.contains("hz-song-side"))stage.draw(clock);
  }
  if(visible)loop=requestAnimationFrame(frame);
  else last=0;

@@ -1907,3 +1907,63 @@ html[data-theme=night] #app :is(main :is(.hskk-kind-tabs,.hp-tabs,.duck-library-
  #app .hz-track>button{padding:22px 18% 55px 6%}
  #app .hz-track>[data-to=vocab]{background-image:linear-gradient(90deg,#fffaec 12%,#fffaecbb 58%,transparent),url(hz-son-thuy.webp)}
 }
+
+/* Phone layout: keep the desktop artwork and seal, remove the empty lower band. */
+@media(max-width:680px){
+ #app .app-shell.duck-workspace .sidebar:not(.duck-compact){
+  width:min(290px,88vw)!important;max-width:88vw;height:100dvh;
+  padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));
+  transition-property:transform;transition-duration:.32s;transition-timing-function:cubic-bezier(.22,.68,.28,1)
+ }
+ #app .sidebar .nav{overscroll-behavior:contain;scroll-padding-block:12px;touch-action:pan-y pinch-zoom}
+ #app .sidebar .hz-branches .nav-item{min-height:44px}
+ #app .sidebar .nav :is(.hz-folder,.nav-item){touch-action:manipulation}
+ #app main[data-view]:not([data-view=home]) :is(.duck-page-heading,.duck-library-intro){
+  min-height:104px!important;padding:18px 14px!important;align-content:center;
+  background:linear-gradient(90deg,var(--kc-paper) 12%,color-mix(in srgb,var(--kc-paper) 90%,transparent) 57%,transparent 114%),var(--landscape) right 40%/cover no-repeat,var(--kc-paper)!important
+ }
+ #app main[data-view] .duck-page-heading:has(p:not(:empty)) p{color:var(--kc-ink);text-shadow:0 0 4px var(--kc-paper);line-height:1.5}
+ #app main[data-view]:not([data-view=home]) .duck-library-intro .duck-page-heading{background:none!important;padding:0!important;min-height:0!important}
+ #app main[data-view] .duck-page-heading h1{font-size:clamp(21px,6vw,26px);text-wrap:balance}
+ #app main .exam-levels.hskk-exam-levels{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #app main .exam-levels.hskk-exam-levels a.exam-level{width:100%!important;min-width:0!important;white-space:normal!important;text-wrap:balance;text-align:center;line-height:1.25;padding:5px 8px!important}
+ #app main :is(.exam-levels,.study-level-tabs,.hskk-kind-tabs,.duck-v730-levels,.duck-exam-filters)>:is(button,a){min-height:44px;touch-action:manipulation}
+ #app main .exam-native-paper .exam-player :is(.hz-audio-play,.hz-audio-mute){width:44px;height:44px;flex-basis:44px}
+ #app main .exam-native-paper .exam-player .hz-audio-seek{height:44px;touch-action:pan-y}
+ #app main .exam-native-paper .exam-player .exam-player-actions button{min-height:44px}
+ #app main .hp-mist-review-actions #hpMistLimit{font-size:16px}
+ #app .hz-switch button{width:44px;height:44px;touch-action:manipulation}
+ #app .hz-track>button{padding-bottom:64px}
+ #app .hz-track{scroll-padding:0;overscroll-behavior-inline:contain}
+ #app .hz-switch{bottom:8px}
+}
+@media(max-width:380px){
+ #app main .hp-mist-review-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app main .hp-mist-review-actions #hpMistLimit{grid-column:1/-1;width:100%}
+ #app main .hp-mist-review-actions .btn{width:100%;padding-inline:4px!important}
+ #app main[data-view] .duck-page-heading{column-gap:10px}
+}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){
+ #app .app-shell.duck-workspace .sidebar:not(.duck-compact){transition:none}
+}
+@media(max-width:680px){
+ #app main .exam-native-paper .exam-player .hz-audio-ui:not([hidden]){
+  height:auto;display:grid;grid-template-columns:44px 1fr 1fr 44px;
+  grid-template-rows:30px 18px;gap:0 6px;align-items:center
+ }
+ #app main .exam-native-paper .exam-player .hz-audio-play{grid-area:1/1/3/2}
+ #app main .exam-native-paper .exam-player .hz-audio-mute{grid-area:1/4/3/5}
+ #app main .exam-native-paper .exam-player .hz-audio-seek{grid-area:1/2/2/4;width:100%;height:40px}
+ #app main .exam-native-paper .exam-player .hz-audio-time{grid-area:2/2;justify-self:start;pointer-events:none}
+ #app main .exam-native-paper .exam-player .hz-audio-dur{grid-area:2/3;justify-self:end}
+ :is(#_,html) #app main[data-view] :is(.duck-library-tabs,.duck-exam-filters){
+  display:flex;flex-wrap:wrap;width:100%;gap:4px
+ }
+ :is(#_,html) #app main[data-view] :is(.duck-library-tabs,.duck-exam-filters)>.btn{
+  flex:1 1 74px!important;min-width:0;padding-inline:5px!important;min-height:44px;font-size:13px
+ }
+}
+@media(max-width:410px){
+ :is(#_,html) #app main[data-view] .duck-exam-filters>.btn{flex-basis:40%!important}
+ #app main[data-view] .exam-levels.hskk-exam-levels a.exam-level{padding-inline:clamp(7px,calc(16vw - 43px),22px)!important;font-size:12px!important}
+}

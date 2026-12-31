@@ -1907,3 +1907,14 @@ html[data-theme=night] #app :is(main :is(.hskk-kind-tabs,.hp-tabs,.duck-library-
  #app .hz-track>button{padding:22px 18% 55px 6%}
  #app .hz-track>[data-to=vocab]{background-image:linear-gradient(90deg,#fffaec 12%,#fffaecbb 58%,transparent),url(hz-son-thuy.webp)}
 }
+
+/* Compact seal for the chat toolbar. */
+#app main[data-view=chat] #zlPage .zl-top::before{
+ content:"信";display:grid;place-items:center;flex:none;width:34px;height:34px;
+ background:url("hz-an-tron.webp") center/contain no-repeat;color:#fdf3df;
+ font:700 18px/1 var(--kc-hanzi);pointer-events:none
+}
+@media(max-width:520px){
+ #app main[data-view=chat] #zlPage .zl-top{gap:5px;padding-inline:8px}
+ #app main[data-view=chat] #zlPage .zl-top::before{width:28px;height:28px;font-size:15px}
+}

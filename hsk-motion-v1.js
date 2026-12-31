@@ -116,10 +116,18 @@
  /* Puts the new screen into #app. changed: another page; here: which part of a lesson is open. */
  function paint(root,markup,changed,here){
   var shell=root.querySelector(":scope>.app-shell"),old=shell&&shell.querySelector(".main>main"),moved=here!==part,first=root.hasAttribute("data-shell")||!old;part=here;
-  if(first){root.innerHTML=markup;return;}
+  paint.enter=null;
+  function rebuild(){
+   root.innerHTML=markup;
+   if(changed&&!still.matches&&!document.hidden)paint.enter=function(){
+    var main=root.querySelector(".main>main");
+    if(main)stamp(main);
+   };
+  }
+  if(first){rebuild();return;}
   var next=document.createElement("template");next.innerHTML=markup;next=next.content.firstElementChild;
   var fresh=next.querySelector(".main>main"),was=old.querySelector(".ls-room")&&fresh.querySelector(".ls-room");
-  if(!menu(shell.querySelector(".sidebar"),next.querySelector(".sidebar"))){root.innerHTML=markup;return;}
+  if(!menu(shell.querySelector(".sidebar"),next.querySelector(".sidebar"))){rebuild();return;}
   bar(shell.querySelector(".topbar"),next.querySelector(".topbar"));
   if(shell.className!==next.className)shell.className=next.className;
   var nextButtons=next.querySelectorAll(".mobilenav button");
@@ -129,7 +137,7 @@
   if(changed){paint.enter=function(){settle(blocks(fresh.children),0,14);stamp(fresh);count(fresh);};}
   else if(moved&&was){var bar2=fresh.querySelector(".ls-bar"),list=[].slice.call(bar2.parentNode.children),n=list.indexOf(bar2);paint.enter=function(){settle([list[n-1]].concat(blocks(list.slice(n+1).filter(function(x){return !x.matches(".ls-foot");}))),0,10);};}
  }
- function stamp(main){var h=main.querySelector(":scope>.duck-page-heading,:scope>.duck-library-intro .duck-page-heading");if(h)h.animate([{opacity:0,transform:"scale(1.7) rotate(-14deg)"},{opacity:1,transform:"scale(.94) rotate(0)",offset:.7},{}],{duration:420,delay:170,easing:"cubic-bezier(.5,0,.3,1)",fill:"backwards",pseudoElement:"::before"});}
+ function stamp(main){if(main.dataset.view==="home")return;var h=main.querySelector(".duck-page-heading, #zlPage .zl-top");if(h&&h.offsetHeight)h.animate([{opacity:0,transform:"scale(1.7) rotate(-14deg)"},{opacity:1,transform:"scale(.94) rotate(0)",offset:.7},{}],{duration:420,delay:170,easing:"cubic-bezier(.5,0,.3,1)",fill:"backwards",pseudoElement:"::before"});}
  // Runs after the page has put in its late parts and the window stands at the right place.
  function enter(){var f=paint.enter;paint.enter=null;if(f)f();}
  /* ---------- the side menu folds and unfolds ---------- */

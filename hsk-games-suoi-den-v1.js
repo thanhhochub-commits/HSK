@@ -80,7 +80,7 @@ function fordFly(ts){
  flock.push(q);requestAnimationFrame(fordFly);
 }
 HP.more.cau={title:["Hạc Qua Suối","Xếp các từ thành câu đúng để bắc đá cho hạc qua suối."],page:fordPage,left(){C=null;},
- mount(fresh){loadBook().catch(()=>{});if(fresh&&C?.over){C=null;HP.paint();return;}if(!C||C.over||!$("#fdTray"))return;if(C.mix)fordDraw();else fordAsk();C.spot="";if(!fordFly.on){fordFly.on=true;fordFly.last=0;requestAnimationFrame(fordFly);}}};
+ mount(fresh){loadBook().catch(()=>{});if(fresh&&C?.over){C=null;HP.paint();return;}if(C?.over)HP.finale?.practice("cau",C,C.done>=ROUND);if(!C||C.over||!$("#fdTray"))return;if(C.mix)fordDraw();else fordAsk();C.spot="";if(!fordFly.on){fordFly.on=true;fordFly.last=0;requestAnimationFrame(fordFly);}}};
 
 HP.vs.cau={name:"Hạc Qua Suối",rules:["Đọc nghĩa tiếng Việt rồi bấm các từ theo đúng thứ tự. Mỗi từ đúng là một tảng đá, đủ câu thì hạc qua suối.","Mỗi từ đúng được 10 điểm, cả câu không sai lần nào thêm 20 điểm.","Đấu 90 giây, hai bên xếp cùng một loạt câu, bấm sai phải chờ một nhịp. Hạc của ai nhiều điểm hơn thì bay trước. Hết giờ, ai nhiều điểm hơn thì thắng.","Chơi một mình có 8 câu và 5 tim.",HP.duel.XP],art:()=>HP.fordArt(),scene:t=>fordBody("")+t,box:()=>'<div class="fd-tray" id="fdTray"></div>',bot:[2.2,4.4,11],
  async start(v){try{await loadBook();}catch(_){fordPage.err=true;return;}if(on("cau")&&HP.tran.live(v))fordNew(HP.mix(book[v.level]),v);},log:()=>C?.log,stop(){if(C)C.over=true;},left(){C=null;}};

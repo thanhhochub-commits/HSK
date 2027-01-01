@@ -54,7 +54,7 @@ acts.ltFlip=el=>{
  flipHud();
 };
 function flipEnd(){if(F&&!F.over)keep("lat",F,F.right*2);}
-HP.more.lat={title:["Lật Thẻ","Nhớ vị trí, lật đúng cặp chữ Hán và nghĩa."],page:flipPage,left(){F=null;},mount(fresh){if(fresh&&F?.over){F=null;HP.paint();return;}if(!F||F.over||!$("#ltBoard"))return;if(F.cards)draw();else deal();}};
+HP.more.lat={title:["Lật Thẻ","Nhớ vị trí, lật đúng cặp chữ Hán và nghĩa."],page:flipPage,left(){F=null;},mount(fresh){if(fresh&&F?.over){F=null;HP.paint();return;}if(F?.over)HP.finale?.practice("lat",F,F.right>=PAIRS*BOARDS);if(!F||F.over||!$("#ltBoard"))return;if(F.cards)draw();else deal();}};
 // in a match both tables are in view: yours in full, small tables show the pairs each side has found
 const mini=(n,name)=>'<div class="lt-mini '+(n?"op":"me")+'"><small>'+esc(name)+'</small><div data-mini="'+n+'">'+'<i></i>'.repeat(PAIRS*2)+'</div></div>';
 function minis(){HP.tran.steps().forEach((p,n)=>{const el=$('[data-mini="'+n+'"]');if(!el)return;const up=(p%PAIRS||(p?PAIRS:0))*2;[...el.children].forEach((x,i)=>x.classList.toggle("on",i*5%12<up));});}
@@ -98,7 +98,7 @@ acts.caPick=el=>{
  setTimeout(()=>{if(Q!==me||me.over)return;if(last){if(!me.vs)koiEnd();return;}koiAsk();},last?1900:ok?1150:2100);
 };
 function koiEnd(){if(Q&&!Q.over)keep("ca",Q,Q.right*3);}
-HP.more.ca={title:["Cá Chép Vượt Vũ Môn","Chọn đúng từ còn thiếu để cá chép nhảy qua từng tầng thác tới cổng rồng."],page:koiPage,left(){Q=null;},mount(fresh){HP.sentences().catch(()=>{});if(fresh&&Q?.over){Q=null;HP.paint();return;}if(!Q||Q.over||!$("#caBox"))return;if(Q.s)koiDraw();else koiAsk();}};
+HP.more.ca={title:["Cá Chép Vượt Vũ Môn","Chọn đúng từ còn thiếu để cá chép nhảy qua từng tầng thác tới cổng rồng."],page:koiPage,left(){Q=null;},mount(fresh){HP.sentences().catch(()=>{});if(fresh&&Q?.over){Q=null;HP.paint();return;}if(Q?.over)HP.finale?.practice("ca",Q,Q.p>=GATE);if(!Q||Q.over||!$("#caBox"))return;if(Q.s)koiDraw();else koiAsk();}};
 HP.vs.ca={goal:GATE,name:"Cá Chép Vượt Vũ Môn",rules:["Đọc nghĩa tiếng Việt, chọn từ còn thiếu trong câu tiếng Trung.","Đúng một câu, cá chép nhảy qua một tầng thác. Sai thì cá trôi lùi một tầng thác.","Cổng rồng ở sau tầng thác thứ 12. Đấu 90 giây, hai cá chép cùng bơi trên một dòng sông, ai qua cổng trước thì thắng ngay. Hết giờ, ai đi xa hơn thì thắng.","Chơi một mình có 5 tim, không giới hạn giờ.",HP.duel.XP],art:()=>HP.koiArt(),scene:t=>river+t,box:()=>'<div class="fd-tray ca-tray" id="caBox"></div>',bot:[4.6,8,12],start:v=>koiNew(v),log:()=>Q?.log,stop(){if(Q)Q.over=true;},left(){Q=null;}};
 
 /* ---------- the river ---------- */

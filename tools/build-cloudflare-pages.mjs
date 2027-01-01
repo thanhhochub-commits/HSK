@@ -121,6 +121,19 @@ console.log("PASS: 40 verified HSKK question PDFs included in dist");
 for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","hsk-billing-v18-1.js","hsk-atelier-hero-v44.svg"]){
   if(!seen.has(file))throw Error("Essential V45b asset missing: "+file);
 }
+// Join the transport chunks once. Browsers receive one seekable, silent H.264 film per game.
+for(const [game,count,digest] of [
+  ["ca",9,"0f3b761d02708eeb5dd3afa19924666c82375cae0785f9c2b3ba603ebf518a36"],
+  ["suoi",6,"e96e1e361161394f5777ecde5ee876737cabe0cb15fabb282ff978e49c9faf67"],
+  ["lat",8,"0ebc65e842c7518931664248bf7082f36376a34949eb484ae78aa8f5a8a06d46"],
+  ["duel",7,"fc95d8a75c869320568feda504c1a91aae5d58ef072049a01a7a4a0a69751bc2"],
+  ["den",6,"57b62ab5d8051c976d9f715321822181b105c275af8b0e0a3b170b7ae19eb0a7"]
+]){
+ const chunks=await Promise.all(Array.from({length:count},(_,i)=>fs.readFile(path.join(root,"cinema",game+"."+i))));
+ const film=Buffer.concat(chunks),name="finish-"+game+".mp4";
+ if(createHash("sha256").update(film).digest("hex")!==digest)throw Error("Incorrect film bytes "+name);
+ await fs.writeFile(path.join(output,name),film);published.push(name);
+}
 // Weak connections: one style sheet, the prepared home screen for a first visit, and a content hash on every address (see sw.js).
 {
  let page=await fs.readFile(path.join(output,"index.html"),"utf8");

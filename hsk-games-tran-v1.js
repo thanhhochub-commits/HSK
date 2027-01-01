@@ -114,5 +114,5 @@ HP.tran={page,take,art,live:v=>T.on&&T.v?.m===v.m,err:()=>T.g===HP.param("play")
  scores:()=>T.v?[score(T.v.me),score(them())]:[0,0],steps:()=>T.v?[steps(T.v.me),steps(them())]:[0,0],
  tag(n,x,y){const el=$('#hpDuel [data-tag="'+n+'"]');if(el){el.style.display="flex";el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";}},
  // leaving the game's page gives up the match, and a new page load starts clean
- moved(to){if(T.phase&&T.g!==to){beacon();drop();}if(T.g!==to)T.err="";},mount(){tick();}};
+ moved(to){if(T.phase&&T.g!==to){beacon();drop();}if(T.g!==to)T.err="";},mount(){tick();if(T.phase==="end"&&here())HP.finale?.match(T.v);}};
 })();

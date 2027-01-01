@@ -129,6 +129,7 @@ function finish(){
  const v=D.v,e=v.end,box=$("#hpBox"),solo=v.kind==="solo";if(!e||!box)return;
  const res=e.win<0?0:e.win===v.me?1:-1,right=e.all.filter(x=>x.pts[v.me]).length,why=solo?"Đúng "+right+"/"+v.rounds+" câu.":{pull:res>0?"Hạc của bạn đã tới mặt trời trước.":"Hạc của đối thủ đã tới mặt trời trước.",score:"Hết "+v.rounds+" câu, so điểm.",away:res>0?"Đối thủ bỏ trống ba câu liền.":"Bạn bỏ trống ba câu liền.",left:res>0?"Đối thủ đã bỏ cuộc.":"Bạn đã bỏ cuộc."}[e.why]||"",xp=solo?right*2:Math.round([10,20,30][res+1]/(v.kind==="bot"?3:1)),earned=e.why==="away"&&res<0||e.why==="left"&&res<0?0:xp;
  if(D.paid!==v.m){D.paid=v.m;D.record=false;if(solo&&v.sc[0]>(S().best.duel||0)){S().best.duel=v.sc[0];D.record=true;HP.A.save();}if(earned)HP.A.earn(earned,"games");for(const x of e.all)if(!x.pts[v.me])HP.missWord({h:x.w[0],p:x.w[1],v:x.w[2],level:v.level>=7?79:v.level},"Song Hạc Tranh Tài");}
+ HP.finale?.match(v,D.record);
  $("#hpRound").textContent="Kết thúc";$("#hpTime").parentNode.hidden=true;$("#hpDuel").classList.add(res>0?"is-win":res<0?"is-lose":"is-draw");tick();
  box.innerHTML='<div class="hp-end"><h2>'+(solo?(D.record?"Kỷ lục mới: ":"Bạn được ")+v.sc[0]+" điểm":res>0?"Bạn thắng":res<0?"Lần này đối thủ thắng":"Hai hạc ngang sức")+'</h2><p>'+why+'</p><p class="hp-gain">'+(e.rate?'<b>'+(e.rate[v.me][1]>=0?"+":"")+e.rate[v.me][1]+' điểm hạng</b><span>Hiện có '+Math.max(100,e.rate[v.me][0]+e.rate[v.me][1])+', '+tier(e.rate[v.me][0]+e.rate[v.me][1])+'</span>':solo?"":v.kind!=="quick"?'<span>Trận này không tính hạng</span>':"")+(earned?'<b>+'+earned+' XP</b>':"")+'</p><div class="hp-tools">'+(solo?btn("Chơi lại","duSolo"):v.kind==="room"?btn("Tạo phòng mới","duRoom"):v.kind==="bot"?btn("Đấu lại","duBot"):btn("Tìm trận mới","duQuick"))+btn("Về sảnh","duHome","","secondary")+'</div>'+(HP.rivalTools?.(v)||"")+(e.all.length?'<h3>Các từ trong trận</h3><ul class="hp-words">'+e.all.map(x=>'<li class="'+(x.pts[v.me]?"ok":"no")+'"><button type="button" class="hp-say" data-hp="say" data-t="'+esc(x.w[0])+'" aria-label="Nghe '+esc(x.w[0])+'">'+ic("audio")+'</button><b '+lang+'>'+esc(x.w[0])+'</b><i>'+esc(x.w[1])+'</i><span>'+esc(x.w[2])+'</span><em>'+(x.pts[v.me]?"Đúng":"Sai")+'</em></li>').join("")+'</ul>':"")+'</div>';
 }
@@ -308,11 +309,13 @@ mounts.games=()=>{
  const p=play(),fresh=lastPlay!==p;if(fresh){HP.tran.moved(p);HP.more[lastPlay]?.left();if(lastPlay==="duel")dropWait();if(lastPlay==="kite"&&K&&!K.over){K=null;}if(lastPlay==="tone"&&N&&!N.over)N=null;lastPlay=p;if(p==="tone"&&N?.over||p==="kite"&&K?.over){N=K=null;HP.paint();return;}}
  if($("#hpRank"))void HP.rankLoad();
  if(p==="duel"&&D.v){if(D.phase==="end")finish();else{tick();next();}}
+ if(document.querySelector("main[data-view=games] .hp-live"))HP.finale?.prepare(p);
+ if(p==="kite"&&K?.over)HP.finale?.practice(p,K);
  HP.tran.mount(p);HP.more[p]?.mount(fresh);
  if(p==="kite")takeOff();
  if(p==="kite"&&K&&!K.over&&$("#hpAir")&&!$("#hpAir .hp-kite")&&K.up.length){for(const u of K.up)$("#hpAir").appendChild(u.el);hud();}
 };
 mounts.leaderboard=()=>{if($("#hpRank"))void HP.rankLoad();};
-HP.left=()=>{HP.tran.moved("");dropWait();HP.more[lastPlay]?.left();K=null;N=null;lastPlay="";};
+HP.left=()=>{HP.finale?.leave();HP.tran.moved("");dropWait();HP.more[lastPlay]?.left();K=null;N=null;lastPlay="";};
 HP.homeArena=()=>'<section class="hp-home-arena hp"><div class="hp-f-copy"><h2>Song Hạc Tranh Tài</h2><p>Đấu từ vựng 1 với 1, có điểm và bảng hạng.</p><div class="hp-tools">'+link("Vào sân đấu","games?play=duel")+link("Tất cả game","games","secondary")+'</div></div>'+versus()+'</section>';
 })();

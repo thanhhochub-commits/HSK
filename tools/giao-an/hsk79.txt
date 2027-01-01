@@ -24,12 +24,12 @@ w 富二代 流传 历来 赞赏 嘲讽 持~chí~giữ,_có_(thái_độ,_quan_�
 - 毕业几年后，有人想把他调转到省城的大公司，相反的是，他申请回到了县里的中学。 = Mấy năm sau khi tốt nghiệp, có người muốn điều cậu lên công ty lớn trên tỉnh; trái lại, cậu xin về trường trung học ở huyện.
 + 现在他家里富裕了，但每次回想起那段日子，他最难忘的还是半夜那碗面的温情。 = Bây giờ gia đình cậu đã khá giả, nhưng mỗi lần nhớ lại quãng ngày ấy, điều cậu khó quên nhất vẫn là hơi ấm của bát mì lúc nửa đêm.
 + 他说，高考不只是一场考试，更是普通人的一座桥；无论如何，他都要帮更多的孩子走过去。 = Cậu nói, kỳ thi đại học không chỉ là một kỳ thi, mà còn là cây cầu của người bình thường; dù thế nào đi nữa, cậu cũng phải giúp thêm nhiều đứa trẻ đi qua đó.
-T 林树因为家里穷而觉得自己卑微。 = S | 穷并不卑微，看不起自己才卑微.
-T 林树认为在考场上人人平等。 = Đ | 考场上没有富二代，只有考生.
-T 毕业后林树一直在省城的大公司工作。 = S | 他申请回到了县里的中学.
-R 对网上那句话持中立态度的人怎么看？ = *话有道理，但有点儿伤人 / 完全是错的 / 应该让更多人知道 | 话是对的，可听起来未免有点儿伤人的尊严.
-R 古时候寒门出身的人为什么很难出头？ = *没有门路和人脉 / 不喜欢读书 / 不愿意离开家乡 | 既没有门路，也没有人脉.
-R 林树最难忘的是什么？ = *父母给他做的夜宵 / 语文得了高分 / 公司的邀请 | 最难忘的还是半夜那碗面的温情.
+T 林树因为家里穷而觉得自己卑微。 = S | 穷并不卑微，看不起自己才卑微。
+T 林树认为在考场上人人平等。 = Đ | 考场上没有富二代，只有考生。
+T 毕业后林树一直在省城的大公司工作。 = S | 他申请回到了县里的中学。
+R 对网上那句话持中立态度的人怎么看？ = *话有道理，但有点儿伤人 / 完全是错的 / 应该让更多人知道 | 话是对的，可听起来未免有点儿伤人的尊严。
+R 古时候寒门出身的人为什么很难出头？ = *没有门路和人脉 / 不喜欢读书 / 不愿意离开家乡 | 既没有门路，也没有人脉。
+R 林树最难忘的是什么？ = *父母给他做的夜宵 / 语文得了高分 / 公司的邀请 | 最难忘的还是半夜那碗面的温情。
 C 大家都很紧张，他[反倒/按说/历来]笑了起来。 = Mọi người đều căng thẳng, anh ấy ngược lại bật cười. | 反倒: trái với điều lẽ ra phải thế.
 C 我急着出门，[偏偏/稍稍/未免]找不到钥匙。 = Tôi đang vội ra khỏi nhà thì lại cứ không tìm thấy chìa khóa. | 偏偏: trớ trêu, trái với mong muốn.
 C 你只看了一眼就说不好，[未免/轮流/并非]太早下结论了吧？ = Bạn mới nhìn một cái đã chê, có phải kết luận hơi sớm không? | 未免 + tính từ: có phần hơi quá.
@@ -39,7 +39,7 @@ C 双方争得很厉害，只有他保持[中立/富裕/可喜]。 = Hai bên tr
 C 他失踪了十天，找到他的希望越来越[渺茫/卑微/赞赏]。 = Anh ấy mất tích đã mười ngày, hy vọng tìm thấy ngày càng mong manh. | 希望渺茫: hy vọng mờ mịt.
 C 他说这些话[并非/稍稍/轮流]为了自己。 = Anh ấy nói những lời này không phải vì bản thân. | 并非 = 并不是, văn viết.
 O 换一个角度 / 来看 / 失败 / 也是 / 一种收获 = Nhìn từ góc độ khác, thất bại cũng là một loại thu hoạch. | 换一个角度来看 đứng đầu câu, nêu cách nhìn mới.
-O 无论如何 / 你 / 都要 / 把这件事 / 办好 = Dù thế nào bạn cũng phải làm xong việc này cho tốt. | 无论如何…都….
+O 无论如何 / 你 / 都要 / 把这件事 / 办好 = Dù thế nào bạn cũng phải làm xong việc này cho tốt. | 无论如何…都…。
 G 按说 | Phó từ, thường đứng đầu câu: xét theo lẽ thường thì phải như vậy, nhưng thực tế hay khác đi; vế sau thường có 可, 但, 却. | 按说这个时间他早该到了，可现在还没有消息。 = Lẽ ra giờ này anh ấy phải đến từ lâu rồi, vậy mà vẫn chưa có tin gì. | 按说四月应该暖和了，今年却还在下雪。 = Lẽ ra tháng tư phải ấm rồi, năm nay lại vẫn còn tuyết rơi.
 G 未免 | Phó từ: cho rằng điều gì đó có phần hơi quá, tỏ ý không tán thành một cách khéo léo. Hay đi với 太, 有点儿, 过于. | 为这点儿小事生气，未免太不值得了。 = Giận vì chuyện cỏn con này thì thật quá không đáng. | 你的要求未免高了一点儿。 = Yêu cầu của bạn e là hơi cao.
 G 换一个角度（来看） | Dùng để dẫn ra một cách nhìn khác, thường trái với cách nhìn vừa nói. | 换一个角度来看，压力也是动力。 = Nhìn từ góc độ khác, áp lực cũng là động lực. | 你换一个角度想想，也许他是为你好。 = Bạn thử nghĩ theo hướng khác xem, có lẽ anh ấy muốn tốt cho bạn.
@@ -76,22 +76,22 @@ w 周边 地处 师资 雄厚 公立 起跑线 学区 户口 所属 就读 户�
 + 这样，各个学校的生源慢慢平均了，相应地，学区房的价格也降了一些。 = Như thế, nguồn học sinh của các trường dần đồng đều, tương ứng với đó, giá nhà gần trường cũng giảm đi phần nào.
 + 有人担心，花大钱买的房子，净值会不会越来越低？ = Có người lo, căn nhà mua bằng cả đống tiền, giá trị ròng liệu có ngày càng thấp không?
 - 那天晚上，张明算了又算，最后对妻子说：“都说好学校出好学生，其实不尽然。这种焦虑发源于比较。与其让孩子入住一个连书桌都放不下的房间，不如每天陪他读半个小时书。” = Tối hôm đó, Trương Minh tính đi tính lại, cuối cùng nói với vợ: "Ai cũng bảo trường tốt sinh ra trò giỏi, thật ra không hẳn vậy. Nỗi lo này bắt nguồn từ sự so sánh. Thay vì cho con dọn vào căn phòng không kê nổi cái bàn học, chi bằng mỗi ngày cùng con đọc sách nửa tiếng."
-T 张明看的老房子比周边的新房便宜。 = S | 价格却比周边的新房高出一倍.
-T 孩子上哪所学校跟户口有关系。 = Đ | 孩子要在户口所属的学区就读.
-T 张明最后决定买下那套老房子。 = S | 与其让孩子入住一个连书桌都放不下的房间，不如每天陪他读半个小时书.
+T 张明看的老房子比周边的新房便宜。 = S | 价格却比周边的新房高出一倍。
+T 孩子上哪所学校跟户口有关系。 = Đ | 孩子要在户口所属的学区就读。
+T 张明最后决定买下那套老房子。 = S | 与其让孩子入住一个连书桌都放不下的房间，不如每天陪他读半个小时书。
 R 中介说“您买的是孩子的起跑线”，是什么意思？ = *买了房就能上好学校 / 楼下可以跑步 / 房子离公司很近 | Vạch xuất phát: ví lợi thế ban đầu trong việc học.
-R 为什么要让老师定期轮换？ = *让各学校的水平更平均 / 让老师多休息 / 让房价继续上涨 | 各个学校的生源慢慢平均了.
-R 张明认为学区房带来的焦虑是从哪儿来的？ = *比较 / 贫穷 / 孩子不听话 | 这种焦虑发源于比较.
+R 为什么要让老师定期轮换？ = *让各学校的水平更平均 / 让老师多休息 / 让房价继续上涨 | 各个学校的生源慢慢平均了。
+R 张明认为学区房带来的焦虑是从哪儿来的？ = *比较 / 贫穷 / 孩子不听话 | 这种焦虑发源于比较。
 C 大家都说便宜没好货，其实[不尽然/不妨/越发]。 = Ai cũng bảo của rẻ là của ôi, thật ra không hẳn vậy. | 不尽然: không hoàn toàn như thế.
 C 有问题[不妨/乃至/原本]直接问他。 = Có vấn đề thì cứ hỏi thẳng anh ấy. | 不妨 + động từ: cứ thử làm, không hại gì.
 C 他的影响很大，[乃至/不妨/相应]国外也有人研究他。 = Ảnh hưởng của ông rất lớn, thậm chí nước ngoài cũng có người nghiên cứu về ông. | 乃至: thậm chí đến cả.
 C 这所大学历史悠久，在国际上[享有/区分/脱胎]盛誉。 = Trường đại học này lịch sử lâu đời, có danh tiếng lẫy lừng trên quốc tế. | 享有盛誉: có danh tiếng cao.
-C 这家公司资金[雄厚/吃香/深信]，不怕竞争。 = Công ty này vốn hùng hậu, không sợ cạnh tranh. | 资金/师资/实力 + 雄厚.
+C 这家公司资金[雄厚/吃香/深信]，不怕竞争。 = Công ty này vốn hùng hậu, không sợ cạnh tranh. | 资金/师资/实力 + 雄厚。
 C 你能[区分/轮换/就读]这两个近义词吗？ = Bạn phân biệt được hai từ gần nghĩa này không? | 区分: phân biệt.
 C 会外语的人在就业市场上很[吃香/雄厚/原本]。 = Người biết ngoại ngữ rất được ưa chuộng trên thị trường việc làm. | 吃香: được ưa chuộng (khẩu ngữ).
 C 这条河[发源/地处/寄宿]于高原上的雪山。 = Con sông này bắt nguồn từ núi tuyết trên cao nguyên. | 发源于 + nơi bắt đầu.
 O 这部电影 / 脱胎于 / 一个 / 古老的 / 民间故事 = Bộ phim này thoát thai từ một câu chuyện dân gian cổ. | A 脱胎于 B: A ra đời từ B.
-O 两种方法的 / 区别 / 在于 / 是否 / 需要加热 = Sự khác nhau của hai cách nằm ở chỗ có cần làm nóng hay không. | 区别在于….
+O 两种方法的 / 区别 / 在于 / 是否 / 需要加热 = Sự khác nhau của hai cách nằm ở chỗ có cần làm nóng hay không. | 区别在于…。
 G 不尽然 | Không hoàn toàn như vậy; đứng một mình làm vị ngữ, phản bác nhẹ nhàng ý vừa nêu, trước đó hay có 其实, 也, 并. | 有人说年轻人都爱热闹，其实不尽然。 = Có người nói người trẻ đều thích náo nhiệt, thật ra không hẳn. | 贵的就一定好吗？也不尽然。 = Đắt thì nhất định tốt sao? Cũng không hẳn.
 G 何 | Đại từ nghi vấn trong văn viết, nghĩa là "gì, nào, đâu"; hay gặp trong 何时, 何地, 有何, 何错之有 (= 有什么错). | 你对这件事有何看法？ = Bạn có ý kiến gì về việc này? | 想过好日子，何错之有？ = Muốn sống tốt thì có gì sai?
 G 乃至（于） | Liên từ văn viết, như 甚至: đưa ra mức cao hơn, phạm vi rộng hơn. | 这个消息轰动了全市，乃至全国。 = Tin này chấn động toàn thành phố, thậm chí cả nước. | 他太累了，乃至于坐着就睡着了。 = Anh ấy mệt quá, đến nỗi ngồi mà ngủ mất.
@@ -131,12 +131,12 @@ w 转学 迁移 自治区 歪~wāi~lệch_lạc,_không_đúng_đắn~tính_từ
 + 走的那天，他把笔记全部留给了我，说：“我大体想通了，眼下最重要的是把每道题做好。” = Hôm đi, cậu để lại toàn bộ vở ghi cho tôi, nói: "Tớ đại khái nghĩ thông rồi, trước mắt quan trọng nhất là làm tốt từng câu."
 + 老师告诉我们，给大学更多自主招生的权利、给落后地区更多好老师，都是人们的诉求。 = Thầy bảo chúng tôi, trao cho đại học thêm quyền tự chủ tuyển sinh, đưa thêm thầy cô giỏi đến vùng khó khăn, đều là nguyện vọng của mọi người.
 + 等到在哪儿上学都一样的那一天，“高考移民”才有望终结。 = Đến ngày đi học ở đâu cũng như nhau, hiện tượng "di cư thi đại học" mới có hy vọng chấm dứt.
-T 陈南转学是因为成绩不好。 = S | 陈南是个学霸，第一次考试就拿了全校第一.
-T 国家给教育资源少的地方优待，是为了更均衡地发展。 = Đ | 本意是让发展更加均衡.
-T 陈南最后在这个自治区参加了高考。 = S | 按规定他只能回原籍考试.
-R 陈南的父母为什么让他转学？ = *想让他有更多机会上好大学 / 想换个地方做生意 / 不喜欢老家的气候 | 无非是想让我有一个机会.
+T 陈南转学是因为成绩不好。 = S | 陈南是个学霸，第一次考试就拿了全校第一。
+T 国家给教育资源少的地方优待，是为了更均衡地发展。 = Đ | 本意是让发展更加均衡。
+T 陈南最后在这个自治区参加了高考。 = S | 按规定他只能回原籍考试。
+R 陈南的父母为什么让他转学？ = *想让他有更多机会上好大学 / 想换个地方做生意 / 不喜欢老家的气候 | 无非是想让我有一个机会。
 R 班长说的“我们的奶酪”指的是什么？ = *本地的录取名额 / 食堂的点心 / 学校的奖金 | 挤占“奶酪”: ví lợi ích bị người khác lấy mất.
-R 作者认为“高考移民”最大的诱因是什么？ = *优质教育资源不够 / 学生太懒 / 考试题太难 | 好学校太少，优质资源的总和还远远不够.
+R 作者认为“高考移民”最大的诱因是什么？ = *优质教育资源不够 / 学生太懒 / 考试题太难 | 好学校太少，优质资源的总和还远远不够。
 C 他每天说谎，不累吗？[何苦/无非/大体]呢！ = Ngày nào cũng nói dối, anh ta không mệt sao? Việc gì phải khổ thế! | 何苦（呢）: không đáng phải làm vậy.
 C 他今天来，[无非/何苦/可谓]是想借钱。 = Hôm nay anh ta đến chẳng qua là muốn vay tiền. | 无非（是）: chẳng qua chỉ là.
 C 数据太少，两个结果没有[可比性/诱因/限度]。 = Số liệu quá ít, hai kết quả không thể so sánh. | 没有可比性: không so sánh được.
@@ -145,7 +145,7 @@ C 微笑[掩盖/挤占/效仿]不了他心里的难过。 = Nụ cười không 
 C 学习没有[捷径/转折/总和]，只能一步一步来。 = Học tập không có đường tắt, chỉ có thể đi từng bước. | 捷径: lối tắt.
 C 为了孩子上学，他每天两头[奔波/迁移/凭借]。 = Vì con đi học, ngày nào anh ấy cũng chạy đi chạy lại hai nơi. | 奔波: bôn ba vất vả.
 C 他的话说得不清楚，但我[大体/何苦/永恒]明白了。 = Anh ấy nói không rõ, nhưng tôi đại khái đã hiểu. | 大体: về cơ bản, đại thể.
-O 有些人 / 专门 / 钻 / 法律的 / 空子 = Có những người chuyên lợi dụng kẽ hở pháp luật. | 钻…的空子.
+O 有些人 / 专门 / 钻 / 法律的 / 空子 = Có những người chuyên lợi dụng kẽ hở pháp luật. | 钻…的空子。
 O 这里的 / 房价 / 远 / 高于 / 其他城市 = Giá nhà ở đây cao hơn hẳn các thành phố khác. | 远 + tính từ một âm tiết + 于.
 G 可谓（是） | "Có thể nói là", văn viết, dùng để nhận định, đánh giá. | 这次比赛可谓是高手云集。 = Cuộc thi lần này có thể nói là cao thủ tụ hội. | 他对朋友可谓无微不至。 = Anh ấy đối với bạn bè có thể nói là chu đáo từng li.
 G 由于……，且/加上…… | Nêu nhiều nguyên nhân cộng dồn dẫn đến một kết quả. | 由于天气不好，加上路上堵车，我们迟到了。 = Do thời tiết xấu, lại thêm tắc đường, chúng tôi đã đến muộn. | 由于价格低，且质量不错，这款产品卖得很好。 = Do giá thấp mà chất lượng khá, sản phẩm này bán rất chạy.
@@ -185,12 +185,12 @@ w 涌入 繁华 庄稼人 务农 务工 打拼 变身 偌大 徘徊 匆匆 过�
 + 这样一来，想留的能定居，想回的有事做，谁都能找到适宜自己的归宿。 = Như vậy, người muốn ở thì định cư được, người muốn về thì có việc làm, ai cũng tìm được chốn đi về phù hợp với mình.
 - 今年春天，阿强的女儿被城里的小学接纳了。 = Mùa xuân năm nay, con gái A Cường được một trường tiểu học trong thành phố nhận vào.
 + 送她进校门的时候，他忽然不再迷茫：只要一家人在一起，就不会迷失方向。 = Lúc đưa con vào cổng trường, cậu bỗng không còn mông lung nữa: chỉ cần cả nhà ở bên nhau thì sẽ không lạc mất phương hướng.
-T 阿强来到南方以后一直在工地当小工。 = S | 从工地小工变身为电梯安装师傅.
-T 阿强不留在老家的原因之一是他不会种地。 = Đ | 他连麦子和韭菜都分不清.
+T 阿强来到南方以后一直在工地当小工。 = S | 从工地小工变身为电梯安装师傅。
+T 阿强不留在老家的原因之一是他不会种地。 = Đ | 他连麦子和韭菜都分不清。
 T 作者认为只要改变户籍制度，问题就能完全解决。 = S | 最要紧的有两条, còn cần thu hút người về quê lập nghiệp.
 R “理想很丰满，现实很骨感”是什么意思？ = *现实比理想差得多 / 他越来越瘦了 / 理想很容易实现 | Ví lý tưởng đẹp đẽ nhưng hiện thực khắc nghiệt.
-R 阿强觉得自己是“过客”，因为 = *他在城市里没有归属感 / 他快要去旅行了 / 他每天坐地铁 | 在这座偌大的城市里，没有一扇门属于他.
-R 最后阿强为什么不再迷茫了？ = *女儿能在城里上学，一家人在一起 / 他买了房子 / 他回老家创业了 | 只要一家人在一起，就不会迷失方向.
+R 阿强觉得自己是“过客”，因为 = *他在城市里没有归属感 / 他快要去旅行了 / 他每天坐地铁 | 在这座偌大的城市里，没有一扇门属于他。
+R 最后阿强为什么不再迷茫了？ = *女儿能在城里上学，一家人在一起 / 他买了房子 / 他回老家创业了 | 只要一家人在一起，就不会迷失方向。
 C 他[纵然/况且/亟]有一百个理由，也不该打人。 = Cho dù có một trăm lý do, anh ta cũng không nên đánh người. | 纵然…也…: cho dù… cũng….
 C 这件衣服太贵，[况且/纵然/固然]颜色也不适合你。 = Cái áo này đắt quá, vả lại màu cũng không hợp với bạn. | 况且: hơn nữa, bổ sung thêm lý do.
 C 长期不联系，两家人[日益/诸多/匆匆]疏远了。 = Lâu ngày không liên lạc, hai nhà ngày càng xa cách. | 日益: ngày một, dùng trước động từ/tính từ chỉ biến đổi.
@@ -236,12 +236,12 @@ w 手绘 扫码 字迹 工整 一众 暖心 没得说 得益 老花镜 乐呵呵
 + 城市的布局再合理，设备及技术再先进，也比不上有人愿意停下来说一句：“别急，我教您。” = Thành phố bố cục hợp lý đến mấy, thiết bị và công nghệ hiện đại đến mấy, cũng không bằng có người chịu dừng lại nói một câu: "Đừng vội, để cháu chỉ ông bà."
 - 对老人来说，这是一份别样的馈赠：它打开的不只是一部手机，还有更宽的视野和更美满的晚年。 = Với người già, đó là một món quà rất khác: thứ nó mở ra không chỉ là một chiếc điện thoại, mà còn là tầm nhìn rộng hơn và tuổi già viên mãn hơn.
 + 信息化社会，“一个都不能少”。 = Xã hội thông tin, "không được thiếu một ai".
-T 那几张说明是爷爷画给孙女的。 = S | 这是一个大学生……给爷爷奶奶画的.
-T 有的老人因为不会网上挂号而耽误了看病。 = Đ | 以致小病拖成了大病.
-T 为了方便，银行取消了所有的人工窗口。 = S | 银行保留人工窗口.
-R “数字反哺”指的是什么？ = *年轻人教老年人使用新技术 / 老年人给年轻人钱 / 父母教孩子数学 | 有人把这种年轻人教老年人的现象叫作“数字反哺”.
-R “长辈版”有什么特点？ = *界面简单，用起来顺畅 / 选项更多 / 只能打电话 | 推出了界面简单、使用顺畅的“长辈版”.
-R 作者最后想说明什么？ = *发展技术时不能忘记老年人 / 老人应该少用手机 / 城市布局最重要 | 还要看谁被落在后面；“一个都不能少”.
+T 那几张说明是爷爷画给孙女的。 = S | 这是一个大学生……给爷爷奶奶画的。
+T 有的老人因为不会网上挂号而耽误了看病。 = Đ | 以致小病拖成了大病。
+T 为了方便，银行取消了所有的人工窗口。 = S | 银行保留人工窗口。
+R “数字反哺”指的是什么？ = *年轻人教老年人使用新技术 / 老年人给年轻人钱 / 父母教孩子数学 | 有人把这种年轻人教老年人的现象叫作“数字反哺”。
+R “长辈版”有什么特点？ = *界面简单，用起来顺畅 / 选项更多 / 只能打电话 | 推出了界面简单、使用顺畅的“长辈版”。
+R 作者最后想说明什么？ = *发展技术时不能忘记老年人 / 老人应该少用手机 / 城市布局最重要 | 还要看谁被落在后面；“一个都不能少”。
 C 他的进步[得益/致力/截至]于老师的耐心。 = Sự tiến bộ của cậu ấy là nhờ sự kiên nhẫn của thầy giáo. | 得益于: nhờ vào.
 C [鉴于/截至/以致]天气原因，比赛推迟到下周。 = Xét lý do thời tiết, trận đấu hoãn đến tuần sau. | 鉴于: xét thấy, đứng đầu câu nêu căn cứ.
 C 他[一度/截至/及]想放弃，幸好坚持下来了。 = Có lúc anh ấy định bỏ cuộc, may mà đã kiên trì đến cùng. | 一度: đã từng có một thời gian.
@@ -251,7 +251,7 @@ C [截至/鉴于/及]昨天，已有两千人报名。 = Tính đến hôm qua �
 C 读书能开阔我们的[视野/身影/字迹]。 = Đọc sách giúp mở rộng tầm nhìn của chúng ta. | 开阔视野: mở rộng tầm mắt.
 C 比赛中他[屡屡/截至/没得说]失误，教练只好换人。 = Trong trận anh ấy liên tục mắc lỗi, huấn luyện viên đành thay người. | 屡屡: hết lần này đến lần khác.
 O 我 / 激动得 / 不知 / 说什么 / 好 = Tôi xúc động đến mức không biết nói gì. | 不知…好: không biết làm thế nào cho phải.
-O 他 / 连名字 / 也不会写 / 更不用说 / 写信了 = Anh ấy đến tên còn không biết viết, nói gì đến viết thư. | 连…也…，更不用说….
+O 他 / 连名字 / 也不会写 / 更不用说 / 写信了 = Anh ấy đến tên còn không biết viết, nói gì đến viết thư. | 连…也…，更不用说…。
 G ……得不行 | Đặt sau tính từ hoặc động từ tâm lý, chỉ mức độ rất cao, khẩu ngữ. | 听到这个消息，他高兴得不行。 = Nghe tin này anh ấy vui không chịu nổi. | 走了一天，累得不行。 = Đi cả ngày, mệt không chịu được.
 G 得益于 | Nhờ vào điều gì mà có kết quả tốt; sau 于 là nguyên nhân. | 这次成功得益于团队的合作。 = Thành công lần này là nhờ sự hợp tác của cả nhóm. | 得益于好天气，今年的水果特别甜。 = Nhờ thời tiết tốt, trái cây năm nay đặc biệt ngọt.
 G 不知……好 | Không biết làm thế nào cho phải; giữa là từ nghi vấn + động từ. | 面对这么多选择，我不知选哪个好。 = Trước nhiều lựa chọn thế này, tôi không biết chọn cái nào. | 她哭了，我不知怎么安慰她好。 = Cô ấy khóc, tôi không biết an ủi thế nào.
@@ -289,12 +289,12 @@ w 前阵子 热搜 解读 波澜 业绩 不堪 重负 上线 虚拟 小圈子 | 
 - 当然，我并不想剥夺谁上网的乐趣。 = Tất nhiên, tôi không hề muốn tước đi niềm vui lên mạng của ai.
 + 当下，靠网络认识好朋友的人也不在少数。 = Hiện nay, người quen được bạn tốt nhờ mạng cũng không phải là ít.
 + 说到底，技术没有错，需要警惕的是我们自己：在享受方便的同时，更要守护那些纯粹的感情，不让它们被屏幕束缚。 = Suy cho cùng, công nghệ không có lỗi, điều cần cảnh giác là chính chúng ta: hưởng thụ sự tiện lợi đồng thời càng phải gìn giữ những tình cảm thuần khiết, không để chúng bị màn hình trói buộc.
-T 六个老同学见面以后聊得很热闹。 = S | 人人低着头看手机.
-T 作者觉得在网上表达真实的感情变得更难了。 = Đ | 直白地说一句“我需要你”反倒愈加困难.
-T 作者认为大家都不应该再上网。 = S | 我并不想剥夺谁上网的乐趣.
-R 作者有很多网上好友，但是 = *能深谈的人很少 / 一个也不认识 / 每天都见面 | 真正能半夜打电话的，不到三个.
-R 作者说的“错觉”是什么？ = *把点赞当成关心 / 以为手机坏了 / 觉得朋友太少 | 我们把“点赞”与“关心”划等号.
-R 星期天作者和朋友见面时做什么？ = *关掉手机流量，认真听对方说话 / 一起玩儿手机游戏 / 一起拍照片 | 只做一件事：倾听.
+T 六个老同学见面以后聊得很热闹。 = S | 人人低着头看手机。
+T 作者觉得在网上表达真实的感情变得更难了。 = Đ | 直白地说一句“我需要你”反倒愈加困难。
+T 作者认为大家都不应该再上网。 = S | 我并不想剥夺谁上网的乐趣。
+R 作者有很多网上好友，但是 = *能深谈的人很少 / 一个也不认识 / 每天都见面 | 真正能半夜打电话的，不到三个。
+R 作者说的“错觉”是什么？ = *把点赞当成关心 / 以为手机坏了 / 觉得朋友太少 | 我们把“点赞”与“关心”划等号。
+R 星期天作者和朋友见面时做什么？ = *关掉手机流量，认真听对方说话 / 一起玩儿手机游戏 / 一起拍照片 | 只做一件事：倾听。
 C 他[俨然/无端/白白]一副老板的样子。 = Anh ta ra dáng y như ông chủ. | 俨然: y như thể, ra vẻ như.
 C 等了两个小时他没来，[白白/俨然/愈加]浪费了时间。 = Đợi hai tiếng mà anh ấy không đến, phí thời gian vô ích. | 白白 + động từ: uổng công.
 C 他说话很[直白/虚拟/脆弱]，从不绕弯子。 = Anh ấy nói chuyện rất thẳng, không bao giờ vòng vo. | 直白: thẳng, rõ.
@@ -304,7 +304,7 @@ C 他总是用“还行吧”来[敷衍/剥夺/守护]我。 = Anh ấy luôn tr
 C 旧观念[束缚/倾听/排解]了人们的思想。 = Quan niệm cũ trói buộc tư tưởng con người. | 束缚: trói buộc.
 C 他[无端/纯粹/俨然]被人骂了一顿，心里很委屈。 = Anh ấy vô cớ bị mắng một trận, trong lòng rất ấm ức. | 无端: không có lý do.
 O 说到底 / 健康 / 才是 / 最重要的 / 财富 = Suy cho cùng, sức khỏe mới là của cải quan trọng nhất. | 说到底 đứng đầu câu, nêu bản chất.
-O 不能 / 把 / 价格 / 与质量 / 划等号 = Không thể đánh đồng giá cả với chất lượng. | 把A与B划等号.
+O 不能 / 把 / 价格 / 与质量 / 划等号 = Không thể đánh đồng giá cả với chất lượng. | 把A与B划等号。
 G 与……形成对比的是…… | Nêu hai sự việc trái ngược đặt cạnh nhau, văn viết. | 与城市的热闹形成对比的是乡村的安静。 = Trái ngược với sự náo nhiệt của thành phố là sự yên tĩnh của làng quê. | 与哥哥形成对比的是，弟弟非常内向。 = Trái với anh trai, em trai rất hướng nội.
 G 说白了 / 讲白了 | Nói thẳng ra, không vòng vo; dẫn vào bản chất sự việc, khẩu ngữ. | 说白了，他就是不想去。 = Nói trắng ra là anh ấy không muốn đi. | 所谓打折，说白了就是先涨价再降价。 = Cái gọi là giảm giá, nói trắng ra là tăng giá trước rồi hạ giá sau.
 G 说到底 | Xét đến cùng, rút ra điều cốt lõi. | 说到底，这是你自己的事。 = Suy cho cùng, đây là việc của chính bạn. | 比赛说到底比的是耐心。 = Thi đấu xét cho cùng là đọ sự kiên nhẫn.
@@ -341,12 +341,12 @@ w 温室 减排 商定 历时 喧嚣 尾声 争吵 共识 应对 尖锐 | 设定
 + 在漫长的演化过程中，二氧化碳的浓度比现在高的时候有的是，温度比现在高的时候也有的是，地球还是地球，毁灭的只是一个又一个物种。 = Trong quá trình tiến hóa dài đằng đẵng, thời kỳ nồng độ CO2 cao hơn bây giờ thiếu gì, thời kỳ nhiệt độ cao hơn bây giờ cũng thiếu gì, trái đất vẫn là trái đất, thứ bị hủy diệt chỉ là hết loài này đến loài khác.
 + 温室效应真正威胁的，是人类自己。 = Thứ mà hiệu ứng nhà kính thật sự đe dọa chính là con người.
 - 所以，蛋糕怎么切，最终取决于我们能不能互相包容：发达国家多承担一点儿，发展中国家少走一点儿弯路。 = Vì vậy, bánh cắt thế nào, cuối cùng phụ thuộc vào việc chúng ta có thể bao dung nhau không: nước phát triển gánh vác thêm một chút, nước đang phát triển bớt đi đường vòng một chút.
-T 参加会议的国家都不承认地球在变暖。 = S | 大家并不是没有共识：地球在变暖.
-T 按同样的比例减排，对原来排放少的国家不利。 = Đ | 原来排得少的，以后只能更少.
-T 作者认为温室效应真正威胁的是地球。 = S | 温室效应真正威胁的，是人类自己.
-R 文中的“蛋糕”指的是什么？ = *全世界可以排放的总量 / 会议上的点心 / 各国的土地 | 大气层就像一块大蛋糕，能吃的就这么多.
-R 有的科学家为什么主张按人均计算？ = *使用能源关系到每个人的生活 / 这样计算最简单 / 人口在减少 | 排放的实质是能源，而使用能源关系到每个人的生活.
-R 《巴黎协定》的做法有什么特点？ = *各国自己提出目标 / 所有国家减排一样多 / 只要求发达国家参加 | 由各国自己提出目标，再进一步提高.
+T 参加会议的国家都不承认地球在变暖。 = S | 大家并不是没有共识：地球在变暖。
+T 按同样的比例减排，对原来排放少的国家不利。 = Đ | 原来排得少的，以后只能更少。
+T 作者认为温室效应真正威胁的是地球。 = S | 温室效应真正威胁的，是人类自己。
+R 文中的“蛋糕”指的是什么？ = *全世界可以排放的总量 / 会议上的点心 / 各国的土地 | 大气层就像一块大蛋糕，能吃的就这么多。
+R 有的科学家为什么主张按人均计算？ = *使用能源关系到每个人的生活 / 这样计算最简单 / 人口在减少 | 排放的实质是能源，而使用能源关系到每个人的生活。
+R 《巴黎协定》的做法有什么特点？ = *各国自己提出目标 / 所有国家减排一样多 / 只要求发达国家参加 | 由各国自己提出目标，再进一步提高。
 C 经过三天的谈判，双方终于达成了[共识/配额/基数]。 = Sau ba ngày đàm phán, hai bên cuối cùng đã đạt được nhận thức chung. | 达成共识: đạt sự đồng thuận.
 C 工作时间有一定的[弹性/浓度/实质]，可以晚来晚走。 = Giờ làm có độ linh hoạt nhất định, có thể đến muộn về muộn. | 弹性: tính linh hoạt.
 C 计划很好，关键是要[落实/算账/毁灭]到每个人。 = Kế hoạch rất tốt, mấu chốt là phải triển khai đến từng người. | 落实: thực hiện cụ thể.
@@ -355,7 +355,7 @@ C 裁判的决定有失[公允/包容/弹性]，观众非常不满。 = Quyết 
 C 他把不用的旧书[统统/进一步/也就是说]送给了图书馆。 = Anh ấy tặng hết sách cũ không dùng cho thư viện. | 统统: tất cả, toàn bộ.
 C 医生花了八个小时，[拯救/演化/商定]了病人的生命。 = Bác sĩ mất tám tiếng, cứu được mạng sống bệnh nhân. | 拯救生命: cứu sống.
 C 能不能成功，[取决/限定/视为]于你的态度。 = Có thành công hay không phụ thuộc vào thái độ của bạn. | 取决于: do… quyết định.
-O 他 / 把 / 每一次失败 / 视为 / 学习的机会 = Anh ấy coi mỗi lần thất bại là cơ hội học hỏi. | 把…视为….
+O 他 / 把 / 每一次失败 / 视为 / 学习的机会 = Anh ấy coi mỗi lần thất bại là cơ hội học hỏi. | 把…视为…。
 O 专家们 / 就 / 这个问题 / 进行了 / 讨论 = Các chuyên gia đã thảo luận về vấn đề này. | 就 + phạm vi + động từ.
 G 就……+ V | Giới từ 就: nêu đối tượng, phạm vi mà hành động bàn tới, văn viết. | 双方就合作的问题交换了意见。 = Hai bên trao đổi ý kiến về vấn đề hợp tác. | 记者就此事采访了校长。 = Phóng viên phỏng vấn hiệu trưởng về việc này.
 G 简单一句话，…… | Tóm ý chính lại thành một câu, khẩu ngữ. | 简单一句话，没钱就别买。 = Nói gọn một câu, không có tiền thì đừng mua. | 简单一句话，坚持就是胜利。 = Tóm lại một câu, kiên trì là thắng.
@@ -395,12 +395,12 @@ w 条例 热词 热议 新奇 吐槽 较真 区区 废弃物 事理 分寸 拷�
 + 好的生态关系到每个人的切身利益，树立这样的意识，比多装几个垃圾桶重要得多。 = Môi trường sinh thái tốt liên quan đến lợi ích thiết thân của từng người, xây dựng ý thức ấy quan trọng hơn nhiều so với lắp thêm mấy thùng rác.
 - 上个月，王大姐又在酝酿一个新计划：办一个“旧物集市”。 = Tháng trước, chị Vương lại ấp ủ một kế hoạch mới: mở "chợ đồ cũ".
 + 她鼓足勇气在会上说：“垃圾分类不难，难的是天天践行。你拎得清，我拎得清，这座城市就干净了。” = Chị lấy hết can đảm nói trong cuộc họp: "Phân loại rác không khó, khó là ngày nào cũng làm. Bạn phân minh, tôi phân minh, thành phố này sẽ sạch."
-T 上海的生活垃圾要分成四类。 = Đ | 可回收物、有害垃圾、湿垃圾和干垃圾四类.
+T 上海的生活垃圾要分成四类。 = Đ | 可回收物、有害垃圾、湿垃圾和干垃圾四类。
 T 爸爸一开始就很支持垃圾分类。 = S | 爸爸笑她：“何必呢？随手一扔不就完了？”
-T 王大姐觉得垃圾分类很快就能做好。 = S | 这并非一阵风，而是一场持久战.
-R 王大姐为什么带居民参观处理厂？ = *让大家相信垃圾真的分开处理 / 让大家去那里工作 / 请大家吃饭 | 让大家亲眼看到每一类垃圾去了哪里.
-R 针对上班族的意见，王大姐怎么做？ = *增加晚上投放的时间 / 取消投放时间 / 对他们罚款 | 加开了晚上的时段.
-R 作者认为要长期做好垃圾分类，关键是什么？ = *让环保理念变成习惯 / 多装垃圾桶 / 提高罚款 | 把外面的规矩内化成自己的习惯.
+T 王大姐觉得垃圾分类很快就能做好。 = S | 这并非一阵风，而是一场持久战。
+R 王大姐为什么带居民参观处理厂？ = *让大家相信垃圾真的分开处理 / 让大家去那里工作 / 请大家吃饭 | 让大家亲眼看到每一类垃圾去了哪里。
+R 针对上班族的意见，王大姐怎么做？ = *增加晚上投放的时间 / 取消投放时间 / 对他们罚款 | 加开了晚上的时段。
+R 作者认为要长期做好垃圾分类，关键是什么？ = *让环保理念变成习惯 / 多装垃圾桶 / 提高罚款 | 把外面的规矩内化成自己的习惯。
 C 朋友[终究/何必/区区]是朋友，关键时候还得靠他。 = Bạn rốt cuộc vẫn là bạn, lúc quan trọng vẫn phải nhờ cậu ấy. | 终究: suy cho cùng, nhấn mạnh bản chất.
 C [区区/终究/何必]小事，不用谢。 = Chuyện nhỏ nhặt thôi, khỏi cảm ơn. | 区区 + danh từ: nhỏ bé, không đáng kể.
 C 开玩笑也要有[分寸/士气/氛围]，别伤了别人。 = Đùa cũng phải có chừng mực, đừng làm tổn thương người khác. | 有分寸: biết chừng mực.
@@ -409,8 +409,8 @@ C 领导的一句鼓励让大家[士气/规矩/红线]大振。 = Một câu đ�
 C 他[鼓足/树立/投放]勇气，向她表白了。 = Anh ấy lấy hết can đảm tỏ tình với cô. | 鼓足勇气: dồn hết can đảm.
 C 这项技术[填补/扎根/酝酿]了国内的空白。 = Công nghệ này lấp khoảng trống trong nước. | 填补空白: lấp chỗ trống.
 C 别[胡乱/果断/切身]猜了，直接问他吧。 = Đừng đoán bừa nữa, hỏi thẳng anh ấy đi. | 胡乱 + động từ: làm bừa.
-O 他们 / 经过 / 几个月的 / 磨合 / 配合得越来越好 = Qua mấy tháng thích nghi, họ phối hợp ngày càng tốt. | 经过…的磨合.
-O 今天的练习 / 是 / 为 / 以后的比赛 / 做铺垫 = Buổi tập hôm nay là để dọn đường cho trận đấu sau này. | 为…做铺垫.
+O 他们 / 经过 / 几个月的 / 磨合 / 配合得越来越好 = Qua mấy tháng thích nghi, họ phối hợp ngày càng tốt. | 经过…的磨合。
+O 今天的练习 / 是 / 为 / 以后的比赛 / 做铺垫 = Buổi tập hôm nay là để dọn đường cho trận đấu sau này. | 为…做铺垫。
 G 一 V 了之 | Làm một việc cho xong, bỏ mặc không giải quyết triệt để, ý chê: 一走了之, 一删了之, 一罚了之. | 出了问题不能一走了之。 = Xảy ra chuyện không thể bỏ đi là xong. | 对孩子的错误，不要一骂了之。 = Với lỗi của con trẻ, đừng mắng một trận là xong.
 G A 归 A | Thừa nhận A, nhưng nói rõ nó không ảnh hưởng đến việc sau; giữa hai động từ hoặc danh từ giống nhau. | 朋友归朋友，钱要算清楚。 = Bạn thì bạn, tiền nong phải rõ ràng. | 吵归吵，他们感情很好。 = Cãi thì cãi, tình cảm họ vẫn rất tốt.
 G 区区 + NP | Ít ỏi, nhỏ bé, không đáng nói; sau nó thường có số lượng. | 区区五十块钱，别放在心上。 = Có năm mươi tệ thôi, đừng để bụng. | 他用区区三天就写完了。 = Anh ấy viết xong chỉ trong vỏn vẹn ba ngày.
@@ -446,12 +446,12 @@ w 誉 渗透 双刃剑 降解 公益 随机 总计 棉签 枚~méi~lượng_từ
 + 可喜的是，垃圾少了一半，原生态的礁石露了出来，几个孩子正在找小螃蟹。 = Đáng mừng là rác đã giảm một nửa, những ghềnh đá nguyên sơ lộ ra, mấy đứa trẻ đang tìm cua con.
 + 我感到很欣慰。 = Tôi cảm thấy rất vui lòng.
 + 改变的进程也许很慢，前面的路漫漫，但海洋是我们赖以生存的家，这场“塑战”必须进行到底。 = Tiến trình thay đổi có lẽ rất chậm, đường phía trước còn dài, nhưng đại dương là ngôi nhà mà chúng ta dựa vào để sống, "cuộc chiến với nhựa" này phải đi đến cùng.
-T 塑料吸管几年就能自然降解。 = S | 自然降解却可能需要几百年.
-T 2008年以后，中国的超市不再免费提供塑料袋。 = Đ | 超市不再免费提供塑料袋.
-T 作者第二次去海边时，垃圾比以前更多了。 = S | 垃圾少了一半.
+T 塑料吸管几年就能自然降解。 = S | 自然降解却可能需要几百年。
+T 2008年以后，中国的超市不再免费提供塑料袋。 = Đ | 超市不再免费提供塑料袋。
+T 作者第二次去海边时，垃圾比以前更多了。 = S | 垃圾少了一半。
 R 作者为什么说塑料是“双刃剑”？ = *既方便又污染环境 / 既便宜又好看 / 既轻又重 | Vừa có lợi vừa có hại.
 R 下面哪一项不是“塑战”困难的原因？ = *塑料工厂太少 / 替代品太贵 / 人们习惯了方便 | Bài nêu: nghiện tiện lợi, đồ thay thế đắt, thiếu giám sát.
-R 互联网公司做了什么？ = *在软件里加上“不要餐具”的选项 / 免费送塑料袋 / 停止送外卖 | 在软件里植入“不要餐具”的选项.
+R 互联网公司做了什么？ = *在软件里加上“不要餐具”的选项 / 免费送塑料袋 / 停止送外卖 | 在软件里植入“不要餐具”的选项。
 C 看到学生取得好成绩，老师感到很[欣慰/恐怖/高昂]。 = Thấy học sinh đạt thành tích tốt, thầy giáo rất vui lòng. | 欣慰: vui và yên lòng.
 C 别给人随便贴[标签/棉签/源头]。 = Đừng tùy tiện dán nhãn cho người khác. | 贴标签: gán nhãn, quy chụp.
 C 解决问题要从小事[入手/助力/携手]。 = Giải quyết vấn đề phải bắt đầu từ việc nhỏ. | 从…入手: bắt tay từ.
@@ -460,8 +460,8 @@ C 这项工作很重要，不能[草草/漫漫/高昂]结束。 = Việc này r�
 C 他[借助/剥离/痛恨]词典读完了这本小说。 = Anh ấy nhờ từ điển mà đọc hết cuốn tiểu thuyết này. | 借助: nhờ vào công cụ.
 C 水是人类[赖以/着手/誉为]生存的资源。 = Nước là tài nguyên con người dựa vào để sinh tồn. | 赖以生存: dựa vào đó mà sống.
 C 三个月花了[总计/瞬间/再度]两万元。 = Ba tháng tiêu hết tổng cộng hai mươi nghìn tệ. | 总计 + số lượng.
-O 他 / 在家里 / 扮演着 / 父亲和母亲 / 两个角色 = Ở nhà anh ấy đóng cả hai vai bố và mẹ. | 扮演…的角色.
-O 一定要 / 把 / 这项改革 / 进行 / 到底 = Nhất định phải tiến hành cuộc cải cách này đến cùng. | 把…进行到底.
+O 他 / 在家里 / 扮演着 / 父亲和母亲 / 两个角色 = Ở nhà anh ấy đóng cả hai vai bố và mẹ. | 扮演…的角色。
+O 一定要 / 把 / 这项改革 / 进行 / 到底 = Nhất định phải tiến hành cuộc cải cách này đến cùng. | 把…进行到底。
 G 被誉为 | Được ca ngợi là; sau 为 là danh hiệu tốt đẹp. | 杭州被誉为“人间天堂”。 = Hàng Châu được ví là "thiên đường chốn nhân gian". | 他被誉为当代最好的钢琴家之一。 = Ông được ca ngợi là một trong những nghệ sĩ dương cầm hay nhất đương đại.
 G 扮演……的角色 | Đóng vai, giữ vai trò; nghĩa đen lẫn nghĩa bóng. | 他在电影里扮演医生的角色。 = Anh ấy đóng vai bác sĩ trong phim. | 家长在教育中扮演重要的角色。 = Phụ huynh giữ vai trò quan trọng trong giáo dục.
 G 经久 + 不/难/耐 + V | Trải qua thời gian dài vẫn thế: 经久不息, 经久不衰, 经久耐用, 经久难忘. | 掌声经久不息。 = Tiếng vỗ tay kéo dài không dứt. | 这首老歌经久不衰。 = Bài hát cũ này sống mãi với thời gian.
@@ -502,12 +502,12 @@ w 报~bào~báo,_cho_biết_(tên,_số)~động_từ 骚扰 地步 黑市 海�
 + 我也觉得，保护隐私不是小气，更不是个人主义；真正有偿的服务，应该明码标价。 = Tôi cũng thấy, bảo vệ đời tư không phải nhỏ nhen, càng không phải chủ nghĩa cá nhân; dịch vụ thật sự có thu phí thì nên ghi giá rõ ràng.
 - 科技想要到达更美好的彼岸，不能丢下对人的尊重。 = Công nghệ muốn đến được bến bờ tốt đẹp hơn thì không thể bỏ lại sự tôn trọng con người.
 + 现在，网上不乏好的建议，我记住了三条：不需要的授权一律关掉，快递单撕碎再扔，陌生的二维码切勿乱扫。 = Bây giờ trên mạng không thiếu lời khuyên hay, tôi nhớ ba điều: quyền không cần thì tắt hết, phiếu chuyển phát xé vụn rồi hãy vứt, mã QR lạ chớ quét bừa.
-T 打电话来的人不知道作者住在哪儿。 = S | 连门牌号都说得一清二楚.
-T 作者安装软件时没有看用户协议的内容。 = Đ | 我连看都懒得看，就打勾了.
-T 小周道歉以后，顾客原谅了他。 = S | 对方非但没有原谅他，反而把他的手机号发到网上.
-R “你的隐私只值一分钱”说明什么？ = *个人信息被出售，而且价格很低 / 作者很穷 / 打电话很便宜 | 姓名、电话、住址被人打包出售，价格低得可悲.
-R 作者把打勾比作“签卖身契”，因为 = *把自己的权利都交给了别人 / 要付很多钱 / 要为公司工作 | 把自己的权利悉数让渡给了别人.
-R 下面哪一条是作者记住的建议？ = *不随便扫陌生的二维码 / 不用手机 / 把快递单贴在门上 | 陌生的二维码切勿乱扫.
+T 打电话来的人不知道作者住在哪儿。 = S | 连门牌号都说得一清二楚。
+T 作者安装软件时没有看用户协议的内容。 = Đ | 我连看都懒得看，就打勾了。
+T 小周道歉以后，顾客原谅了他。 = S | 对方非但没有原谅他，反而把他的手机号发到网上。
+R “你的隐私只值一分钱”说明什么？ = *个人信息被出售，而且价格很低 / 作者很穷 / 打电话很便宜 | 姓名、电话、住址被人打包出售，价格低得可悲。
+R 作者把打勾比作“签卖身契”，因为 = *把自己的权利都交给了别人 / 要付很多钱 / 要为公司工作 | 把自己的权利悉数让渡给了别人。
+R 下面哪一条是作者记住的建议？ = *不随便扫陌生的二维码 / 不用手机 / 把快递单贴在门上 | 陌生的二维码切勿乱扫。
 C 我以为他在开玩笑，[殊不知/切勿/仗着]他是认真的。 = Tôi tưởng anh ấy đùa, nào hay anh ấy nói thật. | 殊不知: đâu biết rằng.
 C 他[仗着/尤为/不乏]自己个子高，总欺负同学。 = Nó cậy mình cao to, suốt ngày bắt nạt bạn. | 仗着: ỷ vào ưu thế, ý chê.
 C 酒后[切勿/悉数/殊不知]开车。 = Đã uống rượu chớ lái xe. | 切勿 + động từ: tuyệt đối không được, dùng trong lời nhắc.
@@ -516,8 +516,8 @@ C 冬天早上我[懒得/审视/识别]起床。 = Sáng mùa đông tôi lườ
 C 在这次比赛中，年轻选手的表现[尤为/切勿/仗着]突出。 = Trong cuộc thi này, biểu hiện của tuyển thủ trẻ đặc biệt nổi bật. | 尤为 + tính từ hai âm tiết: đặc biệt.
 C 合同里有[陷阱/偏好/彼岸]，签字前要看清楚。 = Trong hợp đồng có bẫy, phải xem kỹ trước khi ký. | 陷阱: cạm bẫy.
 C 班里[不乏/泄露/绑架]会唱歌的人。 = Trong lớp không thiếu người biết hát. | 不乏: không thiếu, có khá nhiều.
-O 他的话 / 毫无 / 道理 / 可言 = Lời anh ta chẳng có lý lẽ gì đáng nói. | 毫无…可言.
-O 这样做 / 无异于 / 把机会 / 送给 / 别人 = Làm thế chẳng khác nào đem cơ hội tặng cho người khác. | A 无异于 B.
+O 他的话 / 毫无 / 道理 / 可言 = Lời anh ta chẳng có lý lẽ gì đáng nói. | 毫无…可言。
+O 这样做 / 无异于 / 把机会 / 送给 / 别人 = Làm thế chẳng khác nào đem cơ hội tặng cho người khác. | A 无异于 B。
 G V 到……（的）地步 | Đến mức độ (thường không tốt) như thế nào. | 他们已经吵到要离婚的地步。 = Họ đã cãi nhau đến mức đòi ly hôn. | 事情发展到了没法收拾的地步。 = Sự việc đã đến nông nỗi không thể thu xếp.
 G （连）V 都懒得 V | Lười, không buồn làm dù là việc rất đơn giản; lặp lại động từ. | 他太累了，连说都懒得说。 = Anh ấy mệt quá, đến nói cũng chẳng buồn nói. | 这种广告，我看都懒得看。 = Loại quảng cáo này tôi chẳng thèm nhìn.
 G 殊不知 | Nào hay, đâu biết rằng; dẫn ra sự thật trái với suy nghĩ của người khác hoặc của chính mình trước đó. | 他以为省了钱，殊不知买到了假货。 = Anh ấy tưởng tiết kiệm được tiền, nào hay mua phải hàng giả. | 有人觉得少睡没关系，殊不知这很伤身体。 = Có người nghĩ ngủ ít không sao, đâu biết việc đó rất hại sức khỏe.
@@ -558,12 +558,12 @@ w 亮相 义诊 闪烁 顺便 惊叹 神~shén~thần_kỳ,_tài_tình_(khẩu_n
 + 一位资深护士也感叹：“陈主任心胸之宽广，才是最让人佩服的。” = Một y tá kỳ cựu cũng cảm thán: "Tấm lòng rộng rãi của chủ nhiệm Trần mới là điều đáng khâm phục nhất."
 - 如今，医院正倾力打造一个临床智能平台，山区的病人不用等专家出诊，在家门口就能得到帮助。 = Giờ đây, bệnh viện đang dốc sức xây dựng một nền tảng lâm sàng thông minh, bệnh nhân vùng núi không cần chờ chuyên gia đến khám tận nơi, ngay gần nhà đã được giúp đỡ.
 + 但愿科技能真正造福于每一个普通人。 = Mong rằng công nghệ thật sự mang lại lợi ích cho mỗi người bình thường.
-T 小智第一次给人看病是在医院的病房里。 = S | 它第一次亮相，是在广场上的义诊活动中.
-T 陈医生觉得让机器人会诊很丢面子。 = S | 陈医生没有觉得丢面子.
-T 病人最后的治疗方案是陈医生和专家们认真讨论以后决定的。 = Đ | 他谨慎地组织专家评定.
-R 年轻医生为什么说小智“得力”？ = *它读资料又快又准 / 它会做手术 / 它力气很大 | 几千万条医学文献，它用十分钟就能翻阅一遍.
-R 原来的治疗为什么效果不好？ = *没有认出这是一种特殊的癌症 / 病人不愿意吃药 / 医院没有药 | 这是一种特殊的癌症，原来的药用错了方向.
-R 陈医生认为机器人不能代替医生，因为 = *机器不懂病人的感受 / 机器太贵 / 机器常常出错 | 它看不懂病人眼睛里的害怕.
+T 小智第一次给人看病是在医院的病房里。 = S | 它第一次亮相，是在广场上的义诊活动中。
+T 陈医生觉得让机器人会诊很丢面子。 = S | 陈医生没有觉得丢面子。
+T 病人最后的治疗方案是陈医生和专家们认真讨论以后决定的。 = Đ | 他谨慎地组织专家评定。
+R 年轻医生为什么说小智“得力”？ = *它读资料又快又准 / 它会做手术 / 它力气很大 | 几千万条医学文献，它用十分钟就能翻阅一遍。
+R 原来的治疗为什么效果不好？ = *没有认出这是一种特殊的癌症 / 病人不愿意吃药 / 医院没有药 | 这是一种特殊的癌症，原来的药用错了方向。
+R 陈医生认为机器人不能代替医生，因为 = *机器不懂病人的感受 / 机器太贵 / 机器常常出错 | 它看不懂病人眼睛里的害怕。
 C 你去邮局的时候，[顺便/但愿/愈发]帮我寄封信。 = Bạn đi bưu điện thì tiện thể gửi giúp tôi bức thư. | 顺便: nhân tiện làm việc chính.
 C 临近考试，他[愈发/顺便/短短]紧张了。 = Gần đến kỳ thi, anh ấy càng căng thẳng hơn. | 愈发 = 越发, văn viết.
 C [但愿/甚为/顺便]明天别下雨。 = Mong sao ngày mai đừng mưa. | 但愿: chỉ mong, đứng đầu câu.
@@ -614,21 +614,21 @@ w 算法 日趋 适婚 偶遇 眼缘 刻意 尴尬 奔~bèn~nhắm_tới,_hướ
 + 这个问题或多或少是存在的，也是严峻的。 = Vấn đề này ít nhiều có tồn tại, và cũng nghiêm trọng.
 + 技术用得好，它是帮手；反之，它就成了主人。 = Công nghệ dùng tốt thì là người giúp việc; ngược lại, nó thành ông chủ.
 + 即便算法再受青睐，方向盘也要握在自己手里，因为美满的结局，不是算出来的，是两个人一起走出来的。 = Cho dù thuật toán được ưa chuộng đến mấy, vô lăng vẫn phải nắm trong tay mình, vì kết cục viên mãn không phải tính ra được, mà do hai người cùng nhau đi tới.
-T 许静一开始就很喜欢用交友软件。 = S | 起初，她相信偶遇，觉得刻意安排的见面太尴尬.
-T 许静和高远的爱好差不多。 = Đ | 基于共同的爱好，两个人聊得很顺利.
-T 许静最后和匹配度98分的人结婚了。 = S | 她和匹配度61分的中学老师结婚了.
+T 许静一开始就很喜欢用交友软件。 = S | 起初，她相信偶遇，觉得刻意安排的见面太尴尬。
+T 许静和高远的爱好差不多。 = Đ | 基于共同的爱好，两个人聊得很顺利。
+T 许静最后和匹配度98分的人结婚了。 = S | 她和匹配度61分的中学老师结婚了。
 R 许静对高远“不来电”，意思是 = *没有心动的感觉 / 没有接到他的电话 / 家里没有电 | 来电 (khẩu ngữ): rung động, có cảm tình.
 R 姐姐的话主要想说明什么？ = *感情很难用数据算清楚 / 应该马上检查基因 / 妹妹应该出国 | 活生生的人，多多少少有说不清的地方，何况是感情？
 R “方向盘也要握在自己手里”是什么意思？ = *选择要由自己来做 / 要学会开车 / 不能用任何软件 | Vô lăng: ví quyền quyết định của bản thân.
 C 你去[抑或/反之/看似]留下，都由自己决定。 = Bạn đi hay ở lại đều do mình quyết định. | 抑或 = 或者 / 还是, văn viết.
 C 多练习就会进步，[反之/抑或/基于]就会退步。 = Luyện nhiều sẽ tiến bộ, ngược lại sẽ thụt lùi. | 反之: nếu ngược lại.
 C [基于/即便/何况]安全考虑，活动取消了。 = Xét về an toàn, hoạt động bị hủy. | 基于 + căn cứ.
-C 问题[看似/基于/抑或]简单，其实很难回答。 = Câu hỏi trông có vẻ đơn giản, thật ra rất khó trả lời. | 看似…，其实….
+C 问题[看似/基于/抑或]简单，其实很难回答。 = Câu hỏi trông có vẻ đơn giản, thật ra rất khó trả lời. | 看似…，其实…。
 C 不要[盲目/美满/严峻]地跟着别人买股票。 = Đừng mù quáng mua cổ phiếu theo người khác. | 盲目: mù quáng, thiếu suy xét.
 C 忘了老板的名字，他觉得非常[尴尬/诚心/盲目]。 = Quên mất tên sếp, anh ấy thấy vô cùng ngượng. | 尴尬: lúng túng, khó xử.
 C 这款手机很受年轻人[青睐/匹配/介入]。 = Mẫu điện thoại này rất được giới trẻ ưa chuộng. | 受…青睐: được ưa chuộng.
 C 我不敢[打包票/来电/提取]他一定会来。 = Tôi không dám cam đoan anh ấy chắc chắn đến. | 打包票: bảo đảm chắc chắn (khẩu ngữ).
-O 即便 / 下大雨 / 他 / 也 / 坚持跑步 = Dù mưa to, anh ấy vẫn kiên trì chạy bộ. | 即便…也….
+O 即便 / 下大雨 / 他 / 也 / 坚持跑步 = Dù mưa to, anh ấy vẫn kiên trì chạy bộ. | 即便…也…。
 O 竞争 / 日趋 / 激烈 / 我们 / 不能放松 = Cạnh tranh ngày càng gay gắt, chúng ta không thể lơi lỏng. | 日趋 + tính từ hai âm tiết.
 G 日趋 | Phó từ: từng ngày tiến về một hướng; sau là tính từ hai âm tiết, văn viết. | 市场日趋成熟。 = Thị trường ngày càng chín muồi. | 两人的关系日趋紧张。 = Quan hệ hai người ngày càng căng thẳng.
 G 奔着……（去/来） | Nhắm tới một mục đích; khẩu ngữ, 奔 đọc bèn. | 他是奔着高工资去的。 = Anh ấy đến vì lương cao. | 我们奔着同一个目标努力。 = Chúng tôi cố gắng vì cùng một mục tiêu.
@@ -669,11 +669,11 @@ w 博主 牵动 附~fù~kèm_theo~động_từ 坠入 深渊 噩梦 该~gāi~(ng
 + 社区帮她联系了临时住处和律师，还请人为她和孩子疏导情绪。 = Khu phố giúp chị liên hệ chỗ ở tạm và luật sư, còn mời người giúp chị và con giải tỏa cảm xúc.
 - 后来，李姐也成了志愿者。 = Về sau, chị Lý cũng trở thành tình nguyện viên.
 + 她说，每起家暴的背后，都有一个不敢开口的人；只有维权的渠道更通畅，救济更及时，反馈更快，大家凝聚成一道防线，才能真正做到“零容忍”。 = Chị nói, đằng sau mỗi vụ bạo lực gia đình đều có một người không dám lên tiếng; chỉ khi kênh bảo vệ quyền lợi thông suốt hơn, cứu trợ kịp thời hơn, phản hồi nhanh hơn, mọi người gắn kết thành một phòng tuyến, mới thật sự làm được "không khoan nhượng".
-T 博主发布视频以后，没有人支持她。 = S | 声援她的留言有几十万条.
-T 李姐不说出来的原因之一是怕影响孩子。 = Đ | 怕影响无辜的孩子.
-T 受害人只能自己解决家暴问题。 = S | 受害人可以报案，也可以向法院申请人身安全保护令.
-R 心理医生认为容忍家暴会怎么样？ = *让暴力变成习惯 / 让对方慢慢改变 / 对孩子有好处 | 有第一次，就会有第二次，进而成为习惯.
-R 邻居听到哭声以后做了什么？ = *上楼劝阻并报警 / 关上了窗户 / 第二天才告诉社区 | 一边上楼劝阻，一边报了警.
+T 博主发布视频以后，没有人支持她。 = S | 声援她的留言有几十万条。
+T 李姐不说出来的原因之一是怕影响孩子。 = Đ | 怕影响无辜的孩子。
+T 受害人只能自己解决家暴问题。 = S | 受害人可以报案，也可以向法院申请人身安全保护令。
+R 心理医生认为容忍家暴会怎么样？ = *让暴力变成习惯 / 让对方慢慢改变 / 对孩子有好处 | 有第一次，就会有第二次，进而成为习惯。
+R 邻居听到哭声以后做了什么？ = *上楼劝阻并报警 / 关上了窗户 / 第二天才告诉社区 | 一边上楼劝阻，一边报了警。
 R “零容忍”是什么意思？ = *一次也不能接受 / 可以原谅一次 / 不用管 | 零容忍: không chấp nhận dù chỉ một lần.
 C 他[宁愿/进而/极为]走路，也不愿坐他的车。 = Anh ấy thà đi bộ chứ không muốn ngồi xe của người đó. | 宁愿…也不…: thà… chứ không….
 C 先了解情况，[进而/宁愿/极为]提出解决办法。 = Trước hết tìm hiểu tình hình, rồi từ đó đưa ra cách giải quyết. | 进而: tiến thêm một bước.
@@ -681,8 +681,8 @@ C 我们要[正视/纵容/声援]自己的缺点。 = Chúng ta phải nhìn th�
 C 孩子做错了事，父母从不批评，这种[纵容/劝阻/疏导]害了他。 = Con làm sai mà cha mẹ không bao giờ phê bình, sự dung túng ấy đã hại nó. | 纵容: dung túng, bỏ mặc cho làm sai.
 C 昨天这里发生了一[起/该/附]交通事故。 = Hôm qua ở đây xảy ra một vụ tai nạn giao thông. | 起: lượng từ cho sự việc, tai nạn, vụ án.
 C 诚实是做人的[底线/深渊/舆论]。 = Trung thực là giới hạn tối thiểu của việc làm người. | 底线: ranh giới cuối cùng.
-C 他终于[迈出/坠入/凝聚]了创业的第一步。 = Anh ấy cuối cùng đã bước ra bước khởi nghiệp đầu tiên. | 迈出第一步.
-C 请尽快把意见[反馈/赡养/受理]给我们。 = Xin sớm phản hồi ý kiến cho chúng tôi. | 把…反馈给….
+C 他终于[迈出/坠入/凝聚]了创业的第一步。 = Anh ấy cuối cùng đã bước ra bước khởi nghiệp đầu tiên. | 迈出第一步。
+C 请尽快把意见[反馈/赡养/受理]给我们。 = Xin sớm phản hồi ý kiến cho chúng tôi. | 把…反馈给…。
 O 与大城市 / 相比之下 / 小镇的生活 / 安静得多 = So với thành phố lớn, cuộc sống ở thị trấn nhỏ yên tĩnh hơn nhiều. | 相比之下 nêu kết quả so sánh.
 O 邮件里 / 附上了 / 本次活动的 / 照片 = Trong thư có đính kèm ảnh của hoạt động lần này. | 附上 + danh từ: kèm theo.
 G 该 | Đại từ văn viết: "đó, nói trên", chỉ người hoặc sự vật đã nhắc tới: 该校, 该公司, 该视频. | 该校成立于1950年。 = Trường này thành lập năm 1950. | 他投资了一家餐厅，该餐厅去年已经关门。 = Anh ấy đầu tư vào một nhà hàng, nhà hàng đó năm ngoái đã đóng cửa.
@@ -722,12 +722,12 @@ w 俗话 频频 步入 啃~kěn~gặm;_(bóng)_sống_bám_vào~động_từ 个
 + 要阻止“啃老”蔓延，有的地方已经通过立法规定，有劳动能力的成年子女，老人有权拒绝给钱，以保护老人的权益。 = Để ngăn "ăn bám" lan rộng, có địa phương đã lập pháp quy định, với con đã trưởng thành có khả năng lao động, người già có quyền từ chối cho tiền, để bảo vệ quyền lợi người già.
 + 不过要根除它，让它绝迹，还需要完善就业和养老体系，营造鼓励独立的风气。 = Nhưng muốn trừ tận gốc, để nó biến mất, còn cần hoàn thiện hệ thống việc làm và dưỡng lão, tạo nên nếp sống khuyến khích sự tự lập.
 + 父母与子女之间，最好的关系是互相信赖，而不是互相拖累。 = Giữa cha mẹ và con cái, quan hệ tốt nhất là tin cậy lẫn nhau, chứ không phải làm gánh nặng cho nhau.
-T 孙涛每份工作都做了很长时间。 = S | 每份都不满三个月.
-T 只有有钱的家庭才有“啃老”的孩子。 = S | 连收入不高的家庭也有.
-T 孙大爷最后没有去法院告儿子。 = Đ | 有人劝他去法院控告儿子，他摇摇头.
+T 孙涛每份工作都做了很长时间。 = S | 每份都不满三个月。
+T 只有有钱的家庭才有“啃老”的孩子。 = S | 连收入不高的家庭也有。
+T 孙大爷最后没有去法院告儿子。 = Đ | 有人劝他去法院控告儿子，他摇摇头。
 R “断奶”在文中是什么意思？ = *不再依靠父母生活 / 不喝牛奶了 / 离开了家乡 | Nghĩa bóng: thôi dựa dẫm vào bố mẹ.
-R 孙涛为什么开始工作了？ = *父亲不再给他钱了 / 他结婚了 / 朋友给他介绍了工作 | 他把银行卡收了起来.
-R 作者怎么理解“孝”？ = *懂得感恩，自立，让父母放心 / 每个月给父母钱 / 一直住在父母家里 | 不只是给钱，更是懂得感恩，自立自强，让父母放心.
+R 孙涛为什么开始工作了？ = *父亲不再给他钱了 / 他结婚了 / 朋友给他介绍了工作 | 他把银行卡收了起来。
+R 作者怎么理解“孝”？ = *懂得感恩，自立，让父母放心 / 每个月给父母钱 / 一直住在父母家里 | 不只是给钱，更是懂得感恩，自立自强，让父母放心。
 C 观众[频频/变相/急剧]鼓掌，演出非常成功。 = Khán giả liên tục vỗ tay, buổi diễn rất thành công. | 频频 + động từ: nhiều lần liên tiếp.
 C 他发高烧，体温一直[偏/以/孝]高。 = Anh ấy sốt cao, thân nhiệt luôn cao hơn bình thường. | 偏 + 高/低: chênh so với mức chuẩn.
 C 我不想买，[再者/所谓/以]也没有钱。 = Tôi không muốn mua, vả lại cũng không có tiền. | 再者: thêm nữa.
@@ -772,12 +772,12 @@ w 板凳 纸片 乍 展销会 浏览 征婚 房产 醒目 抢眼 硬性 滑稽 �
 + 离开公园的时候，那位大妈小声告诉我，她女儿根本不知道她来这儿。 = Lúc rời công viên, bác gái ấy nói nhỏ với tôi, con gái bác hoàn toàn không biết bác đến đây.
 + “她要是知道，准跟我生气。”她收起板凳，又补了一句，“我只是怕她一个人。” = "Nó mà biết, thể nào cũng giận bác." Bác thu ghế lại, nói thêm một câu: "Bác chỉ sợ nó một mình."
 - 纸片供人看的是数字，可每个数字后面，都是一个鲜活的人，和一份怕被辜负的心意。 = Tờ giấy cho người ta xem là những con số, nhưng sau mỗi con số là một con người sống động, và một tấm lòng sợ bị phụ.
-T 作者去公园是为了相亲。 = S | 我路过市中心的公园.
-T 网上大多数评论批评那些父母。 = Đ | 评论几乎一边倒地批评大爷大妈.
-T 大妈的女儿知道母亲在公园替她找对象。 = S | 她女儿根本不知道她来这儿.
-R 大妈为什么问作者那么多问题？ = *想了解他的条件 / 她觉得无聊 / 她想买房子 | 看似闲聊，实则摸底.
-R 父母们为什么自己“出马”？ = *孩子太忙，没机会认识异性 / 孩子请他们帮忙 / 他们想认识新朋友 | 孩子天天加班，跟异性接触的机会消失殆尽.
-R 作者对这件事的态度是什么？ = *不同意这种标准，但能理解父母 / 完全支持 / 觉得父母都是坏人 | 我不想把他们妖魔化.
+T 作者去公园是为了相亲。 = S | 我路过市中心的公园。
+T 网上大多数评论批评那些父母。 = Đ | 评论几乎一边倒地批评大爷大妈。
+T 大妈的女儿知道母亲在公园替她找对象。 = S | 她女儿根本不知道她来这儿。
+R 大妈为什么问作者那么多问题？ = *想了解他的条件 / 她觉得无聊 / 她想买房子 | 看似闲聊，实则摸底。
+R 父母们为什么自己“出马”？ = *孩子太忙，没机会认识异性 / 孩子请他们帮忙 / 他们想认识新朋友 | 孩子天天加班，跟异性接触的机会消失殆尽。
+R 作者对这件事的态度是什么？ = *不同意这种标准，但能理解父母 / 完全支持 / 觉得父母都是坏人 | 我不想把他们妖魔化。
 C 听到这首老歌，她[不由得/索性/无非]流下了眼泪。 = Nghe bài hát cũ này, cô bất giác rơi nước mắt. | 不由得: không kìm được.
 C 雨越下越大，我们[索性/不由得/看似]不走了。 = Mưa càng lúc càng to, chúng tôi dứt khoát không đi nữa. | 索性: dứt khoát, đã thế thì.
 C 广告牌的颜色非常[醒目/鲜活/精明]，远远就能看见。 = Màu của biển quảng cáo rất bắt mắt, từ xa đã thấy. | 醒目: nổi bật, dễ thấy.
@@ -786,7 +786,7 @@ C 我不会[辜负/估价/闲聊]大家的信任。 = Tôi sẽ không phụ lò
 C 经理有事，只好由我[出马/闲聊/争吵]了。 = Giám đốc bận, đành để tôi ra mặt vậy. | 出马: đích thân ra mặt.
 C 多沟通可以消除父母与孩子之间的[隔阂/价码/灵魂]。 = Trao đổi nhiều có thể xóa bỏ khoảng cách giữa cha mẹ và con cái. | 消除隔阂: xóa bỏ ngăn cách.
 C 他总觉得自己比别人强，有很强的[优越感/功利主义/一边倒]。 = Anh ta luôn thấy mình hơn người, có cảm giác ưu việt rất mạnh. | 优越感: cảm giác hơn người.
-O 这件衣服 / 看似 / 普通 / 实则 / 非常贵 = Cái áo này trông bình thường, thật ra rất đắt. | 看似…，实则….
+O 这件衣服 / 看似 / 普通 / 实则 / 非常贵 = Cái áo này trông bình thường, thật ra rất đắt. | 看似…，实则…。
 O 眼见着 / 太阳 / 就要 / 下山了 = Trơ mắt nhìn mặt trời sắp lặn. | 眼见着: tận mắt thấy sự việc sắp xảy ra.
 G 乍一看 | Thoạt nhìn, nhìn qua lần đầu; vế sau thường nêu điều phát hiện khi nhìn kỹ. | 乍一看，这两幅画一模一样。 = Thoạt nhìn, hai bức tranh này y hệt nhau. | 他乍一看很凶，其实很温柔。 = Anh ấy thoạt trông dữ, thật ra rất dịu dàng.
 G 无非（是） | Phó từ: chẳng qua chỉ là, không ngoài. | 他每天做的无非是吃饭、睡觉、看书。 = Việc anh ấy làm mỗi ngày chẳng qua là ăn, ngủ, đọc sách. | 你担心的无非是钱。 = Điều bạn lo chẳng qua là tiền.
@@ -828,11 +828,11 @@ w 代码 托管 抵制 工时 响应 控诉 初创 情怀 拼搏 熬夜 调休 |
 - 现在，他换了一家公司，每天六点半回家做饭。 = Bây giờ anh đã đổi sang công ty khác, mỗi ngày sáu rưỡi về nhà nấu cơm.
 + 对他来说，父母关切的电话终究比老板的掌声更重要。 = Với anh, cuộc gọi quan tâm của bố mẹ rốt cuộc vẫn quan trọng hơn tiếng vỗ tay của ông chủ.
 T “996”指的是每天工作九个小时，一周六天。 = S | 早上九点上班，晚上九点下班，一周工作六天 (mỗi ngày 12 tiếng có mặt ở công ty).
-T 大伟的调休单一直没用上。 = Đ | 调休单攒了一叠，一天也没休成.
-T 作者认为所有努力工作的人都是被迫的。 = S | 努力固然值得尊敬，但是，自愿拼搏与被迫加班是两码事.
-R 涉事公司一开始怎么说？ = *员工请假在家 / 员工在加班 / 员工已经离开公司 | 起初谎称他是请假在家.
+T 大伟的调休单一直没用上。 = Đ | 调休单攒了一叠，一天也没休成。
+T 作者认为所有努力工作的人都是被迫的。 = S | 努力固然值得尊敬，但是，自愿拼搏与被迫加班是两码事。
+R 涉事公司一开始怎么说？ = *员工请假在家 / 员工在加班 / 员工已经离开公司 | 起初谎称他是请假在家。
 R “披着‘奋斗’的外衣”是什么意思？ = *用好听的话掩盖真实的目的 / 穿漂亮的工作服 / 努力买新衣服 | 披着…的外衣: khoác vỏ bọc tốt đẹp.
-R 大伟为什么换了公司？ = *他认为健康更重要 / 新公司给的钱更多 / 他想当老板 | 为了多挣一点儿钱而丢了健康，性价比太低.
+R 大伟为什么换了公司？ = *他认为健康更重要 / 新公司给的钱更多 / 他想当老板 | 为了多挣一点儿钱而丢了健康，性价比太低。
 C 他说的那些事，我[压根儿/足额/日前]不知道。 = Những việc anh ấy nói, tôi hoàn toàn không biết. | 压根儿 + phủ định: hoàn toàn không (khẩu ngữ).
 C 这家餐厅菜好吃又便宜，[性价比/取向/定额]很高。 = Nhà hàng này món ngon lại rẻ, rất đáng tiền. | 性价比高: đáng đồng tiền.
 C 医生[呼吁/谎称/压榨]大家多运动、少熬夜。 = Bác sĩ kêu gọi mọi người vận động nhiều, bớt thức khuya. | 呼吁: kêu gọi.
@@ -841,8 +841,8 @@ C 他[谎称/遏制/响应]自己生病，没来上课。 = Cậu ấy nói dố
 C 必须采取办法[遏制/托管/爆料]病毒的传播。 = Phải có biện pháp ngăn chặn sự lây lan của vi rút. | 遏制: kìm lại, ngăn chặn.
 C 你年纪不小了，干活儿要[悠着/涉事/招摇]点儿。 = Bác không còn trẻ nữa, làm việc phải từ từ thôi. | 悠着点儿: giữ sức (khẩu ngữ).
 C 这个错误对他来说是[致命/足额/苦情]的。 = Sai lầm này với anh ấy là chí mạng. | 致命: chết người, không cứu vãn được.
-O 我 / 只不过 / 开个玩笑 / 而已 / 别生气 = Tôi chỉ đùa thôi mà, đừng giận. | 只不过…而已.
-O 会说 / 与 / 会做 / 是 / 两码事 = Biết nói với biết làm là hai chuyện khác nhau. | A与B是两码事.
+O 我 / 只不过 / 开个玩笑 / 而已 / 别生气 = Tôi chỉ đùa thôi mà, đừng giận. | 只不过…而已。
+O 会说 / 与 / 会做 / 是 / 两码事 = Biết nói với biết làm là hai chuyện khác nhau. | A与B是两码事。
 G 所谓……是指…… | Giải thích, định nghĩa một khái niệm. | 所谓“低头族”，是指总看手机的人。 = Cái gọi là "tộc cúi đầu" là chỉ những người lúc nào cũng xem điện thoại. | 所谓淡季，是指客人少的季节。 = Cái gọi là mùa vắng khách là chỉ mùa ít khách.
 G 而已 | Trợ từ cuối câu: chỉ có thế thôi, giảm nhẹ; hay đi với 只是, 不过. | 我只是问问而已。 = Tôi chỉ hỏi vậy thôi. | 他不过是个孩子而已。 = Nó chỉ là một đứa trẻ thôi mà.
 G 披着……的外衣 | Nghĩa bóng: núp dưới vỏ bọc tốt đẹp để làm việc xấu. | 他们披着慈善的外衣骗钱。 = Họ khoác áo từ thiện để lừa tiền. | 有些广告披着科学的外衣。 = Có những quảng cáo khoác áo khoa học.
@@ -880,12 +880,12 @@ w 电竞 战队 玩家 伴随 浪潮 争相 风口 主播 轮番 买手 淘~táo
 - 当然，风口总会过去，任何一份攻略都不可能囊括所有的答案。 = Tất nhiên, ngọn gió nào rồi cũng qua, không cẩm nang nào có thể bao gồm mọi đáp án.
 + 技术必将颠覆一些旧的行业，也必将给新的种子提供土壤。 = Công nghệ tất sẽ đảo lộn một số ngành cũ, và cũng tất sẽ cho hạt giống mới mảnh đất để nảy mầm.
 + 能长久站住的，不是跑得最快的人，而是在自己的领域里做到顶尖的人。 = Người đứng vững lâu dài không phải người chạy nhanh nhất, mà là người đạt đến đỉnh cao trong lĩnh vực của mình.
-T 陈磊的工作是职业比赛选手。 = S | 他是一支电竞战队的数据分析师.
-T 小鹿做旅行博主后马上就有了收入。 = S | 头半年没有收入.
-T 需求越来越细分是新职业出现的原因之一。 = Đ | 需求越来越细分，自然催生出新的工作.
-R 陈磊的妈妈对他的工作有什么误会？ = *以为他只是在玩儿游戏 / 以为他在国企上班 / 以为他是主播 | 我妈到现在还以为我天天在玩儿游戏.
-R 哪个行业的竞争最激烈？ = *直播 / 宠物摄影 / 酒店 | 尤以直播行业为最.
-R 作者认为什么样的人能长久站住？ = *在自己领域里做到最好的人 / 跑得最快的人 / 流量最多的人 | 在自己的领域里做到顶尖的人.
+T 陈磊的工作是职业比赛选手。 = S | 他是一支电竞战队的数据分析师。
+T 小鹿做旅行博主后马上就有了收入。 = S | 头半年没有收入。
+T 需求越来越细分是新职业出现的原因之一。 = Đ | 需求越来越细分，自然催生出新的工作。
+R 陈磊的妈妈对他的工作有什么误会？ = *以为他只是在玩儿游戏 / 以为他在国企上班 / 以为他是主播 | 我妈到现在还以为我天天在玩儿游戏。
+R 哪个行业的竞争最激烈？ = *直播 / 宠物摄影 / 酒店 | 尤以直播行业为最。
+R 作者认为什么样的人能长久站住？ = *在自己领域里做到最好的人 / 跑得最快的人 / 流量最多的人 | 在自己的领域里做到顶尖的人。
 C 大学毕业时，他面临人生的重要[抉择/攻略/土壤]。 = Lúc tốt nghiệp đại học, anh ấy đứng trước lựa chọn quan trọng của đời người. | 抉择: lựa chọn quan trọng.
 C 有了这份资料，思路就[清晰/飞速/适龄]多了。 = Có tài liệu này, mạch suy nghĩ rõ ràng hơn nhiều. | 思路清晰: mạch lạc.
 C 他原来是老师，后来[转行/赶超/测评]做了律师。 = Trước anh ấy là giáo viên, sau chuyển nghề làm luật sư. | 转行: đổi nghề.
@@ -894,8 +894,8 @@ C 这家店可以按你的要求[定制/囊括/催生]家具。 = Cửa hàng n�
 C 一条新闻[折射/伴随/淘]出社会的变化。 = Một tin tức phản ánh sự thay đổi của xã hội. | 折射出: phản ánh.
 C 电话的发明[颠覆/细分/吸金]了人们传统的联系方式。 = Phát minh điện thoại làm đảo lộn cách liên lạc truyền thống. | 颠覆: làm đảo lộn.
 C 房租[逐年/争相/轮番]上涨，每年都要多付一点儿。 = Tiền thuê nhà tăng theo từng năm, năm nào cũng phải trả thêm một ít. | 逐年: từng năm một.
-O 今年的 / 销售额 / 呈现 / 上升的 / 态势 = Doanh số năm nay cho thấy xu thế tăng. | 呈现…态势.
-O 公司 / 坚持 / 以 / 客户需求 / 为导向 = Công ty kiên trì lấy nhu cầu khách hàng làm định hướng. | 以…为导向.
+O 今年的 / 销售额 / 呈现 / 上升的 / 态势 = Doanh số năm nay cho thấy xu thế tăng. | 呈现…态势。
+O 公司 / 坚持 / 以 / 客户需求 / 为导向 = Công ty kiên trì lấy nhu cầu khách hàng làm định hướng. | 以…为导向。
 G 一时间 | Phút chốc, trong một khoảng thời gian ngắn (một hiện tượng nổi lên). | 一时间，到处都在放这首歌。 = Có một dạo đâu đâu cũng bật bài hát này. | 灯忽然灭了，一时间教室里乱成一团。 = Đèn bỗng tắt, phút chốc lớp học hỗn loạn.
 G 所谓的……，只是……而已 | Cái gọi là… chẳng qua chỉ là… mà thôi; tỏ ý không đồng tình. | 所谓的“专家”，只是看过几本书而已。 = Cái gọi là "chuyên gia" chỉ là người đọc qua vài cuốn sách mà thôi. | 所谓的成功，只是别人的看法而已。 = Cái gọi là thành công chỉ là cách nhìn của người khác mà thôi.
 G 顺着 | Giới từ: men theo (đường, dòng, mạch suy nghĩ). | 顺着这条路走，就能看到湖。 = Đi men theo con đường này là thấy hồ. | 顺着他的思路想，问题就简单了。 = Nghĩ theo mạch của anh ấy thì vấn đề đơn giản.
@@ -935,11 +935,11 @@ w 综艺 着实 险峻 应聘 初审 备孕 同等 唯独 | 缩影 显性 隐性
 - 两年以后，我又见到了方媛。 = Hai năm sau, tôi gặp lại Phương Viện.
 + 她已然是一家公司的一把手，还是一个孩子的妈妈。 = Cô đã là người đứng đầu một công ty, và là mẹ của một đứa trẻ.
 + 我问她怎么调和工作与家庭，她洒脱地笑了：“我丈夫也在调和，为什么从来没有人问他？即便是再忙的日子，也不要忘了，我们首先是自己，别让别人来塑造你。” = Tôi hỏi cô dung hòa công việc với gia đình thế nào, cô cười phóng khoáng: "Chồng tôi cũng đang dung hòa đấy, sao chưa từng có ai hỏi anh ấy? Dù là ngày bận đến mấy cũng đừng quên, trước hết chúng ta là chính mình, đừng để người khác nhào nặn bạn."
-T 方媛没有通过初审。 = S | 初审很快就通过了.
-T 法律允许公司在招聘广告上写“只招男性”。 = S | 已经被法律禁止.
-T 方媛后来成了公司的负责人。 = Đ | 她已然是一家公司的一把手.
-R 面试时，什么事让方媛难过？ = *男应聘者不会被问同样的问题 / 经理说她没有经验 / 她忘了带简历 | 同等条件的男应聘者，唯独不会被问到这些.
-R 专家提出了什么建议？ = *生育的成本由社会共同承担 / 女性应该晚一点儿结婚 / 企业只招男员工 | 应由社会共同承担.
+T 方媛没有通过初审。 = S | 初审很快就通过了。
+T 法律允许公司在招聘广告上写“只招男性”。 = S | 已经被法律禁止。
+T 方媛后来成了公司的负责人。 = Đ | 她已然是一家公司的一把手。
+R 面试时，什么事让方媛难过？ = *男应聘者不会被问同样的问题 / 经理说她没有经验 / 她忘了带简历 | 同等条件的男应聘者，唯独不会被问到这些。
+R 专家提出了什么建议？ = *生育的成本由社会共同承担 / 女性应该晚一点儿结婚 / 企业只招男员工 | 应由社会共同承担。
 R 方媛最后的话想表达什么？ = *照顾家庭不只是女性的责任 / 她的丈夫不工作 / 工作比家庭重要 | 我丈夫也在调和，为什么从来没有人问他？
 C 大家都同意，[唯独/着实/尚]他反对。 = Mọi người đều đồng ý, riêng anh ấy phản đối. | 唯独: chỉ riêng.
 C 我们只见过两次，[谈不上/已然/直至]是朋友。 = Chúng tôi mới gặp hai lần, chưa thể gọi là bạn. | 谈不上: chưa đến mức.
@@ -949,8 +949,8 @@ C 他工作努力，三年就[晋升/裁员/筛除]为经理。 = Anh ấy làm 
 C 每个月按时[缴纳/追问/调离]电费。 = Đóng tiền điện đúng hạn hằng tháng. | 缴纳 + 费/税: nộp, đóng.
 C 他一直工作[直至/唯独/已然]深夜。 = Anh ấy làm việc mãi đến khuya. | 直至 + thời điểm: cho đến tận.
 C 父母的[陪伴/窘境/初审]比礼物更重要。 = Sự đồng hành của cha mẹ quan trọng hơn quà cáp. | 陪伴: ở bên, đồng hành.
-O 老师 / 当着 / 全班的面 / 表扬了 / 他 = Thầy giáo khen cậu ấy trước mặt cả lớp. | 当着…的面.
-O 令人 / 高兴的是 / 所有的人 / 都平安 / 回来了 = Điều đáng mừng là tất cả mọi người đều bình an trở về. | 令人…的是….
+O 老师 / 当着 / 全班的面 / 表扬了 / 他 = Thầy giáo khen cậu ấy trước mặt cả lớp. | 当着…的面。
+O 令人 / 高兴的是 / 所有的人 / 都平安 / 回来了 = Điều đáng mừng là tất cả mọi người đều bình an trở về. | 令人…的是…。
 G 令人……的是 | Nêu cảm xúc trước, rồi nói sự việc gây ra cảm xúc ấy. | 令人意外的是，他竟然拒绝了。 = Điều bất ngờ là anh ấy lại từ chối. | 令人担心的是，水越来越少了。 = Điều đáng lo là nước ngày càng ít.
 G 即便是……，也（不）要…… | Dù trong trường hợp cực đoan vẫn (không) nên…. | 即便是好朋友，也要尊重对方。 = Dù là bạn thân cũng phải tôn trọng nhau. | 即便是开玩笑，也不要说这种话。 = Dù là nói đùa cũng đừng nói câu ấy.
 G 当着 | Giới từ: ngay trước mặt (ai); thường dùng 当着…的面. | 别当着客人的面吵架。 = Đừng cãi nhau trước mặt khách. | 他当着大家的面道了歉。 = Anh ấy xin lỗi trước mặt mọi người.
@@ -990,22 +990,22 @@ w 抽屉 沉睡 放眼 邻国 奖牌 提炼 电信 运营商 零部件 提纯 �
 - 时代变迁，生活方式也在变。 = Thời đại đổi thay, lối sống cũng đang đổi.
 + 我们的祖父母世代节俭，一件衣服穿三代；普罗大众今天重新学会了珍惜，这是十分可贵的。 = Ông bà ta đời đời tiết kiệm, một chiếc áo mặc ba thế hệ; hôm nay đại chúng lại học được cách trân trọng, điều đó vô cùng đáng quý.
 + 如果把每件旧物换算成少砍的树、少占的田，也许我们缔造的不只是一个市场，还有几亩看不见的森林。 = Nếu quy đổi mỗi món đồ cũ thành số cây bớt chặt, số ruộng bớt chiếm, có lẽ thứ chúng ta tạo dựng không chỉ là một thị trường, mà còn là mấy mẫu rừng không nhìn thấy.
-T 2020年东京奥运会的奖牌是用旧电器里的金属做的。 = Đ | 是用民众捐出的旧手机等小家电提炼的金属制成的.
-T 刘大爷卖年画主要是为了挣钱。 = S | 我没有刻意挣钱.
-T 作者认为共享单车是真正的共享经济。 = S | 说是“共享”，其实是大量生产新车再出租.
+T 2020年东京奥运会的奖牌是用旧电器里的金属做的。 = Đ | 是用民众捐出的旧手机等小家电提炼的金属制成的。
+T 刘大爷卖年画主要是为了挣钱。 = S | 我没有刻意挣钱。
+T 作者认为共享单车是真正的共享经济。 = S | 说是“共享”，其实是大量生产新车再出租。
 R “回血”在文中是什么意思？ = *卖掉旧东西，收回一些钱 / 去医院献血 / 身体恢复健康 | 回血 (khẩu ngữ mạng): lấy lại được một phần tiền.
-R 作者认为二手交易最关键的是什么？ = *信任 / 价格 / 速度 | 信任向来是二手交易的命门.
-R 平台应该怎么做？ = *严格检查质量，让来源可以追溯 / 多生产新商品 / 不让个人卖东西 | 严把质量关，让每件商品的来源都可以追溯.
+R 作者认为二手交易最关键的是什么？ = *信任 / 价格 / 速度 | 信任向来是二手交易的命门。
+R 平台应该怎么做？ = *严格检查质量，让来源可以追溯 / 多生产新商品 / 不让个人卖东西 | 严把质量关，让每件商品的来源都可以追溯。
 C 他[向来/尚属/一连]说话算话。 = Anh ấy xưa nay nói là giữ lời. | 向来: từ trước đến nay luôn.
 C [一连/向来/尚属]下了五天雨。 = Mưa liền năm ngày. | 一连 + số lượng thời gian: liên tiếp.
 C 病人的情况[趋于/换算/缔造]稳定。 = Tình hình bệnh nhân dần ổn định. | 趋于 + tính từ hai âm tiết: có xu hướng.
 C 他病了三个月，[换言之/刻意/向来]，这学期的课都没上。 = Anh ấy ốm ba tháng, nói cách khác, cả học kỳ này không học buổi nào. | 换言之: nói cách khác.
 C 我很[庆幸/廉价/可贵]当时没有放弃。 = Tôi thấy may mắn vì lúc đó không bỏ cuộc. | 庆幸: thấy may.
-C 你把美元[换算/转卖/装裱]成人民币，是多少？ = Bạn quy đổi đô la ra nhân dân tệ thì được bao nhiêu? | 把A换算成B.
+C 你把美元[换算/转卖/装裱]成人民币，是多少？ = Bạn quy đổi đô la ra nhân dân tệ thì được bao nhiêu? | 把A换算成B。
 C 在困难时期，这种精神十分[可贵/廉价/闲置]。 = Trong lúc khó khăn, tinh thần này vô cùng đáng quý. | 可贵: đáng quý.
 C 这个习俗可以[追溯/坍塌/履约]到两千年前。 = Tập tục này có thể truy ngược về hai nghìn năm trước. | 追溯到: truy về.
-O 食品公司 / 必须 / 严把 / 质量 / 关 = Công ty thực phẩm phải kiểm soát chặt khâu chất lượng. | 严把…关.
-O 这样的 / 发现 / 在国内 / 尚属 / 首次 = Phát hiện như thế ở trong nước vẫn là lần đầu tiên. | 尚属 + 首次/空白.
+O 食品公司 / 必须 / 严把 / 质量 / 关 = Công ty thực phẩm phải kiểm soát chặt khâu chất lượng. | 严把…关。
+O 这样的 / 发现 / 在国内 / 尚属 / 首次 = Phát hiện như thế ở trong nước vẫn là lần đầu tiên. | 尚属 + 首次/空白。
 G 尚属 | Vẫn còn thuộc (loại, mức độ nào đó); hay đi với 首次, 首例, 空白, 正常. | 这种情况尚属正常。 = Tình hình này vẫn là bình thường. | 类似的研究在我国尚属空白。 = Nghiên cứu tương tự ở nước ta vẫn còn là khoảng trống.
 G 趋于 | Động từ: phát triển dần về một trạng thái; sau là từ hai âm tiết. | 两国关系趋于缓和。 = Quan hệ hai nước dần hòa dịu. | 物价趋于平稳。 = Vật giá dần bình ổn.
 G 向来 | Phó từ: từ trước đến nay luôn như vậy; như 一向, 从来, dùng được cho câu khẳng định và phủ định. | 他向来不喝酒。 = Anh ấy xưa nay không uống rượu. | 这里的冬天向来很冷。 = Mùa đông ở đây xưa nay rất lạnh.
@@ -1046,11 +1046,11 @@ w 时段 时限 封顶 放宽 妥协 告终 若干 兴起 颇 小众 排斥 浓�
 - 我并不留恋那个什么都免费的年代。 = Tôi không hề lưu luyến thời cái gì cũng miễn phí ấy.
 + 质量次于价格的日子，可以休矣。 = Những ngày chất lượng đứng sau giá cả, có thể chấm dứt được rồi.
 + 天下没有永远免费的午餐，如果你没有付钱，也许你自己就是那份午餐。 = Thiên hạ không có bữa trưa miễn phí mãi mãi, nếu bạn không trả tiền, có lẽ chính bạn là bữa trưa đó.
-T 刚有互联网的时候，上网不用花钱。 = S | 电话线一接通，就开始按分钟收费.
-T 公司亏损也要低价，是为了得到市场。 = Đ | 他们要以烧钱换市场.
-T 作者希望回到什么都免费的年代。 = S | 我并不留恋那个什么都免费的年代.
-R 作者认为用户使用免费的东西付出了什么？ = *时间和个人信息 / 很多现金 / 什么也没付出 | 看广告的时间，个人信息，还有选择的自由.
-R 那些理财平台为什么能骗到人？ = *有人抱着侥幸心理 / 国家支持它们 / 它们真的没有风险 | 却有人抱着侥幸的心理把积蓄全投进去.
+T 刚有互联网的时候，上网不用花钱。 = S | 电话线一接通，就开始按分钟收费。
+T 公司亏损也要低价，是为了得到市场。 = Đ | 他们要以烧钱换市场。
+T 作者希望回到什么都免费的年代。 = S | 我并不留恋那个什么都免费的年代。
+R 作者认为用户使用免费的东西付出了什么？ = *时间和个人信息 / 很多现金 / 什么也没付出 | 看广告的时间，个人信息，还有选择的自由。
+R 那些理财平台为什么能骗到人？ = *有人抱着侥幸心理 / 国家支持它们 / 它们真的没有风险 | 却有人抱着侥幸的心理把积蓄全投进去。
 R 最后一句话是什么意思？ = *免费的背后，用户可能就是被卖的商品 / 午饭应该自己做 / 吃饭要早点儿付钱 | Dịch vụ miễn phí thường kiếm tiền từ chính người dùng.
 C 他在日本住了十年，[难怪/若干/逐一]日语说得这么好。 = Anh ấy sống ở Nhật mười năm, chẳng trách tiếng Nhật giỏi thế. | 难怪: hèn gì, chẳng trách.
 C 老师把错误[逐一/颇/难怪]改正过来。 = Thầy giáo sửa lần lượt từng lỗi. | 逐一: từng cái một.
@@ -1060,8 +1060,8 @@ C 比赛最后以平局[告终/取代/封顶]。 = Trận đấu cuối cùng k�
 C 这种药有[副作用/泡沫/悬念]，不能多吃。 = Thuốc này có tác dụng phụ, không được uống nhiều. | 副作用: tác dụng phụ.
 C 做事要[遵循/违背/排斥]自然规律，才能成功。 = Làm việc phải tuân theo quy luật tự nhiên mới thành công. | 遵循规律: tuân theo quy luật.
 C 他对历史有[浓厚/微薄/侥幸]的兴趣。 = Anh ấy rất hứng thú với lịch sử. | 浓厚的兴趣: hứng thú sâu đậm.
-O 这种方法的 / 优势 / 在于 / 省时 / 省力 = Ưu thế của cách này là tiết kiệm thời gian và công sức. | …的优势在于….
-O 他 / 想 / 以 / 真心 / 换真心 = Anh ấy muốn lấy chân tình đổi chân tình. | 以…换….
+O 这种方法的 / 优势 / 在于 / 省时 / 省力 = Ưu thế của cách này là tiết kiệm thời gian và công sức. | …的优势在于…。
+O 他 / 想 / 以 / 真心 / 换真心 = Anh ấy muốn lấy chân tình đổi chân tình. | 以…换…。
 G 随着……的普及 | Cùng với sự phổ cập của…; dẫn ra thay đổi đi kèm. | 随着手机的普及，写信的人少了。 = Cùng với sự phổ cập của điện thoại, người viết thư ít đi. | 随着教育的普及，人们的观念也变了。 = Giáo dục phổ cập, quan niệm con người cũng thay đổi.
 G ……的优势在于…… | Ưu thế của… nằm ở…. | 小公司的优势在于灵活。 = Ưu thế của công ty nhỏ là linh hoạt. | 他的优势在于有耐心。 = Ưu thế của anh ấy là kiên nhẫn.
 G 以……换…… | Dùng cái này đổi lấy cái kia. | 不要以健康换金钱。 = Đừng lấy sức khỏe đổi tiền bạc. | 农民以鸡蛋换盐。 = Nông dân đem trứng đổi muối.
@@ -1096,12 +1096,12 @@ w 大锅饭 辛勤 压抑 萧条 寥寥 承包 剩余 联产 帷幕 | 连锁反�
 - 2021年2月，中国宣布，按照现行标准，农村贫困人口全部脱贫，贫困县的数字清零。 = Tháng 2 năm 2021, Trung Quốc tuyên bố, theo tiêu chuẩn hiện hành, toàn bộ dân nghèo nông thôn đã thoát nghèo, con số huyện nghèo về không.
 + 有人说这是奇迹，将载入史册；叔叔却觉得，更重要的是以后怎么不再返贫。 = Có người nói đây là kỳ tích, sẽ được ghi vào sử sách; chú lại thấy quan trọng hơn là sau này làm sao để không nghèo trở lại.
 + 离开山村那天，一位老人塞给他一袋咖啡豆，说：“路通了，心就通了。” = Hôm rời bản, một cụ già dúi cho chú một túi hạt cà phê, nói: "Đường thông rồi thì lòng cũng thông."
-T 吃“大锅饭”的时候，干得多的人分得多。 = S | 干多干少一个样.
-T “剪刀差”是说工业品便宜，农产品贵。 = S | 农产品的价格被人为压低，工业品的价格却偏高.
-T 叔叔认为扶贫要让村民自己行动起来。 = Đ | 要激发村民自己的能动性.
-R 小岗村的农民约定了什么？ = *把土地分给每家承包 / 一起搬到城里 / 不再种粮食 | 把地承包到每一户.
-R 改革以后，农村出现了什么新问题？ = *地区之间的差距变大 / 粮食不够吃 / 没有人愿意打工 | 东部和西部、城市和乡村的差距一度加剧.
-R 叔叔到山村后先做了什么？ = *修路 / 种咖啡 / 发奖金 | 他做的第一件事是修路.
+T 吃“大锅饭”的时候，干得多的人分得多。 = S | 干多干少一个样。
+T “剪刀差”是说工业品便宜，农产品贵。 = S | 农产品的价格被人为压低，工业品的价格却偏高。
+T 叔叔认为扶贫要让村民自己行动起来。 = Đ | 要激发村民自己的能动性。
+R 小岗村的农民约定了什么？ = *把土地分给每家承包 / 一起搬到城里 / 不再种粮食 | 把地承包到每一户。
+R 改革以后，农村出现了什么新问题？ = *地区之间的差距变大 / 粮食不够吃 / 没有人愿意打工 | 东部和西部、城市和乡村的差距一度加剧。
+R 叔叔到山村后先做了什么？ = *修路 / 种咖啡 / 发奖金 | 他做的第一件事是修路。
 C 这场比赛吸引了[空前/寥寥/人为]多的观众。 = Trận đấu này thu hút lượng khán giả đông chưa từng có. | 空前: chưa từng có trước đây.
 C 事故不是天气造成的，而是[人为/空前/萧条]的。 = Tai nạn không phải do thời tiết mà do con người gây ra. | 人为: do con người.
 C 老师的表扬[激励/压低/抛弃]他更加努力。 = Lời khen của thầy khích lệ cậu ấy cố gắng hơn. | 激励: khích lệ.
@@ -1111,7 +1111,7 @@ C 今年的房价[大幅/事关/寥寥]下降。 = Giá nhà năm nay giảm m�
 C 食品安全[事关/释放/凸显]每个人的健康。 = An toàn thực phẩm liên quan hệ trọng đến sức khỏe mỗi người. | 事关: hệ trọng tới.
 C 他靠自己的[辛勤/萧条/压抑]劳动买了房子。 = Anh ấy mua được nhà nhờ lao động cần cù của mình. | 辛勤劳动: lao động cần cù.
 O 归根到底 / 这 / 是 / 教育的 / 问题 = Suy cho cùng, đây là vấn đề giáo dục. | 归根到底 đứng đầu câu.
-O 科学家 / 打破了 / 传统观念的 / 束缚 = Các nhà khoa học đã phá vỡ sự trói buộc của quan niệm truyền thống. | 打破…束缚.
+O 科学家 / 打破了 / 传统观念的 / 束缚 = Các nhà khoa học đã phá vỡ sự trói buộc của quan niệm truyền thống. | 打破…束缚。
 G 载入……史册 | Được ghi vào sử sách; nói về sự kiện, thành tựu trọng đại. | 这一天将载入人类航天的史册。 = Ngày này sẽ được ghi vào sử sách hàng không vũ trụ của nhân loại. | 他的名字载入了体育史册。 = Tên anh ấy được ghi vào lịch sử thể thao.
 G 归根到底 | Truy đến gốc rễ cuối cùng; như 归根结底, 说到底. | 企业的竞争归根到底是人才的竞争。 = Cạnh tranh doanh nghiệp suy cho cùng là cạnh tranh nhân tài. | 归根到底，健康最重要。 = Suy cho cùng, sức khỏe là quan trọng nhất.
 G 意想不到的是 | Điều không ngờ tới là; đứng đầu vế nêu sự việc bất ngờ. | 意想不到的是，他竟然得了第一名。 = Không ngờ anh ấy lại đứng nhất. | 意想不到的是，门自己开了。 = Điều không ngờ là cửa tự mở.
@@ -1150,12 +1150,12 @@ w 酷似 资讯 扑面而来 直呼 脑洞 佩服 调侃 跨界 转眼 火爆 �
 - 说到底，要把保护产权落到实处，又不否决普通人的创意，才能有好的营商环境。 = Suy cho cùng, phải đưa việc bảo hộ quyền sở hữu vào thực chất mà không phủ quyết sự sáng tạo của người bình thường thì mới có môi trường kinh doanh tốt.
 + 至于那家小店，老板后来换了招牌，名字叫“老张油条”。 = Còn tiệm nhỏ ấy, ông chủ sau đó đổi biển, tên là "Quẩy Lão Trương".
 + 他说：“名字蹭来的客人，吃一次；味道留住的客人，吃一辈子。” = Ông nói: "Khách nhờ cái tên ăn theo mà có thì ăn một lần; khách nhờ hương vị mà giữ được thì ăn cả đời."
-T 小油条的招牌和大头条的很像。 = Đ | 颜色、字体、排列，都酷似“大头条”.
-T 打官司以后，两家的生意都变差了。 = S | 两家公司对簿公堂，生意却都更好了.
-T 作者认为所有模仿都应该严惩。 = S | 如果把所有的幽默都定性为侵权，大家也就不敢再开玩笑了.
-R 被告的律师为什么说读者不会走错门？ = *两家卖的东西完全不同 / 两家店离得很远 / 读者都不吃油条 | 一个卖新闻，一个卖油条.
+T 小油条的招牌和大头条的很像。 = Đ | 颜色、字体、排列，都酷似“大头条”。
+T 打官司以后，两家的生意都变差了。 = S | 两家公司对簿公堂，生意却都更好了。
+T 作者认为所有模仿都应该严惩。 = S | 如果把所有的幽默都定性为侵权，大家也就不敢再开玩笑了。
+R 被告的律师为什么说读者不会走错门？ = *两家卖的东西完全不同 / 两家店离得很远 / 读者都不吃油条 | 一个卖新闻，一个卖油条。
 R “碰瓷别人的名声”是什么意思？ = *利用别人的名声得到好处 / 不小心打破了东西 / 帮助别人出名 | 碰瓷: cố tình va chạm để kiếm lợi, ở đây là ăn theo danh tiếng.
-R 老张最后明白了什么？ = *靠味道才能留住客人 / 名字越长越好 / 应该再打一次官司 | 味道留住的客人，吃一辈子.
+R 老张最后明白了什么？ = *靠味道才能留住客人 / 名字越长越好 / 应该再打一次官司 | 味道留住的客人，吃一辈子。
 C [要不是/任/万万]你提醒，我就忘了。 = Nếu không có bạn nhắc thì tôi quên mất rồi. | 要不是…就…: nếu không phải nhờ.
 C 这件事[万万/转眼/近乎]不能告诉他。 = Việc này tuyệt đối không được nói với anh ấy. | 万万 + phủ định: tuyệt đối không.
 C 时间过得真快，[转眼/万万/理应]又是一年。 = Thời gian trôi nhanh thật, chớp mắt lại một năm. | 转眼: trong chớp mắt.
@@ -1165,7 +1165,7 @@ C 不要把这两个概念[混淆/佩服/调侃]了。 = Đừng lẫn lộn hai
 C 董事会[否决/操心/经受]了他的计划。 = Hội đồng quản trị bác bỏ kế hoạch của anh ấy. | 否决: phủ quyết.
 C 警察及时[制止/蹭/告]了这场打架。 = Cảnh sát kịp thời ngăn chặn vụ đánh nhau. | 制止: ngăn lại.
 O 就 / 质量 / 而言 / 这个牌子 / 更好 = Xét về chất lượng, nhãn hiệu này tốt hơn. | 就…而言: xét về mặt.
-O 要 / 将 / 每一项措施 / 落到 / 实处 = Phải đưa từng biện pháp vào thực tế. | 将…落到实处.
+O 要 / 将 / 每一项措施 / 落到 / 实处 = Phải đưa từng biện pháp vào thực tế. | 将…落到实处。
 G 酷似 | Động từ: giống hệt, rất giống; sau là danh từ. | 他长得酷似他爷爷。 = Anh ấy trông giống hệt ông nội. | 这块石头酷似一只乌龟。 = Tảng đá này giống hệt một con rùa.
 G 直呼 | Thốt lên, kêu lên trực tiếp; sau là lời nói hoặc cảm thán. | 游客们直呼太美了。 = Du khách thốt lên đẹp quá. | 大家看了价格，直呼买不起。 = Mọi người nhìn giá xong kêu lên mua không nổi.
 G 任……也/都…… | Mặc cho, bất kể ai/thế nào cũng…; sau 任 có 谁, 怎么, 你. | 任谁劝，他也不听。 = Ai khuyên anh ấy cũng không nghe. | 任你怎么说，我都不相信。 = Mặc bạn nói thế nào tôi cũng không tin.
@@ -1208,12 +1208,12 @@ w 无线 业内 巨擘 芯片 戏称 贴切 江山 究 要命 下游 霸王条�
 + 反过来说，只靠打压也赢不了：要想稳固自己的位置，得玩转核心技术，提供别人离不开的一站式服务。 = Nói ngược lại, chỉ dựa vào chèn ép cũng không thắng được: muốn giữ vững vị trí của mình thì phải làm chủ công nghệ lõi, cung cấp dịch vụ trọn gói mà người khác không rời được.
 - 如今，手机市场的增长下滑，加之许多厂商开始自己设计芯片，专利也覆盖了越来越多的国家，行业的格局正在改变。 = Ngày nay, tăng trưởng thị trường điện thoại đi xuống, thêm vào đó nhiều hãng bắt đầu tự thiết kế chip, bằng sáng chế cũng bao phủ ngày càng nhiều nước, cục diện của ngành đang thay đổi.
 + 高通的老路数还能走多远，大家都在看。 = Chiêu cách cũ của Qualcomm còn đi được bao xa, mọi người đều đang dõi theo.
-T 高通的收入只来自销售芯片。 = S | 一条是卖芯片，另一条是收专利费.
-T 高通接受了中国监管部门的处罚。 = Đ | 高通乖乖认罚，公开表示对罚单没有异议.
-T 高通和苹果的官司最后由法院判决高通败诉。 = S | 双方突然宣布和解.
-R 手机厂商为什么不满意高通的收费方式？ = *按整部手机的价格收费 / 只收现金 / 每天都要付钱 | 专利费按整部手机的价格来算.
-R 高通为什么接受了罚款？ = *想保住中国市场 / 没有律师 / 罚款很少 | 与其打一场没有把握的官司，不如保住这个市场.
-R 作者认为专利制度的目的应该是什么？ = *保护发明，鼓励创新 / 让公司永远收钱 / 减少手机的数量 | 专利制度的初衷，是保护发明、鼓励创新.
+T 高通的收入只来自销售芯片。 = S | 一条是卖芯片，另一条是收专利费。
+T 高通接受了中国监管部门的处罚。 = Đ | 高通乖乖认罚，公开表示对罚单没有异议。
+T 高通和苹果的官司最后由法院判决高通败诉。 = S | 双方突然宣布和解。
+R 手机厂商为什么不满意高通的收费方式？ = *按整部手机的价格收费 / 只收现金 / 每天都要付钱 | 专利费按整部手机的价格来算。
+R 高通为什么接受了罚款？ = *想保住中国市场 / 没有律师 / 罚款很少 | 与其打一场没有把握的官司，不如保住这个市场。
+R 作者认为专利制度的目的应该是什么？ = *保护发明，鼓励创新 / 让公司永远收钱 / 减少手机的数量 | 专利制度的初衷，是保护发明、鼓励创新。
 C 他迟到了，[顶多/加之/乖乖]扣一点儿钱。 = Anh ấy đến muộn, cùng lắm bị trừ một ít tiền. | 顶多: nhiều nhất, cùng lắm.
 C 天气炎热，[加之/顶多/究]缺水，很多树死了。 = Trời nóng, thêm vào đó thiếu nước, nhiều cây đã chết. | 加之: hơn nữa, văn viết.
 C 这个比喻用得非常[贴切/稳固/高额]。 = Phép ví này dùng rất xác đáng. | 贴切: sát, đúng.
@@ -1222,8 +1222,8 @@ C 两个人的关系很[微妙/贴切/高额]，谁也说不清。 = Quan hệ h
 C 生病[削弱/覆盖/垄断]了他的体力。 = Bệnh tật làm suy giảm thể lực của anh ấy. | 削弱: làm yếu đi.
 C 雪[覆盖/捆绑/打压]了整座城市。 = Tuyết phủ kín cả thành phố. | 覆盖: bao phủ.
 C 公司的利润连续三年[下滑/立案/附加]。 = Lợi nhuận công ty sụt giảm ba năm liền. | 下滑: đi xuống.
-O 与其 / 坐着等 / 不如 / 自己去 / 找他 = Thay vì ngồi đợi, chi bằng tự đi tìm anh ấy. | 与其…不如….
-O 朋友们 / 戏称 / 他 / 为 / “活地图” = Bạn bè gọi đùa anh ấy là "bản đồ sống". | 戏称…为….
+O 与其 / 坐着等 / 不如 / 自己去 / 找他 = Thay vì ngồi đợi, chi bằng tự đi tìm anh ấy. | 与其…不如…。
+O 朋友们 / 戏称 / 他 / 为 / “活地图” = Bạn bè gọi đùa anh ấy là "bản đồ sống". | 戏称…为…。
 G 与其……，不如…… | So sánh hai lựa chọn, chọn vế sau; trước 不如 có thể thêm 还, 倒. | 与其抱怨，不如行动。 = Thay vì than phiền, chi bằng hành động. | 与其买便宜的，不如买质量好的。 = Mua đồ rẻ chi bằng mua đồ tốt.
 G 究其原因 | Truy tìm nguyên nhân thì thấy…; mở đầu câu giải thích, văn viết. | 他失败了，究其原因，是准备不足。 = Anh ấy thất bại, nguyên nhân là chuẩn bị chưa đủ. | 究其原因，还是缺少沟通。 = Xét nguyên nhân thì vẫn là thiếu trao đổi.
 G 戏称……为…… | Gọi đùa ai/cái gì là…. | 学生们戏称图书馆为“第二宿舍”。 = Sinh viên gọi đùa thư viện là "ký túc xá thứ hai". | 她戏称自己为“月光族”。 = Cô ấy gọi đùa mình là "hội cháy túi cuối tháng".
@@ -1263,12 +1263,12 @@ w 航船 终极 末期 昏迷 插管 监护仪 透析 孝道 动弹 勉强 巴�
 + 她笑了：“怕什么？病可以治就治，治不了，我就学着与它共存。人活着，自己就是舵手；戏唱完了，总要谢幕。临终的时候，你们都在身边，这不是奢望吧？” = Bà cười: "Sợ gì? Bệnh chữa được thì chữa, không chữa được thì bà học cách chung sống với nó. Người còn sống thì tự mình là người cầm lái; vở kịch hát xong rồi cũng phải chào khán giả. Lúc lâm chung, các con đều ở bên, đó đâu phải mong ước xa vời?"
 - 生命是短暂的，善终也是一种权利。 = Sinh mệnh là ngắn ngủi, ra đi thanh thản cũng là một quyền.
 + 帮助亲人完成最后的遗愿，也许才是更深的孝。 = Giúp người thân hoàn thành di nguyện cuối cùng, có lẽ mới là chữ hiếu sâu hơn.
-T 爷爷最后是在家里去世的。 = S | 最后十七天，是在重症监护室里度过的.
-T 周大夫认为在任何情况下都应该尽量延长生命。 = S | 这时候，减轻痛苦比延长时间更重要.
-T 奶奶在清醒的时候写好了生前预嘱。 = Đ | 去年，奶奶也写了一份.
-R 爷爷指着门是什么意思？ = *他想回家 / 他觉得冷 / 他想见医生 | 后来我们才明白，他巴不得回家.
-R 生前预嘱有什么作用？ = *让病人自己决定最后怎么治疗 / 决定财产给谁 / 让病很快好起来 | 有没有办法让每个人自己决定？“生前预嘱”就是一种尝试.
-R 作者怎么理解“更深的孝”？ = *尊重并完成亲人的愿望 / 用最贵的药 / 天天去医院 | 帮助亲人完成最后的遗愿.
+T 爷爷最后是在家里去世的。 = S | 最后十七天，是在重症监护室里度过的。
+T 周大夫认为在任何情况下都应该尽量延长生命。 = S | 这时候，减轻痛苦比延长时间更重要。
+T 奶奶在清醒的时候写好了生前预嘱。 = Đ | 去年，奶奶也写了一份。
+R 爷爷指着门是什么意思？ = *他想回家 / 他觉得冷 / 他想见医生 | 后来我们才明白，他巴不得回家。
+R 生前预嘱有什么作用？ = *让病人自己决定最后怎么治疗 / 决定财产给谁 / 让病很快好起来 | 有没有办法让每个人自己决定？“生前预嘱”就是一种尝试。
+R 作者怎么理解“更深的孝”？ = *尊重并完成亲人的愿望 / 用最贵的药 / 天天去医院 | 帮助亲人完成最后的遗愿。
 C 他[勉强/整整/巴不得]笑了笑，看得出来很难过。 = Anh ấy gượng cười, nhìn ra được là rất buồn. | 勉强: gượng gạo, cố làm.
 C 孩子们[巴不得/勉强/徒劳]天天放假。 = Bọn trẻ chỉ mong ngày nào cũng được nghỉ. | 巴不得: chỉ mong, khao khát.
 C 临走时，妈妈再三[嘱咐/挽救/免除]我注意安全。 = Lúc đi, mẹ dặn đi dặn lại tôi chú ý an toàn. | 嘱咐: dặn dò.
@@ -1278,7 +1278,7 @@ C 所有的努力都是[徒劳/体面/知情]的，他还是输了。 = Mọi n�
 C 一句话[引发/履行/共存]了一场争吵。 = Một câu nói gây ra một trận cãi vã. | 引发: gây ra.
 C 老人希望过[体面/徒劳/勉强]的晚年生活。 = Người già mong có cuộc sống tuổi già đàng hoàng. | 体面: đàng hoàng, có thể diện.
 O 他 / 整整 / 等了 / 三个小时 = Anh ấy đợi suốt ba tiếng đồng hồ. | 整整 + số lượng: tròn, đủ.
-O 人类 / 要 / 学会 / 与自然 / 共存 = Con người phải học cách chung sống với thiên nhiên. | 与…共存.
+O 人类 / 要 / 学会 / 与自然 / 共存 = Con người phải học cách chung sống với thiên nhiên. | 与…共存。
 G 谓之 | Văn viết cổ: gọi đó là. | 不懂装懂，谓之不诚实。 = Không hiểu mà làm ra vẻ hiểu, gọi là không trung thực. | 朋友有难就帮，谓之义气。 = Bạn gặp nạn thì giúp, gọi là nghĩa khí.
 G 视……为…… | Coi… là…; như 把…看作…, văn viết. | 他视名誉为生命。 = Ông ấy coi danh dự như mạng sống. | 她视这份工作为一种责任。 = Cô ấy coi công việc này là một trách nhiệm.
 G 整整 | Phó từ: tròn, trọn vẹn một số lượng; nhấn mạnh nhiều. | 雪下了整整一夜。 = Tuyết rơi suốt cả đêm. | 他整整瘦了十公斤。 = Anh ấy gầy đi tròn mười cân.

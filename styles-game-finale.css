@@ -85,5 +85,5 @@ dialog.hz-film:is(.hf-loss,.hf-draw) .hf-result #hf-title{color:#fff9eb}
  .hz-film .hf-player b{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
- dialog.hz-film,dialog.hz-film *{animation:none;transition:none}
+ dialog.hz-film,dialog.hz-film *{animation:none!important;transition:none!important}
 }

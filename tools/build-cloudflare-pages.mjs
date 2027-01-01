@@ -123,6 +123,7 @@ for(const file of ["index.html","billing-config.js","app-hsk-billing-v22-7.js","
 }
 // Join the transport chunks once. Browsers receive one seekable, silent H.264 film per game.
 for(const [game,count,digest] of [
+  ["black",3,"87e0ade45c8d113b9bad049b98ac7c51b06577b26fb98ea5b03a099df7c6b596"],
   ["ca",9,"0f3b761d02708eeb5dd3afa19924666c82375cae0785f9c2b3ba603ebf518a36"],
   ["suoi",6,"e96e1e361161394f5777ecde5ee876737cabe0cb15fabb282ff978e49c9faf67"],
   ["lat",8,"0ebc65e842c7518931664248bf7082f36376a34949eb484ae78aa8f5a8a06d46"],

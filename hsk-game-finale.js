@@ -7,7 +7,7 @@ if(!HP)return;
 const films={
  ca:{file:"finish-ca.mp4",art:"hz-vu-mon.webp",title:"Cá Chép Vượt Vũ Môn",win:"Cá chép hóa rồng",lose:"Lỡ nhịp vượt thác",cut:3.28,burst:3.85,
   a:[[0,41,55],[1,42,52],[2,46,49],[3,49,38],[4,51,46],[5,57,36],[6,62,34],[7,65,31],[9,66,27]],
-  b:[[0,65,76],[1,66,72],[2,70,72],[3,67,76],[4,67,83]]},
+  b:[[0,63,72],[.67,62,70],[1,63,68],[1.33,66,69],[1.67,69,76],[2,74,77],[2.24,75,80]]},
  duel:{file:"finish-duel.mp4",art:"hz-san-dau.webp",title:"Song Hạc Tranh Tài",win:"Bay qua vầng nhật",lose:"Khuất sau đỉnh núi",cut:3.52,burst:4.7,
   a:[[0,39,51],[1,44,45],[2,52,38],[3,59,31],[4,63,26],[5,55,40],[6,49,45],[7,50,47],[8,52,43],[9,56,41]],
   b:[[0,23,65],[1,28,64],[2,29,57],[3,38,59],[3.6,34,67]]},
@@ -93,14 +93,14 @@ function media(file){
 }
 function prepare(key){
  if(buffer?.key===key)return;
- discard(buffer?.el);buffer=null;
+ discard(buffer?.el);discard(buffer?.black);buffer=null;
  if(Object.hasOwn(films,key)&&!reduced.matches&&!navigator.connection?.saveData&&!document.hidden){
-  buffer={key,el:media(films[key].file)};
+  buffer={key,el:media(films[key].file),black:key==="ca"?media("finish-black.mp4"):null};
  }
 }
 function show(data,manual){
  const {key,players,state,solo}=data,f=films[key],win=state==="win",loss=state==="loss";
- const draw=state==="draw",short=loss||draw||state==="score",end=draw||state==="score"?1.75:f.cut;
+ const draw=state==="draw",short=loss||draw||state==="score",end=draw||state==="score"?1.75:key==="ca"?2.81:f.cut;
  const still=reduced.matches;
  const dialog=document.createElement("dialog");
  dialog.className="hz-film hf-"+state;
@@ -225,7 +225,10 @@ function show(data,manual){
  document.body.append(dialog);dialog.showModal();document.documentElement.classList.add("hf-playing");
  current={data,close};measure();obs.observe(stage);
  if(still||(!manual&&navigator.connection?.saveData)){fallback();return}
- video=buffer?.key===key?buffer.el:media(f.file);
+ // The arena renders the local koi in white/red and its rival in charcoal/gold.
+ const blackWins=key==="ca"&&loss;
+ video=buffer?.key===key?(blackWins?buffer.black:buffer.el):media(blackWins?"finish-black.mp4":f.file);
+ if(buffer?.black!==video)discard(buffer?.black);
  if(buffer?.el!==video)discard(buffer?.el);
  buffer=null;
  shot.insertBefore(video,canvas);

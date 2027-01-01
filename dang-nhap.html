@@ -221,7 +221,7 @@ const JOBS = {
 function why(e) {
  const c = (e.code || "") + " " + e.message;
  return /invalid_credentials|Invalid login/i.test(c) ? "Email hoặc mật khẩu chưa đúng." : /user_already|already registered/i.test(c) ? "Email này đã có tài khoản. Hãy đăng nhập." : /not_confirmed|not confirmed/i.test(c) ? "Email chưa được xác nhận. Mở thư xác nhận trong hộp thư của bạn rồi đăng nhập lại."
-  : /same_password/i.test(c) ? "Mật khẩu mới phải khác mật khẩu cũ." : /weak_password|at least|pwned/i.test(c) ? "Mật khẩu quá yếu. Hãy dùng ít nhất 8 ký tự, có cả chữ và số." : /not_authorized|not authorized|sending|smtp/i.test(c) ? "Trang chưa gửi được thư tới email này. Bạn vẫn học được khi chưa đăng nhập, dữ liệu lưu trên máy này." : /rate_limit|rate limit|security purposes|429/i.test(c) ? "Bạn thử hơi nhanh. Chờ vài phút rồi thử lại."
+  : /same_password/i.test(c) ? "Mật khẩu mới phải khác mật khẩu cũ." : /weak_password|at least|pwned/i.test(c) ? "Mật khẩu quá yếu. Hãy dùng ít nhất 8 ký tự, có cả chữ và số." : /not_authorized|not authorized|sending|smtp/i.test(c) ? "Không thể gửi email đến địa chỉ này. Bạn vẫn có thể học khi chưa đăng nhập. Tiến độ sẽ chỉ được lưu trong trình duyệt hiện tại." : /rate_limit|rate limit|security purposes|429/i.test(c) ? "Có quá nhiều yêu cầu. Vui lòng thử lại sau vài phút."
   : /signup_disabled|signups not allowed/i.test(c) ? "Trang chưa mở đăng ký bằng email." : /address_invalid|validate email/i.test(c) ? "Email chưa đúng. Kiểm tra lại địa chỉ." : /session|jwt|bad_jwt|401|403/i.test(c) ? "Liên kết đã hết hạn. Hãy yêu cầu liên kết mới." : "Chưa kết nối được máy chủ tài khoản. Kiểm tra mạng rồi thử lại.";
 }
 

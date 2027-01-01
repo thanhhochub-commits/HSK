@@ -127,7 +127,7 @@ function board(t) {
 function field(t,q,i) {
   if(q.options) return '<div class="hp-opts">'+t.order[i].map((o,j)=>
     '<button type="button" class="hp-opt" data-hp="plPick" data-i="'+j+'" aria-pressed="'+(t.answers[i]===o)+'"><kbd>'+(j+1)+'</kbd><span>'+esc(o)+'</span></button>').join("")+'</div>';
-  if(q.skill==="Nói")return tools(button("Ghi âm","plRecord",i),'<span id="plMic" role="status">Bản ghi lưu trên thiết bị này.</span>')+'<audio id="plVoice" controls hidden></audio>';
+  if(q.skill==="Nói")return tools(button("Ghi âm","plRecord",i),'<span id="plMic" role="status"></span>')+'<audio id="plVoice" controls hidden></audio>';
   return '<textarea id="plText" class="field" rows="3" maxlength="700" aria-label="Câu trả lời bằng tiếng Trung" placeholder="Nhập câu trả lời bằng tiếng Trung">'+esc(t.answers[i])+'</textarea>';
 }
 function exercise(t) {
@@ -239,7 +239,7 @@ function key(t,i){return "placement:"+(window.HSKPayment?.user?.id || "guest")+"
 async function replay(t,i,player) {
   const blob=await window.HSKAIRecordingStore.read(key(t,i)).catch(()=>null);
   if(!player?.isConnected)return;
-  if(!blob){player.after(" Không tìm thấy bản ghi trên thiết bị này.");return;}
+  if(!blob){player.after(" Không tìm thấy bản ghi.");return;}
   if(playback)URL.revokeObjectURL(playback);
   playback=URL.createObjectURL(blob);
   player.src=playback;
@@ -267,12 +267,12 @@ acts.plRecord=async el=>{
           t.answers[i]="Đã ghi âm";save();
           if(el.isConnected)HP.paint();
         }
-      }catch{mic.textContent="Không lưu được. Hãy thử ghi lại.";}
+      }catch{mic.textContent="Không thể lưu bản ghi. Vui lòng thu âm lại.";}
       finally{el.disabled=false;}
     };
     rec.start();el.textContent="Dừng ghi";mic.textContent="Đang ghi âm…";
     setTimeout(()=>{if(rec.state==="recording")rec.stop();},90000);
-  }catch{stream?.getTracks().forEach(track=>track.stop());mic.textContent="Hãy cấp quyền micrô hoặc thử trình duyệt hỗ trợ ghi âm.";}
+  }catch{stream?.getTracks().forEach(track=>track.stop());mic.textContent="Vui lòng cho phép trình duyệt truy cập micrô.";}
   finally{el.disabled=false;}
 };
 function tick(){

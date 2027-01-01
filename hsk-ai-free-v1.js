@@ -4,7 +4,7 @@
 const endpoint="/api/hsk-ai-free",version="free-feedback-v5";
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
 function add(root,tag,cls,text){const e=el(tag,cls,text);root.append(e);return e;}
-const errors={disabled:"Phần chấm bằng AI đang tạm tắt.",provider_quota:"Hôm nay đã hết lượt chấm AI miễn phí. Hãy thử lại sau 07:00 ngày mai.",ai_unavailable:"AI đang bận hoặc đã hết lượt. Điểm bài thi của bạn không bị ảnh hưởng.",no_chinese_detected:"Không nhận dạng được tiếng Trung rõ ràng.",invalid_input:"Bài làm quá dài hoặc không đọc được.",origin:"Không thể xác minh yêu cầu."};
+const errors={disabled:"Tính năng chấm điểm bằng AI hiện không khả dụng.",provider_quota:"Hôm nay đã hết lượt chấm AI miễn phí. Hãy thử lại sau 07:00 ngày mai.",ai_unavailable:"AI đang bận hoặc đã hết lượt. Điểm bài thi của bạn không bị ảnh hưởng.",no_chinese_detected:"Không nhận dạng được tiếng Trung rõ ràng.",invalid_input:"Bài làm quá dài hoặc không đọc được.",origin:"Không thể xác minh yêu cầu."};
 async function call(type,body,meta=""){
  const r=await fetch(endpoint+meta,{method:"POST",headers:{"Content-Type":type},body,cache:"no-store",signal:AbortSignal.timeout(120000)});let j;try{j=await r.json();}catch{throw Error("Chưa kết nối được với AI.");}if(!r.ok){const e=Error(errors[j.error]||"AI đang bận. Hãy thử lại sau ít phút.");e.code=j.error;throw e;}if(j.version!==version||j.score!==null)throw Error("Kết quả không hợp lệ.");return j;
 }
@@ -35,11 +35,11 @@ function showGrade(root,x){
    add(row,"p","small-note","Phát âm "+p.accuracy+"/100 · lưu loát "+p.fluency+"/100"+(p.status==="partial"?" · chỉ một phần bản ghi":"")+(p.basis==="recognized_text"?" · so với chữ nhận dạng được":""));
    const errors=(p.words||[]).filter(w=>w.error&&w.error!=="None"||scoreOK(w.accuracy)&&w.accuracy<70);
    if(errors.length){const d=add(row,"details","");add(d,"summary","","Các từ cần luyện phát âm");for(const w of errors){add(d,"p","",w.word+" · "+(w.accuracy===null?"Chưa đo":w.accuracy+"/100")+" · "+({Omission:"Thiếu",Insertion:"Thừa",Mispronunciation:"Phát âm chưa chuẩn",None:"Cần luyện thêm"}[w.error]||"Cần luyện thêm"));}}
-  }else add(row,"p","small-note",p?.status==="quota"?"Hôm nay đã hết lượt đo phát âm.":p?.status==="disabled"?"Phần đo phát âm đang tắt.":"Chưa đo được phát âm.");
+  }else add(row,"p","small-note",p?.status==="quota"?"Hôm nay đã hết lượt đo phát âm.":p?.status==="disabled"?"Tính năng đánh giá phát âm hiện không khả dụng.":"Chưa đo được phát âm.");
   add(row,"p","small-note","Chưa chấm riêng thanh điệu.");
  }
  if(x.comment)add(row,"p","",x.comment);
- if(x.errors?.length){add(row,"strong","","Lỗi sai cần sửa");const list=add(row,"ol","hsk-ai-errors");for(const e of x.errors){const li=add(list,"li","");add(li,"div","",e.wrong&&e.fix?"✗ "+e.wrong+"  →  ✓ "+e.fix:e.fix?"Thiếu: "+e.fix:"Thừa: "+e.wrong);if(e.why)add(li,"div","small-note",e.why);}}
+ if(x.errors?.length){add(row,"strong","","Lỗi cần sửa");const list=add(row,"ol","hsk-ai-errors");for(const e of x.errors){const li=add(list,"li","");add(li,"div","",e.wrong&&e.fix?"✗ "+e.wrong+"  →  ✓ "+e.fix:e.fix?"Thiếu: "+e.fix:"Thừa: "+e.wrong);if(e.why)add(li,"div","small-note",e.why);}}
  if(x.suggestion){add(row,"strong","","Bài sửa gợi ý");add(row,"p","hsk-ai-suggestion",x.suggestion);}
  if(x.tip){add(row,"strong","","Cách cải thiện");add(row,"p","",x.tip);}
  return row;
@@ -56,7 +56,7 @@ async function mountText(root,data,onGrades){
  const done=()=>results.length===data.items.length;
  async function grade(){
   const todo=data.items.filter(i=>!results.some(x=>x.number===i.number));let error=null;
-  const show=()=>{msg.textContent="Đang chấm… "+results.length+"/"+data.items.length+" câu xong.";};show();
+  const show=()=>{msg.textContent="Đang chấm "+results.length+"/"+data.items.length+" câu.";};show();
   await Promise.all(todo.map(item=>pool(async()=>{
    if(!root.isConnected||fatal(error))return;
    try{const v=await call("application/json",JSON.stringify({...data,items:[item]}));const x=v.items?.[0];if(!x||x.number!==item.number||!(x.score===null||scoreOK(x.score)))throw Error("Kết quả không hợp lệ.");results.push(x);results.sort((a,b)=>a.number-b.number);save(key,{version,items:results});if(root.isConnected){show();showText(out,{items:results});if(onGrades)onGrades(results);}}
@@ -92,7 +92,7 @@ async function mountSpeech(root,blob){
   b.hidden=true;msg.textContent="Đang xử lý bản ghi…";
   try{
    buffer=buffer||await decode(blob);const count=Math.ceil((buffer.duration-.5)/60);let error=null;
-   const tell=()=>{msg.textContent="Đang chấm… "+minutes.size+"/"+count+" phút xong.";};tell();
+   const tell=()=>{msg.textContent="Đang chấm "+minutes.size+"/"+count+" phút xong.";};tell();
    await Promise.all(Array.from({length:count},(_,m)=>pool(async()=>{
     if(minutes.has(m)||!root.isConnected||fatal(error))return;
     try{const v=await call("audio/wav",await wavSegment(buffer,m*60,60),"?feedback=1");minutes.set(m,v.grade?{...v.grade,transcript:v.transcript}:null);}
@@ -138,7 +138,7 @@ function mountRecorder(root,{code,first,last,id,onSubmit,onRecordingChange,onSel
  add(titleWrap,"h3","","Luyện nói từng câu");
  const note=add(headRow,"span","hz-speak-badge","Chọn câu để thu âm.");
  note.setAttribute("role","status");
- add(box,"p","hz-speak-desc",onSelect?"Bấm số câu để nghe đúng câu đó. Nghe xong thì thu âm câu trả lời; muốn làm lại câu nào thì thu lại hoặc xóa riêng câu đó.":"Chọn số câu, nghe câu hỏi trong đề, tạm dừng bài nghe rồi thu âm câu trả lời của bạn.");
+ add(box,"p","hz-speak-desc",onSelect?"Chọn câu hỏi, nghe đề rồi thu âm câu trả lời.":"Nghe câu hỏi, tạm dừng bài nghe rồi thu âm câu trả lời.");
  const nav=questionButtons?null:add(box,"div","hsk-ai-question-grid");
  const tools=add(box,"div","exam-actions hz-speak-actions");
  const iconBtn=(parent,cls,svg,label)=>{
@@ -155,10 +155,10 @@ function mountRecorder(root,{code,first,last,id,onSubmit,onRecordingChange,onSel
  const restart=iconBtn(tools,"btn secondary hz-speak-restart",'<path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7M4 4v4.7h4.7"/>',"Làm lại cả bài");
  const playerWrap=add(box,"div","hz-speak-playback");
  const player=add(playerWrap,"audio","hsk-ai-audio");player.controls=true;playerWrap.hidden=true;
- const sent=add(box,"p","hz-speak-note","Khi chuyển câu hoặc nộp bài, bản ghi được gửi tới AI để chấm. Điểm chi tiết hiển thị sau khi nộp.");
+ const sent=add(box,"p","hz-speak-note","Khi bạn chuyển câu hoặc nộp bài, hệ thống gửi bản ghi cho AI chấm điểm.");
  const submitHost=submitSlot||tools;
  if(submitSlot)submitSlot.replaceChildren();
- const submit=btn(submitHost,"Nộp bài nói và chấm AI");
+ const submit=btn(submitHost,"Nộp bài nói");
  if(submitSlot)submit.className="btn exam-submit-btn";
  const out=add(box,"div","hsk-ai-output");
  restart.hidden=resultOnly||deferGrade;listen.hidden=!onSelect;let selected=first,ready=false;if(resultOnly)s.submitted=true;
@@ -169,7 +169,7 @@ function mountRecorder(root,{code,first,last,id,onSubmit,onRecordingChange,onSel
     ?"exam-number"+(n===selected?" current":"")+(s.recordings.has(n)?" filled":"")
     :"btn sm "+(n===selected?"":"secondary")+(s.recordings.has(n)?" hsk-ai-recorded":"");b.disabled=!!s.active||s.busy;b.setAttribute("aria-pressed",String(n===selected));b.setAttribute("aria-label","Câu "+n+(s.recordings.has(n)?", đã ghi âm":""));}
   const has=s.recordings.has(selected);setLbl(listen,"Nghe câu "+selected);listen.disabled=!!s.active||s.busy;
-  setLbl(record,(has?"Thu lại câu ":"Thu âm câu ")+selected);record.disabled=!s.loaded||resultOnly||!!s.active||s.busy||!canRecord();stop.disabled=stop.hidden=!s.active;record.hidden=!!s.active;setLbl(erase,"Xóa câu "+selected);erase.hidden=resultOnly||!has;erase.disabled=!!s.active||s.busy;restart.disabled=!s.loaded||!!s.active||s.busy||s.grading>0||!s.recordings.size;restart.hidden=resultOnly||deferGrade||!s.recordings.size;submit.disabled=!s.loaded||deferGrade&&!resultOnly||!ready||!!s.active||s.busy||s.grading>0||!s.recordings.size;submit.hidden=deferGrade&&!resultOnly;submit.textContent=!s.submitted?"Nộp bài nói và chấm AI":s.results.size<s.recordings.size?"Chấm tiếp":"Chấm lại tất cả";
+  setLbl(record,(has?"Thu lại câu ":"Thu âm câu ")+selected);record.disabled=!s.loaded||resultOnly||!!s.active||s.busy||!canRecord();stop.disabled=stop.hidden=!s.active;record.hidden=!!s.active;setLbl(erase,"Xóa bản ghi câu "+selected);erase.hidden=resultOnly||!has;erase.disabled=!!s.active||s.busy;restart.disabled=!s.loaded||!!s.active||s.busy||s.grading>0||!s.recordings.size;restart.hidden=resultOnly||deferGrade||!s.recordings.size;submit.disabled=!s.loaded||deferGrade&&!resultOnly||!ready||!!s.active||s.busy||s.grading>0||!s.recordings.size;submit.hidden=deferGrade&&!resultOnly;submit.textContent=!s.submitted?"Nộp bài nói":s.results.size<s.recordings.size?"Chấm tiếp":"Chấm lại tất cả";
   note.classList.toggle("is-recording",!!s.active);
   const url=s.urls.get(selected);if(url){if(player.getAttribute("src")!==url)player.src=url;playerWrap.hidden=false;}else{player.removeAttribute("src");playerWrap.hidden=true;}
  }
@@ -194,10 +194,10 @@ function mountRecorder(root,{code,first,last,id,onSubmit,onRecordingChange,onSel
    stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!root.isConnected){stream.getTracks().forEach(t=>t.stop());return;}
    const n=selected,rec=new MediaRecorder(stream),chunks=[];const entry={rec,stream,n,started:Date.now(),timer:null};s.active=entry;
    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-   rec.onerror=()=>{stream.getTracks().forEach(t=>t.stop());clearTimeout(entry.timer);s.active=null;note.textContent="Thu âm lỗi.";sync();};
-   rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearTimeout(entry.timer);s.active=null;if(!s.deleted&&chunks.length){const blob=new Blob(chunks,{type:rec.mimeType||chunks[0].type});const old=s.urls.get(n);if(old)URL.revokeObjectURL(old);s.recordings.set(n,blob);s.urls.set(n,URL.createObjectURL(blob));s.results.delete(n);if(onRecordingChange)onRecordingChange(n);note.textContent="Đã ghi câu "+n+" · "+s.recordings.size+"/"+(last-first+1)+" câu.";if(s.submitted)void gradeAll();else if(!onSelect&&n<last){selected=n+1;gradeEarly(n);}void persistSession(s).then(ok=>{if(root.isConnected&&!ok)note.textContent="Đã ghi nhưng không lưu được trên thiết bị. Đừng tải lại trang.";});}sync();};
-   rec.start();entry.timer=setTimeout(()=>{if(rec.state==="recording")rec.stop();},180000);note.textContent="Đang thu câu "+n+"…";
-  }catch(e){stream?.getTracks().forEach(t=>t.stop());note.textContent=e.message||"Không mở được micro.";}finally{s.busy=false;sync();}
+   rec.onerror=()=>{stream.getTracks().forEach(t=>t.stop());clearTimeout(entry.timer);s.active=null;note.textContent="Không thể thu âm. Vui lòng thử lại.";sync();};
+   rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearTimeout(entry.timer);s.active=null;if(!s.deleted&&chunks.length){const blob=new Blob(chunks,{type:rec.mimeType||chunks[0].type});const old=s.urls.get(n);if(old)URL.revokeObjectURL(old);s.recordings.set(n,blob);s.urls.set(n,URL.createObjectURL(blob));s.results.delete(n);if(onRecordingChange)onRecordingChange(n);note.textContent="Đã thu âm câu "+n+" · "+s.recordings.size+"/"+(last-first+1)+" câu.";if(s.submitted)void gradeAll();else if(!onSelect&&n<last){selected=n+1;gradeEarly(n);}void persistSession(s).then(ok=>{if(root.isConnected&&!ok)note.textContent="Không thể lưu bản ghi. Vui lòng giữ trang này mở.";});}sync();};
+   rec.start();entry.timer=setTimeout(()=>{if(rec.state==="recording")rec.stop();},180000);note.textContent="Đang thu âm câu "+n+"…";
+  }catch(e){stream?.getTracks().forEach(t=>t.stop());note.textContent=e.message||"Không thể truy cập micrô.";}finally{s.busy=false;sync();}
  };
  stop.onclick=()=>{if(s.active?.rec.state==="recording")s.active.rec.stop();};
  listen.onclick=()=>{if(!s.active&&!s.busy)onSelect(selected,true);};
@@ -222,14 +222,14 @@ function mountRecorder(root,{code,first,last,id,onSubmit,onRecordingChange,onSel
  function gradeEarly(n){if(ready&&!s.submitted)gradeOne(n).catch(()=>{});}
  async function gradeAll(){
   if(!ready||!s.recordings.size)return;s.halt=null;s.submitted=true;s.grading++;sync();if(onSubmit)onSubmit();void persistSession(s);renderResults();
-  const tell=()=>{if(!root.isConnected)return;if(!s.active)note.textContent="Đang chấm… "+s.results.size+"/"+s.recordings.size+" câu xong.";renderResults();};tell();
+  const tell=()=>{if(!root.isConnected)return;if(!s.active)note.textContent="Đang chấm "+s.results.size+"/"+s.recordings.size+" câu.";renderResults();};tell();
   await Promise.all([...s.recordings.keys()].filter(n=>!s.results.has(n)).map(n=>gradeOne(n).then(()=>{failures.delete(n);},e=>{failures.set(n,e.message||"Chưa chấm được câu này.");}).then(tell)));
   s.grading--;if(!root.isConnected)return;
-  if(!s.active&&!s.grading)note.textContent=s.halt?s.halt.message+" Có thể chấm tiếp.":"Đã chấm "+s.results.size+"/"+s.recordings.size+" bản ghi."+(s.results.size<s.recordings.size?" Các câu lỗi có thể chấm tiếp.":"");
+  if(!s.active&&!s.grading)note.textContent=s.halt?s.halt.message+" Có thể chấm tiếp.":"Đã chấm "+s.results.size+"/"+s.recordings.size+" bản ghi."+(s.results.size<s.recordings.size?" Chọn “Chấm tiếp” để chấm các câu còn lại.":"");
   sync();
  }
- submit.onclick=()=>{if(submit.disabled)return;if(s.submitted&&s.results.size===s.recordings.size)s.results.clear();void gradeAll();};restart.onclick=()=>{if(restart.disabled||!confirm("Làm lại cả bài và xóa mọi bản ghi của lượt này?"))return;for(const url of s.urls.values())URL.revokeObjectURL(url);s.urls.clear();s.recordings.clear();s.results.clear();failures.clear();s.submitted=false;s.historySaved=false;selected=first;out.replaceChildren();note.textContent="Sẵn sàng luyện lượt mới.";if(onRecordingChange)onRecordingChange(first,true);void persistSession(s);sync();};
- Promise.all([s.ready,status()]).then(([,v])=>{if(!root.isConnected)return;if(resultOnly)s.submitted=true;ready=v;note.textContent=!s.storageOK?"Không truy cập được kho bản ghi trên thiết bị.":!v?errors.disabled:resultOnly?"Kết quả bản ghi đã nộp.":"Bản ghi được lưu trên thiết bị này.";sync();if(s.submitted)renderResults();if(s.submitted&&s.results.size<s.recordings.size&&!s.grading)void gradeAll();});sync();
+ submit.onclick=()=>{if(submit.disabled)return;if(s.submitted&&s.results.size===s.recordings.size)s.results.clear();void gradeAll();};restart.onclick=()=>{if(restart.disabled||!confirm("Làm lại cả bài và xóa mọi bản ghi của lượt này?"))return;for(const url of s.urls.values())URL.revokeObjectURL(url);s.urls.clear();s.recordings.clear();s.results.clear();failures.clear();s.submitted=false;s.historySaved=false;selected=first;out.replaceChildren();note.textContent="Sẵn sàng cho lượt luyện tập mới.";if(onRecordingChange)onRecordingChange(first,true);void persistSession(s);sync();};
+ Promise.all([s.ready,status()]).then(([,v])=>{if(!root.isConnected)return;if(resultOnly)s.submitted=true;ready=v;note.textContent=!s.storageOK?"Không thể truy cập bản ghi.":!v?errors.disabled:resultOnly?"Đã nộp bài.":"";sync();if(s.submitted)renderResults();if(s.submitted&&s.results.size<s.recordings.size&&!s.grading)void gradeAll();});sync();
  return {gradeAll,sync,select,dispose:()=>{if(s.active?.rec.state==="recording")s.active.rec.stop();},session:s};
 }
 

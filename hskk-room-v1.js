@@ -159,12 +159,12 @@ function renderRoom(p){
  const navSubmit=full?'<button type="button" class="btn exam-submit-btn" data-hskk-finish disabled>Nộp bài</button>':'<div class="exam-submit-slot" data-hskk-submit-slot></div>';
  const nav='<aside class="panel exam-nav exam-native-nav"><div class="exam-native-nav-head"><h2>Danh sách câu hỏi</h2><strong data-oral-count>'+(full?"1":"0")+'/'+total(c)+'</strong></div><div class="bar"><span data-oral-nav-progress></span></div><div class="exam-native-nav-scroll">'+groups+'</div><div class="exam-native-legend"><span><i></i> Chưa làm</span><span><i class="done"></i> Đã làm</span><span><i class="active"></i> Đang chọn</span></div><div class="exam-actions exam-native-actions">'+navSubmit+back+'</div></aside>';
  const fullAnswer='<div class="hz-speak-card hz-speak-full" data-hskk-full hidden><div class="hz-speak-head"><h3>Thu âm bài thi</h3><span class="hz-speak-badge" data-hskk-status role="status">Chưa thu âm</span></div><div class="exam-actions hz-speak-actions"><button type="button" class="btn" data-hskk-start disabled>Bắt đầu làm bài</button><button type="button" class="btn secondary" data-hskk-stop disabled>Dừng thu âm</button></div><div class="hz-speak-playback" data-hskk-playback hidden><audio controls data-hskk-recorded aria-label="Nghe lại bài nói"></audio><a class="btn secondary sm" data-hskk-download>Tải bài nói của tôi</a></div><p class="hz-speak-note" data-hskk-result role="status"></p></div>';
- const review=p.minutes?'<section class="panel hskk-room-panel" data-oral-guide></section>':p.hasAnswer?'<div class="exam-question-content" data-hskk-viewer="answer"></div>':'<section class="panel hskk-room-panel"><h2>So với đáp án</h2><p>Chưa có đáp án riêng cho đề này.</p></section>';
+ const review=p.minutes?'<section class="panel hskk-room-panel" data-oral-guide></section>':p.hasAnswer?'<div class="exam-question-content" data-hskk-viewer="answer"></div>':'<section class="panel hskk-room-panel"><h2>Đối chiếu đáp án</h2><p>Chưa có đáp án riêng cho đề này.</p></section>';
  return heading+'<div class="hskk-workspace hskk-room exam-native-shell" data-hskk-paper="'+p.code+'"><div class="exam-room exam-native-room exam-independent-room exam-question-mode"><div class="exam-independent-answers">'
   +'<section class="panel exam-paper exam-native-paper"><div class="exam-card-top"><span class="exam-native-label" data-oral-label>HSKK · Câu 1/'+total(c)+'</span><div class="exam-clock hskk-clock" data-hskk-clock>'+String(c.minutes).padStart(2,"0")+':00</div></div>'
   +'<div class="exam-question-progress"><div class="bar"><span data-oral-paper-progress></span></div></div><h2 data-oral-title>Câu 1</h2><p class="exam-instruction" data-oral-instruction>'+c.parts[0][0]+'</p>'
   +'<div class="exam-question-content" data-hskk-viewer="question"></div><div data-hskk-questions></div>'+fullAnswer+player+'</section>'+nav+'</div></div>'
-  +'<div data-hskk-review hidden>'+review+'<p>Điểm từng câu dựa trên nội dung bạn nói, chưa tính phát âm và thanh điệu.</p><div data-hskk-ai></div></div></div>';
+  +'<div data-hskk-review hidden>'+review+'<p>Điểm từng câu chỉ phản ánh nội dung câu trả lời, chưa bao gồm phát âm và thanh điệu.</p><div data-hskk-ai></div></div></div>';
 }
 function showGuide(root,paper){
  const host=root.querySelector("[data-oral-guide]");
@@ -240,7 +240,7 @@ function mount(){
    const t=audio.currentTime;
    if(event.type==="seeked"&&Math.abs(t-cue.q[selected-1])>.25)stopAt=0;
    if(stopAt&&t>=stopAt){
-    stopAt=0;audio.pause();mediaError("Bấm thu âm để trả lời.");return;
+    stopAt=0;audio.pause();mediaError("Chọn “Thu âm” để trả lời.");return;
    }
    const n=Math.max(1,1+cue.q.findLastIndex(at=>at<=t+.025));
    if(n!==selected)showQuestion(n);
@@ -274,10 +274,10 @@ function mount(){
    stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!alive){release();return;}
    rec=new MediaRecorder(stream);chunks=[];
    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-   rec.onerror=()=>{release();stopTimer();audio.pause();if(alive){status.textContent="Thu âm gặp lỗi. Thử lại.";syncStart();stop.disabled=true;if(finish)finish.disabled=true;}};
-   rec.onstop=()=>{release();stopTimer();if(!alive)return;syncStart();stop.disabled=true;if(!chunks.length){status.textContent="Không có bản ghi. Thử lại.";return;}if(url)URL.revokeObjectURL(url);const blob=new Blob(chunks,{type:rec.mimeType||chunks[0].type});recordingBlob=blob;url=URL.createObjectURL(blob);recorded.src=url;download.href=url;download.download=paper.code+"-bai-noi."+(blob.type.includes("mp4")?"m4a":blob.type.includes("ogg")?"ogg":"webm");playback.hidden=false;if(finish)finish.disabled=false;status.textContent="Đã thu âm. Có thể nghe lại hoặc tải bản ghi."};
+   rec.onerror=()=>{release();stopTimer();audio.pause();if(alive){status.textContent="Không thể thu âm. Vui lòng thử lại.";syncStart();stop.disabled=true;if(finish)finish.disabled=true;}};
+   rec.onstop=()=>{release();stopTimer();if(!alive)return;syncStart();stop.disabled=true;if(!chunks.length){status.textContent="Không có bản ghi. Thử lại.";return;}if(url)URL.revokeObjectURL(url);const blob=new Blob(chunks,{type:rec.mimeType||chunks[0].type});recordingBlob=blob;url=URL.createObjectURL(blob);recorded.src=url;download.href=url;download.download=paper.code+"-bai-noi."+(blob.type.includes("mp4")?"m4a":blob.type.includes("ogg")?"ogg":"webm");playback.hidden=false;if(finish)finish.disabled=false;status.textContent="Đã thu âm. Bạn có thể nghe lại hoặc tải bản ghi xuống."};
    rec.start(250);stop.disabled=false;playback.hidden=true;status.textContent="Đang thu âm…";const seconds=(paper.minutes||configs[paper.level].minutes)*60;deadline=Date.now()+1000*Math.max(seconds,Number.isFinite(audio.duration)?Math.floor(audio.duration):0);tick();timer=setInterval(tick,250);audio.currentTime=0;audio.play().catch(()=>{if(alive){stopTimer();if(rec?.state==="recording")rec.stop();status.textContent="Không phát được bài nghe. Hãy tải lại rồi bắt đầu lại."; }});
-  }catch(e){release();if(alive){status.textContent="Không thể mở micro. Kiểm tra quyền truy cập.";syncStart();}}finally{busy=false;syncStart();}
+  }catch(e){release();if(alive){status.textContent="Không thể truy cập micrô. Hãy kiểm tra quyền thu âm trong trình duyệt.";syncStart();}}finally{busy=false;syncStart();}
  };
  if(stop)stop.onclick=()=>{if(rec?.state==="recording"){rec.stop();audio.pause();}};
  if(finish)finish.onclick=()=>{if(finished||!url||rec?.state==="recording")return;finished=true;finish.disabled=true;start.disabled=true;const saved=saveDone(paper.code);result.textContent=saved?"Đã hoàn thành · Đã lưu lượt luyện":"Đã hoàn thành · Không lưu được lịch sử";q("[data-hskk-review]").hidden=false;showGuide(root,paper);if(paper.hasAnswer)answerDispose=window.HSKExamPDF.mountOral(paper,"answer",q('[data-hskk-viewer="answer"]'));if(recordingBlob&&window.HSKFreeAI)void window.HSKFreeAI.mountSpeech(q("[data-hskk-ai]"),recordingBlob);};

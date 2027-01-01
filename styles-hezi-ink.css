@@ -2027,3 +2027,19 @@ html[data-theme=night] #app :is(main :is(.hskk-kind-tabs,.hp-tabs,.duck-library-
 }
 #app .hz-desk .exam-native-nav-scroll{min-height:0;overflow-y:auto}
 #app .hz-desk .hz-candidate .btn{white-space:normal;line-height:1.35}
+/* Candidate portrait and speaking instructions */
+#app .hz-desk .hz-id{
+ background:linear-gradient(90deg,#fff9ea 2%,#fff9eac4 49%,#fff9ea26),url(hz-son-thuy.webp) 75% center/cover;
+ color:#25241f;border:1px solid #c2a87566
+}
+#app .hz-desk .hz-id small{color:#8f2819}
+#app .hz-desk .hz-id strong{border-color:#87652d55;text-shadow:0 1px 3px #fff9ea}
+#app .hz-desk .hz-person .profile-avatar.has-face{
+ display:grid;place-items:center;overflow:visible;background:none!important;box-shadow:none!important;border:0!important;padding:0
+}
+#app .hz-desk .hz-person .profile-avatar.has-face>*{max-width:100%;max-height:100%}
+#app .hz-desk .hz-speak-badge:empty{display:none}
+#app .hz-desk .exam-native-paper .hz-speak-note{font-size:.88rem!important}
+#app .hz-desk .exam-native-paper .hz-speak-desc{margin-block:5px}
+#app .hz-desk .exam-native-paper .hz-speak-note:not(:empty){margin-top:8px;padding-top:8px}
+#app .hz-desk .exam-native-paper .exam-instruction{font-weight:550}

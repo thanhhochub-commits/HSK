@@ -11,11 +11,32 @@ function node(tag,value){
  item.textContent=value;
  return item;
 }
-async function request(path,body){
+const codeInput=el("code");
+codeInput.removeAttribute("maxlength");
+codeInput.addEventListener("input",()=>{
+ codeInput.value=codeInput.value.replace(/\s/g,"");
+ codeInput.setCustomValidity("");
+});
+codeInput.addEventListener("invalid",()=>codeInput.setCustomValidity("Nhập đủ 6 chữ số từ ứng dụng xác thực."));
+function authMessage(error){
+ if(error.message==="429")return "Bạn đã thử nhiều lần. Chờ một phút rồi nhập mã mới.";
+ if(error.name==="TimeoutError"||error instanceof TypeError)return "Kết nối bị gián đoạn. Kiểm tra mạng và thử lại.";
+ if(!factor)return error.message==="denied"?"Tài khoản này chưa có quyền quản trị.":"Kiểm tra email và mật khẩu. Nếu vẫn gặp lỗi, hãy thử lại sau.";
+ if(["mfa_challenge_expired","mfa_verification_failed","mfa_verification_rejected"].includes(error.reason))
+  return "Mã chưa khớp hoặc đã hết hạn. Bật giờ tự động trên điện thoại, đợi mã mới rồi nhập lại trên trang này.";
+ if(error.message==="401"||error.reason==="mfa_factor_not_found")return "Phiên thiết lập đã hết hạn. Đăng xuất rồi đăng nhập lại.";
+ return "Chưa xác thực được. Kiểm tra đúng mục trong Authenticator và thử mã mới."+(error.reason?" ("+error.reason+")":"");
+}
+async function request(path,body,method="POST"){
  const headers={apikey:config.supabasePublishableKey,"Content-Type":"application/json"};
  if(token)headers.Authorization="Bearer "+token;
- const response=await fetch(config.supabaseUrl+path,{method:"POST",headers,body:JSON.stringify(body),cache:"no-store",signal:AbortSignal.timeout(15000)});
- if(!response.ok)throw new Error(String(response.status));
+ const response=await fetch(config.supabaseUrl+path,{method,headers,body:JSON.stringify(body),cache:"no-store",signal:AbortSignal.timeout(15000)});
+ if(!response.ok){
+  const detail=await response.json().catch(()=>({}));
+  const error=new Error(String(response.status));
+  error.reason=detail.error_code;
+  throw error;
+ }
  return response.status===204?null:response.json();
 }
 function logout(){
@@ -28,6 +49,7 @@ function logout(){
 el("exit").onclick=logout;
 window.addEventListener("pageshow",event=>{if(event.persisted)logout()});
 async function login(){
+ token="";
  const result=await request("/auth/v1/token?grant_type=password",{email:el("email").value.trim(),password:el("password").value});
  token=result.access_token;
  el("password").value="";
@@ -38,15 +60,34 @@ async function login(){
   factor=verified.id;
   el("help").textContent="Nhập mã từ ứng dụng xác thực.";
  }else{
-  const enrollment=await request("/auth/v1/factors",{factor_type:"totp",issuer:"HSK HeZi",friendly_name:"HeZi "+Date.now()});
+  // Only retire abandoned setup attempts created by this dashboard.
+  for(const old of result.user.factors||[]){
+   if(old.factor_type==="totp" && old.status==="unverified" && /^HeZi [0-9]+$/.test(old.friendly_name) && Date.parse(old.created_at)<Date.now()-1800000){
+    await request("/auth/v1/factors/"+old.id,undefined,"DELETE").catch(()=>{});
+   }
+  }
+  const stamp=Date.now();
+  const issuer="HeZi Admin "+String(stamp).slice(-4);
+  const enrollment=await request("/auth/v1/factors",{factor_type:"totp",issuer,friendly_name:"HeZi "+stamp});
+  const qr=el("qr");
+  const svg=enrollment.totp.qr_code;
+  qr.src=svg.startsWith("data:image/")?svg:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  qr.style.cssText="display:block;width:100%;max-width:282px;padding:12px;background:white;margin:auto;image-rendering:pixelated";
+  qr.hidden=false;
+  el("help").replaceChildren(node("b",issuer),document.createTextNode(" · Quét mã này một lần bằng Google Authenticator. Chọn đúng mục vừa thêm và giữ trang này mở đến khi xác nhận xong."));
+  const manual=node("details","");
+  const key=node("code",enrollment.totp.secret);
+  key.style.cssText="display:block;overflow-wrap:anywhere;user-select:all;font-size:16px";
+  manual.append(node("summary","Nhập khóa thủ công trên điện thoại"),node("p","Chọn Nhập khóa thiết lập, đặt tên "+issuer+" và chọn loại dựa trên thời gian. Giữ kín khóa này."),key);
+  qr.after(manual);
+  qr.onerror=()=>{qr.hidden=true;manual.open=true};
   factor=enrollment.id;
-  el("qr").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(enrollment.totp.qr_code);
-  el("qr").hidden=false;
-  el("help").textContent="Dùng Google Authenticator hoặc ứng dụng tương thích quét mã QR, rồi nhập mã 6 chữ số.";
  }
  el("credentials").hidden=true;
  el("email").disabled=el("password").disabled=true;
  el("second").hidden=false;
+ el("gate").querySelector("h1").textContent=verified?"Xác thực hai lớp":"Kết nối Authenticator";
+ el("gate").querySelector("button").textContent="Xác nhận";
  el("code").disabled=false;
  el("code").focus();
 }
@@ -70,7 +111,8 @@ el("gate").onsubmit=async event=>{
   }
   el("status").textContent="";
  }catch(error){
-  el("status").textContent=error.message==="429"?"Quá nhiều yêu cầu. Hãy thử lại sau.":factor?"Hãy kiểm tra mã xác thực và kết nối.":"Hãy kiểm tra thông tin đăng nhập và quyền quản trị.";
+  el("status").textContent=authMessage(error);
+  if(factor)codeInput.focus();
   el("code").value="";
  }finally{submit.disabled=false}
 };

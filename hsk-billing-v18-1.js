@@ -39,15 +39,48 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
   });
   // Count active, signed-in views only. Never send a raw URL or search term.
   let lastInteraction=Date.now(),lastArea="",lastUser="";
-  function recordView(entering){
-    const user=billing.user;
-    if(!user || user.is_anonymous || document.hidden || navigator.globalPrivacyControl)return;
+  const knownAreas=new Set("home roadmap textbook-lesson discover word-set pack-practice vocab flashcards listening strokes pinyin translate mistakes placement plan grammar exam games chat leaderboard progress pro checkout account payment-status settings grammar-quiz exam-result course-lesson hskk kite lat ca cau duel tone match".split(" "));
+  function currentArea(){
     const [route,params]=location.hash.slice(1).split("?");
     const options=new URLSearchParams(params);
     let area=route||"home";
     if(route==="games")area=options.get("play")||"games";
     if(route==="exam"&&options.get("kind")==="hskk")area="hskk";
-    if(!/^[a-z0-9_-]{1,32}$/.test(area))area="other";
+    return knownAreas.has(area)?area:"other";
+  }
+  const controls={
+    examPick:"examPick",examJump:"examJump",examAudioWhole:"examAudio",
+    studySpeak:"audio",speak:"audio",say:"audio",flashSpeakExample:"audio",studyListen:"audio",
+    studyAnswer:"answer",duckAnswer:"answer",duckSpeedAnswer:"answer",studyRetry:"repeat",
+    duckGrammarAnswer:"grammar",grammarAnswer:"grammar",duckListenAnswer:"listen",
+    duckStageSubmit:"submit",duckLinkedSubmit:"submit",duckLinkedMark:"mark",
+    studyOpen:"study",studyNext:"study",duckStart:"study",flashAgain:"flash"
+  };
+  const groups={games:"game",kite:"game",lat:"game",ca:"game",cau:"game",duel:"game",tone:"game",
+    flashcards:"flash",translate:"translate",strokes:"writing",chat:"messages",plan:"plan",mistakes:"mistakes"};
+  let counts={},actor="";
+  function flushActions(){
+    const batch=counts;
+    counts={};
+    if(!actor||actor!==billing.user?.id||navigator.globalPrivacyControl||!Object.keys(batch).length)return;
+    db.rpc("hezi_actions",{counts:batch}).then(()=>{},()=>{});
+  }
+  document.addEventListener("click",event=>{
+    if(!event.isTrusted||!billing.user||billing.user.is_anonymous||navigator.globalPrivacyControl)return;
+    const target=event.target.closest("button,a[href],[data-action],[data-hp],[role=button]");
+    if(!target||target.disabled)return;
+    if(actor!==billing.user.id){counts={};actor=billing.user.id}
+    const kind=target.dataset.action||target.dataset.hp;
+    const key=Object.hasOwn(controls,kind)?controls[kind]:groups[currentArea()]||"browse";
+    counts[key]=(counts[key]||0)+1;
+  },true);
+  setInterval(flushActions,10000);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)flushActions()});
+  function recordView(entering){
+    const user=billing.user;
+    if(!user || user.is_anonymous || document.hidden || navigator.globalPrivacyControl)return;
+    const area=currentArea();
+    if(area!==lastArea||user.id!==lastUser)entering=true;
     if(entering && area===lastArea && user.id===lastUser)return;
     if(!entering && Date.now()-lastInteraction>120000)return;
     lastArea=area;
@@ -60,6 +93,8 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
   window.addEventListener("hashchange",()=>recordView(true));
   window.addEventListener("hsk-billing-update",()=>recordView(true));
   document.addEventListener("visibilitychange",()=>recordView(true));
+  window.addEventListener("popstate",()=>recordView(true));
+  window.navigation?.addEventListener("currententrychange",()=>recordView(true));
   setInterval(()=>recordView(false),30000);
   billing.configured=true;
   billing.live=true;

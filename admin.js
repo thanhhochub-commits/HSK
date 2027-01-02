@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id);
 const config=window.HSK_BILLING_CONFIG;
 let token="",factor="",page=0,query="",version=0,deadline=0;
-const labels={mobile:"Di động",desktop:"Máy tính",password:"Mật khẩu",email:"Email",oauth:"Đăng nhập liên kết",otp:"Mã OTP",unknown:"Chưa xác định",home:"Trang chủ",exam:"Luyện đề HSK",hskk:"Luyện đề HSKK",games:"Game học tập",kite:"Thả Hạc",ca:"Cá Chép Vượt Vũ Môn",cau:"Hạc Qua Suối",lat:"Lật Thẻ",duel:"Song Hạc Tranh Tài",tone:"Bắt Thanh",vocab:"Từ vựng",flash:"Flashcard",mistakes:"Sổ lỗi sai",listen:"Luyện nghe",writing:"Tập viết",account:"Tài khoản",plan:"Kế hoạch học",chat:"Tin nhắn",other:"Khác"};
+const labels={flashcards:"Flashcard",listening:"Luyện nghe",strokes:"Tập viết chữ Hán",progress:"Tiến độ",grammar:"Ngữ pháp",leaderboard:"Bảng xếp hạng",roadmap:"Lộ trình học",pro:"Premium",pinyin:"Bảng pinyin",translate:"Dịch Việt – Trung",placement:"Kiểm tra đầu vào",settings:"Cài đặt",checkout:"Thanh toán",credits:"Bản quyền",match:"Ghép thẻ","word-set":"Bộ từ","pack-practice":"Luyện bộ từ","textbook-lesson":"Bài học","course-lesson":"Bài học theo khóa","exam-result":"Kết quả thi","grammar-quiz":"Bài tập ngữ pháp","payment-status":"Trạng thái thanh toán",discover:"Khám phá",mobile:"Di động",desktop:"Máy tính",password:"Mật khẩu",email:"Email",oauth:"Đăng nhập liên kết",otp:"Mã OTP",unknown:"Chưa xác định",home:"Trang chủ",exam:"Luyện đề HSK",hskk:"Luyện đề HSKK",games:"Game học tập",kite:"Thả Hạc",ca:"Cá Chép Vượt Vũ Môn",cau:"Hạc Qua Suối",lat:"Lật Thẻ",duel:"Song Hạc Tranh Tài",tone:"Bắt Thanh",vocab:"Từ vựng",flash:"Flashcard",mistakes:"Sổ lỗi sai",listen:"Luyện nghe",writing:"Tập viết",account:"Tài khoản",plan:"Kế hoạch học",chat:"Tin nhắn",other:"Khác"};
 const label=x=>Object.hasOwn(labels,x)?labels[x]:x;
 const fmt=n=>n.toLocaleString("vi-VN");
 const date=x=>x?new Date(x).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",dateStyle:"short",timeStyle:"short"}):"—";
@@ -30,7 +30,7 @@ function authMessage(error){
 async function request(path,body,method="POST"){
  const headers={apikey:config.supabasePublishableKey,"Content-Type":"application/json"};
  if(token)headers.Authorization="Bearer "+token;
- const response=await fetch(config.supabaseUrl+path,{method,headers,body:JSON.stringify(body),cache:"no-store",signal:AbortSignal.timeout(15000)});
+ const response=await fetch(config.supabaseUrl+path,{method,headers,body:method==="GET"?undefined:JSON.stringify(body),cache:"no-store",signal:AbortSignal.timeout(15000)});
  if(!response.ok){
   const detail=await response.json().catch(()=>({}));
   const error=new Error(String(response.status));
@@ -55,13 +55,14 @@ async function login(){
  el("password").value="";
  el("exit").hidden=false;
  if(!await request("/rest/v1/rpc/hezi_owner",{}))throw Error("denied");
- const verified=result.user.factors?.find(f=>f.factor_type==="totp"&&f.status==="verified");
+ const account=await request("/auth/v1/user",undefined,"GET");
+ const verified=account.factors?.find(f=>f.factor_type==="totp"&&f.status==="verified");
  if(verified){
   factor=verified.id;
   el("help").textContent="Nhập mã từ ứng dụng xác thực.";
  }else{
   // Only retire abandoned setup attempts created by this dashboard.
-  for(const old of result.user.factors||[]){
+  for(const old of account.factors||[]){
    if(old.factor_type==="totp" && old.status==="unverified" && /^HeZi [0-9]+$/.test(old.friendly_name) && Date.parse(old.created_at)<Date.now()-1800000){
     await request("/auth/v1/factors/"+old.id,undefined,"DELETE").catch(()=>{});
    }
@@ -83,6 +84,7 @@ async function login(){
   qr.onerror=()=>{qr.hidden=true;manual.open=true};
   factor=enrollment.id;
  }
+ el("intro").hidden=true;
  el("credentials").hidden=true;
  el("email").disabled=el("password").disabled=true;
  el("second").hidden=false;
@@ -144,6 +146,17 @@ function bars(key,items,field){
   root.append(line,progress);
  }
 }
+let ranking=[];
+function showRanking(){
+ const key=el("sort").value;
+ ranking.sort((a,b)=>b[key]-a[key]||b.visits-a.visits);
+ const best=ranking[0];
+ const winners=ranking.filter(x=>x[key]===best[key]).map(x=>label(x.area));
+ el("best").textContent=best?.[key]?winners.join(", ")+" · "+fmt(best[key])+" "+({n:"người",visits:"lượt mở",minutes:"phút"})[key]:"Chưa đủ dữ liệu trong kỳ";
+ rows("areas",ranking.map(x=>[label(x.area),fmt(x.n),fmt(x.visits),fmt(x.minutes)]),4);
+}
+el("sort").onchange=showRanking;
+const actionNames={audio:"Phát âm",answer:"Chọn đáp án",repeat:"Làm lại",listen:"Trả lời luyện nghe",grammar:"Trả lời ngữ pháp",examPick:"Chọn đáp án thi",examJump:"Chuyển câu thi",flash:"Flashcard",translate:"Dịch",game:"Trò chơi",mistakes:"Ôn lỗi sai",submit:"Nộp bài",mark:"Đánh dấu",study:"Học bài",writing:"Tập viết",examAudio:"Nghe đề",messages:"Tin nhắn",plan:"Kế hoạch",browse:"Điều hướng và nút khác"};
 function draw(d){
  const names={online:"Trực tuyến · 2 phút",total:"Tổng tài khoản",new:"Đăng ký mới",login:"Người đăng nhập",sessions:"Phiên đăng nhập",active:"Người hoạt động",returning:"Hoạt động ≥ 2 ngày",minutes:"Tổng phút ước tính",average:"Phút / người ≈",premium:"Premium còn hạn",paid:"Đơn đã thanh toán",revenue:"Tiền đã thu (₫)"};
  d.average=d.active?Math.round(d.minutes/d.active):0;
@@ -166,8 +179,11 @@ function draw(d){
  bars("devices",d.devices,"device");
  bars("methods",d.methods,"method");
  bars("providers",d.providers,"provider");
- rows("areas",d.areas?.map(x=>[label(x.area),fmt(x.n),fmt(x.visits),fmt(x.minutes)]),4);
- rows("users",d.users?.map(x=>[x.email,label(x.provider),date(x.created_at),date(x.last_sign_in_at),date(x.expiry)]),5);
+ ranking=d.areas||[];
+ showRanking();
+ rows("actions",d.actions?.map(x=>[actionNames[x.action]||x.action,fmt(x.n),fmt(x.hits)]),3);
+ rows("details",d.details?.map(x=>[date(x.seen),x.email,label(x.area),label(x.device),fmt(x.visits),fmt(x.minutes)]),6);
+ rows("users",d.users?.map(x=>[x.email,x.active_days||0,x.visits||0,x.minutes||0,date(x.recent),x.level??"—",x.xp??"—",x.learned??"—",x.lessons??"—",x.exams??"—",label(x.provider),date(x.created_at),date(x.last_sign_in_at),date(x.expiry)]),14);
  el("count").textContent="Tài khoản ("+fmt(d.matches)+")";
  el("prev").disabled=!page;
  el("next").disabled=(page+1)*20>=d.matches;
@@ -180,7 +196,7 @@ async function report(){
   const data=await request("/rest/v1/rpc/hezi_report",{days:Number(el("days").value),term:query,page_no:page});
   if(current!==version)return;
   draw(data);
-  el("status").textContent="Cập nhật "+date(Date.now())+" · Phiên kết thúc lúc "+date(deadline);
+  el("status").textContent="Hoạt động mới nhất "+date(data.latest)+" · Cập nhật "+date(Date.now())+" · Phiên kết thúc lúc "+date(deadline);
  }catch(error){
   if(current!==version)return;
   el("board").hidden=true;

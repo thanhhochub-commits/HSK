@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow"><title>Quản trị · HSK HeZi</title>
 <link rel="stylesheet" href="admin.css"><script src="billing-config.js" defer></script><script src="admin.js" defer></script></head>
 <body><header><div><b>鹤</b> HSK HeZi <small>Quản trị</small></div><button id="exit" hidden>Đăng xuất</button></header>
-<main><form id="gate"><h1>Đăng nhập quản trị</h1>
+<main><form id="gate"><h1>Đăng nhập quản trị</h1><p id="intro">Lần đầu dùng email mới, hãy <a href="/dang-nhap">đăng ký và xác nhận email</a> trước khi đăng nhập.</p>
 <div id="credentials"><label>Email<input type="email" id="email" autocomplete="username" required></label>
 <label>Mật khẩu<input type="password" id="password" autocomplete="current-password" required></label></div>
 <div id="second" hidden><p id="help"></p><img hidden id="qr" alt="Mã thiết lập xác thực">
@@ -15,10 +15,11 @@
 <div id="metrics"></div>
 <div class="grid"><section><h2>Người hoạt động theo ngày</h2><div id="trend"></div><div class="bar" id="dates"></div></section>
 <section><h2>Thiết bị · số người</h2><div id="devices"></div></section>
-<section><h2>Mức sử dụng tính năng</h2><div class="scroll"><table><thead><tr><th>Tính năng</th><th>Người</th><th>Lượt mở</th><th>Phút ≈</th></tr></thead><tbody id="areas"></tbody></table></div></section>
+<section><div class="bar"><h2>Tính năng dùng nhiều nhất</h2><select id="sort" aria-label="Xếp hạng theo"><option value="visits">Lượt mở</option><option value="n">Số người</option><option value="minutes">Thời gian</option></select></div><p id="best"></p><div class="scroll"><table><thead><tr><th>Tính năng</th><th>Người</th><th>Lượt mở</th><th>Phút ≈</th></tr></thead><tbody id="areas"></tbody></table></div></section>
 <section><h2>Phương thức đăng nhập · số phiên</h2><div id="methods"></div><h2>Nguồn tài khoản · toàn bộ</h2><div id="providers"></div></section></div>
+<section><h2>Thao tác trên web</h2><div class="scroll"><table><thead><tr><th>Nhóm thao tác</th><th>Người</th><th>Lượt bấm</th></tr></thead><tbody id="actions"></tbody></table></div></section>
 <section><div class="bar"><h2 id="count">Tài khoản</h2><form id="search"><input type="search" placeholder="Tìm theo email" aria-label="Email cần tìm" id="term" maxlength="120"><button>Tìm</button></form></div>
-<div class="scroll"><table><thead><tr><th>Email</th><th>Nguồn</th><th>Ngày tạo</th><th>Đăng nhập gần nhất</th><th>Premium đến</th></tr></thead><tbody id="users"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Email</th><th>Ngày hoạt động</th><th>Lượt mở</th><th>Phút ≈</th><th>Hoạt động cuối</th><th>Cấp</th><th>XP</th><th>Từ đã học</th><th>Bài đã học</th><th>Lượt thi đã lưu</th><th>Nguồn</th><th>Ngày tạo</th><th>Đăng nhập gần nhất</th><th>Premium đến</th></tr></thead><tbody id="users"></tbody></table></div>
 <div class="bar"><button id="prev">Trang trước</button><span id="page"></span><button id="next">Trang sau</button></div></section>
-<p>Giờ Việt Nam · Hoạt động tính từ khi bật thống kê cho người đã đăng nhập. Thời lượng ước tính theo nhịp 30 giây khi trang hiển thị và có tương tác gần đây. Một người có thể dùng nhiều thiết bị.</p>
+<section><h2>Hoạt động gần nhất theo tài khoản</h2><p>100 nhóm gần nhất trong kỳ, lọc theo ô tìm email phía trên.</p><div class="scroll"><table><thead><tr><th>Thời điểm cuối</th><th>Email</th><th>Mục</th><th>Thiết bị</th><th>Lượt mở</th><th>Phút ≈</th></tr></thead><tbody id="details"></tbody></table></div></section><p>Giờ Việt Nam · Hoạt động tính từ khi bật thống kê cho người đã đăng nhập. Thời lượng ước tính theo nhịp 30 giây khi trang hiển thị và có tương tác gần đây. Một người có thể dùng nhiều thiết bị.</p>
 </div></main></body></html>

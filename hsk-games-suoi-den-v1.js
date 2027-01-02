@@ -85,73 +85,11 @@ HP.more.cau={title:["Hạc Qua Suối","Xếp các từ thành câu đúng để
 HP.vs.cau={name:"Hạc Qua Suối",rules:["Đọc nghĩa tiếng Việt rồi bấm các từ theo đúng thứ tự. Mỗi từ đúng là một tảng đá, đủ câu thì hạc qua suối.","Mỗi từ đúng được 10 điểm, cả câu không sai lần nào thêm 20 điểm.","Đấu 90 giây, hai bên xếp cùng một loạt câu, bấm sai phải chờ một nhịp. Hạc của ai nhiều điểm hơn thì bay trước. Hết giờ, ai nhiều điểm hơn thì thắng.","Chơi một mình có 8 câu và 5 tim.",HP.duel.XP],art:()=>HP.fordArt(),scene:t=>fordBody("")+t,box:()=>'<div class="fd-tray" id="fdTray"></div>',bot:[2.2,4.4,11],
  async start(v){try{await loadBook();}catch(_){fordPage.err=true;return;}if(on("cau")&&HP.tran.live(v))fordNew(HP.mix(book[v.level]),v);},log:()=>C?.log,stop(){if(C)C.over=true;},left(){C=null;}};
 
-/* ---------- Đèn Trời ---------- */
-let E=null;
-HP.lampArt=()=>'<div class="dn-art" aria-hidden="true">'+[["听","l1"],["月亮","l2"],["朋友","l3"],["","l4"],["","l5"],["","l6"]].map(x=>'<span class="dn-lamp '+x[1]+'"><b '+lang+'>'+x[0]+'</b></span>').join("")+'</div>';
-function lampPage(){
- const best=S().best.den;try{speechSynthesis.getVoices();}catch(_){}
- if(!E||E.vs)return HP.duel.lobby("den","vs",HP.tran.art("den"),HP.tran.err(),btn("Chơi một mình","dnStart",'data-m="3"',"secondary")+btn("Thong thả, không tính tim","dnStart",'data-m="0"',"secondary"),HP.vs.den.rules);
- if(E.over)return back()+'<section class="panel hp-done"><p class="hp-dim">'+(E.record?"Kỷ lục mới":"Kỷ lục: "+(best||0)+" điểm")+'</p><h2 class="hp-big">'+E.score+' điểm</h2><p>Nghe đúng '+E.right+' từ, chuỗi dài nhất '+E.top+'.'+(E.xp?" +"+E.xp+" XP.":"")+'</p><div class="hp-tools">'+btn("Chơi lại","dnStart",'data-m="'+E.mode+'"')+btn("Đổi cách chơi","dnHome","","secondary")+'</div>'+(E.lost.length?'<h3>Từ bạn nghe nhầm</h3><ul class="hp-words">'+E.lost.map(w=>'<li>'+hearing(w.h)+'<b '+lang+'>'+esc(w.h)+'</b><i>'+esc(w.p)+'</i><span>'+esc(w.v)+'</span></li>').join("")+'</ul><p class="small-note">Các từ này đã vào Sổ lỗi sai.</p>':"")+'</section>';
- return '<section class="dn-sky hp-live" id="dnSky"><div class="hp-hud"><b id="dnPts"></b><span id="dnRun"></span><span id="dnH" class="hp-hearts"></span>'+btn("Dừng","dnStop","","secondary sm")+'</div>'+LAMPS+earBox()+'</section>';
-}
-const LAMPS='<div id="dnAir"></div><p id="dnTell" class="dn-tell" aria-live="polite"></p>',earBox=()=>'<div class="dn-ear">'+btn(ic("audio")+' <span id="dnWord">Nghe lại</span>',"dnSay")+btn("Hiện pinyin","dnPy","","secondary sm")+'</div>';
-const lampNew=(mode,vs)=>{
- E={mode,vs,log:[],pool:HP.pool(vs?.level||HP.A.state.level||1).map(w=>({h:w.h,p:w.p,v:gloss(w.v),level:w.level,k:HP.plain(w.p)})),bag:[],up:[],score:0,right:0,run:0,top:0,hearts:3,lost:[],wait:.5};
- HP.paint();window.scrollTo(0,0);
-};
-acts.dnStart=el=>lampNew(+el.dataset.m);
-acts.dnStop=()=>lampEnd();acts.dnHome=()=>{E=null;HP.paint();};
-acts.dnSay=()=>lampSay();acts.dnPy=()=>{if(E){E.py=!E.py;$('[data-hp="dnPy"]').textContent=E.py?"Ẩn pinyin":"Hiện pinyin";lampWord();}};
-function lampSay(){if(!E?.w)return;E.mute=!HP.quiet(E.w.h);lampWord();}
-// without a Chinese voice on the device the pinyin takes the place of the sound
-function lampWord(){const e=$("#dnWord");if(e)e.textContent=E.w&&(E.py||E.mute)?E.w.p:"Nghe lại";}
-function lampHud(){if(E.vs){HP.tran.score(E.score,E.right);strings();return;}$("#dnPts").textContent=E.score+" điểm";$("#dnRun").textContent=E.run>=3?"Chuỗi "+E.run:"";$("#dnH").innerHTML=E.mode?hearts(E.hearts,3):"Không tính tim";}
-function lampAsk(W,H){
- if(!E.bag.length)E.bag=HP.mix(E.pool);
- const w=E.w=E.bag.pop(),n=Math.min(W<600||E.vs?4:6,3+Math.floor(E.right/4)),list=[w],ok=x=>list.every(y=>x.h!==y.h&&x.p!==y.p),others=HP.mix(E.pool);
- const near=others.filter(x=>x.k===w.k||x.h.length===w.h.length&&(x.k.slice(0,2)===w.k.slice(0,2)||x.k.slice(-3)===w.k.slice(-3)));
- for(const x of near.slice(0,40))if(list.length<Math.ceil(n/2)+1&&ok(x))list.push(x);
- for(const x of others){if(list.length>=n)break;if(ok(x))list.push(x);}
- const late=shuffle(list.map((_,i)=>i)),air=$("#dnAir");
- E.up=HP.mix(list).map((x,i)=>{
-  const el=document.createElement("button");el.type="button";el.className="dn-lamp";el.dataset.hp="dnPick";el.innerHTML='<b '+lang+' class="n'+x.h.length+'">'+esc(x.h)+'</b>';air.appendChild(el);
-  return {w:x,el,x:E.vs?W*.13+(i+.5)*W*.74/list.length:(i+.5)*W/list.length,y:H+10+late[i]*H*.045,s:Math.random()*6,v:1};
- });
- E.state="fly";E.pace=(H+160)/(E.mode||E.vs?Math.max(7,13-E.right*.18):18);$("#dnTell").textContent="";lampSay();
-}
-function lampTell(w){$("#dnTell").innerHTML='<b '+lang+'>'+esc(w.h)+'</b> '+esc(w.p)+' · '+esc(w.v);}
-function lampClose(wait){E.state="rest";E.wait=wait;E.up.forEach(u=>{if(!u.won)u.el.classList.add("is-out");u.el.disabled=true;});}
-function lampMiss(){E.run=0;E.log.push({...E.w,ok:false});if(!E.lost.some(x=>x.h===E.w.h))E.lost.push(E.w);HP.missWord(E.w,"Đèn Trời");if(E.mode)E.hearts--;lampHud();}
-acts.dnPick=el=>{
- if(!E||E.state!=="fly")return;const u=E.up.find(x=>x.el===el);if(!u||u.off)return;
- if(u.w===E.w){u.won=true;u.el.classList.add("is-won");E.right++;E.run++;E.top=Math.max(E.top,E.run);E.score+=10+Math.min(20,Math.floor(E.run/3)*5);E.log.push({...E.w,ok:true});lampTell(E.w);lampClose(E.vs?1:1.5);lampHud();return;}
- u.off=true;el.disabled=true;el.classList.add("is-dark");lampMiss();if(E.mode&&E.hearts<=0){E.dead=true;lampTell(E.w);E.up.find(x=>x.w===E.w)?.el.classList.add("is-won");lampClose(2.4);}else if(E.vs){lampTell(E.w);lampClose(1.6);}else lampSay();
-};
-function lampFly(ts){
- const sky=$("#dnAir")?.parentNode;if(!sky||!E||E.over){lampFly.on=false;return;}
- const dt=lampFly.last?Math.min(.05,(ts-lampFly.last)/1000):0,W=sky.clientWidth,H=sky.clientHeight,half=W<600?48:72;lampFly.last=ts;
- if(E.state!=="fly"&&(E.wait-=dt)<=0){E.up.forEach(u=>u.el.remove());E.up=[];if(E.dead){lampEnd();return;}lampAsk(W,H);}
- for(const u of E.up){
-  u.v+=((u.won?6:u.off?-1.6:1)-u.v)*Math.min(1,dt*2.4);u.y-=E.pace*u.v*dt;
-  u.el.style.transform="translate3d("+(u.x-half+Math.sin(ts/1300+u.s)*10).toFixed(1)+"px,"+u.y.toFixed(1)+"px,0) rotate("+(Math.sin(ts/1300+u.s+1)*2.4).toFixed(2)+"deg)";
- }
- if(E.state==="fly"&&E.up.find(u=>u.w===E.w).y<-half*2){lampMiss();lampTell(E.w);if(E.mode&&E.hearts<=0)E.dead=true;lampClose(2.2);}
- requestAnimationFrame(lampFly);
-}
-function lampEnd(){if(!E||E.over)return;E.over=true;E.xp=Math.min(60,E.right*2);if(E.right)HP.A.earn(E.xp,"games");if(E.mode&&E.score>(S().best.den||0)){S().best.den=E.score;E.record=true;}HP.A.save();if(on("den")){HP.paint();window.scrollTo(0,0);}}
-HP.more.den={title:["Đèn Trời","Nghe từ rồi chạm đúng chiếc đèn đang bay lên."],page:lampPage,left(){E=null;},
- mount(fresh){if(fresh&&E?.over){E=null;HP.paint();return;}if(!E||E.over||!$("#dnAir"))return;for(const u of E.up)$("#dnAir").appendChild(u.el);lampHud();lampWord();if(!lampFly.on){lampFly.on=true;lampFly.last=0;requestAnimationFrame(lampFly);}}};
-
-// each side ties one small lantern to its string for every word heard right
-const cord=n=>'<div class="dn-cord '+(n?"op":"me")+'" data-cord="'+n+'"></div>';
-function strings(){HP.tran.steps().forEach((n,i)=>{const el=$('[data-cord="'+i+'"]');while(el&&el.children.length<Math.min(n,18))el.insertAdjacentHTML("beforeend","<i></i>");});}
-HP.vs.den={name:"Đèn Trời",rules:["Mỗi lượt bạn nghe một từ. Bấm chiếc đèn mang từ đó trước khi đèn bay khuất. Các từ nghe gần giống nhau hay đi cùng nhau.","Mỗi từ đúng được 10 điểm, đúng liền nhiều từ được thêm. Máy không có giọng tiếng Trung thì hiện pinyin thay tiếng.","Đấu 90 giây, hai bên nghe cùng một loạt từ. Mỗi từ đúng treo thêm một đèn vào dây đèn của mình. Hết giờ, ai nhiều điểm hơn thì thắng.","Chơi một mình có 3 tim. Chọn thong thả thì không tính tim.",HP.duel.XP],art:()=>HP.lampArt(),scene:t=>LAMPS+cord(0)+cord(1)+t,box:earBox,bot:[4,7.5,13],start:v=>lampNew(0,v),opp:()=>strings(),log:()=>E?.log,stop(){if(E)E.over=true;},left(){E=null;}};
-
 HP.sentences=loadBook;
 document.addEventListener("keydown",e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
  if($("#fdTray")&&/^[1-9]$/.test(e.key))$$pick('#fdTray [data-i="'+(e.key-1)+'"]');
- else if($("#dnAir")&&E&&!E.over){if(/^[1-6]$/.test(e.key)&&E.up[e.key-1])acts.dnPick(E.up[e.key-1].el);else if(e.key==="r"||e.key==="R")lampSay();}
+
 });
 function $$pick(q){const el=$(q);if(el&&!el.disabled)acts.fdPick(el);}
 })();

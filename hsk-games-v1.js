@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const HP=window.HSKPlus,{$,btn,link,pages,acts,mounts,titles,bar,gloss,shuffle}=HP,S=HP.S,esc=x=>HP.A.esc(x),ic=k=>HP.A.ic(k);
-const play=()=>HP.param("play")||"";
+const play=()=>HP.param("play")==="den"?"":HP.param("play")||"";
 const lang='lang="zh-CN"',now=()=>Date.now()+D.off,clock=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
 const D={v:null,off:0,phase:"lobby",timer:0,since:0,err:"",rank:null,paid:"",sent:-1,seen:"",code:""};
 HP.more={};HP.vs={};
@@ -19,8 +19,8 @@ function hub(){
  const best=S().best,card=(h,t,d,to,extra)=>'<button type="button" class="ink-card" data-action="nav" data-to="'+to+'" data-h="'+h+'"><b '+lang+' aria-hidden="true">'+h+'</b><strong>'+t+'</strong><small>'+d+'</small><em>'+extra+'</em></button>',mist=S().mist.filter(x=>x.t!=="exam").length;
  return HP.A.levelsBar()+'<div class="hp-feature"><section class="hp-f1"><div class="hp-f-copy"><h2>Song Hạc Tranh Tài</h2><p>Đấu từ vựng 1 với 1. Mười câu, trả lời đúng và nhanh để thắng.</p><div class="hp-tools">'+link("Vào sân đấu","games?play=duel")+'</div></div>'+versus()+'</section>'
   +'<section class="hp-f2">'+hills()+'<div class="hp-f-copy"><h2>Thả Hạc</h2><p>Gõ đúng pinyin để hạc bay lên.</p><div class="hp-tools">'+link("Thả hạc","games?play=kite")+'</div></div>'+kites()+'</section></div>'
-  +'<div class="hp-feature is-two"><section class="hp-f3">'+HP.fordArt()+'<div class="hp-f-copy"><h2>Hạc Qua Suối</h2><p>Xếp từ thành câu để bắc đá cho hạc.</p><div class="hp-tools">'+link("Bắc đá","games?play=cau")+'</div></div></section>'
-  +'<section class="hp-f1 hp-f4">'+HP.lampArt()+'<div class="hp-f-copy"><h2>Đèn Trời</h2><p>Nghe một từ, chạm đúng chiếc đèn mang từ đó trước khi đèn bay khuất.</p><div class="hp-tools">'+link("Thả đèn","games?play=den")+'</div></div></section></div>'
+  +'<div class="hp-feature is-two" style="grid-template-columns:1fr"><section class="hp-f3">'+HP.fordArt()+'<div class="hp-f-copy"><h2>Hạc Qua Suối</h2><p>Xếp từ thành câu để bắc đá cho hạc.</p><div class="hp-tools">'+link("Bắc đá","games?play=cau")+'</div></div></section>'
+  +'</div>'
   +'<div class="hp-feature"><section class="hp-f5">'+HP.koiArt()+'<div class="hp-f-copy"><h2>Cá Chép Vượt Vũ Môn</h2><p>Chọn đúng từ còn thiếu trong câu, vượt 12 tầng thác để hóa rồng.</p><div class="hp-tools">'+link("Vượt thác","games?play=ca")+'</div></div></section>'
   +'<section class="hp-f3 hp-f6">'+HP.flipArt()+'<div class="hp-f-copy"><h2>Lật Thẻ</h2><p>Nhớ vị trí, lật đúng cặp chữ Hán và nghĩa.</p><div class="hp-tools">'+link("Lật thẻ","games?play=lat")+'</div></div></section></div>'
   +'<div class="hp-more is-two">'+card("听","Bắt Thanh 60 Giây","Chọn đúng thanh điệu","games?play=tone",best.tone?"Kỷ lục: "+best.tone+" điểm":"Chưa có kỷ lục")+card("复","Sửa Lỗi Sai","Ôn lại từ trả lời sai","mistakes",mist?mist+" từ cần ôn":"Chưa có từ sai")+'</div>'

@@ -19,7 +19,7 @@ const films={
   b:[[0,23,63],[1,23,61],[2,23,63],[2.65,22,77],[3,21,87]]},
  kite:{file:"finish-den.mp4",art:"hz-son-thuy.webp",title:"Thả Hạc",win:"Đón ánh bình minh",lose:"Lạc giữa tầng mây",cut:5.48,burst:5.8,
   a:[[0,33,42],[1,35,38],[2,39,34],[3,42,30],[4,32,26],[5,27,30],[6,30,30],[7,34,30],[8,42,27],[9,50,29]],
-  b:[[0,71,57],[1,68,58],[2,66,57],[3,70,68],[4,69,79],[5,68,89]]}
+  b:[[0,71,57],[1,69,58],[2,65,57],[2.5,61,59],[3,52,60],[3.5,37,60],[4,27,61],[4.5,23,61],[5,25,62],[6,27,62],[7,29,63],[8,30,63],[9.6,33,64]]}
 };
 const clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v));
 function at(track,t){
@@ -100,16 +100,16 @@ function prepare(key){
 }
 function show(data,manual){
  const {key,players,state,solo}=data,f=films[key],win=state==="win",loss=state==="loss";
- const draw=state==="draw",short=loss||draw||state==="score",end=draw||state==="score"?1.75:key==="ca"?2.81:f.cut;
+ const draw=state==="draw";
  const still=reduced.matches;
  const dialog=document.createElement("dialog");
  dialog.className="hz-film hf-"+state;
  dialog.setAttribute("aria-label","Kết quả trận đấu · "+f.title);
- dialog.innerHTML='<div class="hf-head"><span></span><button type="button" autofocus>Bỏ qua <i aria-hidden="true">›</i></button></div>'+
+ dialog.innerHTML='<div class="hf-head"><span></span><button type="button" hidden disabled>Thoát</button></div>'+
  '<div class="hf-stage"><div class="hf-shot"><div class="hf-poster"></div><canvas width="960" height="540" aria-hidden="true"></canvas><div class="hf-labels" aria-hidden="true"></div></div>'+
  '<div class="hf-result"><div class="hf-seal" lang="zh-CN"></div><div><h2></h2><p></p></div></div></div>'+
  '<div class="hf-scores"></div><div class="hf-time"></div>';
- const q=s=>dialog.querySelector(s),stage=q(".hf-stage"),shot=q(".hf-shot"),canvas=q("canvas"),skip=q("button"),poster=q(".hf-poster");
+ const q=s=>dialog.querySelector(s),stage=q(".hf-stage"),shot=q(".hf-shot"),canvas=q("canvas"),exitButton=q("button"),poster=q(".hf-poster");
  poster.style.backgroundImage='url("'+f.art+'")';
  q(".hf-head span").textContent=f.title;
  const headline=draw?"Hòa trận":loss?(solo?"Chưa về đích":"Bạn thua"):win?(solo?"Hoàn thành":"Chiến thắng"):"Kết thúc lượt chơi";
@@ -129,45 +129,46 @@ function show(data,manual){
   const tag=document.createElement("div");
   tag.className="hf-tag"+(p.me?" hf-mine":"");
   if(!solo&&!draw&&i===0)tag.classList.add("hf-leader");
-  tag.textContent=p.name;tag.title=p.name;
+  tag.textContent=(key==="kite"&&!solo&&!draw&&!i?"★ ":"")+p.name;tag.title=p.name;
   q(".hf-labels").append(tag);
   return {tag,i,card};
  });
  const controller=new AbortController(),signal=controller.signal;
- let video=null,raf=0,closed=false,finished=false,tail=0,paused=0,last=-1,started=false,timeout=0,limit=0;
- const [tx,ty]=at(loss?f.b:f.a,short?end:f.burst);
+ let video=null,raf=0,closed=false,finished=false,last=-1,started=false,timeout=0,countdown=0;
+ const [tx,ty]=at(loss?f.b:f.a,loss?f.cut:f.burst);
  const impact=win||loss?flourish(canvas,key,win,[tx,ty]):null;
  const measure=()=>{
-  w=stage.clientWidth;h=stage.clientHeight;
+  w=shot.clientWidth;h=shot.clientHeight;
   for(const o of tags){o.width=o.tag.offsetWidth;o.height=o.tag.offsetHeight}
  };
  const obs=new ResizeObserver(measure);
  function close(){
   if(closed)return;closed=true;
-  clearTimeout(timeout);clearTimeout(limit);cancelAnimationFrame(raf);controller.abort();obs.disconnect();
+  clearTimeout(timeout);clearInterval(countdown);cancelAnimationFrame(raf);controller.abort();obs.disconnect();
   discard(video);dialog.close();dialog.remove();document.documentElement.classList.remove("hf-playing");
   if(current?.close===close)current=null;
  }
- let revealed=0;
- function reveal(){
-  if(finished)return;finished=true;revealed=performance.now();
-  dialog.classList.add("hf-final");skip.firstChild.data="Xem kết quả ";
-  for(const {card} of tags)card.classList.add("hf-done");
- }
  function complete(){
-  if(closed)return;
-  reveal();clearTimeout(limit);clearTimeout(timeout);cancelAnimationFrame(raf);
-  const left=1800-(performance.now()-revealed);
-  if(left>0)timeout=setTimeout(close,left);else close();
+  if(closed||finished)return;
+  finished=true;
+  clearTimeout(timeout);cancelAnimationFrame(raf);
+  dialog.classList.add("hf-final");
+  for(const {card} of tags)card.classList.add("hf-done");
+  clock.style.transform="scaleX(1)";
+  exitButton.hidden=exitButton.disabled=false;
+  exitButton.focus({preventScroll:true});
+  const deadline=performance.now()+10000;
+  const update=()=>{exitButton.textContent="Thoát ("+Math.max(0,Math.ceil((deadline-performance.now())/1000))+"s)"};
+  update();countdown=setInterval(update,250);
+  timeout=setTimeout(close,10000);
  }
  function fallback(){
-  if(closed||tail||finished)return;
-  if(video)video.pause();
+  if(closed||finished)return;
+  video?.pause();
   dialog.classList.remove("hf-ready");dialog.classList.add("hf-still");
-  reveal();clearTimeout(timeout);clearTimeout(limit);cancelAnimationFrame(raf);
-  timeout=setTimeout(close,still?2100:2850);
+  complete();
  }
- function paint(t,after){
+ function paint(t){
   // Times are taken from the film, so a delayed frame never moves a name to the other bird.
   let prev=null;
   for(const o of tags){
@@ -178,53 +179,38 @@ function show(data,manual){
    let x=clamp(w*u/100-width/2,6,w-width-6);
    // Keep the label on the same side throughout the fall, then pin it at the edge.
    let y=h*v/100+(second&&key!=="ca"?height*.85:-height*1.96);
+   if(key==="kite"&&second)y=h*(v+12)/100;
    if(key==="lat")y=h*v/100+(second?height*1.5:-height*2.5);
    y=clamp(y,4,h-height-8);
    if(prev&&x<prev.x+prev.w+4&&x+width+4>prev.x&&Math.abs(prev.y-y)<height+5)
     y=prev.y+height*2+5<h?prev.y+height+5:prev.y-height-5;
-   const a=second?Math.min(track.at(-1)[0]-.1,short?end+.12:4):(short?end:Math.min(5.9,f.burst+1.3));
-   const opacity=clamp((a-t-after)*3);
+   const a=key==="kite"?Infinity:second?Math.min(track.at(-1)[0]-.1,track.at(-1)[0]):Math.min(5.9,f.burst+1.3);
+   const opacity=clamp((a-t)*3);
    if(!opacity)o.faded=true;
    o.tag.style.opacity=String(opacity);
    o.tag.style.transform="translate3d("+Math.round(x)+"px,"+Math.round(y)+"px,0)";
    prev={x,y,w:width};
   }
-  impact?.(short?after:t-f.burst);
-  const duration=short?end+2.1:video.duration||9.7;
-  clock.style.transform="scaleX("+clamp((t+after)/duration)+")";
+  impact?.(t-(loss?f.cut:f.burst));
+  clock.style.transform="scaleX("+clamp(t/(video.duration||9.7))+")";
  }
  function tick(now){
-  if(closed||document.hidden)return;
-  const t=video.currentTime;
-  if(short&&!tail&&t>=end){
-   video.pause();tail=now;dialog.classList.add("hf-impact");
-   if(loss){
-    shot.style.transformOrigin=tx+"% "+ty+"%";
-    shot.style.transform="scale("+(key==="lat"?1.38:1.23)+")";
-   }
-  }
-  const after=tail?(now-tail)/1000:0;
-  if(tail&&after>=2.1){complete();return}
-  if(now-last>=31){
-   last=now;
-   if((tail&&after>.45)||(!short&&t>=Math.min(6.4,video.duration-1.6)))reveal();
-   paint(short?Math.min(t,end):t,after);
-  }
+  if(closed||finished||document.hidden)return;
+  if(now-last>=31){last=now;paint(video.currentTime)}
   raf=requestAnimationFrame(tick);
  }
- skip.onclick=close;
- dialog.addEventListener("cancel",e=>{e.preventDefault();close()},{signal});
+ exitButton.onclick=()=>{if(finished)close()};
+ dialog.addEventListener("cancel",e=>{e.preventDefault();if(finished)close()},{signal});
  window.addEventListener("hashchange",close,{signal});
  window.addEventListener("pagehide",close,{signal});
  document.addEventListener("visibilitychange",()=>{
-  if(!video||closed||dialog.classList.contains("hf-still"))return;
-  if(document.hidden){paused=performance.now();video.pause();cancelAnimationFrame(raf)}
-  else if(tail){tail+=performance.now()-paused;raf=requestAnimationFrame(tick)}
-  else video.play().catch(fallback);
+  if(!video||closed||finished||dialog.classList.contains("hf-still"))return;
+  if(document.hidden){clearTimeout(timeout);video.pause();cancelAnimationFrame(raf)}
+  else {watch();video.play().catch(fallback)}
  },{signal});
  document.body.append(dialog);dialog.showModal();document.documentElement.classList.add("hf-playing");
  current={data,close};measure();obs.observe(stage);
- if(still||(!manual&&navigator.connection?.saveData)){fallback();return}
+ if(still&&!manual){fallback();return}
  // The arena renders the local koi in white/red and its rival in charcoal/gold.
  const blackWins=key==="ca"&&loss;
  video=buffer?.key===key?(blackWins?buffer.black:buffer.el):media(blackWins?"finish-black.mp4":f.file);
@@ -235,7 +221,7 @@ function show(data,manual){
  video.addEventListener("ended",complete,{signal});
  video.addEventListener("error",fallback,{signal});
  video.addEventListener("playing",()=>{
-  if(closed||dialog.classList.contains("hf-still")){video.pause();return}
+  if(closed||finished||dialog.classList.contains("hf-still")){video.pause();return}
   clearTimeout(timeout);
   if(!started){
    started=true;
@@ -247,14 +233,14 @@ function show(data,manual){
   }
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
  },{signal});
- video.addEventListener("waiting",()=>{clearTimeout(timeout);timeout=setTimeout(fallback,4100)},{signal});
- video.playbackRate=short?1:1.18;
- if(short){
-  // Never show the embedded victory caption on a loss, even on a very busy frame.
-  video.addEventListener("timeupdate",()=>{if(video.currentTime>=end&&!tail&&!finished)video.pause()},{signal});
- }
- timeout=setTimeout(fallback,4100);limit=setTimeout(complete,14500);
- video.play().catch(fallback);
+ function watch(){
+  if(closed||finished)return;
+  clearTimeout(timeout);timeout=setTimeout(fallback,20000);
+ };
+ video.addEventListener("waiting",watch,{signal});
+ video.addEventListener("timeupdate",()=>{if(!video.paused)watch()},{signal});
+ watch();
+ video.play().catch(()=>{if(!document.hidden)fallback()});
 }
 
 function present(data){
@@ -271,6 +257,7 @@ function present(data){
  previous=data.id;
  current?.close();
  if(!document.hidden)show(data,false);
+ else document.addEventListener("visibilitychange",()=>{if(previous===data.id&&!current&&HP.A.urlPage()==="games"&&HP.param("play")===data.key)show(data,false)},{once:true});
 }
 function match(v,record){
  const key=v.g||"duel",e=v.end;

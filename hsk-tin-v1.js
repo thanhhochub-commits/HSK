@@ -197,13 +197,13 @@ function paintHead(){
 }
 /* Links open in a new tab; a link to a match room becomes a button. */
 const invite=t=>{const m=String(t).match(/^(?:https?:\/\/[^\s/]+\/)?#games\?play=([a-z]+)&room=(\d{5})$/);return m&&{g:m[1],code:m[2]};};
-const GAME={duel:"Song Hạc Tranh Tài",kite:"Thả Hạc",cau:"Hạc Qua Suối",den:"Đèn Trời",ca:"Cá Chép Vượt Vũ Môn",lat:"Lật Thẻ",tone:"Bắt Thanh"};
+const GAME={duel:"Song Hạc Tranh Tài",kite:"Thả Hạc",cau:"Hạc Qua Suối",ca:"Cá Chép Vượt Vũ Môn",lat:"Lật Thẻ",tone:"Bắt Thanh"};
 const rich=t=>String(t).split(/(https?:\/\/[^\s<>"']+)/g).map((s,i)=>i%2?'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(s)+'</a>':zh(s)).join("").replace(/\n/g,"<br>");
 function msgHtml(m,l,at){
  const p=who(m.u),x=l.k,iv=!m.k&&invite(m.x),q=m.re&&(l.byId.get(m.re)||l.old.get(m.re));
  const nm=l.name?'<b class="zl-nm co'+p.look.co+'">'+esc(p.name)+'</b>':"",tm=l.last?'<time>'+clock(m.t)+'</time>':"";let inside=false;
  const main=m.h?'<div class="ch-bub is-gone"><p>Tin nhắn đã thu hồi</p></div>':m.k===3?sticker(+m.x):m.k===1?'<button type="button" class="zl-photo" data-hp="zlPhoto" data-p="'+esc(m.x)+'" aria-label="Xem ảnh"><img src="/api/pic?i='+esc(m.x)+'" alt="Ảnh '+esc(nameOf(m.u))+' đã gửi" loading="lazy"></button>'
-  :iv?'<div class="zl-iv"><b>'+(GAME[iv.g]||"Trận đấu")+'</b><small>Mời bạn vào phòng '+iv.code+'</small>'+(m.u===C.me?"":link("Vào đấu","games?play="+iv.g+"&room="+iv.code,"sm"))+'</div>':(inside=true,bubble(p.look,nm+(q?'<button type="button" class="zl-q" data-hp="zlGo" data-i="'+q.i+'"><b>'+esc(nameOf(q.u))+'</b>'+esc(gist(q)).slice(0,140)+'</button>':"")+(x==="w"||x==="m"?zh(m.x):rich(m.x))+tm));
+  :iv?.g==="den"?"Trò chơi đã ngừng hoạt động":iv?'<div class="zl-iv"><b>'+(GAME[iv.g]||"Trận đấu")+'</b><small>Mời bạn vào phòng '+iv.code+'</small>'+(m.u===C.me?"":link("Vào đấu","games?play="+iv.g+"&room="+iv.code,"sm"))+'</div>':(inside=true,bubble(p.look,nm+(q?'<button type="button" class="zl-q" data-hp="zlGo" data-i="'+q.i+'"><b>'+esc(nameOf(q.u))+'</b>'+esc(gist(q)).slice(0,140)+'</button>':"")+(x==="w"||x==="m"?zh(m.x):rich(m.x))+tm));
  const rx=m.rx&&Object.entries(m.rx),kinds=rx&&[...new Set(rx.map(e=>e[1]))].slice(0,3);
  return (inside?"":nm)+main+(rx?.length?'<button type="button" class="zl-rx" data-hp="chMenu" data-i="'+m.i+'" title="'+esc(rx.map(e=>nameOf(e[0])+": "+RX[e[1]-1]?.[1]).join(", "))+'">'+kinds.map(k=>I[RX[k-1]?.[0]]||"").join("")+(rx.length>1?rx.length:"")+'</button>':m.h||m.u===C.me?"":'<button type="button" class="zl-like" data-hp="zlReact" data-i="'+m.i+'" data-e="2" aria-label="Thích" title="Thích">'+I.like+'</button>')+(inside?"":tm);
 }

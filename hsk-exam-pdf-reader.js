@@ -19,7 +19,7 @@ function markup(code,b){
 }
 
 const live=x=>active.get(x.root)===x&&x.root.isConnected;
-function dispose(x){if(!x||active.get(x.root)!==x)return;active.delete(x.root);remembered.set(x.code,x.page||1);if(x.root.classList.contains("duck-pdf-expanded"))setExpanded(x,false);if(document.fullscreenElement===x.root)document.exitFullscreen().catch(()=>{});x.listeners.abort();x.resize?.disconnect();cancelAnimationFrame(x.frame);for(const job of x.jobs.values())job.cancel();x.task?.destroy().catch(()=>{});}
+function dispose(x){if(!x||active.get(x.root)!==x)return;active.delete(x.root);remembered.set(x.code,x.page||1);if(x.root.classList.contains("duck-pdf-expanded"))setExpanded(x,false);if(document.fullscreenElement===x.root)document.exitFullscreen().catch(()=>{});x.listeners.abort();x.resize?.disconnect();x.deskSize?.disconnect();cancelAnimationFrame(x.frame);for(const job of x.jobs.values())job.cancel();x.task?.destroy().catch(()=>{});}
 function position(x,n){const p=x.pages[n-1];if(!p)return;x.scroll.scrollTop=p.offsetTop-x.pages[0].offsetTop;x.page=n;sync(x);}
 function sync(x){if(document.activeElement!==x.input)x.input.value=x.page;remembered.set(x.code,x.page);x.root.querySelector("[data-pdf-percent]").textContent=Math.round(x.zoom*100)+"%";x.root.querySelector('[data-pdf-step="-1"]').disabled=x.page<=1;x.root.querySelector('[data-pdf-step="1"]').disabled=x.page>=x.pages.length;
  x.root.querySelector('[data-pdf-zoom="-1"]').disabled=!x.pdf||x.zoom<=.75;
@@ -30,7 +30,13 @@ async function paint(x,n){const holder=x.pages[n-1];if(!holder||holder.dataset.r
  x.jobs.set(n,{cancel(){}});
  try{const pg=await x.pdf.getPage(n);if(!live(x)||generation!==x.generation)return;const native=pg.getViewport({scale:1}),view=pg.getViewport({scale:x.width/native.width}),ratio=Math.min(Math.max(x.book.minDpr||1,window.devicePixelRatio||1),x.book.minDpr?2.5:2,Math.sqrt(4800000/(view.width*view.height)));const canvas=document.createElement("canvas");canvas.width=Math.ceil(view.width*ratio);canvas.height=Math.ceil(view.height*ratio);canvas.setAttribute("aria-label","Trang "+n+" của "+x.book.label);
  const job=pg.render({canvasContext:canvas.getContext("2d"),viewport:view,transform:ratio!==1?[ratio,0,0,ratio,0,0]:null});x.jobs.set(n,job);await job.promise;if(!live(x)||generation!==x.generation)return;
- const textLayer=document.createElement("div");textLayer.className="textLayer";textLayer.style.setProperty("--scale-factor",view.scale);holder.replaceChildren(canvas,textLayer);holder.dataset.rendered="1";if(!x.ready){x.ready=true;x.onReady?.();}
+ const textLayer=document.createElement("div");textLayer.className="textLayer";textLayer.style.setProperty("--scale-factor",view.scale);if(n===1&&x.book.coverInset){
+  // The printed summary ends at 94 pt on all 40 oral covers.
+  const full=document.createElement("div"),visible=native.height-x.book.coverInset;
+  holder.style.aspectRatio=native.width+" / "+visible;
+  full.style.cssText="position:absolute;inset:auto 0 0;height:"+(100*native.height/visible)+"%";
+  full.append(canvas,textLayer);holder.replaceChildren(full);
+ }else holder.replaceChildren(canvas,textLayer);holder.dataset.rendered="1";if(!x.ready){x.ready=true;x.onReady?.();}
  try{const layer=new x.lib.TextLayer({textContentSource:pg.streamTextContent(),container:textLayer,viewport:view});await layer.render();}catch(ignore){}
  }catch(e){if(live(x)&&generation===x.generation&&e.name!=="RenderingCancelledException"){holder.textContent="Không đọc được trang "+n+". Cuộn hoặc phóng to để tải lại.";}}
  finally{if(generation===x.generation)x.jobs.delete(n);}
@@ -39,7 +45,7 @@ function resize(x){if(!live(x)||!x.pdf)return;const old=x.width;sizePages(x);if(
 async function load(x){try{const lib=await pdfEngine();if(!live(x))return;x.lib=lib;x.task=lib.getDocument({url:versionedUrl(x.book),isEvalSupported:false,useSystemFonts:true});x.pdf=await x.task.promise;if(!live(x))return;if(x.book.pages&&x.pdf.numPages!==x.book.pages||x.pdf.numPages<1||x.pdf.numPages>100)throw Error("Số trang không khớp.");
  x.input.max=x.pdf.numPages;
  x.root.querySelector("[data-pdf-page-count]").textContent=x.pdf.numPages+" trang";
- x.root.querySelector(".duck-pdf-total").textContent="/ "+x.pdf.numPages;sizePages(x);for(let n=1;n<=x.pdf.numPages;n++){const el=document.createElement("div");el.className="duck-pdf-sheet";el.dataset.pdfPage=n;el.setAttribute("aria-label","Trang "+n);x.pages.push(el);}x.container.replaceChildren(...x.pages);x.root.querySelector("[data-pdf-status]").hidden=true;position(x,Math.min(x.page,x.pdf.numPages));if(typeof ResizeObserver!=="undefined"){x.resize=new ResizeObserver(()=>resize(x));x.resize.observe(x.scroll);}paint(x,1);schedule(x);}catch(e){if(live(x)){x.root.querySelector("[data-pdf-status]").hidden=true;x.root.querySelector("[data-pdf-error]").hidden=false;}}}
+ x.root.querySelector(".duck-pdf-total").textContent="/ "+x.pdf.numPages;sizePages(x);for(let n=1;n<=x.pdf.numPages;n++){const el=document.createElement("div");el.className="duck-pdf-sheet";el.dataset.pdfPage=n;if(n===1&&x.book.coverInset)el.style.aspectRatio="595.28 / "+(841.89-x.book.coverInset);el.setAttribute("aria-label","Trang "+n);x.pages.push(el);}x.container.replaceChildren(...x.pages);x.root.querySelector("[data-pdf-status]").hidden=true;position(x,Math.min(x.page,x.pdf.numPages));if(typeof ResizeObserver!=="undefined"){x.resize=new ResizeObserver(()=>resize(x));x.resize.observe(x.scroll);}paint(x,1);schedule(x);}catch(e){if(live(x)){x.root.querySelector("[data-pdf-status]").hidden=true;x.root.querySelector("[data-pdf-error]").hidden=false;}}}
 function mount(root,book,onReady){
  const code=root.dataset.pdfCode;
  const x={root,book,code,onReady,ready:false,scroll:root.querySelector("[data-pdf-scroll]"),
@@ -47,6 +53,20 @@ function mount(root,book,onReady){
   pages:[],jobs:new Map(),zoom:1,generation:0,page:remembered.get(code)||1,frame:0,listeners:new AbortController()};
  active.set(root,x);
  const {signal}=x.listeners;
+ // Let the page scroll through the heading and toolbar, stopping at the paper.
+ const paper=root.closest(".exam-native-paper");
+ if(paper&&window.ResizeObserver){
+  const measure=()=>{
+   if(!root.isConnected||fullState(x)||innerWidth<1040)return;
+   const offset=Math.ceil(x.scroll.getBoundingClientRect().top-paper.getBoundingClientRect().top);
+   if(offset>0&&offset!==x.head){x.head=offset;paper.style.setProperty("--desk-head",offset+"px")}
+  };
+  x.deskSize=new ResizeObserver(measure);
+  x.deskSize.observe(paper);x.deskSize.observe(x.scroll);
+  for(const item of paper.children)x.deskSize.observe(item);
+  window.addEventListener("resize",measure,{signal});
+  measure();
+ }
  const jump=n=>position(x,Math.max(1,Math.min(x.pages.length,n)));
  const jumpToInput=()=>jump(Math.trunc(Number(x.input.value)||1));
  x.scroll.addEventListener("scroll",()=>schedule(x),{passive:true,signal});
@@ -95,7 +115,7 @@ function mountOral(paper,kind,slot,onReady){
  const code=paper.code+"-"+kind,level={basic:"Sơ cấp",intermediate:"Trung cấp",advanced:"Cao cấp"}[paper.level];
  const label=kind==="answer"?"Đáp án HSKK":"HSKK "+level+" · Đề "+String(paper.number).padStart(2,"0");
  const url="/api/hskk-paper/"+paper.code+"?kind="+kind;
- return mountBook(code,{id:"hskk",label,url,minDpr:2},slot,onReady);
+ return mountBook(code,{id:"hskk",label,url,minDpr:2,coverInset:kind==="question"?100:0},slot,onReady);
 }
 window.HSKExamPDF={mountFor,mountOral,isReady:code=>[...active.values()].some(x=>x.code===code&&live(x)&&x.ready),cleanup,papers};
 })();

@@ -37,6 +37,30 @@ if(config.supabaseUrl && (pubKey.startsWith("sb_publishable_")||pubKey.startsWit
   const db=createClient(config.supabaseUrl,pubKey,{
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},
   });
+  // Count active, signed-in views only. Never send a raw URL or search term.
+  let lastInteraction=Date.now(),lastArea="",lastUser="";
+  function recordView(entering){
+    const user=billing.user;
+    if(!user || user.is_anonymous || document.hidden || navigator.globalPrivacyControl)return;
+    const [route,params]=location.hash.slice(1).split("?");
+    const options=new URLSearchParams(params);
+    let area=route||"home";
+    if(route==="games")area=options.get("play")||"games";
+    if(route==="exam"&&options.get("kind")==="hskk")area="hskk";
+    if(!/^[a-z0-9_-]{1,32}$/.test(area))area="other";
+    if(entering && area===lastArea && user.id===lastUser)return;
+    if(!entering && Date.now()-lastInteraction>120000)return;
+    lastArea=area;
+    lastUser=user.id;
+    db.rpc("hezi_visit",{area_name:area,device_name:matchMedia("(pointer: coarse)").matches?"mobile":"desktop",entering}).then(()=>{},()=>{});
+  }
+  for(const type of ["keydown","pointerdown","scroll","focus"]){
+    window.addEventListener(type,()=>{lastInteraction=Date.now()},{passive:true});
+  }
+  window.addEventListener("hashchange",()=>recordView(true));
+  window.addEventListener("hsk-billing-update",()=>recordView(true));
+  document.addEventListener("visibilitychange",()=>recordView(true));
+  setInterval(()=>recordView(false),30000);
   billing.configured=true;
   billing.live=true;
   // Only the existing signed-in session; never expose a service role key.

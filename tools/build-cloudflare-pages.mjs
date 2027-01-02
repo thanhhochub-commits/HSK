@@ -16,7 +16,7 @@ import { themeCss } from "./theme-css.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const output=path.join(root,"dist");
 const allowed=new Set([".html",".js",".css",".svg",".png",".jpg",".jpeg",".webp",".gif",".ico",".woff",".woff2",".json",".pdf",".mjs"]);
-const queue=["index.html","dang-nhap.html","duck-original-practice.html","exam-library-import.html","hsk-atelier-hero-v44.svg","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
+const queue=["admin.html","index.html","dang-nhap.html","duck-original-practice.html","exam-library-import.html","hsk-atelier-hero-v44.svg","hsk-native-map-3-v75.txt","hsk-native-map-4-v75.txt","hsk-native-map-5-v75.txt","hsk-native-map-6-v75.txt"],seen=new Set(),missing=new Set(),published=[];
 queue.push("hsk-cau-v1.json","favicon.svg");
 for(const band of ["1","2","3","4","5","6","79-1","79-2","79-3","79-4"])queue.push("flash-examples-v717-"+band+".json");
 // Only publish explicitly reviewed, rights-cleared exam packs. Missing manifest means no approved packs.
@@ -164,7 +164,7 @@ for(const [game,count,digest] of [
   }
   const h=createHash("sha256").update(bytes).digest("hex").slice(0,10);done.set(file,h);return h;
  }
- await hashed("index.html");await hashed("dang-nhap.html");await hashed("duck-original-practice.html");
+ await hashed("admin.html");await hashed("index.html");await hashed("dang-nhap.html");await hashed("duck-original-practice.html");
 }
 await fs.copyFile(path.join(root,"sw.js"),path.join(output,"sw.js"));
 const exampleCounts={};
@@ -203,6 +203,10 @@ await fs.writeFile(path.join(output,"_headers"),[
  "",
  "/",
  "  Cache-Control: no-cache, must-revalidate",
+ "",
+ "/admin",
+ "  Cache-Control: private, no-store",
+ "  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src https://ylljdozgrfjtukfobzml.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
  "",
  "/index.html",
  "  Cache-Control: no-cache, must-revalidate",

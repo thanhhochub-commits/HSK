@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Quản trị · HSK HeZi</title>
+<link rel="stylesheet" href="admin.css"><script src="billing-config.js" defer></script><script src="admin.js" defer></script></head>
+<body><header><div><b>鹤</b> HSK HeZi <small>Quản trị</small></div><button id="exit" hidden>Đăng xuất</button></header>
+<main><form id="gate"><h1>Đăng nhập quản trị</h1>
+<div id="credentials"><label>Email<input type="email" id="email" autocomplete="username" required></label>
+<label>Mật khẩu<input type="password" id="password" autocomplete="current-password" required></label></div>
+<div id="second" hidden><p id="help"></p><img hidden id="qr" alt="Mã thiết lập xác thực">
+<label>Mã xác thực 6 chữ số<input inputmode="numeric" autocomplete="one-time-code" id="code" pattern="[0-9]{6}" maxlength="6" disabled required></label></div>
+<button class="primary">Tiếp tục</button></form>
+<p role="status" id="status"></p>
+<div id="board" hidden>
+<div class="bar"><h1>Tổng quan</h1><div><select id="days" aria-label="Kỳ báo cáo"><option value="1">Hôm nay</option><option value="7" selected>7 ngày qua</option><option value="30">30 ngày qua</option><option value="90">90 ngày qua</option></select> <button id="reload">Làm mới</button></div></div>
+<div id="metrics"></div>
+<div class="grid"><section><h2>Người hoạt động theo ngày</h2><div id="trend"></div><div class="bar" id="dates"></div></section>
+<section><h2>Thiết bị · số người</h2><div id="devices"></div></section>
+<section><h2>Mức sử dụng tính năng</h2><div class="scroll"><table><thead><tr><th>Tính năng</th><th>Người</th><th>Lượt mở</th><th>Phút ≈</th></tr></thead><tbody id="areas"></tbody></table></div></section>
+<section><h2>Phương thức đăng nhập · số phiên</h2><div id="methods"></div><h2>Nguồn tài khoản · toàn bộ</h2><div id="providers"></div></section></div>
+<section><div class="bar"><h2 id="count">Tài khoản</h2><form id="search"><input type="search" placeholder="Tìm theo email" aria-label="Email cần tìm" id="term" maxlength="120"><button>Tìm</button></form></div>
+<div class="scroll"><table><thead><tr><th>Email</th><th>Nguồn</th><th>Ngày tạo</th><th>Đăng nhập gần nhất</th><th>Premium đến</th></tr></thead><tbody id="users"></tbody></table></div>
+<div class="bar"><button id="prev">Trang trước</button><span id="page"></span><button id="next">Trang sau</button></div></section>
+<p>Giờ Việt Nam · Hoạt động tính từ khi bật thống kê cho người đã đăng nhập. Thời lượng ước tính theo nhịp 30 giây khi trang hiển thị và có tương tác gần đây. Một người có thể dùng nhiều thiết bị.</p>
+</div></main></body></html>
